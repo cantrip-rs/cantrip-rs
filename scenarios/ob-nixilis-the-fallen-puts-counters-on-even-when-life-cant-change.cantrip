@@ -1,0 +1,72 @@
+# Ob Nixilis, the Fallen: "If you do" checks the choice, not what happened (CR 118.12). Bot2 casts Platinum Emperion (its life
+# total can't change) on turn 2. On turn 3 Bot1 plays an Island, targets Bot2 and accepts: the life loss is not performed, so
+# Bot2 stays at 20, yet Ob Nixilis gets its three counters. A second Island on turn 5 targets Bot1 itself: that loss is
+# performed and three more counters go on (6 in all; the control).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ob Nixilis, the Fallen
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Platinum Emperion
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ob Nixilis, the Fallen.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Platinum Emperion.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 17
+Bot1.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = 6

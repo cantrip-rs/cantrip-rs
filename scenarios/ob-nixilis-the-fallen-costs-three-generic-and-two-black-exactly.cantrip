@@ -1,0 +1,52 @@
+# Ob Nixilis, the Fallen costs {3}{B}{B} (CR 202.1, 601.2f). Turn 1: with five non-black Moxen untapped (five mana, no black) the
+# cast is refused for want of {B}; with a Mox Jet added (six mana, one black) it is refused again for the second {B}. On turn 3 a
+# second Mox Jet arrives and Ob Nixilis is cast by tapping exactly two Jets and three other Moxen: the pool is empty afterwards
+# and the sixth Mox stays untapped. The mana value on the stack is 5.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Ob Nixilis, the Fallen
+Mox Jet
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ob Nixilis, the Fallen.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ob Nixilis, the Fallen.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ob Nixilis, the Fallen.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+? Stack = Ob Nixilis, the Fallen
+? Stack.Ob Nixilis, the Fallen.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ob Nixilis, the Fallen.Power = 3
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false

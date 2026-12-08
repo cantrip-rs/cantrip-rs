@@ -1,0 +1,51 @@
+# Ob Nixilis, the Fallen: the ability is independent of its source once on the stack (CR 113.7a, 400.7, 608.2d). Bot1 plays an
+# Island on turn 3 and targets Bot2 with the trigger; in response Bot2 kills Ob Nixilis with Lightning Bolt. The ability still
+# resolves: Bot1 is asked, accepts, Bot2 loses 3 life, but the counters have nowhere to go (Ob Nixilis is in the graveyard
+# as a card with none).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ob Nixilis, the Fallen
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ob Nixilis, the Fallen.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ob Nixilis, the Fallen)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ob Nixilis, the Fallen; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ob Nixilis, the Fallen = (absent)

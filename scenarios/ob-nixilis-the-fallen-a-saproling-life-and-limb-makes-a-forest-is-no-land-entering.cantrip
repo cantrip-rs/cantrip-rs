@@ -1,0 +1,55 @@
+# Ob Nixilis, the Fallen: "Whenever a land you control enters" (CR 603.2, 603.6a; ruling 2024-11-08: a landfall ability
+# doesn't trigger if a permanent already on the battlefield becomes a land). Turn 1: Bot1 casts Ob Nixilis and Woodland
+# Changeling (a Saproling, Changeling). Turn 3: Life and Limb makes the Changeling a Forest land already on the battlefield:
+# nothing enters, so the landfall ability does not trigger - no target is asked as Life and Limb resolves, the stack is
+# empty, Bot2 keeps 20 life and Ob Nixilis has no counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ob Nixilis, the Fallen
+Mox Emerald
+Mox Ruby
+Woodland Changeling
+Life and Limb
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ob Nixilis, the Fallen.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodland Changeling.Types = Creature
+[T3 Bot1.Main1]
+Bot1.Hand.Life and Limb.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 0
+? Bot1.Battlefield.Woodland Changeling.Types = Creature; Land
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = (absent)

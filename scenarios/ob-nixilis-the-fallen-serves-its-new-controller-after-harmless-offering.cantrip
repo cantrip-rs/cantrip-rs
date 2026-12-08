@@ -1,0 +1,55 @@
+# Ob Nixilis, the Fallen: "a land you control" and "you may" are the controller's, not the owner's (CR 603.3a, 603.2, 608.2d).
+# Bot1 casts Ob Nixilis, then gives it to Bot2 with Harmless Offering. Bot1's own Island then triggers nothing; Bot2's Island
+# triggers it for Bot2, who targets Bot1 (Bot1 loses 3) and puts the three counters on it, still under Bot2's control.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ob Nixilis, the Fallen
+Harmless Offering
+Mox Ruby
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ob Nixilis, the Fallen.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Ob Nixilis, the Fallen)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ob Nixilis, the Fallen.ManaValue = 5
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Ob Nixilis, the Fallen.Power = 6

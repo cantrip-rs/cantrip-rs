@@ -1,0 +1,80 @@
+# Ob Nixilis, the Fallen: "Whenever a land you control enters, you may have target player lose 3 life. If you do, put three
+# +1/+1 counters on Ob Nixilis." (CR 207.2c, 603.2, 608.2d, 119.3). Turn 1: Bot1 casts Ob Nixilis (3/3, Legendary Black Demon
+# creature), then plays Wooded Foothills: the first trigger targets Bot2 (-3, Ob 6/6). Foothills fetches a Forest, which enters
+# without being played and triggers again, now targeting Bot1 itself (-3, Ob 9/9: "target player" may be you). Bot2's own
+# Island on turn 2 triggers nothing (a land "you control"). Turn 3: Bot1 plays an Island and answers the trigger with
+# Decline after targeting Bot2: no life is lost and no counters are put on (declining does nothing, counters included).
+# A Mox Ruby (a nonland permanent) entering under Bot1's control first triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ob Nixilis, the Fallen
+Wooded Foothills
+Mox Ruby
+Island
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ob Nixilis, the Fallen.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Types = Creature
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Subtypes = Demon
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Supertypes = Legendary
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Colors = Black
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Power = 3
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Toughness = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Target
+Bot1.Hand.Wooded Foothills.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Life = 17
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Wooded Foothills.Activate
+Bot1.Search(Forest)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 16
+? Bot2.Life = 17
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = 6
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 17
+Bot1.Battlefield.Ob Nixilis, the Fallen.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Ob Nixilis, the Fallen.Power = 9
+Bot1.Battlefield.Ob Nixilis, the Fallen.Toughness = 9
