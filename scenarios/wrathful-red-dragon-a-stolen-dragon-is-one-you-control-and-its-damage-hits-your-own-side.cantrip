@@ -1,0 +1,73 @@
+# Wrathful Red Dragon: "a Dragon you control" is read by who controls it, not who owns it (CR 109.5, 603.2c), and "any target that
+# isn't a Dragon" includes the controller themselves (CR 115.4). Bot1 takes Bot2's Dragon Whelp with Act of Treason and Shocks it:
+# 2 damage to a Dragon Bot1 controls (but does not own) triggers Bot1's Wrathful Red Dragon. The stolen Whelp is the source of the
+# damage (CR 120.3): Bot1 targets Bot1 (their own life), and no Dragon, the Wrathful Red Dragon and the stolen Whelp included, can be
+# targeted. Bot1's life drops 2.
+
+[Bot1 Deck]
+Wrathful Red Dragon
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Shock
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Dragon Whelp
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrathful Red Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Whelp.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Dragon Whelp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Whelp.Damage = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Dragon Whelp)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Wrathful Red Dragon)
+! Bot1.Target(Dragon Whelp)
+Bot1.Target(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Dragon Whelp.Damage = 2
+Stack.Count = 0

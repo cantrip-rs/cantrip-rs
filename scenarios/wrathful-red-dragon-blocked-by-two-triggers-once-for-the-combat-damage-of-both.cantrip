@@ -1,0 +1,58 @@
+# Wrathful Red Dragon: "is dealt damage" is combat damage too, and damage dealt to a Dragon by several sources at once is one
+# trigger for all of it (CR 120.2, 510.2, 603.2c). Bot1's Wrathful Red Dragon attacks; Bot2 blocks it with Aven Skirmisher (1/1)
+# and Rustwing Falcon (1/2), both flying. Their 1 and 1 combat damage is dealt to the Dragon at once: one trigger, never two
+# (Stack.Count 1), for 2, which Bot1 sends to Bot2.
+
+[Bot1 Deck]
+Wrathful Red Dragon
+Black Lotus
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Aven Skirmisher
+Rustwing Falcon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrathful Red Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Aven Skirmisher.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rustwing Falcon.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Wrathful Red Dragon > Bot2)
+Bot2.Block(Aven Skirmisher > Wrathful Red Dragon; Rustwing Falcon > Wrathful Red Dragon)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Wrathful Red Dragon)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Wrathful Red Dragon.Damage = 2
+Bot2.Graveyard = Rustwing Falcon; Aven Skirmisher
+Stack.Count = 0

@@ -1,0 +1,86 @@
+# Wrathful Red Dragon: "you" is the controller, not the owner (CR 109.5, 603.2c). Bot1 owns the Wrathful Red Dragon and a Dragon
+# Whelp; Bot2 takes the Wrathful Red Dragon with Act of Treason and casts Pyroclasm (2 damage to each creature). Bot2 controls only
+# the Wrathful Red Dragon, so one trigger goes on the stack, Bot2's, for the Wrathful Red Dragon alone: Bot1's Whelp is Bot1's, however
+# the owner reads (a second trigger would make Stack.Count 2). Bot2 sends its 2 damage to Bot1 (neither Dragon can be targeted).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Dragon Whelp
+Wrathful Red Dragon
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Act of Treason
+Pyroclasm
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wrathful Red Dragon.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Wrathful Red Dragon)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wrathful Red Dragon.Damage = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Wrathful Red Dragon)
+! Bot2.Target(Bot1.Battlefield.Dragon Whelp)
+Bot2.Target(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Battlefield.Wrathful Red Dragon.Damage = 2
+Bot1.Battlefield.Dragon Whelp.Damage = 2
+Stack.Count = 0

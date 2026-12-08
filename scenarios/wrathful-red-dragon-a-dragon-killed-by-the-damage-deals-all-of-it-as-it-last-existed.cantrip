@@ -1,0 +1,85 @@
+# Wrathful Red Dragon: a Dragon dealt lethal damage still triggers it, and deals "that much damage" - all of it, the excess over
+# its toughness included (CR 120.3, 603.2c) - as it last existed (CR 113.7a, 608.2h). Bot1's Phyrexian Dragon Engine (2/2) wears
+# Basilisk Collar (lifelink); Bot2's Anger of the Gods deals 3 to each creature and exiles the Engine. The Engine's trigger deals 3,
+# not 2, to Bot2, from the Engine as it last existed, Collar and lifelink included: Bot1 gains 3. The Wrathful Red Dragon (5/5)
+# survives its 3 and sends them to Bot2 too: Bot2 20 - 3 - 3 = 14. Neither Dragon can be targeted.
+
+[Bot1 Deck]
+Wrathful Red Dragon
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Basilisk Collar
+Phyrexian Dragon Engine
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Anger of the Gods
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrathful Red Dragon.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Dragon Engine.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Phyrexian Dragon Engine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Dragon Engine.Keywords = Deathtouch; DoubleStrike; Lifelink
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Anger of the Gods.Cast
+Bot2.Pass
+Bot1.Pass
+? Exile = Phyrexian Dragon Engine
+! Bot1.Target(Wrathful Red Dragon)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 14
+Bot1.Battlefield.Wrathful Red Dragon.Damage = 3
+Exile = Phyrexian Dragon Engine
+Stack.Count = 0

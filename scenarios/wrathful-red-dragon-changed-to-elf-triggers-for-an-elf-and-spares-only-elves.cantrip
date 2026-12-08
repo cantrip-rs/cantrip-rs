@@ -1,0 +1,71 @@
+# Wrathful Red Dragon with Artificial Evolution replacing Dragon with Elf in its text (CR 612.1, 612.2): both words change, the
+# trigger's and the target restriction's, and so does the type line - it is now an Elf. Bot2's Shock deals 2 to it: "an Elf you
+# control is dealt damage" triggers, and the Wrathful Red Dragon deals that 2 to "any target that isn't an Elf": itself can't be
+# targeted, Bot2's Dragon Whelp, no longer excluded as a Dragon, can - and takes it.
+
+[Bot1 Deck]
+Wrathful Red Dragon
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Dragon Whelp
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrathful Red Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Whelp.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Wrathful Red Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Wrathful Red Dragon.Subtypes = Elf
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Wrathful Red Dragon)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Wrathful Red Dragon)
+Bot1.Target(Bot2.Battlefield.Dragon Whelp)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Dragon Whelp.Damage = 2
+Bot1.Battlefield.Wrathful Red Dragon.Damage = 2
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

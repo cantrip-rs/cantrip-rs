@@ -1,0 +1,11 @@
+{
+  "name": "Wrathful Red Dragon",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.",
+  "keywords": [
+    "Flying"
+  ]
+}

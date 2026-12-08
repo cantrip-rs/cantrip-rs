@@ -1,0 +1,36 @@
+# Wrathful Red Dragon costs {3}{R}{R}: Bot1 has five mana from Mox Ruby, Mox Jet, Mox Pearl, Mox Sapphire and Mox Emerald, and only
+# one of it red, so the cast is refused (CR 601.2f, 202.1) - five mana, one {R}.
+
+[Bot1 Deck]
+Wrathful Red Dragon
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+! Bot1.Hand.Wrathful Red Dragon.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Wrathful Red Dragon.Colors = Red

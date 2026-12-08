@@ -1,0 +1,74 @@
+# Wrathful Red Dragon: its trigger is mandatory and targets, so with no legal target it is removed from the stack and does
+# nothing (CR 603.3d). Bot1 has shroud from True Believer, made a Dragon Cleric by Artificial Evolution (CR 612.1, 612.2), and
+# Bot2 hexproof from Leyline of Sanctity; Bot2 controls no creature. Bot2 Shocks the Wrathful Red Dragon: the only creatures
+# are Dragons and neither player can be targeted, so no trigger waits on the stack and nobody is dealt damage.
+
+[Bot1 Deck]
+Wrathful Red Dragon
+True Believer
+Artificial Evolution
+Black Lotus
+Mox Ruby
+Mox Pearl
+Plains
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Leyline of Sanctity
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.True Believer.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Leyline of Sanctity.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wrathful Red Dragon.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(True Believer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Dragon)
+? Bot1.Battlefield.True Believer.Subtypes = Cleric; Dragon
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Wrathful Red Dragon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wrathful Red Dragon.Damage = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.True Believer.Damage = 0
+Stack.Count = 0
