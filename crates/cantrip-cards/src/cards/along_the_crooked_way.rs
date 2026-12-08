@@ -1,13 +1,8 @@
 use cantrip_api::*;
-use cantrip_mechanics::amass::amass;
+use cantrip_mechanics::amass::amass_goblins;
 use cantrip_mechanics::triggers::{THIS_ENTERS, creature_card_leaves_your_graveyard};
 use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
-
-/// "Amass Goblins 1." (CR 701.47a.)
-fn amass_goblins(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    amass(g, item.controller, item.object, &tokens::GOBLIN_ARMY, Subtype::Goblin, 1)
-}
 
 /// "Goblins and Orcs you control gain menace until end of turn" (CR 611.2c, 702.111): the permanents you control that are
 /// Goblins or Orcs as the ability resolves, and none that become one or arrive later. The words are read through this
@@ -35,7 +30,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, effects::return_first_target_to_hand, "When this enchantment enters, return target creature card from your graveyard to your hand.")
             .targets(&[targets::CREATURE_CARD_IN_YOUR_GRAVEYARD]),
-        triggered(when_asked(EventMask::ZONE_CHANGE, creature_card_leaves_your_graveyard), amass_goblins, "Whenever a creature card leaves your graveyard, amass Goblins 1."),
+        triggered(when_asked(EventMask::ZONE_CHANGE, creature_card_leaves_your_graveyard), amass_goblins::<1>,"Whenever a creature card leaves your graveyard, amass Goblins 1."),
         ability(cost("{1}{B}"), goblins_and_orcs_gain_menace, "{1}{B}: Goblins and Orcs you control gain menace until end of turn."),
     ],
     ..oracle::ALONG_THE_CROOKED_WAY
