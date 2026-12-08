@@ -1,0 +1,40 @@
+# Savvy Hunter costs {1}{B}{G} (CR 202.1): each coloured symbol must be paid, whatever other mana is there. Turn 1 Bot1 taps
+# Mox Jet, Mox Ruby and Mox Pearl - three mana with black but no green - and the cast is refused (Mana: short). Turn 2 Bot2
+# taps Mox Emerald, Mox Ruby and Mox Pearl - three mana with green but no black - and is refused the same way.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Savvy Hunter
+Island x3
+Forest x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Savvy Hunter
+Island x3
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Savvy Hunter.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.Hand.Savvy Hunter.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby

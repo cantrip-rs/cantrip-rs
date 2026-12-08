@@ -1,0 +1,58 @@
+# Savvy Hunter: a 3/3 black-green Human Warrior for {1}{B}{G} paid exactly (Forest, Mox Jet, Mox Emerald). "Whenever this creature
+# attacks or blocks, create a Food token" (CR 508.1m, 509.1, 111.10b): turn 4 Bot2's Memnite attacks and the Hunter blocks it, making
+# one Food, and "Sacrifice two Foods" is refused with one Food (CR 118.3). Turn 5 the Hunter attacks: a second Food. Sacrificing
+# both, a token each (CR 701.21a), draws one card: hand 5 to 6.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Savvy Hunter
+Island
+Plains
+Forest x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savvy Hunter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savvy Hunter.Types = Creature
+? Bot1.Battlefield.Savvy Hunter.Subtypes = Human; Warrior
+? Bot1.Battlefield.Savvy Hunter.Supertypes = (absent)
+? Bot1.Battlefield.Savvy Hunter.Power = 3
+? Bot1.Battlefield.Savvy Hunter.Toughness = 3
+? Bot1.Battlefield.Savvy Hunter.Colors = Black; Green
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Savvy Hunter > Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Forest; Mox Emerald; Mox Jet; Savvy Hunter
+! Bot1.Battlefield.Savvy Hunter.Activate(Ability: Sacrifice two Foods)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savvy Hunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Food Token; Forest; Mox Emerald; Mox Jet; Savvy Hunter
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Savvy Hunter.Activate(Ability: Sacrifice two Foods)
+Bot1.Choose(Food Token#1; Food Token#2)
+? Stack = Savvy Hunter
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Savvy Hunter
+Bot1.Hand.Count = 6

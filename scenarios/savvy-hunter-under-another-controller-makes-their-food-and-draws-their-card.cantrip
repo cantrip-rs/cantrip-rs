@@ -1,0 +1,67 @@
+# Savvy Hunter's "create a Food token" and "Sacrifice two Foods: Draw a card" are the controller's, not the owner's (CR 109.5,
+# 111.10b, 701.21a). Bot1 casts the Hunter on turn 1; on turn 2 Bot2 (who has a Gilded Goose Food) takes it with Act of Treason and
+# attacks with it: Bot2 gets the Food (Bot1 none), sacrifices the two Foods (the Goose's and the Hunter's) and draws, Bot1's hand
+# unchanged.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Savvy Hunter
+Island x4
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Act of Treason
+Gilded Goose
+Island x3
+Plains x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savvy Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gilded Goose.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Savvy Hunter)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Savvy Hunter > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Forest; Mox Emerald; Mox Jet
+? Bot2.Battlefield = Food Token; Food Token; Gilded Goose; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Savvy Hunter
+? Bot2.Hand.Count = 2
+Bot2.Battlefield.Savvy Hunter.Activate(Ability: Sacrifice two Foods)
+Bot2.Choose(Food Token#1; Food Token#2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 3
+Bot1.Hand.Count = 3

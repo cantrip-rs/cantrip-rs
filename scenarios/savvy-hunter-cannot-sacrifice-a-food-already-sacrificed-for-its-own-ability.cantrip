@@ -1,0 +1,54 @@
+# Savvy Hunter: a Food can't pay two costs (ruling 2024-11-08; CR 701.21a, 118.3). The Hunter blocks on turn 4 and attacks on
+# turn 5, making two Food tokens. Bot1 activates one Food's "{2}, {T}, Sacrifice this token: You gain 3 life" with Mox Jet and
+# Mox Emerald: with that ability on the stack only one Food is left, so "Sacrifice two Foods" is refused. The Food's ability
+# resolves: 23 life, one Food on the battlefield, Bot1's hand unchanged.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Savvy Hunter
+Island
+Plains
+Forest x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savvy Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Savvy Hunter > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savvy Hunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Food Token; Forest; Mox Emerald; Mox Jet; Savvy Hunter
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Food Token#1.Activate
+? Stack = Food Token
+? Bot1.Battlefield = Food Token; Forest; Mox Emerald; Mox Jet; Savvy Hunter
+! Bot1.Battlefield.Savvy Hunter.Activate(Ability: Sacrifice two Foods)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield = Food Token; Forest; Mox Emerald; Mox Jet; Savvy Hunter
+Bot1.Hand.Count = 5

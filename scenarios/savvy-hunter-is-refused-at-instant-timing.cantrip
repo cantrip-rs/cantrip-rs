@@ -1,0 +1,33 @@
+# Savvy Hunter is a creature spell, a noninstant: cast only during its player's main phase with the stack empty (CR 117.1a). Bot1 has Forest, Mox Jet and Mox Emerald
+# untapped on turn 2 (Bot2's turn) and is refused; on turn 3, in their own main phase, the same mana casts it.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Emerald
+Savvy Hunter
+Island x3
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Savvy Hunter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Savvy Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Savvy Hunter

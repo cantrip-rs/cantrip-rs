@@ -1,0 +1,8 @@
+{
+  "name": "Savvy Hunter",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks or blocks, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nSacrifice two Foods: Draw a card."
+}
