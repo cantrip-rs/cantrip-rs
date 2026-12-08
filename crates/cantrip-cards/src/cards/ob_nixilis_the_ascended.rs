@@ -22,22 +22,11 @@ fn destroy_tapped_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
 
 /// "Create a 4/4 white Angel creature token with flying."
 fn create_angel(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &ANGEL, 1)?;
+    tokens::create(g, item.controller, &tokens::WHITE_FLYING_ANGEL, 1)?;
     Ok(())
 }
 
-/// The 4/4 white Angel creature token with flying that Ob Nixilis makes (CR 111.1, 111.4): no vigilance, unlike Resplendent
-/// Angel's.
-pub static ANGEL: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(4),
-    toughness: Some(4),
-    keywords: Keywords::of(&[Keyword::Flying]),
-    ..token!(Angel)
-};
-
-pub static EXTRA: &[&CardDef] = &[&ANGEL];
+pub static EXTRA: &[&CardDef] = &[&tokens::WHITE_FLYING_ANGEL];
 
 pub static CARD: CardDef = CardDef {
     abilities: &[

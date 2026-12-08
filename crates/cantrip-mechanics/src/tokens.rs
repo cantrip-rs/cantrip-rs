@@ -1318,6 +1318,17 @@ pub static ANGEL: CardDef = CardDef {
     ..token!(Angel)
 };
 
+/// The 4/4 white Angel creature token with flying (CR 111.4), no vigilance: it shares its name with [`ANGEL`]. Ob Nixilis, the
+/// Ascended and Court of Grace make it.
+pub static WHITE_FLYING_ANGEL: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    ..token!(Angel)
+};
+
 /// The 2/1 green Spider creature token with reach. Spiders-Man, Heroic Horde and Peter Parker make it.
 pub static SPIDER: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
