@@ -1,0 +1,64 @@
+# Will of the Mardu: "Whether or not you control a commander is determined only once, as you choose the modes for this
+# spell. If you somehow lose control of that commander before you finish casting the spell (perhaps because you sacrifice
+# it to activate a mana ability), it won't change the number of modes chosen." (ruling 2025-04-04; CR 601.2b, 601.2g-h).
+# Bot1 controls its commander Raging Goblin, chooses both modes on Bot2's turn 2, then pays {2}{W} with Mox Pearl and
+# Ashnod's Altar, sacrificing the Goblin. Both modes still resolve: target player Bot2 controls two creatures, so Bot1
+# makes two Warriors; then Bot1 controls those two alone (the Goblin is gone, CR 608.2h), so the Phyrexian Walker (0/3)
+# is dealt 2 and survives.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Ashnod's Altar
+Will of the Mardu
+Island x35
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x38
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Will of the Mardu.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Raging Goblin)
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Raging Goblin = (absent)
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin = (absent)
+Bot1.Battlefield.Warrior Token#1.Colors = Red
+Bot1.Battlefield.Warrior Token#2.Power = 1
+Bot1.Battlefield.Warrior Token#3 = (absent)
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Memnite.Damage = 0

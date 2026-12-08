@@ -1,0 +1,60 @@
+# Will of the Mardu: with a commander on the battlefield Bot1 may choose both modes (CR 601.2b, 700.2a, 903.3d). Raging
+# Goblin, Bot1's commander, is its only creature; Bot2 controls a Phyrexian Walker (0/3) and a Memnite, and Bot1 casts the
+# spell on Bot2's turn 2, at instant speed, off Black Lotus (WWW: {2}{W} exactly, nothing left). The modes run in printed
+# order (CR 700.2d): target player Bot2 controls two creatures, so Bot1 (the spell's controller) makes two red 1/1
+# Warriors (CR 608.2h); then Bot1 controls three creatures and deals 3 to the Walker, which dies. A mode run in the other
+# order or counting Bot1's own creatures for the Warriors would deal less and leave it alive.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Will of the Mardu
+Island x37
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x38
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Will of the Mardu.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Will of the Mardu; Black Lotus
+Bot1.Battlefield.Warrior Token#1.Types = Creature
+Bot1.Battlefield.Warrior Token#1.Subtypes = Warrior
+Bot1.Battlefield.Warrior Token#1.Supertypes = (absent)
+Bot1.Battlefield.Warrior Token#1.Colors = Red
+Bot1.Battlefield.Warrior Token#1.Power = 1
+Bot1.Battlefield.Warrior Token#1.Toughness = 1
+Bot1.Battlefield.Warrior Token#2.Power = 1
+Bot1.Battlefield.Warrior Token#3 = (absent)
+Bot2.Battlefield = Memnite
+Bot2.Battlefield.Warrior Token = (absent)
+Bot2.Graveyard = Phyrexian Walker

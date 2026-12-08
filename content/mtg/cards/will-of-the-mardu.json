@@ -1,0 +1,6 @@
+{
+  "name": "Will of the Mardu",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Create a number of 1/1 red Warrior creature tokens equal to the number of creatures target player controls.\n• Will of the Mardu deals damage to target creature equal to the number of creatures you control."
+}

@@ -1,0 +1,56 @@
+# Will of the Mardu: "you may choose both instead" is a permission, not a requirement (CR 700.2a): Bot1 controls its
+# commander Raging Goblin and a Memnite, and chooses only the first mode, targeting itself (a player may target itself, CR
+# 115.2). The Warriors count the creatures target player controls as it resolves (CR 608.2h): Bot1's two, not Bot2's three
+# Memnites, so Bot1 makes two red Warriors and the damage mode, not chosen, deals nothing to anything (the Goblin and
+# Memnite are undamaged). Bot2 is not the player counted and makes none.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Will of the Mardu
+Island x36
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x37
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Will of the Mardu.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Warrior Token#1.Colors = Red
+Bot1.Battlefield.Warrior Token#2.Power = 1
+Bot1.Battlefield.Warrior Token#3 = (absent)
+Bot1.Battlefield.Raging Goblin.Damage = 0
+Bot2.Battlefield.Warrior Token = (absent)
+Bot2.Battlefield.Memnite#3.Damage = 0
