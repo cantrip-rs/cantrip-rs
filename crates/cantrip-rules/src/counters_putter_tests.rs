@@ -156,3 +156,21 @@ fn counters_put_together_by_several_players_are_each_theirs() {
     assert_eq!(putters(&g), vec![(my_bear, 1, YOU), (their_bear, 2, THEM)]);
     assert_eq!((fired(&g, mine), fired(&g, theirs)), (1, 1));
 }
+
+/// CR 107.1b: "put X +1/+1 counters on it, where X is its power" with a power below zero puts none, and takes none off: a
+/// negative number of counters is zero, for the effect's own counters and for counters a named player puts. Nothing is
+/// announced, so nothing that watches for counters put or removed sees anything.
+#[test]
+fn a_negative_number_of_counters_puts_none_and_removes_none() {
+    let mut g = game();
+    let mine = put(&mut g, &WATCHER, YOU);
+    let bear = put(&mut g, &BEAR, THEM);
+    let frame = resolving(&mut g);
+    cantrip_api::Game::add_counters(&mut cx(&mut g, frame), bear, CounterKind::PlusOne, 2);
+    let (before, fired_before) = (g.log.len(), fired(&g, mine));
+    cantrip_api::Game::add_counters(&mut cx(&mut g, frame), bear, CounterKind::PlusOne, -3);
+    cantrip_api::Game::add_counters_by(&mut cx(&mut g, frame), THEM, bear, CounterKind::PlusOne, -1);
+    assert_eq!(g.state.obj(bear).counters(CounterKind::PlusOne), 2);
+    assert!(!g.log[before..].iter().any(|r| matches!(r.event, Event::CountersPut { .. } | Event::CountersRemoved { .. })));
+    assert_eq!(fired(&g, mine), fired_before);
+}

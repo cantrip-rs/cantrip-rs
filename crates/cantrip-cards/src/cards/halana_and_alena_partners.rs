@@ -10,7 +10,6 @@ use cantrip_oracle as oracle;
 fn counters_and_haste(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     let x = targets::power_or_last_known(g, item.object);
-    // `add_counters` takes counters off for a negative amount, so a negative power is clamped to the no counters CR 107.1b gives.
     g.add_counters(creature, CounterKind::PlusOne, x.max(0));
     g.end_sentence();
     haste_until_end_of_turn(g, item.object, creature);

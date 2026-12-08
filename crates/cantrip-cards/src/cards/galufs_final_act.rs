@@ -22,7 +22,7 @@ fn pump_and_gain_the_dies_trigger(g: &mut dyn Game, item: &StackItem) -> Result<
 fn counters_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
     let power = targets::power_or_last_known(g, item.object);
-    g.add_counters(target, CounterKind::PlusOne, power.max(0));
+    g.add_counters(target, CounterKind::PlusOne, power);
     Ok(())
 }
 

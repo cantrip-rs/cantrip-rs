@@ -2139,3 +2139,23 @@ fn mixed_single_optional_replacements_are_ordered_by_their_controller() {
     assert_eq!(g.state.zone(Zone::graveyard(FIRST)).len(), 1);
     assert_eq!(g.state.zone(Zone::exile(FIRST)).len(), 1);
 }
+
+/// CR 107.1b: "loses life equal to its power" or "gains life equal to its power" with a power below zero is no life - not a
+/// gain of the difference, nor a loss of it. Neither changes a life total or announces a change, so nothing that watches
+/// for life gained or lost (Ajani's Pridemate, Tainted Remedy) sees one.
+#[test]
+fn losing_or_gaining_a_negative_amount_of_life_does_nothing() {
+    let mut g = game();
+    let pridemate = put(&mut g, &PRIDEMATE, YOU);
+    put(&mut g, &REMEDY, FIRST);
+    cantrip_api::Game::lose_life(&mut cx(&mut g), YOU, -3);
+    cantrip_api::Game::gain_life(&mut cx(&mut g), YOU, -3);
+    cantrip_api::Game::gain_life(&mut cx(&mut g), FIRST, -3);
+    cantrip_api::Game::lose_life(&mut cx(&mut g), FIRST, 0);
+    assert_eq!(life(&g), vec![20; 4]);
+    assert_eq!(changes(&g), vec![]);
+    assert_eq!(trigger_count(&g, pridemate, 0), 0);
+    cantrip_api::Game::lose_life(&mut cx(&mut g), YOU, 3);
+    cantrip_api::Game::gain_life(&mut cx(&mut g), FIRST, 2);
+    assert_eq!(changes(&g), vec![(YOU, -3), (FIRST, 2)], "positive amounts still lose and gain");
+}

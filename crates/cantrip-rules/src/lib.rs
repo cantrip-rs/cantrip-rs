@@ -3907,7 +3907,10 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn gain_life(&mut self, player: PlayerId, amount: i32) {
-        ops::change_life(self, player, amount);
+        // CR 107.1b: an amount that works out below zero is zero - no life gained, and none lost.
+        if amount > 0 {
+            ops::change_life(self, player, amount);
+        }
     }
 
     fn can_gain_life(&self, player: PlayerId) -> bool {
@@ -3936,8 +3939,10 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn lose_life(&mut self, player: PlayerId, amount: i32) {
-
-        ops::change_life(self, player, -i64::from(amount));
+        // CR 107.1b: an amount that works out below zero is zero - no life lost, and none gained.
+        if amount > 0 {
+            ops::change_life(self, player, -i64::from(amount));
+        }
     }
 
     fn lose_life_together(&mut self, losses: &[(PlayerId, i32)]) -> i32 {
@@ -4035,13 +4040,8 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn add_counters(&mut self, object: ObjectId, kind: CounterKind, amount: i32) {
-        // Taking counters off is `remove_counters`; a negative amount still removes them in a release build.
-        debug_assert!(amount >= 0, "use remove_counters");
-        if amount < 0 {
-            let available = self.s().obj(object).counters(kind).max(0);
-            counters::remove(self, object, kind, (-amount).min(available));
-            return;
-        }
+        // Taking counters off is `remove_counters`. A number of counters that works out below zero is zero (CR 107.1b):
+        // `counters::put` puts none, and takes none off.
         let by = self.doer();
         counters::put(self, object, kind, amount, by, counters::How::Effect);
     }
@@ -4057,7 +4057,6 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn add_counters_by(&mut self, by: PlayerId, object: ObjectId, kind: CounterKind, amount: i32) {
-        debug_assert!(amount >= 0, "use remove_counters");
         counters::put(self, object, kind, amount, by, counters::How::Effect);
     }
 

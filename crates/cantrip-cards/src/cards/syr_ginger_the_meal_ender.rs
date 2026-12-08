@@ -35,7 +35,7 @@ fn counter_and_scry(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// "You gain life equal to its power" (CR 119.3, 113.7a): the power Syr Ginger had on the battlefield, as it was sacrificed
 /// as a cost; nothing for a power of zero or less, or for none (a noncreature permanent has no power, CR 208.3).
 fn gain_life_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let power = g.chars(item.object).power.unwrap_or(0).max(0);
+    let power = g.chars(item.object).power.unwrap_or(0);
     effects::gain_life(g, item, power)
 }
 

@@ -11,7 +11,7 @@ use cantrip_oracle as oracle;
 /// power of 0 or less loses no life (CR 107.1b); with its target gone nothing happens (CR 608.2b).
 fn opponent_loses_life_equal_to_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
-    let power = targets::power_or_last_known(g, item.object).max(0);
+    let power = targets::power_or_last_known(g, item.object);
     g.lose_life(opponent, power);
     Ok(())
 }

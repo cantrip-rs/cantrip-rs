@@ -2096,7 +2096,9 @@ pub trait Game: Query {
         self.move_to(object, Zone::exile(owner))
     }
     /// `player` gains life (CR 119.3): none, if an effect or a static ability says they can't (CR 119.7,
-    /// `EffectKind::CantGainLife`, `CardDef::cant_gain_life`).
+    /// `EffectKind::CantGainLife`, `CardDef::cant_gain_life`). An `amount` of none or fewer gains none and loses none
+    /// (CR 107.1b: "gain life equal to its power" with a power below zero is no life); a change of life that can go either
+    /// way is `set_life_total` or `together`.
     fn gain_life(&mut self, player: PlayerId, amount: i32);
     /// Whether `player` could gain life now (CR 119.7): not while an effect says they can't gain life, nor while their life
     /// total can't change. "A cost that involves having that player gain life can't be paid" while it is false.
@@ -2122,6 +2124,9 @@ pub trait Game: Query {
     /// and its permanent is destroyed. The caller asks the choices in APNAP order before this call.
     fn pay_life_with_permanents(&mut self, source: ObjectId, permanents: &[ObjectId], payments: &[(PlayerId, u32, ObjectId)]);
 
+    /// `player` loses life (CR 119.3): none, if a static ability says they can't (CR 119.8) or their life total can't change
+    /// (CR 119.7). An `amount` of none or fewer loses none and gains none (CR 107.1b: "loses life equal to its power" with a
+    /// power below zero is no life).
     fn lose_life(&mut self, player: PlayerId, amount: i32);
     /// The life losses of one instruction, simultaneously (CR 101.4, 119.3): each pair is a player and the amount they
     /// lose, determined before this call (CR 608.2h). Positive amounts for the same player are added; none or fewer do
@@ -2186,7 +2191,8 @@ pub trait Game: Query {
     /// Puts `amount` counters of one kind on an object, as the effect being carried out does (CR 609.1, 122.6): put by the
     /// player whose effect it is (CR 608.2, 122.6a) - the controller of the spell or ability resolving, of the replacement
     /// effect applying, or the player doing the action - and through the replacement effects of counters being put
-    /// (CR 614.1a). A negative `amount` takes that many off instead (`remove_counters`).
+    /// (CR 614.1a). An `amount` of none or fewer puts none and takes none off (CR 107.1b): "put X counters on it, where X is
+    /// its power" with a power below zero is no counters. Taking counters off is `remove_counters`.
     fn add_counters(&mut self, object: ObjectId, kind: CounterKind, amount: i32);
     /// Put counters through replacements, then enforce this effect's maximum resulting total before placement (CR 101.2).
     /// The maximum restricts only this placement and never removes counters already on the object above it.
