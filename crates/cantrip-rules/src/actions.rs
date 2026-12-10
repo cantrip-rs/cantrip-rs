@@ -736,10 +736,12 @@ fn options_offered(cx: &Cx, player: PlayerId) -> Vec<ActionOption> {
         return options;
     }
     let available = std::cell::OnceCell::new();
-    castable_ways(cx, player, &available, true, &mut options);
+    // The instant-speed and the sorcery-speed pass ask of one position: what either looks up is found once for both.
+    let looked = Looked::default();
+    castable_ways(cx, player, &available, &looked, true, &mut options);
     if sorcery_timing(cx, player) {
         land_plays(cx, player, &mut options);
-        castable_ways(cx, player, &available, false, &mut options);
+        castable_ways(cx, player, &available, &looked, false, &mut options);
         take_companion_option(cx, player, &available, &mut options);
     }
     options
@@ -4625,7 +4627,7 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
         if !activation_source(cx, id, player, given) || lands_only && !static_rules::land_of(cx, id, player) {
             continue;
         }
-        let chars = cx.chars(id);
+        let chars = cx.chars_ref(id);
         let givers = std::cell::OnceCell::new();
         for (index, ability) in chars.abilities().enumerate() {
             // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links.
@@ -11107,7 +11109,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
     let split = split_second(cx);
     for id in sources {
         let zone = cx.s().obj(id).zone.kind();
-        let chars = cx.chars(id);
+        let chars = cx.chars_ref(id);
         let givers = std::cell::OnceCell::new();
         for (index, ability) in chars.abilities().enumerate() {
             // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links.
@@ -12844,13 +12846,20 @@ struct Offer<'a> {
     available: &'a std::cell::OnceCell<Available>,
     /// What lets the player cast spells from their graveyard (Yawgmoth's Will), each its own permission.
     graveyard: Vec<Grant>,
+    looked: &'a Looked,
+    /// Whether the player has a rule for paying spells' mana costs (`has_mana_cost_spend_rules`): false in nearly every game.
+    mana_cost_rules: bool,
+}
+
+/// What the passes of `castable_ways` over one position look up, each when first needed: the same for both passes, as nothing
+/// changes the position between them.
+#[derive(Default)]
+struct Looked {
     granted: std::cell::OnceCell<Vec<Given<GrantedWay>>>,
     exile_casts: std::cell::OnceCell<Vec<Given<ExileCast>>>,
     alternatives: std::cell::OnceCell<Vec<Given<SpellAlternative>>>,
     /// What applies additional costs to spells (CR 118.8, `cost_addition_sources`), found when a spell is first judged.
     imposing: std::cell::OnceCell<Vec<ObjectId>>,
-    /// Whether the player has a rule for paying spells' mana costs (`has_mana_cost_spend_rules`): false in nearly every game.
-    mana_cost_rules: bool,
 }
 
 impl<'a> Offer<'a> {
@@ -12862,7 +12871,7 @@ impl<'a> Offer<'a> {
     /// (`imposed_payable`), read on the spell it would be: the face cast, or the face-down spell (CR 709.3, 715.4, 708.4).
     fn imposed_payable(&self, card: ObjectId, face: &'static CardDef) -> bool {
         let cx = self.cx;
-        let sources = self.imposing.get_or_init(|| cost_addition_sources(cx));
+        let sources = self.looked.imposing.get_or_init(|| cost_addition_sources(cx));
         if sources.is_empty() {
             return true;
         }
@@ -12875,15 +12884,15 @@ impl<'a> Offer<'a> {
     }
 
     fn granted(&self) -> &[Given<GrantedWay>] {
-        self.granted.get_or_init(|| granted_ways_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
+        self.looked.granted.get_or_init(|| granted_ways_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
     }
 
     fn exile_casts(&self) -> &[Given<ExileCast>] {
-        self.exile_casts.get_or_init(|| exile_casts_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
+        self.looked.exile_casts.get_or_init(|| exile_casts_of(self.cx.cards(), self.cx.s(), &self.cx.g.log))
     }
 
     fn alternatives(&self, card: ObjectId, face: &'static CardDef, whole: bool) -> Vec<Given<SpellAlternative>> {
-        let all = self.alternatives.get_or_init(|| spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log));
+        let all = self.looked.alternatives.get_or_init(|| spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log));
         if all.is_empty() {
             return Vec::new();
         }
@@ -12894,7 +12903,7 @@ impl<'a> Offer<'a> {
     /// Whether an alternative cost another object gives lets a spell cast for it be cast as though it had flash (Primal
     /// Prayers): a card that could not be cast on the instant-speed pass may be, for it.
     fn may_flash(&self) -> bool {
-        self.alternatives.get_or_init(|| spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log)).iter().any(|a| a.what.flash)
+        self.looked.alternatives.get_or_init(|| spell_alternatives_of(self.cx.cards(), self.cx.s(), &self.cx.g.log)).iter().any(|a| a.what.flash)
     }
 
     fn speed(&'a self, card: ObjectId) -> Speed<'a> {
@@ -13190,14 +13199,14 @@ impl<'a> Offer<'a> {
                 // rule that lets its owner cast spells from their graveyard (Yawgmoth's Will, Forgotten Cellar), which says
                 // nothing more.
                 // Each is a permission of its own (two Yawgmoth's Wills are two).
-                if cx.chars(card).has(Keyword::CastFromYourGraveyard) {
+                if cx.chars_ref(card).has(Keyword::CastFromYourGraveyard) {
                     routes.push(Route::RULES);
                 }
                 routes.extend(self.graveyard.iter().map(|&by| Route::permission(Some(by), PlayGrant::CAST)));
                 // Retrace (CR 702.81a), printed or given: a permission of the card's own, for a land card discarded. Its speed
                 // is asked only of a card with retrace that could pay for it.
                 if !def.is(CardType::Land)
-                    && cx.chars(card).has(Keyword::Retrace)
+                    && cx.chars_ref(card).has(Keyword::Retrace)
                     && can_pay_other(cx, card, player, &RETRACE)
                     && (self.speed(card).whole(def) == self.instants || (self.instants && self.may_flash()))
                 {
@@ -13377,7 +13386,7 @@ impl<'a> Offer<'a> {
 /// their graveyard, any player's exile and the top of their library, each by everything that lets it be cast from there
 /// (CR 601.3), every permission an option of its own.
 /// A cast a static ability forbids for the qualities of its spell is left out after (`casts_forbidden_on_the_stack`).
-fn castable_ways(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<Available>, instants: bool, options: &mut Vec<ActionOption>) {
+fn castable_ways(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<Available>, looked: &Looked, instants: bool, options: &mut Vec<ActionOption>) {
     let barred = cast_barred(cx, player);
     if barred.everywhere(cx.s()) {
         return;
@@ -13388,10 +13397,7 @@ fn castable_ways(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<Avai
         instants,
         available,
         graveyard: graveyard_play(cx, player, true),
-        granted: std::cell::OnceCell::new(),
-        exile_casts: std::cell::OnceCell::new(),
-        alternatives: std::cell::OnceCell::new(),
-        imposing: std::cell::OnceCell::new(),
+        looked,
         mana_cost_rules: has_mana_cost_spend_rules(cx.s(), player),
     };
     for zone in cast_zones(cx, player, barred) {
