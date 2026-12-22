@@ -1,0 +1,8 @@
+{
+  "name": "Garrulous Sycophant",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Advisor",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "At the beginning of your end step, if you're the monarch, each opponent loses 1 life and you gain 1 life."
+}
