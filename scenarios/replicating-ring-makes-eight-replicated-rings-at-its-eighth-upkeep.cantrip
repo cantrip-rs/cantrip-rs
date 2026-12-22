@@ -1,0 +1,46 @@
+# A night counter at each of Bot1's upkeeps, none at Bot2's: one on turn 3, seven on turn 15, with no token yet. On
+# turn 17 the eighth: all are removed and there are eight colorless snow artifacts named Replicated Ring. Each taps
+# for one mana of any color, as the Replicating Ring does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Replicating Ring
+Plains x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Replicating Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Replicating Ring.Activate(Color: Black)
+Bot1.Pass
+? Bot1.Mana = {B}
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 1
+[T15 Bot1.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 7
+? Bot1.Battlefield = Mox Sapphire; Replicating Ring
+[T17 Bot1.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = (absent)
+? Bot1.Battlefield = Mox Sapphire; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicating Ring
+Bot1.Battlefield.Replicated Ring#1.Activate(Color: Red)
+Bot1.Battlefield.Replicated Ring#8.Activate(Color: Green)
+Bot1.Pass
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Replicated Ring#2.Supertypes = Snow
+Bot1.Battlefield.Replicated Ring#2.Types = Artifact
+Bot1.Battlefield.Replicated Ring#2.Colors = (absent)
+Bot1.Battlefield.Replicated Ring#1.Tapped = true

@@ -1,0 +1,51 @@
+# Its ruling: the count is looked at only as the ability resolves. Proliferated to eight on turn 15, the Ring makes
+# nothing; at the next upkeep it gets a ninth, and all nine are removed for eight tokens, not nine.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Replicating Ring
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Experimental Augury
+Plains x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Replicating Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 7
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Replicating Ring.Activate(Color: Blue)
+Bot1.Hand.Experimental Augury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Plains; Plains)
+Bot1.Target(Replicating Ring)
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 8
+[T16 Bot2.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 8
+? Bot1.Battlefield = Mox Sapphire; Replicating Ring
+[T17 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicating Ring
+Bot1.Battlefield.Replicating Ring.Counters.Night = (absent)
