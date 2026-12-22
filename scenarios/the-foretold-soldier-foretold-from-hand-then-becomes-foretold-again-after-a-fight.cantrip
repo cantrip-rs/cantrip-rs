@@ -1,0 +1,49 @@
+# The Foretold Soldier is foretold from hand on turn 1 and cast from exile on turn 3 for {1}{G}, not for red and black mana. Struggle for Skemfar makes it fight Memnite: damage
+# outside combat triggers it too, and it goes face down to exile again.
+
+[Bot1 Deck]
+The Foretold Soldier
+Struggle for Skemfar
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Foretold Soldier.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.The Foretold Soldier.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.The Foretold Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Struggle for Skemfar.Cast
+Bot1.Target(Bot1.Battlefield.The Foretold Soldier)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.FaceDown = The Foretold Soldier
+Bot2.Graveyard = Memnite

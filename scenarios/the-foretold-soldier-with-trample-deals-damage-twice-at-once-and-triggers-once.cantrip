@@ -1,0 +1,48 @@
+# With Rancor (+2/+0 and trample) The Foretold Soldier deals 2 to the blocking Ornithopter and 6 to Bot2 at the same time: one trigger, not two.
+# The damage of Bot1's own Lightning Bolt before that did not trigger it.
+
+[Bot1 Deck]
+The Foretold Soldier
+Black Lotus
+Mox Emerald
+Rancor
+Mox Ruby
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Foretold Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(The Foretold Soldier)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Foretold Soldier > Bot2)
+Bot2.Block(Ornithopter > The Foretold Soldier)
+Bot1.AssignDamage(The Foretold Soldier > Ornithopter: 2; The Foretold Soldier > Bot2: 6)
+? Stack.Count = 1
+? Bot2.Life = 11
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.FaceDown = The Foretold Soldier

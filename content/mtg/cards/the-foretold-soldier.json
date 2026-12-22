@@ -1,0 +1,8 @@
+{
+  "name": "The Foretold Soldier",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Alien Zombie Soldier",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "This creature must be blocked if able.\nThis creature can't be blocked by more than one creature.\nWhenever this creature deals damage, exile it face down. It becomes foretold.\nForetell {1}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}
