@@ -1,0 +1,77 @@
+# Festering Newt looks for the Bogbrew Witch only as its ability resolves (the Newt's ruling, CR 608.2c). Bot1 controls the Witch as the
+# Newt dies and as its trigger targets Bot2's Indomitable Ancients (2/10); with the trigger on the stack Bot2 kills the Witch with a
+# second Lightning Bolt, so the Ancients get -1/-1 (1/9), not -4/-4.
+
+[Bot1 Deck]
+Swamp
+Festering Newt
+Black Lotus
+Mox Jet
+Bogbrew Witch
+Ornithopter
+Swamp
+Swamp x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Indomitable Ancients
+Lightning Bolt
+Mountain
+Mountain x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Festering Newt.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bogbrew Witch.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Indomitable Ancients.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Festering Newt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Indomitable Ancients)
+? Bot1.Battlefield.Bogbrew Witch.Toughness = 3
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bogbrew Witch)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Bogbrew Witch = (absent)
+? Bot2.Battlefield.Indomitable Ancients.Toughness = 10
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Indomitable Ancients.Power = 1
+? Bot2.Battlefield.Indomitable Ancients.Toughness = 9
+
+[Expect]
+Bot2.Battlefield.Indomitable Ancients.Toughness = 9
+Bot1.Graveyard.Count = 3

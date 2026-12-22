@@ -1,0 +1,60 @@
+# Festering Newt gives -4/-4 only if its own controller has a creature named Bogbrew Witch. Here Bot2, the opponent, has the Witch, so
+# as Bot2's Lightning Bolt kills the Newt on turn 2 Bot2's Phyrexian Walker (0/3) gets -1/-1 and is -1/2, and is 0/3 again on turn 3.
+
+[Bot1 Deck]
+Swamp
+Festering Newt
+Black Lotus
+Mox Jet
+Bogbrew Witch
+Ornithopter
+Swamp
+Swamp x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Bogbrew Witch
+Phyrexian Walker
+Mountain
+Mountain x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Festering Newt.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bogbrew Witch.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Festering Newt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = -1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Bogbrew Witch.Toughness = 3

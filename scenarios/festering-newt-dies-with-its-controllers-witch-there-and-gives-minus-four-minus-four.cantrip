@@ -1,0 +1,73 @@
+# Festering Newt: "When this creature dies, target creature an opponent controls gets -1/-1 until end of turn. That creature gets -4/-4
+# instead if you control a creature named Bogbrew Witch." Bot1 has the Witch as Bot2's Lightning Bolt kills the Newt on turn 2. Bot1's
+# own Ornithopter may not be chosen; Bot2's Indomitable Ancients (2/10) is, over Bot2's Ornithopter, and is -2/6: -4/-4 in place of
+# -1/-1 and not the -5/-5 of both (CR 608.2c). On turn 3 it is 2/10 again.
+
+[Bot1 Deck]
+Swamp
+Festering Newt
+Black Lotus
+Mox Jet
+Bogbrew Witch
+Ornithopter
+Swamp
+Swamp x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Indomitable Ancients
+Mountain
+Mountain
+Mountain x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Festering Newt.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bogbrew Witch.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Indomitable Ancients.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Festering Newt)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Indomitable Ancients)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Indomitable Ancients.Power = -2
+? Bot2.Battlefield.Indomitable Ancients.Toughness = 6
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Indomitable Ancients.Power = 2
+Bot2.Battlefield.Indomitable Ancients.Toughness = 10
+Bot1.Battlefield.Bogbrew Witch.Toughness = 3
