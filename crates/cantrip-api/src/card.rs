@@ -2195,6 +2195,9 @@ pub enum WayKind {
     Spectacle,
     /// Emerge (CR 702.119a): "if this creature's emerge cost was paid" asks it of the permanent the spell became.
     Emerge,
+    /// Disturb (CR 702.146a): cast for it, the card is cast transformed, a spell with its back face up (CR 712.8a), so
+    /// it is that face's characteristics, timing and targets the cast has, and the permanent enters with it up (CR 702.146b).
+    Disturb,
 }
 
 impl WayKind {

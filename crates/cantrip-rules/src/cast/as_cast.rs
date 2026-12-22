@@ -942,7 +942,7 @@ pub(crate) fn cast_face(whole: &'static CardDef, way: u8) -> &'static CardDef {
     if let Some(values) = face_down_values_of(whole, way) {
         return values;
     }
-    let back = if way == WAY_BACK_FACE || way == WAY_TRANSFORMED { whole.back } else { None };
+    let back = back_face_of(whole, way);
     let bestow = if way == WAY_BESTOW { whole.bestow } else { None };
     let half = match (way, whole.split) {
         (WAY_SPLIT_LEFT, Some((left, _))) => Some(left),
@@ -951,6 +951,13 @@ pub(crate) fn cast_face(whole: &'static CardDef, way: u8) -> &'static CardDef {
     };
     let prototyped = if way == WAY_PROTOTYPE { cantrip_api::prototyped_face(whole) } else { None };
     whole.inset_face(way).or(back).or(bestow).or(half).or(prototyped).or_else(|| mutating_face_of(whole, way)).unwrap_or(whole)
+}
+
+/// The back face the card `whole` cast by the way `way` is cast as: a modal double-faced card's (CR 712.8b), one cast
+/// transformed as an effect resolves (CR 712.8a), or one cast transformed by its own disturb (CR 702.146a, 712.8a).
+pub(super) fn back_face_of(whole: &'static CardDef, way: u8) -> Option<&'static CardDef> {
+    let own = || (way as usize).checked_sub(1).and_then(|n| whole.ways.get(n));
+    if way == WAY_BACK_FACE || way == WAY_TRANSFORMED || own().is_some_and(|w| w.kind == WayKind::Disturb) { whole.back } else { None }
 }
 
 /// The mutating face the card `whole` cast by its own way `way` is cast as, where that way is its mutate (CR 702.140a): the

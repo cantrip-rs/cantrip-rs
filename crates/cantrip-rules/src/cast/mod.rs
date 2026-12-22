@@ -18,7 +18,7 @@ use crate::cast::announce::{
     choose_one_additional, least_x, most_x, multikick_most, on_announced, paid_options_now, share_within, spell_x_mana,
     x_bound, x_only_zero, x_spent_as_the_text_says,
 };
-use crate::cast::as_cast::{cast_face, mutating_face_of, WithWords};
+use crate::cast::as_cast::{back_face_of, cast_face, mutating_face_of, WithWords};
 use crate::cast::cost::{
     add_extra_totals, apply_cost_changes_before_least, at_least, cast_way_costs, cost_additions, cost_change_sources,
     granted_way_cost, kicker_total, lasting_changes, WayCosts, x_total,
@@ -200,8 +200,8 @@ pub(crate) fn cast(
     // 721.3b).
     let inset = whole.inset_face(way);
     let granted = by.way;
-    // Cast as its back face (CR 712.6a), a modal double-faced card is that face and nothing else on the stack.
-    let back = if way == WAY_BACK_FACE || way == WAY_TRANSFORMED { whole.back } else { None };
+    // Cast as its back face (CR 712.6a) or transformed (CR 712.8a, 702.146a), it is that face and nothing else on the stack.
+    let back = back_face_of(whole, way);
     // Cast bestowed (CR 702.103b), it is an Aura spell and nothing else on the stack.
     let bestow = if way == WAY_BESTOW { whole.bestow } else { None };
     // Cast prototyped (CR 719.3b), it has only its alternative mana cost, power and toughness, and their color, on the stack.

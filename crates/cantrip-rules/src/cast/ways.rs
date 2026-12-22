@@ -12,7 +12,7 @@ use crate::cast::CastBy;
 use crate::cast::announce::x_only_zero;
 use crate::cast::as_cast::{
     AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast,
-    mutating_face_of, spell_chars, terms_announce_x,
+    back_face_of, mutating_face_of, spell_chars, terms_announce_x,
 };
 use crate::cast::cost::granted_way_cost;
 use crate::cast::payable::offer_begun;
@@ -340,7 +340,10 @@ impl<'a> Ways<'a> {
             let face_down_face = face_down_values_of(def, (n + 1) as u8);
             let face_down = face_down_face.is_some();
             // Cast for its mutate cost, it is the mutating creature spell (CR 702.140a), which needs a creature to target.
-            let face = face_down_face.or_else(|| mutating_face_of(def, (n + 1) as u8)).unwrap_or(def);
+            // Cast for its disturb cost, it is its back face (CR 702.146a): only that face says whether and when it may be
+            // cast (CR 712.8c).
+            let back = back_face_of(def, (n + 1) as u8);
+            let face = face_down_face.or(back).or_else(|| mutating_face_of(def, (n + 1) as u8)).unwrap_or(def);
             if face_down && !matches!(route.allows, Allows::Any) && !route.allows.face(&AsFace { cx, spell: card, face: cx.card_id(face) }, card, player) {
                 continue;
             }
@@ -349,7 +352,7 @@ impl<'a> Ways<'a> {
             let on_instants = self.instant(|| {
                 if way.instant_speed {
                     !route.terms.sorcery_speed
-                } else if face_down {
+                } else if face_down || back.is_some() {
                     self.speed(card).face(face) && !route.terms.sorcery_speed
                 } else {
                     instant()
@@ -364,9 +367,10 @@ impl<'a> Ways<'a> {
             if !face_down && !self.keeps_x(def, way.cost.mana.x) {
                 continue;
             }
-            // A way of the card's own is a cost of the card (CR 118.9), but one that casts it face down casts another spell.
+            // A way of the card's own is a cost of the card (CR 118.9), but one that casts it face down or transformed casts
+            // another spell.
             let index = (n + 1) as u8;
-            out(Way { face_index: if face_down { index } else { 0 }, ..Way::new(index, face, By::Route(*route)) });
+            out(Way { face_index: if face_down || back.is_some() { index } else { 0 }, ..Way::new(index, face, By::Route(*route)) });
         }
     }
 
@@ -704,7 +708,8 @@ fn face_may_be_cast(cx: &Cx, whole: &'static CardDef, face_index: u8, asker: &As
     if face_down_values_of(whole, face_index).is_some() {
         return true;
     }
-    let face = faces_to_cast(whole).find(|&(way, _)| way == face_index).map_or(whole, |(_, face)| face);
+    // A card cast transformed is its back face alone (CR 712.8a, 712.8c), as its own disturb casts it (CR 702.146a) too.
+    let face = back_face_of(whole, face_index).or_else(|| faces_to_cast(whole).find(|&(way, _)| way == face_index).map(|(_, face)| face)).unwrap_or(whole);
     face.cast_only_if.is_none_or(|only_if| only_if(cx, asker))
 }
 

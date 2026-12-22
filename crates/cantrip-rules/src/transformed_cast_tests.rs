@@ -1,8 +1,8 @@
 //! A card cast transformed as an effect resolves (CR 608.2g, 712.8a) is judged as its back face alone, a "cast this spell
 //! only ..." restriction of that face among it (CR 601.3), over test cards: no printed double-faced card in the engine has
-//! a back face with such a restriction.
+//! a back face with such a restriction. So is one cast for its own disturb (CR 702.146a).
 
-use crate::actions::stack_item;
+use crate::actions::{priority_options, stack_item};
 use crate::cast::ways::could_cast_transformed_during_resolution;
 use crate::{Cx, Game, Setup};
 use cantrip_api::*;
@@ -231,4 +231,96 @@ fn a_copy_of_a_spell_cast_transformed_is_double_faced_and_so_is_its_token() {
         assert!(crate::ops::turn_over(cx, token).expect("nothing is asked"));
         assert_eq!((cx.chars(token).name, cx.chars(token).power), (name(&HEAVY_FRONT), Some(1)));
     }
+}
+
+/// The cards cast transformed for their own disturb cost, {0} here (CR 702.146a): a creature with a creature behind it, one with
+/// an instant that may be cast only at more than 10 life, one with an Aura. "Exile it instead" is on the Aura alone.
+static DISTURB: &[WayDef] = &[cantrip_api::way(Cost::mana(ManaCost::ZERO), ZoneKind::Graveyard, "Disturb {0}").kind(WayKind::Disturb)];
+static HAUNTED: CardDef = CardDef { name: "Disturb Test Squire", ways: DISTURB, ..HEAVY_FRONT };
+static QUICK_BACK: CardDef = CardDef { name: "Disturb Test Flicker", types: TypeSet::of(&[CardType::Instant]), ..BACK };
+static QUICK: CardDef = CardDef { name: "Disturb Test Wisp", ways: DISTURB, back: Some(&QUICK_BACK), ..FRONT };
+static SHROUDED: CardDef = CardDef { name: "Disturb Test Spirit", ways: DISTURB, ..SPIRIT };
+
+/// Your card `def` in `zone`, you with priority in `active`'s precombat main phase, and `others` on the battlefield, theirs.
+fn disturb_game(def: &'static CardDef, zone: Zone, active: PlayerId, others: &[&'static CardDef]) -> (Game, ObjectId) {
+    let table: &'static CardTable =
+        Box::leak(Box::new(CardTable::new([&HAUNTED, &HEAVY_BACK, &QUICK, &QUICK_BACK, &SHROUDED, &SHROUD, &WARDEN, &FRONT, &BACK])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let mut put = |def: &'static CardDef, owner: PlayerId, zone: Zone| {
+        let id = game.state.push_obj(Obj::new(table.id_of(def), owner, zone));
+        game.state.zone_push(zone, id);
+        id
+    };
+    let card = put(def, YOU, zone);
+    for def in others {
+        put(def, PlayerId(1), Zone::BATTLEFIELD);
+    }
+    game.state.update_turn(|t| {
+        t.active = active;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Priority));
+    (game, card)
+}
+
+/// Whether the cast for its disturb cost is offered with priority.
+fn disturb_offered(game: &mut Game, card: ObjectId) -> bool {
+    priority_options(&mut cx(game), YOU).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.index == 1)
+}
+
+/// CR 702.146a: "from your graveyard", and nowhere else; the graveyard offers no other way to cast it.
+#[test]
+fn disturb_casts_from_the_graveyard_alone() {
+    let (mut game, card) = disturb_game(&HAUNTED, Zone::graveyard(YOU), YOU, &[]);
+    let offered: Vec<u8> = priority_options(&mut cx(&mut game), YOU).iter().filter(|o| o.source == Some(card)).map(|o| o.index).collect();
+    assert_eq!(offered, [1]);
+    for zone in [Zone::hand(YOU), Zone::exile(YOU)] {
+        let (mut game, card) = disturb_game(&HAUNTED, zone, YOU, &[]);
+        assert!(!disturb_offered(&mut game, card), "{zone:?}");
+    }
+}
+
+/// CR 712.8c, 601.3: only the back face says when it may be cast: an instant there is cast on another player's turn though the
+/// front face is a creature, a creature or an Aura is not, and the back face's "cast only if" holds.
+#[test]
+fn a_disturb_cast_has_its_back_faces_timing_and_restrictions() {
+    let theirs = PlayerId(1);
+    let (mut game, card) = disturb_game(&QUICK, Zone::graveyard(YOU), theirs, &[]);
+    assert!(disturb_offered(&mut game, card));
+    game.state.update_player(YOU, |p| p.life = 5);
+    assert!(!disturb_offered(&mut game, card), "its restriction does not hold");
+    for def in [&HAUNTED, &SHROUDED] {
+        let (mut game, card) = disturb_game(def, Zone::graveyard(YOU), theirs, &[&FRONT]);
+        assert!(!disturb_offered(&mut game, card), "{} at instant speed", def.name);
+        let (mut game, card) = disturb_game(def, Zone::graveyard(YOU), YOU, &[&FRONT]);
+        assert!(disturb_offered(&mut game, card), "{} at sorcery speed", def.name);
+    }
+}
+
+/// CR 303.4a, 601.2c: an Aura back face targets as it is cast, so with nothing to enchant it is not offered.
+#[test]
+fn a_disturbed_aura_needs_something_to_enchant() {
+    let (mut game, card) = disturb_game(&SHROUDED, Zone::graveyard(YOU), YOU, &[]);
+    assert!(!disturb_offered(&mut game, card));
+}
+
+/// CR 712.6b, 202.3b, 601.3e: a ban on mana value 3 or greater reads the front face's 4, not the back's none.
+#[test]
+fn a_disturb_cast_is_judged_by_its_front_faces_mana_value() {
+    let (mut game, card) = disturb_game(&HAUNTED, Zone::graveyard(YOU), YOU, &[&WARDEN]);
+    assert!(!disturb_offered(&mut game, card));
+}
+
+/// CR 712.6b, 702.146b: on the stack the spell is its back face with the front face's mana value.
+#[test]
+fn a_disturbed_spell_is_its_back_face_on_the_stack() {
+    let (mut game, card) = disturb_game(&HAUNTED, Zone::graveyard(YOU), YOU, &[]);
+    let cx_ = &mut cx(&mut game);
+    let (terms, by) = crate::cast::ways::Way::named(&*cx_, cx_.cards(), YOU, card, 1, None, None).expect("the disturb").made_by(&*cx_, cx_.cards());
+    assert!(crate::cast::cast(cx_, YOU, card, 1, &[], terms, by, false).is_ok(), "nothing is asked");
+    let spell = game.state.stack.last().expect("the spell").object;
+    assert!(game.state.obj(spell).transformed);
+    let q: &dyn Query = &game;
+    assert_eq!((q.chars(spell).name, q.chars(spell).power, q.mana_value(spell)), (HEAVY_BACK.name, Some(6), 4));
 }
