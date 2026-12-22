@@ -1,0 +1,12 @@
+{
+  "name": "Gruul Spellbreaker",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nTrample\nDuring your turn, you and this creature have hexproof.",
+  "keywords": [
+    "Trample",
+    "Riot"
+  ]
+}
