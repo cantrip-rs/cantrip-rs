@@ -1,0 +1,45 @@
+# Two cards of one name spliced onto one spell (CR 702.47b, 702.47d): Kodama's Might ({G}) at Bot1's Ornithopter, one Glacial
+# Ray ({1}{R}) at Bot2 and another ({1}{R}) at Bot2's Ornithopter. Bot1's Ornithopter is 2/4, Bot2 is at 18, not 16, and
+# Bot2's Ornithopter (0/2) dies.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Ornithopter
+Kodama's Might
+Glacial Ray
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Glacial Ray; Glacial Ray)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Hand = Glacial Ray; Glacial Ray; Island

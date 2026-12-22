@@ -1,0 +1,54 @@
+# A copy of a spell has the text spliced onto it, and new targets may be chosen for all of it (CR 707.10, 707.10c, 702.47c-d).
+# Bot1's Kodama's Might is at its Ornithopter, with Glacial Ray spliced onto it at Bot2; Fork's copy is at Bot1's Memnite and at
+# Bot2's Ornithopter. The Memnite is 3/3 and Bot2's Ornithopter dies; Bot1's Ornithopter is 2/4 and Bot2 is at 18.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Ornithopter
+Memnite
+Kodama's Might
+Glacial Ray
+Fork
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2)
+Bot1.Hand.Fork.Cast(Stack.Kodama's Might)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot2.Graveyard = Ornithopter
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Damage = 0
