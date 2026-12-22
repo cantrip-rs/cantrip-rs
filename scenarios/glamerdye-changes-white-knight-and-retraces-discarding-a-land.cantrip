@@ -1,0 +1,55 @@
+# Glamerdye (CR 612.1) changes the text of Bot2's White Knight on turn 3: Black is replaced by Red (the Knight has
+# protection from Red, CR 612.2). Glamerdye goes to the graveyard, and on turn 5 it is retraced (CR 702.81a) with {1}{U}
+# from two Islands and a Mountain from hand discarded as the retrace cost, replacing Red with Blue: the Knight has
+# protection from Blue.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mountain
+Mountain
+Glamerdye
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+White Knight
+Plains x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Glamerdye.Cast(Bot2.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Glamerdye.Cast(Bot2.Battlefield.White Knight)
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+
+[Expect]
+Bot2.Battlefield.White Knight.ProtectionFrom = Blue
+Bot1.Graveyard = Glamerdye; Mountain
