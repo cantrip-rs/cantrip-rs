@@ -1,0 +1,8 @@
+{
+  "name": "Winged Sliver",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Sliver creatures have flying."
+}
