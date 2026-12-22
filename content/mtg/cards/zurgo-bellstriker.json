@@ -1,0 +1,8 @@
+{
+  "name": "Zurgo Bellstriker",
+  "manaCost": "{R}",
+  "type": "Legendary Creature — Orc Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Zurgo can't block creatures with power 2 or greater.\nDash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+}

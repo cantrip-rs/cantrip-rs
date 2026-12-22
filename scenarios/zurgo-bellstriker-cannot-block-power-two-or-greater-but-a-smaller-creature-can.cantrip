@@ -1,0 +1,53 @@
+# Zurgo Bellstriker "can't block creatures with power 2 or greater" (CR 509.1b): Bot2's Mardu Scout (power 3) attacks, Zurgo's block of it
+# is refused, and Bot1's Ornithopter (power 0, the blocker is not restricted) blocks it instead and dies.
+
+[Bot1 Deck]
+Zurgo Bellstriker
+Mox Ruby
+Ornithopter
+Mountain
+Island x3
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Mardu Scout
+Island x4
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zurgo Bellstriker.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mardu Scout.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Mardu Scout)
+! Bot1.Block(Zurgo Bellstriker > Mardu Scout)
+Bot1.Block(Ornithopter > Mardu Scout)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield = Mountain; Mox Ruby; Zurgo Bellstriker

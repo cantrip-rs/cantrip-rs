@@ -1,0 +1,33 @@
+# Zurgo Bellstriker's normal cost {R}, paid exactly by Mox Ruby on turn 3. Mox Ruby is the only source, so dash {1}{R} is not payable
+# and the cast is the normal one. Zurgo has no haste: its attack is refused that turn (CR 302.6), while Memnite, there since turn 1,
+# attacks. It was not dashed, so it is still on the battlefield in the next turn.
+
+[Bot1 Deck]
+Zurgo Bellstriker
+Memnite
+Mox Ruby
+Island x4
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zurgo Bellstriker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zurgo Bellstriker.SummoningSick = true
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Zurgo Bellstriker > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Mox Ruby; Memnite; Zurgo Bellstriker
+Bot1.Hand = Island; Island; Island; Island; Mountain
