@@ -1,0 +1,64 @@
+# Vadrok goes under Memnite, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is Memnite and then
+# the Octopus, but it has Vadrok's abilities each time (CR 702.140e), and "whenever this creature mutates" triggers for each of
+# the two (CR 702.140d). Grizzly Bears, a creature card, may not be chosen. The first time Bot1 casts Black Lotus from its
+# graveyard without paying (CR 118.9), and it enters; the second time Bot1 chooses Buried Alive, whose mana value is 3, and
+# declines to cast it, and it stays in the graveyard. The {W/U} of the mutate cost {1}{W/U}{R}{R} is paid with white mana
+# (CR 107.4e). Flying and first strike come from Vadrok alone.
+
+[Bot1 Deck]
+Memnite
+Vadrok, Apex of Thunder
+Sea-Dasher Octopus
+Swamp
+Dark Ritual
+Buried Alive
+Black Lotus
+Grizzly Bears
+Centaur Courser
+Hill Giant
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Centaur Courser; Grizzly Bears; Hill Giant)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vadrok, Apex of Thunder.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Memnite; Plains; Swamp
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike; Flying; Mutate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot1.Graveyard.Buried Alive)
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard.Count = 6
+Bot1.Mana = {U}
+Bot1.Battlefield = Plains; Sea-Dasher Octopus; Swamp
+Exile.Count = 0

@@ -1,0 +1,51 @@
+# Faithless Looting puts Lightning Bolt and Wrath of God into Bot1's graveyard. As Vadrok goes over Ornithopter Bot1 may not
+# choose Wrath of God (mana value 4); it casts Lightning Bolt without paying its mana cost, and Bot2 goes to 17. The Bolt goes
+# to the graveyard again: nothing exiles it. The {W/U} of the mutate cost {1}{W/U}{R}{R} is paid with blue mana (CR 107.4e).
+
+[Bot1 Deck]
+Ornithopter
+Vadrok, Apex of Thunder
+Mox Ruby
+Faithless Looting
+Black Lotus
+Island
+Island
+Lightning Bolt
+Wrath of God
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt; Wrath of God)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vadrok, Apex of Thunder.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(1)
+! Bot1.Target(Bot1.Graveyard.Wrath of God)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Black Lotus; Faithless Looting; Wrath of God
+Bot1.Battlefield.Vadrok, Apex of Thunder.Power = 3
+Exile.Count = 0
