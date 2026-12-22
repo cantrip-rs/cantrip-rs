@@ -1,0 +1,68 @@
+# Fevered Suspicion (CR 701.13a, 118.9, 608.2g, 702.88a): "Each opponent exiles cards from the top of their library until they exile a
+# nonland card. You may cast any number of spells from among those nonland cards without paying their mana costs. Rebound." Bot1 has
+# eight mana on turn 5 (six Moxes, a Mountain, a Plains) for {6}{B}{R}. Bot2 exiles an Island, then its Elvish
+# Mystic, and stops there: Bot1 casts the Mystic free and it enters under Bot1's control, and the Island stays in exile. On turn 7's
+# rebound Bot2 exiles another Island, then a Lightning Bolt, which Bot1 casts free at Bot2 (17).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Fevered Suspicion
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x9
+Elvish Mystic
+Island x2
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fevered Suspicion.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Elvish Mystic; Island
+Bot1.Choose(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Exile = Fevered Suspicion; Island
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Exile = Island; Island
+? Bot1.Graveyard = Fevered Suspicion
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Graveyard = Fevered Suspicion
+Exile = Island; Island

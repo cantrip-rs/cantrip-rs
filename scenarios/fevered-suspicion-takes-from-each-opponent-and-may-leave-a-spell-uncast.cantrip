@@ -1,0 +1,64 @@
+# Fevered Suspicion in a game of three (CR 701.13a, 608.2g): "Each opponent exiles cards from the top of their library until they exile a
+# nonland card. You may cast any number of spells from among those nonland cards". On turn 7 Bot2 exiles an Island, then an Elvish Mystic;
+# Bot3 exiles an Ornithopter at once. Bot1 casts the Ornithopter free and declines the Mystic, which stays in exile with the Island and
+# with the Suspicion, waiting for its rebound.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Fevered Suspicion
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x9
+Elvish Mystic
+Island x2
+Lightning Bolt
+Island x14
+
+[Bot3 Deck]
+Plains x9
+Ornithopter
+Plains x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fevered Suspicion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Exile = Fevered Suspicion; Elvish Mystic; Island
+Bot1.Battlefield.Ornithopter.Power = 0
