@@ -1,0 +1,57 @@
+# Ribbons (aftermath, {X}{B}{B}, CR 702.127a): on turn 5 Bot1 casts Ribbons from its graveyard with X = 3, paid with Jet and Swamp for the
+# black and Pearl, Ruby and Emerald for the three generic. Each opponent loses 3 life, Bot2 going from 20 to 17, and the split card is
+# exiled afterwards, with colours black and red, both halves together.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Cut // Ribbons
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Cut // Ribbons.Cast(X: 3; Ability: Ribbons)
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cut // Ribbons.Cast(Bot2.Battlefield.Ornithopter; Ability: Cut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Cut // Ribbons.Cast(X: 3; Ability: Ribbons)
+Bot1.Choose(Confirm X)
+? Stack.Ribbons.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Exile.Cut // Ribbons.Colors = Black; Red

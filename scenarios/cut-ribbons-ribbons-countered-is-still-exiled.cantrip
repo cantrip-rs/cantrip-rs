@@ -1,0 +1,66 @@
+# Ribbons (aftermath, CR 702.127a): on turn 5 Bot1 casts Ribbons from its graveyard with X = 3, and Bot2 answers with Counterspell paid
+# from Mox Sapphire and an Island. Ribbons is countered, so Bot2 keeps its 20 life, and the split card is still exiled rather than
+# returned to the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Cut // Ribbons
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Ornithopter
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cut // Ribbons.Cast(Bot2.Battlefield.Ornithopter; Ability: Cut)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Cut // Ribbons.Cast(X: 3; Ability: Ribbons)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Ribbons)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Cut // Ribbons.Colors = Black; Red
+Bot2.Graveyard = Counterspell; Ornithopter
+Bot2.Life = 20
