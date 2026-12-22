@@ -1,0 +1,54 @@
+# Captivating Unicorn: an enchantment an opponent controls does not trigger it. Turns 1 and 3 as in the other Unicorn scenarios put
+# Unicorn on the battlefield under Bot1. Turn 2: Bot2 plays Island and casts Ornithopter. Turn 4: Bot2 plays Island and casts its own
+# Flood; Bot2's Ornithopter stays untapped because the Flood is not an enchantment Bot1 controls.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Captivating Unicorn
+Flood
+Island
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Island
+Ornithopter
+Flood
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Captivating Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Tapped = False
+
+[Expect]
+Bot2.Battlefield.Flood.Types = Enchantment
+Bot2.Battlefield.Ornithopter.Tapped = False
