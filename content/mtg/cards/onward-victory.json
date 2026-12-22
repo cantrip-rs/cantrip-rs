@@ -1,0 +1,19 @@
+{
+  "name": "Onward // Victory",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Onward",
+      "manaCost": "{2}{R}",
+      "type": "Instant",
+      "oracleText": "Target creature gets +X/+0 until end of turn, where X is its power."
+    },
+    {
+      "name": "Victory",
+      "manaCost": "{2}{W}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nTarget creature gains double strike until end of turn.",
+      "aftermath": true
+    }
+  ]
+}
