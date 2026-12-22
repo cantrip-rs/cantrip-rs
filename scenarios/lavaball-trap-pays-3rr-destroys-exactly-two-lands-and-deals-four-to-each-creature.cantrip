@@ -1,0 +1,66 @@
+# Lavaball Trap: "If an opponent had two or more lands enter the battlefield under their control this turn, you may pay
+# {3}{R}{R}". On turn 2 Bot2 plays a Forest and finds another with Rampant Growth. The Trap takes exactly two target lands:
+# one or three are refused, and so is a Mox. Both Forests are destroyed, and 4 damage is dealt to each creature, Bot1's
+# own Ornithopter included: Bot2's Indomitable Ancients (2/10) survive with 4 damage. No player is dealt damage.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Black Lotus
+Ornithopter
+Lavaball Trap
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Rampant Growth
+Black Lotus
+Mox Pearl
+Indomitable Ancients
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Indomitable Ancients.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Forest)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lavaball Trap.Cast(Ability: Pay {3}{R}{R})
+! Bot1.Target(Bot2.Battlefield.Forest#1)
+! Bot1.Target(Bot2.Battlefield.Forest#1; Bot2.Battlefield.Forest#2; Bot1.Battlefield.Mountain)
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Forest#1; Bot2.Battlefield.Forest#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Indomitable Ancients.Damage = 4
+
+[Expect]
+Bot2.Battlefield.Count = 3
+Bot2.Battlefield.Indomitable Ancients.Damage = 4
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Ruby
+Bot1.Life = 20
+Bot2.Life = 20

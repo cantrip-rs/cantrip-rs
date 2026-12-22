@@ -1,0 +1,39 @@
+# Lavaball Trap: "an opponent had two or more lands enter". Here Bot1 itself plays a Forest and finds another with Rampant
+# Growth; Bot2 has none. The {3}{R}{R} way is refused with {R}{R}{R}{R}{R} floating, though two lands are there to target.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Rampant Growth
+Mox Ruby
+Mox Ruby
+Black Lotus
+Lavaball Trap
+Forest x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Lavaball Trap.Cast(Ability: Pay {3}{R}{R})
+? Bot1.Mana = {R}{R}{R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand = Lavaball Trap
