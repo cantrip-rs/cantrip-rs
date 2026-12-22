@@ -1,0 +1,3 @@
+{"name": "Bound // Determined", "oracleText": "", "halves": [
+{"name": "Bound", "manaCost": "{3}{B}{G}", "type": "Instant", "oracleText": "Sacrifice a creature. Return up to X cards from your graveyard to your hand, where X is the number of colors that creature was. Exile this card."},
+{"name": "Determined", "manaCost": "{G}{U}", "type": "Instant", "oracleText": "Other spells you control can't be countered this turn.\nDraw a card."}]}

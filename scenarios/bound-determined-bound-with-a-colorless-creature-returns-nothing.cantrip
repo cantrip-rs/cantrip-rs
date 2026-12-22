@@ -1,0 +1,44 @@
+# Bot1 has Memnite and Bot2 Eager Cadet. Bound isn't cast for {3}{B} and a red mana. The sacrifice isn't optional (the
+# ruling): Memnite goes to the graveyard, and as it was colorless, X is 0 and neither it nor Black Lotus returns. Bound
+# // Determined is exiled all the same.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Bound // Determined
+Mox Emerald
+Island
+Island x14
+
+[Bot2 Deck]
+Plains
+Eager Cadet
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Eager Cadet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bound // Determined.Cast(Ability: Bound; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bound // Determined.Cast(Ability: Bound)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Hand = Island; Island
+Exile = Bound // Determined
+Bot2.Battlefield = Eager Cadet; Plains

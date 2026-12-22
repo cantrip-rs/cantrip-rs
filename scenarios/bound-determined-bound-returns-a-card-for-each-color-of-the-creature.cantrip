@@ -1,0 +1,48 @@
+# Bound is {3}{B}{G}. Bot1 sacrifices Watchwolf, which was green and white, so X is 2: from a graveyard of Lotus Petal,
+# Black Lotus and Watchwolf it returns up to two cards. All three are refused; the Watchwolf just sacrificed is one it
+# may return, as nothing is targeted (the ruling), and Black Lotus is the other. Bound // Determined is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Sol Ring
+Watchwolf
+Bound // Determined
+Lotus Petal
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bound // Determined.Cast(Ability: Bound)
+? Stack.Bound.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Black Lotus; Lotus Petal; Watchwolf)
+Bot1.Choose(Black Lotus; Watchwolf)
+
+[Expect]
+Bot1.Hand = Black Lotus; Watchwolf
+Bot1.Graveyard = Lotus Petal
+Exile = Bound // Determined
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Sol Ring
