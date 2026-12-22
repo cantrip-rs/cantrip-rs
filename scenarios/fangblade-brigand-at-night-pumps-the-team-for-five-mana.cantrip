@@ -1,0 +1,60 @@
+# Fangblade Brigand at night (CR 702.145c, 602.2, 611.2a): two Black Lotus are cast on turn 1 and one is spent with a Mountain on the Brigand.
+# Bot2 casts no spell on turn 2, so turn 3 is night: the Brigand turns over into Fangblade Eviscerator (4/5, Nightbound) and the front is gone.
+# The Eviscerator prints two abilities, {1}{R} and {4}{R}. Its {4}{R} ability (creatures you control get +2/+0) is paid by two Mountains and
+# the second Black Lotus (2 + 3 = 5 mana), so the Eviscerator is 6/5 and deals 6 to Bot2 (20 to 14).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fangblade Brigand
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fangblade Brigand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Fangblade Eviscerator.Power = 4
+? Bot1.Battlefield.Fangblade Eviscerator.Toughness = 5
+? Bot1.Battlefield.Fangblade Eviscerator.Keywords = Nightbound
+? Bot1.Battlefield.Fangblade Eviscerator.Transformed = true
+? Bot1.Battlefield.Fangblade Brigand = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Fangblade Eviscerator.Activate(Ability: {4}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fangblade Eviscerator.Power = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Fangblade Eviscerator > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot2.Life = 14
+Bot1.Battlefield.Fangblade Eviscerator.Power = 6
+Bot1.Battlefield.Fangblade Eviscerator.Toughness = 5
+Bot1.Battlefield.Fangblade Eviscerator.Transformed = true

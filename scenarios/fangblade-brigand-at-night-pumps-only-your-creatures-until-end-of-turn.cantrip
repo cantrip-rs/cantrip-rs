@@ -1,0 +1,85 @@
+# Fangblade Eviscerator, "{4}{R}: Creatures you control get +2/+0 until end of turn." On turn 5 four mana is refused and five pays it exactly:
+# Bot1's Memnite is 3/1 and the Eviscerator 6/5, while Bot2's Grizzly Bears stays 2/2, and on turn 6 the bonus is gone (CR 514.2). On turn 7
+# "{1}{R}" gives first strike: the Bears block and die without dealing damage (CR 702.7b), and on turn 8 that is gone too.
+
+[Bot1 Deck]
+Black Lotus
+Fangblade Brigand
+Memnite
+Sol Ring
+Mountain x24
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fangblade Brigand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Fangblade Eviscerator.Activate(Ability: {4}{R}, Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Fangblade Eviscerator.Activate(Ability: {4}{R})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Fangblade Eviscerator.Power = 6
+? Bot1.Battlefield.Fangblade Eviscerator.Toughness = 5
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Fangblade Eviscerator.Power = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Fangblade Eviscerator.Activate(Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fangblade Eviscerator.Keywords = FirstStrike; Nightbound
+? Bot1.Battlefield.Fangblade Eviscerator.Toughness = 5
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Fangblade Eviscerator > Bot2)
+Bot2.Block(Grizzly Bears > Fangblade Eviscerator)
+[T7 Bot1.Main2]
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Fangblade Eviscerator.Damage = 0
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+DayNight = Night
+Bot1.Battlefield.Fangblade Eviscerator.Power = 4
+Bot1.Battlefield.Fangblade Eviscerator.Keywords = Nightbound
