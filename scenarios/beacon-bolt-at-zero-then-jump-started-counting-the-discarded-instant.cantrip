@@ -1,0 +1,70 @@
+# With no instant or sorcery card in Bot1's exile or graveyard Beacon Bolt deals no damage to Bot1's own Ornithopter.
+# Jump-started two turns later with Lightning Bolt discarded, it counts that card, and nothing else: it is itself on the
+# stack, and the three such cards Tormod's Crypt exiled from Bot2's graveyard are cards Bot2 owns. Wall of Stone is dealt 1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Beacon Bolt
+Ornithopter
+Tormod's Crypt
+Lightning Bolt
+Forest
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Wall of Stone
+Faithless Looting
+Lightning Bolt
+Lightning Bolt
+Phyrexian Walker
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Beacon Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Damage = 0
+? Bot1.Graveyard = Beacon Bolt
+Bot1.Hand.Tormod's Crypt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Lightning Bolt; Lightning Bolt)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Beacon Bolt.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 1
+Bot1.Graveyard = Lightning Bolt; Tormod's Crypt
+Exile.Count = 5

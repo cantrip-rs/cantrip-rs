@@ -1,0 +1,53 @@
+# Necropotence exiles Lightning Bolt from the top of Bot1's library face down. A face-down card has no characteristics (CR
+# 406.3a), so Beacon Bolt counts only the Dark Ritual in the graveyard: 1 damage to Phyrexian Walker (0/3).
+
+[Bot1 Deck]
+Swamp
+Dark Ritual
+Necropotence
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Beacon Bolt
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Necropotence.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Necropotence.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = (face down)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Beacon Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+? Exile = (face down)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt

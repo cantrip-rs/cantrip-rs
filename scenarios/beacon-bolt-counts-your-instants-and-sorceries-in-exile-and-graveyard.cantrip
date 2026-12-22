@@ -1,0 +1,77 @@
+# Beacon Bolt counts the instant and sorcery cards its controller owns in exile and in their graveyard. Radical Idea escapes
+# with Underworld Breach: Bot1's exile holds Faithless Looting and Lightning Bolt (2) and a Black Lotus, its graveyard
+# Radical Idea (1) and the sacrificed Breach. Bot2's graveyard holds Looting and two Bolts, which don't count, nor does
+# Beacon Bolt, still on the stack: 3 damage to Wall of Stone (0/8). A noncreature artifact is no target.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Underworld Breach
+Faithless Looting
+Radical Idea
+Lightning Bolt
+Beacon Bolt
+Plains
+Forest
+Island x9
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Wall of Stone
+Faithless Looting
+Lightning Bolt
+Lightning Bolt
+Phyrexian Walker
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Radical Idea; Lightning Bolt)
+Bot1.Hand.Underworld Breach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Radical Idea.Cast(Ability: Escape)
+Bot1.Choose(Black Lotus; Faithless Looting; Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Exile = Black Lotus; Faithless Looting; Lightning Bolt
+? Bot1.Graveyard = Underworld Breach; Radical Idea
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Lightning Bolt; Lightning Bolt)
+? Bot2.Graveyard.Count = 4
+[T3 Bot1.Main1]
+! Bot1.Hand.Beacon Bolt.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beacon Bolt.Cast(Bot2.Battlefield.Wall of Stone)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 3
+Bot1.Graveyard = Beacon Bolt; Underworld Breach; Radical Idea
