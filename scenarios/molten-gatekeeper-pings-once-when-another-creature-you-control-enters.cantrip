@@ -1,0 +1,43 @@
+# Molten Gatekeeper's enter trigger (CR 603.1): "whenever another creature you control enters, this creature deals 1 damage to
+# each opponent". On turn 1 Mox Ruby, Mox Emerald and the Mountain pay {2}{R} for the Gatekeeper. On turn 3 Mox Pearl (an artifact
+# that is not a creature) enters and does not ping (Bot2 20); Fyndhorn Elves (a creature) enters and pings once (19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mountain
+Molten Gatekeeper
+Fyndhorn Elves
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Gatekeeper.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+? Bot2.Life = 20
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Stack.Count = 0
+Bot1.Battlefield = Fyndhorn Elves; Molten Gatekeeper; Mountain; Mox Emerald; Mox Pearl; Mox Ruby

@@ -1,0 +1,35 @@
+# Molten Gatekeeper's unearth {R} (CR 702.84a): on turn 1 Mox Ruby is tapped for the Looting, and Mox Emerald's {G} and
+# Mox Pearl's {W} are the only mana: two mana, but neither red. The cost's red pip is pinned, so the unearth is refused
+# (`Mana: short`: it is payable with a red source added), and the pool still holds {W}{G} afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Molten Gatekeeper
+Mox Emerald
+Mox Pearl
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Molten Gatekeeper; Island)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{G}
+! Bot1.Graveyard.Molten Gatekeeper.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {W}{G}
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Island; Molten Gatekeeper
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Ruby

@@ -1,0 +1,48 @@
+# Molten Gatekeeper: "whenever another creature you control enters". The Gatekeeper entering on turn 1 does not trigger itself
+# ("another"), nor does Bot2's Memnite entering on turn 2 ("you control"): Bot2 stays at 20. Bot1's Memnite entering on turn 3
+# does (19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Molten Gatekeeper
+Memnite
+Island x19
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Molten Gatekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot2.Life = 20
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Molten Gatekeeper
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
