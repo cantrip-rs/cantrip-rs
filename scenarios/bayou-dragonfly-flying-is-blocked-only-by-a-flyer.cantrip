@@ -1,0 +1,51 @@
+# Flying (CR 702.9b): Bayou Dragonfly can be blocked only by a creature with flying or reach. Bot2's Memnite (no flying) is
+# refused as its blocker, and its Ornithopter (flying) blocks it. Bot2 has no Swamp, so swampwalk does not apply here.
+
+[Bot1 Deck]
+Bayou Dragonfly
+Forest x14
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Bayou Dragonfly.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bayou Dragonfly > Bot2)
+! Bot2.Block(Memnite > Bayou Dragonfly)
+Bot2.Block(Ornithopter > Bayou Dragonfly)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Bayou Dragonfly.Keywords = Flying; Swampwalk
