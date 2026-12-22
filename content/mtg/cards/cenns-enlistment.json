@@ -1,0 +1,6 @@
+{
+  "name": "Cenn's Enlistment",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create two 1/1 white Kithkin Soldier creature tokens.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)"
+}
