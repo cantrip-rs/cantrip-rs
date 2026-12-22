@@ -1,0 +1,33 @@
+# Pitfall Trap: "If exactly one creature is attacking, you may pay {W} rather than pay this spell's mana cost." Bot2 attacks
+# with a Memnite alone and keeps a Phyrexian Walker home, so Mox Pearl pays {W}. The Walker is not attacking and is refused
+# as the target; the Memnite is destroyed before it deals damage.
+
+[Bot1 Deck]
+Mox Pearl
+Pitfall Trap
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Pitfall Trap.Cast(Bot2.Battlefield.Phyrexian Walker; Ability: Pay {W})
+Bot1.Hand.Pitfall Trap.Cast(Bot2.Battlefield.Memnite; Ability: Pay {W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Life = 20

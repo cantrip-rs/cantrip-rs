@@ -1,0 +1,41 @@
+# Pitfall Trap: with two attacking creatures "exactly one creature is attacking" is false, so the {W} alternative is refused and
+# only the {2}{W} mana cost remains. Bot1 has three Mox Pearls: one activation is refused as the {W} cast; then with all three
+# the full cost is paid and destroys Memnite#1. Memnite#2 is unblocked, so Bot1 takes 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Pitfall Trap
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1; Memnite#2)
+Bot1.Battlefield.Mox Pearl#1.Activate
+! Bot1.Hand.Pitfall Trap.Cast(Bot2.Battlefield.Memnite#1; Ability: Pay {W})
+? Bot1.Mana = {W}
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Pitfall Trap.Cast(Bot2.Battlefield.Memnite#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 3
+Bot1.Life = 19
