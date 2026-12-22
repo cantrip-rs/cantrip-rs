@@ -1,0 +1,74 @@
+# Revenge, {4}{W}{B}: "Double your life total. Target opponent loses half their life, rounded up." (CR 701.10d, 107.1a, 119.3). Turn 1
+# Lightning Bolt to Bot2's face leaves Bot2 at 17. Turn 9, five lands cannot pay six mana (refused). Turn 11, six lands with one Plains
+# (W) and one Swamp (B) pay the cost: Bot1 goes 20 -> 40, and Bot2 loses 9 (17 halved, rounded up) and goes 17 -> 8.
+
+[Bot1 Deck]
+Lightning Bolt
+Mountain
+Swamp
+Plains
+Island
+Island
+Revival // Revenge
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Revival // Revenge.Cast(Bot2; Ability: Revenge; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Revival // Revenge.Cast(Bot2; Ability: Revenge)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot1.Life = 40
+Bot2.Life = 8
