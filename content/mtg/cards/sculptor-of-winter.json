@@ -1,0 +1,8 @@
+{
+  "name": "Sculptor of Winter",
+  "manaCost": "{1}{G}",
+  "type": "Snow Creature — Elf Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Untap target snow land."
+}
