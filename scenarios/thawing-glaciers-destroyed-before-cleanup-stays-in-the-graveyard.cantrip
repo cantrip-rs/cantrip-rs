@@ -1,0 +1,32 @@
+# Thawing Glaciers: the delayed trigger returns the land it was on the battlefield. Bot2's Strip Mine destroys it after its ability has
+# resolved, so at the cleanup step it is a new object in the graveyard (CR 400.7) and stays there.
+
+[Bot1 Deck]
+Thawing Glaciers
+Mox Pearl
+Mountain x5
+Forest x6
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Thawing Glaciers.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Thawing Glaciers.Activate
+Bot1.Search(Forest)
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Thawing Glaciers)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Thawing Glaciers
+Bot1.Battlefield = Forest; Mox Pearl
+Bot1.Hand.Count = 6

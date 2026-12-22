@@ -1,0 +1,32 @@
+# Thawing Glaciers: with no basic land in the library the search finds nothing and the library is still shuffled. The Glaciers returns to hand
+# at turn 3's cleanup and is replayed on turn 5, tapped. Tundra is in the library and is refused: it is nonbasic.
+
+[Bot1 Deck]
+Thawing Glaciers
+Plains
+Mountain x2
+Swamp x2
+Lightning Bolt x3
+Tundra
+Lightning Bolt x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thawing Glaciers.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Thawing Glaciers.Activate
+! Bot1.Search(Tundra)
+Bot1.Search()
+[T5 Bot1.Main1]
+Bot1.Hand.Thawing Glaciers.Play
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Thawing Glaciers.Tapped = true
+Bot1.Shuffles = 1

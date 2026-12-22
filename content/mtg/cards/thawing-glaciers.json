@@ -1,0 +1,5 @@
+{
+  "name": "Thawing Glaciers",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{1}, {T}: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. Return this land to its owner's hand at the beginning of the next cleanup step."
+}
