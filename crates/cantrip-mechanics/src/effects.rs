@@ -1175,6 +1175,16 @@ pub fn first_target_cant_attack_or_block_this_turn(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Flip a coin. If you lose the flip, sacrifice this [permanent]" (CR 705.1, 701.21a). Planar Chaos and Volatile Rig print it.
+pub fn flip_or_sacrifice_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let won = g.flip_coin(item.controller);
+    g.end_sentence();
+    if !won {
+        g.sacrifice(item.controller, &[item.object]);
+    }
+    Ok(())
+}
+
 /// "Flip a coin. If you lose the flip, return this creature to its owner's hand" (CR 705.1, 400.3): the ability's controller
 /// makes the flip, and a lost flip returns the source. Scoria Wurm (upkeep trigger) and Wild Wurm (enters trigger) print it.
 pub fn flip_or_return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -1183,6 +1193,16 @@ pub fn flip_or_return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result
     }
     g.end_sentence();
     return_this_to_hand(g, item)
+}
+
+/// "Flip a coin until you lose a flip" (CR 705.2): the number of flips the player won before the one they lost. Crazed Firecat and
+/// Mirror March print it.
+pub fn flip_until_you_lose(g: &mut dyn Game, player: PlayerId) -> u32 {
+    let mut won = 0;
+    while g.flip_coin(player) {
+        won += 1;
+    }
+    won
 }
 
 /// "Draw N cards" (CR 121.1). Chromatic Star and Mind Stone print "draw a card"; Coveted Jewel and Bankrupt in Blood draw

@@ -618,6 +618,19 @@ pub fn double_that_damage(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     }
 }
 
+/// "The next time [this creature] would deal combat damage this turn" (CR 510.2, 614.1a): a lasting replacement effect made about
+/// that creature applies to the combat damage it deals, whomever it is dealt to; the card makes it `.once()`. Goblin Psychopath
+/// and Impulsive Maneuvers print it.
+pub fn combat_damage_dealt_by_it(_: &dyn Query, _: &Asker, creature: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if d.combat && d.source == creature)
+}
+
+/// [`double_that_damage`] for a lasting replacement effect a spell or ability made. Desperate Gambit and Impulsive Maneuvers print
+/// "it deals double that damage instead".
+pub fn it_deals_double_that_damage(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    double_that_damage(q, asker, proposal);
+}
+
 /// "If [this card] would be put into a graveyard from anywhere, reveal [it] and shuffle it into its owner's library instead"
 /// (CR 614.1a, 701.20a, 701.24a): whether this move is that. An ability that says where it functions functions there
 /// (CR 113.6b), so the replacement is `own_everywhere`: from a hand, a library, the stack and the battlefield alike, and only
