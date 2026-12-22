@@ -1,0 +1,49 @@
+# Infuse with the Elements, converge, copied: no mana was spent to cast the copy Fork makes (CR 707.10), so its X is 0: Phyrexian Walker
+# gets no counter, and still gains trample. The Infuse itself, paid with green and red, puts two counters on Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Ornithopter
+Phyrexian Walker
+Infuse with the Elements
+Fork
+Mox Ruby
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Infuse with the Elements.Cast(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fork.Cast(Stack.Infuse with the Elements)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Trample
+? Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Phyrexian Walker.Power = 0
