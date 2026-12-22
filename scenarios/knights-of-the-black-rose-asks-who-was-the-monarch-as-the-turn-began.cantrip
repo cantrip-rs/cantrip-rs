@@ -1,0 +1,61 @@
+# On turn 3 Bot1 becomes the monarch and Bot2 takes it over in the same turn: nobody was the monarch as that turn began,
+# so nothing triggers (CR 603.4). On turn 5 the Knights win it back in combat, which is no opponent becoming the
+# monarch. Bot1 is the monarch as turn 6 begins, so Memnite's combat damage costs Bot2 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Knights of the Black Rose
+Plains x3
+Plains x30
+
+[Bot2 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Memnite
+Island x3
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knights of the Black Rose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+? Stack.Count = 0
+? Bot2.Life = 20
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Knights of the Black Rose)
+[T5 Bot1.Main2]
+? Monarch = Bot1
+? Bot1.Life = 20
+? Bot2.Life = 16
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T6 Bot2.Main2]
+? Monarch = Bot2
+? Bot1.Life = 21
+? Bot2.Life = 14
+[T7 Bot1.Main1]

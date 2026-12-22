@@ -1,0 +1,8 @@
+{
+  "name": "Knights of the Black Rose",
+  "manaCost": "{3}{W}{B}",
+  "type": "Creature — Human Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you become the monarch.\nWhenever an opponent becomes the monarch, if you were the monarch as the turn began, that player loses 2 life and you gain 2 life."
+}
