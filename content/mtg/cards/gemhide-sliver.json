@@ -1,0 +1,8 @@
+{
+  "name": "Gemhide Sliver",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Slivers have \"{T}: Add one mana of any color.\""
+}

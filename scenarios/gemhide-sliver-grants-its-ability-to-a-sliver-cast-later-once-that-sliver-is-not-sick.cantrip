@@ -1,0 +1,37 @@
+# Gemhide Sliver's "All Slivers" reaches a Sliver cast later (CR 613.1f): Metallic Sliver, cast on turn 3 with Gemhide's blue mana and two
+# Forests, is summoning sick on turn 3 (CR 302.6) and taps for blue on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Gemhide Sliver
+Metallic Sliver
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemhide Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gemhide Sliver.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Metallic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Metallic Sliver.Activate(Color: Blue)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Metallic Sliver.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Metallic Sliver.Tapped = true
+Bot1.Battlefield.Gemhide Sliver.Tapped = false
