@@ -1,0 +1,37 @@
+# Partner with Owen Grady, Raptor Trainer (CR 702.124j): the reminder text calls the card "Owen"; the card with the whole
+# name is found. Bot1 targets itself and cannot take the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Blue, Loyal Raptor
+Island x4
+Memnite
+Owen Grady, Raptor Trainer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blue, Loyal Raptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Owen Grady, Raptor Trainer)
+? Bot1.Revealed = Owen Grady, Raptor Trainer
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Owen Grady, Raptor Trainer
+Bot1.Shuffles = 1
+Bot1.Battlefield.Blue, Loyal Raptor.Power = 5
+Bot1.Battlefield.Blue, Loyal Raptor.Toughness = 4

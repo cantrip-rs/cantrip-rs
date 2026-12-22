@@ -1,0 +1,108 @@
+# "For each kind of counter on Blue, Loyal Raptor, each other Dinosaur you control enters with a counter of that kind on it"
+# (CR 614.1c). Luminarch Aspirant puts a +1/+1 counter on Blue on turns 3, 5 and 7 and Owen Grady a trample counter on turn
+# 7. Turn 1: a Raptor Companion that enters before Blue has a counter gets none. Turn 7, after combat: a Raptor Companion
+# enters with one +1/+1 counter, not three, and one trample counter. Turn 9: Memnite, no Dinosaur, enters with none. Turn
+# 10: Bot2's Raptor Companion with none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Blue, Loyal Raptor
+Mox Pearl
+Mox Ruby
+Raptor Companion
+Luminarch Aspirant
+Black Lotus
+Owen Grady, Raptor Trainer
+Raptor Companion
+Memnite
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Raptor Companion
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blue, Loyal Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raptor Companion.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Luminarch Aspirant.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Blue, Loyal Raptor)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Blue, Loyal Raptor.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Owen Grady, Raptor Trainer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Target(Blue, Loyal Raptor)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Owen Grady, Raptor Trainer.Activate(Blue, Loyal Raptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Trample)
+? Bot1.Battlefield.Blue, Loyal Raptor.Counters.PlusOnePlusOne = 2
+[T7 Bot1.BeginCombat]
+Bot1.Target(Blue, Loyal Raptor)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Blue, Loyal Raptor.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Raptor Companion.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Raptor Companion#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Raptor Companion#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Raptor Companion#2.Counters.Trample = 1
+Bot1.Battlefield.Raptor Companion#2.Keywords = Trample
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Raptor Companion.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Raptor Companion.Keywords = (absent)
