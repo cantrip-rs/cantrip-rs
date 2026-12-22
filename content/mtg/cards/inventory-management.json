@@ -1,0 +1,6 @@
+{
+  "name": "Inventory Management",
+  "manaCost": "{R}{W}",
+  "type": "Instant",
+  "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nFor each Aura and Equipment you control, you may attach it to a creature you control."
+}

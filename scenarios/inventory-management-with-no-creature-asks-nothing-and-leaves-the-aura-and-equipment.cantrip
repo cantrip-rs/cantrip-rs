@@ -1,0 +1,80 @@
+# Inventory Management with no creature of its controller's on the battlefield: nothing is asked (no creature you control is a host, CR 701.3a),
+# though Wild Growth on one of Bot1's Forests could enchant the other. Colossus Hammer stays unattached, Wild Growth on its Forest and Pacifism
+# on Bot2's Llanowar Elves. Bot2's Lightning Bolt at Bot1, with a Mox Ruby untapped, is refused for split second (CR 702.61a) while
+# Inventory Management is on the stack.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Forest
+Forest
+Mox Ruby
+Wild Growth
+Pacifism
+Inventory Management
+Colossus Hammer
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Mox Ruby
+Llanowar Elves
+Lightning Bolt
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Pacifism.AttachedTo = Llanowar Elves
+Bot1.Hand.Colossus Hammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Inventory Management.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Colossus Hammer.AttachedTo = (absent)
+? Bot1.Battlefield.Wild Growth.AttachedTo = Forest
+? Bot1.Battlefield.Pacifism.AttachedTo = Llanowar Elves
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Pacifism.AttachedTo = Llanowar Elves
