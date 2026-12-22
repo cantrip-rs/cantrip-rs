@@ -1,0 +1,45 @@
+# Ancient Lumberknot ({2}{B}{G}, 1/4): each creature you control with toughness greater than its power assigns combat damage equal
+# to its toughness (CR 510.1a). On turn 3 the Lumberknot deals 4 and Bot1's Ornithopter (0/2) 2, while its Savannah Lions (2/1) deal
+# their power, 2: 8 in all. On turn 4 Bot2's Ornithopter also has the greater toughness, but it is not Bot1's creature: 0 to Bot1.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Emerald
+Ancient Lumberknot
+Ornithopter
+Savannah Lions
+Plains x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ancient Lumberknot.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ancient Lumberknot > Bot2; Ornithopter > Bot2; Savannah Lions > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield.Ancient Lumberknot.Power = 1
+Bot1.Battlefield.Ancient Lumberknot.Toughness = 4
