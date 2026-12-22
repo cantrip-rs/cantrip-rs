@@ -1,0 +1,45 @@
+# Skarrgan Hellkite's ability with one target (CR 601.2c, "one or two targets"): the whole 2 damage divided goes to Bot2 (20 to 18),
+# and the riot counter stays on the 5/5 Hellkite.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Skarrgan Hellkite
+Mountain
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skarrgan Hellkite.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Skarrgan Hellkite.Activate
+Bot1.Divide(Bot2: 2)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Skarrgan Hellkite.Power = 5
