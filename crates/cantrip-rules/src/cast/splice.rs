@@ -12,14 +12,13 @@ use crate::Cx;
 /// (CR 702.47b), and whose splice cost could be paid (CR 118.3) besides `others`, the costs of the cast announced so far. Each
 /// cost is judged alone: a choice of cards whose costs can't be paid together is taken back as they are paid (CR 601.2h).
 pub(super) fn onto(cx: &Cx, player: PlayerId, spell: ObjectId, others: &[(CostOrigin, Cost)]) -> Vec<ObjectId> {
-    if !cx.chars(spell).has_subtype(Subtype::Arcane) {
-        return Vec::new();
-    }
     let asker = Asker::spell(spell, player);
+    let chars = cx.chars(spell);
     let mut could: Vec<(ObjectId, Cost)> = Vec::new();
     for &card in cx.s().zone(Zone::hand(player)) {
         let def = cx.card(cx.s().obj(card).card);
         if let Some(splice) = &def.splice
+            && splice.onto.met_by(chars.types, &chars.subtypes)
             && slots_satisfiable(cx, &asker, def.spell_targets())
         {
             could.push((card, splice.cost));

@@ -47,6 +47,18 @@ static QUARRY: CardDef = CardDef { name: "Splice Test Quarry", spell: spell(&[],
 /// "You gain 10 life. Splice onto Arcane—Exile two cards from your graveyard."
 static GRAVE: CardDef = CardDef { name: "Splice Test Grave", spell: spell(&[], effects::gain_life_amount::<10>), splice: Some(Splice::onto_arcane(exile_from_graveyard(2))), ..ARCANE };
 
+/// An instant that isn't Arcane.
+const PLAIN: CardDef = CardDef { subtypes: SubtypeSet::NONE, ..ARCANE };
+
+/// "You gain 1 life. Splice onto instant or sorcery {1}"
+static ECHO: CardDef = CardDef { name: "Splice Test Echo", spell: spell(&[], effects::gain_life_amount::<1>), splice: Some(Splice::onto_instant_or_sorcery(cost("{1}"))), ..PLAIN };
+
+/// "This spell deals 1 damage to target player."
+const SPARK_ALONE: CardDef = CardDef { spell: spell(&[target(player)], effects::damage_first_target::<1>), ..PLAIN };
+static INSTANT: CardDef = CardDef { name: "Splice Test Instant", ..SPARK_ALONE };
+static SORCERY: CardDef = CardDef { name: "Splice Test Sorcery", types: TypeSet::of(&[CardType::Sorcery]), ..SPARK_ALONE };
+static BEAR: CardDef = CardDef { name: "Splice Test Bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..PLAIN };
+
 static CHOICES: ModalDef = modes(&[
     mode(effects::damage_first_target::<1>, "This spell deals 1 damage to target player.").targets(&[target(player)]),
     mode(effects::damage_first_target::<4>, "This spell deals 4 damage to target player.").targets(&[target(player)]),
@@ -81,7 +93,7 @@ static WATCHER: CardDef = CardDef {
 
 /// Your main phase with priority and six mana in your pool.
 fn game() -> Game {
-    let defs: Vec<&'static CardDef> = vec![&LAND, &SPARK, &RAY, &HUNT, &CHOICE, &LEFT, &RIGHT, &FUSED, &WATCHER, &QUARRY, &GRAVE];
+    let defs: Vec<&'static CardDef> = vec![&LAND, &SPARK, &RAY, &HUNT, &CHOICE, &LEFT, &RIGHT, &FUSED, &WATCHER, &QUARRY, &GRAVE, &ECHO, &INSTANT, &SORCERY, &BEAR];
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new(defs)));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -283,5 +295,26 @@ fn two_splice_costs_never_take_the_same_permanent() {
         assert_eq!(life(&g), if paid { (22, 19) } else { (20, 20) }, "{lands} lands");
         assert_eq!(g.state.zone(Zone::hand(YOU)).contains(&spark), !paid, "{lands} lands: taken back where it can't be paid");
         assert_eq!(g.state.battlefield().len(), if paid { 0 } else { 3 });
+    }
+}
+
+/// CR 702.47a: a card is spliced only onto a spell of the quality it names: onto instant or sorcery, any instant or sorcery
+/// spell, Arcane or not; onto Arcane, only an Arcane one; neither onto a creature spell.
+#[test]
+fn a_card_is_offered_for_the_spells_its_splice_names() {
+    for (host, targets, offered) in [(&SPARK, vec![THEM], "both"), (&INSTANT, vec![THEM], "echo"), (&SORCERY, vec![THEM], "echo"), (&BEAR, vec![], "none")] {
+        let mut g = game();
+        let spell = put(&mut g, host, Zone::hand(YOU));
+        let ray = put(&mut g, &RAY, Zone::hand(YOU));
+        let echo = put(&mut g, &ECHO, Zone::hand(YOU));
+        let expected = match offered {
+            "both" => Some(vec![ray, echo]),
+            "echo" => Some(vec![echo]),
+            _ => None,
+        };
+        let splice = if expected.is_some() { vec![echo] } else { Vec::new() };
+        assert_eq!(cast_and_resolve(&mut g, spell, &Answers { splice, targets, ..Answers::default() }), expected, "{}", host.name);
+        assert_eq!(life(&g), if expected.is_some() { (21, 19) } else { (20, 20) }, "{}", host.name);
+        assert!(g.state.zone(Zone::hand(YOU)).contains(&echo), "a spliced card stays in the hand");
     }
 }
