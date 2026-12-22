@@ -1,0 +1,54 @@
+# Brush with Death costs {2}{B}; buyback needs seven mana, and two Swamps plus four Moxen give six (Mox Emerald is left in hand).
+# The kicked cast is refused (Mana: short) and cast plainly: Bot2 loses 2 to 18 and Bot1 gains 2 to 22. The card goes to the
+# graveyard, not to hand, since buyback was not paid.
+
+[Bot1 Deck]
+Brush with Death
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brush with Death.Cast(Bot2; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Brush with Death.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Hand = Mox Emerald
+Bot1.Graveyard = Brush with Death
