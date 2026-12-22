@@ -1,0 +1,70 @@
+# Golgari Thug's dies trigger (CR 603.2, CR 603.6c) may target any creature card in Bot1's graveyard, the Thug included.
+# Bot1 chooses Grizzly Bears, killed on turn 4 by Bot2's Lightning Bolt. Bolting the Thug on turn 6 puts the trigger on the
+# stack with Bears as its target, and the Bears go on top of the library (library 19). Bot1 declines the dredge 4 offered at
+# the turn 7 draw (Thug is in the graveyard), so the draw takes the Bears: library 18, Bears recast and 2/2.
+
+[Bot1 Deck]
+Forest
+Swamp
+Grizzly Bears
+Golgari Thug
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt x2
+Island x22
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Golgari Thug.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Golgari Thug)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Decline
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Golgari Thug
+Bot1.Library.Count = 18
