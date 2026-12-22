@@ -1,0 +1,44 @@
+# Journey to Oblivion with no creature of ours on the battlefield: nothing comes off its {4}{W}, so it costs five. Four mana is short, so
+# the payment can't be finished (CR 601.2g-h) and the cast is refused. Nothing is exiled.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Journey to Oblivion
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Triton Shorethief
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Journey to Oblivion.Cast(Mana: short)
+
+[Expect]
+Bot2.Battlefield.Triton Shorethief.Toughness = 2
