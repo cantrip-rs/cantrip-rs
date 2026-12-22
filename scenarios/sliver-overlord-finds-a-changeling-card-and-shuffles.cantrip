@@ -1,0 +1,49 @@
+# Sliver Overlord: "{3}: Search your library for a Sliver card, reveal that card, put it into your hand, then shuffle." Avian Changeling is a card of
+# every creature type in the library too (CR 702.73a), so it is a Sliver card and is found, revealed and put into Bot1's hand; the
+# Memnite beside it is not. The library is shuffled once.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sliver Overlord
+Black Lotus
+Island
+Island
+Avian Changeling
+Memnite
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Sliver Overlord.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sliver Overlord.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+Bot1.Search(Avian Changeling)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Avian Changeling; Island; Island
+Bot1.Revealed = Avian Changeling
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1

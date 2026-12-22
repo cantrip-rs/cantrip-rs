@@ -1,0 +1,69 @@
+# Both of Sliver Overlord's abilities read "Sliver" from its text (CR 612.1): after Artificial Evolution changes Sliver to Elf in it, the search refuses
+# Metallic Sliver and finds Elvish Mystic, and the control ability refuses Bot2's Lancer Sliver and takes Bot2's Llanowar Elves.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sliver Overlord
+Artificial Evolution
+Black Lotus
+Black Lotus
+Metallic Sliver
+Elvish Mystic
+Island x3
+
+[Bot2 Deck]
+Lancer Sliver
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Lancer Sliver)
+Bot1.Hand.Sliver Overlord.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sliver Overlord; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Elf)
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sliver Overlord.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Metallic Sliver)
+Bot1.Search(Elvish Mystic)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Sliver Overlord.Activate(Bot2.Battlefield.Lancer Sliver; Ability: #2)
+Bot1.Battlefield.Sliver Overlord.Activate(Bot2.Battlefield.Llanowar Elves; Ability: #2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Revealed = Elvish Mystic
+Bot1.Battlefield = Llanowar Elves; Omniscience; Sliver Overlord
+Bot2.Battlefield = Forest; Lancer Sliver
