@@ -1,0 +1,55 @@
+# Frodo's ability draws only "if Frodo is your Ring-bearer". The second time the Ring tempts Bot1, on turn 5, it chooses
+# Memnite: no card is drawn, though the Ring has tempted it twice.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Frodo, Adventurous Hobbit
+Healing Salve
+Healing Salve
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frodo, Adventurous Hobbit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Frodo, Adventurous Hobbit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frodo, Adventurous Hobbit)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Frodo, Adventurous Hobbit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.RingTempted = 2
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Library.Count = 12

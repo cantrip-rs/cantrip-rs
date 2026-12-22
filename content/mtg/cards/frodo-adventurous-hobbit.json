@@ -1,0 +1,11 @@
+{
+  "name": "Frodo, Adventurous Hobbit",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Halfling Scout",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Partner with Sam, Loyal Attendant\nVigilance\nWhenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you. Then if Frodo is your Ring-bearer and the Ring has tempted you two or more times this game, draw a card.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

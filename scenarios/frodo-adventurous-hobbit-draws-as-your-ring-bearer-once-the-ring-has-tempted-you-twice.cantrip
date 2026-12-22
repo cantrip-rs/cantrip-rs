@@ -1,0 +1,69 @@
+# "Whenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you. Then if Frodo is your Ring-bearer
+# and the Ring has tempted you two or more times this game, draw a card." Turn 3: no life gained, no trigger. Turn 5:
+# Healing Salve gains 3 life; Frodo becomes the Ring-bearer but it is the first temptation: no card. Turn 7: the second
+# temptation, Frodo again: Bot1 draws one card. He stays untapped as he attacks (vigilance).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Frodo, Adventurous Hobbit
+Healing Salve
+Healing Salve
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frodo, Adventurous Hobbit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Frodo, Adventurous Hobbit > Bot2)
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.RingTempted = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Frodo, Adventurous Hobbit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frodo, Adventurous Hobbit)
+[T5 Bot1.Main2]
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Frodo, Adventurous Hobbit.RingBearer = true
+? Bot1.Battlefield.Frodo, Adventurous Hobbit.Tapped = false
+? Bot1.Library.Count = 12
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Frodo, Adventurous Hobbit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Frodo, Adventurous Hobbit)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.RingTempted = 2
+Bot1.Library.Count = 10
+Bot1.Life = 26
+Bot2.Life = 17

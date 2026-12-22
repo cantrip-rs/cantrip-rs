@@ -1,0 +1,36 @@
+# Partner with Sam, Loyal Attendant (CR 702.124j), printed without reminder text, is the same trigger: Bot1 targets Bot2,
+# who takes Sam out of its own library and cannot take the Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Frodo, Adventurous Hobbit
+Island x17
+
+[Bot2 Deck]
+Island x7
+Memnite
+Sam, Loyal Attendant
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frodo, Adventurous Hobbit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Memnite)
+Bot2.Search(Sam, Loyal Attendant)
+? Bot2.Revealed = Sam, Loyal Attendant
+
+[Expect]
+Bot2.Hand.Sam, Loyal Attendant.Power = 2
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
