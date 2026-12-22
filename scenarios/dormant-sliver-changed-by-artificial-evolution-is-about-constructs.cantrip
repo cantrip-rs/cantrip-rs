@@ -1,0 +1,54 @@
+# Artificial Evolution changes Dormant Sliver's word Sliver to Construct in both lines (CR 612.2): Memnite, a Construct, has
+# defender and draws a card as it enters; Metallic Sliver does neither.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dormant Sliver
+Artificial Evolution
+Memnite
+Metallic Sliver
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Dormant Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Dormant Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Construct)
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Memnite.Keywords = Defender
+Bot1.Battlefield.Metallic Sliver.Keywords = (absent)
