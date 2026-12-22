@@ -1,0 +1,48 @@
+# Backup 1 (CR 702.165a) on another creature: Redcap Heelslasher puts its counter on Mother of Runes (2/2), which gains first strike
+# until end of turn (CR 702.7a). Llanowar Elves (1/1) blocks Mother: first strike kills the Elves before they deal damage, so Mother
+# has no damage on her. On turn five the first strike is gone (CR 514.2) and the counter stays.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Redcap Heelslasher
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Redcap Heelslasher.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Llanowar Elves > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Llanowar Elves
+? Bot1.Battlefield.Mother of Runes.Damage = 0
+? Bot1.Battlefield.Mother of Runes.Keywords = FirstStrike
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Redcap Heelslasher.Keywords = FirstStrike
