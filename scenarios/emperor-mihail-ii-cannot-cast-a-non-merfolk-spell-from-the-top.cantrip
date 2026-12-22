@@ -1,0 +1,46 @@
+# Emperor Mihail II: "You may cast Merfolk spells from the top of your library" (CR 601.3). On turn 3 the Opt on top of Bot1's
+# library is seen (LookAtLibraryTop) but refused: Opt is no Merfolk spell, though Bot1 has the mana to cast it. The Mindspring Merfolk
+# below it is not reached, so the refusal is the top-of-library filter and not a missing permission to look.
+
+[Bot1 Deck]
+Black Lotus
+Emperor Mihail II
+Island
+Island
+Island
+Island
+Island
+Plains
+Opt
+Mindspring Merfolk
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emperor Mihail II.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Sees.Bot1.LibraryTop = Opt
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Library.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk Token = (absent)
+Bot1.Battlefield.Emperor Mihail II.Power = 3
