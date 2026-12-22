@@ -1,0 +1,40 @@
+# Carnage ({2}{B}{R}): "Carnage deals 3 damage to target opponent. That player discards two cards." (CR 120.3, 701.9). On turn 3 three
+# Moxes (Jet, Ruby, Sapphire) make 3 mana and Carnage is refused, short by one (Mox Pearl is still in hand). Mox Pearl then adds the
+# fourth, and Carnage is cast at Bot2: Bot2 goes from 20 to 17 and discards the two newest cards (the player's choice; the default
+# answer), from a hand of 7 at that point: 5 remain.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Carnival // Carnage
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Carnival // Carnage.Cast(Bot2; Ability: Carnage; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Carnival // Carnage.Cast(Bot1; Ability: Carnage)
+Bot1.Hand.Carnival // Carnage.Cast(Bot2; Ability: Carnage)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 5
+Bot1.Graveyard = Carnival // Carnage

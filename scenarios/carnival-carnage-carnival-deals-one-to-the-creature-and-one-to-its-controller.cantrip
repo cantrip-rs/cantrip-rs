@@ -1,0 +1,37 @@
+# Carnival ({B/R}, hybrid): "Carnival deals 1 damage to target creature or planeswalker and 1 damage to that permanent's controller."
+# (CR 120.3, 608.2c). On turn 3 Mox Pearl alone ({W}) is short for the hybrid cost (refused, Mox Jet not yet on the battlefield); then
+# Mox Jet ({B}) pays it. The target is Bot2's Ornithopter, which takes 1 and survives its toughness 2, and Bot2, its controller, takes 1
+# as well. Bot1 is refused a player as the target (not a creature or planeswalker).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Carnival // Carnage
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Carnival // Carnage.Cast(Bot2.Battlefield.Ornithopter; Ability: Carnival; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Carnival // Carnage.Cast(Bot2; Ability: Carnival)
+Bot1.Hand.Carnival // Carnage.Cast(Bot2.Battlefield.Ornithopter; Ability: Carnival)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Graveyard = Carnival // Carnage

@@ -1,0 +1,48 @@
+# Carnival ({B/R}): "Carnival deals 1 damage to target creature or planeswalker and 1 damage to that permanent's controller." (CR 120.3, 608.2c).
+# Bot1 casts Ral, Crackling Wit ({2}{U}{R}) with four Moxen on turn 1; Ral enters with 4 loyalty. On turn 3 Carnival targets Ral, Bot1's
+# own planeswalker: Ral's trigger for casting a noncreature spell adds a loyalty counter first (5), then the 1 damage takes one away (4).
+# The controller of Ral, Bot1, takes the second 1 damage: 20 to 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ral, Crackling Wit
+Carnival // Carnage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ral, Crackling Wit.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Carnival // Carnage.Cast(Bot1.Battlefield.Ral, Crackling Wit; Ability: Carnival)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Battlefield.Ral, Crackling Wit.Counters.Loyalty = 4
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield = Ral, Crackling Wit; Mox Sapphire; Mox Ruby; Mox Jet; Mox Pearl
+Bot1.Graveyard = Carnival // Carnage
