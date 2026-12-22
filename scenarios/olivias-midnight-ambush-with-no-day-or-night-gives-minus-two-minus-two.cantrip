@@ -1,0 +1,51 @@
+# Olivia's Midnight Ambush with no day/night designation at all: "if it's night" is false, so the creature gets -2/-2 (CR 608.2c, 732.1).
+# No daybound permanent is ever in play, so the game has neither designation (the DayNight key is absent). Bot1's Show and Tell on turn 1,
+# with Black Lotus, puts Ancient Adamantoise (20 toughness) onto the battlefield. On turn 3 Olivia's targets it: 18 toughness and 6 power.
+# A player is refused as the target, because the spell targets a creature (CR 115.1).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+Ancient Adamantoise
+Olivia's Midnight Ambush
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Ancient Adamantoise)
+Bot2.Choose()
+Bot1.Pass
+Bot2.Pass
+? DayNight = (absent)
+? Bot1.Battlefield.Ancient Adamantoise.Toughness = 20
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = (absent)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Olivia's Midnight Ambush.Cast(Bot1)
+Bot1.Hand.Olivia's Midnight Ambush.Cast(Bot1.Battlefield.Ancient Adamantoise)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ancient Adamantoise.Power = 6
+? Bot1.Battlefield.Ancient Adamantoise.Toughness = 18
+
+[Expect]
+Turn = 3
+DayNight = (absent)
+Bot1.Battlefield.Ancient Adamantoise.Power = 6
+Bot1.Battlefield.Ancient Adamantoise.Toughness = 18
