@@ -458,9 +458,11 @@ impl<'a> Ways<'a> {
             ZoneKind::Command if own && cx.s().obj(card).commander_id.is_some() => {
                 self.by_route(card, def, &Route::RULES, |way| way.from == ZoneKind::Hand && !way.only_from, out);
             }
-            ZoneKind::Graveyard if own => {
+            ZoneKind::Graveyard if own && !cx.lost_all_abilities(card) => {
                 // From the graveyard by the card's own ways that name it (flashback, CR 702.34a), an aftermath half (CR
-                // 702.127a), bestow where it may be cast from there.
+                // 702.127a), bestow where it may be cast from there: static abilities that function there, so a card that
+                // lost its abilities there (Yixlid Jailer, CR 613.1f) has none of them. What an effect lets be done with
+                // the card is a route (`routes`), or a way given to it (`granted_ways`), and stays.
                 self.offer_ways(card, def, &Route::RULES, |way| way.from == ZoneKind::Graveyard, out);
                 self.aftermath(card, def, out);
                 if def.bestow_from_graveyard {
