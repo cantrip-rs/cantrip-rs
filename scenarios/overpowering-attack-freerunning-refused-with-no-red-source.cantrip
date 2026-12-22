@@ -1,0 +1,43 @@
+# Overpowering Attack's freerunning {2}{R} (CR 702.173a) after Hired Poisoner (an Assassin) hits Bot2 on turn 3: the condition is met,
+# but the three mana in the pool are Mox Jet B, Mox Emerald G and Mox Pearl W, so no red can pay the {R}. The freerunning cast is
+# refused and the Overpowering Attack stays in hand. No Mountain or red Mox is in play.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Hired Poisoner
+Mox Pearl
+Overpowering Attack
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Overpowering Attack.Cast(Ability: Freerunning; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand = Overpowering Attack; Swamp; Swamp; Swamp

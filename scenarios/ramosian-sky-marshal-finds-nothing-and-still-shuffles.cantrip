@@ -1,0 +1,80 @@
+# Ramosian Sky Marshal: its search finds nothing (CR 701.23b), but the library is still shuffled (CR 701.24a). Only  and Overzealous Muscle are in
+# the library, and neither is on offer:  has mana value 7 and Overzealous Muscle is not a Rebel.
+
+[Bot1 Deck]
+Ramosian Sky Marshal
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Overzealous Muscle
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Sky Marshal.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Sky Marshal.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Ramosian Sky Marshal.Tapped = true
+Bot1.Battlefield.Jhovall Queen = (absent)
+Bot1.Library.Count = 7
+Bot1.Shuffles = 1

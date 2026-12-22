@@ -1,0 +1,67 @@
+# Decimator of the Provinces: "Emerge {6}{G}{G}{G}" (CR 702.119a) sacrificing a creature, the total coming down by its mana value.
+# Grizzly Bears has mana value 2, so emerge costs {4}{G}{G}{G}: seven mana, all seven Forests. On turn 11 Bot1 has six Forests,
+# one short, so emerge is refused. On turn 13 it has seven and emerges, sacrificing the first Bears. Its cast trigger pumps the
+# creatures Bot1 controls, and the second Bears (4/4 until end of turn) is pumped; Decimator is not, because the trigger
+# resolves before it enters the battlefield, so it stays 7/7.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Decimator of the Provinces
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Decimator of the Provinces.Cast(Ability: Emerge; Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Hand.Decimator of the Provinces.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main2]
+
+[Expect]
+Turn = 13
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Decimator of the Provinces.Power = 7
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Mana =
+Stack.Count = 0

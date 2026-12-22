@@ -1,0 +1,50 @@
+# Abominable Treefolk's */* counts as 0/0 once it has lost the ability that sets it (CR 208.2a, 613.1f). With a Snow-Covered
+# Island and itself it is 2/2, and Glorious Anthem makes it 3/3. Dress Down takes its abilities on turn 5: 0/0, and 1/1 with the
+# Anthem.
+
+[Bot1 Deck]
+Snow-Covered Island
+Black Lotus
+Mox Pearl
+Glorious Anthem
+Mox Sapphire
+Mox Emerald
+Abominable Treefolk
+Island
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abominable Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abominable Treefolk.Power = 3
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Abominable Treefolk.Power = 1
+Bot1.Battlefield.Abominable Treefolk.Toughness = 1

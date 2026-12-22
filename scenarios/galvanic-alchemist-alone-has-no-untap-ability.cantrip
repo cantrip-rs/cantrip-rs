@@ -1,0 +1,38 @@
+# Galvanic Alchemist cast with no other creature is unpaired (CR 702.95a), so it has no "{2}{U}: Untap this creature" (CR 613.1f, the
+# ability is granted only "as long as Galvanic Alchemist is paired"). It attacks on turn 3 and stays tapped. On turn 3 three mana is
+# available (two Islands and Mox Pearl, enough to pay {2}{U}), so the refusal is the missing ability, not the cost. Bot2 takes 1: life 19.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Galvanic Alchemist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Galvanic Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Galvanic Alchemist.PairedWith = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Galvanic Alchemist > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Galvanic Alchemist.Tapped = true
+! Bot1.Battlefield.Galvanic Alchemist.Activate
+? Bot1.Battlefield.Galvanic Alchemist.Tapped = true
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Battlefield.Galvanic Alchemist.Tapped = true
+Bot1.Battlefield.Galvanic Alchemist.PairedWith = (absent)
+Bot2.Life = 19

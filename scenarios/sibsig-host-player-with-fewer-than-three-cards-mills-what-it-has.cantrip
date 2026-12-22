@@ -1,0 +1,39 @@
+# Sibsig Host: a player with fewer than three cards mills what it has (CR 701.17a). Bot2 has nine cards: seven in hand leaves two in its
+# library, so it mills both and its library is empty. Bot1 mills three as usual (library 10 -> 7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Sibsig Host
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp x9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sibsig Host.Cast
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 7
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 0

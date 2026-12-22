@@ -1,0 +1,25 @@
+# Overwhelmed Apprentice: "When this creature enters, each opponent mills two cards. Then you scry 2." Bot1 casts it for {U} with an
+# Island. Bot2 mills two (CR 701.17a), and the scry is Bot1's, done after the mill (the ruling of 2019-10-04). Bot1's library keeps its
+# ten Swamps: the scry only reorders the top and mills nothing.
+
+[Bot1 Deck]
+Overwhelmed Apprentice
+Island
+Swamp x15
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Overwhelmed Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Overwhelmed Apprentice.Power = 1
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 11
+Bot1.Library.Count = 10

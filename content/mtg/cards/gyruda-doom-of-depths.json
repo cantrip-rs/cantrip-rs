@@ -1,0 +1,8 @@
+{
+  "name": "Gyruda, Doom of Depths",
+  "manaCost": "{4}{U/B}{U/B}",
+  "type": "Legendary Creature — Demon Kraken",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Companion — Your starting deck contains only cards with even mana values. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\nWhen Gyruda enters, each player mills four cards. Put a creature card with an even mana value from among the milled cards onto the battlefield under your control."
+}

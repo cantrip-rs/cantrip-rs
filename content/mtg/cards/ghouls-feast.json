@@ -1,0 +1,6 @@
+{
+  "name": "Ghoul's Feast",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard."
+}

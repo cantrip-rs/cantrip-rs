@@ -1,0 +1,46 @@
+# Pugnacious Pugilist blitzed for {3}{R}: refused with four blue mana, and {U} is left once the red is there. Attacking, it
+# makes a 1/1 red Devil tapped and attacking, and the two deal 5. At the end step only the Pugilist is sacrificed, and Bot1
+# draws one card.
+
+[Bot1 Deck]
+Pugnacious Pugilist
+Gleemox x5
+Island
+Craw Wurm
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Pugnacious Pugilist.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Pugnacious Pugilist.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pugnacious Pugilist.Keywords = Haste
+Bot1.Attack(Pugnacious Pugilist > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devil Token.Tapped = true
+? Bot1.Battlefield.Devil Token.Colors = Red
+? Bot1.Battlefield.Devil Token.Toughness = 1
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Devil Token.Power = 1
+Bot1.Battlefield.Pugnacious Pugilist = (absent)
+Bot1.Hand = Craw Wurm; Island

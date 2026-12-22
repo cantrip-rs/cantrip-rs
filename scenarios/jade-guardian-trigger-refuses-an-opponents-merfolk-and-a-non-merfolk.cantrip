@@ -1,0 +1,69 @@
+# Jade Guardian's enters trigger, "target Merfolk you control", on turn five. Bot2's Coral Merfolk is a Merfolk but not one Bot1
+# controls, so it is refused; Bot1's Llanowar Elves is Bot1's but not a Merfolk, so it is refused too. Bot1 chooses its own
+# Mindspring Merfolk: it becomes 2/2. The Coral Merfolk stays 2/1, the Elves stay 1/1, and the Guardian stays 2/2 without a counter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Llanowar Elves
+Mindspring Merfolk
+Jade Guardian
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Coral Merfolk
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Jade Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Coral Merfolk)
+! Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Mindspring Merfolk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mindspring Merfolk.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Jade Guardian.Power = 2
+Bot2.Battlefield.Coral Merfolk.Power = 2
+Bot2.Battlefield.Coral Merfolk.Toughness = 1

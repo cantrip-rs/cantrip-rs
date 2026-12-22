@@ -1,0 +1,8 @@
+{
+  "name": "Magma Sliver",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "All Slivers have \"{T}: Target Sliver creature gets +X/+0 until end of turn, where X is the number of Slivers on the battlefield.\""
+}

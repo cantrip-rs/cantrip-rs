@@ -1,0 +1,29 @@
+# Spiritual Visit cast alone (CR 111.1): {W}, paid by the Plains, creates one 1/1 colorless Spirit creature token for its controller.
+# The pool is empty after paying. Bot2 is untouched, and the token stays after the turn ends.
+
+[Bot1 Deck]
+Plains
+Spiritual Visit
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Spiritual Visit.Cast
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Plains; Spirit Token
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Spiritual Visit

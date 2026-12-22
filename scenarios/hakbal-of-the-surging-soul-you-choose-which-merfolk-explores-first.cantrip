@@ -1,0 +1,42 @@
+# Hakbal of the Surging Soul: "each Merfolk creature you control explores", one after another in the order you choose (CR
+# 701.44d). On turn 3 the library has an Island above a Lightning Bolt. Bot1 has its other Merfolk explore first: it reveals the
+# Island, which goes to hand, and gets no counter; Hakbal then reveals the Bolt and gets a +1/+1 counter (CR 701.44a). The other
+# order would put the counter on the other Merfolk.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Hakbal of the Surging Soul
+Merfolk of the Pearl Trident
+Forest
+Forest
+Forest
+Mox Sapphire
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hakbal of the Surging Soul.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Merfolk of the Pearl Trident)
+Bot1.Decline
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Island
+Bot1.Battlefield.Merfolk of the Pearl Trident.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hakbal of the Surging Soul.Counters.PlusOnePlusOne = 1
+Bot1.Library.Top = Lightning Bolt

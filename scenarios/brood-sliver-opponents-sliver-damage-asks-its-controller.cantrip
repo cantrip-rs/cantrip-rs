@@ -1,0 +1,58 @@
+# The trigger is for a Sliver under either controller (CR 603.2): Bot2's Brood Sliver attacks Bot1 on turn 4 unblocked and
+# deals 3 (20 to 17), so Bot2, its controller, accepts and gets the 1/1 Sliver token. Bot1 gets none.
+
+[Bot1 Deck]
+Island x20
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Brood Sliver
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Brood Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Brood Sliver > Bot1)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T4 Bot2.EndCombat]
+
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Count = 0
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Sliver Token.Power = 1

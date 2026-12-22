@@ -1,0 +1,41 @@
+# Damage by a Human Monk, Monastery Swiftspear, does not open Latchkey Faerie's prowl. Cast for {3}{U} its trigger does not
+# happen (CR 603.4): no card.
+
+[Bot1 Deck]
+Monastery Swiftspear
+Latchkey Faerie
+Gleemox x5
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Monastery Swiftspear > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Latchkey Faerie.Cast(Ability: Prowl)
+Bot1.Hand.Latchkey Faerie.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Latchkey Faerie.Keywords = Flying

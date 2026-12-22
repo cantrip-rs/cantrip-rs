@@ -1,0 +1,69 @@
+# Its ruling: gone while its ability is on the stack, Aria of Flame deals as many as the verse counters it had
+# immediately before it left. Bot1's first Shock put one on; Bot2 answers the second with Disenchant, and the ability
+# deals 1, not 2, to a planeswalker Bot2 controls.
+
+[Bot1 Deck]
+Black Lotus
+Aria of Flame
+Mox Ruby
+Mountain
+Shock
+Shock
+Mountain x25
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ajani Resolute
+Mox Jet
+Disenchant
+Mox Ruby
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aria of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 27
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Ajani Resolute)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Aria of Flame)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 25
+Bot1.Graveyard = Shock; Aria of Flame; Shock; Black Lotus
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1

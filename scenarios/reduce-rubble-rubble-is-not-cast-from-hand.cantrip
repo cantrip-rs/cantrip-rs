@@ -1,0 +1,28 @@
+# Rubble is an aftermath half: "Cast this spell only from your graveyard" (CR 702.127a). With Bot1's three Moxen untapped
+# in its first main phase, the Rubble half is refused from Bot1's hand, so nothing is cast and the card stays in hand: the
+# graveyard and exile are empty at the end (the cast is what it would put in one of them).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Reduce // Rubble
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Reduce // Rubble.Cast(Ability: Rubble)
+
+[Expect]
+Bot1.Graveyard =
+Exile =
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Ruby

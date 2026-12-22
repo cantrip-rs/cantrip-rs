@@ -1,0 +1,53 @@
+# Gravitational Shift: flying creatures get +2/+0 in layer 7c (CR 613.4c, 611.3a). Battlefield Raptor is a nonartifact flyer (1/2), so it is 3/2
+# on turn 3 while Bot2's non-flying Memnite is -1/1 (1/1 base less 2). The Raptor is not an artifact, so only the flying filter can explain it.
+[Bot1 Deck]
+Gravitational Shift
+Battlefield Raptor
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gravitational Shift.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlefield Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlefield Raptor.Power = 3
+? Bot1.Battlefield.Battlefield Raptor.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = -1
+
+[Expect]
+Bot1.Battlefield.Battlefield Raptor.Power = 3
+Bot1.Battlefield.Battlefield Raptor.Toughness = 2
+Bot2.Battlefield.Memnite.Power = -1
+Bot1.Battlefield.Gravitational Shift.Types = Enchantment

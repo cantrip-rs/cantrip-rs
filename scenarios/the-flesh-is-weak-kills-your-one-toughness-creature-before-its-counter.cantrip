@@ -1,0 +1,44 @@
+# The -1/-1 applies as soon as The Flesh Is Weak is on the battlefield, before its first ability resolves: Bot1's own Savannah Lions, a 1/0, dies with
+# no counter (CR 704.5f). Memnite, an artifact, lives to get one.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Memnite
+Black Lotus
+Mox Pearl
+Mox Sapphire
+The Flesh Is Weak
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Flesh Is Weak.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions = (absent)
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Types = Artifact; Creature

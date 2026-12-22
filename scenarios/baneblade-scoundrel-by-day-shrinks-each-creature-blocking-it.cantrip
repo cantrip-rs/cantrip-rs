@@ -1,0 +1,63 @@
+# Baneblade Scoundrel, "each creature blocking it gets -1/-1 until end of turn": Bot2 blocks with Wall of Stone (0/8) and Memnite (1/1). The
+# Memnite dies before damage, the Wall is -1/7, and Ornithopter, which does not block, stays 0/2. By day no life is lost for the Memnite.
+# On turn 4 the Wall is 0/8 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Baneblade Scoundrel
+Mox Jet
+Swamp x24
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Ornithopter
+Mountain x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Baneblade Scoundrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Baneblade Scoundrel > Bot2)
+Bot2.Block(Wall of Stone > Baneblade Scoundrel; Memnite > Baneblade Scoundrel)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Power = -1
+? Bot2.Battlefield.Wall of Stone.Toughness = 7
+? Bot2.Battlefield.Wall of Stone.Damage = 0
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Baneblade Scoundrel.Power = 4
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+DayNight = Day
+Bot2.Life = 20
+Bot2.Battlefield.Wall of Stone.Power = 0
+Bot2.Battlefield.Wall of Stone.Toughness = 8

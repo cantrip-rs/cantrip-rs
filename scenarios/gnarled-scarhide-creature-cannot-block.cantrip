@@ -1,0 +1,43 @@
+# Gnarled Scarhide cast as a creature on turn 1 has "This creature can't block." (CR 509.1b): Bot1's Scarhide cannot block Bot2's Llanowar Elves
+# on turn 4, so the Elves hit Bot1 for 1 (CR 510.2): Bot1 goes from 20 to 19.
+
+[Bot1 Deck]
+Swamp
+Gnarled Scarhide
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarled Scarhide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+! Bot1.Block(Gnarled Scarhide > Llanowar Elves)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Gnarled Scarhide.Keywords = CantBlock

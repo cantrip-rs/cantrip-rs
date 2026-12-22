@@ -1,0 +1,83 @@
+# Isu the Abominable (CR 305.1, 601.3): Bot1 plays Snow-Covered Forest and casts Icehide Golem from the top of its library, but not
+# Memnite (turn 1) nor Island (turn 3), which aren't snow. Each other snow permanent of Bot1's entering asks for {G}, {W} or {U} (CR
+# 118.12): it pays {U} for the Forest's in turn 1, nothing for the Golem's, {G} in turn 3 and {W} in turn 5, one counter each. Isu
+# itself entering and Bot2's Snow-Covered Island ask for nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mana Vault
+Black Lotus
+Isu the Abominable
+Snow-Covered Plains
+Snow-Covered Swamp
+Plains
+Snow-Covered Forest
+Icehide Golem
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Isu the Abominable.Cast(Spend: C, C, C)
+Bot1.Pass
+? Bot1.Mana = {U}
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.MayLookAtLibraryTop = true
+Bot1.Library.Snow-Covered Forest.Play
+? Stack = Isu the Abominable
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+Bot1.PayCost
+? Bot1.Battlefield.Isu the Abominable.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Library.Icehide Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Icehide Golem.Power = 2
+? Stack = Isu the Abominable
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isu the Abominable.Counters.PlusOnePlusOne = 1
+! Bot1.Library.Memnite.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+? Stack.Count = 0
+
+[T3 Bot1.Main1]
+! Bot1.Library.Island.Play
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Isu the Abominable.Counters.PlusOnePlusOne = 2
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.PayCost
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Isu the Abominable.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Isu the Abominable.Power = 8

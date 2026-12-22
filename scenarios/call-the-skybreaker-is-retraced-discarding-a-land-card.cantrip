@@ -1,0 +1,66 @@
+# Retrace (CR 702.81a): Call the Skybreaker costs {5}{U/R}{U/R}. Bot1 casts it from hand on turn 9 with five lands and Sol
+# Ring (seven mana), then on turn 11 retraces it with the same seven mana and a Mountain discarded from hand (CR 118.8).
+# Each makes a 5/5 blue and red Elemental with flying, and it goes back to the graveyard.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Call the Skybreaker
+Mountain
+Island
+Island
+Mountain
+Mountain
+Island
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Island.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Call the Skybreaker.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Graveyard.Call the Skybreaker.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Elemental Token#2.Power = 5
+Bot1.Battlefield.Elemental Token#2.Toughness = 5
+Bot1.Battlefield.Elemental Token#2.Keywords = Flying
+Bot1.Battlefield.Elemental Token#2.Colors = Blue; Red

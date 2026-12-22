@@ -1,0 +1,78 @@
+# Mirror-Style Master backs up Memnite (CR 702.165a), which gets the counter and the attack trigger until end of turn, and stays home.
+# Memnite (modified by its counter), Ornithopter (modified by Bot1's own Holy Strength) and Savannah Lions attack. The Lions wear
+# Bot2's Holy Strength, and an Aura an opponent controls does not modify a creature (CR 700.9). So Memnite and Ornithopter are copied
+# and the Lions are not; the copies have neither counter nor Aura (CR 707.2). Bot2 takes 2 + 1 + 3 + 1 + 0 (13) and both tokens are
+# exiled at end of combat. On turn 7 Memnite has lost the ability: it attacks again, is still modified, and nothing is copied.
+# On turn 9 the Master attacks alone: its own printed trigger finds no attacking modified creature, itself included, and copies nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Memnite
+Ornithopter
+Holy Strength
+Savannah Lions
+Mirror-Style Master
+Mountain x10
+
+[Bot2 Deck]
+Mox Pearl
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Savannah Lions)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mirror-Style Master.Cast
+Bot1.Target(Memnite)
+Bot1.Attack(Memnite; Ornithopter; Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Memnite > Bot2; Memnite > Bot2; Ornithopter > Bot2; Ornithopter > Bot2; Savannah Lions > Bot2
+? Bot1.Battlefield.Memnite#2.Token = true
+? Bot1.Battlefield.Memnite#2.Power = 1
+? Bot1.Battlefield.Ornithopter#2.Token = true
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Battlefield.Memnite#2 = (absent)
+? Bot1.Battlefield.Ornithopter#2 = (absent)
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Memnite > Bot2
+[T7 Bot1.Main2]
+? Bot2.Life = 11
+[T9 Bot1.Main1]
+Bot1.Attack(Mirror-Style Master > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Mirror-Style Master > Bot2
+? Bot1.Battlefield.Mirror-Style Master#2 = (absent)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

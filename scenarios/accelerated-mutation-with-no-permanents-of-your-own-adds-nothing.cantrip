@@ -1,0 +1,33 @@
+# Accelerated Mutation, {3}{G}{G} instant (CR 608.2h): paid for by two Black Lotuses, sacrificed for their mana, it resolves with Bot1
+# controlling no permanent at all. There is no greatest mana value, so X is 0 and Bot2's Memnite stays a 1/1.
+
+[Bot1 Deck]
+Accelerated Mutation
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Accelerated Mutation.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Accelerated Mutation; Black Lotus; Black Lotus

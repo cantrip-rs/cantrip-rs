@@ -1,0 +1,11 @@
+{
+  "name": "Sygg, River Guide",
+  "manaCost": "{W}{U}",
+  "type": "Legendary Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\n{1}{W}: Target Merfolk you control gains protection from the color of your choice until end of turn.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}

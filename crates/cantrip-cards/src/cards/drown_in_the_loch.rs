@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// Whether `id`'s mana value is less than or equal to the number of cards in its controller's graveyard (CR 202.3, 404.1).
 fn mana_value_at_most_cards_in_its_controllers_graveyard(q: &dyn Query, id: ObjectId) -> bool {
-    let cards = q.state().zone(Zone::graveyard(q.controller(id))).len() as u32;
+    let cards = q.state().graveyard_cards(q.controller(id)).count() as u32;
     q.mana_value(id) <= cards
 }
 

@@ -1,0 +1,50 @@
+# Lashwrithe: "Equipped creature gets +1/+1 for each Swamp you control." With one Swamp the Germ is 1/1, and Bot2's
+# Swamp doesn't count. A Bayou is a Swamp too (2/2), a Plains isn't. After Magical Hack changes "Swamp" to "Plains" in
+# its text it counts the one Plains (1/1, CR 612.2).
+
+[Bot1 Deck]
+Black Lotus
+Lashwrithe
+Swamp
+Bayou
+Plains
+Mox Sapphire
+Magical Hack
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lashwrithe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 2
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Lashwrithe)
+Bot1.Modes(Swamp)
+Bot1.Modes(Plains)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1

@@ -1,0 +1,31 @@
+# Necrogoyf's characteristic-defining power counts creature cards in all graveyards and functions in every zone (CR 604.3), so as the
+# only creature card in a graveyard it is 1 power there; its printed toughness is 4. Bot1 discards it to Faithless Looting on turn 3 and
+# declines the madness cast, so it sits in the graveyard as a 1/4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Faithless Looting
+Necrogoyf
+Island x16
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Necrogoyf; Island)
+Bot1.Decline
+? Bot1.Graveyard.Necrogoyf.Power = 1
+? Bot1.Graveyard.Necrogoyf.Toughness = 4
+
+[Expect]
+Bot1.Graveyard = Necrogoyf; Faithless Looting; Island
+Exile.Count = 0

@@ -1,0 +1,43 @@
+# Insult (Sorcery, {2}{R}, CR 615.12, 614.1): "Damage can't be prevented this turn. If a source you control would deal damage this
+# turn, it deals double that damage instead." Bot1 casts Insult from hand on turn 1, paid by Mox Ruby (R), Mox Jet and Mox Pearl. The
+# doubling ends with the turn: Lightning Bolt on turn 3 deals 3, and Bot2 goes to 17. Injury, the aftermath half, is
+# refused from hand, and once Insult resolves the split card is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Insult // Injury
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Angelic Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Insult // Injury.Cast(Ability: Injury)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Insult // Injury.Cast(Ability: Insult)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Insult // Injury
+Bot2.Life = 17

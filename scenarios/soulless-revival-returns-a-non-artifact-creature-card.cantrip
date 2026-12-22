@@ -1,0 +1,46 @@
+# Soulless Revival cast alone ({1}{B}, paid by Mox Jet and the Forest) returns a creature card that is not an artifact: Birds of Paradise ({G}) dies
+# to Bot2's Shock on turn 2 and returns to Bot1's hand on turn 3 (CR 400.3). Birds is not an artifact, so a filter that asks for artifact cards would refuse it.
+
+[Bot1 Deck]
+Forest
+Birds of Paradise
+Mox Jet
+Mox Ruby
+Soulless Revival
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Birds of Paradise)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Birds of Paradise
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Soulless Revival.Cast(Bot1.Graveyard.Birds of Paradise)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Soulless Revival
+Bot1.Hand.Count = 4

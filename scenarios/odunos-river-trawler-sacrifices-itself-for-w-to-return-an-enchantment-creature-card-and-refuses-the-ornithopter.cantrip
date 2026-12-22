@@ -1,0 +1,72 @@
+# Odunos River Trawler's {W}, Sacrifice this creature ability returns Appendage Amalgam (an enchantment creature card) from Bot1's
+# graveyard on turn 9, paying {W} with the Plains. Odunos is cast on turn 5 while the graveyard holds only Bot1's Ornithopter (an
+# artifact creature, not an enchantment), so its enters trigger has no target; the Amalgam dies to Bot2's Shock on turn 8. On turn 9
+# the same ability is refused with Bot1's Ornithopter as its target, and the Plains is untapped, so the refusal is the target's.
+[Bot1 Deck]
+Appendage Amalgam
+Odunos River Trawler
+Ornithopter
+Swamp x4
+Plains
+Swamp x20
+[Bot2 Deck]
+Shock
+Shock
+Mountain x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Odunos River Trawler.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Appendage Amalgam.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Appendage Amalgam)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Odunos River Trawler.Activate(Target: Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Odunos River Trawler.Activate(Target: Appendage Amalgam)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Odunos River Trawler = (absent)
+Bot1.Graveyard = Odunos River Trawler; Ornithopter

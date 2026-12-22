@@ -1,0 +1,31 @@
+# Wailing Ghoul: "When this creature enters, mill two cards." Bot1 casts it on turn 1 for {1}{B} with Mox Jet and Mox Pearl. Its controller
+# mills its top two cards, Mox Ruby and Mox Sapphire, and nothing is milled from Bot2 (CR 701.17a).
+
+[Bot1 Deck]
+Wailing Ghoul
+Mox Jet
+Mox Pearl
+Swamp x4
+Mox Ruby
+Mox Sapphire
+Swamp x8
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wailing Ghoul.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mox Sapphire; Mox Ruby
+Bot1.Library.Count = 8
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 13

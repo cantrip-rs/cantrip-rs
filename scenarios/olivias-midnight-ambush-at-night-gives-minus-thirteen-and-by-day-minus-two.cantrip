@@ -1,0 +1,103 @@
+# Olivia's Midnight Ambush reads "if it's night" as it resolves (CR 608.2c, 732.1). Weaver of Blossoms makes it day on turn 1.
+# Bot2 casts no spell on turn 2, so turn 3 is night and Weaver turns over. On turn 3 Bot1's one spell, Show and Tell, puts Ancient
+# Adamantoise (20 toughness, ward 3 - ward is not met by its own controller's spells) onto the battlefield.
+# Bot2 casts nothing on turn 4, so turn 5 is still night. On turn 5 "instead" means -13/-13, so the Adamantoise is 7 toughness and
+# -5 power: not -15/-15 (which would leave 5 toughness), and not -2/-2 (18). On turn 6 Bot2 casts two Lightning Bolts at Bot1; the
+# Adamantoise's own replacement (damage dealt to you and your other permanents is dealt to it instead) takes both, so Bot1 stays at 20
+# and the Adamantoise has 6 damage, which is not removed in cleanup. So turn 7 is day (two spells on turn 6) and a second Olivia's is -2/-2
+# again: 18 toughness, 6 power, 6 damage.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Weaver of Blossoms
+Show and Tell
+Ancient Adamantoise
+Island
+Olivia's Midnight Ambush
+Forest
+Forest
+Olivia's Midnight Ambush
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Blossom-Clad Werewolf.Transformed = true
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Blossom-Clad Werewolf.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Ancient Adamantoise)
+Bot2.Choose()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ancient Adamantoise.Toughness = 20
+[T4 Bot2.Main1]
+? DayNight = Night
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Blossom-Clad Werewolf.Activate(Color: Black)
+Bot1.Hand.Olivia's Midnight Ambush.Cast(Bot1.Battlefield.Ancient Adamantoise)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ancient Adamantoise.Power = -5
+? Bot1.Battlefield.Ancient Adamantoise.Toughness = 7
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ancient Adamantoise.Damage = 6
+[T7 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Weaver of Blossoms.Transformed = (absent)
+? Bot1.Life = 20
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Weaver of Blossoms.Activate(Color: Black)
+Bot1.Hand.Olivia's Midnight Ambush.Cast(Bot1.Battlefield.Ancient Adamantoise)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ancient Adamantoise.Power = 6
+? Bot1.Battlefield.Ancient Adamantoise.Toughness = 18
+
+[Expect]
+Turn = 7
+DayNight = Day
+Bot1.Life = 20
+Bot1.Battlefield.Ancient Adamantoise.Power = 6
+Bot1.Battlefield.Ancient Adamantoise.Toughness = 18
+Bot1.Battlefield.Ancient Adamantoise.Damage = 6

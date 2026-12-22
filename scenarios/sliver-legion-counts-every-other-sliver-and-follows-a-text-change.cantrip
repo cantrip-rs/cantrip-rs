@@ -1,0 +1,54 @@
+# Sliver Legion counts each other Sliver, a creature or not (CR 613.4c): with Metallic Sliver and Firdoch Core it is 9/9
+# and Metallic Sliver 3/3, while Memnite is 1/1. With the word Sliver changed to Bear (CR 612.2), the Legion is a Bear and
+# is 8/8 for Firdoch Core, the one other Bear, and Metallic Sliver is 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sliver Legion
+Artificial Evolution
+Memnite
+Firdoch Core
+Island x20
+
+[Bot2 Deck]
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Metallic Sliver)
+Bot1.Hand.Sliver Legion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sliver Legion.Power = 9
+? Bot1.Battlefield.Sliver Legion.Toughness = 9
+? Bot2.Battlefield.Metallic Sliver.Power = 3
+? Bot2.Battlefield.Metallic Sliver.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sliver Legion; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Bear)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sliver Legion.Power = 8
+Bot1.Battlefield.Sliver Legion.Toughness = 8
+Bot2.Battlefield.Metallic Sliver.Power = 1

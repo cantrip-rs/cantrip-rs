@@ -1,0 +1,30 @@
+# With one card left in the library, Nagging Thoughts puts it into the hand and nothing into the graveyard (CR 609.3;
+# the ruling, 2016-04-08). Drawing no card from the empty library, Bot1 doesn't lose.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Nagging Thoughts
+Forest x4
+Lightning Bolt
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nagging Thoughts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | )
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Lightning Bolt
+Bot1.Library.Count = 0
+Bot1.Graveyard = Nagging Thoughts
+Bot1.Life = 20

@@ -1,0 +1,40 @@
+# Malakir Blood-Priest: "When this creature enters, each opponent loses X life and you gain X life, where X is the number of
+# creatures in your party." Bot2 has a Warrior (Defense Force Aggressor) on the battlefield when Bot1's Malakir enters. Bot1's
+# party is only Malakir itself, a Cleric, so X is 1 (CR 700.8a: only creatures the controller controls count): Bot1 21, Bot2 19.
+# A count that took the opponent's creature in would drain 2 (Bot2 18). Malakir is cast with the two Moxen so the pool is exact.
+
+[Bot1 Deck]
+Malakir Blood-Priest
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Defense Force Aggressor
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Defense Force Aggressor.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Malakir Blood-Priest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19

@@ -1,0 +1,50 @@
+# Anoint without buyback costs {W}, paid by a Plains. The shield prevents the next 3 damage to Bot1's Ornithopter (0/2) this turn
+# (CR 615.7). Bot2's Lightning Bolt (3) resolves first and all of it is prevented, which uses the shield up; the Shock Bot2 casts
+# next deals its 2, so the Ornithopter dies (CR 704.5g). One more damage prevented and it would live. Anoint goes to the
+# graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Anoint
+Plains
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Shock
+Mountain
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Anoint.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Anoint
+Bot2.Graveyard = Shock; Lightning Bolt
+Stack.Count = 0

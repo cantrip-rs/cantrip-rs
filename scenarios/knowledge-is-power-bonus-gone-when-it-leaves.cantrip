@@ -1,0 +1,67 @@
+# Knowledge Is Power: "Creatures you control get +X/+X, where X is the number of cards you've drawn this turn" (CR 613.4c, 611.3b).
+# Bot2's Disenchant destroys Knowledge Is Power on turn 4. On turn 5 Bot1 has drawn a card (X would be 1), but the enchantment is gone,
+# so Savannah Lions is back to its printed 2/1. Bot2's Memnite is never affected by Bot1's enchantment.
+
+[Bot1 Deck]
+Knowledge Is Power
+Black Lotus
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Island
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Disenchant
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Knowledge Is Power.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Knowledge Is Power)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Knowledge Is Power = (absent)
+
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Knowledge Is Power = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Graveyard = Disenchant

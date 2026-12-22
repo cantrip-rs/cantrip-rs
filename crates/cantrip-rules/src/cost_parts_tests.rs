@@ -953,7 +953,7 @@ static GRAFT: CardDef = CardDef {
     has_cost: true,
     types: TypeSet::of(&[CardType::Instant]),
     spell: spell(&[], gain_three),
-    splice: Some(ManaCost { generic: 1, ..ManaCost::ZERO }),
+    splice: Some(Splice::onto_arcane(cost("{1}"))),
     ..CardDef::BLANK
 };
 
@@ -2070,7 +2070,7 @@ fn source_can_be_unattached_before_it_is_tapped() {
     assert!(g.state.obj(source).tapped);
     let serial = g.state.stack.last().expect("the activation is on the stack").serial;
     assert_eq!(g.history().ability_cost_objects(serial, CostPart(0)).collect::<Vec<_>>(), vec![source]);
-    assert!(g.events().iter().any(|r| matches!(r.event, Event::Unattached { attachment, from } if attachment == source && from == bear)));
+    assert!(g.events().iter().any(|r| matches!(r.event, Event::Unattached { attachment, from, .. } if attachment == source && from == bear)));
 }
 
 #[test]

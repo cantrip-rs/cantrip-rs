@@ -1,0 +1,49 @@
+# Chilling Grasp with one target (up to two: fewer than the most): Bot1 casts it on turn 3 at Bot2's Ornithopter alone. The Ornithopter is
+# tapped and held through Bot2's turn-4 untap step; Bot2's Llanowar Elves is not targeted and stays untapped throughout.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Chilling Grasp
+Island x3
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chilling Grasp.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Chilling Grasp
+Bot2.Battlefield = Forest; Llanowar Elves; Ornithopter
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Tapped = false

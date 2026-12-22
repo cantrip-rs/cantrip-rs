@@ -1,0 +1,51 @@
+# Scriv, the Obligator: Contract's "Whenever enchanted creature attacks, it gets +2/+0 until end of turn if it's attacking
+# one of your opponents. Otherwise, its controller loses 2 life". In a game of three, Bot2's Memnite attacks Wrenn and Six,
+# a planeswalker of Bot3's: that is not attacking Bot3, so Memnite gets no bonus and Bot2 loses 2 life. Wrenn and Six goes
+# from 3 loyalty to 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scriv, the Obligator
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Wrenn and Six.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scriv, the Obligator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Contract.AttachedTo = Memnite
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot3.Battlefield.Wrenn and Six)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot3.Battlefield.Wrenn and Six.Counters.Loyalty = 2

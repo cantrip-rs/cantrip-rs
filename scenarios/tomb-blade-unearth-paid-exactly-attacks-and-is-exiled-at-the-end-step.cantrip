@@ -1,0 +1,68 @@
+# Tomb Blade: Faithless Looting on turn 1 discards it. Unearth {6}{B}{B} (CR 702.84a) is one short on turn 3 with seven sources, then
+# paid exactly on turn 3 by Mox Ruby, Mox Jet, Mox Sapphire, Mox Emerald, Black Lotus (BBB) and an Island: eight mana. The returned
+# 5/4 flyer has haste, hits Bot2 (20 to 15), and is exiled at the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Tomb Blade
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island x23
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Tomb Blade; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Tomb Blade.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {U}{U}{B}{B}{B}{B}{R}{G}
+Bot1.Graveyard.Tomb Blade.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Tomb Blade > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Exile = Tomb Blade

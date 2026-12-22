@@ -1,6 +1,6 @@
 //! A cost holds at most `PayParts::MOST` parts, and a cost joined past it is marked as one no payment pays
 //! (`Cost::overflowed`) rather than a panic as a card is compiled. So every cost a card prints is held here to fit: each
-//! ability's cost and its ways of paying it, each way of casting the card, its additional, optional, kicker and escalate costs,
+//! ability's cost and its ways of paying it, each way of casting the card, its additional, optional, kicker, escalate and splice costs,
 //! and what each permission it gives adds (docs/known-issues.md, KI-129).
 
 use cantrip_api::*;
@@ -27,6 +27,7 @@ fn every_printed_cost_holds_all_its_parts() {
         costs.extend(card.optional_cost.map(|o| ("optional cost", o.cost)));
         costs.extend(card.kicker.and_then(|k| k.extra).map(|c| ("kicker", c)));
         costs.extend(card.modal.and_then(|m| m.escalate).map(|c| ("escalate", c)));
+        costs.extend(card.splice.map(|s| ("splice", s.cost)));
         for way in card.granted_ways.iter().chain(card.lasting_ways) {
             costs.push((way.text, way.additional));
             costs.extend(way.additional_choice.iter().map(|c| (c.text, c.cost)));
@@ -62,8 +63,8 @@ fn any_card(_: &dyn Query, _: &Asker, _: ObjectId) -> bool {
 /// The claim of KI-129 proved on the card table, not a sample: whatever a cast joins - the card's additional cost, what any
 /// permission in the table adds (a granted or lasting way's, with each of its ways of paying; an exile cast's; retrace's discard
 /// of a land card), escalate's, each of its own ways of paying an additional cost, its optional cost, its kicker's (each paid once
-/// and paid again, multikicker's, replicate's and escalate's, `Cost::times`) and the cost
-/// its targets define - and whatever an activation joins (its cost and each of its ways of paying it), comes to no more than a
+/// and paid again, multikicker's, replicate's and escalate's, `Cost::times`), the cost
+/// its targets define, and the splice costs of every card in the table that could be spliced onto it, all of them at once - and whatever an activation joins (its cost and each of its ways of paying it), comes to no more than a
 /// cost holds. Every permission is tried with every card, more than the game allows, so what passes here passes in play.
 #[test]
 fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
@@ -83,6 +84,11 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
     }
     let mut most = 0;
     let mut wrong = Vec::new();
+    // The splice costs a spell could be asked together: a cast joins them all (`CostOrigin::Splice`).
+    let spliced = |spell: &CardDef| {
+        let costs = table.cards.iter().filter_map(|c| c.splice).filter(|s| s.onto.met_by(spell.types, &spell.subtypes)).map(|s| s.cost);
+        costs.map(Some).fold(Some(Cost::NONE), |a, b| join(a?, b?))
+    };
     for card in table.cards.iter() {
         let own_choices: Vec<Cost> = if card.additional_choice.is_empty() { vec![Cost::NONE] } else { card.additional_choice.iter().map(|c| c.cost).collect() };
         let optional = [Cost::NONE, card.optional_cost.map_or(Cost::NONE, |o| o.cost)];
@@ -92,6 +98,10 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
         let kicker: Vec<Cost> = std::iter::once(Cost::NONE).chain(again(card.kicker.and_then(|k| k.extra), if card.kicker.is_some_and(|k| k.multi) { 7 } else { 1 })).collect();
         let escalate: Vec<Cost> = std::iter::once(Cost::NONE).chain(again(card.modal.and_then(|m| m.escalate), 3)).collect();
         let targets = [Cost::NONE, if card.cost_of_targets.is_some() { of_targets } else { Cost::NONE }];
+        let Some(spliced) = spliced(card) else {
+            wrong.push(format!("{}: every splice cost at once", card.name));
+            continue;
+        };
         for (name, additional, choices) in &permissions {
             let way_choices: Vec<Cost> = if choices.is_empty() { vec![Cost::NONE] } else { choices.clone() };
             let Some(owed) = join(card.additional_cost.unwrap_or(Cost::NONE), *additional) else {
@@ -104,7 +114,7 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
                         for o in optional {
                             for &k in &kicker {
                                 for t in targets {
-                                    let total = [e, *own, *way, o, k, t].into_iter().try_fold(owed, join);
+                                    let total = [e, *own, *way, o, k, t, spliced].into_iter().try_fold(owed, join);
                                     match total {
                                         Some(total) => most = most.max(total.parts.iter().count()),
                                         None => wrong.push(format!("{}: cast with {name}", card.name)),
@@ -130,5 +140,5 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
     wrong.sort();
     wrong.dedup();
     assert!(wrong.is_empty(), "joins with more parts than a cost holds: {wrong:#?}");
-    assert!(most <= 3, "a join of {most} parts: KI-129 says three at most");
+    assert_eq!(most, 4, "a join of {most} parts: KI-129 says the most any comes to is four");
 }

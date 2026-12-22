@@ -1,0 +1,45 @@
+# "Becomes tapped" is any tap, one paid as a cost included (CR 701.26a, 602.2b). Hangar Scrounger backs up Mother of Runes, and Bot1
+# activates Mother's {T} ability on the Scrounger: she becomes tapped, the granted trigger goes on the stack above her ability, and Bot1
+# discards a Plains to draw. No creature attacks. On turn 5 the granted ability is gone (CR 514.2): tapping Mother again asks nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Hangar Scrounger
+Plains x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hangar Scrounger.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mother of Runes.Activate(Hangar Scrounger)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Stack.Count = 1
+? Bot1.Graveyard = Plains
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mother of Runes.Activate(Hangar Scrounger)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Tapped = true
+Bot1.Graveyard = Plains
+Bot2.Life = 20

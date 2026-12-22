@@ -1,0 +1,8 @@
+{
+  "name": "Stalking Yeti",
+  "manaCost": "{2}{R}{R}",
+  "type": "Snow Creature — Yeti",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, if it's on the battlefield, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to this creature.\n{2}{S}: Return this creature to its owner's hand. Activate only as a sorcery. ({S} can be paid with one mana from a snow source.)"
+}

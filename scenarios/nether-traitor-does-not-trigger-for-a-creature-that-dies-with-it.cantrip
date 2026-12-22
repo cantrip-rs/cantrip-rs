@@ -1,0 +1,51 @@
+# Pyroclasm destroys Nether Traitor and Memnite at once. The ability works only while the Traitor is in the graveyard (CR 113.6m), and it
+# was on the battlefield as they left, so nothing triggers. A second Pyroclasm then kills Ornithopter with the Traitor already in
+# the graveyard: that triggers it once, and Bot1 pays {B} and gets it back.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Nether Traitor
+Memnite
+Black Lotus
+Pyroclasm
+Pyroclasm
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nether Traitor.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Nether Traitor.Power = 1
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Nether Traitor.Power = 1
+Bot1.Graveyard.Ornithopter.Power = 0

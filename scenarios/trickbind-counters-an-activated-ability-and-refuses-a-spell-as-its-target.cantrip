@@ -1,0 +1,48 @@
+# Trickbind counters "target activated or triggered ability" (CR 701.6a, 115.1): Bot1's Shock and the activated ability of its
+# Prodigal Sorcerer are both on the stack. Trickbind can't target the Shock, a spell; it counters the ability, so Bot2 takes the
+# Shock's 2 damage and not the Sorcerer's 1.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Prodigal Sorcerer
+Shock
+Island x15
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Trickbind
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+! Bot2.Hand.Trickbind.Cast(Stack.Shock)
+Bot2.Hand.Trickbind.Cast(Stack.Prodigal Sorcerer)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack = Shock
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Trickbind

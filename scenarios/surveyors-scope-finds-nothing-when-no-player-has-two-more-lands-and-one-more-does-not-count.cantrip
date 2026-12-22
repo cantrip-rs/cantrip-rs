@@ -1,0 +1,81 @@
+# Surveyor's Scope in a three-player game where no player has two more lands than Bot1 (none). Bot2 has one land, one more than
+# Bot1, which is not two more, so X is 0: the Scope's search still goes on and finds nothing, and the library is shuffled. Bot3 has
+# no land. A basic land is in Bot1's library, refused because X is 0. Bot2 casts Mox Ruby on turn 5 to keep its hand at seven.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Surveyor's Scope
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Forest
+Lightning Bolt
+Mountain
+Plains
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x3
+Mox Ruby
+Mox Emerald
+Island x16
+
+[Bot3 Deck]
+Island x3
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Surveyor's Scope.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Surveyor's Scope.Activate
+! Bot1.Search(Forest)
+Bot1.Search()
+? Bot1.Battlefield.Forest = (absent)
+
+[Expect]
+Bot1.Battlefield.Forest = (absent)
+Bot1.Shuffles = 1
+Exile = Surveyor's Scope

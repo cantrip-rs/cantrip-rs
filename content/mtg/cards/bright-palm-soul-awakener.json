@@ -1,0 +1,8 @@
+{
+  "name": "Bright-Palm, Soul Awakener",
+  "manaCost": "{1}{R}{G}{W}",
+  "type": "Legendary Creature — Fox Shaman",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nWhenever this creature attacks, double the number of +1/+1 counters on target creature. That creature can't be blocked by creatures with power 2 or less this turn."
+}

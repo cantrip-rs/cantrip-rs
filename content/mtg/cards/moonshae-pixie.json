@@ -1,0 +1,17 @@
+{
+  "name": "Moonshae Pixie",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Faerie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, draw cards equal to the number of opponents who were dealt combat damage this turn.",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Pixie Dust",
+    "manaCost": "{1}{U}",
+    "type": "Instant — Adventure",
+    "oracleText": "Up to three target creatures gain flying until end of turn. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

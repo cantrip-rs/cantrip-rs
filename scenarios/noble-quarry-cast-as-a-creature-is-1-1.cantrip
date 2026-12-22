@@ -1,0 +1,30 @@
+# Noble Quarry cast as a creature for {2}{G} (CR 509.1c): Black Lotus adds three green, which pays the cost on turn 1. The result is a 1/1
+# Enchantment Creature, not an Aura: it is not attached to anything.
+
+[Bot1 Deck]
+Black Lotus
+Noble Quarry
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Noble Quarry.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Noble Quarry.Power = 1
+Bot1.Battlefield.Noble Quarry.Toughness = 1
+Bot1.Battlefield.Noble Quarry.Types = Enchantment; Creature
+Bot1.Battlefield.Noble Quarry.AttachedTo = (absent)

@@ -1,0 +1,42 @@
+# Cabal Stronghold: "{3}, {T}: Add {B} for each basic Swamp you control." On turn 5 Bot1 controls two basic Islands and no Swamp: the
+# cost is paid and nothing is added. On turn 7 Magical Hack makes the Stronghold's "Swamp" read "Island" (CR 612.2), and with three basic
+# Islands it adds {B}{B}{B}: the mana symbol is no word and stays black.
+[Bot1 Deck]
+Cabal Stronghold
+Mox Sapphire
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cabal Stronghold.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Cabal Stronghold.Activate(Ability: #2)
+? Bot1.Mana =
+? Bot1.Battlefield.Cabal Stronghold.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Cabal Stronghold)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Cabal Stronghold.Activate(Ability: #2)
+? Bot1.Mana = {B}{B}{B}
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Magical Hack

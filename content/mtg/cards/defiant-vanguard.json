@@ -1,0 +1,8 @@
+{
+  "name": "Defiant Vanguard",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Rebel",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn.\n{5}, {T}: Search your library for a Rebel permanent card with mana value 4 or less, put it onto the battlefield, then shuffle."
+}

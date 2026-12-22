@@ -1,0 +1,99 @@
+# Six scries, six verse counters: five on turn 3, one on turn 5. On turn 7 it cannot be used in Bot1's upkeep (only as
+# a sorcery), nor for five blue mana in the main phase; with the Island it costs exactly {4}{U}{U}. Bot1 draws six
+# cards, and the next turn is Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Lost Isle Calling
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Opt
+Opt
+Opt
+Opt
+Opt
+Opt
+Island x25
+
+[Bot2 Deck]
+
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lost Isle Calling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lost Isle Calling.Counters.Verse = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lost Isle Calling.Counters.Verse = 6
+[T7 Bot1.Upkeep]
+! Bot1.Battlefield.Lost Isle Calling.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+! Bot1.Battlefield.Lost Isle Calling.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Library.Count = 22
+Bot1.Battlefield.Lost Isle Calling.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Library.Count = 16
+Exile = Lost Isle Calling

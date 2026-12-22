@@ -1,0 +1,35 @@
+# Thalakos Seer's leaves trigger needs the Seer to leave: here Seer attacks, Bot2 has no creature to block it, and it deals 1 to
+# Bot2 and stays on the battlefield. The ninth card (Grizzly Bears) stays in the library, so nothing was drawn by the trigger.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Thalakos Seer
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thalakos Seer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Attackers]
+Bot1.Attack(Thalakos Seer > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Thalakos Seer.Power = 1
+Bot1.Hand.Grizzly Bears = (absent)

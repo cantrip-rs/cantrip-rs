@@ -1,0 +1,6 @@
+{
+  "name": "Pyretic Charge",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Discard your hand, then draw four cards. For each card discarded this way, creatures you control get +1/+0 until end of turn.\nPlot {3}{R} (You may pay {3}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)"
+}

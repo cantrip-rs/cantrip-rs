@@ -1,0 +1,62 @@
+# Undead Leotau: unearth {2}{B} (CR 702.84a) is paid exactly by Mox Jet, Mox Pearl and Mox Emerald on turn 5, leaving Mox Ruby
+# untapped. Ruby then pays for the {R} ability: +1/-1, so the Leotau is 4/3 (CR 613.4c). At the end step it is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Undead Leotau
+Mox Pearl
+Mox Jet
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Undead Leotau; Island)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{B}{G}
+Bot1.Graveyard.Undead Leotau.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}
+Bot1.Battlefield.Undead Leotau.Activate(Ability: {R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Undead Leotau.Power = 4
+? Bot1.Battlefield.Undead Leotau.Toughness = 3
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Exile = Undead Leotau
+Bot1.Graveyard = Faithless Looting; Island

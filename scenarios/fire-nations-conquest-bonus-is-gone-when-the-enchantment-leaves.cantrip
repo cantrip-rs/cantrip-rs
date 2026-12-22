@@ -1,0 +1,65 @@
+# Fire Nation's Conquest: "Creatures you control get +1/+0." The bonus lasts while the Conquest is on the battlefield (CR 611.3b) and no longer. Turn 1: Bot1 casts
+# the Conquest and Savannah Lions (3/1). Turn 3: the Lions attacks as a 3/1 and Bot2, with no creature, takes 3 (Bot2 at 17). Turn 4: Bot2 pays {1}{W}
+# with Mox Pearl and Plains and destroys the Conquest with Disenchant. The Conquest leaves, so the Lions is a 2/1 again and the Conquest is in Bot1's graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Fire Nation's Conquest
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fire Nation's Conquest.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Fire Nation's Conquest.Types = Enchantment
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Fire Nation's Conquest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Fire Nation's Conquest = (absent)
+Bot1.Graveyard = Fire Nation's Conquest
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Life = 17

@@ -1,0 +1,68 @@
+# Merrow Commerce: "untap all Merfolk you control" touches only Merfolk Bot1 controls. Bot2's Coral Merfolk attacks on turn 4 and is
+# still tapped at Bot1's turn 5 end step; Bot1's Grizzly Bears (not a Merfolk) attacks on turn 5 and stays tapped. Bot2 is not
+# asked to block, as its only creature is tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Merrow Commerce
+Island
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Coral Merfolk
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Merrow Commerce.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Coral Merfolk.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Coral Merfolk > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.End]
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Coral Merfolk.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Coral Merfolk.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Coral Merfolk.Tapped = true

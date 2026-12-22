@@ -1,0 +1,53 @@
+# Valor in Akros: each creature you control entering triggers +1/+1 to creatures you control until end of turn (CR 603.1, 611.2).
+# Savannah Lions (2/1) entering on turn 3 pumps itself to 3/2 and the trigger does not touch Bot2's Memnite (1/1), whose own entering on turn 2 triggers nothing; on turn 4 the pump is gone.
+[Bot1 Deck]
+Valor in Akros
+Black Lotus
+Savannah Lions
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valor in Akros.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 1
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Valor in Akros.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Memnite.Power = 1

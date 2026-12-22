@@ -1,0 +1,68 @@
+# Spitting Image's retrace (CR 702.81a) needs a land card in hand to discard as well as its six mana. Grizzly Bears is
+# copied on turn 11 by Spitting Image cast from hand with six Forests. On turn 13 the only card drawn is a Lightning Bolt,
+# so the hand has no land card, and the retrace is refused with six Forests untapped: one Bears token from turn 11 is the
+# only copy.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Spitting Image
+Lightning Bolt x4
+Forest
+Lightning Bolt x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Hand.Spitting Image.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+! Bot1.Graveyard.Spitting Image.Cast(Bot1.Battlefield.Grizzly Bears#1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Graveyard = Spitting Image

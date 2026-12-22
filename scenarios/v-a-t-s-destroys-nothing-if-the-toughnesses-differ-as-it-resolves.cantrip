@@ -1,0 +1,48 @@
+# The 2024-03-08 ruling (CR 608.2b): if the targets no longer have equal toughness as V.A.T.S. tries to resolve, it doesn't resolve
+# and none is destroyed. Bot1 targets its Monastery Swiftspear (1/2) and Bot2's Ornithopter (0/2); casting V.A.T.S. triggers prowess,
+# which split second doesn't stop, and the Swiftspear is 2/3 by then.
+
+[Bot1 Deck]
+Mountain
+Swamp
+Mox Jet
+Mox Pearl
+Monastery Swiftspear
+V.A.T.S.
+Swamp x14
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.V.A.T.S..Cast
+Bot1.Target(Monastery Swiftspear; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack = V.A.T.S.
+? Bot1.Battlefield.Monastery Swiftspear.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = V.A.T.S.
+Bot2.Graveyard =
+Bot2.Battlefield = Forest; Ornithopter
+Bot1.Battlefield.Monastery Swiftspear.Toughness = 3

@@ -1,0 +1,48 @@
+# Rubble cast from Bot1's graveyard is countered by Bot2's Mana Leak (CR 701.6): aftermath means the card is exiled whether it
+# resolves or is countered (CR 702.127a, the ruling), so Reduce // Rubble ends in exile and not in Bot1's graveyard. Bot1 has
+# no mana left to pay Mana Leak's {3}, the three Moxen having paid Rubble. Bot2 pays Mana Leak with two of its Islands.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Reduce // Rubble
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Mana Leak
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Hand.Reduce // Rubble.Cast(Stack.Ornithopter; Ability: Reduce)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Decline
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Reduce // Rubble.Cast(Ability: Rubble)
+Bot1.Target(Bot2.Battlefield.Island#1)
+Bot1.Pass
+Bot2.Hand.Mana Leak.Cast(Stack.Rubble)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Reduce // Rubble
+Bot1.Graveyard =
+Bot2.Graveyard = Mana Leak; Ornithopter

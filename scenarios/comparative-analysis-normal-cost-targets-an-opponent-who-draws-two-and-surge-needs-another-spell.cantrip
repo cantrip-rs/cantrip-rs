@@ -1,0 +1,55 @@
+# Comparative Analysis (CR 702.117a surge {2}{U}): on turn 7 Bot1 has three Islands and Mox Jet, four mana, so the normal cost {3}{U}
+# is payable, but surge is refused because no other spell has been cast this turn. The normal cost is then paid exactly by the
+# three Islands and Mox Jet, leaving the pool empty, and the opponent Bot2 (the target) draws two cards.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mox Jet
+Comparative Analysis
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Comparative Analysis.Cast(Bot2; Ability: Surge)
+Bot1.Hand.Comparative Analysis.Cast(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Library.Count = 9
+Bot2.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 7
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Mox Jet.Tapped = true

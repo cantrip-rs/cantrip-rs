@@ -1,0 +1,8 @@
+{
+  "name": "Bog Initiate",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}: Add {B}."
+}

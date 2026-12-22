@@ -1,0 +1,56 @@
+# Nebelgast Intruder {2}{U}: "up to one target creature an opponent controls gets -2/-0". Bot1 chooses no target (CR 115.1), so Elvish Mystic stays 1/1; the "up to one" slot may hold none (CR 601.2c).
+# of turn." Elvish Mystic (1/1) is the allowed opponent creature and is -1/1 until end of turn (CR 611.2a); a Mox is refused, since an
+# artifact that is not a creature is not a creature target (CR 115.1). The Mystic is 1/1 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Nebelgast Intruder
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nebelgast Intruder.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Jet)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+? Bot1.Battlefield.Nebelgast Intruder.Keywords = Flash; Flying
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot2.Battlefield.Elvish Mystic.Toughness = 1
+Bot2.Battlefield.Ornithopter.Power = 0

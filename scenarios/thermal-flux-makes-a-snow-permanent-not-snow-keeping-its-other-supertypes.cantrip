@@ -1,0 +1,46 @@
+# Thermal Flux's second mode: "Target snow permanent isn't snow until end of turn" (CR 205.4b, 115.1). Memnite, a nonsnow permanent, is no
+# target. Bot2's Snow-Covered Forest loses snow and stays basic; its mana then can't pay {S} for Icehide Golem (CR 107.4h). In turn 3 it is
+# snow again, and Bot1 has drawn its card in turn 3's upkeep: the next turn's.
+
+[Bot1 Deck]
+Mox Sapphire
+Memnite
+Thermal Flux
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Forest
+Icehide Golem
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Forest.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thermal Flux.Cast
+Bot1.Modes(isn't snow)
+! Bot1.Target(Memnite)
+Bot1.Target(Snow-Covered Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Snow-Covered Forest.Supertypes = Basic
+Bot2.Battlefield.Snow-Covered Forest.Activate
+? Bot2.Mana = {G}
+! Bot2.Hand.Icehide Golem.Cast(Cost: short)
+
+[T2 Bot2.End]
+? Bot1.Hand.Count = 4
+
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Snow-Covered Forest.Supertypes = Basic; Snow
+Bot1.Hand.Count = 6

@@ -1,0 +1,8 @@
+{
+  "name": "Petalmane Baku",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\n{1}, Remove X ki counters from this creature: Add X mana of any one color."
+}

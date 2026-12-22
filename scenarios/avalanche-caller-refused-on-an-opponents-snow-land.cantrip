@@ -1,0 +1,49 @@
+# Avalanche Caller's target is a snow land you control (CR 115.1, 109.5): Bot2's Snow-Covered Plains is refused as the target even with
+# {2} paid, and Bot1's basic Island, which is not a snow land, is refused too. Neither land changes.
+
+[Bot1 Deck]
+Snow-Covered Island
+Avalanche Caller
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avalanche Caller.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Avalanche Caller.Activate(Bot2.Battlefield.Snow-Covered Plains)
+! Bot1.Battlefield.Avalanche Caller.Activate(Bot1.Battlefield.Island)
+? Bot2.Battlefield.Snow-Covered Plains.Types = Land
+? Bot2.Battlefield.Snow-Covered Plains.Keywords = (absent)
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Snow-Covered Plains.Types = Land
+Bot2.Battlefield.Snow-Covered Plains.Keywords = (absent)

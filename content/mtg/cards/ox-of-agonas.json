@@ -1,0 +1,8 @@
+{
+  "name": "Ox of Agonas",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Ox",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, discard your hand, then draw three cards.\nEscape—{R}{R}, Exile eight other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with a +1/+1 counter on it."
+}

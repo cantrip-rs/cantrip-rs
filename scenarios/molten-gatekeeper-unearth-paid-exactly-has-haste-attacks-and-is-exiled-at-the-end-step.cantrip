@@ -1,0 +1,36 @@
+# Molten Gatekeeper's unearth {R} (CR 702.84a): discarded to Faithless Looting on turn 1, it can't be unearthed then: Mox Ruby is
+# tapped for the Looting and no other source is untapped (Mountain stays in hand), so the one red mana is short. On turn 3 a
+# Mountain's {R} pays it exactly, the pool left empty. It has haste and attacks Bot2 for 2, and is exiled at the next end step.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Molten Gatekeeper
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Molten Gatekeeper; Island)
+! Bot1.Graveyard.Molten Gatekeeper.Activate(Ability: Unearth; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Molten Gatekeeper.Activate(Ability: Unearth)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Attack(Molten Gatekeeper > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Exile = Molten Gatekeeper
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Graveyard = Faithless Looting; Island

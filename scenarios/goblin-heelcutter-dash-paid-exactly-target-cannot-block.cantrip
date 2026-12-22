@@ -1,0 +1,45 @@
+# Goblin Heelcutter's dash {2}{R} (CR 702.109a), paid exactly by a Mountain's {R}, a Mountain and Mox Ruby (pool empty). It has haste, and
+# its attack trigger makes Bot2's Ornithopter unable to block this turn, so Bot2's block is refused and the Heelcutter's 3 damage goes
+# through (Bot2 goes 20 to 17). It returns to its owner's hand at the beginning of the next end step.
+
+[Bot1 Deck]
+Goblin Heelcutter
+Mountain
+Mountain
+Mox Ruby
+Island x3
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Heelcutter.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Attack(Goblin Heelcutter > Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Goblin Heelcutter)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mountain; Mountain; Mox Ruby
+Bot1.Hand = Goblin Heelcutter; Mountain; Island; Island; Island

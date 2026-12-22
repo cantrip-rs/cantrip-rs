@@ -1,0 +1,41 @@
+# Thundering Mightmare is cast with no other creature, so it is unpaired and has no granted ability (CR 702.95b, 613.1f). Bot2 casts
+# Black Lotus and then Memnite on turn 2, two opponent spells that put no counter on it: it stays 3/3, power 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Thundering Mightmare
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thundering Mightmare.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thundering Mightmare.PairedWith = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Thundering Mightmare.Power = 3
+
+[Expect]
+Bot1.Battlefield.Thundering Mightmare.Power = 3
+Bot1.Battlefield.Thundering Mightmare.PairedWith = (absent)

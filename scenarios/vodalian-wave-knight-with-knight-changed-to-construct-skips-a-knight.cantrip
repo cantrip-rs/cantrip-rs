@@ -1,0 +1,43 @@
+# Artificial Evolution changes "Knight" to "Construct" in Vodalian Wave-Knight's text (CR 612.2): Bot1's draw for turn 5 puts a
+# +1/+1 counter on its Memnite, a Construct, and none on its Knight Errant.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Vodalian Wave-Knight
+Memnite
+Artificial Evolution
+Plains
+Knight Errant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Vodalian Wave-Knight.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Vodalian Wave-Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Knight Errant.Cast
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Knight Errant.Counters.PlusOnePlusOne = (absent)

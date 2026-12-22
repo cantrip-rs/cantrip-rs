@@ -25,3 +25,12 @@ pub fn goad_for(g: &mut dyn Game, item: &StackItem, creature: ObjectId, duration
     }
     g.add_effect(item.object, creature, EffectKind::Goaded, duration);
 }
+
+/// "Goad target creature" (CR 701.15a) as a whole ability or spell effect: the first target, nothing if it is no longer a legal
+/// one (CR 608.2b). Taunting Sliver gives Slivers an ability that does it.
+pub fn goad_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        goad(g, item, creature);
+    }
+    Ok(())
+}

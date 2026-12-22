@@ -1,0 +1,62 @@
+# Startled Awake's second ability costs {3}{U}{U}, which four mana can't pay (CR 118.3). It works only at sorcery speed (CR 602.5d), so
+# it is refused in Bot1's upkeep. It puts the card onto the battlefield with its back face up (CR 712.2): Persistent Nightmare, a blue
+# 1/1 with skulk. Grizzly Bears has greater power and is refused as a blocker (CR 702.118b). Its combat damage to Bot2 returns it to
+# Bot1's hand, as Startled Awake (CR 712.6a).
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Startled Awake
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Startled Awake.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Graveyard.Startled Awake.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Startled Awake.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Startled Awake.Activate
+Bot1.Pass
+[T3 Bot1.Attackers]
+? Bot1.Battlefield.Persistent Nightmare.Power = 1
+? Bot1.Battlefield.Persistent Nightmare.Colors = Blue
+? Bot1.Graveyard.Startled Awake = (absent)
+[T5 Bot1.Attackers]
+Bot1.Attack(Persistent Nightmare > Bot2)
+! Bot2.Block(Grizzly Bears > Persistent Nightmare)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Persistent Nightmare = (absent)
+Bot1.Hand.Startled Awake.Colors = Blue

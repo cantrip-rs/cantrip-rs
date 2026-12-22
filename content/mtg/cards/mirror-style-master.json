@@ -1,0 +1,8 @@
+{
+  "name": "Mirror-Style Master",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nWhenever this creature attacks, for each attacking modified creature you control, create a tapped and attacking token that's a copy of that creature. Exile those tokens at end of combat. (Equipment, Auras you control, and counters are modifications.)"
+}

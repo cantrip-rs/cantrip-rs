@@ -1,0 +1,60 @@
+# Lord of Shatterskull Pass (CR 702.87a): level up {1}{R} is an activated ability that can be activated only as a sorcery. Bot1 keeps
+# a Mountain and Mox Jet untapped through Bot2's turn 4, enough for {1}{R}, and the level up is not offered there; on Bot1's own
+# turn 5 the same ability is offered and adds a level.
+
+[Bot1 Deck]
+Mountain x2
+Lord of Shatterskull Pass
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lord of Shatterskull Pass.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 1
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 2
+
+[Expect]
+Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 2

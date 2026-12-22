@@ -1,0 +1,38 @@
+# Mystic Speculation cast for {U} alone, with no buyback: one Mox Sapphire pays it, so the card is not kicked and goes to the
+# graveyard as it resolves (CR 608.2n). The scry 3 still happens: Black Lotus stays on top, and the other two go to the bottom.
+
+[Bot1 Deck]
+Mystic Speculation
+Island
+Mox Sapphire
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mystic Speculation.Cast
+Bot1.Pass
+Bot1.Arrange(Black Lotus | Lightning Bolt; Counterspell)
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot1.Graveyard = Mystic Speculation
+Bot1.Library = Black Lotus; Mountain; Lightning Bolt; Counterspell
+Bot1.Battlefield = Island; Mox Sapphire
+Stack.Count = 0

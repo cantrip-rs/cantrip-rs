@@ -1,0 +1,51 @@
+# {U/R}{U/R}, {T}, Tap two untapped red creatures you control: 3 damage to any target. Raging Goblin and the colorless Memnite are
+# not two red creatures, and Crackleburr, red itself, is tapped by its own {T}: refused (CR 118.3). With Kird Ape, cast this turn, it is
+# paid: a creature tapped for another permanent's cost needn't have been there since the turn began (the ruling, CR 302.6). One blue and one red
+# mana pay the two hybrid symbols (CR 107.4e).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mountain
+Crackleburr
+Raging Goblin
+Kird Ape
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crackleburr.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Crackleburr.Activate(Bot2; Ability: {T}; Cost: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kird Ape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Crackleburr.Activate(Bot2; Ability: {T}; Spend: U, R)
+Bot1.Choose(Raging Goblin; Kird Ape)
+? Bot1.Mana =
+? Bot1.Battlefield.Crackleburr.Tapped = true
+? Bot1.Battlefield.Raging Goblin.Tapped = true
+? Bot1.Battlefield.Kird Ape.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

@@ -1,0 +1,76 @@
+# Rags // Riches, Riches half (CR 101.4, 608.2c, 611.2a): Rags resolves on T3 when Bot2 has no creature. On T4 Bot2 casts a Grizzly Bears and a
+# Llanowar Elves, so when Riches is cast from the graveyard on T5 Bot2 has two creatures and chooses one: the Elves go to Bot1, and Bot2 keeps
+# the Bears. Control is indefinite (Duration::Indefinite): on T7 Bot1 still controls the Elves.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Rags // Riches
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rags // Riches.Cast(Ability: Rags)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Rags // Riches.Cast(Ability: Riches)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Llanowar Elves)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Exile = Rags // Riches

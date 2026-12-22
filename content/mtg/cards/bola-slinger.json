@@ -1,0 +1,8 @@
+{
+  "name": "Bola Slinger",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nWhenever this creature attacks, tap target artifact or creature an opponent controls."
+}

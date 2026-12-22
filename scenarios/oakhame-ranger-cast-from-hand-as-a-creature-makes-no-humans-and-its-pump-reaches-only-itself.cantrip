@@ -1,0 +1,59 @@
+# Oakhame Ranger cast from hand as the creature ({G/W}x4), not the Adventure: no Humans are made and the card goes to the battlefield,
+# not exile. On turn 3 Bot1 has four green-or-white sources (Mox Pearl, Mox Emerald, Forest, Plains) and casts the 2/2 for exactly
+# that; the pool is empty after. On turn 5 its {T} ability makes it 3/3 until end of turn (checked on the next turn: 2/2 again), and
+# it is tapped. Bot2's Ornithopter gets nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Forest
+Oakhame Ranger
+Plains
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Oakhame Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Oakhame Ranger.Power = 2
+? Bot1.Battlefield.Human Token = (absent)
+? Exile.Count = 0
+? Bot1.Graveyard.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Oakhame Ranger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oakhame Ranger.Power = 3
+? Bot1.Battlefield.Oakhame Ranger.Tapped = True
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Oakhame Ranger.Power = 2
+Bot1.Battlefield.Oakhame Ranger.Tapped = False
+Exile.Count = 0

@@ -1,0 +1,40 @@
+# Haste (CR 702.10b): Slash Panther is cast on turn 1 (four Moxen for the {4}, 2 life for the {R/P}) and attacks the same turn.
+# Bot2 has no creature to block with, so its life goes from 20 to 16 and Bot1 pays the 2 life, going to 18.
+
+[Bot1 Deck]
+Slash Panther
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slash Panther.Cast
+Bot1.Modes(Pay 2 life for {R/P})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Slash Panther > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 18
+Bot1.Battlefield.Slash Panther.Keywords = Haste

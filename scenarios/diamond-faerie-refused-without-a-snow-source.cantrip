@@ -1,0 +1,46 @@
+# Diamond Faerie's "{1}{S}" needs one mana from a snow source (CR 107.4h). On turn 5 Bot1's Forest and Island are basic, so the pool of two
+# mana can pay the {1} but not the {S}, and the activation is refused. The Faerie stays 3/3 and the pool keeps its two mana.
+
+[Bot1 Deck]
+Forest
+Island
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Diamond Faerie
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Diamond Faerie.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Diamond Faerie.Activate(Cost: short)
+? Bot1.Battlefield.Diamond Faerie.Power = 3
+? Bot1.Battlefield.Diamond Faerie.Toughness = 3
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Diamond Faerie.Power = 3

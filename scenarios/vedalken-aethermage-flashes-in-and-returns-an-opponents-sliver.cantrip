@@ -1,0 +1,48 @@
+# Flash (CR 702.8): with {1}{U} Bot1 casts Vedalken Aethermage on Bot2's turn. "Return target Sliver": it returns Bot2's
+# Metallic Sliver, the only Sliver, and leaves Memnite.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Vedalken Aethermage
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Metallic Sliver
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vedalken Aethermage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Memnite; Mox Ruby
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Vedalken Aethermage.Power = 1

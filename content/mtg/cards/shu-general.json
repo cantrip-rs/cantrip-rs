@@ -1,0 +1,12 @@
+{
+  "name": "Shu General",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "keywords": [
+    "Vigilance",
+    "Horsemanship"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Singer of Swift Rivers",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, put a shield counter on another target creature you control. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\nYou may cast Merfolk spells as though they had flash.",
+  "keywords": [
+    "Flash"
+  ]
+}

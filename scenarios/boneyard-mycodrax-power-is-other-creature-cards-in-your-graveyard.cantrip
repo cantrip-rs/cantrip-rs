@@ -1,0 +1,36 @@
+# Boneyard Mycodrax's power and toughness (CR 604.3, 109.5): on turn 1 Faithless Looting (Mox Ruby's R) discards Golgari Decoy, a
+# creature card that is not an artifact, and an Island. Then Mycodrax is cast (paid by Mox Jet's B and Mana Crypt's CC). The graveyard
+# holds one other creature card (the Decoy), so Mycodrax is 1/1 and survives. Without it Mycodrax would be 0/0 and die (CR 704.5f);
+# Mycodrax does not count itself.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mana Crypt
+Boneyard Mycodrax
+Faithless Looting
+Golgari Decoy
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Golgari Decoy; Island)
+Bot1.Hand.Boneyard Mycodrax.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Boneyard Mycodrax.Power = 1
+Bot1.Battlefield.Boneyard Mycodrax.Toughness = 1

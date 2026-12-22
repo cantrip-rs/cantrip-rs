@@ -1,0 +1,65 @@
+# Lin Sivvi, Defiant Hero: its "{X}, {T}" search (CR 701.23b) may find nothing. Here X = 2 and the library holds only Thermal Glider (a
+# Rebel of mana value 3, one more than X) and Misshapen Fiend (a Mercenary of mana value 2, not a Rebel). Neither is on offer, so the
+# search finds nothing, nothing enters the battlefield, and the library is still shuffled.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Lin Sivvi, Defiant Hero
+Balduvian Bears
+Island
+Island
+Island x7
+Misshapen Fiend
+Thermal Glider
+Plains x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Lin Sivvi, Defiant Hero.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Lin Sivvi, Defiant Hero.Activate(X: 2; Ability: Search)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Misshapen Fiend)
+! Bot1.Search(Thermal Glider)
+Bot1.Search()
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Lin Sivvi, Defiant Hero.Tapped = true
+Bot1.Battlefield.Thermal Glider = (absent)
+Bot1.Battlefield.Misshapen Fiend = (absent)
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

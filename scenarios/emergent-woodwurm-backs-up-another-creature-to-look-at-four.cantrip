@@ -1,0 +1,69 @@
+# Backup 3 (CR 702.165a) on another creature: Emergent Woodwurm puts three counters on Mother of Runes (4/4), which gains the attack
+# trigger until end of turn. Mother attacks unblocked for four: Bot2 goes to 16, and the trigger looks at the top four cards (X is
+# its power, 4). There Serra Angel (mana value 5) is too big, and Nameless Inversion (2) is no permanent card, for all its creature types. Hill Giant
+# (exactly 4) and Grizzly Bears (2) both qualify, but only one card may be put onto the battlefield: the Giant enters, untapped, and the
+# other three go to the bottom.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mother of Runes
+Emergent Woodwurm
+Forest
+Plains x2
+Serra Angel
+Nameless Inversion
+Hill Giant
+Grizzly Bears
+Plains x5
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Emergent Woodwurm.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Serra Angel)
+! Bot1.Choose(Nameless Inversion)
+! Bot1.Choose(Hill Giant; Grizzly Bears)
+Bot1.Choose(Hill Giant)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mother of Runes.Power = 4
+Bot1.Looked = Serra Angel; Nameless Inversion; Hill Giant; Grizzly Bears
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Battlefield.Grizzly Bears = (absent)

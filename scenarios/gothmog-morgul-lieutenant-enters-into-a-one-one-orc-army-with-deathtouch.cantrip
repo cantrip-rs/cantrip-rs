@@ -1,0 +1,31 @@
+# Gothmog, Morgul Lieutenant {3}{B}: "When Gothmog enters, amass Orcs 1. Creature tokens you control have deathtouch." Bot1 pays with Black Lotus
+# (BBB) and an Island on turn 1. Gothmog's ETB makes a 0/0 black Orc Army that gets one counter (1/1), and the static gives that creature
+# token deathtouch.
+
+[Bot1 Deck]
+Black Lotus
+Gothmog, Morgul Lieutenant
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gothmog, Morgul Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Orc Army Token.Keywords = Deathtouch
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc

@@ -1,0 +1,20 @@
+# Skyshroud Forest: "{T}: Add {G} or {U}. This land deals 1 damage to you." is a mana ability (CR 605.1a) that names its colour as it is
+# activated (CR 106.1a). On turn 3 Bot1 refuses Red, which it does not add, then taps for Blue: one mana, and Bot1 goes from 20 to 19.
+[Bot1 Deck]
+Skyshroud Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Skyshroud Forest.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Skyshroud Forest.Activate(Ability: #2; Color: Red)
+Bot1.Battlefield.Skyshroud Forest.Activate(Ability: #2; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Life = 19
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skyshroud Forest.Tapped = true

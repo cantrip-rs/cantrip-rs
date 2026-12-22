@@ -1,0 +1,55 @@
+# Driven alone (CR 611.2c, 702.19, 510.2, 121.1): on T3 Bot1 casts Driven for {1}{G} before combat. Its Grizzly Bears attacks, and Bot2's
+# Llanowar Elves (1/1) blocks. Trample assigns 1 to the Elves and 1 to Bot2, and the Bears' combat damage to a player draws Bot1 a card.
+# Bot1's hand is Driven and Forest at T1 end. T3 draws, plays a Forest, casts Driven, and draws from the trample damage: 2 cards left.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Driven // Despair
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Driven // Despair.Cast(Ability: Driven)
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 2
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Graveyard = Llanowar Elves
+Bot1.Graveyard = Driven // Despair

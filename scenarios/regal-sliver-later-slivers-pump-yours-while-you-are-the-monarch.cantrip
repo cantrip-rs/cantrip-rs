@@ -1,0 +1,83 @@
+# Regal Sliver enters and Bot1 becomes the monarch. Metallic Sliver enters while Bot1 is: Bot1's Slivers get +1/+1, not Memnite
+# nor Bot2's Metallic Sliver, until end of turn. On turn 2 a second Metallic Sliver of Bot2 triggers nothing, and the first
+# deals combat damage to Bot1, making Bot2 the monarch. On turn 3 Firdoch Core, no creature, triggers nothing; Woodland
+# Changeling makes Bot1 the monarch again and pumps nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Regal Sliver
+Metallic Sliver
+Firdoch Core
+Woodland Changeling
+Island x20
+
+[Bot2 Deck]
+Metallic Sliver
+Mox Jet
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Metallic Sliver)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Regal Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+? Bot1.Battlefield.Regal Sliver.Power = 3
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Regal Sliver.Power = 4
+? Bot1.Battlefield.Regal Sliver.Toughness = 4
+? Bot1.Battlefield.Metallic Sliver.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Metallic Sliver.Power = 1
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Regal Sliver.Power = 3
+? Bot1.Battlefield.Metallic Sliver.Power = 1
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Monarch = Bot1
+Bot2.Attack(Metallic Sliver#1 > Bot1)
+[T3 Bot1.Main1]
+? Monarch = Bot2
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Woodland Changeling.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Monarch = Bot1
+Bot1.Battlefield.Regal Sliver.Power = 3
+Bot1.Battlefield.Woodland Changeling.Power = 2

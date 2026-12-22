@@ -1,0 +1,8 @@
+{
+  "name": "Belligerent Brontodon",
+  "manaCost": "{5}{G}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "Each creature you control assigns combat damage equal to its toughness rather than its power."
+}

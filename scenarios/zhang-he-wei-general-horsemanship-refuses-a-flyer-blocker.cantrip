@@ -1,0 +1,36 @@
+# Zhang He, Wei General's horsemanship (CR 702.31b): Bot2's Ornithopter flies but has no horsemanship, so it cannot block Zhang He (CR 509.1b).
+# Zhang He's 4 damage gets through (20 to 16). Its trigger pumps only the creatures Bot1 controls, so the Ornithopter stays at 0 power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Zhang He, Wei General
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zhang He, Wei General.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Zhang He, Wei General > Bot2)
+! Bot2.Block(Ornithopter > Zhang He, Wei General)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Ornithopter.Power = 0

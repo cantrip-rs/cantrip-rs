@@ -1,0 +1,82 @@
+# Mockery of Nature: "Emerge {7}{G}" (CR 702.119a) sacrificing Grizzly Bears (mana value 2) makes the total {5}{G}: six
+# Forests. Bot2's Ornithopter (an artifact, cast on turn 2) is the only artifact or enchantment, so it is the target. On
+# turn 9 Bot1 has five lands, one short, so emerge is refused. On turn 11 it has six and emerges; the cast trigger's "may"
+# is answered by Accept: the Ornithopter is destroyed and goes to Bot2's graveyard (not its hand). Bot2 plays an Island on
+# each of its turns, so its hand stays at seven and no cleanup discard reaches its graveyard. The trigger resolves while
+# Mockery of Nature is still on the stack (CR 601.2i, 603.3).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Mockery of Nature
+Forest x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Mockery of Nature.Cast(Ability: Emerge; Mana: short)
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Hand.Mockery of Nature.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mockery of Nature = (absent)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+
+[Expect]
+Turn = 11
+Bot1.Graveyard = Grizzly Bears
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 4
+Bot1.Battlefield.Mockery of Nature.Power = 6
+Bot1.Mana =
+Stack.Count = 0

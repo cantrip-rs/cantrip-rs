@@ -1,0 +1,42 @@
+# Toll of the Invasion {2}{B}: "Target opponent reveals their hand. You choose a nonland card from it. That player discards that
+# card. Amass Zombies 1." With two opponents Bot1 names Bot3, not itself, and chooses its Shock: an Island is refused. Bot2
+# discards nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Toll of the Invasion
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Toll of the Invasion.Cast(Bot1)
+Bot1.Hand.Toll of the Invasion.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Shock)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot3.Graveyard = Shock
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,31 @@
+# Wingcrafter enters with no other creature, so it is unpaired and has no flying (CR 702.95a). When Memnite enters after it,
+# the Wingcrafter's soulbond pairs the two (CR 702.95a), and both have flying from then on (CR 702.95b).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Wingcrafter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wingcrafter.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wingcrafter.PairedWith = (absent)
+? Bot1.Battlefield.Wingcrafter.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Wingcrafter.PairedWith = Memnite
+? Bot1.Battlefield.Wingcrafter.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Wingcrafter.PairedWith = Memnite
+Bot1.Battlefield.Memnite.Keywords = Flying

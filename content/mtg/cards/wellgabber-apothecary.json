@@ -1,0 +1,8 @@
+{
+  "name": "Wellgabber Apothecary",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Merfolk Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}{W}: Prevent all damage that would be dealt to target tapped Merfolk or Kithkin creature this turn."
+}

@@ -1,0 +1,26 @@
+# A spell being cast is on the stack, so an ability activated only as a sorcery can't pay for it (CR 601.2a, 602.5d): with Mox Ruby as
+# its only other mana, Bot1 can't cast Goblin Piker ({1}{R}) out of Grinning Ignus. Activated first, at priority, the Ignus' {C}{C}{R} casts it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Grinning Ignus
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grinning Ignus.Cast
+! Bot1.Hand.Goblin Piker.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Grinning Ignus.Activate
+Bot1.Hand.Goblin Piker.Cast
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Goblin Piker

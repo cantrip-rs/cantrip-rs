@@ -1,0 +1,32 @@
+# Cateran Summons {B}: the search is for a Mercenary card, and this library has none (Mighty Mutanimals is a Rebel, and
+# Llanowar Elves is not a Mercenary). Bot1 may find nothing (CR 701.23b): nothing is revealed or put into the hand, and the
+# library is still shuffled (CR 701.24a), with all 13 library cards still there.
+
+[Bot1 Deck]
+Swamp
+Cateran Summons
+Island
+Island
+Island
+Island
+Island
+Llanowar Elves
+Mighty Mutanimals
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Summons.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search()
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Revealed = (absent)
+Bot1.Graveyard = Cateran Summons
+Bot1.Shuffles = 1
+Bot1.Library.Count = 13

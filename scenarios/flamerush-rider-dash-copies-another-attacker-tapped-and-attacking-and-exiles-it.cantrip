@@ -1,0 +1,50 @@
+# Flamerush Rider's dash {2}{R}{R} (CR 702.109a), paid exactly by two Mountains (R, R) and Mox Pearl and Mox Jet (generic), so the pool ends
+# empty. No green source is in play, so a {G} in place of a {R} could not be paid. It has haste and attacks with Ornithopter. Its attack
+# trigger's only legal target is "another" attacking creature, so the engine picks Ornithopter (no prompt): a token copy of it enters tapped
+# and attacking (Battlefield 7 with it), and the token is exiled at end of combat. The original Ornithopter is not exiled: the exile zone is
+# empty at the end. Flamerush Rider deals 3 (Bot2 goes 20 to 17) and returns to its owner's hand at the beginning of the next end step.
+
+[Bot1 Deck]
+Flamerush Rider
+Ornithopter
+Mountain
+Mountain
+Mox Pearl
+Mox Jet
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flamerush Rider.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Attack(Flamerush Rider > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Ornithopter#2.Tapped = true
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mountain; Mountain; Mox Pearl; Mox Jet; Ornithopter
+Bot1.Hand = Flamerush Rider; Mountain; Island
+Exile.Count = 0

@@ -1,0 +1,38 @@
+# Invade the City: X counts instant and sorcery cards in Bot1's graveyard. Bot1 casts Lightning Bolt at Bot2 on turn 1 with Mox Ruby, so the
+# graveyard holds one instant. On turn 3 Invade the City resolves with X = 1 (the Invade itself is not yet in the graveyard): a 1/1 Zombie Army.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Invade the City
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invade the City.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie

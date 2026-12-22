@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// is still where it is cast from: a Proft cast from the graveyard is one of the cards there, and the ruling asks for seven
 /// OTHER cards, so it is not counted.
 fn seven_other_cards_in_your_graveyard(q: &dyn Query, asker: &Asker) -> bool {
-    q.state().zone(Zone::graveyard(asker.controller)).iter().filter(|&&card| card != asker.source).count() >= 7
+    q.state().graveyard_cards(asker.controller).filter(|&card| card != asker.source).count() >= 7
 }
 
 pub static CARD: CardDef = CardDef {

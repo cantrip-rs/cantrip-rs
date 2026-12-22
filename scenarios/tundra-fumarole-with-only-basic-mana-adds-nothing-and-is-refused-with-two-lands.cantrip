@@ -1,0 +1,47 @@
+# Tundra Fumarole (CR 601.2h, 107.4h, 106.3): with two Mountains in play on turn 3 its {1}{R}{R} is short by one (refused, Cost: short),
+# and on turn 5 it is paid by three Mountains, none snow. No {S} is spent, so no {C} is added: the pool is empty after the spell
+# resolves and in the second main phase, and Memnite (1/1, Bot2's) dies to the 4 damage.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Tundra Fumarole
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Tundra Fumarole.Cast(Target: Memnite; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Tundra Fumarole.Cast(Target: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20

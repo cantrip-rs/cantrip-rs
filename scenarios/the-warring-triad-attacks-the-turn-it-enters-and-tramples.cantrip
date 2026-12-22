@@ -1,0 +1,41 @@
+# Five Black Lotuses, Thought Scour and the two cards it mills leave eight cards in Bot1's graveyard, so The Warring Triad enters on
+# turn 3 as a creature. Its haste lets it attack that turn, and its trample carries 3 of its 5 damage past the 0/2 Ornithopter that
+# blocks it.
+
+[Bot1 Deck]
+5 Black Lotus
+Thought Scour
+The Warring Triad
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Warring Triad.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 8
+? Bot1.Battlefield.The Warring Triad.Types = Artifact; Creature
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Warring Triad > Bot2)
+Bot2.Block(Ornithopter > The Warring Triad)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

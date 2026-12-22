@@ -677,6 +677,13 @@ impl GameState {
         self.library_cards(player).next()
     }
 
+    /// The cards in `player`'s graveyard, in its order (the top last): every object there that is a card (`Obj::is_card`). A
+    /// token that died stays in the zone's own list until the state-based actions end it (CR 111.7), which is after the rest of
+    /// the spell or ability that killed it, so what counts or chooses "cards in a graveyard" reads this, never that list.
+    pub fn graveyard_cards(&self, player: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
+        self.zone(Zone::graveyard(player)).iter().copied().filter(move |&id| self.obj(id).is_card())
+    }
+
     /// Whether a resolved spell or ability's effect has taken all of `id`'s abilities (CR 611.2, 613.1f). Only half of
     /// the answer: a static ability may take them too, which only the layers know, so every rule asks
     /// `Query::lost_all_abilities` (`layers::lost_all_abilities`), never this. Free while no effect is lasting.
@@ -785,7 +792,7 @@ impl GameState {
 
     /// Changes one object's row.
     pub fn update_obj(&mut self, id: ObjectId, f: impl FnOnce(&mut Obj)) {
-        let old = self.objects[id.index()];
+        let old = self.objects[id.index()].clone();
         f(&mut self.objects[id.index()]);
         if self.objects[id.index()] != old {
             self.log(Undo::Object(id, Box::new(old)));
@@ -796,7 +803,7 @@ impl GameState {
     /// A new object, in no zone's list yet.
     pub fn push_obj(&mut self, obj: Obj) -> ObjectId {
         // A new object has no counters (CR 400.7): those it arrives with are put on it by the put path once it is here
-        // (`cantrip_rules::counters`). `Obj` is `Copy`, so a copy of an object that has some would bring them in past it.
+        // (`cantrip_rules::counters`). A copy of an object that has some would bring them in past it.
         debug_assert!(!obj.has_counters(), "a new object carries counters past the put path");
         let id = ObjectId(self.objects.len() as u32);
         self.objects.push(obj);
@@ -810,7 +817,7 @@ impl GameState {
     pub fn push_as_it_was(&mut self, id: ObjectId, known: LastKnown) -> ObjectId {
         let it = ObjectId(self.objects.len() as u32);
         let known = self.last_known_push(LastKnown { id: it, ..known });
-        let mut o = *self.obj(id);
+        let mut o = self.obj(id).clone();
         o.zone = Zone::GONE;
         o.last_known = Some(known);
         o.commander_id = o.commander_id.or(o.commander.then_some(id));
@@ -1845,7 +1852,7 @@ impl GameState {
     /// It orders effects and no more: the permanent is the same object, and the abilities its static abilities give are those
     /// they gave before (CR 607.5, 113.2c, `Acquired::stamp`).
     pub fn give_new_timestamp(&mut self, id: ObjectId) {
-        let obj = self.objects[id.index()];
+        let obj = self.objects[id.index()].clone();
         let entered_with = |kind: CounterKind| obj.counters(kind) > 0 && !self.counter_stamps.iter().any(|s| s.object == id && s.kind == kind);
         if CounterKind::KEYWORDS.into_iter().any(entered_with) {
             let kept: Vec<CounterStamp> =
@@ -2787,8 +2794,8 @@ impl GameState {
     /// The entry that undoes applying `undo` to the state as it is now.
     fn inverse(&self, undo: &Undo) -> Undo {
         match undo {
-            Undo::Object(id, _) => Undo::Object(*id, Box::new(self.objects[id.index()])),
-            Undo::ObjectPushed => Undo::ObjectPopped(Box::new(*self.objects.last().expect("an object"))),
+            Undo::Object(id, _) => Undo::Object(*id, Box::new(self.objects[id.index()].clone())),
+            Undo::ObjectPushed => Undo::ObjectPopped(Box::new(self.objects.last().expect("an object").clone())),
             Undo::ObjectPopped(_) => Undo::ObjectPushed,
             Undo::Player(p, _) => Undo::Player(*p, Box::new(self.players[p.index()])),
             Undo::Turn(_) => Undo::Turn(Box::new(self.turn)),

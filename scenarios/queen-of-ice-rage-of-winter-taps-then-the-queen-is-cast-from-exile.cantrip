@@ -1,0 +1,57 @@
+# Queen of Ice // Rage of Winter (CR 701.26b, 502.3): Rage of Winter taps Bot2's Grizzly Bears, which then doesn't untap during
+# Bot2's next untap step (turn 4), so it is still tapped on turn 4 and untaps on turn 6. The Queen is cast from exile on turn 5 for
+# {2}{U}.
+
+[Bot1 Deck]
+Island x3
+Queen of Ice
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Queen of Ice.Cast(Ability: Rage of Winter; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Queen of Ice
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Exile.Queen of Ice.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Queen of Ice.Power = 2
+Bot1.Battlefield.Queen of Ice.Toughness = 3
+Exile.Count = 0

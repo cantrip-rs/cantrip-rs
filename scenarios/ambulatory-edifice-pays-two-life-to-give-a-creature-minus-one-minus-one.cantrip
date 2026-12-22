@@ -1,0 +1,48 @@
+# Ambulatory Edifice {2}{B}: "When this creature enters, you may pay 2 life. When you do, target creature gets -1/-1 until end of turn."
+# Bot1 pays 2 life (CR 119.4), and the reflexive trigger (CR 603.12) targets Elvish Mystic (1/1): it dies (CR 704.5f). An Island is refused as a
+# target that is not a creature (CR 115.1). Black Lotus (black) pays the cost.
+
+[Bot1 Deck]
+Ambulatory Edifice
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ambulatory Edifice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Accept
+! Bot1.Target(Island)
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Graveyard = Elvish Mystic
+
+[Expect]
+Bot2.Graveyard = Elvish Mystic
+Bot1.Life = 18
+Bot2.Battlefield.Ornithopter.Toughness = 2

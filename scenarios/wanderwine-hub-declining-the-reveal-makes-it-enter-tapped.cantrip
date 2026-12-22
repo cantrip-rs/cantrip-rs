@@ -1,0 +1,21 @@
+# Wanderwine Hub: "you may reveal a Merfolk card from your hand. If you don't, this land enters tapped" (CR 614.1d). Bot1 declines,
+# so the Hub enters tapped and cannot be tapped for mana that turn, even though Coral Merfolk is in its hand.
+
+[Bot1 Deck]
+Wanderwine Hub
+Coral Merfolk
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wanderwine Hub.Play
+Bot1.Decline
+? Bot1.Battlefield.Wanderwine Hub.Tapped = true
+! Bot1.Battlefield.Wanderwine Hub.Activate(Color: White)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Wanderwine Hub.Tapped = true
+Bot1.Hand = Coral Merfolk; Island; Island; Island; Island; Island

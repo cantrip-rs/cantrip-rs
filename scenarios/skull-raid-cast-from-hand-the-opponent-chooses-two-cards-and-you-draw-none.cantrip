@@ -1,0 +1,32 @@
+# Skull Raid, cast from hand for {3}{B}, targets only an opponent: aimed at Bot1 it is refused. Bot2 chooses which two of its cards it discards
+# (CR 701.9b), and as two were discarded Bot1 draws nothing.
+
+[Bot1 Deck]
+Skull Raid
+Mox Ruby
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Skull Raid.Cast(Bot1)
+Bot1.Hand.Skull Raid.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Mountain)
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 3
+Bot2.Hand.Lightning Bolt.Colors = Red
+Bot2.Hand.Count = 5
+Bot1.Hand.Count = 5

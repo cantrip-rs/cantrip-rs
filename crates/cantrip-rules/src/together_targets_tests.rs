@@ -6,8 +6,9 @@
 //! it allows taken, the host's check offers only what keeps the set legal, a count no set the rule allows reaches is no
 //! legal announcement, and the set is judged again as the spell resolves (CR 608.2b): one the rule no longer allows makes
 //! every target of the slot illegal (Nethroi, Apex of Death's ruling: "Return any number of target creature cards with total
-//! power 10 or less", a power defined by a characteristic-defining ability growing), a target gone read as it last was (Run
-//! Away Together's), where a target that loses a quality of its own is illegal alone. Whether a slot's fewest targets can be
+//! power 10 or less", a power defined by a characteristic-defining ability growing), and a target that loses a quality of its
+//! own is illegal alone. An illegal one of "any number of" or "up to N" targets is left out as the others are judged (V.A.T.S.'s
+//! ruling); of a fixed number of targets it is still read, as it last was if it has left (Run Away Together's). Whether a slot's fewest targets can be
 //! chosen together is found exactly and quickly, however many cards there are.
 use crate::{Game, Setup};
 use cantrip_api::select::{Bits, Choice, LargestFn, SelectFn, Verdict, largest_distinct, largest_within, set_part, set_tallied};
@@ -22,6 +23,8 @@ const fn creature(name: &'static str, cost: ManaCost) -> CardDef {
     CardDef { name, cost, has_cost: true, types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1), ..CardDef::BLANK }
 }
 
+static NONCREATURE_ONE: CardDef =
+    CardDef { name: "Together Test Noncreature", cost: ManaCost { generic: 1, ..ManaCost::ZERO }, has_cost: true, types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
 static ONE: CardDef = creature("Together Test One", ManaCost { generic: 1, ..ManaCost::ZERO });
 
 /// Ten creature cards of mana values 0 to 9, for a graveyard of many.
@@ -214,6 +217,17 @@ static PATCH: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// {0} sorcery: "Return two target creature cards with different mana values from your graveyard to the battlefield."
+static PAIR: CardDef = CardDef {
+    name: "Together Test Pair",
+    has_cost: true,
+    types: TypeSet::of(&[CardType::Sorcery]),
+    spell: spell(&PAIR_TARGETS, return_legal),
+    ..CardDef::BLANK
+};
+
+static PAIR_TARGETS: [TargetSpec; 1] = [target(creature_card_in_your_graveyard).between(2, 2).together(DIFFERENT)];
+
 static REUNION_TARGETS: [TargetSpec; 1] =
     [TargetSpec { min: 0, max: TargetSpec::ANY_NUMBER, ..target(creature_card_in_your_graveyard) }.together(TOTAL_POWER_AT_MOST_TWO)];
 
@@ -238,7 +252,7 @@ static DRAW: CardDef = CardDef { name: "Together Test Draw", has_cost: true, typ
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new(RANGE.iter().chain([&FILLER, &ONE, &OTHER_ONE, &TWO, &THREE, &FIVE, &STAR, &AWAKENING, &REST, &PATCH, &REUNION, &DRAW, &GATHER, &SOZIN, &REDIRECT]))));
+        Box::leak(Box::new(CardTable::new(RANGE.iter().chain([&FILLER, &ONE, &OTHER_ONE, &TWO, &THREE, &FIVE, &STAR, &AWAKENING, &REST, &PATCH, &REUNION, &DRAW, &GATHER, &SOZIN, &REDIRECT, &PAIR, &NONCREATURE_ONE]))));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -422,26 +436,57 @@ fn a_set_the_rule_still_allows_resolves() {
     assert_eq!((zone_of(&g, star), zone_of(&g, one)), (ZoneKind::Battlefield, ZoneKind::Battlefield));
 }
 
+/// `card` leaves its graveyard for exile.
+fn leaves(g: &mut Game, card: ObjectId) {
+    let mut cx = crate::Cx { g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::ops::move_to_for(&mut cx, card, Zone::exile(YOU), ZoneReason::Other);
+}
+
+/// Whether target `slot` of the only item on the stack is legal.
+fn legal(g: &Game, slot: usize) -> bool {
+    crate::resolve::target_legal(g.cards, &g.state, &g.log, &g.state.stack[0], slot)
+}
+
 #[test]
-fn a_target_gone_is_still_judged_with_the_others_as_it_last_was() {
-    let (mut g, patch, [one, _, two, _]) = board(&PATCH, 0);
-    let r = cast(&mut g, patch, None);
+fn an_illegal_one_of_up_to_n_targets_is_not_judged_with_the_others() {
+    // Two becomes a card of mana value 3 once One is illegal: alone within the 3 allowed, over it if One's 1 still counted. One has
+    // left the graveyard, or is there and no longer a creature card.
+    for gone in [true, false] {
+        let (mut g, patch, [one, _, two, _]) = board(&PATCH, 0);
+        let r = cast(&mut g, patch, None);
+        answer(&mut g, &r, Answer::Targets(objects(&[one, two])));
+        let r = next(&mut g);
+        pay(&mut g, r);
+        assert!(legal(&g, 0) && legal(&g, 1), "total mana value 3");
+        let three = g.cards.id_of(&THREE);
+        if gone {
+            leaves(&mut g, one);
+            g.state.update_obj(two, |o| o.card = three);
+        } else {
+            g.state.update_obj(two, |o| o.card = three);
+            assert!(!legal(&g, 0) && !legal(&g, 1), "both legal alone, total mana value 4");
+            // A noncreature card of mana value 1.
+            let noncreature = g.cards.id_of(&NONCREATURE_ONE);
+            g.state.update_obj(one, |o| o.card = noncreature);
+        }
+        assert!(!legal(&g, 0) && legal(&g, 1), "only the legal targets are compared (V.A.T.S.'s ruling); gone: {gone}");
+    }
+}
+
+#[test]
+fn an_illegal_one_of_a_fixed_number_of_targets_is_still_judged_with_the_others_as_it_last_was() {
+    let (mut g, pair, [one, _, two, _]) = board(&PAIR, 0);
+    let r = cast(&mut g, pair, None);
     answer(&mut g, &r, Answer::Targets(objects(&[one, two])));
     let r = next(&mut g);
     pay(&mut g, r);
-    let item = g.state.stack[0];
-    let legal = |g: &Game, slot: usize| crate::resolve::target_legal(g.cards, &g.state, &g.log, &item, slot);
-    assert!(legal(&g, 0) && legal(&g, 1), "total mana value 3");
-    // One leaves the graveyard: it is illegal, and Two, with One as it last was, still within 3 (Run Away Together's ruling).
-    {
-        let mut cx = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
-        crate::ops::move_to_for(&mut cx, one, Zone::exile(YOU), ZoneReason::Other);
-    }
-    assert!(!legal(&g, 0) && legal(&g, 1));
-    // Two's mana value becomes 3: with One's 1 as it last was, the total is 4, and Two is illegal too.
-    let three = g.cards.id_of(&THREE);
-    g.state.update_obj(two, |o| o.card = three);
-    assert!(!legal(&g, 0) && !legal(&g, 1), "One, gone, still counts as it last was");
+    assert!(legal(&g, 0) && legal(&g, 1), "mana values 1 and 2");
+    leaves(&mut g, one);
+    assert!(!legal(&g, 0) && legal(&g, 1), "the other is still a legal target (Run Away Together's and Unbury's rulings)");
+    // Two's mana value becomes 1, which One's was as it left.
+    let other = g.cards.id_of(&OTHER_ONE);
+    g.state.update_obj(two, |o| o.card = other);
+    assert!(!legal(&g, 0) && !legal(&g, 1), "One, gone, is still read as it last was");
 }
 
 #[test]

@@ -1,0 +1,52 @@
+# Backup 1 (CR 702.165a) targeting itself: Archpriest of Shadows gets the counter (4/4 -> 5/5) and keeps its printed deathtouch and
+# combat-damage return. Bot2's Bolt kills Mother of Runes on turn 2. Archpriest attacks unblocked on turn 5 for five: Bot2 goes to
+# 15 and the trigger returns Mother from Bot1's graveyard to the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mother of Runes
+Archpriest of Shadows
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mother of Runes)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Archpriest of Shadows.Cast
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Attack(Archpriest of Shadows > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Battlefield.Archpriest of Shadows.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Archpriest of Shadows.Power = 5
+Bot1.Battlefield.Archpriest of Shadows.Toughness = 5
+Bot1.Battlefield.Archpriest of Shadows.Keywords = Deathtouch
+Bot1.Battlefield.Mother of Runes.Power = 1

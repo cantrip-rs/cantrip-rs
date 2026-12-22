@@ -1,0 +1,70 @@
+# A copy of a spell has the alternative cost paid for the original (CR 707.10): Choreographed Sparks copies Rafter Demon cast
+# for its spectacle cost, and Bot2 discards once for the token and once for the card.
+
+[Bot1 Deck]
+Gleemox x5
+Lightning Bolt
+Rafter Demon
+Black Lotus
+Choreographed Sparks
+Island x11
+
+[Bot2 Deck]
+Shock
+Giant Growth
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Rafter Demon.Cast(Ability: Spectacle)
+Bot1.Hand.Choreographed Sparks.Cast
+Bot1.Modes(2)
+Bot1.Target(Stack.Rafter Demon)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Giant Growth)
+
+[Expect]
+Bot2.Graveyard = Giant Growth; Shock
+Bot1.Battlefield.Rafter Demon#2.Power = 4

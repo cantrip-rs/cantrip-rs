@@ -294,7 +294,9 @@ impl Could {
                     continue;
                 }
                 takes |= cards.mana_effect_sacrifices[ability.card.0 as usize] || activation_takes_a_permanent(def);
-                could.tap |= reads.taps && (def.cost.taps() || def.cost.parts.chooses_permanents_to(pay::Act::Tap));
+                could.tap |= reads.taps
+                    && (def.cost.taps() || def.cost.untaps()
+                        || [pay::Act::Tap, pay::Act::Untap].iter().any(|&act| def.cost.parts.chooses_permanents_to(act)));
                 let made = could.makes(cx, ability, def);
                 could.permanents |= made.permanents;
                 could.life |= made.life;

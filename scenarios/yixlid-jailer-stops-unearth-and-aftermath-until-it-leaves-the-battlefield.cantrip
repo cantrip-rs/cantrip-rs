@@ -1,0 +1,54 @@
+# Yixlid Jailer takes from cards in graveyards their activated abilities that work there (Dregscape Zombie's unearth {B}, CR
+# 702.84a) and aftermath, a static ability of the half that has it (CR 702.127a, Dusk // Dawn's Dawn, {3}{W}{W}), with the
+# mana for each in the pool. Once Fatal Push has destroyed the Jailer, Dawn is cast from the graveyard: it returns the two
+# creature cards with power 2 there.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Dusk // Dawn
+Dregscape Zombie
+Yixlid Jailer
+Black Lotus
+Black Lotus
+Black Lotus
+Fatal Push
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dusk // Dawn; Dregscape Zombie)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Battlefield = Mox Ruby; Yixlid Jailer
+! Bot1.Graveyard.Dregscape Zombie.Activate(Ability: Unearth)
+! Bot1.Graveyard.Dusk // Dawn.Cast(Ability: Dawn)
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Yixlid Jailer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Dusk // Dawn.Cast(Ability: Dawn)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dusk // Dawn
+Bot1.Hand = Dregscape Zombie; Yixlid Jailer

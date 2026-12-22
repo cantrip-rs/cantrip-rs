@@ -1,0 +1,41 @@
+# Pitiless Horde cast on turn 3 for its mana cost {2}{B}, paid by Swamp, Mox Jet and Mox Pearl. It has no haste: its attack is refused
+# that turn (CR 302.6), while Memnite, there since turn 1, attacks. It was not dashed, so it stays through the end step, and Bot1 loses
+# 2 life in its next upkeep, on turn 5, and none in Bot2's.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Pitiless Horde
+Memnite
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pitiless Horde.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Pitiless Horde > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 19
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl; Memnite; Pitiless Horde

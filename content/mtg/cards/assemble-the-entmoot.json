@@ -1,0 +1,6 @@
+{
+  "name": "Assemble the Entmoot",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have reach.\nSacrifice this enchantment: Create three tapped X/X green Treefolk creature tokens, where X is the amount of life you gained this turn. Put a reach counter on each of them."
+}

@@ -1,0 +1,61 @@
+# The same board as the payment scenario, but Bot2 casts only Mox Jet and Mox Ruby, so it has two mana and cannot pay the
+# {3} that Circular Logic asks for (CR 118.12). It declines, and Mox Pearl is countered. Mox Sapphire stays in Bot2's hand.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Circular Logic
+Island
+Island
+Island
+Island
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Forest; Forest)
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Circular Logic.Cast(Stack.Mox Pearl)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Circular Logic; Faithless Looting; Forest; Forest
+Bot2.Graveyard = Mox Pearl
+Bot2.Battlefield = Mox Jet; Mox Ruby
+Exile.Count = 0

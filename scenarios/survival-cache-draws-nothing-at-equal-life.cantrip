@@ -1,0 +1,50 @@
+# Survival Cache (CR 608.2c): "Then if you have more life than an opponent, draw a card." Bot2's Shock puts Bot1 at 18, so on turn 3 the
+# Cache brings it to 20, level with Bot2: that is not more, and Bot1 draws nothing. The spell still rebounds: turn 5's free cast
+# makes it 22 to 20, and Bot1 draws the Mountain.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Survival Cache
+Plains x3
+Forest
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Survival Cache.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Hand = Forest; Plains; Plains; Plains
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand = Forest; Mountain; Plains; Plains; Plains
+Bot1.Graveyard = Survival Cache

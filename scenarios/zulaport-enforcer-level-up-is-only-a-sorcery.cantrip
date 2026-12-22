@@ -1,0 +1,62 @@
+# Zulaport Enforcer (CR 702.87, level up is sorcery speed): on Bot2's turn 4 Bot1 has four untapped mana (two Swamps, Mox Pearl, Mox Ruby),
+# enough for {4}, yet level up is refused because it is not Bot1's main phase with an empty stack. On Bot1's turn 5 the same ability is
+# offered and the card reaches level 1 (3/3).
+
+[Bot1 Deck]
+Swamp x2
+Zulaport Enforcer
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Mountain x7
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zulaport Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zulaport Enforcer.Power = 1
+? Bot1.Battlefield.Zulaport Enforcer.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Zulaport Enforcer.Activate(Ability: Level up)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Zulaport Enforcer.Power = 1
+? Bot1.Battlefield.Zulaport Enforcer.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Zulaport Enforcer.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zulaport Enforcer.Counters.Level = 1
+? Bot1.Battlefield.Zulaport Enforcer.Power = 3
+? Bot1.Battlefield.Zulaport Enforcer.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Zulaport Enforcer.Counters.Level = 1
+Bot1.Battlefield.Zulaport Enforcer.Power = 3

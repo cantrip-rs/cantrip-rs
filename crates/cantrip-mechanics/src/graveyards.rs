@@ -7,7 +7,21 @@ use cantrip_api::*;
 /// creature card in a graveyard", Echoing Deeps's "a land card in a graveyard" and Necrotic Ooze's "creature cards in all
 /// graveyards". The caller narrows them by card type.
 pub fn cards_in_graveyards(s: &GameState) -> impl Iterator<Item = ObjectId> + '_ {
-    s.seats().flat_map(|p| s.zone(Zone::graveyard(p)).iter().copied())
+    s.seats().flat_map(|p| s.graveyard_cards(p))
+}
+
+/// "As this enters, exile [`count`] creature cards from your graveyard" (CR 614.1c, 614.12): a replacement effect, so the choice
+/// is made before the permanent is on the battlefield and nobody can respond to it. The cards are linked to the permanent
+/// `entering` becomes (CR 607.2b), for its other ability to find, and returned as they are in exile. Mimeoplasm, Revered One (up to X)
+/// and Sutured Ghoul (any number) print it.
+pub fn as_this_enters_exile_creature_cards(g: &mut dyn Game, entering: &Entering, count: Count) -> Result<Vec<ObjectId>, Suspend> {
+    let asker = g.enters_asker(entering, entering.controller);
+    let cards = g.state().zone(Zone::graveyard(entering.controller)).iter().rev().copied()
+        .filter(|&id| crate::targets::card_in_your_graveyard(g, &asker, Target::Object(id), &[]))
+        .collect();
+    let rule = crate::select::creature_cards(count);
+    let selected = crate::choose::select(g, entering.controller, entering.object, Purpose::Exile, cards, rule)?;
+    Ok(g.exile_with(&selected, g.enters_linked(entering), false))
 }
 
 /// Every creature card in every graveyard (CR 404.1), by the characteristics it has there now: Lhurgoyf's and Cruel

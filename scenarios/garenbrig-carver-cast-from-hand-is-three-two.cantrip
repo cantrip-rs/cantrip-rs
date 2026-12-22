@@ -1,0 +1,35 @@
+# Garenbrig Carver (CR 202.2): a {3}{G} 3/2 with no abilities. On turn 1 Bot1 casts it from hand with Forest (green) and three Moxes,
+# a plain creature cast: it is not the Adventure, so Shield's Might is not used and the card is not exiled.
+
+[Bot1 Deck]
+Garenbrig Carver
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Garenbrig Carver.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Garenbrig Carver.Power = 3
+Bot1.Battlefield.Garenbrig Carver.Toughness = 2
+Exile.Count = 0

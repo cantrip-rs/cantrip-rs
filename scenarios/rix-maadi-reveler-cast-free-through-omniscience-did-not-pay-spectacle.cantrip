@@ -1,0 +1,32 @@
+# Bot1 puts Omniscience onto the battlefield with Show and Tell on turn 1 and casts Rix Maadi Reveler without paying its mana cost. That
+# is an alternative cost, but not Rix's spectacle cost (CR 118.9a), so Rix discards one card, the chosen Plains, and draws one.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+Omniscience
+Rix Maadi Reveler
+Plains
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Rix Maadi Reveler.Cast(Ability: Without paying)
+Bot1.Choose(Plains)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Island; Omniscience; Rix Maadi Reveler
+Bot1.Hand = Swamp; Mountain
+Bot1.Graveyard = Plains; Show and Tell; Black Lotus
+Bot1.Library.Count = 10

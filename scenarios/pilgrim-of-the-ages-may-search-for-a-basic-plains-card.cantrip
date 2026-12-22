@@ -1,0 +1,34 @@
+# Pilgrim of the Ages: "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into
+# your hand, then shuffle." Island (basic, not a Plains) and Tundra (a Plains, not basic) are refused, as are two cards; one
+# Plains is found, revealed and drawn, and the library shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Pilgrim of the Ages
+Island x5
+Plains x2
+Tundra
+Island x17
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pilgrim of the Ages.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Tundra)
+! Bot1.Search(Plains; Plains)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Plains
+Bot1.Revealed = Plains
+Bot1.Shuffles = 1

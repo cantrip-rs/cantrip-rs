@@ -1,0 +1,53 @@
+# Grotag Bug-Catcher with Cabal Evangel (Cleric) beside it: the party is two (Cleric and Warrior), so Grotag gets +2/+0 when it attacks and
+# is a 3/2 attacker. Bot2 has no creature, so three damage goes through: 20 to 17. Grotag is cast on turn 1 (Swamp and Mox Ruby), so it
+# is not summoning sick on turn 3, when Cabal Evangel is cast (Swamp and Mox Jet) and then the attack is made.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Grotag Bug-Catcher
+Cabal Evangel
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grotag Bug-Catcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grotag Bug-Catcher > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Grotag Bug-Catcher.Power = 3
+Bot1.Battlefield.Grotag Bug-Catcher.Toughness = 2

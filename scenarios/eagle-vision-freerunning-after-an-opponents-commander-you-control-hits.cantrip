@@ -1,0 +1,57 @@
+# Eagle Vision, "Freerunning {1}{U}" (CR 702.173a): "a commander under your control" is any commander you controlled as it
+# dealt the damage, whoever owns it. Bot1 takes Bot2's commander Raging Goblin with Act of Treason, it deals combat damage to
+# Bot2 (40 -> 39), and freerunning is offered for exactly {1}{U}, from Mox Sapphire and Mox Jet.
+
+[Format]
+Commander
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Act of Treason
+Eagle Vision
+Island x40
+
+[Bot2 Deck]
+Mox Ruby
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Raging Goblin > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 39
+Bot1.Hand.Eagle Vision.Cast(Ability: Freerunning)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Eagle Vision; Act of Treason; Black Lotus

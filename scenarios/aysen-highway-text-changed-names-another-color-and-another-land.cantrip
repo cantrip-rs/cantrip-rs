@@ -1,0 +1,56 @@
+# "White" and "plains" are words of Aysen Highway's text (CR 612.2). Sleight of Mind turns white into green: Grizzly Bears has the
+# plainswalk and Savannah Lions has none. Magical Hack then turns plainswalk into islandwalk.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aysen Highway
+Plains
+Savannah Lions
+Mox Sapphire
+Sleight of Mind
+Black Lotus
+Grizzly Bears
+Magical Hack
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aysen Highway.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Aysen Highway)
+Bot1.Colors(White)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Plainswalk
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Aysen Highway)
+Bot1.Modes(Plains)
+Bot1.Modes(Island)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Islandwalk
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Keywords = Islandwalk
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)

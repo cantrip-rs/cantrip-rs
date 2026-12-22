@@ -1114,23 +1114,28 @@ parts that say only how many they take add into one ("discard a card" and escala
 cards"); a filtered one ("discard a land card", retrace's, CR 702.81a), a part of another kind, each takes its own place.
 Where costs are joined past four the join is no cost: `Cost::try_and` says `None`, and `Cost::and` gives a cost marked
 `overflowed`, which the payment refuses (`pay_scheduled_costs`). A cast or an activation whose costs can't be held together
-(`add_extra_totals`: its additional costs, a permission's, a chosen one, an optional one, its kickers', escalate's, the cost
-its targets define) is taken back, and the advice of a mode, a kicker or a way of paying judges it unpayable: never a
+(`add_extra_totals`: its additional costs, a permission's, a chosen one, an optional one, its kickers', escalate's, the splice
+costs, the cost its targets define) is taken back, and the advice of a mode, a kicker or a way of paying judges it unpayable: never a
 panic, and never paid or judged as less than it asks. A cost printed with more than four is marked `overflowed` as it is
 built, and refused as any such join is.
 
 Play cannot reach it. A printed cost has three parts at most (the fetch lands' "{T}, Pay 1 life, Sacrifice this land"; a
 card's test holds every printed cost to four, `printed_costs_hold_their_parts`), and a join, permanents chosen apart (which
-each cost keeps on its own), comes to three at most for every card implemented, cast every way any permission allows
-(counted 2026-12-15, behold, forage, blight, craft and counters from among counted as the parts they become). The same test
+each cost keeps on its own), comes to four at most for every card implemented, cast every way any permission allows
+(counted 2026-12-22). One spell comes to four: We Say Thee Nay!, the only Arcane spell with an additional cost of its own, by
+its teamwork, one permission's additional cost (Festival of Embers's 1 life, or retrace's discard: a spell is cast by one
+permission) and the splice costs of Horobi's Whisper and Roar of Jukai. Every other splice cost is mana, or permanents chosen;
+what a static ability imposes (Drought) and a casualty granted (Silverquill) are paid apart and join none of this. So no cast
+needs a fifth, and four is what a cost holds, with none to spare: a card that adds one more to such a cast raises `PayParts::MOST`
+as it is added, which the test then demands. The same test
 proves it on the whole card table (`every_join_a_cast_or_an_activation_makes_holds_all_its_parts`): each card's additional cost
 joined with what every permission in the table adds, escalate's, each of its ways of paying, its optional cost, its kicker's
 (each paid once and paid again: multikicker, replicate and escalate pay one cost so many times, `Cost::times`, never one more
-part for each) and the cost its targets define, and each activated ability's cost with each of its ways of paying it - more
-than any game allows: two at most today, held to three. Splice onto Arcane adds mana alone (`CardDef::splice`), and a copy
-pays no cost (CR 707.10).
+part for each), the cost its targets define and the splice costs of every card that could be spliced onto it at once
+(`CardDef::splice`, two parts between them however many are spliced), and each activated ability's cost with each of its ways
+of paying it - more than any game allows. A copy pays no cost (CR 707.10).
 
-**Scenarios.** None: no printed card reaches it. Unit tests: `costs_joined_past_what_a_cost_holds_are_refused_without_a_panic`
+**Scenarios.** None: no card implemented reaches it. Unit tests: `costs_joined_past_what_a_cost_holds_are_refused_without_a_panic`
 (`cantrip-api`), `a_cast_whose_costs_join_past_what_a_cost_holds_is_taken_back` and
 `a_cost_joined_past_what_a_cost_holds_is_never_paid` (`cost_parts_tests`).
 
@@ -1179,7 +1184,7 @@ listed as needing black. A fix converts the Phyrexian symbols' colored halves to
 **Notes.** The reduction harmonize's tapped creature makes is right (its power off the total cost after X and increases,
 before a minimum; CR 702.180a, 601.2f); only what its question (`cast::announce::announce_less`) shows can be imprecise. (1) A targeted harmonize spell
 says "up to" whenever any cost changer is in play, though most changers don't read targets; `Watching` / `deltas_watched`
-already knows which do. A spell with the Arcane subtype says "up to" with no splice card in hand. (2) It shows an exact
+already knows which do. (2) It shows an exact
 amount though the cost can still change when the harmonize cost has {2/C} symbols, a "{2} less for each card exiled"
 reduction or a `Cost::less_each` sacrifice. No printed harmonize card reaches (2), and (1) is never
 false, only less precise.

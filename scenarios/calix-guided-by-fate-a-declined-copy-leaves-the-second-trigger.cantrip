@@ -1,0 +1,42 @@
+# Calix, Guided by Fate: "Do this only once each turn" counts tokens made, not questions asked (CR 603.2h). Two triggers on turn
+# 3, one from Calix and one from the enchanted Memnite: the first is declined and the second still makes a token.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Calix, Guided by Fate
+Memnite
+Exploration
+Holy Strength
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Calix, Guided by Fate.Cast
+Bot1.Target(Memnite)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Target(Calix, Guided by Fate)
+Bot1.Attack(Calix, Guided by Fate; Memnite > Bot2)
+Bot1.Decline
+Bot1.Accept
+Bot1.Choose(Exploration)
+Bot1.Target(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Calix, Guided by Fate; Exploration; Exploration; Holy Strength; Memnite

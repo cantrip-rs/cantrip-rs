@@ -21,6 +21,17 @@ pub fn color_word_or_basic_land_type(g: &mut dyn Game, player: PlayerId, source:
     if kind == 0 { color_word(g, player, source) } else { basic_land_type(g, player, source) }
 }
 
+/// "Change the text of target spell or permanent by replacing all instances of one color word with another" (CR 612), for the
+/// resolving item's first target: the color word and the one it becomes are chosen as it resolves (CR 608.2d), never the same
+/// (the rulings), and the change lasts indefinitely. A permanent spell's changed text stays with the permanent it becomes (CR
+/// 400.7a, the ruling). Nothing if the target is no longer legal (CR 608.2b). Glamerdye and Sleight of Mind print it.
+pub fn replace_a_color_word_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let words = color_word(g, item.controller, item.object)?;
+    change(g, item.object, object, words, Duration::Indefinite);
+    Ok(())
+}
+
 /// "One color word with another" (CR 612.2): the color word, then a different one it becomes, chosen by `player`.
 pub fn color_word(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(Word, Word), Suspend> {
     let from = crate::choose_color_for(g, player, source, ColorUse::ReplacedWord)?;

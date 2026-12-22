@@ -1,0 +1,11 @@
+{
+  "name": "Pillardrop Warden",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Spirit Dwarf",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Reach\n{2}, {T}, Sacrifice this creature: Return target instant or sorcery card from your graveyard to your hand. Activate only as a sorcery.",
+  "keywords": [
+    "Reach"
+  ]
+}

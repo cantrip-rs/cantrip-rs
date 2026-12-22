@@ -1,0 +1,34 @@
+# Cybermat attacks with Grizzly Bears, unblocked; Ornithopter, an artifact creature, stays home. X counts only the attacking artifact
+# creatures, so X = 1 and Cybermat is 3/1 (CR 608.2, 509.1h). Bot2 takes 3 + 2 = 5 (20 to 15), not 6 or 7 if X counted Ornithopter or Bears.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Cybermat
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cybermat.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cybermat > Bot2; Grizzly Bears > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Cybermat.Power = 3
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15

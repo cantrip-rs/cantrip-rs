@@ -1,0 +1,80 @@
+# Soul of Innistrad: "{3}{B}{B}, Exile this card from your graveyard: Return up to three target creature cards from your
+# graveyard to your hand." Breaking // Entering fills each player's graveyard. One Soul is exiled with no targets at all ("up
+# to", CR 601.2c) and returns nothing. On turn 3 the other refuses four creature cards and returns three.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus x3
+Plains
+Soul of Innistrad x2
+Grizzly Bears
+Hill Giant
+Ornithopter
+Memnite
+Sol Ring
+Glorious Anthem
+Plains x21
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Soul of Innistrad.Activate
+Bot1.Target()
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Plains
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Soul of Innistrad.Activate
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Hill Giant; Ornithopter; Plains; Plains
+Exile.Count = 2
+Bot1.Graveyard.Memnite.Colors.Count = 0

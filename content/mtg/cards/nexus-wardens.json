@@ -1,0 +1,11 @@
+{
+  "name": "Nexus Wardens",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Satyr Archer",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Reach\nConstellation — Whenever an enchantment you control enters, you gain 2 life.",
+  "keywords": [
+    "Reach"
+  ]
+}

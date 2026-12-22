@@ -1,0 +1,38 @@
+# The granted "{1}, Sacrifice this creature: Draw a card" costs {1} and lasts until end of turn (CR 602.2b, 514.2). Scorn-Blade Berserker
+# backs up Mother of Runes with Bot1's mana all spent: the sacrifice can't be activated for want of {1}. On turn 5 Bot1 has mana
+# again, but Mother no longer has the ability; the Berserker, with it printed, still does.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mother of Runes
+Scorn-Blade Berserker
+Savannah Lions
+Plains x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scorn-Blade Berserker.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+! Bot1.Battlefield.Mother of Runes.Activate(Ability: Sacrifice this creature; Mana: short)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Mother of Runes.Activate(Ability: Sacrifice this creature)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Scorn-Blade Berserker.Activate(Ability: Sacrifice this creature)
+
+[Expect]
+Bot1.Graveyard = Scorn-Blade Berserker
+Bot1.Battlefield.Mother of Runes.Power = 2

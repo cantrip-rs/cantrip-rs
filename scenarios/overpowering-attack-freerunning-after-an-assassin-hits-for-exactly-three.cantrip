@@ -1,0 +1,65 @@
+# Overpowering Attack's freerunning {2}{R} (CR 702.173a) is refused on turn 3 before Hired Poisoner (an Assassin) has dealt
+# combat damage to a player, although three untapped sources could pay it. After the Poisoner's combat damage it is allowed:
+# Mox Ruby R, Mox Jet B and Mox Emerald G pay exactly {2}{R} (the pool is empty), the Mountains stay untapped, and the
+# extra combat phase follows as in the normal-cost case.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Hired Poisoner
+Llanowar Elves
+Mountain
+Mountain
+Mox Ruby
+Overpowering Attack
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Overpowering Attack.Cast(Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Overpowering Attack.Cast(Ability: Freerunning)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Mountain#1.Tapped = false
+Bot1.Battlefield.Mountain#2.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Hired Poisoner.Tapped = true
+Bot1.Graveyard = Overpowering Attack

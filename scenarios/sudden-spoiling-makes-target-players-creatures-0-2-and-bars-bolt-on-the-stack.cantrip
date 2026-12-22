@@ -1,0 +1,56 @@
+# Sudden Spoiling: "target player" refuses a permanent (Bot1 has three mana and Bot2's Grizzly Bears is a legal object of the
+# wrong kind). Split second refuses Bot2's Lightning Bolt on the stack (Bot2 has Mox Ruby untapped and Bot1 is a legal target).
+# Bot2's creature becomes base 0/2 until end of turn (CR 613.4b), and once Sudden Spoiling resolves the Bolt is accepted.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Swamp
+Sudden Spoiling
+Island x3
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Mox Ruby
+Grizzly Bears
+Grizzly Bears
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Sudden Spoiling.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Sudden Spoiling.Cast(Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+? Stack = Sudden Spoiling
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17

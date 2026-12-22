@@ -1,0 +1,75 @@
+# Distended Mindbender's cast trigger when Bot2's hand has no nonland card with mana value 3 or less: Bot2's hand holds only Hill Giant and Serra Angel (mana value 4 and 5) and lands.
+# Nothing is eligible for the first choice, so none is asked; Bot1 chooses Hill Giant for the second, and only that card is discarded.
+# Bot2 plays an Island on each of its turns so its hand stays at seven and no cleanup discard reaches its graveyard.
+
+[Bot1 Deck]
+Forest
+Swamp
+Grizzly Bears
+Distended Mindbender
+Swamp
+Forest
+Swamp
+Forest x4
+Swamp x4
+
+[Bot2 Deck]
+Hill Giant
+Serra Angel
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Distended Mindbender.Cast(Ability: Emerge; Mana: short)
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Distended Mindbender.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Distended Mindbender.Power = 5
+Bot2.Graveyard = Hill Giant
+Bot1.Mana =
+Stack.Count = 0

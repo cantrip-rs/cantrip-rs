@@ -1,0 +1,55 @@
+# Splice onto Arcane, Exile four cards from your graveyard: of the five in Bot1's graveyard, Bot1 exiles four and keeps
+# Entomb, paying only {G} for Kodama's Might on Bot2's Ornithopter. With a Swamp under Bot1's control the spliced text
+# destroys Memnite.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Thought Scour
+Entomb
+Kodama's Might
+Plains
+Mountain
+Horobi's Whisper
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Search(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Entomb; Island; Thought Scour; Mountain; Plains
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Horobi's Whisper)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Choose(Island; Mountain; Plains; Thought Scour)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Island; Mountain; Plains; Thought Scour
+Bot1.Graveyard = Kodama's Might; Entomb
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Hand = Horobi's Whisper; Island

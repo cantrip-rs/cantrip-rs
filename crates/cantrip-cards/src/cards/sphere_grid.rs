@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics::your_creatures_with_plus_one_counters;
+use cantrip_mechanics::statics::{have_reach_and_trample, your_creatures_with_plus_one_counters};
 use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
@@ -9,11 +9,6 @@ fn creature_deals_combat_damage_to_player(q: &dyn Query, me: &Asker, event: &Eve
     triggers::creature_you_control_deals_combat_damage_to_player(q, me, event)?;
     let Event::Damage { source: from, .. } = event else { return None };
     Fired::about(Target::Object(*from))
-}
-
-/// "... have reach and trample" (CR 702.17, 702.19, layer 6).
-fn have_reach_and_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Reach).with(Keyword::Trample);
 }
 
 pub static CARD: CardDef = CardDef {

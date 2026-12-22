@@ -1,0 +1,49 @@
+# Skarrgan Hellkite's 2 damage is "divided as you choose among one or two targets" (CR 601.2d): choosing none is refused, and so are
+# three targets and a target given no damage. Bot1 divides it between Memnite and Ornithopter, and Bot2 takes none.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Skarrgan Hellkite
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skarrgan Hellkite.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Skarrgan Hellkite.Activate
+! Bot1.Divide()
+! Bot1.Divide(Memnite: 1; Ornithopter: 1; Bot2: 1)
+! Bot1.Divide(Memnite: 2; Ornithopter: 0)
+Bot1.Divide(Memnite: 1; Ornithopter: 1)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Life = 20

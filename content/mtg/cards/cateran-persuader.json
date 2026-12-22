@@ -1,0 +1,8 @@
+{
+  "name": "Cateran Persuader",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Human Mercenary",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}, {T}: Search your library for a Mercenary permanent card with mana value 1 or less, put it onto the battlefield, then shuffle."
+}

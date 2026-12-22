@@ -1,0 +1,56 @@
+# Chilling Grasp: "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step." Bot1 casts it
+# on turn 3 at Bot2's Llanowar Elves and Ornithopter. Both are tapped; Bot2's turn-4 untap step does not untap them, Bot2's turn-6
+# untap step does.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Chilling Grasp
+Island x3
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chilling Grasp.Cast
+Bot1.Target(Bot2.Battlefield.Llanowar Elves; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Chilling Grasp
+Bot2.Battlefield = Forest; Llanowar Elves; Ornithopter
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false

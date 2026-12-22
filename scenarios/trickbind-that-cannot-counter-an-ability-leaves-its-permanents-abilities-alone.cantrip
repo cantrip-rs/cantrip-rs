@@ -1,0 +1,53 @@
+# "If a permanent's ability is countered this way": an ability that can't be countered isn't (CR 101.2, 701.6a), so Trickbind's
+# restriction never starts. Bot1's Spider-Punk ("Spells and abilities can't be countered") is out as Bot2's Trickbind targets the
+# trigger of Bot1's Tablet of Discovery: the trigger still mills its card, and the Tablet's mana ability works the same turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Tablet of Discovery
+Spider-Punk
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Trickbind
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spider-Punk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Tablet of Discovery.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack = Tablet of Discovery
+Bot1.Pass
+Bot2.Hand.Trickbind.Cast(Stack.Tablet of Discovery)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Tablet of Discovery.Activate(Ability: #2)
+? Turn = 3
+? Bot1.Battlefield.Tablet of Discovery.Tapped = true
+
+[Expect]
+Bot2.Graveyard = Trickbind

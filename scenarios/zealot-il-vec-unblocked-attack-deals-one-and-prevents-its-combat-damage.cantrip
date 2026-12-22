@@ -1,0 +1,41 @@
+# Zealot il-Vec attacks and isn't blocked. Bot1 targets Bot2's Memnite and accepts,
+# Zealot deals 1 damage to Memnite (which dies), and Zealot's own combat damage to Bot2 is prevented, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Zealot il-Vec
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Zealot il-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Attackers]
+Bot1.Attack(Zealot il-Vec > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)

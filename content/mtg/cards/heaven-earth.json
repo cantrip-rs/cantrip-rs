@@ -1,0 +1,19 @@
+{
+  "name": "Heaven // Earth",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Heaven",
+      "manaCost": "{X}{G}",
+      "type": "Instant",
+      "oracleText": "Heaven deals X damage to each creature with flying."
+    },
+    {
+      "name": "Earth",
+      "manaCost": "{X}{R}{R}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nEarth deals X damage to each creature without flying.",
+      "aftermath": true
+    }
+  ]
+}

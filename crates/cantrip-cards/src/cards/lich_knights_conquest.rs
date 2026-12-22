@@ -12,7 +12,7 @@ fn conquest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if sacrificed == 0 {
         return Ok(());
     }
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     let rule = select::creature_cards(select::as_many_as_can(sacrificed));
     let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?;
     let cards: Vec<(ObjectId, PlayerId)> = chosen.into_iter().map(|card| (card, you)).collect();

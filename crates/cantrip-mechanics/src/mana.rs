@@ -82,16 +82,6 @@ pub fn add_green_equal_to_its_power(g: &mut dyn Game, asker: &Asker, _: Option<C
     Ok(())
 }
 
-/// "Add {U} for each artifact you control" (CR 106.4): counted as the ability resolves, possibly none. A mana ability's
-/// `add_by`: Tolarian Academy, and Uthros, Titanic Godcore's 12+ ability.
-pub fn add_blue_for_each_artifact(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    let artifacts = crate::artifacts_you_control(g, asker.controller);
-    if artifacts > 0 {
-        g.add_mana(asker.controller, Mana::U, artifacts as u32);
-    }
-    Ok(())
-}
-
 /// "{T}: Add [mana] for each [subtype] you control" (CR 605.1a, 106.4, 205.3): one mana of the kind `M` (`Mana::G as u8`) for each
 /// permanent of the subtype `SUBTYPE` (`lands::sub(..)`) its controller controls, counted through the layers as the ability
 /// resolves (the source among them if it has the subtype, a changeling for any creature type), possibly none; an opponent's do
@@ -108,12 +98,13 @@ pub fn add_for_each_subtype_you_control<const M: u8, const SUBTYPE: u16>(g: &mut
     Ok(())
 }
 
-/// "Add {G} for each creature you control" (CR 106.4): counted as the ability resolves, possibly none. A mana ability's
-/// `add_by`: Gaea's Cradle, and Evendo, Waking Haven's 12+ ability.
-pub fn add_green_for_each_creature(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    let creatures = g.permanents_of(asker.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).count();
-    if creatures > 0 {
-        g.add_mana(asker.controller, Mana::G, creatures as u32);
+/// "Add [mana] for each [card type] you control" (CR 106.4, 205.2): one mana of the kind `M` (`Mana::G as u8`) for each permanent with one of
+/// the card types `TYPES` (`card_types(&[CardType::Creature])`) its controller controls, counted as the ability resolves, possibly none. A
+/// mana ability's `add_by`: Gaea's Cradle ({G}, creatures), Tolarian Academy ({U}, artifacts) and Serra's Sanctum ({W}, enchantments).
+pub fn add_for_each_of_type<const M: u8, const TYPES: u16>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    let count = g.permanents_of(asker.controller).into_iter().filter(|&id| g.chars(id).types.0 & TYPES != 0).count();
+    if count > 0 {
+        g.add_mana(asker.controller, Mana::ALL[M as usize], count as u32);
     }
     Ok(())
 }
@@ -144,11 +135,13 @@ pub fn enters_tapped(_: &mut dyn Game, entering: &mut Entering) -> Result<(), Su
     Ok(())
 }
 
-/// "This creature enters tapped with `N` stun counters on it" (CR 614.1c-d, 122.1d): the counters are on it as it enters, and
-/// keep it tapped through `N` untaps. Baloth Prime (six) and Tonberry (one) print it.
-pub fn enters_tapped_with_stun_counters<const N: i32>(_: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+/// "This [permanent] enters tapped with `N` [kind] counters on it" (CR 614.1c-d, 122.6): the counters, of `KIND`
+/// (`CounterKind::X as usize`), are on it as it enters; stun counters keep it tapped through `N` untaps (CR 122.1d). Baloth Prime
+/// and Tonberry print it with stun counters, Vivid Crag and Vivid Creek with charge counters, Peat Bog and Remote Farm with
+/// depletion counters.
+pub fn enters_tapped_with_counters<const KIND: usize, const N: i32>(_: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     entering.tapped = true;
-    entering.counters[CounterKind::Stun as usize] += N;
+    entering.counters[KIND] += N;
     Ok(())
 }
 
@@ -180,15 +173,54 @@ pub fn enters_tapped_unless_pay_three_life(g: &mut dyn Game, entering: &mut Ente
     Ok(())
 }
 
-/// Adds one mana of the color chosen as the ability was activated (CR 106.1a), then the source deals 1 damage to its
-/// controller, all at once (a mana ability: no stack). The Talismans print it, every one of the five enemy-color pairs:
-/// `mana_ability(TAP, add_one_of(&[a, b]).by(mana::add_chosen_and_hurt), text)`.
-pub fn add_chosen_and_hurt(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
+/// Adds one mana of the color chosen as the ability was activated (CR 106.1a), then the source deals `DAMAGE` damage to
+/// its controller, all at once (a mana ability: no stack). The Talismans and the painlands print it with 1 damage, every
+/// enemy-color pair and more: `mana_ability(TAP, add_one_of(&[a, b]).by(mana::add_chosen_and_hurt::<1>), text)`; Tarnished Citadel
+/// with 3, for any color.
+pub fn add_chosen_and_hurt<const DAMAGE: u32>(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
     if let Some(c) = color {
         g.add_mana(asker.controller, c.mana(), 1);
     }
-    g.damage(asker.source, Target::Player(asker.controller), 1);
+    g.damage(asker.source, Target::Player(asker.controller), DAMAGE);
     Ok(())
+}
+
+/// "{T}: Add {A} or {B}. This land doesn't untap during your next untap step." (CR 605.1a, 608.2c, 611.2a, 502.3): the chosen
+/// color, named as the ability is activated, is added, then, as a separate instruction (CR 608.2c), this land doesn't untap
+/// during its controller's next untap step (`Duration::DuringNextUntapStepOf`), if it is still on the battlefield. Tranquil
+/// Garden, Vec Townships, Lantern-Lit Graveyard, Thalakos Lowlands, Mogg Hollows, Rootwater Depths, Waterveil Cavern, Cinder
+/// Marsh, Cloudcrest Lake and Pinecrest Ridge print it.
+pub fn add_chosen_and_doesnt_untap_next_untap_step(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
+    let Some(color) = color else { return Ok(()) };
+    g.add_mana(asker.controller, color.mana(), 1);
+    g.end_sentence();
+    if g.is_on_battlefield(asker.source) {
+        g.add_effect(asker.source, asker.source, EffectKind::DoesntUntap, Duration::DuringNextUntapStepOf(asker.controller));
+    }
+    Ok(())
+}
+
+/// "{T}, Remove a depletion counter from this land: Add {M}{M}. If there are no depletion counters on this land, sacrifice it."
+/// (CR 605.1a, 122.1): two mana of the type `MANA` (`Mana::X as usize`), then the sacrifice if the counter removed for the cost was the
+/// last (`sacrifice_if_no_counters`). Sandstone Needle, Hickory Woodlot, Remote Farm, Peat Bog and Saprazzan Skerry print it.
+pub const fn two_mana_and_sacrifice_if_no_depletion<const MANA: usize>() -> Adds {
+    add_n(Mana::ALL[MANA], 2).by(add_two_and_sacrifice_if_no_depletion::<MANA>)
+}
+
+fn add_two_and_sacrifice_if_no_depletion<const MANA: usize>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::ALL[MANA], 2);
+    sacrifice_if_no_counters(g, asker, CounterKind::Depletion);
+    Ok(())
+}
+
+/// "If there are no [kind] counters on this land, sacrifice it", the last instruction of a mana ability whose cost removes one (CR
+/// 608.2c, 701.21a): judged as the ability resolves, the cost already paid. A land no longer on the battlefield is left alone. Gemstone
+/// Mine prints it of mining counters, the depletion lands (`two_mana_and_sacrifice_if_no_depletion`) of depletion counters.
+pub fn sacrifice_if_no_counters(g: &mut dyn Game, asker: &Asker, kind: CounterKind) {
+    let land = asker.source;
+    if g.is_on_battlefield(land) && g.obj(land).counters(kind) == 0 {
+        g.sacrifice(asker.controller, &[land]);
+    }
 }
 
 /// The Urza's lands (CR 605.1a, 205.3i): "Add {C}. If you control an Urza's [A] and an Urza's [B], add `ALL` {C} instead", the
@@ -378,6 +410,17 @@ pub fn enchanted_permanent_tapped_for_mana(q: &dyn Query, source: ObjectId, even
     }
 }
 
+/// "... its controller adds an additional one mana of any color" (CR 605.1b, 605.4a): the controller of the land in the trigger's
+/// subject (`enchanted_permanent_tapped_for_mana`), whoever controls the Aura, chooses the color and adds it at once. Buried in the
+/// Garden and Glittering Frost print it.
+pub fn enchanted_lands_controller_adds_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(land) = item.subject else { return Ok(()) };
+    let controller = g.controller(land);
+    let colors = crate::choose_colors(g, controller, item.object, ColorSet(0b11111), 1)?;
+    g.add_mana(controller, colors[0].mana(), 1);
+    Ok(())
+}
+
 /// "Whenever you tap a creature for mana" (CR 605.1b), the player in `data[0]` for `that_player_adds_an_additional`. Badgermole
 /// Cub prints it.
 pub fn you_tap_a_creature_for_mana(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
@@ -505,3 +548,18 @@ pub const fn current_power_in_any_combination<const COLORS: u8>() -> Adds {
 /// counts its activations each turn. Gravestone Strider, Scarecrow Guide, Three Tree Mascot and Barrels of Blasting Jelly print it.
 pub const ONE_FOR_ANY_COLOR_ONCE_EACH_TURN: AbilityDef =
     mana_ability(cost("{1}"), add_any_color(1), "{1}: Add one mana of any color. Activate only once each turn.").once_each_turn();
+
+/// "Reveal any number of [cards] from your hand. Add [`each` `mana`] for each card revealed this way" (CR 605.3b, 701.20a):
+/// the ability's controller chooses any number of the cards `rule` allows, none included, and is asked whenever they have a
+/// hand, so that nobody learns from the question whether it holds such a card (CR 400.2). Metalworker (artifact cards, {C}{C})
+/// and Sacellum Godspeaker (creature cards with power 5 or greater, {G}) print it.
+pub fn reveal_from_hand_and_add_for_each(g: &mut dyn Game, asker: &Asker, rule: crate::select::Selection, mana: Mana, each: u32) -> Result<(), Suspend> {
+    let you = asker.controller;
+    let hand = g.state().zone(Zone::hand(you)).to_vec();
+    let revealed = crate::choose::select(g, you, asker.source, Purpose::Reveal, hand, rule)?;
+    if !revealed.is_empty() {
+        g.reveal(you, &revealed);
+        g.add_mana(you, mana, each * revealed.len() as u32);
+    }
+    Ok(())
+}

@@ -1,0 +1,45 @@
+# Hildibrand Manderville: "When Hildibrand Manderville dies, you may cast it from your graveyard as an Adventure until the end of
+# your next turn." Bot2 bolts it on turn 2. On turn 3 Bot1 has only white mana, enough for the creature ({1}{W}) but not for
+# Gentleman's Rise ({2}{B}): nothing is offered, so the permission is not one to cast the creature (CR 716.3). Bot1 then plays Mox
+# Jet but casts nothing, and on turn 5 the permission has ended.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Hildibrand Manderville
+Plains
+Mox Jet
+Plains x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hildibrand Manderville.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Hildibrand Manderville)
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Graveyard.Hildibrand Manderville.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Hildibrand Manderville.Cast
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Hildibrand Manderville

@@ -1,0 +1,46 @@
+# In a game of three Bot3 holds seven cards, Bot2 six and Bot1 five as Tales of the Ancestors, cast from exile for {1}{U}, resolves: Bot1 draws two,
+# Bot2 one and Bot3 none. Red and black mana do not pay the foretell cost.
+
+[Bot1 Deck]
+Tales of the Ancestors
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tales of the Ancestors.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Exile.Tales of the Ancestors.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 6
+? Bot3.Hand.Count = 7
+Bot1.Exile.Tales of the Ancestors.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7
+Bot3.Graveyard.Count = 1

@@ -1,0 +1,57 @@
+# Dreadbringer Lampads: "target creature gains intimidate until end of turn." Turn 3: the Lampads entering target Bot1's white
+# Savannah Lions; Exploration then triggers it again, on Bot2's Grizzly Bears, since any creature may be the target. The Lions
+# attack: the green Bears can't block them, an artifact creature can (CR 702.13b). On turn 4 neither has intimidate.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Savannah Lions
+Dreadbringer Lampads
+Exploration
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dreadbringer Lampads.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Intimidate
+? Bot1.Battlefield.Dreadbringer Lampads.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = Intimidate
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Grizzly Bears > Savannah Lions)
+Bot2.Block(Phyrexian Walker > Savannah Lions)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)

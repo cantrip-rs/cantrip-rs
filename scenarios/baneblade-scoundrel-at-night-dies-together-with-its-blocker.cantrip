@@ -1,0 +1,46 @@
+# Baneclaw Marauder (5/4) and Craw Wurm (6/4, 5/3 after the trigger) deal each other lethal damage on turn 5 and die at the same time. The
+# Marauder still sees the creature blocking it die (CR 603.10a), and Bot2 loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Baneblade Scoundrel
+Swamp x24
+
+[Bot2 Deck]
+Black Lotus x2
+Craw Wurm
+Forest x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Baneblade Scoundrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+? DayNight = Night
+Bot1.Attack(Baneclaw Marauder > Bot2)
+Bot2.Block(Craw Wurm > Baneclaw Marauder)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 5
+? Bot2.Battlefield.Craw Wurm.Toughness = 3
+? Bot2.Life = 20
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Baneblade Scoundrel; Black Lotus
+Bot2.Graveyard = Craw Wurm; Black Lotus; Black Lotus
+Bot1.Life = 20
+Bot2.Life = 19

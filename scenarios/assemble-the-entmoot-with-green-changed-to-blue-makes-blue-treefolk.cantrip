@@ -1,0 +1,45 @@
+# Sleight of Mind changes "green" to "blue" in Assemble the Entmoot's text, and Healing Salve gains 3 life: the Treefolk its sacrifice
+# makes are blue 3/3s (CR 612.2a, 612.4), the color word being one of the Entmoot's own text.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Assemble the Entmoot
+Mox Sapphire
+Sleight of Mind
+Mox Pearl
+Healing Salve
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Assemble the Entmoot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Assemble the Entmoot)
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Assemble the Entmoot.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treefolk Token#1.Colors = Blue
+Bot1.Battlefield.Treefolk Token#1.Power = 3

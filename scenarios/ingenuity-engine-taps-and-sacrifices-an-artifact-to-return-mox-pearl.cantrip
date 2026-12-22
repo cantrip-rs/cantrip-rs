@@ -1,0 +1,59 @@
+# Ingenuity Engine resolves on turn 3 with its cascade cast as in the first scenario. On turn 5, after untapping, Bot1 pays {1} from the
+# Island, taps the Engine, and sacrifices Mox Emerald to return Mox Pearl to its owner's hand (CR 602.2, 701.21): Mox Emerald is in the
+# graveyard and Mox Pearl is in Bot1's hand.
+
+[Bot1 Deck]
+Ingenuity Engine
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Swamp
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ingenuity Engine.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ingenuity Engine.Activate(Bot1.Battlefield.Mox Pearl; Sacrifice: Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Mox Emerald
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Hand.Mox Pearl.Colors =

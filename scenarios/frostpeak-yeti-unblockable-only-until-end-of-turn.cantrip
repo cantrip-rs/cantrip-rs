@@ -1,0 +1,60 @@
+# "This creature can't be blocked this turn" lasts the turn it is paid for and no longer (CR 611.2a, 514.2). Turn 5 Bot1 pays
+# {1}{S} and the Yeti goes unblocked for 3 (Bot2 17). On turn 7 the same Yeti is attacked with no payment, and Elite Vanguard
+# blocks it: Bot2 takes no damage and stays at 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Frostpeak Yeti
+Island
+Snow-Covered Island
+Island
+Island x20
+
+[Bot2 Deck]
+Elite Vanguard
+Plains x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Frostpeak Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Frostpeak Yeti.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Frostpeak Yeti > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Elite Vanguard > Frostpeak Yeti)
+[T5 Bot1.End]
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Frostpeak Yeti > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Elite Vanguard > Frostpeak Yeti)
+[T7 Bot1.End]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17

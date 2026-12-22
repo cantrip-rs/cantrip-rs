@@ -1,0 +1,44 @@
+# Flayer of the Hatebound watches creatures only: Goblin Welder swaps Mox Ruby for the Black Lotus in Bot1's graveyard, and that noncreature
+# artifact enters from Bot1's graveyard without triggering the Flayer (CR 603.2).
+[Bot1 Deck]
+Flayer of the Hatebound
+Black Lotus
+Black Lotus
+Mox Ruby
+Goblin Welder
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Welder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flayer of the Hatebound.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Welder.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Tapped = false
+? Stack.Count = 0
+! Bot1.Target
+[T3 Bot1.Main2]
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Flayer of the Hatebound.Damage = 0
+Bot1.Battlefield.Goblin Welder.Damage = 0

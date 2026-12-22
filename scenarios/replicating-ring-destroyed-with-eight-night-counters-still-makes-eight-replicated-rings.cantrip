@@ -1,0 +1,73 @@
+# With eight night counters on it (proliferate), Bot2 destroys the Ring with its upkeep ability on the stack: no ninth
+# counter can go on it, but it last had eight, so Bot1 still gets eight Replicated Rings (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Replicating Ring
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Experimental Augury
+Plains x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Disenchant
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Replicating Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T15 Bot1.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 7
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Replicating Ring.Activate(Color: Blue)
+Bot1.Hand.Experimental Augury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Plains; Plains)
+Bot1.Target(Replicating Ring)
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 8
+[T16 Bot2.Main1]
+? Bot1.Battlefield.Replicating Ring.Counters.Night = 8
+Bot2.Hand.Island.Play
+[T17 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Replicating Ring)
+[T17 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring; Replicated Ring

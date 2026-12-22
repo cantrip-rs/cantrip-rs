@@ -1,0 +1,8 @@
+{
+  "name": "Heliod's Emissary",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment Creature — Elk",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bestow {6}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nWhenever this creature or enchanted creature attacks, tap target creature an opponent controls.\nEnchanted creature gets +3/+3."
+}

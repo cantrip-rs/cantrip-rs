@@ -1,0 +1,44 @@
+# Satyr's Cunning cannot escape with only one *other* card (CR 702.138a). Turn 1: a Mountain casts Satyr's Cunning from hand
+# (its token is made), so the card is in the graveyard. Turn 3: Sol Ring is cast and Lightning Bolt goes to the opponent's
+# face, so the only other card in the graveyard is the Bolt. Turn 5: Island, Mountain and Sol Ring have {2}{R} to spare, but
+# the escape needs two others, so it is refused. Nothing is exiled and the opponent is at 17.
+
+[Bot1 Deck]
+Satyr's Cunning
+Mountain
+Mountain
+Sol Ring
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Satyr's Cunning.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 2
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Graveyard.Satyr's Cunning.Cast(Ability: Escape; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Exile.Count = 0
+Bot2.Life = 17

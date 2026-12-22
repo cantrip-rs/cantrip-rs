@@ -1,0 +1,11 @@
+{
+  "name": "Namor, Scourge of the Seas",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Mutant Merfolk Villain",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nEach other Merfolk you control with a +1/+1 counter on it has flying.\nAt the beginning of combat on your turn, target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+  "keywords": [
+    "Flying"
+  ]
+}

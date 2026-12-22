@@ -160,7 +160,7 @@ pub fn cast_way_kind(q: &dyn Query, id: ObjectId) -> Option<WayKind> {
 /// Chameleon, Master of Disguise cast for his mayhem cost was not evoked, however his copy of Mulldrifter numbers its ways. What was
 /// paid stays paid whatever the permanent becomes (CR 400.7d): a dashed Ragavan that becomes a copy of Mardu Scout has haste, for no rule
 /// ties the question to the card that printed the cost, as CR 607.2i does that of an additional cost. Needs no history, so a static
-/// ability may ask it. Evoke, dash, impending and surge ask it.
+/// ability may ask it. Evoke, dash, impending, surge, spectacle and emerge ask it.
 pub fn cast_by_own_way(cards: &CardTable, obj: &Obj, kind: WayKind) -> bool {
     obj.cast_way > 0 && cards.get(obj.card).ways.get(obj.cast_way as usize - 1).is_some_and(|w| w.kind == kind)
 }
@@ -331,6 +331,13 @@ pub fn instants_and_sorceries_cast_this_turn(q: &dyn Query, player: PlayerId) ->
     q.history().casts_by(player).filter(|c| c.is(CardType::Instant) || c.is(CardType::Sorcery)).count()
 }
 
+/// "The number of spells you've cast this turn from anywhere other than your hand" (CR 601.2a): the casts of this turn by
+/// `player` that were not from their own hand (`from_your_hand`), counted as they were cast, the spell being cast among them. A copy
+/// was not cast (CR 707.10), so it is none of them. Surge of Brilliance and Impending Flux print it.
+pub fn spells_cast_this_turn_from_outside_your_hand(q: &dyn Query, player: PlayerId) -> usize {
+    q.history().casts_by(player).filter(|cast| !from_your_hand(q, cast, player)).count()
+}
+
 /// Revolt (CR 207.2c): whether a permanent `player` controlled left the battlefield this turn. The leaving object's
 /// row is as it was when it left, so its controller then is read from it.
 pub fn permanent_left_battlefield_this_turn(q: &dyn Query, player: PlayerId) -> bool {
@@ -495,9 +502,21 @@ pub fn cards_left_graveyard_this_turn(q: &dyn Query, player: PlayerId) -> usize 
         .count()
 }
 
+/// The cards put into `owner`'s graveyard from their library this turn that are still there: the graveyard objects those moves made,
+/// in the order they arrived, milled or put there by any other instruction (a discarded card came from a hand). The Weaver King
+/// prints it.
+pub fn put_into_graveyard_from_library_this_turn(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
+    put_into_graveyard_from_this_turn(q, owner, Zone::library(owner))
+}
+
 /// The cards put into `owner`'s graveyard from the battlefield this turn that are still there (Faith's Reward, Second
 /// Sunrise, No Rest for the Wicked): the graveyard objects those moves made, in the order they arrived.
 pub fn put_into_graveyard_from_battlefield_this_turn(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
+    put_into_graveyard_from_this_turn(q, owner, Zone::BATTLEFIELD)
+}
+
+/// The cards moved from `zone` to `owner`'s graveyard this turn that are still there, for the two functions above.
+fn put_into_graveyard_from_this_turn(q: &dyn Query, owner: PlayerId, zone: Zone) -> Vec<ObjectId> {
     q.history()
         .select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Graveyard).this_turn())
         .filter_map(|r| match r.event {
@@ -505,7 +524,7 @@ pub fn put_into_graveyard_from_battlefield_this_turn(q: &dyn Query, owner: Playe
             // arrived: a merged permanent's card components are cards though its topmost is a token, and each came from the
             // battlefield with it (CR 731.3, `Event::moved_from`).
             Event::ZoneChange { new, to, .. }
-                if r.event.moved_from() == Some(Zone::BATTLEFIELD) && to == Zone::graveyard(owner) && q.obj(new).became.is_none() && !q.obj(new).token =>
+                if r.event.moved_from() == Some(zone) && to == Zone::graveyard(owner) && q.obj(new).became.is_none() && !q.obj(new).token =>
             {
                 Some(new)
             }
@@ -536,6 +555,18 @@ pub fn creatures_blocked_by_this_turn(q: &dyn Query, blocker: ObjectId) -> Vec<O
 /// entered this turn", The Wandering Emperor's, power-up's cost.
 pub fn entered_this_turn(history: History<'_>, permanent: ObjectId) -> bool {
     history.entered_this_turn(permanent)
+}
+
+/// `entered_this_turn` for a permanent's static ability that gives it something itself (Drownyard Behemoth). A permanent judged
+/// as it would exist on the battlefield (CR 614.12) has entered this turn too, though no event says so yet: it came under its
+/// controller's control this turn, and the history has no entry of it on any turn. One an opponent gained control of has one.
+pub fn itself_while_it_entered_this_turn(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let ever_entered = || {
+        let entries = EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield);
+        view.history().select(entries).any(|r| matches!(r.event, Event::ZoneChange { new, .. } if new == source))
+    };
+    source == affected
+        && (entered_this_turn(view.history(), source) || (view.state().obj(source).controlled_since == view.state().turn.number && !ever_entered()))
 }
 
 /// How many of `player`'s opponents have lost life this turn (spectacle's "an opponent lost life this turn", Drill
@@ -711,6 +742,17 @@ pub fn sacrificed_creatures_power(q: &dyn Query, spell: ObjectId) -> i32 {
 pub fn sacrificed_creatures_mana_value(q: &dyn Query, spell: ObjectId) -> u32 {
     q.history().spell_cost_objects(spell, CostOrigin::PrintedAdditional, CostPart(0))
         .next().map_or(0, |creature| q.mana_value(creature))
+}
+
+/// "The exiled card's mana value" of a card exiled to pay an activated ability's cost (CR 602.2b, 608.2h, 202.3): the card paid for
+/// the cost's `part` as it was in exile, where an X in its cost is zero (CR 202.3e), even if it has since left; zero if a
+/// replacement sent it elsewhere, so the cost exiled none. Necropolis and Ellie and Alan, Paleontologists print it.
+pub fn card_exiled_as_costs_mana_value(q: &dyn Query, item: &StackItem, part: CostPart) -> u32 {
+    let exiled = q.history().ability_cost_objects(item.serial, part).next().and_then(|paid| {
+        let exile = EventQuery::kind(EventMask::ZONE_CHANGE).object(paid).to(ZoneKind::Exile);
+        q.history().select(exile).find_map(|r| if let Event::ZoneChange { new, .. } = r.event { Some(new) } else { None })
+    });
+    exiled.map_or(0, |card| q.mana_value(card))
 }
 
 /// "That creature's power" of a creature a resolving ability sacrificed (CR 701.21, 608.2h): the power of the permanent that

@@ -1,0 +1,32 @@
+# Bad River: "This land enters tapped. {T}, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield,
+# then shuffle." The Bad River is untapped on turn 3 and sacrificed as a cost. A Forest is refused; the Island is found and, unlike the
+# fetch lands with "tapped", enters untapped.
+
+[Bot1 Deck]
+Bad River
+Forest x3
+Plains
+Mountain x2
+Mountain
+Island
+Swamp
+Forest x4
+Mountain x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bad River.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bad River.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+! Bot1.Search(Swamp; Island)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Bad River
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Shuffles = 1

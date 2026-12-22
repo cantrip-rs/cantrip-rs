@@ -1,0 +1,45 @@
+# Judge of Currents: "Whenever a Merfolk you control becomes tapped, you may gain 1 life." On turn 1 Bot1 casts Judge of Currents with
+# two Moxes. On turn 3 Judge attacks Bot2: attacking taps it (CR 508.1f), so Bot1 accepts and gains 1 life (21), then the 1 damage
+# is dealt (Bot2 to 19). Judge is a Merfolk, so it counts itself (CR 603.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Judge of Currents
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Judge of Currents.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Judge of Currents > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19

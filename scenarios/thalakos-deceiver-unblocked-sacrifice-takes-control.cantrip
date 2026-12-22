@@ -1,0 +1,40 @@
+# Thalakos Deceiver (CR 509.3g, 603.2): nothing blocks it, so the trigger fires. Bot1 targets Memnite and accepts the sacrifice, which
+# is an effect of the trigger (CR 608.2c), and gains control of Memnite indefinitely (CR 611.2c). The Deceiver is sacrificed before
+# combat damage, so Bot2 takes nothing. A non-creature is refused as the target.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Thalakos Deceiver
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thalakos Deceiver.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Thalakos Deceiver > Bot2)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Thalakos Deceiver = (absent)
+Bot1.Graveyard.Thalakos Deceiver.Power = 1

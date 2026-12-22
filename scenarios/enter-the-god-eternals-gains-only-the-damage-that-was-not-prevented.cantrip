@@ -1,0 +1,47 @@
+# Enter the God-Eternals {2}{U}{U}{B}: "deals 4 damage to target creature and you gain life equal to the damage dealt this way."
+# Bot2's Healing Salve prevents 3 of the 4 to its Phyrexian Walker, so 1 is dealt and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Enter the God-Eternals
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Enter the God-Eternals.Cast
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot2.Graveyard.Count = 5
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 4

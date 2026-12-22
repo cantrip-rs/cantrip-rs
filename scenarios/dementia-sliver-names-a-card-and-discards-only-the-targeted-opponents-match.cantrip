@@ -1,0 +1,65 @@
+# Dementia Sliver names Lightning Bolt for Bot2's random card: Bot2 discards its Bolt and Bot3, the other opponent, keeps its hand.
+# Bot1 cannot activate it on Bot2's turn (only during its controller's turn), nor on Bot1 itself ("target opponent"). Bot2 and Bot3 play the Plains they draw, so no
+# hand is over seven at a cleanup step and only the named discard reaches a graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Dementia Sliver
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt x7
+Plains
+Plains
+Lightning Bolt x30
+
+[Bot3 Deck]
+Lightning Bolt x7
+Plains
+Plains
+Lightning Bolt x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Dementia Sliver.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot1.Battlefield.Dementia Sliver.Activate(Bot2)
+[T6 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Dementia Sliver.Activate(Bot1)
+Bot1.Battlefield.Dementia Sliver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Name(Lightning Bolt)
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot3.Graveyard.Count = 0
+Bot1.Battlefield.Dementia Sliver.Tapped = true

@@ -1,0 +1,50 @@
+# Merrow Harbinger: the search is a "may". Bot1 declines it, so nothing is revealed, nothing is put on top and the library is not
+# shuffled: Merfolk Cave-Diver stays on top, and turn 3's draw is it (CR 701.23, CR 701.24).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Merrow Harbinger
+Island
+Island
+Merfolk Cave-Diver
+Island x4
+Coral Merfolk
+Island x10
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Merrow Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Library.Top = Merfolk Cave-Diver
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Merfolk Cave-Diver
+Bot1.Library.Top = Island
+Bot1.Library.Count = 16

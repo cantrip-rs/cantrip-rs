@@ -1,0 +1,54 @@
+# Hell Mongrel's discard cost may discard a card with madness (CR 602.2b, 702.35a): on turn 3 Bot1 discards Gisa's
+# Bidding to the Mongrel's ability. Its madness trigger goes on the stack first; Bot1 casts Gisa's Bidding for exactly
+# its madness cost {2}{B}, paid from Mox Jet, Mox Pearl and Mox Ruby, which empties the pool, and gets two 2/2 black
+# Zombies. Then the Mongrel's +1/+1 resolves.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Hell Mongrel
+Gisa's Bidding
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hell Mongrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hell Mongrel.Activate
+Bot1.Choose(Gisa's Bidding)
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hell Mongrel.Power = 5
+Bot1.Battlefield.Hell Mongrel.Toughness = 4
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#2.Power = 2
+Bot1.Graveyard = Gisa's Bidding
+Exile.Count = 0

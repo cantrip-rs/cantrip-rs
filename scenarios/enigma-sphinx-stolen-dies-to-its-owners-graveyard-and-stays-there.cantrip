@@ -1,0 +1,73 @@
+# Enigma Sphinx: "When this creature is put into your graveyard from the battlefield". Bot2 takes Bot1's Sphinx with Act of Treason and
+# sacrifices it to Viscera Seer: it goes to its owner's graveyard (CR 400.3), which is not the graveyard of the player who controlled
+# it, so nothing triggers for Bot2 (CR 603.10a) and the card stays there. Bot1's library is as it was.
+
+[Bot1 Deck]
+Enigma Sphinx
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Swamp
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Act of Treason
+Viscera Seer
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Enigma Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Enigma Sphinx.Keywords = Flying
+? Bot1.Library.Count = 14
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Enigma Sphinx)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Viscera Seer.Activate(Sacrifice: Enigma Sphinx)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Graveyard = Enigma Sphinx
+Bot1.Library.Count = 14

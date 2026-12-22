@@ -1,0 +1,64 @@
+# Skybind: "exile target nonenchantment permanent. Return that card to the battlefield under its owner's control at the
+# beginning of the next end step." Turn 1: its own entering exiles Memnite, back on turn 2. Turn 3: Control Magic takes Bot2's
+# Grizzly Bears and, an enchantment entering, triggers Skybind; the enchantments themselves are refused as targets. The Bears
+# are exiled, Control Magic goes to the graveyard, and at the end step the Bears return to Bot2, their owner.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Skybind
+Memnite
+Ornithopter
+Control Magic
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Skybind.Cast
+! Bot1.Target(Skybind)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Battlefield = Ornithopter; Skybind
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Memnite; Ornithopter; Skybind
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Control Magic)
+? Bot1.Battlefield = Control Magic; Grizzly Bears; Memnite; Ornithopter; Skybind
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+? Bot1.Battlefield = Memnite; Ornithopter; Skybind
+[T3 Bot1.Main2]
+? Exile = Grizzly Bears
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Bot1.Battlefield = Memnite; Ornithopter; Skybind
+Bot2.Battlefield = Grizzly Bears

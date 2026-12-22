@@ -1,0 +1,44 @@
+# Basal Sliver's granted "Sacrifice this permanent: Add {B}{B}." is used by Bot2's Metallic Sliver (CR 613.1f, CR 605). Bot2 casts Metallic for
+# Black Lotus's {3} on turn 2, sacrifices it for {B}{B} and casts Mindlash from the pool. Bot1's Basal stays on the battlefield.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Basal Sliver
+Mindlash Sliver
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Mindlash Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Basal Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Metallic Sliver.Activate
+Bot2.Hand.Mindlash Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Battlefield.Mindlash Sliver.Power = 1
+? Bot2.Graveyard.Count = 2
+
+[Expect]
+Bot2.Battlefield.Mindlash Sliver.Power = 1
+Bot2.Graveyard.Count = 2

@@ -11,7 +11,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             triggers::YOU_SACRIFICE_A_PERMANENT,
-            effects::target_player_loses_1_life_you_gain_1,
+            effects::target_player_loses_n_life_you_gain_n::<1>,
             "Whenever you sacrifice a permanent, target opponent loses 1 life and you gain 1 life.",
         )
         .targets(&[targets::OPPONENT]),

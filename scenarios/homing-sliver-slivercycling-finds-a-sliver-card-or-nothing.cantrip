@@ -1,0 +1,57 @@
+# Slivercycling {3} (CR 702.29e): two mana are short, three pay it exactly, and Homing Sliver is discarded for it. The search
+# refuses Memnite, no Sliver card, and puts Metallic Sliver into Bot1's hand; the library is shuffled. On turn 3 a second
+# Homing Sliver is cycled and Bot1 may find nothing though Sliver Construct is there (CR 701.23b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Homing Sliver
+Homing Sliver
+Island x2
+Island
+Memnite
+Metallic Sliver
+Sliver Construct
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Homing Sliver.Activate(Ability: Slivercycling; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Homing Sliver.Activate(Ability: Slivercycling)
+? Bot1.Mana =
+? Bot1.Graveyard = Homing Sliver
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+Bot1.Search(Metallic Sliver)
+? Bot1.Shuffles = 1
+? Bot1.Hand.Metallic Sliver.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Homing Sliver.Activate(Ability: Slivercycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Bot1.Shuffles = 2
+Bot1.Graveyard = Homing Sliver; Homing Sliver

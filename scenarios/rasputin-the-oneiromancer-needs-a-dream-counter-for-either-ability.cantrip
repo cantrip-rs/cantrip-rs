@@ -1,0 +1,34 @@
+# With one opponent Rasputin has one dream counter. On turn 3 the mana ability pays for Sol Ring as it is cast (CR 605.3a): "one or more" is
+# the one (X is 1). On turn 5, untapped but with no counter left, neither ability can be activated: "one or more" is never none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Rasputin, the Oneiromancer
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rasputin, the Oneiromancer.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Rasputin, the Oneiromancer.Counters.Dream = 1
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Add that much; X: 1)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Rasputin, the Oneiromancer.Tapped = false
+! Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Add that much)
+! Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Create a 2/2; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Rasputin, the Oneiromancer.Counters.Dream = (absent)

@@ -1,0 +1,46 @@
+# Braidwood Sextant: "{2}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal that card, put it into your
+# hand, then shuffle." Cast on turn 1 for one Mox; on turn 3 two Moxen pay {2} (and the Sextant is refused on turn 1 with one Mox
+# left, for want of mana). Volcanic Island (a nonbasic land) and Ornithopter (an artifact) are refused; the Island is found and revealed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Braidwood Sextant
+Island
+Island
+Island
+Island
+Island
+Volcanic Island
+Ornithopter
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Braidwood Sextant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Braidwood Sextant.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Braidwood Sextant.Activate
+! Bot1.Search(Volcanic Island)
+! Bot1.Search(Ornithopter)
+Bot1.Search(Island)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Graveyard = Braidwood Sextant
+Bot1.Revealed = Island
+Bot1.Library.Count = 10

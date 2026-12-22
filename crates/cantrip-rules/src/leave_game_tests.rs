@@ -415,7 +415,7 @@ fn permanents_leaving_with_their_owner_leave_the_battlefield_and_trigger_what_lo
                 && cx.s().obj(new).zone == Zone::GONE && cx.s().last_known(new).is_some())), "{id:?} left the battlefield to no zone");
         assert!(!events.iter().any(|e| matches!(*e, Event::ZoneChange { new, .. } if new == id)), "no record made {id:?} again");
     }
-    assert!(events.contains(&Event::Unattached { attachment: gear, from: stolen }), "the Equipment fell off as the Hook left");
+    assert!(events.contains(&Event::Unattached { attachment: gear, from: stolen, equipped_left: true }), "the Equipment fell off as the Hook left");
     let triggers = |source: ObjectId| cx.s().triggers.iter().filter(|t| t.source == source).copied().collect::<Vec<_>>();
     let stolen_own = triggers(stolen);
     assert_eq!(stolen_own.len(), 1, "the stolen Hook's own leaves ability triggered");
@@ -487,7 +487,7 @@ fn an_aura_leaving_with_its_owner_is_unattached_and_a_phased_out_permanent_leave
     crate::ops::concede(&mut cx, P3);
     assert!(cx.s().player(P3).lost && !cx.s().is_over());
     let events: Vec<Event> = cx.g.log[start..].iter().map(|r| r.event).collect();
-    assert!(events.contains(&Event::Unattached { attachment: charm, from: bear }), "the Aura became unattached as it left");
+    assert!(events.contains(&Event::Unattached { attachment: charm, from: bear, equipped_left: false }), "the Aura became unattached as it left");
     assert!(events.iter().any(|e| matches!(*e, Event::ZoneChange { old, from, to, .. }
         if old == charm && from == Zone::BATTLEFIELD && to == Zone::GONE)), "the Aura left the battlefield to no zone");
     assert!(!events.iter().any(|e| matches!(*e, Event::ZoneChange { old, .. } if old == phased)), "no move for the phased-out Hook");
@@ -730,4 +730,30 @@ fn every_kind_of_question_listed_before_a_concession_loses_what_left() {
     let Ok(RequestKind::DistributeCards { cards, destinations, .. }) = filter(places(&both)) else { panic!() };
     assert_eq!((cards, destinations), (vec![mine], vec![place(1, &[mine]), place(0, &[mine])]));
     assert_eq!(filter(places(&[theirs])).err(), Some(Answer::Placements { placements: vec![Vec::new(); 2], shuffle: false }));
+}
+
+/// CR 608.2h, 113.7a: the Equipment attached to a permanent as it last was on the battlefield
+/// (`attach::equipment_last_attached_to`). One that left just before the Bear, with nothing recorded between the two moves, is
+/// not among them; the one that left with it and the one that stayed are, the Aura is not. While the Bear is phased out it does
+/// not exist, and nothing is attached to it (CR 702.26b).
+#[test]
+fn the_equipment_last_attached_to_a_permanent_is_what_was_on_it_as_it_left() {
+    use cantrip_mechanics::attach::equipment_last_attached_to;
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &GEAR, &CHARM])));
+    let mut game = Game::new(table, &Setup { decks: vec![vec![table.id_of(&BEAR); 10]; 3], ..Default::default() });
+    let bear = put(&mut game, &BEAR, P1, P1);
+    let [first, with, stays] = std::array::from_fn(|_| put(&mut game, &GEAR, P1, P1));
+    let charm = put(&mut game, &CHARM, P1, P1);
+    for id in [first, with, stays, charm] {
+        game.state.update_obj(id, |o| o.attached_to = Some(bear));
+    }
+    let mut cx = cx(&mut game);
+    assert_eq!(equipment_last_attached_to(&cx, bear), vec![first, with, stays]);
+    crate::phasing::phase_out(&mut cx, &[bear], None, false);
+    assert!(equipment_last_attached_to(&cx, bear).is_empty(), "phased out, it does not exist");
+    crate::phasing::untap_step(&mut cx, P1);
+    assert_eq!(equipment_last_attached_to(&cx, bear).len(), 3);
+    crate::ops::exile_all(&mut cx, &[first]);
+    crate::ops::exile_all(&mut cx, &[with, bear]);
+    assert_eq!(equipment_last_attached_to(&cx, bear), vec![with, stays]);
 }

@@ -1,0 +1,6 @@
+{
+  "name": "Lashwrithe",
+  "manaCost": "{4}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1 for each Swamp you control.\nEquip {B/P}{B/P} ({B/P} can be paid with either {B} or 2 life.)"
+}

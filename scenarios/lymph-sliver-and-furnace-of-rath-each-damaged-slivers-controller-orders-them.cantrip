@@ -1,0 +1,48 @@
+# Absorb is ordered with the other effects on the damage by the damaged Sliver's controller (CR 616.1; the ruling of
+# 2021-03-19). Under Furnace of Rath, Bot1's first Shock would deal 2 to Bot2's Venser's Sliver: Bot2 has absorb apply first, and
+# it is dealt 2 (2 - 1, doubled). The second would deal 2 to Bot1's Lymph Sliver (3/3): Bot1 has the Furnace apply first, and
+# it is dealt 3 (4 - 1) and dies.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lymph Sliver
+Furnace of Rath
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Venser's Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Venser's Sliver)
+Bot1.Hand.Lymph Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Furnace of Rath.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Venser's Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Absorb 1)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Lymph Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Furnace of Rath)
+
+[Expect]
+Turn = 1
+Bot2.Battlefield.Venser's Sliver.Damage = 2
+Bot1.Graveyard = Lymph Sliver; Shock; Shock; Show and Tell; Black Lotus

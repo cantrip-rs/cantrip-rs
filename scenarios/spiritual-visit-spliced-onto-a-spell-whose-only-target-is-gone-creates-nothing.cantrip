@@ -1,0 +1,43 @@
+# CR 608.2b, 702.47c: Spiritual Visit is spliced onto Kodama's Might, whose only target is Bot1's Memnite. Bot2 kills
+# Memnite with Shock in response, so the whole spell does not resolve, the added text with it: no Spirit is created.
+# Spiritual Visit is still in hand.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Memnite
+Kodama's Might
+Spiritual Visit
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Spiritual Visit)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Pearl
+Bot1.Graveyard = Kodama's Might; Memnite
+Bot1.Hand = Island; Island; Island; Spiritual Visit

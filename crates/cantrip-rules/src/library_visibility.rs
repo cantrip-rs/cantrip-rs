@@ -159,7 +159,7 @@ fn become_new(cx: &mut Cx, player: PlayerId, old: ObjectId, id: Option<ObjectId>
     let last = ops::last_known_of(cx, old);
     let row = cx.st().last_known_push(last);
     let at = cx.s().zone(zone).iter().position(|&id| id == old).expect("a live library card");
-    let obj = *cx.s().obj(old);
+    let obj = cx.s().obj(old).clone();
     let mut renewed = Obj::new(obj.card, obj.owner, zone);
     renewed.token = obj.token;
     renewed.card_copy = obj.card_copy;

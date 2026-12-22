@@ -1,0 +1,57 @@
+# Mandibular Kite (living weapon): cast for exactly {W} on turn one (Plains W; empty pool after). The Germ is a 1/1 flying on turn two
+# (+1/+1 and flying). On turn three the Germ attacks for 1 (20 -> 19). Equip {3}{W} is sorcery speed: refused in the declare
+# attackers step with mana untapped. In the second main phase equipping the Ornithopter for exactly four (Plains x2, Mox Jet,
+# Mox Pearl; empty pool afterwards) gives it +1/+1 (1/3 flying) and the 0/0 Germ dies (living weapon CR 702.92a, CR 702.6a).
+
+[Bot1 Deck]
+Mandibular Kite
+Ornithopter
+Mox Jet
+Mox Pearl
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mandibular Kite.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+! Bot1.Battlefield.Mandibular Kite.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mandibular Kite.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Mandibular Kite.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Phyrexian Germ Token = (absent)

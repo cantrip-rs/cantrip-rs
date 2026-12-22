@@ -1,0 +1,51 @@
+# Viscerid Drone: "{T}, Sacrifice a creature and a Swamp: Destroy target nonartifact creature. It can't be regenerated" (CR 602.2b, 115.1,
+# 701.21a). Bot2's Ornithopter is an artifact and no target. With a nonsnow Swamp only, the ability that asks for a snow Swamp can't be
+# activated. Bot1 sacrifices Memnite, not the Drone, and its Swamp; an Island is no Swamp.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Viscerid Drone
+Memnite
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viscerid Drone.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Grizzly Bears; Cost: short)
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Ornithopter)
+! Bot1.Battlefield.Viscerid Drone.Activate(Ability: #2; Target: Grizzly Bears; Cost: short)
+Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Grizzly Bears)
+Bot1.Choose(Memnite)
+Bot1.Choose(Swamp)
+? Bot1.Battlefield = Island; Mox Sapphire; Viscerid Drone
+? Bot1.Battlefield.Viscerid Drone.Tapped = true
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield = Island; Mox Sapphire; Viscerid Drone

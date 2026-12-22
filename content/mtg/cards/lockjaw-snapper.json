@@ -1,0 +1,11 @@
+{
+  "name": "Lockjaw Snapper",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nWhen this creature dies, put a -1/-1 counter on each creature with a -1/-1 counter on it.",
+  "keywords": [
+    "Wither"
+  ]
+}

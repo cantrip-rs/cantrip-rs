@@ -1,0 +1,58 @@
+# Sweet-Gum Recluse cast with flash on Bot2's turn 2. "Target creatures that entered this turn": Bot1's Ornithopter entered on turn 1 and is
+# refused, and so is the Forest Bot2 played this turn, which is no creature. Bot2's Llanowar Elves and the cascaded Memnite entered this turn
+# and get three +1/+1 counters each; the Recluse, not chosen, gets none.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Pearl
+Ornithopter
+Sweet-Gum Recluse
+Island
+Memnite
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sweet-Gum Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Sweet-Gum Recluse.Power = 0
+Bot1.Battlefield.Sweet-Gum Recluse.Keywords = Flash; Reach

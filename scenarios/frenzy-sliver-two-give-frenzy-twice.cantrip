@@ -1,0 +1,41 @@
+# Two Frenzy Slivers give each Sliver creature two instances of frenzy 1, and each triggers separately (CR 702.68b): the
+# 1/1 that attacks unblocked deals 3. Memnite, no Sliver, deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Frenzy Sliver
+Frenzy Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Frenzy Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Frenzy Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Frenzy Sliver > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 16

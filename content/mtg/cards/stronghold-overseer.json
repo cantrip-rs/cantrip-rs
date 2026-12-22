@@ -1,0 +1,12 @@
+{
+  "name": "Stronghold Overseer",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nShadow (This creature can block or be blocked by only creatures with shadow.)\n{B}{B}: Creatures with shadow get +1/+0 until end of turn and creatures without shadow get -1/-0 until end of turn.",
+  "keywords": [
+    "Flying",
+    "Shadow"
+  ]
+}

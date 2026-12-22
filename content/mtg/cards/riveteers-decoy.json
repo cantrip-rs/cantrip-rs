@@ -1,0 +1,8 @@
+{
+  "name": "Riveteers Decoy",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "This creature must be blocked if able.\nBlitz {3}{G} (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)"
+}

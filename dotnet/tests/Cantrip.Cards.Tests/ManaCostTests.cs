@@ -24,6 +24,24 @@ public sealed class ManaCostTests
         Assert.False(cost.Hybrid[0].Accepts(ManaColor.Blue));
     }
 
+    /// <summary>
+    /// Icehide Golem's {S} (CR 107.4h): mana value 1, no color, a cost and not a free one, no generic mana for a reduction to
+    /// take off, and still a snow symbol when mana of any type may pay it.
+    /// </summary>
+    [Fact]
+    public void SnowIsOneManaOfNoColor()
+    {
+        ManaCost cost = ManaCost.Parse("{1}{S}{S}{G}");
+
+        Assert.Equal(4, cost.ManaValue);
+        Assert.Equal(2, cost.Snow);
+        Assert.Equal([ManaColor.Green], cost.Colors);
+        Assert.Equal("{1}{G}{S}{S}", cost.ToString());
+        Assert.False(ManaCost.Parse("{S}").IsFree);
+        Assert.Equal("{S}{S}", ManaCost.Parse("{3}{S}{S}").LessGeneric(5).ToString());
+        Assert.Equal(2, cost.AnyType().Snow);
+    }
+
     /// <summary>{C/W}: one colorless mana or one white pays it; mana value 1, white.</summary>
     [Fact]
     public void ColorlessHybridIsPaidWithColorlessOrItsColor()

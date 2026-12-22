@@ -1,0 +1,58 @@
+# Emerge {7}{G} (CR 702.119a) takes only generic mana off, and no more than there is (CR 118.7a): Autochthon Wurm, mana value
+# 15, put onto the battlefield by Show and Tell on turn 1, is worth more than the whole emerge cost of Mockery of Nature, and
+# {G} is still to pay. With 4 red mana the cast is refused; {G} added, it is cast for exactly that, and the red mana is left
+# over. The cast trigger destroys one of Bot1's own Gleemoxes, as "target artifact or enchantment" may be anyone's.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Autochthon Wurm
+Mockery of Nature
+Gleemox x2
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Mockery of Nature.Cast(Ability: Emerge; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Mockery of Nature.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+Bot1.Target(Bot1.Battlefield.Gleemox#1)
+? Bot1.Mana = {R}{R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Gleemox; Autochthon Wurm; Show and Tell
+Bot1.Battlefield.Mockery of Nature.Tapped = false

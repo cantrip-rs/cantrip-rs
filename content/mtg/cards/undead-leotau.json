@@ -1,0 +1,8 @@
+{
+  "name": "Undead Leotau",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Zombie Cat",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{R}: This creature gets +1/-1 until end of turn.\nUnearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Elder Deep-Fiend",
+  "manaCost": "{8}",
+  "type": "Creature — Eldrazi Octopus",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flash\nEmerge {5}{U}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, tap up to four target permanents.",
+  "keywords": [
+    "Flash"
+  ]
+}

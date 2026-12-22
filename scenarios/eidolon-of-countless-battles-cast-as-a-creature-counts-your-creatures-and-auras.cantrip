@@ -1,0 +1,71 @@
+# Eidolon of Countless Battles cast for {1}{W}{W}, which {W}{B}{R} does not pay. Printed 0/0, it counts itself and is 1/1;
+# Bot1's Memnite makes it 2/2 and Bot1's Holy Strength on that Memnite, an Aura, 3/3. Bot1's Moxes, and on turn 2 Bot2's Memnite
+# wearing Bot2's Holy Strength, count for nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Jet
+Eidolon of Countless Battles
+Memnite
+Holy Strength
+Plains x15
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Eidolon of Countless Battles.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Eidolon of Countless Battles.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eidolon of Countless Battles.Power = 1
+? Bot1.Battlefield.Eidolon of Countless Battles.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eidolon of Countless Battles.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Eidolon of Countless Battles.Power = 2
+? Bot1.Battlefield.Eidolon of Countless Battles.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eidolon of Countless Battles.Types = Enchantment; Creature
+Bot1.Battlefield.Eidolon of Countless Battles.Power = 3
+Bot1.Battlefield.Eidolon of Countless Battles.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 2

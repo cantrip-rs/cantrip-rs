@@ -47,7 +47,7 @@ fn sacrifice_three_to_reanimate(g: &mut dyn Game, item: &StackItem) -> Result<()
         return Ok(());
     }
     let creatures: Vec<ObjectId> =
-        g.state().zone(Zone::graveyard(me)).iter().copied().filter(|&c| g.chars(c).is(CardType::Creature)).collect();
+        g.state().graveyard_cards(me).filter(|&c| g.chars(c).is(CardType::Creature)).collect();
     if let Some(card) = choose::card(g, me, item.object, Purpose::PutOntoBattlefield, creatures)? {
         g.put_onto_battlefield_with_counters(card, me, false, &[(CounterKind::Finality, 1)])?;
     }

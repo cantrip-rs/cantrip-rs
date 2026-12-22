@@ -1,0 +1,74 @@
+# Birthing Pod: "{1}{G/P}, {T}, Sacrifice a creature: Search your library for a creature card with mana value equal to 1 plus the
+# sacrificed creature's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery." The Pod is cast on
+# turn 1 with Mox Emerald's {G} paying the {G/P} (CR 107.4f; no life is paid: Life 20), Ornithopter (mana value 0) is cast for free,
+# and on turn 2 the ability is refused in Bot2's turn though Island and 2 life could pay (sorcery speed, CR 602.5d). On turn 3 Bot1
+# pays {G} from Mox Emerald and {1} from Island, sacrifices the Ornithopter, and may find only a mana value 1 creature: Brass Man is
+# found; Grizzly Bears (mana value 2) and Sol Ring (mana value 1, not a creature) are refused, and so are two Brass Men at once.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Birthing Pod
+Ornithopter
+Island
+Island
+Brass Man
+Grizzly Bears
+Sol Ring
+Brass Man
+Island x7
+Ornithopter
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birthing Pod.Cast
+Bot1.Modes()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Birthing Pod.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Birthing Pod.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Ornithopter)
+! Bot1.Search(Brass Man; Brass Man)
+Bot1.Search(Brass Man)
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Brass Man.Tapped = false
+Bot1.Battlefield.Birthing Pod.Tapped = true
+Bot1.Life = 20
+Bot1.Library.Count = 11

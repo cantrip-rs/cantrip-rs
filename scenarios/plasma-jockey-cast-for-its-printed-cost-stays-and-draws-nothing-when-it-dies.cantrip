@@ -1,0 +1,38 @@
+# Plasma Jockey cast for {3}{R} has no haste and is not sacrificed at the end step; when Bot2's Shock kills it, Bot1 draws
+# nothing.
+
+[Bot1 Deck]
+Plasma Jockey
+Gleemox x4
+Island x2
+Island x12
+
+[Bot2 Deck]
+Shock
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Plasma Jockey.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plasma Jockey.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Plasma Jockey)
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Graveyard = Plasma Jockey
+Bot1.Hand.Count = 2

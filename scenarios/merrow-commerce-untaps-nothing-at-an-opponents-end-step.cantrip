@@ -1,0 +1,38 @@
+# Merrow Commerce: "At the beginning of your end step, untap all Merfolk you control." On turn 4 Bot2 taps Bot1's Merfolk with
+# Twiddle; at Bot2's end step nothing triggers and it stays tapped (CR 513.1a, 109.5).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Merrow Commerce
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Twiddle
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Merrow Commerce.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+[T4 Bot2.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Merfolk of the Pearl Trident.Tapped = true

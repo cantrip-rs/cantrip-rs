@@ -1,0 +1,44 @@
+# Basal Sliver: "All Slivers have "Sacrifice this permanent: Add {B}{B}."" (CR 613.1f, CR 605). Basal's sacrifice adds exactly two black
+# (CR 106.4). Bot1 casts two Mindlash Slivers ({B} each) with it and a third with the Swamp: one black fewer would not
+# pay for the second. The fourth is refused for its cost: one black more would have paid for it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Basal Sliver
+Mindlash Sliver
+Mindlash Sliver
+Mindlash Sliver
+Mindlash Sliver
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Basal Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Basal Sliver.Activate
+Bot1.Hand.Mindlash Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mindlash Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mindlash Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mindlash Sliver.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Graveyard.Count = 2

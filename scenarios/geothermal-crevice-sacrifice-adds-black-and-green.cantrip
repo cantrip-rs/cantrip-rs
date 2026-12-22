@@ -1,0 +1,19 @@
+# Geothermal Crevice: "{T}, Sacrifice this land: Add {B}{G}." is a mana ability (CR 605.1a) whose cost is the tap and the sacrifice. On turn 3
+# Bot1 activates it once: both mana are in the pool straight after, and the land is in the graveyard, not on the battlefield.
+[Bot1 Deck]
+Geothermal Crevice
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Geothermal Crevice.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Geothermal Crevice.Activate(Ability: #2)
+? Bot1.Mana = {B}{G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Geothermal Crevice = (absent)
+Bot1.Graveyard = Geothermal Crevice

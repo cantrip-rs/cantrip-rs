@@ -1,0 +1,50 @@
+# Radical Idea is cast from hand for {1}{U}, draws a card and goes to the graveyard. From there it can't be cast with a red
+# and a white mana. On the opponent's turn, an instant still, it is cast for its jump-start (CR 702.133a): {1}{U} again and
+# a card discarded, any card, here Lightning Bolt. It draws a card and is exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Radical Idea
+Mox Ruby
+Mox Pearl
+Lightning Bolt
+Island
+Plains
+Swamp
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Radical Idea.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Radical Idea
+? Bot1.Hand = Island; Lightning Bolt; Mox Pearl; Mox Ruby; Plains
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Graveyard.Radical Idea.Cast(Mana: short)
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Radical Idea.Cast
+Bot1.Choose(Lightning Bolt)
+? Bot1.Mana =
+? Bot1.Graveyard = Lightning Bolt
+? Bot1.Hand = Plains
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Swamp
+Bot1.Graveyard = Lightning Bolt
+Exile = Radical Idea

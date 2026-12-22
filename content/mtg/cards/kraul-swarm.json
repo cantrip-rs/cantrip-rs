@@ -1,0 +1,11 @@
+{
+  "name": "Kraul Swarm",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Insect Warrior",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "Flying\n{2}{B}, Discard a creature card: Return this card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}

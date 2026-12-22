@@ -1,0 +1,107 @@
+# Hallowed Haunting (CR 613.1f, 604.2): "As long as you control seven or more enchantments" gives creatures you control flying and vigilance.
+# Bot1 has six Circles and Hallowed Haunting on T9 (seven enchantments), so each Spirit Cleric token gains flying and vigilance.
+# Bot2's Memnite never gains them, and on T7 with six enchantments the tokens have neither keyword.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Circle of Protection: White
+Circle of Protection: White
+Circle of Protection: White
+Hallowed Haunting
+Circle of Protection: White
+Circle of Protection: White
+Circle of Protection: White
+Plains x20
+
+[Bot2 Deck]
+Plains
+Plains
+Memnite
+Circle of Protection: White
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Hallowed Haunting.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Circle of Protection: White.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token#1.Keywords = (absent)
+? Bot1.Battlefield.Spirit Cleric Token#1.Power = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token#1.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Spirit Cleric Token#4.Keywords = Flying; Vigilance
+
+[Expect]
+Bot1.Battlefield.Spirit Cleric Token#1.Power = 4
+Bot1.Battlefield.Spirit Cleric Token#1.Keywords = Flying; Vigilance
+Bot1.Battlefield.Spirit Cleric Token#4.Toughness = 4
+Bot1.Battlefield.Spirit Cleric Token#5 = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Life = 20

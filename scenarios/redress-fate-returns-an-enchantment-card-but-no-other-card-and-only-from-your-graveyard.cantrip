@@ -1,0 +1,62 @@
+# Redress Fate returns "all artifact and enchantment cards from your graveyard". On turn 1 Bot1 discards Glorious Anthem and Grizzly Bears to
+# Faithless Looting; on turn 2 Bot2 sacrifices its Black Lotus. The Anthem returns; the Bears, a creature card and no artifact, and Bot2's Lotus
+# stay where they are. The miracle is {3}{W} (CR 702.94a): the {C}{C}{C}{C} of two Sol Rings is four mana with no white, so the cast still owes {W}
+# until Mox Pearl is tapped, and one {C} is left over.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Sol Ring
+Mox Pearl
+Mox Ruby
+Faithless Looting
+Glorious Anthem
+Grizzly Bears
+Island
+Redress Fate
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Glorious Anthem; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Redress Fate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Accept
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Island; Mox Pearl; Mox Ruby; Sol Ring; Sol Ring; Glorious Anthem
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard.Grizzly Bears.Power = 2

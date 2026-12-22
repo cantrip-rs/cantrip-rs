@@ -1,0 +1,48 @@
+# The card comes for any death, not only the end step's (the ruling): Bot1 sacrifices the blitzed Girder Goons to Ashnod's
+# Altar and gets the Rogue and a card at once. At the end step the waiting sacrifice finds nothing.
+
+[Bot1 Deck]
+Girder Goons
+Ashnod's Altar
+Black Lotus
+Gleemox x4
+Craw Wurm
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Girder Goons.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Craw Wurm
+? Bot1.Battlefield.Rogue Token.Tapped = true
+? Delayed.Count = 1
+[T1 Bot1.End]
+
+[Expect]
+Delayed.Count = 0
+Bot1.Hand = Craw Wurm
+Bot1.Battlefield.Rogue Token#2 = (absent)

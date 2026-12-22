@@ -1,0 +1,60 @@
+# Blessed Hippogriff is cast from hand on turn 3 for {3}{W} (CR 601.2). On turn 5 it attacks with Grizzly Bears. Its attack trigger
+# targets "target attacking creature without flying": the Hippogriff itself has flying, so only Grizzly Bears is a legal target and
+# is chosen by the engine. Bears gains flying until end of turn (CR 611.2a) and both creatures deal damage to the empty Bot2 side: 2
+# + 2 = 4. On turn 6 the Bears no longer have flying.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest
+Blessed Hippogriff
+Grizzly Bears
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Blessed Hippogriff.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Blessed Hippogriff; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Blessed Hippogriff.Keywords = Flying
+[T5 Bot1.Main2]
+
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Turn = 6
+Bot2.Life = 16

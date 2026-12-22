@@ -1,0 +1,8 @@
+{
+  "name": "Scribe of the Mindful",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}, {T}, Sacrifice this creature: Return target instant or sorcery card from your graveyard to your hand."
+}

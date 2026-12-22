@@ -1,0 +1,19 @@
+{
+  "name": "Road // Ruin",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Road",
+      "manaCost": "{2}{G}",
+      "type": "Instant",
+      "oracleText": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+    },
+    {
+      "name": "Ruin",
+      "manaCost": "{1}{R}{R}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nRuin deals damage to target creature equal to the number of lands you control.",
+      "aftermath": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Poisonous 1 is granted only to Sliver creatures (CR 613.1f, 702.70a): Bot1's Grizzly Bears, which is not a Sliver,
+# connects with Bot2 on turn 5 while Virulent Sliver stays home (Bears cast on turn 3, paid with Forest and Island). Bot2
+# takes 2 (life 18) and gets no poison.
+
+[Bot1 Deck]
+Virulent Sliver
+Grizzly Bears
+Forest
+Island
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Virulent Sliver.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Poison = 0
+Bot1.Poison = 0

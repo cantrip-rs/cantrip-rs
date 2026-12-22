@@ -1,0 +1,41 @@
+# Kumena's Speaker: "+1/+1 as long as you control another Merfolk or an Island." On turn 3 Bot1 casts Coral Merfolk, another Merfolk,
+# so Kumena's Speaker is 2/2 (base 1/1; CR 613.4c, 205.3m). Coral Merfolk is the only other permanent that counts.
+
+[Bot1 Deck]
+Mox Sapphire
+Forest
+Kumena's Speaker
+Coral Merfolk
+Forest x3
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kumena's Speaker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kumena's Speaker.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kumena's Speaker.Power = 2
+
+[Expect]
+Bot1.Battlefield.Kumena's Speaker.Power = 2
+Bot1.Battlefield.Coral Merfolk.Power = 2

@@ -1,0 +1,44 @@
+# Onward // Victory, Onward half: X is 0 when the creature's power is negative (CR 107.1b). Serve makes Bot1's Ornithopter (0/2) a -6/2, and
+# Onward after it leaves it a -6/2: it does not double the -6.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Ornithopter
+Onward // Victory
+Protect // Serve
+Mountain x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Protect // Serve.Cast(Bot1.Battlefield.Ornithopter; Ability: Serve)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Onward // Victory.Cast(Bot1.Battlefield.Ornithopter; Ability: Onward)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = -6
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Onward // Victory; Protect // Serve

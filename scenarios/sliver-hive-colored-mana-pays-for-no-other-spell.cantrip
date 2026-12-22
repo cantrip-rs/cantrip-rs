@@ -1,0 +1,24 @@
+# Sliver Hive's mana of any color is for a Sliver spell only (CR 106.6): with the Hive its one source, Bot1 can't cast Elvish
+# Mystic, a {G} creature, and can cast Virulent Sliver, a {G} Sliver.
+
+[Bot1 Deck]
+Sliver Hive
+Elvish Mystic
+Virulent Sliver
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sliver Hive.Play
+! Bot1.Hand.Elvish Mystic.Cast(Mana: short)
+Bot1.Hand.Virulent Sliver.Cast
+Bot1.Battlefield.Sliver Hive.Activate(Ability: Spend; Color: Green)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Sliver Hive; Virulent Sliver

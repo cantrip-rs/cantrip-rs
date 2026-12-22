@@ -1,0 +1,11 @@
+{
+  "name": "Looter il-Kor",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Kor Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature deals damage to an opponent, draw a card, then discard a card.",
+  "keywords": [
+    "Shadow"
+  ]
+}

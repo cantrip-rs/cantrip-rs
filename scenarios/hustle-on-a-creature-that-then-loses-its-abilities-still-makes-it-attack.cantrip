@@ -1,0 +1,46 @@
+# Hustle on Memnite, then Turn to Frog on it: "Target creature attacks or blocks this turn if able" gives no ability (CR 613.11,
+# 508.1d), so the Frog that lost all its abilities (CR 613.1f) must still attack: an attack with no creatures is refused, and it deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Muraganda Petroglyphs
+Island
+Mox Ruby
+Hustle // Bustle
+Mox Sapphire
+Turn to Frog
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hustle // Bustle.Cast(Ability: Hustle; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

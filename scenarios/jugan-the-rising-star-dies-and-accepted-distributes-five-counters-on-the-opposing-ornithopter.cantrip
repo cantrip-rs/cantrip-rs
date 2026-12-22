@@ -1,0 +1,69 @@
+# Jugan, the Rising Star (5/5 flier) dies to two Flame Slashes on turn 4. Its trigger targets Bot2's Ornithopter, the only creature in play
+# besides Jugan, and Bot1 accepts to distribute five +1/+1 counters on it as the trigger resolves.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Black Lotus
+Jugan, the Rising Star
+Forest
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Mountain
+Ornithopter
+Flame Slash
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jugan, the Rising Star.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jugan, the Rising Star.Keywords = Flying
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Jugan, the Rising Star)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Jugan, the Rising Star)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 5
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 5
+Bot2.Battlefield.Ornithopter.Power = 5
+Bot2.Battlefield.Ornithopter.Toughness = 7

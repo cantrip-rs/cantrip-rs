@@ -1,0 +1,43 @@
+# Stalking Yeti: "{2}{S}: Return this creature to its owner's hand. Activate only as a sorcery." On turn 1 Bot1 casts the Yeti with
+# Black Lotus and Mox Ruby; with no opposing creature its trigger is removed (CR 603.3d). On Bot2's turn 2 the bounce is refused
+# although Mox Pearl, Mox Sapphire and Snow-Covered Island are untapped and could pay {2}{S} (CR 602.5d). On turn 3 Bot1 pays it from
+# those three, snow mana paying the {S}, and the Yeti returns to Bot1's hand; Black Lotus is in the graveyard (CR 400.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Stalking Yeti
+Snow-Covered Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stalking Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Stalking Yeti.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Stalking Yeti.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Island; Island; Stalking Yeti
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Sapphire; Snow-Covered Island

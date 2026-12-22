@@ -1,0 +1,49 @@
+# "The third time this ability has resolved this turn" counts one Flamekin's ability alone: the first Flamekin's resolves twice and the
+# second's once, three in all, and nothing is asked. The first's third resolution asks, and Bot1 accepts {R}x8; its fourth is not the
+# third and adds nothing. Each activation costs {2} of the red Black Lotus mana on turn 3.
+
+[Bot1 Deck]
+5 Black Lotus
+2 Soulbright Flamekin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Soulbright Flamekin.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Soulbright Flamekin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Soulbright Flamekin#1.Activate(Bot1.Battlefield.Soulbright Flamekin#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Soulbright Flamekin#1.Activate(Bot1.Battlefield.Soulbright Flamekin#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Soulbright Flamekin#2.Activate(Bot1.Battlefield.Soulbright Flamekin#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Soulbright Flamekin#1.Activate(Bot1.Battlefield.Soulbright Flamekin#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}{R}{R}
+Bot1.Battlefield.Soulbright Flamekin#1.Activate(Bot1.Battlefield.Soulbright Flamekin#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}
+
+[Expect]
+Bot1.Battlefield = Soulbright Flamekin; Soulbright Flamekin

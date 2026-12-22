@@ -2,17 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
 
-/// "Whenever Cecil deals damage" (CR 120.2), to anything: one trigger for the damage it deals at once, carrying that
-/// much (`sums_per_subject` adds up the events of a combat that hurt several blockers).
-fn cecil_deals_damage(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { source: from, amount, .. } if *from == source && *amount > 0 => {
-            Some(Fired { subject: Target::None, data: [0, 0] })
-        }
-        _ => None,
-    }
-}
-
 /// "You lose that much life. Then if your life total is less than or equal to half your starting life total, untap
 /// Cecil and transform it."
 fn darkness(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -49,7 +38,7 @@ pub static BACK: CardDef = CardDef {
 };
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(when(EventMask::DAMAGE, cecil_deals_damage), darkness, "Darkness \u{2014} Whenever Cecil deals damage, you lose that much life. Then if your life total is less than or equal to half your starting life total, untap Cecil and transform it.").damage_amount()
+    abilities: &[triggered(when(EventMask::DAMAGE, triggers::this_deals_damage), darkness, "Darkness \u{2014} Whenever Cecil deals damage, you lose that much life. Then if your life total is less than or equal to half your starting life total, untap Cecil and transform it.").damage_amount()
         .sums_per_subject()],
     back: Some(&BACK),
     ..oracle::CECIL_DARK_KNIGHT

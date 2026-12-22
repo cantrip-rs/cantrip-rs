@@ -289,6 +289,38 @@ public sealed class LogWriterTests
                 new ChoiceMadeEvent { Player = Me, Source = Swamp, Paid = true }));
     }
 
+    [Fact]
+    public void A_choice_made_before_an_event_several_players_are_asked_about_is_read_out()
+    {
+        // CR 101.4b: what the player before chose for the permanent they put in, still a card in their hand, and which
+        // replacement effect they apply first (CR 616.1).
+        const CardChoicePurposeView First = CardChoicePurposeView.OrderSimultaneous;
+        Assert.Equal(
+            [
+                "Bot 2 chooses \"Bear\".",
+                "Bot 2 chooses to apply \"exile it instead\" from [Swamp] first to [Island].",
+                "Bot 2 chooses to apply \"prevent that damage\" (3) from [Swamp] first.",
+                "You choose \"gain 3 life\" first.",
+                "You choose [Island] first.",
+                "Bot 2 chooses yes for [Swamp] about [Island].",
+                "Bot 2 chooses no for [Swamp] about you.",
+                "Bot 2 chooses yes for [Swamp] about a card.",
+                "Bot 2 assigns 2 combat damage from [Swamp] to [Island].",
+                "You assign 1 combat damage from [Swamp] to Bot 2.",
+            ],
+            Lines(
+                new ChoiceMadeEvent { Player = Rival, Options = ["Bear"] },
+                new ChoiceMadeEvent { Player = Rival, Source = Hidden, Objects = [Swamp], Options = ["exile it instead"], Purpose = First },
+                new ChoiceMadeEvent { Player = Rival, Objects = [Swamp], Options = ["prevent that damage"], Number = 3, Purpose = First },
+                new ChoiceMadeEvent { Player = Me, Options = ["gain 3 life"], Purpose = First },
+                new ChoiceMadeEvent { Player = Me, Objects = [Hidden], Purpose = First },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Objects = [Hidden], May = true },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Players = [Me], May = false },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Objects = [ViewHandle.None], May = true },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Objects = [Hidden], Number = 2, Purpose = CardChoicePurposeView.Choose },
+                new ChoiceMadeEvent { Player = Me, Source = Swamp, Players = [Rival], Number = 1, Purpose = CardChoicePurposeView.Choose }));
+    }
+
     private static List<string> Lines(params GameEventView[] events) =>
         [.. events.Select(entry => LogWriter.Write(Me, View(Me), entry)?.Text).OfType<string>()];
 

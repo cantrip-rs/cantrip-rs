@@ -1,0 +1,60 @@
+# Data, Exploring Humanity: "Whenever you draw your second card each turn, discover 4." Bot1 draws Hill Giant in the draw step of
+# turn 3, then casts Opt, which draws the second card that turn. Discover 4 exiles Fomori Nomad (mana value 5, skipped) and
+# casts the second Hill Giant (mana value 4, not more than 4) without paying its mana cost (CR 701.57a). Llanowar Elves (mana value 1)
+# lies below it, so it stays in the library: a discover 3 or a second discover would reach a different card. Data itself was cast on turn 1.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Data, Exploring Humanity
+Opt
+Hill Giant
+Island
+Fomori Nomad
+Hill Giant
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Data, Exploring Humanity.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Arrange(Island | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Fomori Nomad = (absent)
+Bot1.Graveyard = Opt
+Bot1.Hand.Count = 2

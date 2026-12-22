@@ -1,0 +1,55 @@
+# Green Slime foretold on turn 1 for {2} (Mox Emerald and Mox Sapphire, CR 702.143a), then cast from exile on turn 4, during Bot2's
+# turn, for its foretell cost {G} (Mox Emerald) in response to Bot2's Amulet of Kroog activation: the enters trigger counters that
+# ability and destroys the Amulet, as in the hand-cast scenario. Foretell is an exile cast, so the Slime is no longer in exile.
+
+[Bot1 Deck]
+Green Slime
+Mox Emerald
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Amulet of Kroog
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Green Slime.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Amulet of Kroog.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Amulet of Kroog.Activate(Bot1)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Green Slime.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Amulet of Kroog
+Bot1.Battlefield.Green Slime.Power = 2
+Exile =

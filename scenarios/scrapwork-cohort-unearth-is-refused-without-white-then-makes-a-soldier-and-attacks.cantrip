@@ -1,0 +1,50 @@
+# Scrapwork Cohort's unearth {2}{W} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. Mox Ruby, Mox Emerald and Mox
+# Sapphire make three mana, none of it white, so the unearth is refused; with a Plains for the {W} it is paid with exactly three mana
+# and Mox Sapphire stays untapped. It enters, so a Soldier is made; it has haste and attacks for 3. The end step exiles the Cohort and
+# leaves the Soldier.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Plains
+Swamp
+Scrapwork Cohort
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Scrapwork Cohort)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Scrapwork Cohort.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Scrapwork Cohort.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Attack(Scrapwork Cohort > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Exile = Scrapwork Cohort
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Plains; Soldier Token

@@ -1,0 +1,77 @@
+# Hakbal of the Surging Soul: "At the beginning of combat on your turn, each Merfolk creature you control explores." (CR 701.44a) Bot1
+# casts Coral Merfolk and Llanowar Elves on turn 1 (Hakbal is not yet on the battlefield, so turn 1's combat explores nothing), and casts
+# Hakbal on turn 3 in the first main phase. At turn 3's beginning of combat Hakbal and Coral Merfolk explore, one after the other, each
+# revealing the Lightning Bolt on top of the library (the Island drawn on turn 3 is the card before it). Bot1 declines to put the Bolt
+# into the graveyard, so each Merfolk gets a +1/+1 counter and the Bolt stays on top. Llanowar Elves, not a Merfolk, does not explore.
+# Hakbal is 4/4 and Coral Merfolk 3/3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Hakbal of the Surging Soul
+Coral Merfolk
+Llanowar Elves
+Island
+Lightning Bolt
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hakbal of the Surging Soul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hakbal of the Surging Soul.Power = 4
+Bot1.Battlefield.Hakbal of the Surging Soul.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Coral Merfolk.Power = 3
+Bot1.Battlefield.Coral Merfolk.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island
+Bot1.Library.Top = Lightning Bolt
+Bot1.Library.Count = 14

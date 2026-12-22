@@ -1,0 +1,55 @@
+# Deny Reality ({3}{U}{B}) targets a land, not a creature: "Return target permanent to its owner's hand" (CR 400.3) takes any
+# permanent. Bot2's Island (played on turn 2) is returned to Bot2's hand. Bot1 declines the cascade, so nothing else happens;
+# the cast is accepted only because the target is a permanent of any type.
+
+[Bot1 Deck]
+Deny Reality
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Island
+Enlisted Wurm
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deny Reality.Cast(Bot2.Battlefield.Island)
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Battlefield.Island = (absent)
+Bot1.Graveyard = Deny Reality

@@ -14,20 +14,6 @@ fn watch_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "−2: Tap up to two target nonland permanents. They don't untap during their controller's next untap step." (CR 701.26a,
-/// 502.3, 611.2a): the permanents still legal are tapped together (CR 608.2c, in the order written), and each is then held
-/// tapped through its controller's next untap step, one already tapped as much as one this taps.
-fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let permanents = targets::legal_objects(g, item);
-    g.tap_together(&permanents);
-    instruction(g, |g| {
-        for &permanent in &permanents {
-            g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
-        }
-    });
-    Ok(())
-}
-
 /// "You may cast spells from your hand without paying their mana costs": an alternative cost a static ability gives (CR 118.9,
 /// 601.2b) to the spells its controller casts from their hand, judged on the face being cast; X is 0 (CR 107.3b); additional
 /// costs are still paid (CR 118.9d).
@@ -60,7 +46,7 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::CREATURE.between(0, 2)]),
         ability(
             loyalty(-2),
-            tap_and_keep_tapped,
+            effects::tap_and_keep_tapped,
             "\u{2212}2: Tap up to two target nonland permanents. They don't untap during their controller's next untap step.",
         )
         .targets(&[up_to(2, targets::NONLAND_PERMANENT.filter)]),

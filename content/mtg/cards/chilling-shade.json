@@ -1,0 +1,11 @@
+{
+  "name": "Chilling Shade",
+  "manaCost": "{2}{B}",
+  "type": "Snow Creature — Shade",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{S}: This creature gets +1/+1 until end of turn. ({S} can be paid with one mana from a snow source.)",
+  "keywords": [
+    "Flying"
+  ]
+}

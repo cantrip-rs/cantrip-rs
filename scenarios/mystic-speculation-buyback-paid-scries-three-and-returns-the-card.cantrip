@@ -1,0 +1,42 @@
+# Mystic Speculation with buyback costs {U} plus {2} (CR 702.27a): three mana, one blue. Mox Sapphire and two Islands make it.
+# The scry 3 looks at the top three (Lightning Bolt, Black Lotus, Counterspell) after Bot1's draw; Black Lotus stays on top and
+# the other two go to the bottom. The card goes to Bot1's hand as it resolves, not to the graveyard.
+
+[Bot1 Deck]
+Mystic Speculation
+Island
+Island
+Mox Sapphire
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Mystic Speculation.Cast(Kicked: 1)
+Bot1.Pass
+Bot1.Arrange(Black Lotus | Lightning Bolt; Counterspell)
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter; Ornithopter; Ornithopter; Mystic Speculation
+Bot1.Graveyard.Count = 0
+Bot1.Library = Black Lotus; Mountain; Lightning Bolt; Counterspell
+Bot1.Battlefield = Island; Island; Mox Sapphire
+Stack.Count = 0

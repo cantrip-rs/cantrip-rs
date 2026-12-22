@@ -1,0 +1,41 @@
+# Swift Warden: "target Merfolk you control gains hexproof until end of turn." On turn 3 its trigger refuses Bot2's Merfolk and
+# Bot1's Memnite, and takes Bot1's other Merfolk, which gains hexproof; the Warden itself does not (CR 115.1, 702.11b).
+
+[Bot1 Deck]
+Black Lotus
+Swift Warden
+Merfolk of the Pearl Trident
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Swift Warden.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Merfolk of the Pearl Trident)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk of the Pearl Trident.Keywords = Hexproof
+Bot1.Battlefield.Swift Warden.Keywords = Flash
+Bot2.Battlefield.Merfolk of the Pearl Trident.Keywords = (absent)

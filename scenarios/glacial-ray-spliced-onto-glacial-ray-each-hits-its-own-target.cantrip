@@ -1,0 +1,36 @@
+# Two cards of one name in one spell (CR 702.47b, 702.47d): Glacial Ray ({1}{R}) at Bot2 with a second Glacial Ray spliced onto
+# it ({1}{R}) at Bot2's Ornithopter. Each text deals 2 to the target chosen for it: Bot2 is at 18, not 16, and the
+# Ornithopter (0/2) dies. The spliced Ray stays in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Glacial Ray
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Glacial Ray.Cast(Bot2)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Glacial Ray; Black Lotus
+Bot1.Hand = Glacial Ray; Island; Island; Island; Island

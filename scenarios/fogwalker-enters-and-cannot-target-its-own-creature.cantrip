@@ -1,0 +1,55 @@
+# Fogwalker's enters ability targets a creature an opponent controls (CR 115.1). Bot1's own Memnite is on the battlefield when Fogwalker
+# enters on turn 5, so the Memnite is refused as the target. Bot2's Grizzly Bears has attacked on turn 4 and is tapped; Bot1 targets it,
+# and it stays tapped through Bot2's next untap step on turn 6 (CR 502.3).
+
+[Bot1 Deck]
+Island
+Memnite
+Black Lotus
+Fogwalker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Memnite
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T4 Bot2.Attackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.Main2]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fogwalker.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Grizzly Bears.Tapped = true

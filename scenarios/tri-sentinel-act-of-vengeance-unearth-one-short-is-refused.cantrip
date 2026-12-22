@@ -1,0 +1,40 @@
+# Tri-Sentinel, Act of Vengeance: unearth {7} (CR 702.84a) with six mana. On turn 1 Mox Ruby is tapped for the Faithless Looting
+# that discards it, and Black Lotus and the three other Moxen make {U}{B}{B}{B}{B}{G}: the unearth is refused.
+
+[Bot1 Deck]
+Faithless Looting
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Tri-Sentinel, Act of Vengeance
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Tri-Sentinel, Act of Vengeance; Island)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {U}{B}{B}{B}{B}{G}
+! Bot1.Graveyard.Tri-Sentinel, Act of Vengeance.Activate(Ability: Unearth; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Faithless Looting; Island; Tri-Sentinel, Act of Vengeance

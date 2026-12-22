@@ -1,0 +1,5 @@
+{
+  "name": "Frostwalk Bastion",
+  "type": "Snow Land",
+  "oracleText": "{T}: Add {C}.\n{1}{S}: Until end of turn, this land becomes a 2/3 Construct artifact creature. It's still a land. ({S} can be paid with one mana from a snow source.)\nWhenever this land deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step."
+}

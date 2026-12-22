@@ -1,0 +1,43 @@
+# Backup 1 (CR 702.165a) on another creature: Scorn-Blade Berserker (0/1) puts its counter on Mother of Runes (2/2), which gains
+# "{1}, Sacrifice this creature: Draw a card." until end of turn (CR 602.2). Bot1 pays {1} and sacrifices Mother: she goes to the
+# graveyard and Bot1 draws a card. The Berserker keeps its own printed sacrifice ability, which is unused here.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mother of Runes
+Scorn-Blade Berserker
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scorn-Blade Berserker.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mother of Runes.Activate(Ability: Sacrifice this creature)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Mother of Runes
+? Bot1.Hand.Count = 2
+
+[Expect]
+Bot1.Battlefield.Scorn-Blade Berserker.Power = 0
+Bot1.Battlefield.Scorn-Blade Berserker.Toughness = 1
+Bot1.Graveyard = Mother of Runes

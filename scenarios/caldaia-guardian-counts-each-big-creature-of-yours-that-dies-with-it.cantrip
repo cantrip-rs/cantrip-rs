@@ -1,0 +1,75 @@
+# Caldaia Guardian, cast for {3}{G}, dies to Bot2's Damnation together with Bot1's Hill Giant (mana value 4) and Gray Ogre
+# (3) and Bot2's own Hill Giant. The Guardian and Bot1's Hill Giant each make two Citizens; the Ogre is too small and Bot2's
+# Giant is not Bot1's. With no blitz cost paid no card is drawn.
+
+[Bot1 Deck]
+Caldaia Guardian
+Hill Giant
+Black Lotus
+Gleemox x4
+Gray Ogre
+Island x12
+
+[Bot2 Deck]
+Hill Giant
+Damnation
+Gleemox x4
+Forest
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Caldaia Guardian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caldaia Guardian.Keywords = (absent)
+? Bot1.Battlefield.Caldaia Guardian.Power = 4
+? Bot1.Battlefield.Caldaia Guardian.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Gray Ogre.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Damnation.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Citizen Token#4.Power = 1
+Bot1.Battlefield.Citizen Token#5 = (absent)
+Bot1.Graveyard.Count = 4
+Bot1.Hand.Count = 0

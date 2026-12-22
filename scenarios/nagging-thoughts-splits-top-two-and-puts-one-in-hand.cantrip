@@ -1,0 +1,41 @@
+# Nagging Thoughts: "Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard."
+# On turn 3 Bot1 pays {1}{U} from Island and Swamp; the top two are Lightning Bolt and Ancestral Recall. Bot1 takes the Bolt, and the
+# Recall goes to the graveyard. The rest of the library and Bot2's library are untouched.
+
+[Bot1 Deck]
+Island
+Island
+Nagging Thoughts
+Swamp
+Mountain
+Forest
+Plains
+Swamp
+Ancestral Recall
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nagging Thoughts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Ancestral Recall)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Lightning Bolt; Mountain; Plains; Swamp
+Bot1.Graveyard = Nagging Thoughts; Ancestral Recall
+Bot1.Library.Count = 10
+Bot1.Battlefield = Island; Swamp
+Exile.Count = 0

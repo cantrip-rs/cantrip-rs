@@ -1,0 +1,68 @@
+# Shepherd of the Cosmos, foretold on turn 1 for {2} (Mox Pearl and Mox Jet), cast from exile on turn 5 for {3}{W}. Its enters trigger
+# returns a permanent card of mana value 2 or less from Bot1's graveyard. Bot1's Doomskar Oracle (mana value 3, killed by Bot2's
+# Lightning Bolt on turn 4) is the only card there, so no legal target exists and nothing returns (CR 603.3d, 115.1).
+
+[Bot1 Deck]
+Shepherd of the Cosmos
+Doomskar Oracle
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shepherd of the Cosmos.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Doomskar Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Doomskar Oracle)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Shepherd of the Cosmos.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Graveyard = Doomskar Oracle
+Bot1.Battlefield.Doomskar Oracle = (absent)
+Bot1.Battlefield.Shepherd of the Cosmos.Power = 3
+Exile =

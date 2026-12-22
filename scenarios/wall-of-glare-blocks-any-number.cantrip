@@ -1,0 +1,40 @@
+# Wall of Glare ({1}{W}, 0/5 defender): on turn 3 it is refused as an attacker while Ornithopter may attack (CR 702.3b), and on turn 4
+# it blocks all three attacking Memnites (1/1), more than one additional creature (CR 509.1b): it takes 3 and Bot1 takes none.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Wall of Glare
+Plains x12
+
+[Bot2 Deck]
+Memnite x3
+Forest x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wall of Glare.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Glare > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Block(Wall of Glare > Memnite#1; Wall of Glare > Memnite#2; Wall of Glare > Memnite#3)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Wall of Glare.Damage = 3
+Bot1.Battlefield.Wall of Glare.Power = 0
+Bot1.Battlefield.Wall of Glare.Toughness = 5

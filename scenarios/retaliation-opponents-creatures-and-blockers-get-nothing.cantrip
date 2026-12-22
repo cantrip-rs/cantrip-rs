@@ -1,0 +1,54 @@
+# Retaliation (CR 109.4, 611.3a): Bot1 controls Retaliation and Grizzly Bears, Bot2 controls two Memnites. On turn 4 Bot2's Memnite attacks and Bot1's Grizzly Bears blocks it.
+# Retaliation gives the granted trigger only to creatures Bot1 controls, and only to a creature that becomes blocked, so Bot2's attacking Memnite stays 1/1
+# and the blocking Bears, which did not become blocked, stays 2/2. Bears deals 2 to the Memnite (which dies) and takes 1.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Retaliation
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Retaliation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1)
+Bot1.Block(Grizzly Bears > Memnite#1)
+[T4 Bot2.DeclareBlockers]
+? Bot2.Battlefield.Memnite#1.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Life = 20

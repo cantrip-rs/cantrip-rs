@@ -1,0 +1,50 @@
+# Rubble (aftermath, {2}{R}) cast from Bot1's graveyard with no land targeted: "Up to three" allows zero (CR 601.2c).
+# Rubble resolves and is exiled (CR 702.127a), and none of Bot2's Islands is held, so the three tapped from paying
+# Reduce's {3} untap in Bot2's untap step as usual.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Reduce // Rubble
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Hand.Reduce // Rubble.Cast(Stack.Ornithopter; Ability: Reduce)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Reduce // Rubble.Cast(Ability: Rubble)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Island#1.Tapped = false
+? Bot2.Battlefield.Island#2.Tapped = false
+? Bot2.Battlefield.Island#3.Tapped = false
+
+[Expect]
+Exile = Reduce // Rubble
+Bot1.Graveyard =

@@ -1,0 +1,55 @@
+# Chain Assassination: "Freerunning {1}{B}" (CR 702.173a). Bot1's Hired Poisoner (an Assassin, cast with Black Lotus on turn 1)
+# attacks Bot2 on turn 3 and deals combat damage (Bot2 life 19). In main 2 Mox Ruby and Mox Pearl are untapped and Mox Jet is
+# still in hand: no black mana, so freerunning is refused. With Mox Jet and Mox Ruby paying {1}{B} exactly it is allowed, though not
+# aimed at Bot2, who is no creature; it destroys Bot1's own Hired Poisoner (the target, not another creature),
+# so no card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Hired Poisoner
+Mox Ruby
+Mox Pearl
+Mox Jet
+Chain Assassination
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Chain Assassination.Cast(Bot1.Battlefield.Hired Poisoner; Ability: Freerunning; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Chain Assassination.Cast(Bot2; Ability: Freerunning)
+Bot1.Hand.Chain Assassination.Cast(Bot1.Battlefield.Hired Poisoner; Ability: Freerunning)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hired Poisoner = (absent)
+Bot2.Life = 19
+Bot1.Hand = Swamp; Swamp
+Stack.Count = 0

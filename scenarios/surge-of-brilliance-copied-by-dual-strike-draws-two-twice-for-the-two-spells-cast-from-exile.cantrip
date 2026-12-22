@@ -1,0 +1,48 @@
+# Dual Strike and then Surge of Brilliance are cast from exile on turn 3, and Dual Strike copies the Surge. The copy was not cast (CR 707.10),
+# so it is not one of the spells counted: the copy and the original draw two cards each, four in all.
+
+[Bot1 Deck]
+Dual Strike
+Surge of Brilliance
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dual Strike.Foretell
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surge of Brilliance.Foretell
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Dual Strike.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Surge of Brilliance.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 6

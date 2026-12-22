@@ -1,0 +1,29 @@
+# Frost Bite's target is "target creature or planeswalker" (CR 115.1): Bot2's Snow-Covered Plains is a land, so the cast targeting it is
+# refused. The {R} that Bot1 paid into the pool from its Snow-Covered Mountain stays in the pool, and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Frost Bite
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+! Bot1.Hand.Frost Bite.Cast(Bot2.Battlefield.Snow-Covered Plains)
+? Bot1.Mana = {R}
+? Bot2.Life = 20
+
+[Expect]
+Turn = 3
+Bot2.Life = 20

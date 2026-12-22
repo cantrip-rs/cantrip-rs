@@ -1,0 +1,44 @@
+# Cut (Sorcery, {1}{R}, CR 120.3): "Cut deals 4 damage to target creature." Ribbons (Sorcery, aftermath, {X}{B}{B}, CR 702.127a): cast only
+# from the graveyard, then exiled. On turn 1 Ribbons is refused from Bot1's hand with X: 3 and five mana in the pool. On turn 3 Cut kills
+# Bot2's Ornithopter (0/2) from hand, the split card going to the graveyard whole, with Ribbons now available only from there.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Cut // Ribbons
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Cut // Ribbons.Cast(X: 3; Ability: Ribbons)
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cut // Ribbons.Cast(Bot2.Battlefield.Ornithopter; Ability: Cut)
+? Stack.Cut.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Cut // Ribbons

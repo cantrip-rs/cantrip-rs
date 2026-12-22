@@ -1,13 +1,6 @@
 use cantrip_api::*;
 use cantrip_oracle as oracle;
-use cantrip_mechanics::{choose, each_discards_a_card, targets};
-
-/// +1: each player discards a card, chosen in turn order from the active player (CR 101.4), discarded together.
-fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    each_discards_a_card(g, &players, item.object)?;
-    Ok(())
-}
+use cantrip_mechanics::{choose, effects, targets};
 
 /// -2: target player sacrifices a creature, their choice when they have more than one.
 fn minus_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -28,7 +21,7 @@ fn minus_six(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(loyalty(1), plus_one, "+1: Each player discards a card."),
+        ability(loyalty(1), effects::each_player_discards_a_card, "+1: Each player discards a card."),
         ability(loyalty(-2), minus_two, "\u{2212}2: Target player sacrifices a creature.")
             .targets(&[targets::PLAYER]),
         ability(loyalty(-6), minus_six, "\u{2212}6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.")

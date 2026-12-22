@@ -1,0 +1,60 @@
+# Recurring Insight (CR 121.1, 702.88a): "Draw cards equal to the number of cards in target opponent's hand. Rebound." Turn 1: six Mox
+# Sapphires pay {4}{U}{U}; Bot2 holds 7 cards, so Bot1 draws 7 (hand 7). The Insight can't target Bot1 itself (refused). Turn 2: Bot2
+# draws, plays a Forest and casts its Mystic, leaving 6 cards. Turn 3's upkeep: the free cast draws 6 (Bot1 hand 13).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Recurring Insight
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Recurring Insight.Cast(Bot1)
+Bot1.Hand.Recurring Insight.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+? Bot2.Hand.Count = 7
+? Exile.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+? Bot2.Hand.Count = 6
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 13
+? Bot2.Hand.Count = 6
+? Exile.Count = 0
+? Bot1.Graveyard = Recurring Insight
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 13
+Bot2.Hand.Count = 6
+Bot1.Graveyard = Recurring Insight

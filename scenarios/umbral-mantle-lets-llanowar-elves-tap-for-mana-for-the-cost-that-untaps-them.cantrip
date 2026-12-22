@@ -1,0 +1,44 @@
+# Mana abilities are activated before a cost is paid (CR 601.2g-h, 602.2b), so untapped Llanowar Elves equipped with Umbral Mantle can
+# begin to activate "{3}, {Q}" (offered, though it looks unpayable while they are untapped), tap for {G}, one of the three mana,
+# and be untapped by the {Q} of the same cost.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Umbral Mantle
+Sol Ring
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Umbral Mantle.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Umbral Mantle.Activate(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Activate(Ability: {Q}; Looks: unpayable)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Llanowar Elves.Activate(Ability: Add)
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Tapped = false

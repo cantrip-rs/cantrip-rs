@@ -1,0 +1,84 @@
+# Salvage Titan's graveyard ability exiles three artifact cards from Bot1's graveyard and returns Salvage Titan to Bot1's hand.
+# Reito Sentinel (Bot2) mills Bot1's Salvage Titan into the graveyard on turn 6. Turn 7 is refused with only two artifact cards
+# in the graveyard (Cost: short); on turn 9, with three, it exiles all three Ornithopters and returns the Titan.
+[Bot1 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Salvage Titan
+Plains x20
+[Bot2 Deck]
+Shock
+Shock
+Shock
+Reito Sentinel
+Mountain x3
+Mountain x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Reito Sentinel.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Graveyard.Salvage Titan.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Graveyard.Salvage Titan.Activate
+Bot1.Choose(Ornithopter; Ornithopter; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Plains; Plains
+Exile.Count = 3
+Bot1.Battlefield.Salvage Titan = (absent)
+Bot1.Hand.Count = 4

@@ -140,6 +140,16 @@ pub fn this_turn(g: &mut dyn Game, item: &StackItem, to: Target, index: u8, shie
     g.add_effect(item.object, affected, EffectKind::Prevention { card, index, to, shield }, Duration::EndOfTurn);
 }
 
+/// "Prevent all [such damage] that would be dealt to target creature this turn" (CR 615.1, 611.2a): the prevention effect the card
+/// lists first in its `granted_preventions`, about its first target, until end of turn; nothing if that target is no longer legal
+/// (CR 608.2b). What damage it is about is the card's own `granted_preventions`. Harvestguard Alseids (any damage) and Silhouette
+/// (what a spell or ability that targets the creature would cause) print it.
+pub fn all_to_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    this_turn(g, item, Target::Object(creature), 0, Shield::All);
+    Ok(())
+}
+
 /// "Prevent the next 1 damage that would be dealt to this creature this turn" (CR 615.7): a shield of 1 on the permanent whose
 /// ability this is, until end of turn. Balduvian Hydra (for a +1/+0 counter) and Rock Hydra (for {R}) print it; the card lists
 /// `ANY_DAMAGE` first in its `granted_preventions`.

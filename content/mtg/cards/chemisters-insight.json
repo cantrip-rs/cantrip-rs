@@ -1,0 +1,6 @@
+{
+  "name": "Chemister's Insight",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Draw two cards.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+}

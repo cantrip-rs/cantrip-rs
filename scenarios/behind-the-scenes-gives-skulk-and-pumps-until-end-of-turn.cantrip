@@ -1,0 +1,68 @@
+# Behind the Scenes gives Bot1's creatures skulk (CR 702.118b). On turn 3 the ability is paid with exactly {4}{W}: Bot1's Memnite is a 2/2 until the turn ends, Bot2's
+# stays a 1/1, and the Lions, whose power is not greater any more, blocks it. Bot2's creatures have no skulk.
+
+[Bot1 Deck]
+Black Lotus
+Behind the Scenes
+Memnite
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Behind the Scenes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+? Bot1.Battlefield.Memnite.Keywords = Skulk
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Behind the Scenes.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Savannah Lions.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Savannah Lions > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Savannah Lions = (absent)
+Bot2.Life = 20
+Bot1.Battlefield.Memnite = (absent)

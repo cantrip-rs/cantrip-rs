@@ -1,0 +1,51 @@
+# Armed // Dangerous, Armed half (CR 611.2a, 702.4): "Target creature gets +1/+1 and gains double strike until end of turn." Armed costs
+# {1}{R}: Mountain for the red, Forest for the generic. Bot1's Grizzly Bears (2/2) becomes a 3/3 double striker and attacks into an empty
+# board, so it deals 3 twice: Bot2 goes from 20 to 14.
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Armed // Dangerous
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Armed // Dangerous.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Armed)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = DoubleStrike
+Bot2.Life = 14
+Bot1.Graveyard = Armed // Dangerous

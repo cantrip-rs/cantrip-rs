@@ -1,0 +1,11 @@
+{
+  "name": "Welkin Guide",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Bird Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, target creature gets +2/+2 and gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

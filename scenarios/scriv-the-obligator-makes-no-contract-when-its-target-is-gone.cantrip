@@ -1,0 +1,39 @@
+# Scriv, the Obligator: Bot2 kills its own Memnite with Lightning Bolt in response to the ability. The only target is
+# illegal, so the ability does not resolve (CR 608.2b): no Contract is made, though Phyrexian Walker is still there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scriv, the Obligator
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scriv, the Obligator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Contract = (absent)
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot2.Battlefield.Phyrexian Walker.Power = 0

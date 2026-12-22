@@ -1,0 +1,57 @@
+# Ashaya's Enduring Bond, declined: the same turn-3 cast with X = 3, but Bot1 declines the free cast, so Llanowar Elves goes into
+# hand instead (CR 701.57a) and Hill Giant still goes to the bottom of the library.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Jet
+Zurgo Stormrender
+Mox Emerald
+Ashaya's Enduring Bond
+Island
+Hill Giant
+Island
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zurgo Stormrender.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ashaya's Enduring Bond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Hill Giant = (absent)
+Bot1.Hand.Count = 2

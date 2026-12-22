@@ -1,0 +1,46 @@
+# Reckless Stormseeker, "target creature you control" (CR 601.2c): on turn 3 Bot2's Memnite is refused, and the Stormseeker may target
+# itself. It is 3/3 with haste, and on turn 4 it is 2/3 without it (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Reckless Stormseeker
+Llanowar Elves
+Forest
+Mountain x24
+
+[Bot2 Deck]
+Memnite
+Forest x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Stormseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Reckless Stormseeker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reckless Stormseeker.Power = 3
+? Bot1.Battlefield.Reckless Stormseeker.Toughness = 3
+? Bot1.Battlefield.Reckless Stormseeker.Keywords = Daybound; Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+DayNight = Day
+Bot1.Battlefield.Reckless Stormseeker.Power = 2
+Bot1.Battlefield.Reckless Stormseeker.Keywords = Daybound

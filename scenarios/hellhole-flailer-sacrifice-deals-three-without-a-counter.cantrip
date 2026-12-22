@@ -1,0 +1,43 @@
+# Hellhole Flailer without unleash's counter: Bot1 declines the +1/+1 counter, so the Flailer is a 3/2 with power 3 and can block.
+# Its sacrifice ability deals 3 (its power) to Bot2, 20 to 17. The mana is the same as the unleashed scenario.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Hellhole Flailer
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hellhole Flailer.Cast
+Bot1.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hellhole Flailer.Activate(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Hellhole Flailer = (absent)

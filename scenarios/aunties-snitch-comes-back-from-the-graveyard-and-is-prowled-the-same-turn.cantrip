@@ -1,0 +1,51 @@
+# Auntie's Snitch is discarded to Faithless Looting. Bot1's Mountain Bandit, a Rogue, deals combat damage to Bot2, and Bot1
+# returns the Snitch to its hand. The same damage opens its prowl {1}{B} (the ruling): refused with two blue mana, and {U}
+# is left once the black is there.
+
+[Bot1 Deck]
+Mountain Bandit
+Faithless Looting
+Auntie's Snitch
+Gleemox x4
+Gleemox
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Auntie's Snitch; Craw Wurm)
+Bot1.Hand.Gleemox.Cast
+Bot1.Attack(Mountain Bandit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Auntie's Snitch; Gleemox
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Auntie's Snitch.Cast(Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Auntie's Snitch.Cast(Ability: Prowl)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Auntie's Snitch.Power = 3
+Bot1.Graveyard.Count = 2

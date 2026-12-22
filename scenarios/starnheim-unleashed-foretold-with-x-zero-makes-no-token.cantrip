@@ -1,0 +1,32 @@
+# Cast from exile for {W} with X = 0, the foretold Starnheim Unleashed makes zero tokens instead of the one it would otherwise make. Red and
+# black mana do not pay the {W}.
+
+[Bot1 Deck]
+Starnheim Unleashed
+Mox Ruby
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Starnheim Unleashed.Foretell
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Exile.Starnheim Unleashed.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Exile.Starnheim Unleashed.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Ruby; Plains
+Bot1.Graveyard = Starnheim Unleashed

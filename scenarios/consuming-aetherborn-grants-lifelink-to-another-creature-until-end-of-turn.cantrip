@@ -1,0 +1,51 @@
+# Backup 1 (CR 702.165a) on another creature: Consuming Aetherborn puts its counter on Mother of Runes (2/2), which gains lifelink
+# until end of turn (CR 702.15a). Mother is unblocked on turn three, hits for two (Bot2 18) and Bot1 gains two (22). On turn five
+# the lifelink is gone: Mother still has its counter and hits for two more, but Bot1 gains nothing (Bot1 at 22, Bot2 at 16).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mother of Runes
+Consuming Aetherborn
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Consuming Aetherborn.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 22
+? Bot1.Battlefield.Mother of Runes.Keywords = Lifelink
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+Bot1.Attack(Mother of Runes > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Consuming Aetherborn.Keywords = Lifelink

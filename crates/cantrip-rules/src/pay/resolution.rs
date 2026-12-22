@@ -148,7 +148,7 @@ fn published_payment(cx: &mut Cx, asker: Asker, before: usize, result: &R<Option
         && cx.cursor > before
         && cx.publishes_choices_of(payer)
     {
-        cx.record_only(Event::Chose { player: payer, source, choice: ChoiceMade::Paid(paid.is_some()), to: ChosenTo::Choose });
+        cx.tell_choice(Event::Chose { player: payer, source, choice: ChoiceMade::Paid(paid.is_some()), to: ChosenTo::Choose });
     }
 }
 

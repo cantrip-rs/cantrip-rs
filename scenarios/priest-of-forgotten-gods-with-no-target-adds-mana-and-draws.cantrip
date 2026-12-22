@@ -1,0 +1,35 @@
+# "Any number of target players" may be none (its ruling): nobody loses life or sacrifices, and Bot1 still adds {B}{B} and draws a card.
+# With one other creature besides the Priest the cost can't be paid: the Priest is not one of the two.
+
+[Bot1 Deck]
+Black Lotus
+Priest of Forgotten Gods
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Priest of Forgotten Gods.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Priest of Forgotten Gods.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Priest of Forgotten Gods.Activate
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Memnite
+Bot1.Hand.Count = 5

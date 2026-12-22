@@ -1,0 +1,47 @@
+# Wave of Rats blitzed for {4}{B}: refused with five blue mana, and {U} is left once the black is there. It deals 4 combat
+# damage to Bot2, so its death by the blitz sacrifice both draws a card and returns it. The returned Rats are a new object
+# (CR 400.7): no haste, and no sacrifice at a later end step.
+
+[Bot1 Deck]
+Wave of Rats
+Gleemox x6
+Craw Wurm
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Wave of Rats.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wave of Rats.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wave of Rats.Keywords = Haste; Trample
+Bot1.Attack(Wave of Rats > Bot2)
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Wave of Rats.Keywords = Trample
+? Bot1.Battlefield.Wave of Rats.Tapped = false
+? Bot1.Hand = Craw Wurm
+? Delayed.Count = 0
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Wave of Rats.Power = 4
+Bot1.Battlefield.Wave of Rats.Toughness = 2
+Bot1.Hand = Craw Wurm; Hill Giant

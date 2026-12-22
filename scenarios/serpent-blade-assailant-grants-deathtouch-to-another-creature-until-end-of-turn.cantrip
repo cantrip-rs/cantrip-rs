@@ -1,0 +1,52 @@
+# Backup 1 (CR 702.165a) on another creature: Serpent-Blade Assailant puts its counter on Mother of Runes (2/2), which gains
+# deathtouch until end of turn (CR 702.2b). Wall of Wood (0/3) blocks Mother: Mother deals two to the 0/3 Wall, which is not lethal, but with deathtouch
+# it is, so the Wall dies. On turn five the deathtouch is gone and Mother keeps its counter (2/2), attacking unblocked for two.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Serpent-Blade Assailant
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Serpent-Blade Assailant.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Wall of Wood > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Wall of Wood
+? Bot1.Battlefield.Mother of Runes.Keywords = Deathtouch
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Mother of Runes > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Serpent-Blade Assailant.Keywords = Deathtouch

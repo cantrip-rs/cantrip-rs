@@ -1157,6 +1157,26 @@ fn the_cards_own_graveyard_permission_is_gone_when_it_lost_its_abilities_there()
     assert!(casts_of(&game, spell).is_empty(), "no abilities, no permission");
 }
 
+/// CR 613.1f, 702.34a: a card's own way to be cast from its owner's graveyard (flashback, escape) is a static ability of the
+/// card there too, gone with the rest; a permission an effect gives stays, and with it the card's way that names no zone,
+/// an ability of the spell it becomes (Yixlid Jailer's ruling on alternative costs).
+#[test]
+fn the_cards_own_way_from_the_graveyard_is_gone_when_it_lost_its_abilities_there() {
+    for silenced in [false, true] {
+        let (mut game, spell) = game_with("Route Way Probe", Zone::graveyard, 0);
+        let source = put(&mut game, "Route Permission Source", ME);
+        game.state.permission_push(permission(spell, source, PlayGrant::CAST));
+        if silenced {
+            put(&mut game, "Route Graveyard Silence", ME);
+            game.state.see_statics();
+        }
+        game.run();
+        let options = casts_of(&game, spell);
+        assert_eq!(options.iter().any(|o| o.granted_by.is_none() && o.index == 2), !silenced, "its own way, silenced: {silenced}");
+        assert!(options.iter().any(|o| by(o) == Some(source) && o.index == 1), "the permission's, silenced: {silenced}");
+    }
+}
+
 /// An action naming a permission the question did not offer it by is refused, and the question stays.
 #[test]
 fn a_cast_by_a_permission_not_offered_is_refused() {

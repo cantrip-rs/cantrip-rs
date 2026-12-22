@@ -1,0 +1,46 @@
+# Leech Bonder, a 3/3, enters with two -1/-1 counters: 1/1. Untapped it is refused (CR 118.3); after attacking, {U}, {Q} moves one of them
+# (CR 122.5) from itself onto Bot2's Memnite, which dies as a 0/0, and the Bonder is 2/2. The two targets are different creatures:
+# the Bonder can't be both.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Leech Bonder
+Ornithopter
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Leech Bonder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leech Bonder.Counters.MinusOneMinusOne = 2
+? Bot1.Battlefield.Leech Bonder.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Leech Bonder.Activate(Cost: short)
+Bot1.Attack(Leech Bonder)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Leech Bonder.Activate
+Bot1.Target(Leech Bonder)
+! Bot1.Target(Leech Bonder)
+Bot1.Target(Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Leech Bonder.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Leech Bonder.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Leech Bonder.Power = 2
+Bot1.Battlefield.Leech Bonder.Toughness = 2

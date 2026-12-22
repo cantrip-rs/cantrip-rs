@@ -1,0 +1,41 @@
+# Quirion Beastcaller (2/2) gets a +1/+1 counter for each creature spell Bot1 casts after it: Ornithopter makes it 3/3. Bot2's
+# Flame Slash kills it. X is the one +1/+1 counter it had as it last was, so Bot1's Ornithopter, its only other creature, gets one.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Quirion Beastcaller
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quirion Beastcaller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Quirion Beastcaller)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Quirion Beastcaller
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3

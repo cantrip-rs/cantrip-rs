@@ -624,7 +624,7 @@ impl StateDump {
             // The choices this player made as one of several players asked in turn, in order, as every player was told them as
             // they were made (CR 101.4b), from the history (`Event::Chose`): an object by name (a card chosen in a hidden zone too,
             // which the other seats were told only as a card, CR 101.4a), a player as `BotN`, an option by its text in the words
-            // it was offered in (CR 612.1), a number,
+            // it was offered in (CR 612.1), a color, card name or subtype, the effect that applies first by its object, a number,
             // a "you may" as `Yes` or `No`, a choice of nothing as `Nothing`, and a payment asked as `Paid` or `Declined`. A
             // check between two players' choices reads what the later one knows.
             let chose: Vec<String> = game
@@ -640,8 +640,13 @@ impl StateDump {
                         ChoiceMade::Number(n) => n.to_string(),
                         ChoiceMade::Paid(true) => "Paid".to_string(),
                         ChoiceMade::Paid(false) => "Declined".to_string(),
-                        ChoiceMade::May(true) => "Yes".to_string(),
-                        ChoiceMade::May(false) => "No".to_string(),
+                        ChoiceMade::May(true, _) => "Yes".to_string(),
+                        ChoiceMade::May(false, _) => "No".to_string(),
+                        ChoiceMade::Color(color) => color.name().to_string(),
+                        ChoiceMade::Name(card) => game.cards.get(card).name.to_string(),
+                        ChoiceMade::Subtype(subtype) => subtype.name().to_string(),
+                        ChoiceMade::Effect { of, .. } => game.known_name(of).to_string(),
+                        ChoiceMade::Life(amount) => format!("{amount:+} life"),
                         ChoiceMade::Nothing => "Nothing".to_string(),
                     }),
                     _ => None,
@@ -686,11 +691,8 @@ impl StateDump {
                     let mut colors: Vec<String> = c.colors.iter().map(|c| c.name().to_string()).collect();
                     colors.sort();
                     d.list(&format!("{key}.Colors"), colors, true);
-                    for kind in CounterKind::ALL {
-                        let n = s.obj(id).counters(kind);
-                        if n != 0 {
-                            d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
-                        }
+                    for (kind, n) in s.obj(id).counter_kinds() {
+                        d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
                     }
                     if outside || !c.is(CardType::Creature) {
                         continue;
@@ -1056,11 +1058,8 @@ impl StateDump {
                         d.set(format!("{key}.FirstChosenSubtype"), first.name());
                         d.set(format!("{key}.SecondChosenSubtype"), second.name());
                     }
-                    for kind in CounterKind::ALL {
-                        let n = obj.counters(kind);
-                        if n != 0 {
-                            d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
-                        }
+                    for (kind, n) in obj.counter_kinds() {
+                        d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
                     }
                 }
             }

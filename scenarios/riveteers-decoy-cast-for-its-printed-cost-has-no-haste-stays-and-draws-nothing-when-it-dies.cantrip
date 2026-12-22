@@ -1,0 +1,37 @@
+# Riveteers Decoy cast for {1}{G}: nothing of blitz applies (CR 702.152a). It has no haste, no sacrifice waits for the end
+# step, it is still there on the next turn, and when Bot2's Lightning Bolt kills it Bot1 draws nothing.
+
+[Bot1 Deck]
+Riveteers Decoy
+Gleemox x2
+Island x4
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Riveteers Decoy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riveteers Decoy.Keywords = (absent)
+? Bot1.Battlefield.Riveteers Decoy.SummoningSick = true
+? Delayed.Count = 0
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Riveteers Decoy.Power = 3
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Riveteers Decoy)
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Graveyard = Riveteers Decoy
+Bot1.Hand.Count = 4

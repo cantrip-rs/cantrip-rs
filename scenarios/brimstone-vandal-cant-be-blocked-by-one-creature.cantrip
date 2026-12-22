@@ -1,0 +1,36 @@
+# Brimstone Vandal's menace (CR 702.111b): Bot2 can't block it with the Memnite alone, and blocks it with the Memnite
+# and the Ornithopter together. The night that falls on turn 3 is not needed: Bot2 cast two spells on turn 2, and it
+# stays day.
+
+[Bot1 Deck]
+Black Lotus
+Brimstone Vandal
+Mountain x23
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brimstone Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Brimstone Vandal > Bot2)
+! Bot2.Block(Memnite > Brimstone Vandal)
+Bot2.Block(Memnite > Brimstone Vandal; Ornithopter > Brimstone Vandal)
+[T3 Bot1.Main2]
+
+[Expect]
+DayNight = Day
+Bot2.Life = 20
+Bot1.Battlefield.Brimstone Vandal.Damage = 1
+Bot1.Battlefield.Brimstone Vandal.Keywords = Menace
+Bot1.Battlefield.Brimstone Vandal.Power = 2
+Bot1.Battlefield.Brimstone Vandal.Toughness = 3

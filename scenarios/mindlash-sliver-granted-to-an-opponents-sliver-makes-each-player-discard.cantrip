@@ -1,0 +1,49 @@
+# Mindlash Sliver grants "{1}, Sacrifice this permanent: Each player discards a card." to Bot2's Metallic Sliver as well (CR 613.1f). On turn 2
+# Bot2 casts Metallic with Black Lotus, plays an Island and sacrifices the Metallic for {1} from it. Bot2 discards first (it is the active player,
+# CR 101.4), from five cards to four; Bot1, four cards after its turn 1, discards to three. Bot1's own Mindlash stays on the battlefield.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mindlash Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindlash Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Metallic Sliver.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+Bot1.Choose(Island)
+
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 4
+? Bot2.Graveyard.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 4
+Bot2.Graveyard.Count = 3

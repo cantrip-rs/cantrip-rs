@@ -1,0 +1,35 @@
+# Bant Panorama: "{1}, {T}, Sacrifice this land: Search your library for a basic Forest, Plains, or Island card, put it onto the battlefield
+# tapped, then shuffle." Bot1 pays {1} with a Plains played on turn 3. A basic Swamp is in the library and refused (it is basic but not
+# a Forest, Plains or Island), and so is a Tundra (a Plains Island, but nonbasic); the Forest is found and enters tapped.
+
+[Bot1 Deck]
+Bant Panorama
+Plains
+Swamp x3
+Mountain x2
+Mountain
+Forest
+Island x8
+Swamp x2
+Tundra
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bant Panorama.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Bant Panorama.Activate(Ability: {1}, {T}, Sacrifice this land)
+! Bot1.Search(Swamp)
+! Bot1.Search(Tundra)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Bant Panorama
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Life = 20
+Bot1.Shuffles = 1

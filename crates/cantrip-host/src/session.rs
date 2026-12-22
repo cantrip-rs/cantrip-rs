@@ -10,7 +10,9 @@
 //! up to where it can no longer be cut back (`visibility::publishable`): for a spell being announced and paid for, which
 //! may be given up whole, the start of the run that is waiting - its entries appear when it completes, which is also what
 //! the C# engine tells: nothing about an announcement is told until the spell is paid for; for a resolution waiting on a
-//! question, everything before it but an action still under way within it (a spell cast or a cost paid as it resolves).
+//! question, everything before it but an action still under way within it (a spell cast or a cost paid as it resolves), and
+//! an event still being worked out, which a concession has worked out again. What players chose is told before all that,
+//! as the next player chooses knowing it (CR 101.4b, `Event::Chose`; `Session::told_choices`).
 //! The views say no more than the events: while a run is in progress, every seat but the one answering keeps the view it
 //! was last sent, so an opponent sees no spell being announced, no land tapped to pay for it, and nothing when a cast that
 //! cannot be paid for is taken back - but the mana abilities activated for it that are not reversed (CR 734.1,
@@ -57,6 +59,16 @@ impl Rejection {
     }
 }
 
+/// See `Session::told_choices`.
+#[derive(Default)]
+struct ToldChoices {
+    /// Those in the log now, past where it is published, in order.
+    now: Vec<Event>,
+    /// Those told before a concession had the event worked out again, each until it is made again or the event is over: one
+    /// made as it was is known already, and one made differently is told as the new choice it is.
+    earlier: Vec<Event>,
+}
+
 pub struct Session {
     game: Game,
     names: Vec<String>,
@@ -66,6 +78,9 @@ pub struct Session {
     tracker: Tracker,
     /// How far through the engine's log everything has been published.
     published: usize,
+    /// The choices (`Event::Chose`) told ahead of the log around them, which was still to be published: told once, however
+    /// often the run that makes them again is redone.
+    told_choices: ToldChoices,
     /// Game-wide event numbering, shared by every seat's copy of an event.
     sequence: u64,
     conceded: Vec<bool>,
@@ -341,6 +356,7 @@ impl Session {
             decklists,
             handles: (0..seats).map(|_| HandleSpace::new()).collect(),
             published: 0,
+            told_choices: ToldChoices::default(),
             sequence: 0,
             conceded: vec![false; seats],
             told: Vec::new(),
@@ -399,6 +415,7 @@ impl Session {
             decklists,
             handles: (0..seats).map(|_| HandleSpace::new()).collect(),
             published: 0,
+            told_choices: ToldChoices::default(),
             sequence: 0,
             conceded: vec![false; seats],
             told: Vec::new(),
@@ -439,6 +456,7 @@ impl Session {
             decklists: vec![Vec::new(); seats],
             handles: (0..seats).map(|_| HandleSpace::new()).collect(),
             published: 0,
+            told_choices: ToldChoices::default(),
             sequence: 0,
             conceded: vec![false; seats],
             told: Vec::new(),
@@ -635,6 +653,36 @@ impl Session {
         view
     }
 
+    /// The choices from the log's entry `from` on, up to where it is to be published (`bound`), that were told before; and of
+    /// those past it the ones to tell now.
+    fn untold_choices(&mut self, from: usize, bound: usize) -> (HashSet<u32>, Vec<Record>) {
+        let chosen: Vec<Record> = self.game.log[from..].iter().filter(|r| matches!(r.event, Event::Chose { .. })).copied().collect();
+        let asks = matches!(self.pending(), Some(Request { kind, .. }) if !matches!(kind, RequestKind::Priority { .. }));
+        let told = &mut self.told_choices;
+        if told.now.len() > chosen.len() || told.now.iter().zip(&chosen).any(|(event, r)| *event != r.event) {
+            told.earlier.append(&mut told.now);
+        } else if !asks || bound > from && !self.game.log[from..bound].iter().any(|r| matches!(r.event, Event::GameLost { .. })) {
+            told.earlier.clear();
+        }
+        // One question's answer is told whole, as one event, or not at all.
+        let question = |r: &Record| match r.event {
+            Event::Chose { player, source, to, .. } => (player, source, to),
+            _ => unreachable!("a choice"),
+        };
+        let (known, new) = chosen.split_at(told.now.len());
+        let mut before: HashSet<u32> = known.iter().map(|r| r.serial).collect();
+        for answer in new.chunk_by(|a, b| question(a) == question(b)) {
+            if let Some(at) = told.earlier.windows(answer.len()).position(|w| w.iter().zip(answer).all(|(event, r)| *event == r.event)) {
+                told.earlier.drain(at..at + answer.len());
+                before.extend(answer.iter().map(|r| r.serial));
+            }
+        }
+        let ahead = || chosen.iter().filter(|r| r.serial as usize >= bound);
+        told.now = ahead().map(|r| r.event).collect();
+        let tell = ahead().filter(|r| !before.contains(&r.serial)).copied().collect();
+        (before, tell)
+    }
+
     fn pending(&self) -> Option<Request> {
         if self.game.is_over() { None } else { self.game.pending().cloned() }
     }
@@ -665,12 +713,14 @@ impl Session {
         let from = self.published.min(self.game.log.len());
         let held = self.held();
         let bound = if held { from } else { self.publishable().max(from) };
-        let records: Vec<Record> = self.game.log[from..bound].to_vec();
+        let (told, choices) = if held { Default::default() } else { self.untold_choices(from, bound) };
+        let records: Vec<Record> = self.game.log[from..bound].iter().filter(|r| !told.contains(&r.serial)).copied().collect();
         self.published = bound;
         let mut protos = std::mem::take(&mut self.told);
         let next = self.sequence + 1 + protos.len() as u64;
         if !held {
             protos.extend(self.tracker.collect(&self.game, &records, next));
+            protos.extend(self.tracker.choices(&self.game, &choices));
         }
 
         let pending = self.pending();
@@ -1031,6 +1081,7 @@ impl Session {
             public.handles.restore(earlier);
         }
         self.published = told.published;
+        self.told_choices = ToldChoices::default();
         if !told.told.is_empty() {
             self.told.push(Proto::Retracted { sequences: told.told.collect() });
         }
@@ -1125,7 +1176,12 @@ mod tests {
     /// Plays the scenario `text` at a table with a public view, Bot1 driven by the answers the steps say the script means:
     /// every step the table made, the last with the verdict.
     fn steps_at_a_table(text: &str) -> Vec<Value> {
-        let mut session = Session::scenario(text, "told", Vec::new(), &[1]).ok().unwrap();
+        steps_driving(text, &[1])
+    }
+
+    /// `steps_at_a_table`, with the seats `driven` answering for themselves.
+    fn steps_driving(text: &str, driven: &[i32]) -> Vec<Value> {
+        let mut session = Session::scenario(text, "told", Vec::new(), driven).ok().unwrap();
         session.show_public();
         let mut steps = vec![session.step()];
         for _ in 0..1_000 {
@@ -1161,6 +1217,81 @@ mod tests {
         let steps = steps_at_a_table(text);
         let verdict = steps.last().unwrap()["Scenario"]["Verdict"].clone();
         (heard_in(&steps), verdict)
+    }
+
+    /// A third player concedes as the second chooses, and a fourth after them: the event is worked out again and the active player asked anew (CR 104.3a,
+    /// 800.4a). The same choice made again is told no second time; another is told, and before the second player is asked again.
+    #[test]
+    fn a_choice_made_again_after_a_concession_is_told_once() {
+        let text = include_str!("../../../scenarios/show-and-tell-the-opponents-clone-copies-knowing-the-type-the-active-player-named.cantrip")
+            .replace("[Actions]", "[Bot3 Deck]\nLightning Bolt x20\n[Bot4 Deck]\nLightning Bolt x20\n[Actions]");
+        let text = format!("{}[Handover Bot1.Modes]\n", text.split("? Bot1.Chose").next().unwrap());
+        for (again, told) in [(Subtype::Bear, &["Bear"][..]), (Subtype::Elf, &["Bear", "Elf"][..])] {
+            let mut session = Session::of_game(Session::scenario(&text, "conceding", Vec::new(), &[]).ok().unwrap().game);
+            session.show_public();
+            let mut steps = vec![session.step()];
+            steps.push(give(&mut session, Answer::Subtype(Subtype::Bear)));
+            assert_eq!(session.pending_request().unwrap().player, PlayerId(1));
+            steps.push(session.concede(3).ok().unwrap());
+            steps.push(session.concede(4).ok().unwrap());
+            assert_eq!(session.pending_request().unwrap().player, PlayerId(0));
+            steps.push(give(&mut session, Answer::Subtype(again)));
+            assert_eq!(session.pending_request().unwrap().player, PlayerId(1));
+            let named = |heard: &[Value]| -> Vec<Value> { heard.iter().filter(|e| e["$type"] == "ChoiceMadeEvent" && e["Options"] != json!([])).map(|e| e["Options"][0].clone()).collect() };
+            for (seat, heard) in heard_in(&steps) {
+                assert_eq!(named(&heard), told, "seat {seat}, {again:?} named again");
+            }
+            // Entered, nothing of it is told again.
+            steps.push(give(&mut session, Answer::Yes));
+            while !matches!(session.pending_request().unwrap().kind, RequestKind::Priority { .. }) {
+                let answer = session.default_payload().unwrap();
+                let request = session.pending_request().unwrap();
+                steps.push(session.answer(request.id, seat(request.player), &answer).ok().unwrap());
+            }
+            assert!(heard_in(&steps).values().all(|heard| named(heard) == told));
+        }
+    }
+
+    /// Which of two effects applies first to a discarded card is asked only where there are two: that one of them is the card's
+    /// own (madness) would say which card it is, and Library of Leng puts it on top of the library unrevealed (CR 101.4a). The
+    /// Library's own question is asked of any card: what was chosen is known to the player asked after (CR 101.4b).
+    #[test]
+    fn an_effect_of_a_discarded_card_that_stays_hidden_is_not_told_of() {
+        let text = "[Bot1 Deck]\nLibrary of Leng\nBlack Lotus\nMox Jet\nLiliana of the Veil\nBasking Rootwalla\nIsland x20\n\
+            [Bot2 Deck]\nLibrary of Leng\nIsland x20\n\
+            [Actions]\nBot1.Hand.Mox Jet.Cast\nBot1.Battlefield.Mox Jet.Activate\nBot1.Hand.Library of Leng.Cast\nBot1.Hand.Black Lotus.Cast\n\
+            [T2 Bot2.Main1]\nBot2.Hand.Island.Play\nBot2.Battlefield.Island.Activate\nBot2.Hand.Library of Leng.Cast\n\
+            [T3 Bot1.Main1]\nBot1.Battlefield.Black Lotus.Activate(Color: Black)\nBot1.Hand.Liliana of the Veil.Cast\n\
+            Bot1.Battlefield.Liliana of the Veil.Activate(Ability: Each player)\nBot1.Choose(Basking Rootwalla)\nBot2.Choose(Island)\n\
+            Bot1.Replace(Library of Leng)\nBot1.Accept\nBot2.Accept\n[Expect]\nBot1.Library.Top = Basking Rootwalla\n";
+        let steps = steps_driving(text, &[1, 2]);
+        assert_eq!(steps.last().unwrap()["Scenario"]["Verdict"]["Passed"], true, "{}", steps.last().unwrap()["Scenario"]);
+        let heard = heard_in(&steps);
+        for seat in ["0", "2"] {
+            let chosen: Vec<&Value> = heard[seat].iter().filter(|e| e["$type"] == "ChoiceMadeEvent" && e["Player"] == 1).collect();
+            assert!(chosen.iter().all(|e| e["Purpose"] != "OrderSimultaneous"), "{chosen:?}");
+            let on_top: Vec<&&Value> = chosen.iter().filter(|e| e["May"] == true).collect();
+            assert!(matches!(on_top[..], [e] if e["Objects"] == json!([0]) && e["Source"] != 0), "{chosen:?}");
+        }
+    }
+
+    /// What the active player chose for the permanent Show and Tell puts in for them reaches the other seat with the question
+    /// about theirs (CR 101.4b), though nothing of the event is published yet; it is told once, and not of which card, still
+    /// in the chooser's hand (CR 101.4a).
+    #[test]
+    fn how_an_earlier_players_permanent_enters_is_told_as_the_next_player_is_asked() {
+        let text = include_str!("../../../scenarios/show-and-tell-the-opponents-clone-copies-knowing-the-type-the-active-player-named.cantrip");
+        let steps = steps_driving(text, &[1, 2]);
+        assert_eq!(steps.last().unwrap()["Scenario"]["Verdict"]["Passed"], true, "{}", steps.last().unwrap()["Scenario"]);
+        let names_bear = |e: &Value| e["$type"] == "ChoiceMadeEvent" && e["Options"] == json!(["Bear"]);
+        let told: Vec<usize> = (0..steps.len()).filter(|&i| steps[i]["Events"]["2"].as_array().is_some_and(|l| l.iter().any(names_bear))).collect();
+        let [at] = told[..] else { panic!("told in steps {told:?}") };
+        let step = &steps[at];
+        assert_eq!(step["Scenario"]["Expected"]["Seat"], 2, "told with the question the other seat is asked");
+        let events = step["Events"]["2"].as_array().unwrap();
+        assert_eq!(events.iter().find(|e| names_bear(e)).unwrap()["Source"], 0, "the card is still in a hand");
+        assert!(!events.iter().any(|e| e["$type"] == "ObjectMovedEvent"), "nothing has entered: {events:?}");
+        assert!(heard_in(&steps).values().all(|heard| heard.iter().filter(|e| names_bear(e)).count() == 1), "each seat and the public, once");
     }
 
     /// The names of the objects a view shows in a zone, `owner`'s for a zone of a player's, sorted.

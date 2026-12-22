@@ -1,0 +1,45 @@
+# Backup 1 (CR 702.165a) targeting itself: Chomping Kavu gets the counter (3/3 -> 4/4) and keeps its printed "can't be blocked by
+# creatures with power 2 or less" (CR 509.1b). Mother of Runes gets nothing and is blocked by the Wall on turn three.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Chomping Kavu
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Chomping Kavu.Cast
+Bot1.Target(Chomping Kavu)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Wall of Wood > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Chomping Kavu.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Chomping Kavu.Power = 4
+Bot1.Battlefield.Chomping Kavu.Toughness = 4

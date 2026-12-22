@@ -1,0 +1,67 @@
+# The Reality Chip, Reconfigure {2}{U}: it can't be attached to itself or to Bot2's Phyrexian Walker, only to another
+# creature you control, and can't be unattached while it is attached to nothing (CR 702.151a). Three black mana can't
+# pay either half: each is refused for its cost. With Mox Sapphire's {U} as well each is paid exactly, one black mana
+# staying in the pool. Attached it is no creature; it can't be unattached in Bot2's upkeep (only as a sorcery), and
+# unattached on turn 5 it is a creature again (CR 702.151b).
+
+[Bot1 Deck]
+The Reality Chip
+Black Lotus
+Memnite
+Ornithopter
+Black Lotus
+Mox Sapphire
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Reality Chip.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.The Reality Chip.Activate(Bot1.Battlefield.Memnite; Ability: Attach; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.The Reality Chip.Activate(Bot1.Battlefield.The Reality Chip; Ability: Attach)
+! Bot1.Battlefield.The Reality Chip.Activate(Bot2.Battlefield.Phyrexian Walker; Ability: Attach)
+! Bot1.Battlefield.The Reality Chip.Activate(Ability: Unattach)
+Bot1.Battlefield.The Reality Chip.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Reality Chip.AttachedTo = Memnite
+? Bot1.Battlefield.The Reality Chip.Types = Artifact
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.The Reality Chip.Activate(Ability: Unattach; Mana: short)
+[T4 Bot2.Upkeep]
+! Bot1.Battlefield.The Reality Chip.Activate(Ability: Unattach)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.The Reality Chip.Activate(Ability: Unattach)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.The Reality Chip.AttachedTo = (absent)
+Bot1.Battlefield.The Reality Chip.Types = Artifact; Creature
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

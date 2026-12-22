@@ -1,0 +1,29 @@
+# Sculptor of Winter's target is a snow land (CR 115.1, 205.4g): on turn 5 its only target choices are the Forest, which is not snow, and
+# the Sculptor itself (not a land), so the activation targeting the Forest is refused.
+
+[Bot1 Deck]
+Sculptor of Winter
+Forest
+Snow-Covered Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Sculptor of Winter.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Sculptor of Winter.Activate(Bot1.Battlefield.Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Sculptor of Winter.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false

@@ -1,0 +1,54 @@
+# Glyph Elemental bestowed for {1}{W} on Bot1's Llanowar Elves (turn 3, Forest and Plains, CR 702.103): the Elves are 1/1 with no counters on
+# the Aura, so the static gives +0. Bot1's Forest on turn 5 puts a +1/+1 counter on the Aura (CR 603.6a, 122.1), not on the Elves; the Elves
+# gain +1/+1 for it (CR 613.4c, 122.1): 2/2. Bot1's Forest on turn 7 makes it two counters: the Elves are 3/3.
+
+[Bot1 Deck]
+Forest
+Plains
+Llanowar Elves
+Glyph Elemental
+Forest x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glyph Elemental.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Glyph Elemental.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Glyph Elemental.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)

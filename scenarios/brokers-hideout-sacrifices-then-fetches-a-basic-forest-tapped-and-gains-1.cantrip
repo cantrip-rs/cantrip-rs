@@ -1,0 +1,28 @@
+# Brokers Hideout: "When this land enters, sacrifice it. When you do, search your library for a basic Forest, Plains, or Island card, put it
+# onto the battlefield tapped, then shuffle and you gain 1 life." The sacrifice is forced. Swamp (basic, but not on the list) and Tundra
+# (a Plains Island, but nonbasic) are refused; the basic Forest is found tapped and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Brokers Hideout
+Mountain x2
+Forest
+Island x3
+Swamp x3
+Tundra
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Brokers Hideout.Play
+! Bot1.Search(Swamp)
+! Bot1.Search(Tundra)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Brokers Hideout
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Life = 21
+Bot1.Shuffles = 1

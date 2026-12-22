@@ -1,0 +1,38 @@
+# Boon Satyr cast for its mana cost {1}{G}{G} (CR 702.103a), not bestowed: a 4/2 Enchantment Creature - Satyr, not attached to anything.
+# Black Lotus (Green) pays the three mana exactly, the pool empty after.
+
+[Bot1 Deck]
+Black Lotus
+Boon Satyr
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boon Satyr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Boon Satyr.Types = Enchantment; Creature
+Bot1.Battlefield.Boon Satyr.Power = 4
+Bot1.Battlefield.Boon Satyr.Toughness = 2
+Bot1.Battlefield.Boon Satyr.AttachedTo = (absent)
+Bot1.Battlefield.Boon Satyr.Keywords = Flash

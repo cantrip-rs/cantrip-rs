@@ -1,0 +1,41 @@
+# Two Virulent Slivers give each Sliver creature two instances of poisonous 1, and each triggers separately (CR 702.70b):
+# the one that attacks gives Bot2 two poison counters. Memnite, no Sliver, attacks with it and gives none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Virulent Sliver
+Virulent Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Virulent Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Virulent Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Virulent Sliver > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Poison = 2

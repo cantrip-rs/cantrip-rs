@@ -1,0 +1,40 @@
+# Scourge Devil: unearth {2}{R} (CR 702.84a) with three mana and no red: on turn 1 Mox Ruby is tapped for the Faithless Looting
+# that discards the Devil, and Mox Jet, Mox Pearl and Mox Emerald make {W}{B}{G}. The unearth is refused and the Devil stays in
+# the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Scourge Devil
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Choose(Scourge Devil; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{B}{G}
+! Bot1.Graveyard.Scourge Devil.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {W}{B}{G}
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Island; Scourge Devil

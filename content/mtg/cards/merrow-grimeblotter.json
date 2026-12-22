@@ -1,0 +1,8 @@
+{
+  "name": "Merrow Grimeblotter",
+  "manaCost": "{3}{U/B}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{U/B}, {Q}: Target creature gets -2/-0 until end of turn. ({Q} is the untap symbol.)"
+}

@@ -1,0 +1,46 @@
+# The copy enters attacking, and its controller chooses what it attacks (CR 508.4), not necessarily what the creature it copies attacks.
+# Mirror-Style Master (4/4 with its own backup counter) attacks Bot2; its token is sent at Liliana of the Veil (loyalty 3). The token's
+# own backup triggers as it enters and goes on the token (CR 702.165b). Liliana dies, Bot2 takes only the Master's 4 (16), and the
+# token is exiled at end of combat, counter and all.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Mirror-Style Master
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mirror-Style Master.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Mirror-Style Master > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Target(Mirror-Style Master#2)
+? Combat.Attackers = Mirror-Style Master > Bot2; Mirror-Style Master > Liliana of the Veil
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Liliana of the Veil; Black Lotus
+Bot1.Battlefield.Mirror-Style Master.Token = (absent)
+Bot1.Battlefield.Mirror-Style Master#2 = (absent)

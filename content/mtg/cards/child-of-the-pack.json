@@ -1,0 +1,26 @@
+{
+  "name": "Child of the Pack",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "{2}{R}{G}: Create a 2/2 green Wolf creature token.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Savage Packmate",
+    "colorIndicator": [
+      "Green",
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 5,
+    "toughness": 5,
+    "oracleText": "Trample\nOther creatures you control get +1/+0.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Trample",
+      "Nightbound"
+    ]
+  }
+}

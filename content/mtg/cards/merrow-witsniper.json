@@ -1,0 +1,8 @@
+{
+  "name": "Merrow Witsniper",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target player mills a card."
+}

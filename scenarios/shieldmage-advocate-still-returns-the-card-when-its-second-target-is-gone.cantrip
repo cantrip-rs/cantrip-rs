@@ -1,0 +1,47 @@
+# Shieldmage Advocate: "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be
+# dealt to any target this turn by a source of your choice." Bot2 answers with Shock on Memnite, the second target. The
+# ability still returns Lotus Petal (CR 608.2b), and no source is chosen, since nothing is left to protect.
+
+[Bot1 Deck]
+Black Lotus
+Shieldmage Advocate
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Lotus Petal
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shieldmage Advocate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shieldmage Advocate.Activate
+Bot1.Target(Bot2.Graveyard.Lotus Petal)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand = Lotus Petal; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Graveyard.Shock.Colors.Count = 1
+Bot1.Battlefield.Memnite = (absent)

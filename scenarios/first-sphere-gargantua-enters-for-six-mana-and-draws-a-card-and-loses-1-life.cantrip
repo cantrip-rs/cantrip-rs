@@ -1,0 +1,51 @@
+# First-Sphere Gargantua: {4}{B}{B}, "When this creature enters, you draw a card and you lose 1 life." Turn 5: with four Moxen and one
+# Swamp (five mana, one mana short) the cast is refused; after the second Swamp is played all six
+# sources go into the pool, {B}{B} paid from Mox Jet and a Swamp, and the pool is empty after the cast. The enters trigger draws the
+# eighth card, the Gargantua is a 5/4, and Bot1 is at 19.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+First-Sphere Gargantua
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+! Bot1.Hand.First-Sphere Gargantua.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.First-Sphere Gargantua.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.First-Sphere Gargantua.Power = 5
+Bot1.Battlefield.First-Sphere Gargantua.Toughness = 4
+Bot1.Battlefield.First-Sphere Gargantua.Types = Creature
+Bot1.Battlefield.First-Sphere Gargantua.Subtypes = Horror; Phyrexian
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 17

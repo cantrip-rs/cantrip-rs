@@ -1,0 +1,69 @@
+# Sight of the Scalelords cast on turn 3: at the beginning of combat Ageless Guardian (1/4, toughness exactly 4 before the pump) gets +2/+2 and vigilance until end of turn (3/6, vigilance).
+# The toughness test is 4 or greater, so a toughness-4 creature qualifies for both the pump and the vigilance. On turn 4 (Bot2's turn) the bonus is gone.
+[Bot1 Deck]
+Sight of the Scalelords
+Ageless Guardian
+Plains
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ageless Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sight of the Scalelords.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ageless Guardian.Power = 1
+
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Ageless Guardian.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ageless Guardian.Power = 3
+? Bot1.Battlefield.Ageless Guardian.Toughness = 6
+? Bot1.Battlefield.Ageless Guardian.Keywords = Vigilance
+
+[T4 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Ageless Guardian.Power = 1
+? Bot1.Battlefield.Ageless Guardian.Toughness = 4
+? Bot1.Battlefield.Ageless Guardian.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Sight of the Scalelords.Types = Enchantment
+Bot1.Battlefield.Ageless Guardian.Power = 1
+Bot1.Battlefield.Ageless Guardian.Toughness = 4
+Bot1.Battlefield.Ageless Guardian.Keywords = (absent)

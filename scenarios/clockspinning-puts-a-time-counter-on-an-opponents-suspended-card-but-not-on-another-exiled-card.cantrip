@@ -1,0 +1,35 @@
+# The suspended card may be anyone's: Bot2 puts a fourth time counter on Bot1's Lotus Bloom, so on turn 7 it still has one and on turn 9
+# it is cast, a turn cycle late. Bot1 declines, and the Bloom stays exiled without a time counter: it has suspend but is no longer
+# suspended (CR 702.62b), so Bot2's second Clockspinning can't target it.
+
+[Bot1 Deck]
+Lotus Bloom
+Swamp x20
+
+[Bot2 Deck]
+Clockspinning
+Clockspinning
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clockspinning.Cast(Bot1.Exile.Lotus Bloom)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Put another of those counters on it)
+? Bot1.Exile.Lotus Bloom.Counters.Time = 4
+[T7 Bot1.Main1]
+? Bot1.Exile.Lotus Bloom.Counters.Time = 1
+[T9 Bot1.Upkeep]
+Bot1.Decline
+[T10 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Clockspinning.Cast(Bot1.Exile.Lotus Bloom)
+Bot2.Hand.Clockspinning.Cast(Bot2.Battlefield.Island)
+
+[Expect]
+Exile = Lotus Bloom

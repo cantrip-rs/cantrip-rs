@@ -1,0 +1,11 @@
+{
+  "name": "Dauthi Horror",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Dauthi Horror",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nThis creature can't be blocked by white creatures.",
+  "keywords": [
+    "Shadow"
+  ]
+}

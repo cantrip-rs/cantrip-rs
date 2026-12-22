@@ -1,0 +1,18 @@
+{
+  "name": "Down // Dirty",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Down",
+      "manaCost": "{3}{B}",
+      "type": "Sorcery",
+      "oracleText": "Target player discards two cards.\nFuse (You may cast one or both halves of this card from your hand.)"
+    },
+    {
+      "name": "Dirty",
+      "manaCost": "{2}{G}",
+      "type": "Sorcery",
+      "oracleText": "Return target card from your graveyard to your hand.\nFuse (You may cast one or both halves of this card from your hand.)"
+    }
+  ]
+}

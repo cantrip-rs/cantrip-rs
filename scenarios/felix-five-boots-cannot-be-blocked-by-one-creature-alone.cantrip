@@ -1,0 +1,38 @@
+# Felix Five-Boots, "Menace" (CR 702.111b): Memnite alone may not block it; Memnite and Ornithopter together may, and Felix's 5 combat
+# damage then goes to them, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Felix Five-Boots
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Felix Five-Boots.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Felix Five-Boots > Bot2)
+! Bot2.Block(Memnite > Felix Five-Boots)
+Bot2.Block(Memnite > Felix Five-Boots; Ornithopter > Felix Five-Boots)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter; Memnite
+Bot1.Battlefield.Felix Five-Boots.Damage = 1

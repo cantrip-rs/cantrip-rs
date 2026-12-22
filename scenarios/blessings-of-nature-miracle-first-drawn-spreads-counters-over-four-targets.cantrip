@@ -1,0 +1,46 @@
+# Blessings of Nature's miracle {G} with four target creatures (CR 601.2d): four Ornithopters, cast on turn 1, each take one of the
+# four +1/+1 counters. Blessings of Nature is the first card Bot1 draws on turn 3, so Bot1 reveals it and casts it for {G} from
+# Forest. Five targets are refused: at least one counter each would take five counters, and there are four.
+
+[Bot1 Deck]
+Forest
+Ornithopter x5
+Plains
+Blessings of Nature
+Plains x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Blessings of Nature
+Bot1.Battlefield.Forest.Activate
+Bot1.Accept
+! Bot1.Divide(Ornithopter#1: 1; Ornithopter#2: 1; Ornithopter#3: 1; Ornithopter#4: 1; Ornithopter#5: 1)
+Bot1.Divide(Ornithopter#1: 1; Ornithopter#2: 1; Ornithopter#3: 1; Ornithopter#4: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Ornithopter#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter#3.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter#4.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Blessings of Nature

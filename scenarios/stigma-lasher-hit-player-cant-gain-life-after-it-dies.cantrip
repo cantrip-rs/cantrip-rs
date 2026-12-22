@@ -1,0 +1,59 @@
+# Stigma Lasher: whenever it deals damage to a player, that player can't gain life for the rest of the game (CR 119.7; the 2008-08-01
+# rulings: it lasts after the Lasher leaves). Turn 3 the 2/2 Lasher hits Bot2 for 2 (20 -> 18). On turn 4 Bot2 casts Lightning Helix on
+# the Lasher: 3 damage kills it, then Bot2's "you gain 3 life" does nothing. Bot2 stays at 18 (not 21).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Stigma Lasher
+Mountain x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Stigma Lasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stigma Lasher.Keywords = Wither
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Stigma Lasher > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1.Battlefield.Stigma Lasher)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Stigma Lasher = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Stigma Lasher = (absent)

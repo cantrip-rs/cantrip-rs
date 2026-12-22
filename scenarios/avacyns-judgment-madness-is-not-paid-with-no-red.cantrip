@@ -1,0 +1,35 @@
+# Avacyn's Judgment's madness cost is {X}{R} (CR 702.35a): discarded to Faithless Looting (paid with a Mox Ruby) with
+# Mox Pearl and Mox Sapphire's {W}{U} in the pool, as much mana as the cost with X 1 but no red, it can't be paid for:
+# the cast is cancelled and the card goes to its owner's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Avacyn's Judgment
+Mox Pearl
+Mox Sapphire
+Forest x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Avacyn's Judgment; Forest)
+Bot1.Accept
+Bot1.Cancel
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Avacyn's Judgment; Faithless Looting; Forest
+Exile.Count = 0

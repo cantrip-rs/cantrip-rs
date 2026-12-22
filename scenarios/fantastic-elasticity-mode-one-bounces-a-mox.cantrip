@@ -1,0 +1,50 @@
+# Fantastic Elasticity (CR 700.2, 702.88a): "Choose one — Return target nonland permanent to its owner's hand; or return target instant or
+# sorcery card from your graveyard to your hand. Rebound." Turn 1: Bot1 casts the Bolt at Bot2 (17), then pays for Elasticity with
+# Black Lotus and chooses mode 2: the Lotus in the graveyard, no instant or sorcery card, is refused and the Bolt returns to hand.
+# Turn 3's upkeep: the free cast chooses mode 1 and returns Bot1's own Mox Ruby, a permanent that is no creature, to hand.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Fantastic Elasticity
+Black Lotus
+Mox Ruby
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fantastic Elasticity.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Lightning Bolt
+? Bot1.Graveyard = Black Lotus
+? Exile.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island; Lightning Bolt; Mox Ruby
+Bot1.Battlefield = Mountain
+Bot1.Graveyard = Fantastic Elasticity; Black Lotus
+Exile.Count = 0

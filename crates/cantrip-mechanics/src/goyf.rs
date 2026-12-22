@@ -7,7 +7,7 @@ fn apply(q: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     let state = q.state();
     let mut seen = TypeSet::NONE;
     for player in state.seats() {
-        for &card in state.zone(Zone::graveyard(player)) {
+        for card in state.graveyard_cards(player) {
             for t in q.chars(card).types.iter() {
                 seen = seen.with(t);
             }

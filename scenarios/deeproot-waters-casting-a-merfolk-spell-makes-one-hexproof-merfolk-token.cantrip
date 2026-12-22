@@ -1,0 +1,45 @@
+# Deeproot Waters: "Whenever you cast a Merfolk spell, create a 1/1 blue Merfolk creature token with hexproof" (CR 603.2, 111.1,
+# 702.11). Waters is cast on turn 1 with Black Lotus's mana (not a Merfolk spell, so no token). On turn 3 Bot1 casts Mindspring
+# Merfolk (a Merfolk spell) and exactly one 1/1 hexproof Merfolk token appears under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Deeproot Waters
+Mindspring Merfolk
+Island x4
+Plains x14
+
+[Bot2 Deck]
+Mindspring Merfolk
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Deeproot Waters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Merfolk Token = (absent)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Merfolk Token.Power = 1
+Bot1.Battlefield.Merfolk Token.Toughness = 1
+Bot1.Battlefield.Merfolk Token.Keywords = Hexproof
+Bot1.Battlefield.Mindspring Merfolk.Power = 1

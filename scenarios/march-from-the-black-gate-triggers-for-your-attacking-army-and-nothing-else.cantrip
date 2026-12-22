@@ -1,0 +1,53 @@
+# March from the Black Gate {1}{B}: "When this enchantment enters and whenever an Army you control attacks, amass Orcs 1." It
+# enters: a 1/1 Orc Army. On turn 3 that Army attacks with Memnite, which is no Army: one trigger, a second counter. On turn 4
+# Bot2's Universal Automaton, a changeling and so an Army Bot1 doesn't control, attacks: nothing. On turn 5 Memnite attacks alone:
+# nothing.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+March from the Black Gate
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Universal Automaton
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.March from the Black Gate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Universal Automaton.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Orc Army Token > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+? Bot2.Life = 17
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Universal Automaton > Bot1)
+? Stack.Count = 0
+[T5 Bot1.BeginCombat]
+? Bot1.Life = 19
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2

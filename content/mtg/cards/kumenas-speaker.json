@@ -1,0 +1,8 @@
+{
+  "name": "Kumena's Speaker",
+  "manaCost": "{G}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature gets +1/+1 as long as you control another Merfolk or an Island."
+}

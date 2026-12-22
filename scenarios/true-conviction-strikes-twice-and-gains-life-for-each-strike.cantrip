@@ -1,0 +1,53 @@
+# Double strike and lifelink (CR 702.4b, 702.15b): Bot2's Savannah Lions blocks one Memnite and dies to it in the first combat damage step without
+# striking back. The other Memnite deals 1 in each of the two steps. Bot1 gains 1 life for each of the three times damage is dealt.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Plains
+True Conviction
+Memnite
+Memnite
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.True Conviction.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block(Savannah Lions > Memnite#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 18
+Bot2.Battlefield.Savannah Lions = (absent)
+Bot1.Battlefield.Memnite#2.Power = 1

@@ -1,0 +1,52 @@
+# Cosmic Intervention and a merged permanent (Cubwarden mutated onto Ornithopter): Wrath of God would put it into a
+# graveyard, so both of its cards are exiled, and both return at the next end step (CR 731.3c).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Black Lotus
+Ornithopter
+Cubwarden
+Cosmic Intervention
+Holy Strength
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Wrath of God
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cubwarden.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cosmic Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Cubwarden; Ornithopter
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Cubwarden; Ornithopter; Plains

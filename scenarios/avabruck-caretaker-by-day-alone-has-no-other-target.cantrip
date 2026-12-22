@@ -1,0 +1,39 @@
+# Avabruck Caretaker by day, alone (CR 603.3d, 601.2c): with no other creature you control, the beginning-of-combat trigger has no legal
+# target, so it is removed without effect. The Caretaker is the only creature on turn 1 and stays 4/4 with no counters.
+# Llanowar Elves stays in hand: the only creature on the battlefield is the Caretaker itself.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Black Lotus
+Black Lotus
+Avabruck Caretaker
+Llanowar Elves
+Forest x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Avabruck Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+DayNight = Day
+Bot1.Battlefield.Avabruck Caretaker.Power = 4
+Bot1.Battlefield.Avabruck Caretaker.Toughness = 4
+Bot1.Hand.Count = 3

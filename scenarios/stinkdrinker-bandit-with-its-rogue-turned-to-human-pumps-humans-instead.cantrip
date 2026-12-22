@@ -1,0 +1,53 @@
+# Artificial Evolution changes Rogue to Human in Stinkdrinker Bandit's text (CR 612.2): on turn 5 the unblocked Fugitive
+# Wizard, a Human, gets +2/+1. The Stinkdrinker, now a Goblin Human, pumps itself as well. The Faerie Miscreant, a Rogue and
+# no Human, gets nothing.
+
+[Bot1 Deck]
+Stinkdrinker Bandit
+Artificial Evolution
+Fugitive Wizard
+Faerie Miscreant
+Black Lotus
+Gleemox x2
+Gleemox x2
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Stinkdrinker Bandit.Cast(Ability: Prowl)
+Bot1.Hand.Stinkdrinker Bandit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Stinkdrinker Bandit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Modes(Human)
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faerie Miscreant.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Stinkdrinker Bandit > Bot2; Fugitive Wizard > Bot2; Faerie Miscreant > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Fugitive Wizard.Power = 3
+Bot1.Battlefield.Fugitive Wizard.Toughness = 2
+Bot1.Battlefield.Stinkdrinker Bandit.Power = 4
+Bot1.Battlefield.Faerie Miscreant.Power = 1
+Bot2.Life = 12

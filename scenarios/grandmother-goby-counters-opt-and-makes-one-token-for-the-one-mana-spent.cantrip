@@ -1,0 +1,48 @@
+# Grandmother Goby: "Whenever you cast a noncreature spell, counter that spell. Create a number of 1/1 blue Merfolk creature tokens equal
+# to the amount of mana spent to cast that spell" (CR 603.2, 601.2h, 701.6). Turn 1 Black Lotus's UUU and an Island pay for Goby. On
+# turn 3 Bot1 casts Opt for {U} from one Island: the trigger counters Opt (no card is drawn) and makes exactly one 1/1 token.
+
+[Bot1 Deck]
+Black Lotus
+Grandmother Goby
+Island
+Island
+Opt
+Rending Volley
+Mountain
+Island x3
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grandmother Goby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Merfolk Token.Power = 1
+Bot1.Battlefield.Merfolk Token.Toughness = 1
+Bot1.Battlefield.Grandmother Goby.Power = 2

@@ -1,0 +1,82 @@
+# Rimewind Cryomancer: "{1}, {T}: Counter target activated ability. Activate only if you control four or more snow permanents" (CR 602.5b,
+# 701.6a). Bot2 sacrifices Mind Stone to draw a card with Bot1 controlling three snow permanents (two Snow-Covered Islands and an Icehide
+# Golem; the Cryomancer is none, and Bot2's Snow-Covered Island doesn't count): Bot1 may not answer. In turn 5 Bot1 adds a fourth, and in
+# turn 6 the Cryomancer counters the second Mind Stone's ability: Bot2 draws no card for it, its cost stays paid.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Sapphire
+Black Lotus
+Rimewind Cryomancer
+Snow-Covered Island
+Icehide Golem
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Snow-Covered Island
+Mind Stone
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rimewind Cryomancer.Cast
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Icehide Golem.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mind Stone.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mind Stone#1.Activate(Ability: Draw)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Rimewind Cryomancer.Activate(Stack.Mind Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 4
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+
+[T6 Bot2.Main1]
+? Bot2.Hand.Count = 5
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Rimewind Cryomancer.Activate(Stack.Mind Stone)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Mind Stone; Mind Stone
+Bot1.Battlefield.Rimewind Cryomancer.Tapped = true

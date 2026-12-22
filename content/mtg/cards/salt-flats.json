@@ -1,0 +1,5 @@
+{
+  "name": "Salt Flats",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {C}.\n{T}: Add {W} or {B}. This land deals 1 damage to you."
+}

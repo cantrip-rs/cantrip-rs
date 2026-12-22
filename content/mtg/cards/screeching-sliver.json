@@ -1,0 +1,8 @@
+{
+  "name": "Screeching Sliver",
+  "manaCost": "{U}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Slivers have \"{T}: Target player mills a card.\""
+}

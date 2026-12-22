@@ -1,0 +1,28 @@
+# Resilient Khenra's enters trigger: "you may have target creature get +X/+X until end of turn, where X is this creature's power"
+# (CR 603.1, 603.5). Same turn 1 as the accepting scenario, but the player declines the "may": the Khenra is still a legal target,
+# nothing is pumped, and it stays 2/2. As the only creature in play, the Khenra is the only legal target and is chosen without a
+# prompt (CR 115.1).
+
+[Bot1 Deck]
+Mox Emerald
+Resilient Khenra
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Resilient Khenra.Cast
+Bot1.Pass
+Bot1.Decline
+
+[T1 Bot1.Main2]
+[Expect]
+Turn = 1
+Bot1.Battlefield.Resilient Khenra.Power = 2
+Bot1.Battlefield.Resilient Khenra.Toughness = 2

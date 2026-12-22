@@ -1,0 +1,36 @@
+# Shard of the Nightbringer: "if you cast it" (CR 603.4). Show and Tell puts it onto the battlefield, so it was not cast and
+# its ability does not trigger. On turn 3 it attacks, and Memnite, without flying, may not block it (CR 702.9b): 8 damage
+# takes Bot2 from 20 to 12.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Shard of the Nightbringer
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shard of the Nightbringer)
+Bot2.Choose()
+? Bot1.Battlefield = Shard of the Nightbringer
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Shard of the Nightbringer > Bot2)
+! Bot2.Block(Memnite > Shard of the Nightbringer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12

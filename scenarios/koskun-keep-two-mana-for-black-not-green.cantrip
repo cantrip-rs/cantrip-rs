@@ -1,0 +1,39 @@
+# Koskun Keep, the other colour of "{2}, {T}: Add {B} or {G}.": the same turns as the main scenario, but on turn 5 the two-mana
+# ability names black and adds {B}. The colour named is the one that is added, whichever of the two is listed first. With one mana the {2}
+# ability is refused, and with two so is {W}, which it does not list.
+
+[Bot1 Deck]
+Koskun Keep
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Koskun Keep.Play
+! Bot1.Battlefield.Koskun Keep.Activate(Ability: {1}, {T}; Mana: short)
+Bot1.Battlefield.Koskun Keep.Activate(Ability: {T}: Add {C})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Koskun Keep.Activate(Ability: {2}, {T}; Color: Black; Mana: short)
+Bot1.Battlefield.Koskun Keep.Activate(Ability: {1}, {T})
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Koskun Keep.Activate(Ability: {2}, {T}; Color: White)
+Bot1.Battlefield.Koskun Keep.Activate(Ability: {2}, {T}; Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Koskun Keep.Tapped = true

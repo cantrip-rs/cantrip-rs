@@ -1,0 +1,43 @@
+# "Creatures you control are Slivers": Bot1's Bitterblossom, a Kindred Enchantment that could have a creature type but is no
+# creature, stays a Faerie only, while Bot1's Memnite is a Sliver too.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Hivestone
+Bitterblossom
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hivestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Subtypes = Construct; Sliver
+Bot1.Battlefield.Bitterblossom.Subtypes = Faerie

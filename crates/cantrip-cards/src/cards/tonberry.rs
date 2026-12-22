@@ -9,7 +9,7 @@ fn have_first_strike_and_deathtouch(q: &dyn LayerQuery, source: ObjectId, chars:
 }
 
 pub static CARD: CardDef = CardDef {
-    enters: Some(mana::enters_tapped_with_stun_counters::<1>),
+    enters: Some(mana::enters_tapped_with_counters::<{ CounterKind::Stun as usize }, 1>),
     statics: &[static_ability(
         Layer::Ability,
         statics::itself_during_your_turn,

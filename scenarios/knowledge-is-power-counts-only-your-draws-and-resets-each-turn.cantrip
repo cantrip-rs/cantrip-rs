@@ -1,0 +1,64 @@
+# Knowledge Is Power counts only the cards its controller drew this turn (CR 613.4c, 109.5), and the count starts again each turn.
+# On turn 3 Bot1 drew one card, so Savannah Lions is 3/2. On turn 4, Bot2's turn, Bot2 draws a card but Bot1 has drawn none this turn,
+# so the bonus is 0 and Savannah Lions is 2/1 again while Knowledge Is Power stays on the battlefield. On turn 5 Bot1 draws a card
+# again and the bonus is 1, so Savannah Lions is 3/2 again.
+
+[Bot1 Deck]
+Knowledge Is Power
+Black Lotus
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Island
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Knowledge Is Power.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Knowledge Is Power.Types = Enchantment
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Knowledge Is Power.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2

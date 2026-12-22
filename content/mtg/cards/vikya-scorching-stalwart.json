@@ -1,0 +1,8 @@
+{
+  "name": "Vikya, Scorching Stalwart",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)\n{4}{R}, {Q}, Discard a card: Vikya, Scorching Stalwart deals damage equal to its power to any target. If excess damage was dealt to a creature this way, draw a card. ({Q} is the untap symbol.)"
+}

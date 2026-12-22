@@ -1,0 +1,61 @@
+# Muscle Burst, {1}{G} instant (CR 608.2h): X is 3 plus the cards named Muscle Burst in all graveyards. Bot2's own Muscle Burst, cast on turn
+# 2, is in Bot2's graveyard, so Bot1's first gives +4/+4 (Llanowar Elves is a 5/5) and its second, which counts the first as well, +5/+5: a
+# 10/10. A count of Bot1's graveyard alone gives 4/4 and then 8/8.
+
+[Bot1 Deck]
+Muscle Burst
+Muscle Burst
+Mox Emerald
+Llanowar Elves
+Fyndhorn Elves
+Forest x22
+
+[Bot2 Deck]
+Muscle Burst
+Mox Emerald
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Muscle Burst.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Fyndhorn Elves.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Muscle Burst.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 5
+? Bot1.Battlefield.Llanowar Elves.Toughness = 5
+Bot1.Hand.Muscle Burst.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 10
+? Bot1.Battlefield.Llanowar Elves.Toughness = 10
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

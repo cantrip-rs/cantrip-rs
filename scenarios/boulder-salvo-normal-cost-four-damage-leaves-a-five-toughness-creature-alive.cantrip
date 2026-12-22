@@ -1,0 +1,72 @@
+# Boulder Salvo's four damage (CR 120.3) to a 5-toughness creature: Bot1's own Beluna's Gatekeeper (a 6/5) is cast on turn 7 with exactly six
+# sources (Mountain, two Islands, Mox Jet, Mox Pearl, Mox Ruby). On turn 10 Boulder Salvo's normal cost {4}{R} is paid exactly by Mountain (R),
+# two Islands, Mox Jet and Mox Pearl, and Ruby and the third Island stay untapped. The Gatekeeper takes 4 damage and survives with toughness 5;
+# a 5-damage Salvo would destroy it. Boulder Salvo goes to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island
+Beluna's Gatekeeper
+Boulder Salvo
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Beluna's Gatekeeper.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Boulder Salvo.Cast(Bot1.Battlefield.Beluna's Gatekeeper)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Beluna's Gatekeeper.Toughness = 5
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Boulder Salvo
+Bot1.Battlefield.Count = 8

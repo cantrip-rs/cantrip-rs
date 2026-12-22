@@ -117,7 +117,8 @@ sweeping seeds (CLAUDE.md).
     a right one would too. Pin a cost with a refusal on a pool that cannot pay it (the wrong colours, or one mana
     short: `Mana: short`) beside a cast that pays it exactly, with the pool checked after. A cast with `X:` or
     `Kicked:` stops even earlier, at the announcement, whatever the pool holds: the card is then in no zone the dump
-    lists and nothing is paid, so write `BotN.Choose(Confirm X)` between the cast and its checks.
+    lists and nothing is paid, so write `BotN.Choose(Confirm X)` between the cast and its checks. A spell with {X} and a
+    kicker or buyback without one asks for both: `Cast(...; Kicked: 1; X: 3)`, the kicks first.
   - *A `Mana: short` refusal with a source still untapped.* A cast is offered whenever its cost could be paid during
     payment, by mana in the pool or by any untapped source the player controls. A refusal for want of mana is real
     only when every other source is tapped or still in hand: an untapped land or Mox the script forgot makes the

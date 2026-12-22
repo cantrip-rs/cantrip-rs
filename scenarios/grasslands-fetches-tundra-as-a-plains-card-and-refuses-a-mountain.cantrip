@@ -1,0 +1,30 @@
+# Grasslands: Tundra is a Plains Island card, so it is a "Forest or Plains card" and is found. It enters untapped. Mountains are in the
+# library and are refused.
+
+[Bot1 Deck]
+Grasslands
+Mountain x3
+Island x3
+Mountain
+Tundra
+Forest
+Mountain x2
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grasslands.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Grasslands.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Mountain)
+Bot1.Search(Tundra)
+
+[Expect]
+Bot1.Graveyard = Grasslands
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Tundra.Tapped = false
+Bot1.Shuffles = 1

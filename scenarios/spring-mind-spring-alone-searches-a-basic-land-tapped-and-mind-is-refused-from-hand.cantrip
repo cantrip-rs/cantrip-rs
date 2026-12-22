@@ -1,0 +1,44 @@
+# Spring (Sorcery, {2}{G}, CR 701.19): "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+# Mind (Instant, aftermath, {4}{U}{U}, CR 702.127a): cast only from the graveyard, then exiled. Before Spring is cast, Mind is refused from
+# Bot1's hand with all six mana in the pool. Spring then resolves: Bot1 searches out the Forest, which enters tapped, and the split card
+# goes to the graveyard whole, with Mind now available only from there.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Spring // Mind
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Spring // Mind.Cast(Ability: Mind)
+Bot1.Hand.Spring // Mind.Cast(Ability: Spring)
+? Stack.Spring.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Spring // Mind
+Bot1.Hand.Count = 0

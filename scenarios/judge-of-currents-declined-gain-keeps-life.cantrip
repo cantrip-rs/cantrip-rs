@@ -1,0 +1,44 @@
+# Judge of Currents: the controller may decline the life gain. Judge attacks on turn 3 (CR 508.1f) and Bot1 declines, so Bot1 stays
+# at 20 and Bot2 still takes 1 from the attack (CR 119.3, 603.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Judge of Currents
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Judge of Currents.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Judge of Currents > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19

@@ -1,0 +1,56 @@
+# Stalking Yeti: the intervening "if it's on the battlefield" is checked again as the trigger resolves (CR 603.4). Bot2 answers the
+# trigger, which targets one of its two Memnites, with Lightning Bolt on the Yeti. The Yeti dies before the trigger resolves, so it
+# deals no damage (CR 400.7), and neither Memnite takes any.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Stalking Yeti
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stalking Yeti.Cast
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Stalking Yeti)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Stalking Yeti; Black Lotus
+Bot2.Graveyard = Lightning Bolt
+Stack.Count = 0
+Bot2.Battlefield = Memnite; Memnite; Mountain

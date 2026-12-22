@@ -1,0 +1,6 @@
+{
+  "name": "Dragonwing Glider",
+  "manaCost": "{3}{R}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +2/+2 and has flying and haste.\nEquip {3}{R}{R}"
+}

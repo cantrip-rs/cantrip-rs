@@ -1,0 +1,47 @@
+# Navigation Orb: "up to two" and the quality "basic land cards and/or Gate cards" let the search find none (CR 701.23b). The
+# library here holds no basic land and no Gate (Volcanic Island is nonbasic, Ornithopter an artifact, Sol Ring and Mana Vault are
+# not lands), so Bot1 declines with Search(): the Orb is sacrificed, nothing is revealed, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Navigation Orb
+Island
+Island
+Island
+Volcanic Island
+Ornithopter
+Sol Ring
+Mana Vault
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Navigation Orb.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Navigation Orb.Activate
+? Bot1.Mana =
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Hand = Island; Island; Island; Volcanic Island
+Bot1.Graveyard = Navigation Orb
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1

@@ -1,0 +1,5 @@
+{
+  "name": "Crypt of Agadeem",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {B}.\n{2}, {T}: Add {B} for each black creature card in your graveyard."
+}

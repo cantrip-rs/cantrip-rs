@@ -1,0 +1,53 @@
+# Gavony Dawnguard makes it day as it enters. As night falls on turn 3 Bot1 looks at the top four cards: Hill Giant (a
+# creature card of mana value 4) and Lightning Bolt (no creature card) can't be taken, nor can both Centaur Courser
+# (mana value 3) and Grizzly Bears; Bot1 reveals the Courser and puts it into its hand, and the rest go to the bottom in
+# the order chosen, the Giant lowest (CR 401.4). The Memnite below the four is not looked at and is drawn in turn 3's
+# draw step.
+
+[Bot1 Deck]
+Black Lotus
+Gavony Dawnguard
+Plains
+Plains
+Plains
+Plains
+Plains
+Hill Giant
+Centaur Courser
+Lightning Bolt
+Grizzly Bears
+Memnite
+Island
+Island
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gavony Dawnguard.Cast
+? Bot1.Mana =
+? DayNight = (absent)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Centaur Courser; Grizzly Bears)
+Bot1.Choose(Centaur Courser)
+Bot1.Arrange(Lightning Bolt; Grizzly Bears; Hill Giant)
+? Bot1.Revealed = Centaur Courser
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Centaur Courser; Memnite; Plains; Plains; Plains; Plains; Plains
+Bot1.Library = Island; Island; Lightning Bolt; Grizzly Bears; Hill Giant
+Bot1.Battlefield.Gavony Dawnguard.Power = 3
+Bot1.Battlefield.Gavony Dawnguard.Toughness = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Mishra's Juggernaut",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Juggernaut",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Trample\nThis creature attacks each combat if able.\nUnearth {5}{R} ({5}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Trample"
+  ]
+}

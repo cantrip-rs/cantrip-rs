@@ -1,0 +1,31 @@
+# Augur il-Vec ("Activate only during your upkeep"; CR 602.5): the sacrifice is refused in Bot1's main phase on turn 3 and in
+# Bot2's upkeep on turn 4, so Bot1 stays at 20 and the Augur stays on the battlefield. Only the upkeep is a legal time.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Augur il-Vec
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Augur il-Vec.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Augur il-Vec.Activate
+[T4 Bot2.Upkeep]
+! Bot1.Battlefield.Augur il-Vec.Activate
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Augur il-Vec.Power = 1

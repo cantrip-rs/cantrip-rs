@@ -13,6 +13,8 @@ pub enum CostOrigin {
     Kicker(usize),
     Modal(usize),
     Targets,
+    /// The splice cost of this card, spliced onto the spell (CR 702.47a).
+    Splice(crate::ObjectId),
     GrantedOptional(usize),
     /// An additional cost a static ability of this permanent applies to the spell or ability (CR 118.8, 601.2f).
     Imposed(crate::ObjectId),

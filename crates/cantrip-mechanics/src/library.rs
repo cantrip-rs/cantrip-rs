@@ -14,6 +14,12 @@ pub fn searched_cards(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
     library
 }
 
+/// "The top card of each player's library" (CR 401.2, 101.4): of each player still in the game, the active player first, none for an
+/// empty library. Etali, Primal Storm, Tibalt, Cosmic Impostor and Mezzio Mugger exile them together.
+pub fn top_card_of_each_library(q: &dyn Query) -> Vec<ObjectId> {
+    q.state().apnap().filter_map(|p| q.state().zone(Zone::library(p)).first().copied()).collect()
+}
+
 /// `searcher` searches the library of `owner` (CR 701.23, 701.23f; the same player for "search your library") for the
 /// cards `rule` allows (`crate::select`: `select::CARD`, `select::basic_land_cards(up_to(2))`), and they come back in the
 /// order chosen. The whole library is shown, and the searcher is told the cards found go to `destination`. Asked whenever
@@ -38,7 +44,8 @@ fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Ob
     let may_search = g.may_search(searcher, owner);
     let also_zones = also.iter().fold(ZoneKinds::NONE, |kinds, zone| kinds.with(zone.kind()));
     let zones = if may_search { also_zones.with(ZoneKind::Library) } else { also_zones };
-    let also: Vec<ObjectId> = also.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).collect();
+    // Cards are searched for, so a token that died earlier in this resolution is not among them (CR 108.2b, 111.7).
+    let also: Vec<ObjectId> = also.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).collect();
     let library: Vec<ObjectId> = if may_search {
         also.into_iter().chain(searched_cards(g, owner)).collect()
     } else {
@@ -60,6 +67,17 @@ fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Ob
         g.searched(searcher, owner);
     }
     Ok(found)
+}
+
+/// "Search target player's library for three cards and exile them. Then that player shuffles" (CR 701.23a, 701.13a, 701.24a): the
+/// controller finds three cards of any kind, or all there are when the library has fewer (CR 701.23d), and they are exiled face up
+/// together; nothing if the player is no longer a legal target (CR 608.2b). Jester's Cap and Earwig Squad (an opponent's) print it.
+pub fn exile_three_cards_from_target_players_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(owner) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let found = search(g, item.controller, owner, item.object, SearchDestination::Exile, crate::select::cards(crate::select::as_many_as_can(3)))?;
+    g.exile_all(&found);
+    g.shuffle(owner);
+    Ok(())
 }
 
 /// `player` searches their own library for the cards `rule` allows, revealing them with `reveal` ("reveal it").
@@ -109,6 +127,27 @@ pub fn search_for_two_basic_lands_onto_the_battlefield_tapped(g: &mut dyn Game, 
     Ok(())
 }
 
+/// "Search your library for a [subtype] permanent card with mana value N or less, put it onto the battlefield, then shuffle."
+/// (CR 701.23, 701.24) as an ability's whole effect. `SUBTYPE` is the subtype's `lands::sub` number, read through the words of the
+/// asking text (CR 612.2); the card may be any permanent card (CR 110.4a), untapped as it enters. The search of a hidden zone may
+/// find nothing (CR 701.23b), and the library is shuffled either way. Cateran Persuader (a Mercenary, N = 1) and Ramosian Sergeant
+/// (a Rebel, N = 2) print it, and so do the other Mercenary and Rebel abilities of their size.
+pub fn search_for_a_subtype_permanent_to_battlefield<const SUBTYPE: u16, const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    search_for_a_subtype_permanent_with_mana_value_at_most(g, item, crate::lands::printed(SUBTYPE), N)
+}
+
+/// `search_for_a_subtype_permanent_to_battlefield` with the limit `n` known only as the ability resolves: Lin Sivvi, Defiant
+/// Hero's "a Rebel permanent card with mana value X or less" passes the X paid (CR 107.3). `subtype` is the printed word, read
+/// through the asking text's words (CR 612.2).
+pub fn search_for_a_subtype_permanent_with_mana_value_at_most(g: &mut dyn Game, item: &StackItem, subtype: Subtype, n: u32) -> Result<(), Suspend> {
+    let rule = crate::select::cards(crate::select::up_to(1))
+        .with(crate::select::subtype_card(subtype))
+        .with(crate::select::PERMANENT_CARD)
+        .with(crate::select::mana_value_at_most(n));
+    find_to_battlefield(g, item.controller, item.object, rule, false)?;
+    Ok(())
+}
+
 /// "You may sacrifice [`what`]. If you do, search your library for [`rule`], put them onto the battlefield tapped, then
 /// shuffle." (CR 701.21a, 701.23, 701.24): declining is the empty answer to an up-to-one choice, and only a sacrifice that
 /// happened lets the search happen. Fewer cards than `rule` allows may be found, or none, and the library is shuffled whenever
@@ -146,6 +185,32 @@ pub fn find_to_top(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: S
     Ok(found)
 }
 
+/// "You may search your library for [`rule`], reveal it, then shuffle and put that card on top" (CR 701.23) as a whole ability:
+/// `ask` first, by `ask_may_search`, and a declined search looks at nothing and shuffles nothing. Silver Deputy (a basic land card or
+/// a Desert card), Compass Gnome (a basic land card or Cave card), Forerunner of the Heralds and Merrow Harbinger (a Merfolk card)
+/// print it.
+pub fn may_search_to_top(g: &mut dyn Game, item: &StackItem, ask: &'static Question, rule: Selection) -> Result<(), Suspend> {
+    if ask_may_search(g, item.controller, item.object, ask)? {
+        find_to_top(g, item.controller, item.object, rule, true)?;
+    }
+    Ok(())
+}
+
+/// "You may search your library for a Merfolk card, reveal it, then shuffle and put that card on top" (CR 701.23):
+/// `may_search_to_top` for a card with the subtype Merfolk, read through the words of the ability's source (CR 612.2). Forerunner of
+/// the Heralds and Merrow Harbinger print it.
+pub fn may_search_for_a_merfolk_card_to_top(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    const ASK: Question = Question::new(
+        "SearchLibrary",
+        "search your library for a Merfolk card?",
+        "Reveal it, then shuffle and put that card on top of your library",
+        "Search",
+        "Don't search",
+    );
+    const MERFOLK_CARD: Selection = Selection::of(crate::select::up_to(1), &[crate::select::subtype_card(Subtype::Merfolk)]).called("Merfolk");
+    may_search_to_top(g, item, &ASK, MERFOLK_CARD)
+}
+
 /// "Search your [`zones`] and/or library for [`rule`]" (CR 701.23, 701.23a-b): the cards found, and whether the library was
 /// searched, for the "if you search your library this way, shuffle" that follows. The player chooses first whether to search
 /// the library (`ask`, by `ask_may_search`, a search the effect can't cause being declined). If they do, `zones` and the
@@ -173,7 +238,7 @@ pub fn search_zone_and_or_library(
         let found = search_with(g, player, player, source, destination, rule, zones)?;
         return Ok((found, true));
     }
-    let cards: Vec<ObjectId> = zones.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).collect();
+    let cards: Vec<ObjectId> = zones.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).collect();
     // A hidden zone (the hand) with a card in it is searched even when no card there fits: skipped, it would tell the other
     // seats there is one (CR 400.2).
     let hidden = zones.iter().any(|zone| zone.kind().is_hidden());
@@ -306,16 +371,17 @@ pub fn ask_may_search(g: &mut dyn Game, player: PlayerId, source: ObjectId, ques
     crate::effects::ask_may(g, player, source, Purpose::Ask(question))
 }
 
-/// "Search [`owner`]'s graveyard, hand, and library for [`count`] cards with [a name `named` accepts] and exile them. That
+/// "Search [`owner`]'s graveyard, hand, and library for [`count`, or all] cards with [a name `named` accepts] and exile them. That
 /// player shuffles" (CR 701.23, 406.2): how many of the cards found reached exile from the hand, for what "for each card
 /// exiled from their hand this way" gives after the shuffle. One search of the three zones (CR 701.23a): `searcher` looks
 /// at every card in all of them - the whole hand and the whole library, whether or not they hold a card of the name and
 /// however many the graveyard could supply - and then finds the cards, the count shared among the zones, so where the
 /// cards are taken from is chosen having seen them all. Asked whenever the zones hold a card, which every seat can count.
-/// The cards of the name are not all to be found: the count says how many may be (CR 701.23b). Everything found is
-/// exiled at once, each to its owner's exile, and `owner` shuffles whether or not anything was found; a card a
-/// replacement sent elsewhere is not counted. A library search the spell or ability can't cause (`Game::may_search`)
-/// leaves the library out and the graveyard and hand searched.
+/// The cards of the name are not all to be found: the count says how many may be (CR 701.23b), but for the ones in `must`,
+/// which are found whatever the searcher chooses and are not offered to them. Everything found is exiled at once, each to
+/// its owner's exile, and `owner` shuffles whether or not anything was found; a card a replacement sent elsewhere is not
+/// counted. A library search the spell or ability can't cause (`Game::may_search`) leaves the library out and the graveyard
+/// and hand searched.
 fn exile_named_from_graveyard_hand_and_library(
     g: &mut dyn Game,
     searcher: PlayerId,
@@ -323,12 +389,14 @@ fn exile_named_from_graveyard_hand_and_library(
     source: ObjectId,
     count: crate::select::Count,
     named: impl Fn(&dyn Query, ObjectId) -> bool,
+    must: Vec<ObjectId>,
 ) -> Result<u32, Suspend> {
     let graveyard_and_hand = [Zone::graveyard(owner), Zone::hand(owner)];
-    let shown: Vec<ObjectId> = graveyard_and_hand.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).chain(searched_cards(g, owner)).collect();
-    let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| named(g, c)).collect();
+    let shown: Vec<ObjectId> = graveyard_and_hand.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).chain(searched_cards(g, owner)).collect();
+    let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| named(g, c) && !must.contains(&c)).collect();
     let rule = Selection::listed(count, &shown, eligible);
-    let found = search_with(g, searcher, owner, source, SearchDestination::Exile, rule, &graveyard_and_hand)?;
+    let mut found = must;
+    found.extend(search_with(g, searcher, owner, source, SearchDestination::Exile, rule, &graveyard_and_hand)?);
     let from_hand: Vec<bool> = found.iter().map(|&c| g.obj(c).zone == Zone::hand(owner)).collect();
     let moves: Vec<(ObjectId, Zone)> = found.iter().map(|&c| (c, Zone::exile(g.obj(c).owner))).collect();
     let moved = g.move_together(&moves, MoveReason::Exile);
@@ -364,7 +432,24 @@ pub fn exile_any_number_named_from_graveyard_hand_and_library(
     names: &[&'static str],
 ) -> Result<u32, Suspend> {
     let has_name = |q: &dyn Query, c: ObjectId| object_names(q, c).iter().any(|n| names.contains(n));
-    exile_named_from_graveyard_hand_and_library(g, searcher, owner, source, crate::select::ANY_NUMBER, has_name)
+    exile_named_from_graveyard_hand_and_library(g, searcher, owner, source, crate::select::ANY_NUMBER, has_name, Vec::new())
+}
+
+/// "Search [`owner`]'s graveyard, hand, and library for all cards with [one of `names`] and exile them. Then that player
+/// shuffles" (CR 701.23, 201.2a): as `exile_any_number_named_from_graveyard_hand_and_library`, but the cards of the name in the
+/// graveyard, a public zone, are all found; the searcher chooses any number of those in the hand and the library, hidden
+/// zones where cards with a stated quality need not be found (CR 701.23b, whose example is Splinter's search). Extirpate prints
+/// it, and so do Splinter, Eradicate and Quash.
+pub fn exile_all_named_from_graveyard_hand_and_library(
+    g: &mut dyn Game,
+    searcher: PlayerId,
+    owner: PlayerId,
+    source: ObjectId,
+    names: &[&'static str],
+) -> Result<u32, Suspend> {
+    let has_name = |q: &dyn Query, c: ObjectId| object_names(q, c).iter().any(|n| names.contains(n));
+    let must: Vec<ObjectId> = g.state().graveyard_cards(owner).filter(|&c| has_name(g, c)).collect();
+    exile_named_from_graveyard_hand_and_library(g, searcher, owner, source, crate::select::ANY_NUMBER, has_name, must)
 }
 
 /// "Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile
@@ -401,7 +486,7 @@ fn exile_up_to_four_named(g: &mut dyn Game, item: &StackItem) -> Result<Option<(
     // A card has "that name" when it is the card name chosen; with no name chosen nothing has it.
     let named = |q: &dyn Query, c: ObjectId| matches!(name, Answer::Name(Some(wanted)) if object_has_name(q, c, wanted));
     // Up to four in all, whichever zones they are found in.
-    let from_hand = exile_named_from_graveyard_hand_and_library(g, you, owner, item.object, crate::select::up_to(4), named)?;
+    let from_hand = exile_named_from_graveyard_hand_and_library(g, you, owner, item.object, crate::select::up_to(4), named, Vec::new())?;
     Ok(Some((owner, from_hand)))
 }
 
@@ -754,33 +839,45 @@ fn put_land_onto_battlefield(g: &mut dyn Game, card: ObjectId, tapped: bool) -> 
 
 /// "Look at the top card of your library. If it's a land card, you may put it onto the battlefield [tapped]." (CR 701.20a,
 /// 608.2c): the card is looked at whatever it is, and the player asked whatever it is too, since asking only of a land would
-/// tell the other seats it is one (CR 400.2): a yes to a nonland card leaves it where it is. The card looked at and whether it
-/// entered (as `may_put_land_onto_battlefield`), `None` when the library is empty and nothing is looked at; a card that did not
-/// enter stays where it is. Mobile Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card
-/// going to the hand.
-pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<Option<(ObjectId, bool)>, Suspend> {
+/// tell the other seats it is one (CR 400.2): a yes to a nonland card leaves it where it is. The card looked at, as it was in the
+/// library, `None` when the library is empty and nothing is looked at; one that was not put anywhere is still there. Mobile
+/// Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card going to the hand.
+pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
+    look_at_top_may_put_onto_battlefield(g, item, CardType::Land, Purpose::Optional, tapped)
+}
+
+/// `look_at_top_may_put_land_onto_battlefield` for a card of the type `kind`, asked as `purpose`.
+fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
     let looked = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &looked);
     g.end_sentence();
-    let Some(&original) = looked.first() else { return Ok(None) };
-    let entered = crate::effects::ask_may(g, item.controller, item.object, Purpose::Optional)?
-        && g.chars(original).is(CardType::Land)
-        && put_land_onto_battlefield(g, original, tapped)?;
+    let Some(&top) = looked.first() else { return Ok(None) };
+    if crate::effects::ask_may(g, item.controller, item.object, purpose)? && g.chars(top).is(kind) {
+        g.put_onto_battlefield(top, item.controller, tapped)?;
+    }
     g.end_sentence();
-    Ok(Some((original, entered)))
+    Ok(Some(top))
 }
 
-/// "Look at the top card of your library. If it's a land card, you may put it onto the battlefield [tapped]. If you don't put the card
-/// onto the battlefield, put it into your hand." (CR 701.20a, 608.2c): the card is looked at whatever it is, a land is offered
-/// (`look_at_top_may_put_land_onto_battlefield`), and a card that did not enter - a nonland card, a land the player declined, one a
-/// replacement effect stopped - goes to the hand, wherever it now is. An empty library does nothing. Risen Reef and Fecund Greenshell
-/// (tapped) and Wickerfolk Thresher (untapped) print it.
-pub fn look_at_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<(), Suspend> {
-    if let Some((original, false)) = look_at_top_may_put_land_onto_battlefield(g, item, tapped)? {
-        let card = g.found_after_move(original).unwrap_or(original);
-        g.return_to_hand(&[card]);
+/// "Look at the top card of your library. If it's a [`kind`] card, you may put it onto the battlefield [tapped]. If you don't put
+/// the card onto the battlefield, put it into your hand." (CR 701.20a, 608.2c): the card is looked at whatever it is, and the player
+/// asked as `purpose` whatever it is (`look_at_top_may_put_land_onto_battlefield`). "If you don't" asks what the player chose, not
+/// what then happened (CR 118.12): a card they chose to put there that a replacement effect sent elsewhere stays where it went. So
+/// only a card still in the library goes to the hand: one of another type, one the player declined, and one that can't enter
+/// (Grafdigger's Cage), which nobody put anywhere. An empty library does nothing. Believe (Reason // Believe) prints it of a
+/// creature card, and `look_at_top_land_onto_battlefield_else_hand`'s cards of a land.
+pub fn look_at_top_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<(), Suspend> {
+    if let Some(top) = look_at_top_may_put_onto_battlefield(g, item, kind, purpose, tapped)? {
+        // A card that left the library is a new object, which this does not name (CR 400.7).
+        g.return_to_hand(&[top]);
     }
     Ok(())
+}
+
+/// `look_at_top_onto_battlefield_else_hand` of a land card. Risen Reef and Fecund Greenshell (tapped) and Wickerfolk Thresher
+/// (untapped) print it.
+pub fn look_at_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<(), Suspend> {
+    look_at_top_onto_battlefield_else_hand(g, item, CardType::Land, Purpose::Optional, tapped)
 }
 
 /// "Look at the top `count` cards of your library. Put up to `most` [`kind`] cards [with total mana value N or less]
@@ -919,11 +1016,35 @@ pub fn rest_of_exiled_to_bottom_in_random_order(g: &mut dyn Game, exiled: &[Obje
     g.put_into_library(&rest, LibraryPlace::BottomInRandomOrder);
 }
 
-/// "Mill `n` cards, then put up to two [kind] cards from among them into your hand" (CR 701.17a, 608.2d): the cards the mill
-/// moved are the ones offered, as they are where they went (a graveyard, or exile by a replacement effect); up to two of them
-/// that `rule` allows, none when there are none, and nothing is asked when nothing was milled. Thranduil, Sindarin Liege
-/// (land cards, four) and Transwarp Hub (artifact cards, five) print it.
-pub fn mill_then_up_to_two_to_hand(g: &mut dyn Game, item: &StackItem, n: u32, rule: Selection) -> Result<(), Suspend> {
+/// "Each player mills `count` cards" (CR 701.17a, 101.4): every player in the game mills together, as one instruction, and a
+/// player with fewer cards mills what they have (CR 701.17b). The cards milled, of every player, as they are where they went (a
+/// graveyard, or exile by a replacement effect, CR 701.17c), for "from among the milled cards" and "put into a graveyard this
+/// way". Dread Summons (X) and Gyruda, Doom of Depths (four) read them; `effects::each_player_mills` is the sentence alone.
+pub fn each_player_mills(g: &mut dyn Game, count: u32) -> Vec<ObjectId> {
+    let mills: Vec<(PlayerId, u32)> = g.state().apnap().map(|p| (p, count)).collect();
+    g.mill_together(&mills)
+}
+
+/// "[Each of `players`] reveals cards from the top of their library until they reveal a land card, then puts those cards into
+/// their graveyard" (CR 701.20a, 101.4, 400.3): the land goes with the cards above it, and the cards of all the players go
+/// together. A library with no land in it is revealed, and put into the graveyard, whole. Consuming Aberration (each
+/// opponent) and Balustrade Spy (target player) print it.
+pub fn reveal_until_a_land_into_graveyard(g: &mut dyn Game, players: &[PlayerId]) {
+    let mut revealed: Vec<ObjectId> = Vec::new();
+    for &player in players {
+        let (found, rest) = reveal_until_n(g, player, 1, &|q, card| q.chars(card).is(CardType::Land));
+        revealed.extend(rest);
+        revealed.extend(found);
+    }
+    g.put_into_graveyard(&revealed);
+}
+
+/// "Mill `n` cards, then put [cards] from among them into your hand" (CR 701.17a, 608.2d): the cards the mill moved are the ones
+/// offered, as they are where they went (a graveyard, or exile by a replacement effect); those `rule` allows, as many as its
+/// count says (an "up to one" for a "you may"), and nothing is asked when nothing was milled. Thranduil, Sindarin Liege (up to
+/// two land cards), Transwarp Hub (up to two artifact cards), Rickety Gazebo (up to two permanent cards), Smuggler's Surprise (up
+/// to two creature and/or land cards) and Rosheen, Roaring Prophet (a card with {X} in its mana cost) print it.
+pub fn mill_then_select_to_hand(g: &mut dyn Game, item: &StackItem, n: u32, rule: Selection) -> Result<(), Suspend> {
     let you = item.controller;
     let milled = g.mill(you, n);
     g.end_sentence();
@@ -1006,6 +1127,21 @@ pub fn reveal_top_take_one_rest_to_graveyard(
     wanted: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
     top_take_one_rest_to_graveyard(g, player, source, count, true, (0, 1), wanted)
+}
+
+/// "Reveal the top `count` cards of your library. You may put any number of `wanted` cards from among them into your hand. Put the
+/// rest into your graveyard" (CR 701.20a, 404.3): `reveal_top_take_one_rest_to_graveyard` for up to `most` of the cards, `u32::MAX`
+/// for "any number" (CR 609.3 for a short library, which shows what it has). Nothing wanted asks nobody. Glacial Revelation (six,
+/// any number of snow permanent cards) and Kruphix's Insight (six, up to three enchantment cards) print it.
+pub fn reveal_top_take_any_rest_to_graveyard(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    count: usize,
+    most: u32,
+    wanted: fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, most), wanted)
 }
 
 /// "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library"
@@ -1352,7 +1488,7 @@ pub fn exile_top_card_play_until_end_of_next_turn(g: &mut dyn Game, item: &Stack
 /// "Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card" as a
 /// resolving spell's or ability's whole effect (CR 406, 514.2): both cards are exiled together and only the chosen one may be played,
 /// a land under the ordinary land-play rules (CR 305.1), until the cleanup step of the controller's next turn. Heroes' Hangout,
-/// Riverwheel Sweep and Strongbox Raider print it.
+/// Mishra's Research Desk, Riverwheel Sweep and Strongbox Raider print it.
 pub fn exile_top_two_choose_one_play_until_end_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let grant = PlayGrant { instead: None, lands: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST };
     exile_top_choose_one_may_play(g, item.controller, item.object, 2, grant)?;
@@ -1624,6 +1760,25 @@ pub fn exile_until(
     (exiled, None)
 }
 
+/// "`player` exiles cards from the top of their library until they have exiled cards with total mana value `least` or greater"
+/// (CR 701.13a, 608.2c): one card at a time, X counting as 0 (CR 202.3e), until the mana values of those that really reached
+/// exile add up to `least` or the library has no more cards. A card a replacement effect sent elsewhere was not exiled: it adds
+/// nothing and is not among the cards returned, which are in the order exiled. Dream Harvest (5), Improvisation Capstone (4) and
+/// Tasha's Hideous Laughter (20) print it.
+pub fn exile_until_total_mana_value(g: &mut dyn Game, player: PlayerId, least: u32) -> Vec<ObjectId> {
+    let mut exiled = Vec::new();
+    let mut total = 0;
+    while total < least {
+        let Some(top) = g.state().library_top(player) else { break };
+        let moved = g.exile(top);
+        if g.obj(moved).zone.is(ZoneKind::Exile) {
+            total += g.mana_value(moved);
+            exiled.push(moved);
+        }
+    }
+    exiled
+}
+
 /// "`player` exiles cards from the top of their library until they exile a nonland card" (CR 701.13a), whichever it is: the
 /// nonland card, if there was one. Etali, Primal Conqueror, Black Widow, Super-Spy and Krang & Shredder print it.
 pub fn exile_until_any_nonland(g: &mut dyn Game, player: PlayerId, by: Option<Linked>) -> Option<ObjectId> {
@@ -1659,7 +1814,7 @@ pub fn object_has_an_adventure(obj: &Obj, printing: &CardDef) -> bool {
 /// at once and the library is shuffled, which it is even when no card arrives. Emrakul, the Aeons Torn, Spirit Water
 /// Revival and Quest for Ancient Secrets print it.
 pub fn shuffle_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
-    let graveyard: Vec<ObjectId> = g.state().zone(Zone::graveyard(player)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
     g.put_into_library(&graveyard, LibraryPlace::Top);
     g.shuffle(player);
 }
@@ -1739,7 +1894,7 @@ pub fn mill_then_return_a_card(g: &mut dyn Game, item: &StackItem, count: u32, r
 /// for a "you may"). `mill_then_return_a_card` follows a mill with it; Under the Skin follows a manifest dread with it.
 pub fn return_a_card_from_your_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
     let you = item.controller;
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     let chosen = crate::choose::select(g, you, item.object, Purpose::PutIntoHand, graveyard, rule)?;
     g.return_to_hand(&chosen);
     Ok(())
@@ -1767,7 +1922,7 @@ pub fn return_a_card_from_your_graveyard_to_the_battlefield(g: &mut dyn Game, it
 /// The choice and the move of the two functions above: one card `rule` allows, from the graveyard as it stands, tapped or not.
 fn put_a_card_from_your_graveyard_onto_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection, tapped: bool) -> Result<(), Suspend> {
     let you = item.controller;
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     if let Some(&card) = crate::choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {
         g.put_onto_battlefield(card, you, tapped)?;
     }
@@ -1783,11 +1938,30 @@ pub fn mill_two_then_counters_for_each_artifact_or_creature_card(g: &mut dyn Gam
     let amount = {
         let q: &dyn Query = g;
         q.state()
-            .zone(Zone::graveyard(item.controller))
-            .iter()
-            .filter(|&&id| q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Creature))
+            .graveyard_cards(item.controller)
+            .filter(|&id| q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Creature))
             .count() as i32
     };
     g.add_counters_together(&[(item.object, CounterKind::PlusOne, amount)]);
     Ok(())
+}
+
+/// Mills the payer's top cards as a part of a cost (CR 701.17a): nothing is chosen for it, it can't be paid with fewer cards in
+/// the library than it mills (CR 701.17b), and a card a replacement effect puts elsewhere was milled all the same (CR 701.17c).
+static MILL: pay::PayRule = pay::PayRule {
+    does: pay::Does::new(pay::Act::Remove, pay::Zones::LIBRARY, pay::Zones::GRAVEYARD),
+    able: |q, p| q.state().zone(Zone::library(p.payer())).len() >= p.n as usize,
+    pay: |g, p, _| {
+        let milled = g.mill(p.payer(), p.n);
+        Ok((milled.len() >= p.n as usize).then_some(milled))
+    },
+    words: |_, p| if p.n == 1 { "Mill a card".into() } else { format!("Mill {} cards", p.n) },
+    told: Some((CostPaymentKind::Library, Purpose::Choose)),
+    ..pay::PayRule::NOTHING
+};
+
+/// "Mill a card" or "Mill `n` cards" as a cost (CR 701.17b, 118.3), joined to the rest of it with `Cost::and`. The Warring
+/// Triad prints it.
+pub const fn mill_cost(n: u32) -> Cost {
+    Cost { parts: pay::PayParts::of(pay::PayPart::new(&MILL, n)), ..Cost::NONE }
 }

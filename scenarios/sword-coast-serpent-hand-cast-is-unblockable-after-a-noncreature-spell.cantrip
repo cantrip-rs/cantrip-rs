@@ -1,0 +1,84 @@
+# Sword Coast Serpent (CR 611.3a): "can't be blocked as long as you've cast a noncreature spell this turn." Cast from hand on turn 7
+# for {5}{U}{U}. On turn 9 Bot1 casts Mox Pearl (a noncreature spell) before attacking, so Bot2's Grizzly Bears cannot block the
+# Serpent. On turn 11 Bot1 has cast only Memnite, a creature spell: the Bears may block, and die.
+
+[Bot1 Deck]
+Island x4
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Sword Coast Serpent
+Memnite
+Island x9
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sword Coast Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Sword Coast Serpent > Bot2)
+! Bot2.Block(Grizzly Bears > Sword Coast Serpent)
+[T9 Bot1.Main2]
+
+[T11 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Sword Coast Serpent > Bot2)
+Bot2.Block(Grizzly Bears > Sword Coast Serpent)
+
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Grizzly Bears = (absent)

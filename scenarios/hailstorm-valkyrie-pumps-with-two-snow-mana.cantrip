@@ -1,0 +1,55 @@
+# {S}{S}: Hailstorm Valkyrie gets +2/+2 until end of turn (CR 107.4h, 611.2a). On turn 5 two Snow-Covered Swamps pay {S}{S}
+# exactly: the 2/2 becomes 4/4. On turn 6 it is 2/2 again, with flying and trample.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Hailstorm Valkyrie
+Snow-Covered Swamp
+Snow-Covered Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Snow-Covered Swamp#1.Activate
+Bot1.Battlefield.Snow-Covered Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hailstorm Valkyrie.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Hailstorm Valkyrie.Power = 2
+
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp#1.Activate
+Bot1.Battlefield.Snow-Covered Swamp#2.Activate
+Bot1.Battlefield.Hailstorm Valkyrie.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Hailstorm Valkyrie.Power = 4
+? Bot1.Battlefield.Hailstorm Valkyrie.Toughness = 4
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Hailstorm Valkyrie.Power = 2
+Bot1.Battlefield.Hailstorm Valkyrie.Toughness = 2
+Bot1.Battlefield.Hailstorm Valkyrie.Keywords = Flying; Trample

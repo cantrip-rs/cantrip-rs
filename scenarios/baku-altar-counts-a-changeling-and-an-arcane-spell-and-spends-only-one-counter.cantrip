@@ -1,0 +1,71 @@
+# Three Tree Mascot has changeling, so it is a Spirit spell (CR 702.73a), and Kodama's Reach is Arcane: two ki
+# counters. The one for Wandering Ones is declined. The ability removes one and leaves one.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Baku Altar
+Plains
+Mox Emerald
+Three Tree Mascot
+Kodama's Reach
+Wandering Ones
+Plains x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Baku Altar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Three Tree Mascot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baku Altar.Counters.Ki = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baku Altar.Counters.Ki = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kodama's Reach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baku Altar.Counters.Ki = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Baku Altar.Activate
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Baku Altar.Counters.Ki = 1

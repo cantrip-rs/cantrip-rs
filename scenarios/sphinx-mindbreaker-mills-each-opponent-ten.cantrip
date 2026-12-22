@@ -1,0 +1,49 @@
+# Sphinx Mindbreaker (Flying): "When this creature enters, each opponent mills ten cards." Bot1 casts it on turn 1 for {5}{U}{U}: Black
+# Lotus (three blue) and four Moxes make seven mana. Every opponent mills ten: Bot2 and Bot3 each lose ten Swamps to the graveyard, and
+# Bot1, the controller, mills nothing (CR 701.17a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Sphinx Mindbreaker
+Island
+Swamp x11
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphinx Mindbreaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sphinx Mindbreaker.Power = 6
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 10
+Bot2.Graveyard.Count = 10
+Bot2.Library.Count = 3
+Bot3.Graveyard.Count = 10
+Bot3.Library.Count = 3

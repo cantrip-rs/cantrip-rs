@@ -1,0 +1,11 @@
+{
+  "name": "Artificer's Dragon",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{R}: Artifact creatures you control get +1/+0 until end of turn.\nUnearth {3}{R}{R} ({3}{R}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Flying"
+  ]
+}

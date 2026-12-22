@@ -1,0 +1,6 @@
+{
+  "name": "Fantastic Elasticity",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Return target nonland permanent to its owner's hand.\n• Return target instant or sorcery card from your graveyard to your hand.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)"
+}

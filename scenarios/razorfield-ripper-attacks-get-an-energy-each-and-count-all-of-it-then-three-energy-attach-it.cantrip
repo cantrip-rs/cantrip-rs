@@ -1,0 +1,50 @@
+# Razorfield Ripper (3/3) attacks: Bot1 gets {E} first and the Ripper then gets +1/+1, so 4 damage (20 -> 16), until end
+# of turn only. Its next attack counts both {E}: +2/+2, 5 damage (-> 11). With no mana and only two {E} neither way of
+# paying for reconfigure is there; after a third attack (6 damage, -> 5) "Pay {E}{E}{E}" attaches it to Memnite for all
+# three (CR 107.14, 702.151a).
+
+[Bot1 Deck]
+Razorfield Ripper
+Black Lotus
+Memnite
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Razorfield Ripper.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Razorfield Ripper > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Energy = 1
+? Bot1.Battlefield.Razorfield Ripper.Power = 4
+? Bot1.Battlefield.Razorfield Ripper.Toughness = 4
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Razorfield Ripper.Power = 3
+[T5 Bot1.Main1]
+Bot1.Attack(Razorfield Ripper > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 11
+? Bot1.Energy = 2
+! Bot1.Battlefield.Razorfield Ripper.Activate(Bot1.Battlefield.Memnite; Ability: Attach; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Attack(Razorfield Ripper > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Energy = 3
+Bot1.Battlefield.Razorfield Ripper.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+Bot1.Modes(Pay {E}{E}{E})
+? Bot1.Energy = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 5
+Bot1.Battlefield.Razorfield Ripper.AttachedTo = Memnite
+Bot1.Battlefield.Razorfield Ripper.Types = Artifact

@@ -1,0 +1,65 @@
+# Blessing of Frost: "Then draw a card for each creature you control with power 4 or greater" (CR 608.2c). Four snow mana put two
+# counters on each of Bot1's two Grizzly Bears, which are 4/4, so Bot1 draws two cards. Bot2's Juggernaut (5/3) isn't Bot1's.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Snow-Covered Island
+Snow-Covered Plains
+Snow-Covered Swamp
+Blessing of Frost
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Juggernaut
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Juggernaut.Cast
+
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Hand.Blessing of Frost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Grizzly Bears#1)
+Bot1.Choose(Bot1.Battlefield.Grizzly Bears#1)
+Bot1.Choose(Bot1.Battlefield.Grizzly Bears#2)
+Bot1.Choose(Bot1.Battlefield.Grizzly Bears#2)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#1.Power = 4
+Bot1.Battlefield.Grizzly Bears#2.Power = 4
+Bot2.Battlefield.Juggernaut.Power = 5
+Bot1.Hand.Count = 4

@@ -1,0 +1,31 @@
+# Bladehold War-Whip: "Equipped creature has double strike." On turn 3 the equipped Rebel (2/2) hits twice for 4 and the
+# unequipped Memnite once for 1 (20 -> 15).
+
+[Bot1 Deck]
+Bladehold War-Whip
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bladehold War-Whip.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Rebel Token > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Rebel Token.Keywords = DoubleStrike
+Bot1.Battlefield.Memnite.Keywords = (absent)

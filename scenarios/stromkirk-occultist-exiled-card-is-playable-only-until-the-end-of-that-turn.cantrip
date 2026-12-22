@@ -1,0 +1,41 @@
+# Stromkirk Occultist: "Until end of turn, you may play that card" (CR 611.2, 406.3). Bot1 does not play the exiled Ornithopter on turn 3,
+# so on turn 5 the card is still in exile but the permission has run out: casting it is refused, and Exile still holds it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Stromkirk Occultist
+Island
+Island
+Island
+Island
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stromkirk Occultist.Cast
+Bot1.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromkirk Occultist > Bot2)
+
+[T3 Bot1.Main2]
+? Exile.Count = 1
+
+[T5 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+? Exile.Count = 1
+
+[Expect]
+Exile.Count = 1
+Bot2.Life = 17

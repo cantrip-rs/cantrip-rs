@@ -1,0 +1,53 @@
+# Belligerent Brontodon ({5}{G}{W}, 4/6): each creature you control assigns combat damage equal to its toughness (CR 510.1a),
+# also where that is less than its power. On turn 3 Bot1's Ornithopter (0/2) deals 2 and its Savannah Lions (2/1) only 1.
+# On turn 4 Bot2's Ornithopter deals nothing: it is not one of Bot1's creatures, so it keeps its power of 0.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Savannah Lions
+Forest
+Belligerent Brontodon
+Plains x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Belligerent Brontodon.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2; Savannah Lions > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Belligerent Brontodon.Power = 4
+Bot1.Battlefield.Belligerent Brontodon.Toughness = 6

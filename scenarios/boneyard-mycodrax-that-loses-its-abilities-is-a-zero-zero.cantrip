@@ -1,0 +1,61 @@
+# Boneyard Mycodrax's */*: with its abilities lost it has no ability to set its power and toughness, so each * is 0 (CR 208.2a). On turn 1
+# Bot1's Walking Ballista enters with no counters and dies, a creature card for the graveyard. On turn 3 Glorious Anthem (+1/+1) makes the
+# Mycodrax 2/2, and Bot2 enchants it with Stop Cold ("Enchanted permanent loses all abilities"): it is 0/0, and 1/1 with the Anthem.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Jet
+Walking Ballista
+Glorious Anthem
+Boneyard Mycodrax
+Mox Emerald
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Stop Cold
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glorious Anthem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boneyard Mycodrax.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boneyard Mycodrax.Power = 2
+? Bot1.Battlefield.Boneyard Mycodrax.Toughness = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Stop Cold.Cast(Bot1.Battlefield.Boneyard Mycodrax)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Boneyard Mycodrax.Power = 1
+Bot1.Battlefield.Boneyard Mycodrax.Toughness = 1

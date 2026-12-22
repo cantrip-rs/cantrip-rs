@@ -1,0 +1,43 @@
+# Meddle: Bot2's Disenchant targets the Mox Pearl, which is no creature, so its target stays though the Memnite, an artifact creature,
+# would be legal for it: the Mox Pearl is destroyed.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Meddle
+Mox Pearl
+Memnite
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meddle.Cast(Stack.Disenchant)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Sapphire; Memnite; Ornithopter
+Bot1.Graveyard = Mox Pearl; Meddle

@@ -1,0 +1,59 @@
+# Guardian Naga // Banishing Coils (CR 716, 701.13a): on turn 3 Banishing Coils exiles Bot2's Mox Jet, cast on turn 2; the Naga then
+# waits in exile and is cast from there on turn 5 for {5}{W}{W} (three Plains and four Moxes).
+
+[Bot1 Deck]
+Guardian Naga
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Guardian Naga.Cast(Ability: Banishing Coils; Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Exile = Guardian Naga; Mox Jet
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Guardian Naga.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Guardian Naga.Power = 5
+Bot1.Battlefield.Guardian Naga.Toughness = 6
+Exile.Count = 1

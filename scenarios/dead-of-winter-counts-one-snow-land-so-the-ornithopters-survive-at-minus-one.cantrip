@@ -1,0 +1,47 @@
+# Dead of Winter with X = 1 (CR 611.2c, 205.4g): Bot1's only snow permanent is one Snow-Covered Swamp. Mox Jet and Mox Sapphire are
+# nonsnow and do not count, so both Ornithopters (0/2) get -1/-1 and survive as -1/1 rather than dying as they would at X = 3.
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Mox Jet
+Mox Sapphire
+Ornithopter
+Dead of Winter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dead of Winter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter.Power = -1
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Toughness = 1
+Bot2.Battlefield.Ornithopter.Toughness = 1

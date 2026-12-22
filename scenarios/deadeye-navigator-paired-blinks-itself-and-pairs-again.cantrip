@@ -1,0 +1,50 @@
+# Deadeye Navigator is paired with Memnite as Deadeye enters (CR 702.95a), so Deadeye has "{1}{U}: Exile this creature, then return it to
+# the battlefield under your control" too, since each creature of the pair has it (CR 613.1f, 113.6). On turn 5 Bot1 pays {1}{U}: Deadeye
+# is exiled and returns as a new object (CR 400.7, 701.13), and the pair ended when it left (CR 702.95e), so it pairs with Memnite again.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Deadeye Navigator
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deadeye Navigator.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Deadeye Navigator.PairedWith = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Deadeye Navigator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Deadeye Navigator.PairedWith = Memnite
+? Bot1.Battlefield.Memnite.PairedWith = Deadeye Navigator
+
+[Expect]
+Bot1.Battlefield.Deadeye Navigator.PairedWith = Memnite
+Bot1.Battlefield.Memnite.PairedWith = Deadeye Navigator

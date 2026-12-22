@@ -1,0 +1,47 @@
+# Muscle Sliver {1}{G}, 1/1: "All Sliver creatures get +1/+1." Bot1 plays a Forest and pays {1}{G} with it and a Mox on turn 1;
+# Bot2 does the same on turn 2. Each copy is a Sliver creature under either player's control, so each is +1/+1 from both copies:
+# 1/1 + 2/+2 = 3/3 (CR 613.4c; the two effects add). Bot1's Ornithopter is not a Sliver and stays 0/2.
+
+[Bot1 Deck]
+Muscle Sliver
+Ornithopter
+Mox Ruby
+Forest x21
+
+[Bot2 Deck]
+Muscle Sliver
+Mox Ruby
+Forest x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Muscle Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Muscle Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Muscle Sliver.Power = 3
+Bot1.Battlefield.Muscle Sliver.Toughness = 3
+Bot2.Battlefield.Muscle Sliver.Power = 3
+Bot2.Battlefield.Muscle Sliver.Toughness = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

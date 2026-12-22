@@ -1,0 +1,54 @@
+# Abundant Maw: "Emerge {6}{B}" (CR 702.119a) sacrificing Grizzly Bears (mana value 2) makes the total {4}{B}: five mana, one of them black.
+# On turn 7 Bot1 has four lands (one short), so emerge is refused. On turn 9 it has five and emerges. Its cast trigger targets Bot2:
+# Bot2 loses 3 and Bot1 gains 3, so Bot2 goes from 20 to 17 and Bot1 from 20 to 23.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Swamp
+Grizzly Bears
+Abundant Maw
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Abundant Maw.Cast(Ability: Emerge; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Abundant Maw.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Battlefield.Abundant Maw.Power = 6
+Bot1.Mana =
+Stack.Count = 0

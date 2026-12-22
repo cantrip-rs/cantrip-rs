@@ -1,0 +1,8 @@
+{
+  "name": "Belligerent Sliver",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sliver creatures you control have menace. (They can't be blocked except by two or more creatures.)"
+}

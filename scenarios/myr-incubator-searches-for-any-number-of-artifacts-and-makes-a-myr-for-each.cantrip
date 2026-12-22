@@ -1,0 +1,78 @@
+# Myr Incubator: "{6}, {T}, Sacrifice this artifact: Search your library for any number of artifact cards, exile them, then create
+# that many 1/1 colorless Myr artifact creature tokens. Then shuffle." On turn 1 Bot1 casts Sol Ring with Island, then the Incubator
+# with Sol Ring's {C}{C} and the four moxen (six mana, all paid from the pool, pool checked empty). On turn 3 the Incubator's {6}
+# is paid by the same moxen and Sol Ring again, and Bot1 takes the three artifact cards of the library, Mind Stone, Brass Man and
+# Howling Mine: all three are exiled, three Myr tokens are made, and the library is shuffled. Lightning Bolt and Island are refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sol Ring
+Myr Incubator
+Island
+Ornithopter
+Mind Stone
+Lightning Bolt
+Island
+Island
+Brass Man
+Howling Mine
+Island x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Myr Incubator.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Myr Incubator.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Island)
+Bot1.Search(Mind Stone; Brass Man; Howling Mine)
+? Bot1.Mana =
+? Bot1.Battlefield.Myr Token#4 = (absent)
+
+[Expect]
+Bot1.Graveyard = Myr Incubator
+Bot1.Hand = Ornithopter
+Bot1.Library.Count = 10
+Exile = Mind Stone; Brass Man; Howling Mine
+Bot1.Battlefield.Myr Token#1.Power = 1
+Bot1.Battlefield.Myr Token#1.Toughness = 1
+Bot1.Battlefield.Myr Token#1.Colors = (absent)
+Bot1.Battlefield.Myr Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Myr Token#3.Tapped = false
+Bot1.Shuffles = 1

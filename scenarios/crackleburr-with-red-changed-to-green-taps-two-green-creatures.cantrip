@@ -1,0 +1,49 @@
+# "Red" is a color word of Crackleburr's text (CR 612.2): two Elvish Mystics are not red and the ability is refused; Sleight of Mind makes
+# it "green", and they pay. The mana symbols are no color words: blue mana still pays both {U/R}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Crackleburr
+Elvish Mystic
+Elvish Mystic
+Sleight of Mind
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crackleburr.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Crackleburr.Activate(Bot2; Ability: {T}; Cost: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Crackleburr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crackleburr.Activate(Bot2; Ability: {T})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Elvish Mystic#1.Tapped = true
+Bot1.Battlefield.Elvish Mystic#2.Tapped = true

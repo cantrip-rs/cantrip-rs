@@ -1,0 +1,8 @@
+{
+  "name": "Mercenary Informer",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Rebel Mercenary",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature can't be the target of black spells or abilities from black sources.\n{2}{W}: Put target nontoken Mercenary on the bottom of its owner's library."
+}

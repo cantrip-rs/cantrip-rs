@@ -1,0 +1,51 @@
+# Aloy, Savior of Meridian's Memnite attacks, and with the trigger on the stack Bot2 destroys it with Shatter. X is the greatest
+# power among the creatures that attacked, and a creature that is gone counts with the power it last had (CR 608.2h): 1. So Grizzly
+# Bears (mana value 2) is passed over and Bot1 casts Llanowar Elves (1) free. The Memnite under it is what a discover for 0 would find.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Aloy, Savior of Meridian
+Memnite
+Forest x2
+Forest
+Grizzly Bears
+Llanowar Elves
+Memnite
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Mountain x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aloy, Savior of Meridian.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Aloy, Savior of Meridian; Forest; Llanowar Elves; Mox Emerald
+Bot1.Library = Memnite; Grizzly Bears

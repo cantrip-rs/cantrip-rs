@@ -936,7 +936,7 @@ pub(super) fn multikick_most(cx: &Cx, player: PlayerId, spell: ObjectId, more: &
         let s = cx.s();
         let there = [
             permanents_at_most(cx),
-            s.battlefield().iter().map(|&id| s.obj(id).counter_array().iter().map(|&n| n.max(0) as u32).sum::<u32>()).sum(),
+            s.battlefield().iter().map(|&id| s.obj(id).counters_in_all() as u32).sum(),
             payable_life_for(cx, player, Some(CostFor::Spell)).max(0) as u32,
             s.player(player).energy(),
         ];

@@ -1,0 +1,65 @@
+# Swift End (CR 608.2b, 701.8, 119.3): "Destroy target creature or planeswalker. You lose 2 life." Bot1 casts Ajani Resolute ({1}{W}) on
+# turn 3, then on turn 7 casts the Adventure at its own planeswalker. Ajani is destroyed and goes to the graveyard, Bot1 loses 2 life
+# (20 to 18), and the Adventure is exiled (CR 716.3d). Only a planeswalker-capable target makes this legal.
+
+[Bot1 Deck]
+Plains
+Plains
+Ajani Resolute
+Murderous Rider
+Swamp
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Murderous Rider.Cast(Ability: Swift End; Bot1.Battlefield.Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Murderous Rider
+
+[Expect]
+Turn = 7
+Bot1.Life = 18
+Bot1.Graveyard = Ajani Resolute
+Exile = Murderous Rider

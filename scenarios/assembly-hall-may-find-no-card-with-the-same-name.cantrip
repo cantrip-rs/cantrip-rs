@@ -1,0 +1,60 @@
+# Assembly Hall searches for "a card with the same name as that card", a stated quality, so it may find none (CR 701.23b; the
+# 2004 ruling says you do not have to find a card). The revealed Grizzly Bears has no other copy in the library (only Serra Angel
+# and Islands), so Bot1 searches and finds nothing; the library is still shuffled, and the Bears stays in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Assembly Hall
+Grizzly Bears
+Island
+Serra Angel
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Assembly Hall.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Assembly Hall.Activate
+? Bot1.Mana =
+Bot1.Choose(Grizzly Bears)
+! Bot1.Search(Serra Angel)
+Bot1.Search()
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island
+Bot1.Revealed = Grizzly Bears
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

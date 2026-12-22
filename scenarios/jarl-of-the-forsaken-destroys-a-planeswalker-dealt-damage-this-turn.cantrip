@@ -1,0 +1,79 @@
+# Bot2's Chandra, Acolyte of Flame is cast on turn 4 and its "Put a loyalty counter" ability makes loyalty 5. On turn 5 Bot1 casts Demon Bolt
+# from exile for {R} (foretold turn 1): 4 damage leaves Chandra at 1 loyalty (CR 120.3c), and it was dealt damage this turn. Then Jarl of the
+# Forsaken is cast from hand for {3}{B}; its enters trigger targets the damaged planeswalker and destroys it (CR 701.8, 603.2).
+
+[Bot1 Deck]
+Demon Bolt
+Jarl of the Forsaken
+Mox Jet
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Chandra, Acolyte of Flame
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Demon Bolt.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Chandra, Acolyte of Flame.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Chandra, Acolyte of Flame.Activate(Ability: Put a loyalty counter)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Exile.Demon Bolt.Cast(Bot2.Battlefield.Chandra, Acolyte of Flame)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Jarl of the Forsaken.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot2.Battlefield.Chandra, Acolyte of Flame = (absent)
+Bot2.Graveyard = Chandra, Acolyte of Flame
+Bot1.Battlefield.Jarl of the Forsaken.Power = 3
+Exile =

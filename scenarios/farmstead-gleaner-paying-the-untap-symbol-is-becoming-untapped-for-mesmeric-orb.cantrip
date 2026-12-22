@@ -1,0 +1,41 @@
+# Paying {Q} untaps the permanent, so "whenever a permanent becomes untapped" sees it (CR 107.6, 603.2e). On turn 5 nothing of
+# Bot1's untaps in the untap step (Farmstead Gleaner doesn't, the Moxen were never tapped again), so the graveyard holds only the
+# Lotus; paying {2}, {Q} then mills one card for Mesmeric Orb.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Farmstead Gleaner
+Mesmeric Orb
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Farmstead Gleaner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mesmeric Orb.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Attack(Farmstead Gleaner)
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Farmstead Gleaner.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Farmstead Gleaner.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Nourishing Shoal",
+  "manaCost": "{X}{G}{G}",
+  "type": "Instant — Arcane",
+  "oracleText": "You may exile a green card with mana value X from your hand rather than pay this spell's mana cost.\nYou gain X life."
+}

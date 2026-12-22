@@ -1,0 +1,34 @@
+# "The same name as a permanent": Bot1's own Memnite died to Lightning Bolt, so the only other Memnite is in a graveyard and no permanent.
+# The Memnite Bot1 reveals stays in its hand.
+
+[Bot1 Deck]
+Island
+Retraced Image
+Memnite x2
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Retraced Image.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island
+Bot1.Hand = Memnite; Plains; Plains; Plains; Plains
+Bot1.Graveyard = Retraced Image; Memnite
+Bot1.Revealed = Memnite

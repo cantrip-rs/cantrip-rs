@@ -1,0 +1,8 @@
+{
+  "name": "Hornet Harasser",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, target creature gets -2/-2 until end of turn."
+}

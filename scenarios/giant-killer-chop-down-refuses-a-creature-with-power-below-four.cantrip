@@ -1,0 +1,49 @@
+# Chop Down (CR 701.8): "Destroy target creature with power 4 or greater." Bot2's Centaur Courser has power 3, so it is not a legal
+# target: the Adventure cast is refused on turn 5 (CR 601.2c), and the Courser stays on the battlefield.
+
+[Bot1 Deck]
+Giant Killer
+Plains x24
+
+[Bot2 Deck]
+Centaur Courser
+Mox Emerald
+Forest x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+! Bot1.Hand.Giant Killer.Cast(Bot2.Battlefield.Centaur Courser; Ability: Chop Down)
+? Bot2.Battlefield.Centaur Courser.Power = 3
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Centaur Courser.Power = 3
+Bot2.Graveyard.Count = 0

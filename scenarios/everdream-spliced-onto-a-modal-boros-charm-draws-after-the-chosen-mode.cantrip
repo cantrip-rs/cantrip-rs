@@ -1,0 +1,42 @@
+# Splice onto instant or sorcery (CR 702.47a) onto a modal spell (CR 700.2): Boros Charm ({R}{W}) in its first mode with
+# Everdream spliced for {2}{U}, five mana in all. The chosen mode deals 4 to Bot2 and Bot1 draws one card; the other
+# modes do nothing, and Everdream stays in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Boros Charm
+Everdream
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Boros Charm.Cast
+Bot1.Modes(Boros Charm deals 4 damage)
+Bot1.Choose(Everdream)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Everdream; Mountain
+Bot1.Library.Count = 19
+Bot1.Graveyard = Boros Charm

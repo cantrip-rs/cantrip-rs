@@ -1,0 +1,58 @@
+# Howlpack Avenger, "Whenever a permanent you control is dealt damage": a planeswalker is a permanent too (CR 110.4). On turn 6 Bot2's Grizzly
+# Bears attacks Bot1's Chandra, Pyromaster unblocked. Chandra goes from 4 loyalty to 2, and the Avenger deals 2 damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Ill-Tempered Loner
+Chandra, Pyromaster
+Mountain x24
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ill-Tempered Loner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chandra, Pyromaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chandra, Pyromaster.Counters.Loyalty = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+? DayNight = Night
+Bot2.Attack(Grizzly Bears > Bot1.Battlefield.Chandra, Pyromaster)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Chandra, Pyromaster.Counters.Loyalty = 2
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+DayNight = Night
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Chandra, Pyromaster.Counters.Loyalty = 2

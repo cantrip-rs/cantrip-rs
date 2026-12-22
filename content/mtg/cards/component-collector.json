@@ -1,0 +1,8 @@
+{
+  "name": "Component Collector",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Homunculus",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "If it's neither day nor night, it becomes day as this creature enters.\nWhenever day becomes night or night becomes day, you may tap or untap target nonland permanent."
+}

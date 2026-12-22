@@ -1,0 +1,41 @@
+# Provoke untaps its target (CR 702.39a): Bot2's Grizzly Bears attacked on turn 2 and is tapped as Hunter Sliver attacks.
+# It is the one legal target, so it untaps and must block.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hunter Sliver
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Hunter Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Attack(Hunter Sliver > Bot2)
+Bot1.Accept
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Hunter Sliver)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Graveyard = Hunter Sliver; Show and Tell; Black Lotus

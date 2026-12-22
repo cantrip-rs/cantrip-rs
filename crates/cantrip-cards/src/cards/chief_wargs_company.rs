@@ -15,14 +15,8 @@ fn attacks_only_with_two_other_wolves(q: &dyn Query, asker: &Asker, attacker: Ob
     q.state().battlefield().iter().filter(|&&id| id != source && q.controller(id) == me && q.chars(id).has_subtype(wolf)).count() >= 2
 }
 
-/// "At the beginning of your upkeep, create a 2/2 green Wolf creature token."
-fn make_a_wolf(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::WOLF, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(triggers::YOUR_UPKEEP, make_a_wolf, "At the beginning of your upkeep, create a 2/2 green Wolf creature token.")],
+    abilities: &[triggered(triggers::YOUR_UPKEEP, tokens::create_a_wolf, "At the beginning of your upkeep, create a 2/2 green Wolf creature token.")],
     attack_rules: &[attacks_only_with_two_other_wolves],
     ..oracle::CHIEF_WARGS_COMPANY
 };

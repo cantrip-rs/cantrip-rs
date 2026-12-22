@@ -1,0 +1,52 @@
+# Ubul Sar Gatekeepers {3}{B} with one Gate: "if you control two or more Gates" is false (CR 603.4), so the trigger never goes on the
+# stack. Bot2's Selesnya Guildgate makes two Gates on the battlefield, but only the Gates Bot1 controls count. No target is asked, and
+# the Ornithopter, toughness 2, stays on the battlefield as a 0/2.
+
+[Bot1 Deck]
+Ubul Sar Gatekeepers
+Mox Jet
+Black Lotus
+Azorius Guildgate
+Island x12
+
+[Bot2 Deck]
+Selesnya Guildgate
+Mox Emerald
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Selesnya Guildgate.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ubul Sar Gatekeepers.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Elvish Mystic.Power = 1

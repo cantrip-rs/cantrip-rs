@@ -1,0 +1,43 @@
+# Toxin Sliver: a Sliver whose combat damage is all prevented has dealt none (CR 615.6), so nothing is destroyed. Bot1's Toxin
+# Sliver is blocked by Bot2's Grizzly Bears and Bot1 casts Holy Day before damage: the Bears are on the battlefield,
+# undamaged.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Toxin Sliver
+Holy Day
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Toxin Sliver)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Toxin Sliver > Bot2)
+Bot2.Block(Grizzly Bears > Toxin Sliver)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Day.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Holy Day; Show and Tell; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Toxin Sliver.Damage = 0

@@ -1,0 +1,49 @@
+# Wave of Rats is blocked by a Steel Wall that takes all 4 damage; none reaches Bot2, though the unblocked Memnite beside
+# them deals its 1. When Bot1's own Shock kills the Rats that turn they do not return.
+
+[Bot1 Deck]
+Wave of Rats
+Gleemox x4
+Shock
+Memnite
+Island x12
+
+[Bot2 Deck]
+Steel Wall
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wave of Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Wave of Rats > Bot2; Memnite > Bot2)
+Bot2.Block(Steel Wall > Wave of Rats)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Wave of Rats.Damage = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Wave of Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Wave of Rats; Shock

@@ -1,0 +1,31 @@
+# Retraced Image, sorcery {U}: Bot1 must reveal a card in its hand (revealing none is refused) and picks its Memnite. Bot2 has a Memnite,
+# and any player's permanent counts, so Bot1's is put onto the battlefield. The Memnite left in Bot2's hand stays there.
+
+[Bot1 Deck]
+Island
+Retraced Image
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Memnite x2
+Swamp x18
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Retraced Image.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Memnite
+Bot1.Graveyard = Retraced Image
+Bot2.Battlefield = Memnite
+Bot2.Hand.Count = 7

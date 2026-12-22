@@ -1,0 +1,55 @@
+# Plasma Jockey blitzed for {2}{R}: refused with three blue mana, and {U} is left once the red is there. Its attack trigger
+# targets a creature an opponent controls, so the Jockey itself is refused. The chosen Ornithopter cannot block; the Memnite
+# can, and kills the Jockey, whose death draws a card at once (CR 702.152a). At the end step there is nothing left to
+# sacrifice and no second card.
+
+[Bot1 Deck]
+Plasma Jockey
+Gleemox x4
+Island x2
+Craw Wurm
+Hill Giant
+Serra Angel
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Plasma Jockey.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Plasma Jockey.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plasma Jockey.Keywords = Haste
+Bot1.Attack(Plasma Jockey > Bot2)
+! Bot1.Target(Bot1.Battlefield.Plasma Jockey)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter > Plasma Jockey)
+Bot2.Block(Memnite > Plasma Jockey)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Plasma Jockey
+? Bot1.Hand = Craw Wurm; Hill Giant; Island; Island
+? Delayed.Count = 1
+[T3 Bot1.End]
+
+[Expect]
+Delayed.Count = 0
+Bot1.Hand = Craw Wurm; Hill Giant; Island; Island
+Bot2.Life = 20

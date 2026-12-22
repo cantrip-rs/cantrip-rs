@@ -1,0 +1,36 @@
+# Prying Eyes {4}{U}{U}: "Draw four cards, then discard two cards." Black Lotus gives UUU, and three Moxen give the rest. The hand goes
+# from two cards to six, and Bot1 keeps four of them: Island, Mountain, Plains, Mountain (Forest and Swamp are discarded).
+
+[Bot1 Deck]
+Mox Sapphire
+Prying Eyes
+Black Lotus
+Mox Pearl
+Mox Jet
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prying Eyes.Cast
+Bot1.Choose(Forest; Swamp)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Mountain; Mountain; Plains
+Bot1.Graveyard.Count = 4

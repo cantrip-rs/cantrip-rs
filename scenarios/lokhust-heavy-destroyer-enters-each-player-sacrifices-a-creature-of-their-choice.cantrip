@@ -1,0 +1,49 @@
+# Lokhust Heavy Destroyer: when it enters, each player sacrifices a creature of their choice (CR 701.21a), chosen in turn order
+# and sacrificed together (CR 101.4). On turn 3 Black Lotus (three black) and Mox Pearl pay {1}{B}{B}{B}. Bot1 chooses its
+# Memnite over the Lokhust; it is still there while Bot2 chooses its Ornithopter over its Phyrexian Walker. Each loses only the
+# chosen one.
+
+[Bot1 Deck]
+Black Lotus
+Lokhust Heavy Destroyer
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{B}{B}
+Bot1.Hand.Lokhust Heavy Destroyer.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Lokhust Heavy Destroyer.Power = 3
+Bot1.Battlefield.Lokhust Heavy Destroyer.Toughness = 2
+Bot1.Battlefield.Lokhust Heavy Destroyer.Keywords = Flying
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Phyrexian Walker

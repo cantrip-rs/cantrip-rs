@@ -1,0 +1,45 @@
+# Under Solemnity no counters can be put on the land, so Bot1 can't choose to put them and is not asked (CR 118.3, 608.2d).
+# "If you do" is then not met (CR 118.12), so the Island stays a land and is not put into the graveyard as a 0/0 creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Cyclone Sire
+Ashnod's Altar
+Island
+Solemnity
+Plains x14
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Cyclone Sire.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Solemnity.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cyclone Sire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Island.Types = Land
+Bot1.Battlefield.Island.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,11 @@
+{
+  "name": "Gloomwidow",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Spider",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Reach"
+  ]
+}

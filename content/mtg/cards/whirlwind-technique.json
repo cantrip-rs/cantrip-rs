@@ -1,0 +1,6 @@
+{
+  "name": "Whirlwind Technique",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant — Lesson",
+  "oracleText": "Target player draws two cards, then discards a card.\nAirbend up to two target creatures. (To airbend a creature, exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)"
+}

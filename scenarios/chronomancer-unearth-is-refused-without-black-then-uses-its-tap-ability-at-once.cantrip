@@ -1,0 +1,50 @@
+# Chronomancer's unearth {2}{B} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. Mox Ruby, Mox Pearl and Mox
+# Emerald make three mana, none of it black, so the unearth is refused; with a Swamp for the {B} it is paid with exactly three mana.
+# It has haste, so its {T} ability can be activated at once: Mox Emerald pays the {1} and is itself the other artifact sacrificed.
+# It is exiled at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Island
+Chronomancer
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Chronomancer)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Chronomancer.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Chronomancer.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Chronomancer.Activate(Sacrifice: Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Chronomancer
+Bot1.Graveyard = Mox Emerald; Entomb

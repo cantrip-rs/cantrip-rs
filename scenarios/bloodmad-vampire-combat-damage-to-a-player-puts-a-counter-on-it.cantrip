@@ -1,0 +1,33 @@
+# Bloodmad Vampire: "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it" (CR 603.1, 122.1). Unblocked on turn 3,
+# it deals 4 to Bot2 and becomes 5/2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Bloodmad Vampire
+Island x23
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bloodmad Vampire.Cast
+Bot1.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodmad Vampire > Bot2)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Bloodmad Vampire.Power = 5
+? Bot1.Battlefield.Bloodmad Vampire.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Count = 4

@@ -1,0 +1,8 @@
+{
+  "name": "Cateran Overlord",
+  "manaCost": "{4}{B}{B}{B}",
+  "type": "Creature — Horror Mercenary",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "Sacrifice a creature: Regenerate this creature.\n{6}, {T}: Search your library for a Mercenary permanent card with mana value 6 or less, put it onto the battlefield, then shuffle."
+}

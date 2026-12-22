@@ -1,0 +1,8 @@
+{
+  "name": "Firmament Sage",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "If it's neither day nor night, it becomes day as this creature enters.\nWhenever day becomes night or night becomes day, draw a card."
+}

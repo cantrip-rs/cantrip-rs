@@ -1,0 +1,59 @@
+# Emerge {6}{U} (CR 702.119a) takes only generic mana off, and no more than there is (CR 118.7a): Autochthon Wurm, mana value
+# 15, put onto the battlefield by Show and Tell on turn 1, is worth more than the whole emerge cost of Vexing Scuttler, and {U}
+# is still to pay. With 4 red mana the cast is refused; {U} added, it is cast for exactly that, and the red mana is left over.
+# The cast trigger may return an instant or sorcery card: Show and Tell comes back, and the Wurm, a creature card, stays in the
+# graveyard.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Autochthon Wurm
+Vexing Scuttler
+Gleemox x2
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Vexing Scuttler.Cast(Ability: Emerge; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vexing Scuttler.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+? Bot1.Mana = {R}{R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Autochthon Wurm
+Bot1.Battlefield.Vexing Scuttler.Tapped = false
+Bot1.Hand = Show and Tell

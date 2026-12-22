@@ -1,0 +1,36 @@
+# Champion of Wits's enters trigger (CR 603.5): the same turn 1 cast as the accepting scenario, but the player declines the "may". Nothing
+# is drawn and so nothing is discarded: the hand keeps its three Islands, the library is untouched, and the Champion stays 2/1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Champion of Wits
+Island x3
+Mox Ruby
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Champion of Wits.Cast
+Bot1.Pass
+Bot1.Decline
+
+[T1 Bot1.Main2]
+[Expect]
+Turn = 1
+Bot1.Battlefield.Champion of Wits.Power = 2
+Bot1.Battlefield.Champion of Wits.Toughness = 1
+Bot1.Hand.Count = 3

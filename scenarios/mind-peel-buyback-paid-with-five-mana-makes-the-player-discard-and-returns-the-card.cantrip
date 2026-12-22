@@ -1,0 +1,50 @@
+# Mind Peel with buyback costs {B} plus {2}{B}{B}: five mana, three of them black. Two Swamps, Mox Jet, Mox Sapphire and Mox Pearl
+# pay it. "Target player discards a card." Bot2 chooses to discard its Ornithopter (CR 701.9a). Bot2 plays an Island on turn 2
+# so its hand is seven at cleanup and nothing is discarded before Mind Peel resolves. A non-player target is refused. The buyback
+# cost is paid, so the card returns to Bot1's hand as it resolves (CR 702.27a).
+
+[Bot1 Deck]
+Mind Peel
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Mind Peel.Cast(Bot1.Battlefield.Mox Jet; Kicked: 1)
+Bot1.Hand.Mind Peel.Cast(Bot2; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot1.Hand = Island; Mind Peel; Swamp
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Ornithopter

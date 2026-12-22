@@ -1,0 +1,39 @@
+# Krosan Verge: "This land enters tapped. {T}: Add {C}." is checked on turn 3 (the pool is read in the same step). On turn 5 a Forest and a
+# Mountain pay the {2} of the sacrifice ability, Krosan Verge is sacrificed as a cost, and the Forest and the Plains it finds enter tapped.
+# The Plains is the only one on the battlefield, so its tapped state is not ambiguous.
+
+[Bot1 Deck]
+Krosan Verge
+Forest
+Plains
+Mountain x2
+Island x2
+Mountain x2
+Island x6
+Forest
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Krosan Verge.Play
+? Bot1.Battlefield.Krosan Verge.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Krosan Verge.Activate
+? Bot1.Mana = {C}
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Krosan Verge.Activate(Ability: {2}, {T}, Sacrifice this land)
+Bot1.Search(Forest; Plains)
+
+[Expect]
+Bot1.Graveyard = Krosan Verge
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Shuffles = 1

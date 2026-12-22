@@ -1,0 +1,54 @@
+# Spirespine bestowed on Llanowar Elves (CR 509.1c): "Enchanted creature ... blocks each combat if able." Bot2 attacks with
+# Grizzly Bears, and the bestowed Elves (5/2) must block it: declaring no block is refused, and the Elves blocking is accepted.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Spirespine
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest
+Forest
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spirespine.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Block(Count: 0)
+Bot1.Block(Llanowar Elves > Grizzly Bears)
+
+[Expect]
+Bot1.Life = 20

@@ -1,0 +1,39 @@
+# Entreat the Angels is the first card Bot1 draws on turn 3, and its miracle {X}{W}{W} is cast with X = 1 (CR 107.3a), paid with
+# Plains (W), Mox Pearl (W) and Mox Jet for the generic. It creates one 4/4 white Angel creature token with flying.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Island
+Island
+Island
+Island
+Entreat the Angels
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Entreat the Angels
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Keywords = Flying
+Bot1.Battlefield.Angel Token.Colors = White

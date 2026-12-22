@@ -1,0 +1,40 @@
+# Curse of Fool's Wisdom (CR 303.4, 121.2): cast for {4}{B}{B} on Bot2 with five Moxes and one Swamp (Mox Jet's {B} and the Swamp's
+# {B}). Bot2's draw step on its turn 4 makes it lose 2 life and Bot1 gain 2; Bot1's own turn-5 draw is not the enchanted player's.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Curse of Fool's Wisdom
+Swamp
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Curse of Fool's Wisdom.Cast(Bot2)
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Life = 18
+? Bot1.Life = 22
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Battlefield.Curse of Fool's Wisdom.AttachedTo = Bot2

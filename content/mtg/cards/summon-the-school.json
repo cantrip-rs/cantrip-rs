@@ -1,0 +1,6 @@
+{
+  "name": "Summon the School",
+  "manaCost": "{3}{W}",
+  "type": "Kindred Sorcery — Merfolk",
+  "oracleText": "Create two 1/1 blue Merfolk Wizard creature tokens.\nTap four untapped Merfolk you control: Return this card from your graveyard to your hand."
+}

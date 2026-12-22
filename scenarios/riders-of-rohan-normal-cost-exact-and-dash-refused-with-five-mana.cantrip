@@ -1,0 +1,62 @@
+# Riders of Rohan's normal cost {3}{R}{W} (five mana) paid exactly by Mountain (R), Plains (W) and Mox Jet, Mox Pearl, Mox Ruby for
+# the generic, leaving the pool empty. Dash {4}{R}{W} (six mana) is refused with Mana: short on the same five sources. The ETB
+# trigger makes two 2/2 red Human Knight tokens with trample and haste, and both attack the turn they arrive for 4; the Riders
+# itself has no haste from its normal cost, so it stays home.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Riders of Rohan
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Riders of Rohan.Cast(Ability: Dash; Mana: short)
+Bot1.Hand.Riders of Rohan.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Attack(Human Knight Token#1 > Bot2; Human Knight Token#2 > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Riders of Rohan.Tapped = false

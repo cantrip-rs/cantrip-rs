@@ -1,0 +1,6 @@
+{
+  "name": "Hallowed Haunting",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "As long as you control seven or more enchantments, creatures you control have flying and vigilance.\nWhenever you cast an enchantment spell, create a white Spirit Cleric creature token with \"This token's power and toughness are each equal to the number of Spirits you control.\""
+}

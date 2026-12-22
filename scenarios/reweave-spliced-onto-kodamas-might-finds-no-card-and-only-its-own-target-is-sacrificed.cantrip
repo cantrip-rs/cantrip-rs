@@ -1,0 +1,43 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Kodama's Might ({G}) is aimed at Bot1's Memnite and Reweave (splice {2}{U}{U})
+# at Bot2's Mox Ruby, {G}{2}{U}{U}, five mana, in all. Bot2 sacrifices the Mox and reveals its whole library, Islands
+# only, finds no artifact and shuffles: nothing enters and no card leaves the library. Reweave stays in hand.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Memnite
+Kodama's Might
+Reweave
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Reweave)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Count = 0
+Bot2.Shuffles = 1
+Bot2.Library.Count = 13
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Graveyard = Kodama's Might; Black Lotus
+Bot1.Hand = Island; Island; Reweave

@@ -1,0 +1,34 @@
+# Rootwater Depths: "{T}: Add {U} or {B}. This land doesn't untap during your next untap step." Turn 1 it taps for {U} (the colour named) and
+# the effect lasts until the next untap step, which is turn 3's: it is still tapped in turn 3's main phase. On turn 5 it untaps
+# and taps again for {B}. The colourless ability is not used, so the pool shows only the coloured one. {G} is not one of the two and
+# is refused.
+[Bot1 Deck]
+Rootwater Depths
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rootwater Depths.Play
+! Bot1.Battlefield.Rootwater Depths.Activate(Ability: {T}: Add {U} or {B}; Color: Green)
+Bot1.Battlefield.Rootwater Depths.Activate(Ability: {T}: Add {U} or {B}; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Rootwater Depths.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Rootwater Depths.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Rootwater Depths.Tapped = false
+Bot1.Battlefield.Rootwater Depths.Activate(Ability: {T}: Add {U} or {B}; Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Rootwater Depths.Tapped = true

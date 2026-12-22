@@ -1,0 +1,8 @@
+{
+  "name": "Stonewright",
+  "manaCost": "{R}",
+  "type": "Creature — Human Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Stonewright is paired with another creature, each of those creatures has \"{R}: This creature gets +1/+0 until end of turn.\""
+}

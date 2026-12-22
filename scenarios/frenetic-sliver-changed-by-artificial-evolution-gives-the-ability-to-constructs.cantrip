@@ -1,0 +1,52 @@
+# Artificial Evolution changes Frenetic Sliver's word Sliver to Construct (CR 612.2): Metallic Sliver has no ability, and
+# Memnite, a Construct, flips, loses and is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Frenetic Sliver
+Artificial Evolution
+Metallic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Frenetic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Frenetic Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Construct)
+! Bot1.Battlefield.Metallic Sliver.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Frenetic Sliver; Metallic Sliver; Omniscience

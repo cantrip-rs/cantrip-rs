@@ -1,0 +1,58 @@
+# Mesmeric Glare cannot target a spell with mana value 4 or more (CR 115.1, 202.3e): Bot2 casts Walking Ballista for X = 2 on turn 6,
+# which has mana value 4 on the stack, so Bot1 cannot choose it: the Adventure cannot be cast at it (CR 601.2c), and the Ballista resolves as a 2/2.
+
+[Bot1 Deck]
+Hypnotic Sprite
+Mox Sapphire
+Island x24
+
+[Bot2 Deck]
+Walking Ballista
+Mox Emerald
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Hypnotic Sprite.Cast(Stack.Walking Ballista; Ability: Mesmeric Glare)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Walking Ballista.Power = 2
+Bot2.Battlefield.Walking Ballista.Toughness = 2
+Bot2.Graveyard.Count = 0

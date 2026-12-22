@@ -1,0 +1,55 @@
+# Forerunner of the Heralds: "you may search your library for a Merfolk card, reveal it, then shuffle and put that card on top."
+# Bot1's library holds Coral Merfolk deep down, with an Island and Grizzly Bears beside it. Bot1 accepts: the Island and the
+# Bears are refused (neither is a Merfolk card), Coral Merfolk is found, revealed and put on top, so it is turn 3's draw (CR 701.23, 701.20).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Forerunner of the Heralds
+Island
+Island
+Merfolk Cave-Diver
+Island x4
+Coral Merfolk
+Island x10
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forerunner of the Heralds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Coral Merfolk)
+? Bot1.Revealed = Coral Merfolk
+? Bot1.Library.Top = Coral Merfolk
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Forerunner of the Heralds.Power = 3
+Bot1.Hand = Island; Island; Coral Merfolk
+Bot1.Library.Count = 16

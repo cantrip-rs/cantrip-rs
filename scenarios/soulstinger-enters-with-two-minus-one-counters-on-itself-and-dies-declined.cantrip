@@ -1,0 +1,46 @@
+# Soulstinger's enters trigger puts two -1/-1 counters on the creature Bot1 targets, here itself (4/5 becomes 2/3). Bot2's Flame Slash
+# kills it, and Bot1 declines "you may put a -1/-1 counter on target creature for each -1/-1 counter on this creature", so the
+# Ornithopter, the only other creature, is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Soulstinger
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Soulstinger.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Soulstinger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Soulstinger.Counters.MinusOneMinusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Soulstinger)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

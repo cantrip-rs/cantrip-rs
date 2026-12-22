@@ -1,0 +1,80 @@
+# Bot2's Disenchant destroys Sight of the Scalelords on turn 4. On turn 5 the beginning-of-combat trigger is gone, so Serra Angel stays 4/4.
+[Bot1 Deck]
+Sight of the Scalelords
+Serra Angel
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Plains
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sight of the Scalelords.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Angel.Power = 6
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Sight of the Scalelords)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sight of the Scalelords = (absent)
+
+[T5 Bot1.BeginCombat]
+? Bot1.Battlefield.Serra Angel.Power = 4
+? Bot1.Battlefield.Serra Angel.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Sight of the Scalelords = (absent)
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot2.Graveyard = Disenchant

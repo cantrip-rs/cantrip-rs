@@ -1,7 +1,7 @@
 use cantrip_api::select::part;
 use cantrip_api::*;
 use cantrip_mechanics::select::{up_to, Part, Selection};
-use cantrip_mechanics::statics::{have_lifelink, your_of_subtype, your_spells_of_types, ANY_SPELL};
+use cantrip_mechanics::statics::{have_lifelink, your_creatures_of_subtype, your_spells_of_types, ANY_SPELL};
 use cantrip_mechanics::{lands, library, triggers};
 use cantrip_oracle as oracle;
 
@@ -28,12 +28,6 @@ fn search_for_a_lesson_or_noble(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
-/// "Noble creatures you control" (CR 613.1f, 205.3m): a creature under the source's controller's control that is a Noble as the
-/// earlier layers made it, Lo and Li herself among them if something makes her one.
-fn noble_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    so_far.is(CardType::Creature) && your_of_subtype::<{ lands::sub(Subtype::Noble) }>(q, source, affected, so_far)
-}
-
 /// "Lesson spells you control" (CR 601.2i, 205.3k): a spell on the stack, a copy included, that is a Lesson as the earlier
 /// layers made it and is controlled by the source's controller.
 fn lesson_spells_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
@@ -49,7 +43,7 @@ pub static CARD: CardDef = CardDef {
         "When Lo and Li enter, search your library for a Lesson or Noble card, reveal it, put it into your hand, then shuffle.",
     )],
     statics: &[
-        static_ability(Layer::Ability, noble_creatures_you_control, have_lifelink, LIFELINK_TEXT),
+        static_ability(Layer::Ability, your_creatures_of_subtype::<{ lands::sub(Subtype::Noble) }>, have_lifelink, LIFELINK_TEXT),
         static_ability(Layer::Ability, lesson_spells_you_control, have_lifelink, LIFELINK_TEXT).everywhere(),
     ],
     ..oracle::LO_AND_LI_TWIN_TUTORS

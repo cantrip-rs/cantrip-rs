@@ -1,0 +1,41 @@
+# Salvage Titan may be cast by sacrificing three artifacts instead of paying {4}{B}{B}. With two artifacts on the battlefield (turn 3)
+# the alternative cost is refused; with three (turn 5, after a third Ornithopter) it is cast, and the three are sacrificed.
+[Bot1 Deck]
+Salvage Titan
+Ornithopter
+Ornithopter
+Ornithopter
+Plains
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Mountain x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Hand.Salvage Titan.Cast(Ability: sacrifice)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Salvage Titan.Cast(Ability: sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Ornithopter; Ornithopter
+Bot1.Hand.Count = 2

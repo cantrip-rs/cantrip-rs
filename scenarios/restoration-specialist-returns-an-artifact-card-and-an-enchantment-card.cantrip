@@ -1,0 +1,79 @@
+# Restoration Specialist: "{W}, Sacrifice this creature: Return up to one target artifact card and up to one target
+# enchantment card from your graveyard to your hand." Breaking // Entering fills each player's graveyard. The first slot
+# refuses Glorious Anthem (no artifact) and Lotus Petal (Bot2's graveyard), the second Sol Ring (no enchantment) and Weakness
+# (Bot2's); one card of each kind comes back.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus
+Restoration Specialist
+Mox Pearl
+Plains
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Duress
+Plains x21
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Restoration Specialist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Restoration Specialist.Activate
+! Bot1.Target(Bot1.Graveyard.Glorious Anthem)
+! Bot1.Target(Bot2.Graveyard.Lotus Petal)
+Bot1.Target(Bot1.Graveyard.Sol Ring)
+! Bot1.Target(Bot1.Graveyard.Mox Ruby)
+! Bot1.Target(Bot2.Graveyard.Weakness)
+Bot1.Target(Bot1.Graveyard.Glorious Anthem)
+? Bot1.Mana =
+? Bot1.Battlefield.Restoration Specialist = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Glorious Anthem; Plains; Plains; Sol Ring

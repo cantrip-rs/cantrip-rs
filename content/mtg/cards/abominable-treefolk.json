@@ -1,0 +1,11 @@
+{
+  "name": "Abominable Treefolk",
+  "manaCost": "{2}{G}{U}",
+  "type": "Snow Creature — Treefolk",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Trample\nAbominable Treefolk's power and toughness are each equal to the number of snow permanents you control.\nWhen this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Trample"
+  ]
+}

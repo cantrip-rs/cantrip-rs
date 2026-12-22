@@ -1,0 +1,58 @@
+# Glittering Frost: "Enchanted land is snow." Turn 3: Bot1 casts it ({2}{G}: Forest for G, Mox Pearl and Mox Ruby for the two) on its
+# own Forest, a nonsnow basic land. Turn 5: the enchanted Forest is a snow permanent (CR 205.4g, layer 4 of CR 613.1d), so
+# Arcum's Weathervane's "Target snow land is no longer snow" may target it, paid with the Mountain and Mox Pearl ({2}). A
+# Mountain that is not enchanted is nonsnow, so it is not a legal target (the decoy). Resolved, the Forest is basic and
+# nonsnow; the Aura stays on it.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Arcum's Weathervane
+Glittering Frost
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcum's Weathervane.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glittering Frost.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glittering Frost.AttachedTo = Forest
+? Bot1.Battlefield.Forest.Supertypes = Basic; Snow
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Arcum's Weathervane.Activate(Bot1.Battlefield.Mountain; Ability: no longer snow)
+Bot1.Battlefield.Arcum's Weathervane.Activate(Bot1.Battlefield.Forest; Ability: no longer snow)
+? Bot1.Battlefield.Arcum's Weathervane.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Supertypes = Basic
+? Bot1.Battlefield.Glittering Frost.AttachedTo = Forest
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Forest.Supertypes = Basic
+Bot1.Battlefield.Count = 7

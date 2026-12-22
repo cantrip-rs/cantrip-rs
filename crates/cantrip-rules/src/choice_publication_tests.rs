@@ -335,7 +335,7 @@ fn a_you_may_and_a_payment_are_published_as_answered() {
     g.answer(first.id, YOU, Answer::No).expect("a legal answer");
     let second = next(&mut g);
     assert_eq!(second.player, THEM);
-    assert_eq!(chose(&g), vec![(YOU, source, ChoiceMade::May(false), ChosenTo::Choose)]);
+    assert_eq!(chose(&g), vec![(YOU, source, ChoiceMade::May(false, Target::None), ChosenTo::Choose)]);
     g.answer(second.id, THEM, Answer::No).expect("a legal answer");
 
     let Position { mut g, source, .. } = position();
@@ -348,10 +348,9 @@ fn a_you_may_and_a_payment_are_published_as_answered() {
 }
 
 /// What the rules keep hidden is not published, though asked as a spell or ability resolves: where looked-at cards go (an
-/// arrangement of a library's top), a creature type (one may be chosen in secret), and the answer to a "you may" about a card
-/// in a hidden zone. Each is answered, the ability resolves, and the history holds no choice.
+/// arrangement of a library's top), and the answer to a "you may" about a card in a hidden zone. Each is answered, the ability resolves, and the history holds no choice.
 #[test]
-fn a_hidden_arrangement_a_creature_type_and_a_you_may_about_a_hidden_card_are_not_published() {
+fn a_hidden_arrangement_and_a_you_may_about_a_hidden_card_are_not_published() {
     let Position { mut g, source, .. } = position();
     let r = activate_and_resolve(&mut g, source, ARRANGE);
     let RequestKind::DistributeCards { cards, .. } = &r.kind else { panic!("{:?}", r.kind) };
@@ -362,18 +361,22 @@ fn a_hidden_arrangement_a_creature_type_and_a_you_may_about_a_hidden_card_are_no
     assert!(chose(&g).is_empty(), "where looked-at cards go is not published");
 
     let Position { mut g, source, .. } = position();
-    let r = activate_and_resolve(&mut g, source, CREATURE_TYPE);
-    assert!(matches!(r.kind, RequestKind::ChooseSubtype { .. }));
-    g.answer(r.id, YOU, Answer::Subtype(Subtype::Goblin)).expect("a legal answer");
-    g.run();
-    assert!(chose(&g).is_empty(), "a creature type chosen is not published");
-
-    let Position { mut g, source, .. } = position();
     let r = activate_and_resolve(&mut g, source, MAY_ABOUT_A_HAND_CARD);
     assert!(matches!(r.kind, RequestKind::May { purpose: Purpose::AskMove(..), .. }));
     g.answer(r.id, YOU, Answer::No).expect("a legal answer");
     g.run();
     assert!(chose(&g).is_empty(), "a \"you may\" about a card in a hand is not published");
+}
+
+/// A creature type chosen among the turns is published as anything else chosen there is (CR 101.4b).
+#[test]
+fn a_creature_type_chosen_in_turn_is_published() {
+    let Position { mut g, source, .. } = position();
+    let r = activate_and_resolve(&mut g, source, CREATURE_TYPE);
+    assert!(matches!(r.kind, RequestKind::ChooseSubtype { .. }));
+    g.answer(r.id, YOU, Answer::Subtype(Subtype::Goblin)).expect("a legal answer");
+    g.run();
+    assert!(matches!(chose(&g)[..], [(YOU, _, ChoiceMade::Subtype(Subtype::Goblin), _)]), "{:?}", chose(&g));
 }
 
 /// One player's own choice as their ability resolves is announced by nothing but what it does: no choice is published.

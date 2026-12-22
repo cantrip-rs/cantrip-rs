@@ -14,8 +14,8 @@ fn you_cast_them_and_three_dragon_or_lesson_cards_in_your_graveyard(q: &dyn Quer
     }
     let words = q.words(asker.source);
     let (dragon, lesson) = (words.subtype(Subtype::Dragon), words.subtype(Subtype::Lesson));
-    let graveyard = q.state().zone(Zone::graveyard(asker.controller));
-    graveyard.iter().filter(|&&card| q.chars(card).has_subtype(dragon) || q.chars(card).has_subtype(lesson)).count() >= 3
+    let graveyard = q.state().graveyard_cards(asker.controller);
+    graveyard.filter(|&card| q.chars(card).has_subtype(dragon) || q.chars(card).has_subtype(lesson)).count() >= 3
 }
 
 /// "Create a token that's a copy of Ran and Shaw, except it's not legendary." (CR 707.2, 707.9b, 111.1): a copy of the copiable values

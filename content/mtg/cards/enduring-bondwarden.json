@@ -1,0 +1,8 @@
+{
+  "name": "Enduring Bondwarden",
+  "manaCost": "{W}",
+  "type": "Creature — Human Scout",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nWhen this creature dies, put its counters on target creature you control."
+}

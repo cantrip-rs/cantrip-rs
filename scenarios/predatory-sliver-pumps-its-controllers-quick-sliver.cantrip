@@ -1,0 +1,46 @@
+# Predatory Sliver: "Sliver creatures you control get +1/+1." Bot1's Quick Sliver, drawn on turn 3 and cast then, is 1/1 + 1/+1 = 2/2;
+# Predatory Sliver itself is 2/2 (CR 613.4c).
+
+[Bot1 Deck]
+Predatory Sliver
+Mox Emerald
+Mox Pearl
+Mountain
+Mountain
+Mountain
+Mountain
+Quick Sliver
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Predatory Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Predatory Sliver.Power = 2
+Bot1.Battlefield.Quick Sliver.Power = 2
+Bot1.Battlefield.Quick Sliver.Toughness = 2

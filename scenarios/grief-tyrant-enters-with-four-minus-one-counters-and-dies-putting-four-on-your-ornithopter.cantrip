@@ -1,0 +1,54 @@
+# Grief Tyrant enters with four -1/-1 counters (8/8 becomes 4/4), and Bot2's Flame Slash kills it on turn 4. Its death trigger puts
+# one -1/-1 counter for each of those four on the creature it has to target, Bot1's Ornithopter (the only creature), which dies.
+# Bot1 pays for the Tyrant on turn 3 with Mox Pearl, two Swamps and Black Lotus (six mana).
+
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Swamp
+Black Lotus
+Grief Tyrant
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grief Tyrant.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grief Tyrant.Counters.MinusOneMinusOne = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Grief Tyrant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 3

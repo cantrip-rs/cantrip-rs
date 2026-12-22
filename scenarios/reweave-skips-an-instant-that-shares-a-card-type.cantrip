@@ -1,0 +1,43 @@
+# Reweave on Bot1's own Bitterblossom, a kindred enchantment. Nameless Inversion, on top of the library, is a kindred
+# instant: it shares a card type (CR 308.1) but is no permanent card, so Bot1 goes on revealing and puts the second
+# Bitterblossom onto the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Bitterblossom
+Reweave
+Island
+Island
+Nameless Inversion
+Island
+Bitterblossom
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Reweave.Cast(Bot1.Battlefield.Bitterblossom)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Bitterblossom; Faerie Rogue Token; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Reweave; Bitterblossom; Black Lotus
+Bot1.Library.Count = 12

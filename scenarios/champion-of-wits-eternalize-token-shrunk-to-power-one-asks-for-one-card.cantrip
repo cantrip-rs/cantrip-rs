@@ -1,0 +1,69 @@
+# Champion of Wits's eternalize {5}{U}{U} (CR 702.129a): the token enters as a 4/4 and its enters trigger reads its power as it is when the
+# ability resolves (CR 608.2h). On turn 3 Bot2 answers the token's trigger with Last Gasp (-3/-3, CR 613.4c), so the token is a 1/1 and the
+# trigger asks for one card, not four. Bot1 declines: the token stays, nothing is drawn, and the hand stays empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Pearl
+Faithless Looting
+Champion of Wits
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Mana Crypt
+Last Gasp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Champion of Wits; Island)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mana Crypt.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Champion of Wits.Activate(Ability: Eternalize)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Champion of Wits)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Exile = Champion of Wits
+Bot1.Battlefield.Champion of Wits.Power = 1
+Bot1.Battlefield.Champion of Wits.Toughness = 1
+Bot2.Life = 20
+Bot1.Hand.Count = 0

@@ -1,0 +1,50 @@
+# Tundra Fumarole (CR 106.3, 601.2h, 107.4h, 106.4, 514.2): on turn 5 its {1}{R}{R} is paid by two Snow-Covered Mountains (their
+# {R} is snow mana) and a plain Mountain for the {1}, so two {S} were spent and {C}{C} is added. Memnite (Bot2's, 1/1) takes 4
+# and dies. The colorless mana stays in the pool through the steps and phases of combat (CR 514.2 keeps it only until the turn
+# ends), so it is still there in the second main phase, and it is gone on Bot2's turn. The pool is read after each pass; nothing
+# else is spent.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Mountain
+Mountain
+Tundra Fumarole
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Battlefield.Snow-Covered Mountain#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tundra Fumarole.Cast(Target: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+? Bot1.Mana = {C}{C} lasting {C}{C}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Mana = {C}{C} lasting {C}{C}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20

@@ -1,0 +1,61 @@
+# Dangerous: "All creatures able to block target creature this turn do so." It resolves on Bot1's Grizzly Bears while Bot2 has no creature;
+# Bot2 then flashes in Ambush Viper. The effect changes no characteristics, so it takes in a creature that enters afterwards (CR 611.2c):
+# declaring no block is refused (CR 509.1c), and the Viper blocks. The Bears and the Viper trade, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Armed // Dangerous
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Ambush Viper
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armed // Dangerous.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Dangerous)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Ambush Viper > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ambush Viper
+Bot1.Graveyard = Grizzly Bears; Armed // Dangerous

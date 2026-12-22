@@ -1,0 +1,79 @@
+# Sedge Sliver gives each Sliver creature "This creature gets +1/+1 as long as you control a Swamp" as that Sliver's own ability
+# (CR 613.1f), so "you" is its controller. Bot1's Swamp counts for Sedge and not for Ornithopter, which is no Sliver. Plated
+# Sliver, which arrives later under Bot2, counts Bot2's Swamp. Frozen in Ice then takes Plated's abilities, the bonus and the
+# regeneration among them, though Plated is still a Sliver and Bot2 still has the Swamp. Magical Hack makes Sedge's Swamp an
+# Island (CR 612.2): Bot1 has none, and Sedge is 2/2.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Sapphire
+Sedge Sliver
+Ornithopter
+Magical Hack
+Swamp x18
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Mox Pearl
+Plated Sliver
+Frozen in Ice
+Swamp x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sedge Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sedge Sliver.Power = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plated Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Plated Sliver.Power = 1
+Bot2.Hand.Swamp.Play
+? Bot2.Battlefield.Plated Sliver.Power = 2
+? Bot2.Battlefield.Plated Sliver.Toughness = 3
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Frozen in Ice.Cast(Bot2.Battlefield.Plated Sliver)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Plated Sliver.Subtypes = Sliver
+? Bot2.Battlefield.Plated Sliver.Power = 1
+? Bot2.Battlefield.Plated Sliver.Toughness = 1
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Battlefield.Plated Sliver.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Sedge Sliver.Power = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Sedge Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sedge Sliver.Power = 2
+Bot1.Battlefield.Sedge Sliver.Toughness = 2

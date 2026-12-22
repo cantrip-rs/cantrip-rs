@@ -1,0 +1,67 @@
+# Queen of Ice (CR 510.2, 603.2, 701.26b, 502.3): the Queen deals combat damage to a blocking Wall of Wood, so its trigger taps the
+# Wall. The Wall doesn't untap during its controller's next untap step (Bot2's turn 8), so it is still tapped then and untaps on
+# turn 10.
+
+[Bot1 Deck]
+Island x3
+Queen of Ice
+Island x10
+
+[Bot2 Deck]
+Forest x2
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Queen of Ice.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Queen of Ice > Bot2)
+Bot2.Block(Wall of Wood > Queen of Ice)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Battlefield.Wall of Wood.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Wall of Wood.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Wall of Wood.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Wood.Power = 0
+Bot2.Battlefield.Wall of Wood.Toughness = 3
+Bot1.Battlefield.Queen of Ice.Power = 2

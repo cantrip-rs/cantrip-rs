@@ -1,0 +1,38 @@
+# Vodalian Wave-Knight: "put a +1/+1 counter on each other Merfolk and/or Knight you control." Bot1's draw for turn 3 puts one
+# on its other Merfolk and none on Bot2's Merfolk, on Bot1's Memnite or on the Wave-Knight (CR 109.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Vodalian Wave-Knight
+Merfolk of the Pearl Trident
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vodalian Wave-Knight.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Merfolk of the Pearl Trident.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Merfolk of the Pearl Trident.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vodalian Wave-Knight.Counters.PlusOnePlusOne = (absent)

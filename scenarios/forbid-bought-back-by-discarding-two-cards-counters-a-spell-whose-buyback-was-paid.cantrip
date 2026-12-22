@@ -1,0 +1,63 @@
+# Forbid's buyback is "Discard two cards" (CR 702.27a, 118.8): Bot2 chooses Lightning Bolt and Shock, the third card stays, and Forbid
+# returns to hand as it resolves. It counters Lab Rats, whose own buyback was paid: a countered spell doesn't resolve, so the card
+# goes to its owner's graveyard and not to hand (CR 701.6a). A permanent is no legal target.
+
+[Bot1 Deck]
+Lab Rats
+Swamp
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Forbid
+Island
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Shock
+Ornithopter
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lab Rats.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Hand.Forbid.Cast(Bot1.Battlefield.Swamp)
+Bot2.Hand.Forbid.Cast(Stack.Lab Rats)
+Bot2.Modes(Buyback—Discard two cards)
+Bot2.Choose(Lightning Bolt; Shock)
+? Bot2.Graveyard.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand = Forbid; Island; Ornithopter
+Bot2.Graveyard.Count = 2
+Bot2.Graveyard.Lightning Bolt.Colors = Red
+Bot2.Graveyard.Shock.Colors = Red
+Bot1.Graveyard = Lab Rats
+Bot1.Hand = Ornithopter; Ornithopter
+Bot1.Battlefield.Rat Token = (absent)

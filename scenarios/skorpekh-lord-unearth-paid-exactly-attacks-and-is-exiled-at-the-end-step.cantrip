@@ -1,0 +1,60 @@
+# Skorpekh Lord: Faithless Looting on turn 1 discards the Lord (and an Island). Unearth {2}{B} (CR 702.84a) is one short with
+# the {B}{R} of two Moxen on turn 3, and paid exactly on turn 5 by Mox Jet, Mox Ruby and an Island. The returned Lord has haste, its menace does not matter with no blockers, it deals 3 to Bot2 (17),
+# and it is exiled at the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Skorpekh Lord
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Skorpekh Lord; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {B}{R}
+! Bot1.Graveyard.Skorpekh Lord.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{B}{R}
+Bot1.Graveyard.Skorpekh Lord.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Skorpekh Lord > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Exile = Skorpekh Lord
+Bot1.Graveyard = Faithless Looting; Island

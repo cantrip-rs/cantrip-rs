@@ -1,0 +1,35 @@
+# Singe-Mind Ogre: "target player" may be its controller (CR 115.1). Bot1 targets itself with Hill Giant as the one card in
+# its hand, reveals it and goes from 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Singe-Mind Ogre
+Hill Giant
+Memnite x3
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Singe-Mind Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Hill Giant
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20
+Bot1.Hand = Hill Giant

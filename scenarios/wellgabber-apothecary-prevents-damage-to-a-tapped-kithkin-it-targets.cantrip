@@ -1,0 +1,87 @@
+# Wellgabber Apothecary: "{1}{W}: Prevent all damage that would be dealt to target tapped Merfolk or Kithkin creature this turn." Bot1 casts
+# Wellgabber on turn 1 with five Moxes. On turn 3 it casts Goldmeadow Nomad (a Kithkin, not a Merfolk) with Mox Pearl. On turn 5 Goldmeadow
+# attacks, so it is tapped during Bot1's combat. Before the attack Goldmeadow is untapped, so the activation is refused. After the attack Bot1
+# pays {1}{W} and targets the tapped Kithkin. The prevention resolves first, so Bot2's Lightning Bolt (3 damage) is prevented and the 1/2
+# Goldmeadow Nomad survives.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Wellgabber Apothecary
+Goldmeadow Nomad
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wellgabber Apothecary.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Goldmeadow Nomad.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Wellgabber Apothecary.Activate(Goldmeadow Nomad)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Goldmeadow Nomad > Bot2)
+Bot1.Battlefield.Wellgabber Apothecary.Activate(Goldmeadow Nomad)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Goldmeadow Nomad)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Goldmeadow Nomad.Tapped = true
+Bot1.Battlefield.Count = 7
+Bot2.Graveyard = Lightning Bolt; Island

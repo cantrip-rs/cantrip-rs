@@ -1,0 +1,46 @@
+# Bot1 declines the counter on turn 3 and takes the one on turn 5, then sacrifices Midsummer Revel in Bot2's upkeep:
+# one Beast, for the one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Midsummer Revel
+Forest
+Forest x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Midsummer Revel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Midsummer Revel.Counters.Verse = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Midsummer Revel.Counters.Verse = 1
+[T6 Bot2.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Midsummer Revel.Activate
+? Turn = 6
+? Step = Upkeep
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Beast Token; Forest; Mox Emerald

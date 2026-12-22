@@ -1,0 +1,50 @@
+# Spined Sliver's trigger is for "a Sliver", under either controller (CR 603.2): Bot2's Frenzy Sliver (1/1) attacks Bot1 on
+# turn 4 and Bot1's Ornithopter blocks it, so Spined Sliver (Bot1's) gives Frenzy Sliver +1/+1 for one blocker: Frenzy
+# Sliver is 2/2. Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Spined Sliver
+Ornithopter
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Swamp
+Frenzy Sliver
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spined Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Frenzy Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Frenzy Sliver > Bot1)
+Bot1.Block(Ornithopter > Frenzy Sliver)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Frenzy Sliver.Power = 2
+? Bot2.Battlefield.Frenzy Sliver.Toughness = 2
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Frenzy Sliver.Power = 2
+Bot2.Battlefield.Frenzy Sliver.Toughness = 2
