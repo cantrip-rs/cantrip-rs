@@ -1,0 +1,80 @@
+# Backup 1 (CR 702.165a) on another creature: Archpriest of Shadows puts its counter on Memnite (2/2), which gains deathtouch and
+# "Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the
+# battlefield" until end of turn. On turn 2 Bot2 Bolts Mother of Runes, Savannah Lions and its own Ornithopter, and Bot1's Black Lotus
+# is sacrificed on turn 5. Memnite attacks unblocked for two (18). The trigger may target Mother or the Lions, but not the Lotus, no
+# creature card, nor the Ornithopter in Bot2's graveyard. Mother returns. On turn 7 both granted abilities are gone (CR 514.2):
+# Memnite hits for two again and the Lions stay where they are.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mother of Runes
+Savannah Lions
+Black Lotus
+Memnite
+Archpriest of Shadows
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Ornithopter
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Mother of Runes)
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Archpriest of Shadows.Cast
+Bot1.Target(Memnite)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Bot1.Graveyard.Mother of Runes)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Graveyard = Black Lotus; Savannah Lions
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Mother of Runes.Power = 1
+Bot1.Graveyard = Black Lotus; Savannah Lions
+Bot1.Battlefield.Archpriest of Shadows.Keywords = Deathtouch
