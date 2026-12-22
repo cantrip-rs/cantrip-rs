@@ -1,0 +1,46 @@
+# Glimpse of Tomorrow (CR 303.4f): Rancor was on a Goblin token. The tokens cease to exist, no creature is revealed, and
+# Rancor can enchant nothing as the Auras enter, so it stays in the library and is put on the bottom.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Glimpse of Tomorrow
+Mox Emerald
+Rancor
+Dragon Fodder
+Mountain
+Mountain
+Mountain
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glimpse of Tomorrow.Suspend
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Ruby
+Bot1.Library = Rancor
