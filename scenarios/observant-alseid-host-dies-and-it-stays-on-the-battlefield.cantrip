@@ -1,0 +1,52 @@
+# Observant Alseid bestowed on Llanowar Elves (CR 702.103); then Bot2's Lightning Bolt kills the Elves. The host is gone, so the Aura is not put in the graveyard (CR 702.103f):
+# it stays on the battlefield as an enchantment creature, unattached, 2/2 with no bonus. Graveyard: the Elves and Black Lotus.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Plains
+Swamp
+Observant Alseid
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Observant Alseid.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Observant Alseid.Types = Enchantment; Creature
+Bot1.Battlefield.Observant Alseid.Power = 2
+Bot1.Battlefield.Observant Alseid.Toughness = 2
+Bot1.Battlefield.Observant Alseid.AttachedTo = (absent)
+Bot1.Graveyard.Count = 2
+
