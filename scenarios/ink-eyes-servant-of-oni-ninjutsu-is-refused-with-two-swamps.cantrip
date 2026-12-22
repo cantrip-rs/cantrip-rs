@@ -1,0 +1,35 @@
+# Ink-Eyes' ninjutsu {3}{B}{B} (CR 702.49a) is not payable on turn 3 with two Swamps: Bot1's Memnite is unblocked, but five mana is
+# needed and only two lands are on the battlefield, so Ink-Eyes stays in hand and the Memnite's 1 damage takes Bot2 to 19.
+
+[Bot1 Deck]
+Memnite
+Ink-Eyes, Servant of Oni
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Ink-Eyes, Servant of Oni.Activate(Ability: Ninjutsu; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand = Ink-Eyes, Servant of Oni; Swamp; Swamp; Swamp; Swamp
+Bot1.Battlefield = Swamp; Swamp; Memnite

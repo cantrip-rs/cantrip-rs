@@ -1,0 +1,8 @@
+{
+  "name": "Ink-Eyes, Servant of Oni",
+  "manaCost": "{4}{B}{B}",
+  "type": "Legendary Creature — Rat Ninja",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Ninjutsu {3}{B}{B} ({3}{B}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever Ink-Eyes deals combat damage to a player, you may put target creature card from that player's graveyard onto the battlefield under your control.\n{1}{B}: Regenerate Ink-Eyes."
+}

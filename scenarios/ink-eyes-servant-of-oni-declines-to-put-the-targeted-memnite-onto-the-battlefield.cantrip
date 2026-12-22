@@ -1,0 +1,66 @@
+# Ink-Eyes' trigger targets a creature card in the damaged player's graveyard and asks "you may" only as it resolves (CR 603.3d, 608.2d).
+# Bot2's Memnite, killed by Shock on turn 5, is the target, not the Island discarded on turn 4; Bot1 declines, so it stays in Bot2's graveyard after the 5 combat damage.
+
+[Bot1 Deck]
+Memnite
+Ink-Eyes, Servant of Oni
+Mox Jet
+Mox Pearl
+Mox Ruby
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ink-Eyes, Servant of Oni.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Memnite; Island
+Bot1.Hand = Memnite
+Bot1.Battlefield = Swamp; Swamp; Swamp; Mox Jet; Mox Pearl; Mox Ruby; Ink-Eyes, Servant of Oni
