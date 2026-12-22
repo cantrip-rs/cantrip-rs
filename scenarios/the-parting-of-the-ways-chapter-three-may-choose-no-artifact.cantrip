@@ -1,0 +1,49 @@
+# The Parting of the Ways, chapter III: "up to one" artifact, so with Bot2's Mox Pearl there Bot1 may choose none, and it
+# stays. Bot1's own Mox can't be chosen, nor can Bot2's Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+The Parting of the Ways
+Mountain x15
+
+[Bot2 Deck]
+Mox Pearl
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Parting of the Ways.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield = Mountain; Mox Pearl
+Bot1.Graveyard = The Parting of the Ways; Black Lotus
