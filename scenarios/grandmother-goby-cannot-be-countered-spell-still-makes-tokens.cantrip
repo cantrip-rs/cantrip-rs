@@ -1,0 +1,51 @@
+# Grandmother Goby: a spell that "can't be countered" (CR 101.2, 701.6) is not countered by the trigger, but the trigger still makes
+# the tokens for the mana spent (CR 603.2). Turn 3 Bot1 pays {R} with its Mountain for Rending Volley aimed at Bot2's Mindspring Merfolk
+# (a blue creature): the Volley resolves and kills the Merfolk, and one 1/1 Merfolk token appears under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Grandmother Goby
+Island
+Island
+Rending Volley
+Mountain
+Opt
+Island x3
+Plains x14
+
+[Bot2 Deck]
+Mindspring Merfolk
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grandmother Goby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rending Volley.Cast(Bot2.Battlefield.Mindspring Merfolk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Mindspring Merfolk = (absent)
+Bot1.Battlefield.Merfolk Token.Power = 1
+Bot1.Battlefield.Grandmother Goby.Power = 2
