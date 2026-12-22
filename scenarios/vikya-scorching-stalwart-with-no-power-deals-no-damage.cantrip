@@ -1,0 +1,49 @@
+# With Weakness (-2/-1) Vikya's power is 0, so its ability, which may still be activated, deals no damage at all (CR 120.8): Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mountain
+Sol Ring
+Vikya, Scorching Stalwart
+Swamp
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Weakness
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vikya, Scorching Stalwart.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Weakness.Cast(Vikya, Scorching Stalwart)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Vikya, Scorching Stalwart.Power = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Vikya, Scorching Stalwart)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Vikya, Scorching Stalwart.Activate(Bot2)
+Bot1.Choose(Swamp)
+? Bot1.Battlefield.Vikya, Scorching Stalwart.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Swamp; Black Lotus

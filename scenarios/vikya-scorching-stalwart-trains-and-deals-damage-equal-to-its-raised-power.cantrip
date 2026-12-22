@@ -1,0 +1,52 @@
+# Training (CR 702.149a): attacking with Hill Giant, whose power 3 is greater than its 2, Vikya gets a +1/+1 counter. Its ability then
+# deals 3, its power as the ability resolves (CR 608.2h), to Bot2: 3 + 3 in combat and 3 more. A player has no excess, so no card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Sol Ring
+Vikya, Scorching Stalwart
+Hill Giant
+Mountain
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Vikya, Scorching Stalwart.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Vikya, Scorching Stalwart; Hill Giant)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Vikya, Scorching Stalwart.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Vikya, Scorching Stalwart)
+[T5 Bot1.Main2]
+? Bot2.Life = 11
+? Bot1.Battlefield.Vikya, Scorching Stalwart.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Vikya, Scorching Stalwart.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot1.Hand.Count = 0
