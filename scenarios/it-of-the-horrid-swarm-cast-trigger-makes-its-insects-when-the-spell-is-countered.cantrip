@@ -1,0 +1,67 @@
+# It of the Horrid Swarm emerged on turn 9 (the same five-mana emerge as the other scenario, the Bears sacrificed). Its cast
+# trigger is on the stack above it when Bot2 answers with Counterspell aimed at the spell: the Counterspell resolves first and
+# counters It, and then the trigger still resolves, so the two Insect tokens come anyway. Bot2 plays an Island on each of its
+# turns, so by turn 9 it has four Islands for {U}{U}.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+It of the Horrid Swarm
+Forest x13
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.It of the Horrid Swarm.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.It of the Horrid Swarm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = It of the Horrid Swarm; Grizzly Bears
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Forest; Insect Token; Insect Token
+Bot2.Graveyard = Counterspell
+Bot1.Mana =
+Stack.Count = 0
