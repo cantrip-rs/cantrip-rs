@@ -1,0 +1,42 @@
+# Frenetic Efreet: its ability is activated twice. The first flip is won and it phases out; the second is lost, and a phased-out
+# creature can't be sacrificed (CR 702.26b). It phases in in Bot1's next untap step, before the upkeep (CR 502.1).
+
+[Bot1 Deck]
+Frenetic Efreet
+Mox Sapphire
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Frenetic Efreet.Cast
+Bot1.Battlefield.Frenetic Efreet.Activate
+Bot1.Battlefield.Frenetic Efreet.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Frenetic Efreet
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.PhasedOut = Frenetic Efreet
+[T2 Bot2.End]
+? Bot1.PhasedOut = Frenetic Efreet
+? Bot1.Battlefield = Mountain; Mox Ruby; Mox Sapphire
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield = Frenetic Efreet; Mountain; Mox Ruby; Mox Sapphire
+
+[Expect]
+Bot1.Graveyard =
