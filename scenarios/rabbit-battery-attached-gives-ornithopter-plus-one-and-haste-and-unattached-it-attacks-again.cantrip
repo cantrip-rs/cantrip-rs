@@ -1,0 +1,62 @@
+# Rabbit Battery: a 1/1 creature with haste (its own keyword) that reconfigures for {R}. On turn one it is cast with Mox Ruby and
+# attacks as a creature on turn three. Reconfigure is sorcery speed: refused in the same main phase onto itself (another creature
+# only), and refused in the declare attackers step with R untapped. Attached in the second main phase it stops being a creature
+# (Types = Artifact) and gives the Ornithopter +1/+1 and haste ("equipped creature" line). On turn five it unattaches (R again) and
+# attacks as a 1/1 creature once more (the "this creature" haste is the printed keyword). Bot2 takes 1 on turn three and 1 on turn five.
+
+[Bot1 Deck]
+Mox Ruby
+Rabbit Battery
+Ornithopter
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rabbit Battery.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Rabbit Battery.Types = Artifact; Creature
+? Bot1.Battlefield.Rabbit Battery.Keywords = Haste
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Rabbit Battery.Activate(Rabbit Battery; Ability: Attach)
+Bot1.Pass
+Bot1.Attack(Rabbit Battery > Bot2)
+! Bot1.Battlefield.Rabbit Battery.Activate(Bot1.Battlefield.Ornithopter; Ability: Attach)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Rabbit Battery.Activate(Bot1.Battlefield.Ornithopter; Ability: Attach)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Rabbit Battery.Types = Artifact
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Rabbit Battery.Activate(Ability: Unattach)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rabbit Battery.Types = Artifact; Creature
+Bot1.Pass
+Bot1.Attack(Rabbit Battery > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Rabbit Battery.Power = 1
+Bot1.Battlefield.Rabbit Battery.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
