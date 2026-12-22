@@ -1,0 +1,36 @@
+# Coiling Stalker's ninjutsu {1}{G}: on turn 3 Bot1's Memnite is unblocked, but Bot1 has one Forest and no second land (it does not play
+# one), so ninjutsu is one mana short and is not offered. The Memnite deals 1 to Bot2 (20 to 19), the Stalker stays in hand, and no
+# counter is put anywhere.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Coiling Stalker
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+[T3 Bot1.Blockers]
+! Bot1.Hand.Coiling Stalker.Activate(Ability: Ninjutsu; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand = Coiling Stalker; Forest; Forest; Forest; Forest
+Bot1.Battlefield = Forest; Memnite; Memnite

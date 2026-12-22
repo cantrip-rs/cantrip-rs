@@ -1,0 +1,45 @@
+# Coiling Stalker's ninjutsu {1}{G} (CR 702.49a): on turn 3 Bot1's first Memnite is unblocked, and two Forests pay {1}{G} exactly, returning
+# it to hand. The Stalker enters tapped and attacking and deals 2 combat damage to Bot2 (20 to 18). Bot1 also controls a second Memnite
+# with no +1/+1 counter, so the trigger has two legal targets: Bot1 puts the counter on the Stalker itself, making it 3/2.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Coiling Stalker
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Coiling Stalker.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Coiling Stalker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand = Forest; Forest; Forest; Memnite
+Bot1.Battlefield = Forest; Forest; Memnite; Coiling Stalker
+Bot1.Battlefield.Coiling Stalker.Power = 3

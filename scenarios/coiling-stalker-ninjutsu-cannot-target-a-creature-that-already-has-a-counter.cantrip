@@ -1,0 +1,74 @@
+# Coiling Stalker's ninjutsu {1}{G} (CR 702.49a), twice. Turn 3: Bot1's first Memnite is unblocked, two Forests pay {1}{G}, the Memnite
+# returns to hand, and the Stalker enters tapped and attacking (Bot2 takes 2: 20 to 18). Its trigger ("a creature you control without a
+# +1/+1 counter") refuses Bot2's Memnite, and Bot1 puts the counter on the Stalker itself (3/2). Turn 5: Bot1's first Memnite (recast
+# on turn 3, so the trigger keeps a legal target besides the Stalker) is unblocked, and the second Stalker's ninjutsu returns it. Its
+# trigger refuses the first Stalker, which already has the counter, and the counter goes on the second Stalker (3/2). Bot2 takes 2 more (18 to 16); the first Stalker keeps exactly one counter.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Coiling Stalker
+Coiling Stalker
+Forest x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Coiling Stalker#1.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Coiling Stalker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Coiling Stalker.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Target(Bot1.Battlefield.Coiling Stalker#1)
+Bot1.Target(Bot1.Battlefield.Coiling Stalker#2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Coiling Stalker#1.Power = 3
+Bot1.Battlefield.Coiling Stalker#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Coiling Stalker#2.Power = 3
+Bot1.Battlefield.Coiling Stalker#2.Counters.PlusOnePlusOne = 1
