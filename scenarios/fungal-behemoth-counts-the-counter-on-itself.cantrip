@@ -1,0 +1,61 @@
+# Fungal Behemoth: the first one's time counter puts a +1/+1 counter on Ornithopter, so it is 1/1 when it is cast. A second
+# one, suspended on turn 3, puts a counter on the first on turn 5: two counters, one of them its own, make it 2/2 (CR 613.4a),
+# and its own adds +1/+1 on top (CR 613.4c), 3/3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Fungal Behemoth
+Ornithopter
+Fungal Behemoth
+Forest x15
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fungal Behemoth.Suspend(X: 1)
+Bot1.Choose(Confirm X)
+[T3 Bot1.Upkeep]
+Bot1.Triggers(you may cast; Whenever a time counter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Fungal Behemoth.Power = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fungal Behemoth.Suspend(X: 1)
+Bot1.Choose(Confirm X)
+[T5 Bot1.Upkeep]
+Bot1.Triggers(you may cast; Whenever a time counter)
+Bot1.Target(Bot1.Battlefield.Fungal Behemoth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Fungal Behemoth.Power = 3
+Bot1.Battlefield.Fungal Behemoth.Toughness = 3
+Bot1.Battlefield.Fungal Behemoth.Counters.PlusOnePlusOne = 1
