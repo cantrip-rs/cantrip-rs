@@ -1,0 +1,42 @@
+# Merry's trigger is for artifacts "you control" (CR 603.6a): on turn 2 Bot2 casts Mox Ruby, an artifact entering under
+# Bot2's control, and Bot1 gets no Soldier token. Merry was cast on turn 1 for {1}{G}{W} from Mox Emerald, Mox Pearl and Mox
+# Jet; Bot1 has four permanents.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Merry, Warden of Isengard
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Merry, Warden of Isengard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield = Mox Ruby
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Soldier Token = (absent)

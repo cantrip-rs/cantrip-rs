@@ -1,0 +1,52 @@
+# Merry's "Whenever one or more artifacts you control enter, create a 1/1 white Soldier creature token with lifelink. This
+# ability triggers only once each turn." (CR 603.2c, 603.6a): on turn 3 Black Lotus enters and Mox Ruby enters after it,
+# both Bot1's artifacts. The first makes one Soldier token with lifelink; the ability doesn't trigger again that turn for
+# the second. Merry was cast on turn 1 for {1}{G}{W} from Mox Emerald, Mox Pearl and Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Merry, Warden of Isengard
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Merry, Warden of Isengard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Jet; Black Lotus; Mox Ruby; Merry, Warden of Isengard; Soldier Token
+Bot1.Battlefield.Soldier Token.Keywords = Lifelink
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield.Soldier Token.Types = Creature
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
