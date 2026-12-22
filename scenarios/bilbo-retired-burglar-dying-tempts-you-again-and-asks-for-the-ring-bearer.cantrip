@@ -1,0 +1,57 @@
+# Bilbo enters on turn 1 and the Ring tempts Bot1 to choose Memnite (RingTempted 1). Turn 3 Lightning Bolt (paid by Mountain) kills Bilbo:
+# leaving the battlefield tempts Bot1 again, and Bot1 must choose a creature - Memnite, the only one left - so RingTempted reads 2.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Bilbo, Retired Burglar
+Memnite
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bilbo, Retired Burglar.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bilbo, Retired Burglar)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 2
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Battlefield.Bilbo, Retired Burglar = (absent)
+Bot1.Emblems = The Ring

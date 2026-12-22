@@ -1,0 +1,8 @@
+{
+  "name": "Bilbo, Retired Burglar",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Halfling Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When Bilbo enters or leaves the battlefield, the Ring tempts you.\nWhenever Bilbo deals combat damage to a player, create a Treasure token."
+}
