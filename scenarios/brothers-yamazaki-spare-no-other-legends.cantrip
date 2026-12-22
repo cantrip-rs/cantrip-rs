@@ -1,0 +1,48 @@
+# Brothers Yamazaki: the legend rule "doesn't apply to them", the two Brothers, and to nothing else (CR 704.5j). Bot1
+# controls two Brothers and casts a second Isamaru, Hound of Konda on turn 5: it keeps one Isamaru, and both Brothers stay.
+# Isamaru, of another name, is a 2/2 without haste.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Brothers Yamazaki
+Brothers Yamazaki
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Brothers Yamazaki.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Brothers Yamazaki.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Brothers Yamazaki#1)
+Bot1.Choose(Isamaru, Hound of Konda#1)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Isamaru, Hound of Konda
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Brothers Yamazaki; Brothers Yamazaki; Isamaru, Hound of Konda

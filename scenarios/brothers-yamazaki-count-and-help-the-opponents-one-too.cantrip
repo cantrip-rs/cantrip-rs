@@ -1,0 +1,56 @@
+# Brothers Yamazaki: "two permanents named Brothers Yamazaki on the battlefield" and "each other creature named Brothers
+# Yamazaki" are anyone's. With one each, Bot1's and Bot2's are both 4/3 with haste. On turn 3 Bot1's second makes three: the
+# legend rule applies to Bot1, who controls two (CR 704.5j), and keeps the new one; Bot2's stays, and with exactly two again
+# both are 4/3.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Brothers Yamazaki
+Brothers Yamazaki
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Brothers Yamazaki
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Brothers Yamazaki.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Brothers Yamazaki.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Brothers Yamazaki.Power = 4
+? Bot2.Battlefield.Brothers Yamazaki.Power = 4
+? Bot2.Battlefield.Brothers Yamazaki.Keywords = Haste
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Brothers Yamazaki.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Brothers Yamazaki#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Brothers Yamazaki
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Brothers Yamazaki.Power = 4
+Bot2.Battlefield.Brothers Yamazaki.Toughness = 3
