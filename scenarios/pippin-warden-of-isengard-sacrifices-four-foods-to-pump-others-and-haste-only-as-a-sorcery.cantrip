@@ -1,0 +1,79 @@
+# Pippin's "{T}, Sacrifice four Foods: Other creatures you control get +3/+3 and gain haste until end of turn. Activate only
+# as a sorcery." (CR 611.2c, CR 602.5d, CR 701.21a): four Foods are made by turn 5 (one by Pippin on turns 3 and 5, two by
+# Bristlebud Farmer on turn 3). On turn 7 the ability is refused in the beginning of combat step (sorcery speed) and then
+# works in the second main phase. Bristlebud Farmer (5/5 trample) becomes 8/8 with haste; Pippin does not pump itself. On
+# turn 9 the bonus has ended (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Pippin, Warden of Isengard
+Bristlebud Farmer
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pippin, Warden of Isengard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Pippin, Warden of Isengard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bristlebud Farmer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Pippin, Warden of Isengard; Island; Island; Bristlebud Farmer; Food Token; Food Token; Food Token
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Pippin, Warden of Isengard.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Pippin, Warden of Isengard; Island; Island; Bristlebud Farmer; Food Token; Food Token; Food Token; Food Token
+[T7 Bot1.BeginCombat]
+! Bot1.Battlefield.Pippin, Warden of Isengard.Activate(Ability: Sacrifice four Foods)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bristlebud Farmer.Power = 5
+[T7 Bot1.Main2]
+Bot1.Battlefield.Pippin, Warden of Isengard.Activate(Ability: Sacrifice four Foods)
+Bot1.Choose(Food Token; Food Token; Food Token; Food Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bristlebud Farmer.Power = 8
+? Bot1.Battlefield.Bristlebud Farmer.Toughness = 8
+? Bot1.Battlefield.Bristlebud Farmer.Keywords = Haste; Trample
+? Bot1.Battlefield.Pippin, Warden of Isengard.Power = 2
+? Bot1.Battlefield.Pippin, Warden of Isengard.Toughness = 2
+? Bot1.Battlefield.Food Token = (absent)
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Battlefield.Bristlebud Farmer.Power = 5
+Bot1.Battlefield.Bristlebud Farmer.Toughness = 5
+Bot1.Battlefield.Bristlebud Farmer.Keywords = Trample
+Bot1.Battlefield.Food Token = (absent)
