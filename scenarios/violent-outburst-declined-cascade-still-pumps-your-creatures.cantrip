@@ -1,0 +1,59 @@
+# Violent Outburst is cast as in its other scenario, but Bot1 declines the cascade: the Island, Enlisted Wurm and Lightning Bolt
+# all go to the bottom of the library, Bot2 takes nothing, and the spell itself still gives Grizzly Bears +1/+0 this turn.
+# On turn 5 Bears is back to 2 power.
+
+[Bot1 Deck]
+Violent Outburst
+Mox Emerald
+Mox Ruby
+Mox Jet
+Grizzly Bears
+Island
+Island
+Island
+Island
+Enlisted Wurm
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Violent Outburst.Cast
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Violent Outburst
+Bot1.Library.Count = 12
+Exile =

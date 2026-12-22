@@ -1,0 +1,61 @@
+# Violent Outburst ({1}{R}{G}) is cast from hand off Mox Ruby (R), Mox Emerald (G) and Mox Jet. Its cascade (CR 702.85a)
+# exiles an Island (a land) and Enlisted Wurm (mana value 6, not less than 3), then Lightning Bolt (mana value 1), which Bot1
+# casts at Bot2's face. Bot1's Grizzly Bears is 2/2 before the spell and 3/2 while it resolves, then 2/2 again on turn 5.
+# Bot2's Ornithopter (0/2) is not a creature Bot1 controls, so it stays 0 power.
+
+[Bot1 Deck]
+Violent Outburst
+Mox Emerald
+Mox Ruby
+Mox Jet
+Grizzly Bears
+Island
+Island
+Island
+Island
+Enlisted Wurm
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Violent Outburst.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Violent Outburst; Lightning Bolt
+Bot1.Library.Count = 11
+Exile =
