@@ -1,0 +1,49 @@
+# Meddle: "if target spell has only one target": Bot2's Run Away Together targets both Memnites, and each could be moved to the Ornithopter
+# beside it, but with two targets neither is changed: the Memnites go back to their owners' hands and the Ornithopters stay.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Meddle
+Memnite
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Memnite
+Ornithopter
+Run Away Together
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Run Away Together.Cast
+Bot2.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meddle.Cast(Stack.Run Away Together)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Sapphire; Ornithopter
+Bot2.Battlefield = Island; Mox Sapphire; Ornithopter
+Bot1.Graveyard = Meddle

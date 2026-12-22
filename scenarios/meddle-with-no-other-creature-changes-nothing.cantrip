@@ -1,0 +1,39 @@
+# Meddle: with no other creature in play the Lightning Bolt keeps its target (CR 115.7a) and Bot1's Memnite dies. With {1}{U} ready and the
+# Lightning Bolt a legal target, Bot1 is refused the Memnite itself, which is a permanent and no spell.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Meddle
+Memnite
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Meddle.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Meddle.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Graveyard = Memnite; Meddle
+Bot1.Life = 20
+Bot2.Life = 20
