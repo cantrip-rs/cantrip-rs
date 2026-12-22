@@ -1,0 +1,33 @@
+# Stromkirk Occultist: "you may play that card" (CR 701.18a) covers a land. On turn 3 its combat damage exiles Bot1's top card, a Forest,
+# and Bot1 plays it from exile as its land for the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Stromkirk Occultist
+Island x4
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stromkirk Occultist.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromkirk Occultist > Bot2)
+[T3 Bot1.Main2]
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Forest; Mox Jet; Mox Pearl; Mox Ruby; Stromkirk Occultist

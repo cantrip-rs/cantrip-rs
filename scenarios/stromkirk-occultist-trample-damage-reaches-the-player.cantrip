@@ -1,0 +1,35 @@
+# Stromkirk Occultist has trample (CR 702.19). A 3/2 attacks, Bot2's 1/1 Memnite blocks: 1 damage is lethal to it and the other 2 trample
+# through to Bot2 (20 to 18). Dealing combat damage to a player also exiles the top card of Bot1's library.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Stromkirk Occultist
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stromkirk Occultist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Stromkirk Occultist)
+Bot2.Block(Memnite > Bot1.Battlefield.Stromkirk Occultist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Count = 0
+Exile.Count = 1
