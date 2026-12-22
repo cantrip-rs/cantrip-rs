@@ -1,0 +1,50 @@
+# Venture Forth costs {3}{G}, paid with four Forests on turn seven. The library holds Island x3 (drawn on turns three, five and
+# seven), then Memnite x2, then Island. Exiling until a land exiles the two Memnites and the Island, which goes onto the
+# battlefield; the Memnites go to the bottom of the library in a random order and are not in exile. Venture Forth then exiles itself
+# with three time counters, so Exile holds only Venture Forth.
+
+[Bot1 Deck]
+Venture Forth
+Forest x6
+Island x3
+Memnite x2
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Venture Forth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Venture Forth.Counters.Time = 3
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Island.Tapped = false

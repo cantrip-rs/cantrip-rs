@@ -1,0 +1,54 @@
+# Venture Forth is suspended for {1}{G} on turn three with two Forests, its three time counters come off at the upkeeps of turns
+# five, seven and nine, and it is cast free at the upkeep of turn nine. By then the library top is Memnite x2 then Island, so the
+# free cast exiles both Memnites and the Island, puts the Island onto the battlefield, and returns the Memnites to the library.
+
+[Bot1 Deck]
+Venture Forth
+Forest x6
+Island x3
+Memnite x2
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Venture Forth.Suspend
+? Bot1.Exile.Venture Forth.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Island.Tapped = false
