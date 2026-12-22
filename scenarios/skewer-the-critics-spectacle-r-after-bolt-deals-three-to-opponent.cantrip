@@ -1,0 +1,43 @@
+# Skewer the Critics (CR 702.137a spectacle {R}): on turn 1 Mox Ruby casts Lightning Bolt at Bot2, so an opponent lost life this turn
+# and spectacle {R} is offered. The Mountain pays exactly one {R} for it, leaving Mox Ruby tapped from the Bolt and the pool empty.
+# The second 3 damage takes Bot2 from 17 to 14.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Skewer the Critics
+Mountain
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Skewer the Critics.Cast(Bot2; Ability: Spectacle)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Skewer the Critics; Lightning Bolt
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
