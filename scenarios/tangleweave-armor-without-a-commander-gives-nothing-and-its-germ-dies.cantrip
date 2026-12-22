@@ -1,0 +1,26 @@
+# Tangleweave Armor in a game without commanders: X is 0, so the 0/0 Germ dies as soon as it is made (CR 704.5f) and the
+# Armor stays, attached to nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Tangleweave Armor
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tangleweave Armor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Tangleweave Armor
+Bot1.Battlefield.Tangleweave Armor.AttachedTo = (absent)

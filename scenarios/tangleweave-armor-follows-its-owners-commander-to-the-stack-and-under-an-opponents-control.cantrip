@@ -1,0 +1,61 @@
+# Tangleweave Armor counts Bot1's commander The Goose Mother ({X}{G}{U}) in whichever zone it is, with the mana value it
+# has there: 2 in the command zone, 4 on the stack cast with X = 2 (CR 202.3e), 2 again on the battlefield. Under Bot2's
+# control for turn 4 (Act of Treason) it is still Bot1's commander, so the Germ stays 2/2.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+The Goose Mother
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Tangleweave Armor
+Black Lotus
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tangleweave Armor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.The Goose Mother.Cast(X: 2)
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 4
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 4
+[T3 Bot1.Main2]
+? Bot1.Battlefield.The Goose Mother.Power = 4
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.The Goose Mother)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.The Goose Mother.Power = 4
+Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+Bot1.Battlefield.Phyrexian Germ Token.Toughness = 2
