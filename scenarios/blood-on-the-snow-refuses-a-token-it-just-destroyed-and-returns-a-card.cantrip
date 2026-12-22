@@ -1,0 +1,35 @@
+# Blood on the Snow returns a creature or planeswalker card: the Goblin tokens its first mode has just destroyed are not cards
+# (CR 108.2b), though they are still in the graveyard until state-based actions, so Memnite is what may be returned.
+[Bot1 Deck]
+Dragon Fodder
+Mox Ruby
+Mox Jet
+Black Lotus
+Black Lotus
+Memnite
+Blood on the Snow
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood on the Snow.Cast
+Bot1.Modes(Destroy all creatures)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Token)
+Bot1.Choose(Memnite)
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Mox Ruby

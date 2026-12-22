@@ -14,7 +14,7 @@ const CREATURE_OR_PLANESWALKER: select::Part = select::part(&(creature_or_planes
 fn return_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let x = g.history().mana_from_spent_to_cast(item.object, SourceKind::Snow);
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard = g.state().graveyard_cards(you).collect();
     let rule = select::Selection::of(select::as_many_as_can(1), &[CREATURE_OR_PLANESWALKER])
         .with(select::mana_value_at_most(x))
         .called("creature or planeswalker");
