@@ -1,0 +1,54 @@
+# Overwhelming Denial's mana cost {2}{U}{U}: on turn 2 Bot2 casts Ornithopter and Bot1 has cast nothing, so surge is refused,
+# Bot2's own spell being no spell of Bot1's (CR 702.117a); three green mana and one blue are refused too, and Ornithopter
+# resolves. On turn 4 two green and two blue pay {2}{U}{U} exactly, and Bot2's Memnite is countered.
+
+[Bot1 Deck]
+Gleemox x4
+Overwhelming Denial
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+! Bot1.Hand.Overwhelming Denial.Cast(Stack.Ornithopter; Ability: Surge)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Overwhelming Denial.Cast(Stack.Ornithopter; Mana: short)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Overwhelming Denial.Cast(Stack.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard = Overwhelming Denial
