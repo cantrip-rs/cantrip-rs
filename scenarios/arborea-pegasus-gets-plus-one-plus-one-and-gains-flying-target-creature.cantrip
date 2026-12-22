@@ -1,0 +1,49 @@
+# Arborea Pegasus {3}{W}: "Flying. When this creature enters, target creature gets +1/+1 and gains flying until end of turn." Black Lotus
+# (white) and a Mox Pearl pay four. Elvish Mystic is the allowed target and is 2/2 with flying until end of turn (CR 611.2a, 702.9); a
+# Mox is refused as a non-creature (CR 115.1). On turn 4 the Mystic is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Arborea Pegasus
+Mox Pearl
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Arborea Pegasus.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Pearl)
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 2
+? Bot2.Battlefield.Elvish Mystic.Toughness = 2
+? Bot2.Battlefield.Elvish Mystic.Keywords = Flying
+? Bot1.Battlefield.Arborea Pegasus.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot2.Battlefield.Elvish Mystic.Toughness = 1
