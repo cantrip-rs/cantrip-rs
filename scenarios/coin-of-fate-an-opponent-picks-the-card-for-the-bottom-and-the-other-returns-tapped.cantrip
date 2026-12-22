@@ -1,0 +1,59 @@
+# Coin of Fate surveils 1 as it enters. For {3}{W} Bot1 exiles two creature cards from its graveyard; Bot2 picks Grizzly
+# Bears, which goes to the bottom of Bot1's library, and Centaur Courser returns tapped. Bot1 becomes the monarch.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Coin of Fate
+Mox Ruby
+Faithless Looting
+Grizzly Bears
+Centaur Courser
+Island
+Plains x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coin of Fate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+? Bot1.Graveyard = Island
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Centaur Courser)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Coin of Fate.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Coin of Fate.Activate
+Bot1.Choose(Exile)
+! Bot1.Choose(Island)
+Bot1.Choose(Grizzly Bears; Centaur Courser)
+? Bot1.Mana =
+? Bot1.Battlefield.Coin of Fate = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+? Bot1.Battlefield.Centaur Courser.Tapped = true
+? Exile.Count = 0
+? Monarch = Bot1
+? Bot1.Graveyard.Grizzly Bears = (absent)
+? Bot1.Library.Top = Plains
+[T5 Bot1.Main2]
