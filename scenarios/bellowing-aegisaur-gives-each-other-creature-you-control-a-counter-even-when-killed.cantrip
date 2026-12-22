@@ -1,0 +1,65 @@
+# Bellowing Aegisaur (3/5) survives Shock, then dies to Lightning Bolt: two damage events, two triggers (CR 603.2c). Each puts one +1/+1
+# counter on each other creature Bot1 controls, the second though the Aegisaur is in the graveyard (CR 113.7a). The Aegisaur itself and
+# Bot2's Ornithopter get none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Bellowing Aegisaur
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bellowing Aegisaur.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Bellowing Aegisaur)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Bellowing Aegisaur.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Bellowing Aegisaur.Damage = 2
+? Bot1.Battlefield.Bellowing Aegisaur.Power = 3
+? Bot1.Battlefield.Bellowing Aegisaur.Toughness = 5
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bellowing Aegisaur)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Bellowing Aegisaur; Black Lotus
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2
