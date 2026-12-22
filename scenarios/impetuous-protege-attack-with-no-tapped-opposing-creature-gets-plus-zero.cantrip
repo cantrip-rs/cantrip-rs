@@ -1,0 +1,64 @@
+# Impetuous Protege (0/4) attacks with +X/+0, X the greatest power among tapped creatures its opponents control (Oracle
+# text). On turn 3 Bot2's only creature, a 3/3 Hill Giant, is untapped, so no creature qualifies: X = 0 and the Protege
+# attacks as a 0/4. Bot2 declines to block and takes nothing (Bot2 stays at 20). Turn-1 partner trigger declined by Bot1
+# (Bot1 targets itself).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Impetuous Protege
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Hill Giant
+Juggernaut
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Impetuous Protege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Impetuous Protege > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impetuous Protege.Power = 0
+? Bot1.Battlefield.Impetuous Protege.Toughness = 4
+? Combat.Attackers.Count = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Impetuous Protege.Power = 0
+Bot2.Life = 20
+Bot2.Battlefield.Hill Giant.Power = 3

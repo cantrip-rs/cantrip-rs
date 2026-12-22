@@ -1,0 +1,81 @@
+# Impetuous Protege's attack trigger gives +X/+0 where X is the greatest power among TAPPED creatures its opponents control
+# (Oracle text). On turn 4 Bot2 attacks with its 3/3 Hill Giant, which stays tapped through turn 5. Bot2 then casts an
+# untapped 5/3 Juggernaut, a bigger creature that does not count. On turn 5 the Protege attacks: X = 3 (the tapped Hill
+# Giant, not the 5-power untapped Juggernaut), so it attacks as 3/4 and deals 3 (Bot2 to 17). On turn 7 it is back to 0
+# power: "until end of turn".
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Impetuous Protege
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Hill Giant
+Juggernaut
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Impetuous Protege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Juggernaut.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block()
+[T5 Bot1.Main1]
+? Bot1.Life = 17
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot2.Battlefield.Juggernaut.Tapped = false
+Bot1.Attack(Impetuous Protege > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impetuous Protege.Power = 3
+? Bot1.Battlefield.Impetuous Protege.Toughness = 4
+? Combat.Attackers.Count = 1
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Impetuous Protege.Power = 0
+? Bot1.Battlefield.Impetuous Protege.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Impetuous Protege.Power = 0
+Bot2.Life = 17
