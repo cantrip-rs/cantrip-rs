@@ -1,0 +1,6 @@
+{
+  "name": "Court of Cunning",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, any number of target players each mill two cards. If you're the monarch, each of those players mills ten cards instead. (To mill a card, a player puts the top card of their library into their graveyard.)"
+}

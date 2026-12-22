@@ -1,0 +1,45 @@
+# Bot1 is the monarch, and at its upkeep the trigger targets only Bot2: Bot2 mills ten and Bot1, though it controls the Court, mills none
+# (CR 115.1d, 701.17).
+[Bot1 Deck]
+Court of Cunning
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Court of Cunning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2)
+
+[Expect]
+Monarch = Bot1
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 11

@@ -1,0 +1,59 @@
+# Bot2 casts Court of Grace on turn 2 and becomes the monarch, so at Bot1's upkeep on turn 3 the Court's trigger mills each target two
+# cards, not ten (CR 608.2c). Bot1 targets itself and Bot2.
+[Bot1 Deck]
+Court of Cunning
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Court of Grace
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Court of Cunning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Court of Grace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1; Bot2)
+
+[Expect]
+Monarch = Bot2
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
