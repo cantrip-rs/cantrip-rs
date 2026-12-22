@@ -1,0 +1,71 @@
+# Boulder Salvo's surge {1}{R} (CR 702.117a): on turn 4, after Mox Emerald is cast (another spell this turn) the surge cost is offered,
+# but with Island, Mox Jet, Mox Pearl and Mox Emerald (no red source yet) it is refused. Mountain is then played and surge is paid
+# exactly by Mountain for R and Island for the generic: Mox Jet and Mox Pearl stay untapped, the pool ends empty. Bot2's Acridian (2/4)
+# dies to 4 damage.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Emerald
+Boulder Salvo
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Acridian
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Acridian.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Boulder Salvo.Cast(Ability: Surge; Bot2.Battlefield.Acridian)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Boulder Salvo.Cast(Ability: Surge; Mana: short; Bot2.Battlefield.Acridian)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Boulder Salvo.Cast(Ability: Surge; Bot2.Battlefield.Acridian)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 8
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 1

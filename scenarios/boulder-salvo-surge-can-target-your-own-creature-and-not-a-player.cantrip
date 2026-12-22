@@ -1,0 +1,46 @@
+# Boulder Salvo's surge {1}{R} is offered after Ornithopter and Mox Jet are cast this turn. It may target Bot1's own Ornithopter (a
+# creature, whoever controls it, CR 115.1a) and kills it with 4 damage; it is refused for Bot2, a player, which is not a creature. The
+# surge cost is paid exactly by Mountain for R and Mox Jet for the generic.
+
+[Bot1 Deck]
+Mountain
+Ornithopter
+Mox Jet
+Boulder Salvo
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Boulder Salvo.Cast(Ability: Surge; Bot2)
+Bot1.Hand.Boulder Salvo.Cast(Ability: Surge; Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 9
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 2
