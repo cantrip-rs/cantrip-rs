@@ -1,0 +1,67 @@
+# Training (CR 702.149a) and first strike (CR 702.7a): Hill Giant (3 power) is cast on turn 3, so on turn 5 Jenny Flint
+# (2/2) attacks with a creature of greater power and gets a +1/+1 counter as the attack trigger resolves, before damage: she
+# is 3/3 and hits for 3, with Hill Giant's 3 for 6 total (Bot2 at 14). The Giant does not train (no greater-power creature
+# is attacking with it). On turn 7 Jenny attacks alone, no greater-power creature attacks with her, and she gets no second
+# counter: Bot2 goes 14 -> 11.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Jenny Flint
+Hill Giant
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jenny Flint.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Jenny Flint > Bot2; Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 2
+? Bot1.Battlefield.Jenny Flint.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+[T7 Bot1.BeginCombat]
+Bot1.Attack(Jenny Flint > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jenny Flint.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jenny Flint.Power = 3
+Bot1.Battlefield.Jenny Flint.Toughness = 3
+Bot1.Battlefield.Jenny Flint.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Jenny Flint.Keywords = FirstStrike
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 11
