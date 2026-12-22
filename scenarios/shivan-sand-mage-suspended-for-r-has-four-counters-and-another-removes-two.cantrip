@@ -1,0 +1,51 @@
+# Shivan Sand-Mage (Suspend 4-{R}): black mana doesn't suspend it, one red does, with four time counters. A second one cast
+# for {2}{R}{R} removes two of them from the suspended card (first mode).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Shivan Sand-Mage
+Shivan Sand-Mage
+Black Lotus
+Mox Sapphire
+Mountain x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Shivan Sand-Mage.Suspend(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shivan Sand-Mage.Suspend
+? Bot1.Mana = {B}
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 4
+[T3 Bot1.Main1]
+? Bot1.Exile.Shivan Sand-Mage.Counters.Time = 3
+! Bot1.Hand.Shivan Sand-Mage.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shivan Sand-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot1.Exile.Shivan Sand-Mage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Shivan Sand-Mage.Counters.Time = 1
+Bot1.Battlefield.Shivan Sand-Mage.Power = 3

@@ -1,0 +1,52 @@
+# Shivan Sand-Mage's second mode puts two time counters on a permanent with a time counter on it or on a suspended card:
+# Bot2's suspended Lotus Bloom goes from three to five. It is the only legal target: Mox Jet is a permanent without one, and
+# Nantuko Shaman is in exile but not suspended.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nantuko Shaman
+Shivan Sand-Mage
+Mox Ruby
+Mox Jet
+Black Lotus
+Mountain x13
+
+[Bot2 Deck]
+Lotus Bloom
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nantuko Shaman.Suspend
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Bloom.Suspend
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shivan Sand-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Exile.Lotus Bloom.Counters.Time = 5
+Bot1.Battlefield.Mox Jet.Counters.Time = (absent)
