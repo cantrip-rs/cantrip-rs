@@ -1,0 +1,8 @@
+{
+  "name": "Tithebearer Giant",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you draw a card and you lose 1 life."
+}
