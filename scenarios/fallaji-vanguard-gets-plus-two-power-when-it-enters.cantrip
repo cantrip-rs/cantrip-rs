@@ -1,0 +1,45 @@
+# Fallaji Vanguard {2}{R}{W}: "First strike. Whenever this creature or another creature you control enters, target creature gets +2/+0
+# until end of turn." Four moxen pay the cost on turn 1; this creature is the only creature on the battlefield, so its own trigger has a
+# single legal target and is not asked. It is 4/3 until end of turn and back to 2/3 on turn 2 (CR 611.2a, 514.2).
+
+[Bot1 Deck]
+Fallaji Vanguard
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fallaji Vanguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fallaji Vanguard.Power = 4
+? Bot1.Battlefield.Fallaji Vanguard.Toughness = 3
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Fallaji Vanguard.Power = 2
+
+[Expect]
+Bot1.Battlefield.Fallaji Vanguard.Power = 2
+Bot1.Battlefield.Fallaji Vanguard.Toughness = 3
+Bot1.Battlefield.Fallaji Vanguard.Keywords = FirstStrike
