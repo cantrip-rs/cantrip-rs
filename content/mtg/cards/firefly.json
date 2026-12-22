@@ -1,0 +1,11 @@
+{
+  "name": "Firefly",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

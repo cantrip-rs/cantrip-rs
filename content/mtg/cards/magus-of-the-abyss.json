@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Abyss",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "At the beginning of each player's upkeep, destroy target nonartifact creature that player controls of their choice. It can't be regenerated."
+}

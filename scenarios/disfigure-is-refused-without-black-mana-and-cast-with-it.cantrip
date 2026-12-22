@@ -1,0 +1,41 @@
+# Disfigure {B}: 1 sources are on the battlefield untapped (Mox Pearl), enough mana for 1 but only 0 of the 1 black the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Jet adds the missing black: a player is not a legal target (refused), then it is cast and gives the Memnite -2/-2 so it dies.
+
+[Bot1 Deck]
+Disfigure
+Memnite
+Mox Pearl
+Island
+Island
+Island
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Memnite = (absent)

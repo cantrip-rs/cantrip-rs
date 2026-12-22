@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Clearcutter",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}."
+}

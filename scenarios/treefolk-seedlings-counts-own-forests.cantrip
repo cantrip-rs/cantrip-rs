@@ -1,0 +1,54 @@
+# Treefolk Seedlings is a 2/* whose toughness follows its controller's Forests, not an opponent's, as the battlefield changes (CR 604.3, 613.4a); a Sinkhole on a Forest lowers it.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Mox Emerald
+Treefolk Seedlings
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Mox Jet
+Mox Jet
+Sinkhole
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+? Bot1.Hand.Treefolk Seedlings.Toughness = 1
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Treefolk Seedlings.Cast
+? Bot1.Mana = {W}{U}{G}{G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treefolk Seedlings.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Treefolk Seedlings.Toughness = 1
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Treefolk Seedlings.Toughness = 2
+? Bot1.Battlefield.Treefolk Seedlings.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot1.Battlefield.Treefolk Seedlings.Toughness = 2
+? Bot1.Battlefield.Treefolk Seedlings.Power = 2
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Sinkhole.Cast(Bot1.Battlefield.Forest#1)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Treefolk Seedlings.Toughness = 1
+Bot1.Battlefield.Treefolk Seedlings.Power = 2

@@ -1,0 +1,42 @@
+# Boros Recruit (1/1 first strike) attacks; Bot2 blocks with Savannah Lions (2/1). First-strike damage (1) kills the Lions
+# before it deals damage (CR 702.7b, 510.4), so Recruit survives undamaged. Without first strike both would die.
+
+[Bot1 Deck]
+Mox Pearl
+Boros Recruit
+Island x38
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boros Recruit > Bot2)
+Bot2.Block(Savannah Lions > Boros Recruit)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Savannah Lions
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Boros Recruit.Power = 1
+Bot1.Battlefield.Boros Recruit.Toughness = 1
+Bot1.Life = 20
+Bot2.Life = 20

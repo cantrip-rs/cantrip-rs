@@ -1,0 +1,37 @@
+# Barrage Ogre taps and sacrifices exactly one artifact to deal two damage to an opponent (CR 602.2b, 115.4).
+# The same payment as the controller-target scenario: Black Lotus (red), Mox Pearl and Mox Ruby. Turn 3: Mox Pearl is sacrificed to hit Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Barrage Ogre
+Mountain
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barrage Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Barrage Ogre.Activate(Bot2)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Mox Pearl; Black Lotus
+Bot1.Battlefield.Mox Ruby.Tapped = false

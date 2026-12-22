@@ -1,0 +1,28 @@
+# With no other creature on the battlefield, Ridgescale Tusker's trigger has no object to put a counter on: Tusker itself stays a 5/5 with no counter.
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Ridgescale Tusker
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ridgescale Tusker.Cast
+[Expect]
+Bot1.Battlefield.Ridgescale Tusker.Power = 5
+Bot1.Battlefield.Ridgescale Tusker.Toughness = 5
+Bot1.Battlefield.Ridgescale Tusker.Damage = 0
+Bot1.Mana =

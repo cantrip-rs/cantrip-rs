@@ -1,0 +1,49 @@
+# Basilisk prelude (turn 1): six Moxen pay {4}{R}{G}. Bot1 draws Ornithopter on turn 3 and casts it. On turn 4 Bot2's Kraken Hatchling
+# attacks and Bot1's Ornithopter blocks it. The Basilisk is not in combat, so its trigger does nothing and the Kraken survives (CR 603.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Rock Basilisk
+Ornithopter
+Island x19
+
+[Bot2 Deck]
+Mox Sapphire
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Rock Basilisk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Kraken Hatchling > Bot1)
+Bot1.Block(Ornithopter > Kraken Hatchling)
+[T4 Bot2.EndCombat]
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0

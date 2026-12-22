@@ -1,0 +1,8 @@
+{
+  "name": "Loxodon Gatekeeper",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Elephant Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Artifacts, creatures, and lands your opponents control enter tapped."
+}

@@ -1,0 +1,41 @@
+# Touch of Invisibility may target any creature, an opponent's included (CR 115.1). On turn 3 Bot1 casts it on Bot2's Memnite: the Memnite
+# stays on the battlefield (the spell changes no controller or zone), and Bot1 still draws its card. Library 21 -> 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Memnite
+Touch of Invisibility
+Island x22
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Touch of Invisibility.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Library.Count = 20
+Bot1.Graveyard = Touch of Invisibility

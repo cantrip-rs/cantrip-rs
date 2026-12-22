@@ -1,0 +1,31 @@
+# Radiant Fountain ("{T}: Add {C}."): played on turn 1 it is untapped at once and taps for one colorless mana. That {C} pays the generic {1} of a Sol Ring
+# but not the {W} of a Savannah Lions (refused with the Fountain tapped for its mana), and once the Fountain is tapped it cannot be activated again.
+# The Fountain's enters trigger gains Bot1 2 life.
+
+[Bot1 Deck]
+Radiant Fountain
+Sol Ring
+Savannah Lions
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Radiant Fountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Radiant Fountain.Activate
+? Bot1.Mana = {C}
+! Bot1.Hand.Savannah Lions.Cast(Mana: short)
+! Bot1.Battlefield.Radiant Fountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Radiant Fountain.Tapped = true
+Bot1.Hand.Count = 5

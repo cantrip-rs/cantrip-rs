@@ -1,0 +1,35 @@
+# Goblin Clearcutter's sacrifice ability taps it: after the turn-3 activation (one of its two Forests is sacrificed, the other stays) a
+# second activation is refused the same turn. A Forest is still there to sacrifice, so only the tapped Clearcutter makes the refusal hold.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Clearcutter
+Forest
+Forest
+Island
+Island
+Island x14
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Clearcutter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Goblin Clearcutter.Activate(Sacrifice: Forest#1; Colors: R,R,G)
+! Bot1.Battlefield.Goblin Clearcutter.Activate(Sacrifice: Forest; Colors: R,R,G)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Goblin Clearcutter.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Graveyard = Forest; Black Lotus

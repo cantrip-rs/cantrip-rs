@@ -1,0 +1,40 @@
+# Leyline of Punishment ("players can't gain life") starts on the battlefield from the opening hand, so the Magus's exchange
+# would give Bot2 a life gain: the exchange fails entirely and neither total moves (CR 701.12a). Black Lotus x2 pays the {4}{B}{B}.
+
+[Life]
+Bot1: 12
+Bot2: 5
+
+[Bot1 Deck]
+Leyline of Punishment
+Black Lotus
+Black Lotus
+Magus of the Mirror
+Island
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Magus of the Mirror.Cast
+Bot1.Pass
+! Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Magus of the Mirror.Activate(Bot1)
+Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 12
+Bot2.Life = 5
+Bot1.Graveyard.Count = 3

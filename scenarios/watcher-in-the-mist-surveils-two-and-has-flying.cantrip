@@ -1,0 +1,64 @@
+# Watcher in the Mist {3}{U}{U}, a 3/4 with Flying (CR 702.9b), and surveil 2 on entering (CR 701.25a). Bot1 keeps Lightning Bolt
+# on top and puts Counterspell into the graveyard; Bot1 draws that Bolt on turn 3. The flyer attacks and Bot2's Grizzly Bears cannot block it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Watcher in the Mist
+Island
+Lightning Bolt
+Counterspell
+Island x2
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watcher in the Mist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Counterspell)
+? Bot1.Graveyard = Counterspell
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Watcher in the Mist > Bot2)
+! Bot2.Block(Grizzly Bears > Watcher in the Mist)
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot1.Graveyard = Counterspell
+Bot2.Life = 17
+Bot1.Battlefield.Watcher in the Mist.Power = 3
+Bot1.Battlefield.Watcher in the Mist.Toughness = 4
+Bot1.Battlefield.Watcher in the Mist.Keywords = Flying
+Bot1.Library = Island; Island

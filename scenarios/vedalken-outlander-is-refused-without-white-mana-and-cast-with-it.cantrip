@@ -1,0 +1,42 @@
+# Vedalken Outlander {W}{U}: 2 sources are on the battlefield untapped (Mox Sapphire, Mox Jet), enough mana for 2 but only 0 of the 1 white the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl adds the missing white: then it is cast and Vedalken Outlander is on the battlefield with its printed power and toughness.
+
+[Bot1 Deck]
+Vedalken Outlander
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Vedalken Outlander.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vedalken Outlander.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vedalken Outlander.Power = 2
+Bot1.Battlefield.Vedalken Outlander.Toughness = 2

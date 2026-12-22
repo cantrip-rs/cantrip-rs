@@ -1,0 +1,8 @@
+{
+  "name": "Highland Game",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elk",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, you gain 2 life."
+}

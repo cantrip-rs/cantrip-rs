@@ -1,0 +1,11 @@
+{
+  "name": "Spitting Drake",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn. Activate only once each turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

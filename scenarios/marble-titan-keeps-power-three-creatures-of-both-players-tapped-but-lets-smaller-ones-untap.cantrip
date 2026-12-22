@@ -1,0 +1,57 @@
+# Marble Titan ({3}{W}, 3/3): "Creatures with power 3 or greater don't untap during their controllers' untap steps." (CR 502.3, 604.1).
+# It applies to both players and to the Titan itself: Bot1's attacking Marble Titan (power 3) stays tapped through Bot1's next untap
+# step while its attacking Memnite (power 1) untaps; Bot2's attacking Hill Giant (power 3) stays tapped while its Grizzly Bears
+# (power 2, one below the limit) untaps.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Marble Titan
+Memnite
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Hill Giant
+Grizzly Bears
+Forest
+Island
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marble Titan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Marble Titan > Bot2; Memnite > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1; Grizzly Bears > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Marble Titan.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 16

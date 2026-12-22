@@ -1,0 +1,6 @@
+{
+  "name": "Back to Nature",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy all enchantments."
+}

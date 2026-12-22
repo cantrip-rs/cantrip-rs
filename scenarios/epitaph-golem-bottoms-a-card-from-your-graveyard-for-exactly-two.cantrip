@@ -1,0 +1,50 @@
+# Epitaph Golem (3/5, cost {5}): "{2}: Put target card from your graveyard on the bottom of your library" (CR 400.3, 608.2b).
+# Turn 1: four Moxen and a Lotus Petal make exactly five for the Golem; the Petal is sacrificed, so it is in the graveyard.
+# Turn 3: two Moxen pay {2} exactly and the Petal goes to the bottom of the library (not the top): the graveyard is empty and
+# the library is one card bigger and its top card is still an Island.
+
+[Bot1 Deck]
+Mox Ruby
+Lotus Petal
+Mox Sapphire
+Mox Jet
+Epitaph Golem
+Lotus Petal
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Hand.Epitaph Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Epitaph Golem.Power = 3
+? Bot1.Battlefield.Epitaph Golem.Toughness = 5
+? Bot1.Graveyard = Lotus Petal
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Epitaph Golem.Activate(Bot1.Graveyard.Lotus Petal)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 30
+Bot1.Library.Top = Island

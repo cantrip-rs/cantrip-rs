@@ -1,0 +1,21 @@
+# Woodland Stream: "This land enters tapped. {T}: Add {G} or {U}." (CR 614.1d, 305.6). Played on turn 1 it enters tapped,
+# so its mana ability is not offered that turn; the refusal is the corner case.
+
+[Bot1 Deck]
+Woodland Stream
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Woodland Stream.Play
+! Bot1.Battlefield.Woodland Stream.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Woodland Stream.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Woodland Stream.Tapped = false
+Bot1.Battlefield = Woodland Stream

@@ -1,0 +1,63 @@
+# Phyrexian Lens ({3} artifact, "{T}, Pay 1 life: Add one mana of any color.") is cast with Mana Confluence's life while its
+# {3} is paid: Bot1 starts at 1, the Confluence's "Pay 1 life" takes it to 0 mid-payment (CR 601.2g-h; state-based actions wait,
+# CR 704.5a, until the cast is done), and the other Lens, untapped on the battlefield, is refused: it can't pay 1 life at 0
+# (CR 119.4). The Great Henge's "{T}: Add {G}{G}. You gain 2 life." then pays the rest and takes Bot1 to 2. The Lens on the
+# battlefield was cast on turn 3 from three Moxen; the Moxen untap later, but the refusal is about life, not mana.
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus x3
+The Great Henge
+Phyrexian Lens
+Phyrexian Lens
+Mana Confluence
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Great Henge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Lens.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mana Confluence.Play
+Bot1.Hand.Phyrexian Lens.Cast
+Bot1.Battlefield.Mana Confluence.Activate(Color: Red)
+? Bot1.Life = 0
+! Bot1.Battlefield.Phyrexian Lens.Activate(Color: Red)
+Bot1.Battlefield.The Great Henge.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 2
+Result = InProgress
+Bot1.Battlefield.The Great Henge.Tapped = true

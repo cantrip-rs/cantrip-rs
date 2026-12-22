@@ -1,0 +1,6 @@
+{
+  "name": "Cleanfall",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Destroy all enchantments."
+}

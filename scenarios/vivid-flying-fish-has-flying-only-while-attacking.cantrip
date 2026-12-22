@@ -1,0 +1,51 @@
+# Vivid Flying Fish ({1}{U} 1/1): "This creature has flying as long as it's attacking" (CR 506.4, 613.1f). Bot1 attacks with it on turn 3; the Keywords
+# show Flying during the attack, and Bot2's Grizzly Bears (no flying or reach) cannot block it (CR 702.9b). Bot2 takes 1 (20 -> 19). After combat it has no keywords.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Vivid Flying Fish
+Island
+Island
+Island
+Island x33
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Forest x4
+Forest x33
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vivid Flying Fish.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Vivid Flying Fish > Bot2)
+? Bot1.Battlefield.Vivid Flying Fish.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Vivid Flying Fish)
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Vivid Flying Fish.Keywords = (absent)

@@ -1,0 +1,32 @@
+# Graypelt Refuge enters tapped (so it cannot tap the turn it is played) and gains exactly 1 life; untapped, its mana ability
+# produces exactly one mana of either of its colors and refuses a color it does not have (CR 614.1d, 605.1a, 605.3b,
+# 118.3, 106.4, 119.3, 603.6a).
+
+[Bot1 Deck]
+Graypelt Refuge
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Graypelt Refuge.Play
+? Bot1.Battlefield.Graypelt Refuge.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+! Bot1.Battlefield.Graypelt Refuge.Activate(Color: Green)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Graypelt Refuge.Activate(Color: Blue)
+Bot1.Battlefield.Graypelt Refuge.Activate(Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Graypelt Refuge.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Graypelt Refuge.Activate(Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Life = 21
+Bot1.Mana = {W}
+Bot1.Battlefield.Graypelt Refuge.Tapped = true
+Stack.Count = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Marble Titan",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Giant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Creatures with power 3 or greater don't untap during their controllers' untap steps."
+}

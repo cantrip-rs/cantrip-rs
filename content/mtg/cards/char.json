@@ -1,0 +1,6 @@
+{
+  "name": "Char",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Char deals 4 damage to any target and 2 damage to you."
+}

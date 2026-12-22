@@ -1,0 +1,40 @@
+# Marrow Shards deals 1 damage to each attacking creature (CR 120.3, 508.1): Bot2 attacks with Ornithopter#1 (0/2) and Memnite (1/1)
+# and keeps Ornithopter#2 home. Bot1 pays 2 life for {W/P}: Memnite dies, Ornithopter#1 survives with 1 damage, and the idle
+# Ornithopter#2 takes nothing. Bot1 goes 20 -> 18.
+
+[Bot1 Deck]
+Marrow Shards
+Island x19
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Memnite
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter#1 > Bot1; Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Hand.Marrow Shards.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter#1.Damage = 1
+Bot2.Battlefield.Ornithopter#2.Damage = 0
+Bot1.Life = 18
+Bot1.Graveyard = Marrow Shards

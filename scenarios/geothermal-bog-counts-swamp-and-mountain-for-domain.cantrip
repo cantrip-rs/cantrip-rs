@@ -1,0 +1,38 @@
+# Geothermal Bog is a Swamp Mountain (CR 205.3i), so with it Bot1 has Swamp, Mountain, Plains and Island: four basic land types.
+# Leyline Binding ({5}{W}, flash, domain) costs {1}{W}, paid by Plains (W) and Geothermal Bog (generic, its {B}); the Island
+# stays untapped. Without the Bog's Swamp and Mountain there would be only two types and the cost would be {3}{W}: refused.
+
+[Bot1 Deck]
+Geothermal Bog
+Plains
+Island
+Leyline Binding
+Swamp x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Geothermal Bog.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Geothermal Bog.Activate(Ability: {B})
+Bot1.Battlefield.Plains.Activate(Ability: {W})
+Bot1.Hand.Leyline Binding.Cast
+Bot1.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Exile = Ornithopter
+Bot1.Battlefield = Geothermal Bog; Plains; Island; Leyline Binding
+Bot1.Battlefield.Geothermal Bog.Tapped = true
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Island.Tapped = false

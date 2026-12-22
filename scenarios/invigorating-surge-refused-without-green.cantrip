@@ -1,0 +1,35 @@
+# Invigorating Surge ({2}{G}, instant): "Put a +1/+1 counter on target creature you control, then double the number
+# of +1/+1 counters on that creature." Black Lotus makes black mana and an Ornithopter is the only creature to target: three black mana cannot
+# pay the {G}, and an Island adds blue, so the cast is refused. The Ornithopter gets no counter (CR 107.4, 601.2f).
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Invigorating Surge
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Invigorating Surge.Cast(Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Ornithopter
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Invigorating Surge; Island; Island; Island; Island

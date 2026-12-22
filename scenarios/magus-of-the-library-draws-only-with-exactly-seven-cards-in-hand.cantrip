@@ -1,0 +1,47 @@
+# Magus of the Library ({G}{G} 1/1): "{T}: Draw a card. Activate only if you have exactly seven cards in hand" (CR 602.5b, 602.2). Bot1 casts it on turn 1 with
+# Mox Emerald and a Forest, so 3 cards leave the hand. On turn 3 (after the draw) Bot1 holds 5 cards and the draw ability is refused; on turn 7 the hand is
+# exactly 7 again (the turn-3, turn-5 and turn-7 draws), so the ability resolves: 8 cards in hand, 4 drawn in all.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Magus of the Library
+Forest
+Mox Jet
+Mox Ruby
+Island
+Island x33
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Magus of the Library.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+! Bot1.Battlefield.Magus of the Library.Activate(Ability: #2)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Magus of the Library.Activate(Ability: #2)
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Library.Count = 29

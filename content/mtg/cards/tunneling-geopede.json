@@ -1,0 +1,8 @@
+{
+  "name": "Tunneling Geopede",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Insect",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature deals 1 damage to each opponent."
+}

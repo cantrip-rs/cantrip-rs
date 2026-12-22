@@ -1,0 +1,40 @@
+# Mass Hysteria ({R}): "All creatures have haste." On turn 1 Bot1's Memnite, cast that turn, attacks and deals 1 damage. On turn 2 Bot2's own Memnite, also cast that
+# turn, has Haste too and attacks Bot1 for 1: the static ability covers every player's creatures, not only its controller's.
+
+[Bot1 Deck]
+Mox Ruby
+Mass Hysteria
+Memnite
+Mountain x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mass Hysteria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 19

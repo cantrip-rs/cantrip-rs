@@ -1,0 +1,51 @@
+# Debilitating Injury (Aura, "Enchant creature", CR 303.4) on Bot2's Hill Giant (3/3) leaves it a 1/1: -2/-2, no more and no less. It is a sorcery-speed spell (CR 304.5, 307.1): during Bot2's turn 2 it can't be cast although Bot1 has {1}{B} in its pool. On turn 3 it is refused a player (Bot2) and a noncreature (Mox Jet) as targets, and takes the Hill Giant.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Debilitating Injury
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Mountain x4
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Debilitating Injury.Cast(Bot2.Battlefield.Hill Giant)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Debilitating Injury.Cast(Bot2)
+! Bot1.Hand.Debilitating Injury.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Debilitating Injury.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 1
+Bot2.Battlefield.Hill Giant.Toughness = 1
+Bot2.Graveyard = Black Lotus

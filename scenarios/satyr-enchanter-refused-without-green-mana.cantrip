@@ -1,0 +1,25 @@
+# Satyr Enchanter {1}{G}{W}: with Mox Pearl (W) and Mox Sapphire (U) tapped the pool holds two mana and no green, so the
+# cast is refused with "Mana: short" (CR 117.1). No Island is played, so no other source could pay the rest.
+
+[Bot1 Deck]
+Satyr Enchanter x2
+Mox Pearl
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Satyr Enchanter.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5

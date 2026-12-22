@@ -1,0 +1,36 @@
+# Cemetery Gate is a 0/5 Defender (CR 702.3b): on turn 3, when it is no longer summoning sick, its attack is refused, while Ornithopter (cast with it on turn 1) attacks as the positive control.
+
+[Bot1 Deck]
+Cemetery Gate
+Ornithopter
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cemetery Gate.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Cemetery Gate > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cemetery Gate.Power = 0
+Bot1.Battlefield.Cemetery Gate.Toughness = 5
+Bot1.Battlefield.Cemetery Gate.Keywords = Defender
+Bot1.Battlefield.Cemetery Gate.Tapped = false
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Life = 20

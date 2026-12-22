@@ -1,0 +1,26 @@
+# Jace's Ingenuity costs {3}{U}{U} (CR 601.2f): Black Lotus (three blue) and one white Mox make four mana, one short of five
+# and with no other untapped source. The instant is refused, so nothing is drawn and the card stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Jace's Ingenuity
+Island x4
+Island x33
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Jace's Ingenuity.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 33
+Bot1.Hand = Jace's Ingenuity; Island; Island; Island; Island

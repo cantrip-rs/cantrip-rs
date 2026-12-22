@@ -1,0 +1,6 @@
+{
+  "name": "Volcanic Upheaval",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target land."
+}

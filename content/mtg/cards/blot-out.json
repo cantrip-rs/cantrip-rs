@@ -1,0 +1,6 @@
+{
+  "name": "Blot Out",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control."
+}

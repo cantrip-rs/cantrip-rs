@@ -1,0 +1,39 @@
+# Homestead Courage: a +1/+1 counter on Bot1's Ornithopter and vigilance until end of turn; then its flashback {W} casts it again from
+# the graveyard for a second counter (never on Bot2's Ornithopter: "target creature you control"), and it is exiled instead of going
+# back to the graveyard.
+
+[Bot1 Deck]
+Plains x2
+Ornithopter
+Homestead Courage
+Plains x3
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Homestead Courage.Cast(Bot1.Battlefield.Ornithopter)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+? Bot1.Graveyard = Homestead Courage
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Graveyard.Homestead Courage.Cast(Bot2.Battlefield.Ornithopter; Ability: Flashback)
+Bot1.Graveyard.Homestead Courage.Cast(Bot1.Battlefield.Ornithopter; Ability: Flashback)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+Exile = Homestead Courage
+Bot1.Graveyard.Count = 0

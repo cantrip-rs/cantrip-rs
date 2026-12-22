@@ -1,0 +1,41 @@
+# Back to Nature {1}{G}: 2 sources are on the battlefield untapped (Mox Pearl, Mox Pearl), enough mana for 2 but only 0 of the 1 green the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Emerald adds the missing green: then it is cast and is cast with no enchantments in play.
+
+[Bot1 Deck]
+Back to Nature
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island
+Island
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Back to Nature.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Back to Nature.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Back to Nature

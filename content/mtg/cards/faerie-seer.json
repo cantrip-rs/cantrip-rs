@@ -1,0 +1,11 @@
+{
+  "name": "Faerie Seer",
+  "manaCost": "{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "keywords": [
+    "Flying"
+  ]
+}

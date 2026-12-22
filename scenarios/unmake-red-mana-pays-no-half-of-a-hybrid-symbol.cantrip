@@ -1,0 +1,31 @@
+# Unmake ({W/B}{W/B}{W/B}): "Exile target creature." (CR 107.4e, 601.2f). Bot1's Mox Pearl (white), Mox Jet (black) and Mox Ruby (red) are all tapped on Bot2's turn:
+# the red mana pays neither half of a hybrid symbol, so only two of the three symbols can be paid and the cast at Bot2's Ornithopter is refused. No other source is untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Unmake
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Unmake.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard =

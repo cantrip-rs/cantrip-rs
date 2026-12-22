@@ -1,0 +1,28 @@
+# Impassioned Orator: when another creature you control enters, its trigger gains Bot1 1 life (CR 603.2). Savannah Lions
+# (cast with the Lotus's leftover white) enters under Orator: 20 becomes 21, and Bot1's own Orator does not trigger for itself.
+
+[Bot1 Deck]
+Black Lotus
+Impassioned Orator
+Savannah Lions
+Island x37
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Impassioned Orator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Impassioned Orator.Power = 2

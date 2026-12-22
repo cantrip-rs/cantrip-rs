@@ -1,0 +1,30 @@
+# "This creature can't attack alone" (CR 508.1c): Raging Kronch alone is not a legal declaration of attackers, and with the
+# Ornithopter attacking too it is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Raging Kronch
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Kronch.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack(Raging Kronch > Bot2; Alone: yes)
+Bot1.Attack(Raging Kronch > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Kronch.Tapped = true
+Bot2.Life = 16

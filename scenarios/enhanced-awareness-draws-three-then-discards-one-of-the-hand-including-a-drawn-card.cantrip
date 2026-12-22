@@ -1,0 +1,43 @@
+# Enhanced Awareness {4}{U} (CR 121.1, 701.9): "Draw three cards, then discard a card." Mox Sapphire, Mox Pearl and Black Lotus (blue)
+# pay {4}{U} exactly: U from the Mox, W from the Pearl as generic, UUU from the Lotus. The library's top three are Plains, so the
+# Plains discarded can only have been drawn first: the discard is chosen from the whole hand after the draw.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Enhanced Awareness
+Island
+Island
+Island
+Plains
+Plains
+Plains
+Island
+Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Enhanced Awareness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Hand = Island; Island; Island; Plains; Plains
+Bot1.Library.Count = 13
+Bot1.Graveyard = Enhanced Awareness; Plains; Black Lotus

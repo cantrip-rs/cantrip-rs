@@ -1,0 +1,31 @@
+# Bone Picker ({3}{B}, costs {3} less only if a creature died THIS turn). Bot2's Lightning Bolt kills Bot1's Memnite on turn 2. On turn 3
+# Bot1 has one mana (Mox Jet, B): the full {3}{B} is refused (`!`), because the death was last turn. The reduced cost ({B}) would have
+# been payable with Mox Jet, so the refusal shows the reduction is not applied.
+[Bot1 Deck]
+Memnite
+Mox Jet
+Bone Picker
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x19
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Bone Picker.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bone Picker = (absent)
+Bot1.Graveyard = Memnite

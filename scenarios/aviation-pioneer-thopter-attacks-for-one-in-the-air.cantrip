@@ -1,0 +1,45 @@
+# The flying Thopter made by Aviation Pioneer attacks on turn 3 past Bot2's Grizzly Bears, which cannot block a flyer (! Block), so
+# Bot2 goes from 20 to 19; the Pioneer, which stays home, is still 1/2. Forest and Mox Pearl pay for Bot2's Bears on turn 2.
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Aviation Pioneer
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Forest
+Mox Pearl
+Grizzly Bears
+Island x4
+Island x13
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aviation Pioneer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thopter Token > Bot2)
+! Bot2.Block(Grizzly Bears > Thopter Token)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Aviation Pioneer.Power = 1
+Bot2.Battlefield.Grizzly Bears.Damage = 0

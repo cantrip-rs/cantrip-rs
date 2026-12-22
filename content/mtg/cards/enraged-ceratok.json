@@ -1,0 +1,8 @@
+{
+  "name": "Enraged Ceratok",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Rhino",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This creature can't be blocked by creatures with power 2 or less."
+}

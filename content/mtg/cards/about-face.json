@@ -1,0 +1,6 @@
+{
+  "name": "About Face",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Switch target creature's power and toughness until end of turn."
+}

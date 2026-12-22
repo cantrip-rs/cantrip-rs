@@ -1,0 +1,8 @@
+{
+  "name": "Runed Servitor",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, each player draws a card."
+}

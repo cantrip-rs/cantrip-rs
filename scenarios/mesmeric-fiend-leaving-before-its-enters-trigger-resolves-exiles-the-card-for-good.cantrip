@@ -1,0 +1,43 @@
+# Mesmeric Fiend: with its "enters" trigger on the stack Bot1 bolts its own Fiend. The Fiend leaves first, so its leaves trigger
+# resolves with nothing exiled to return (CR 603.10a, 607.2a); the enters trigger then resolves anyway, Bot1 exiles Llanowar Elves
+# from Bot2's hand, and nothing brings it back: Bot2's hand stays at six and the Elves stay in exile.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mesmeric Fiend
+Lightning Bolt
+Plains x17
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Llanowar Elves
+Mountain x4
+Mountain x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mesmeric Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mesmeric Fiend)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+[T1 Bot1.Main2]
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard = Mesmeric Fiend; Lightning Bolt
+Bot2.Hand.Count = 6

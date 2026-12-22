@@ -1,0 +1,60 @@
+# Sunrise Seeker has vigilance (CR 702.20b, 3/3 base): cast on turn 3 with four Moxen and the Forest, five mana, and its explore
+# reveals an Island (a land, into the hand: no counter, stays 3/3). Attacking on turn 5 does not tap it (vigilance), so it is
+# still untapped afterwards, and its 3 power takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sunrise Seeker
+Island
+Mountain
+Island
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sunrise Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Sunrise Seeker)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Sunrise Seeker.Tapped = false
+Bot1.Battlefield.Sunrise Seeker.Power = 3
+Bot1.Battlefield.Sunrise Seeker.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

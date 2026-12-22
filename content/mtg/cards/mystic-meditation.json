@@ -1,0 +1,6 @@
+{
+  "name": "Mystic Meditation",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards. Then discard two cards unless you discard a creature card."
+}

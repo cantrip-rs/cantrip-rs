@@ -1,0 +1,6 @@
+{
+  "name": "Enfeeblement",
+  "manaCost": "{B}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nEnchanted creature gets -2/-2."
+}

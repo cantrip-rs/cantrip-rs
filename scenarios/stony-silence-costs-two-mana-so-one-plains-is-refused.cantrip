@@ -1,0 +1,18 @@
+# Stony Silence costs {1}{W}. With a single Plains on turn 1 the cast is refused for lack of mana, and it stays in hand (CR 601.2f).
+
+[Bot1 Deck]
+Plains
+Stony Silence
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Stony Silence.Cast(Mana: short)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Plains
+Bot1.Graveyard =

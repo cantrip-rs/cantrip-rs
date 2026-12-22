@@ -1,0 +1,79 @@
+# Root Snare: "Prevent all combat damage that would be dealt this turn." Bot1 attacks with Guerrilla Gorilla and Llanowar
+# Elves; Bot2 blocks the Gorilla with its own and casts Root Snare in the declare blockers step. All three creatures' combat
+# damage is prevented (CR 615.1): Bot2 stays at 20 and neither Gorilla is damaged, and each prevention is recorded as
+# Root Snare's. Damage that is not combat damage is not prevented: in the second main phase of the same turn Bot2's Lightning
+# Bolt kills the Elves, and no fourth prevention is recorded. The effect lasts only this turn (CR 514.2): on turn 5 the Gorilla
+# attacks again and deals its 2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Guerrilla Gorilla
+Llanowar Elves
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Guerrilla Gorilla
+Root Snare
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guerrilla Gorilla.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Guerrilla Gorilla.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Guerrilla Gorilla > Bot2; Llanowar Elves > Bot2)
+Bot2.Block(Guerrilla Gorilla > Guerrilla Gorilla)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Root Snare.Cast
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Guerrilla Gorilla.Damage = 0
+? Bot2.Battlefield.Guerrilla Gorilla.Damage = 0
+? Prevented = 2 Guerrilla Gorilla > Guerrilla Gorilla by Root Snare; 1 Llanowar Elves > Bot2 by Root Snare; 2 Guerrilla Gorilla > Guerrilla Gorilla by Root Snare
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Llanowar Elves
+? Prevented.Count = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Guerrilla Gorilla > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Llanowar Elves
+Bot2.Graveyard = Lightning Bolt; Root Snare
+Bot1.Battlefield.Guerrilla Gorilla.Damage = 0
+Prevented.Count = 3

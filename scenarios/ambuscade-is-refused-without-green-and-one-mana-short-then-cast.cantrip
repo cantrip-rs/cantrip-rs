@@ -1,0 +1,53 @@
+# Ambuscade costs {2}{G}. With creatures to target on both sides, Turn 3: Mox Jet, Mox Ruby and Mox Pearl give three mana but no green, so the cast is refused (CR 601.2f, 118.3). Mox Emerald joins, and then Mox Ruby and Mox Pearl are tapped away (their mana empties at the end of the phase), leaving two sources with the green one among them, one mana short, so it is refused again. Turn 5: all sources have untapped and pay for it: Bot1's Ornithopter becomes 1/2 and deals 1 damage to Bot2's.
+[Bot1 Deck]
+Ornithopter
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Ambuscade
+Island
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ambuscade.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+! Bot1.Hand.Ambuscade.Cast(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ambuscade.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Damage = 1

@@ -1,0 +1,46 @@
+# Spined Fluke ({2}{B} 5/1): "When this creature enters, sacrifice a creature" (CR 701.21a, 608.2). Bot1 has Savannah Lions and the Fluke on the battlefield and
+# sacrifices the Lions: the Lions goes to the graveyard and the Fluke stays as a 5/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Plains
+Plains
+Plains
+Savannah Lions
+Spined Fluke
+Plains x33
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spined Fluke.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+
+[Expect]
+Bot1.Graveyard = Savannah Lions
+Bot1.Battlefield.Spined Fluke.Power = 5
+Bot1.Battlefield.Spined Fluke.Toughness = 1

@@ -1,0 +1,35 @@
+# Spined Fluke ({2}{B} 5/1): "When it enters, sacrifice a creature." With no other creature Bot1 must sacrifice the Fluke itself on entering (CR 701.21a).
+# The Fluke is in Bot1's graveyard, and no creature is left on Bot1's battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Spined Fluke
+Island x36
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spined Fluke.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Spined Fluke
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire

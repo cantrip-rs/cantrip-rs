@@ -1,0 +1,39 @@
+# Emrakul has protection from spells that are one or more colors. Bot1 sneaks it in on turn 3, then has {R}{R}{R} for Precision Bolt, a red
+# sorcery: Emrakul is not a legal target (CR 702.16b), while Bot2 is (the positive control, who goes to 17).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Sneak Attack
+Emrakul, the Aeons Torn
+Precision Bolt
+Black Lotus
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Choose(Emrakul, the Aeons Torn)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Precision Bolt.Cast(Bot1.Battlefield.Emrakul, the Aeons Torn)
+Bot1.Hand.Precision Bolt.Cast(Bot2)
+[T3 Bot1.BeginCombat]
+
+[Expect]
+Bot2.Life = 17

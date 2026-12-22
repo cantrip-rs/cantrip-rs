@@ -1,0 +1,8 @@
+{
+  "name": "Bond Beetle",
+  "manaCost": "{G}",
+  "type": "Creature — Insect",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put a +1/+1 counter on target creature."
+}

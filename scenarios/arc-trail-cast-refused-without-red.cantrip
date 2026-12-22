@@ -1,0 +1,46 @@
+# Arc Trail ({1}{R}): refused for lack of red. Turn 1: 2 sources are untapped (Mox Pearl, Mox Pearl), enough in number but with 0 red for the 1 the cost needs, so the cast is refused (Mana: short). Turn 3: the drawn Mox Ruby supplies the red and the Arc Trail is cast.
+
+[Bot1 Deck]
+Arc Trail
+Mox Pearl
+Mox Pearl
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Arc Trail.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arc Trail.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 19

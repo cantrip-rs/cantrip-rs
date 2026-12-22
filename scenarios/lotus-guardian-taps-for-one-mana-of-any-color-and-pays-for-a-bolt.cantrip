@@ -1,0 +1,50 @@
+# Lotus Guardian ({7}, "{T}: Add one mana of any color.") is paid on turn 1 from Black Lotus (black) and five Moxen: eight
+# mana, seven spent. The Guardian is a creature cast this turn, so its {T} is refused until turn 3 (CR 302.6). On turn 3 it taps
+# for one red mana, which casts Lightning Bolt at Bot2 with no land tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Lotus Guardian
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lotus Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Lotus Guardian.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lotus Guardian.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Battlefield.Lotus Guardian.Tapped = true

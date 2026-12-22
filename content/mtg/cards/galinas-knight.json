@@ -1,0 +1,8 @@
+{
+  "name": "Galina's Knight",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Merfolk Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from red"
+}

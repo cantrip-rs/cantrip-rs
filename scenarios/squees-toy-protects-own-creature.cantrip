@@ -1,0 +1,38 @@
+# Squee's Toy targets Bot1's own Steel Wall, taps as its cost, and prevents one of the next damage (CR 115.1c, 615.7). Turn 1: Island,
+# Mox Pearl and Mox Ruby pay for Steel Wall ({2}) and the Toy ({1}). Turn 3: Toy prevents one of Bolt's three; the Wall takes two.
+[Bot1 Deck]
+Squee's Toy
+Mox Pearl
+Mox Ruby
+Steel Wall
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Squee's Toy.Cast
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Squee's Toy.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Squee's Toy.Activate(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Squee's Toy.Activate(Bot1.Battlefield.Steel Wall; Cost: short)
+[Expect]
+Bot1.Battlefield.Steel Wall.Damage = 2
+Bot1.Battlefield.Squee's Toy.Tapped = true

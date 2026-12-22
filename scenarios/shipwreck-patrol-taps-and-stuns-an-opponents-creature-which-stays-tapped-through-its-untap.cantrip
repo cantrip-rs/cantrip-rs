@@ -1,0 +1,75 @@
+# Shipwreck Patrol ({3}{U}, 3/3): "When this creature enters, tap target creature an opponent controls and put a stun counter on it"
+# (CR 122.1d, 701.26a). Cast on turn 5 with four Moxen; the trigger takes Bot2's Ixalli's Diviner, tapping it with one stun counter.
+# In Bot2's untap step on turn 6 the stun counter is removed instead of the Diviner untapping (CR 122.1d), so it is still tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shipwreck Patrol
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Ixalli's Diviner
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ixalli's Diviner.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shipwreck Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ixalli's Diviner.Tapped = true
+? Bot2.Battlefield.Ixalli's Diviner.Counters.Stun = 1
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Ixalli's Diviner.Tapped = true
+? Bot2.Battlefield.Ixalli's Diviner.Counters.Stun = (absent)
+
+[Expect]
+Bot2.Battlefield.Ixalli's Diviner.Tapped = true
+Bot2.Battlefield.Ixalli's Diviner.Counters.Stun = (absent)
+Bot1.Battlefield.Shipwreck Patrol.Power = 3
+Bot1.Battlefield.Shipwreck Patrol.Toughness = 3

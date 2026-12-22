@@ -1,0 +1,40 @@
+# Weave Fate ({3}{U}, instant): draw two cards (CR 121.1). Cast in Bot2's turn 2 main phase with Black Lotus's UUU and an Island's
+# U (the Island was played on turn 1 and is still untapped), so Bot1 pays four mana exactly. The two draws are Bot1's: Bot1 goes
+# from 4 to 6 cards in hand and Bot2 draws only its own turn-2 card.
+
+[Bot1 Deck]
+Black Lotus
+Weave Fate
+Island
+Island
+Island
+Island
+Counterspell
+Mountain
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Weave Fate.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Weave Fate; Black Lotus
+Bot1.Hand = Island; Island; Island; Counterspell; Mountain; Swamp
+Bot1.Library.Count = 22
+Bot2.Hand.Count = 8

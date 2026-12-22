@@ -1,0 +1,11 @@
+{
+  "name": "Owl Familiar",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, draw a card, then discard a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

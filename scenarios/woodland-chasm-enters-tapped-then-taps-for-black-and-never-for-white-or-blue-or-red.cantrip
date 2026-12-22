@@ -1,0 +1,31 @@
+# Woodland Chasm, a snow Swamp Forest land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Swamp type taps it for {B} and the colors of types it lacks ({W}, {U}, {R}) are refused. It is a colorless Land with no
+# power or toughness, and its Snow supertype is covered once by Avalanche in a separate scenario.
+
+[Bot1 Deck]
+Woodland Chasm
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Woodland Chasm.Play
+? Bot1.Battlefield.Woodland Chasm.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Woodland Chasm.Activate(Ability: {W})
+! Bot1.Battlefield.Woodland Chasm.Activate(Ability: {U})
+! Bot1.Battlefield.Woodland Chasm.Activate(Ability: {R})
+Bot1.Battlefield.Woodland Chasm.Activate(Ability: {B})
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Woodland Chasm.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Woodland Chasm.Tapped = true
+Bot1.Battlefield.Woodland Chasm.Types = Land
+Bot1.Battlefield.Woodland Chasm.Subtypes = Forest; Swamp
+Bot1.Battlefield.Woodland Chasm.Supertypes = Snow
+Bot1.Battlefield.Woodland Chasm.Colors = (absent)
+Bot1.Battlefield.Woodland Chasm.Power = (absent)
+Bot1.Battlefield.Woodland Chasm.Toughness = (absent)

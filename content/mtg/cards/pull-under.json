@@ -1,0 +1,6 @@
+{
+  "name": "Pull Under",
+  "manaCost": "{5}{B}",
+  "type": "Instant — Arcane",
+  "oracleText": "Target creature gets -5/-5 until end of turn."
+}

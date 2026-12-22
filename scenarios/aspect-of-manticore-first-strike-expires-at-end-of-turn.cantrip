@@ -1,0 +1,40 @@
+# Aspect of Manticore {2}{R} Aura: on entering, the enchanted creature gains first strike until end of turn; the Aura's +2/+0
+# stays. Turn 3 Bot1 casts it on its own Ornithopter (0/2 flying) with Mountain, Island, Island and Mox Ruby. First strike is
+# gone at cleanup, so on turn 4 the Ornithopter is a 2/2 with flying only.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Aspect of Manticore
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aspect of Manticore.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 2
+
+[Expect]
+Bot1.Battlefield.Aspect of Manticore.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying

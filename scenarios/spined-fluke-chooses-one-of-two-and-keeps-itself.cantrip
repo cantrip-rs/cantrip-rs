@@ -1,0 +1,41 @@
+# Spined Fluke ({2}{B} 5/1): "When it enters, sacrifice a creature." With two creatures Bot1 chooses Memnite, so Memnite goes to the graveyard and the Fluke
+# (5/1) stays on the battlefield (CR 701.21a). The choice is Bot1's: the Fluke is not forced to sacrifice itself.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Memnite
+Spined Fluke
+Island x35
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spined Fluke.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Spined Fluke.Power = 5
+Bot1.Battlefield.Spined Fluke.Toughness = 1

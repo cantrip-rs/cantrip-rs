@@ -1,0 +1,32 @@
+# Apothecary Initiate ({W} 1/1): "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life." The trigger is not limited to its controller's
+# spells (CR 603.2). Bot2 casts Savannah Lions ({W}) on turn 2; Bot1 keeps an untapped Plains, pays {1} and goes 20 -> 21.
+[Bot1 Deck]
+Mox Pearl
+Apothecary Initiate
+Plains
+Plains x37
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x38
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Apothecary Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Life = 21
+Bot2.Battlefield.Savannah Lions.Power = 2

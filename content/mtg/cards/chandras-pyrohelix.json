@@ -1,0 +1,6 @@
+{
+  "name": "Chandra's Pyrohelix",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Chandra's Pyrohelix deals 2 damage divided as you choose among one or two targets."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Moat",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Creatures without flying can't attack."
+}

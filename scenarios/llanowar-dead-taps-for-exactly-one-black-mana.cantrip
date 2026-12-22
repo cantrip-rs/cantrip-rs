@@ -1,0 +1,39 @@
+# Llanowar Dead ({B}{G}, 2/2): "{T}: Add {B}" (CR 605.1a). Cast on turn 3 with Swamp and Forest, it is summoning sick until
+# turn 5; there it taps for exactly one black mana and stays tapped (the {T} is its cost, CR 602.5a).
+
+[Bot1 Deck]
+Swamp
+Forest
+Llanowar Dead
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Dead.Activate
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Llanowar Dead.Tapped = true
+Bot1.Battlefield.Llanowar Dead.Power = 2
+Bot1.Battlefield.Llanowar Dead.Toughness = 2

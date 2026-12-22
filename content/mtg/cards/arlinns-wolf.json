@@ -1,0 +1,8 @@
+{
+  "name": "Arlinn's Wolf",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Wolf",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature can't be blocked by creatures with power 2 or less."
+}

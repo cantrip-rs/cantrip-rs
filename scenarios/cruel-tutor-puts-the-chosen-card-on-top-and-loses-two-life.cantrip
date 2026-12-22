@@ -1,0 +1,40 @@
+# Cruel Tutor ({2}{B} sorcery): search the library for a card, then shuffle and put that card on top; lose 2 life (CR 701.19, 119.3). Bot1 picks Mox Ruby,
+# which the shuffle leaves on top: it is the card drawn on turn 3 (castable there), and Bot1 is at 18.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Plains
+Plains
+Cruel Tutor
+Plains
+Plains
+Mox Ruby
+Plains x32
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cruel Tutor.Cast
+Bot1.Search(Mox Ruby)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 32

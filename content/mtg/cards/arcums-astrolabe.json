@@ -1,0 +1,6 @@
+{
+  "name": "Arcum's Astrolabe",
+  "manaCost": "{S}",
+  "type": "Snow Artifact",
+  "oracleText": "({S} can be paid with one mana from a snow source.)\nWhen this artifact enters, draw a card.\n{1}, {T}: Add one mana of any color."
+}

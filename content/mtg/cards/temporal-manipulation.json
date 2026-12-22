@@ -1,0 +1,6 @@
+{
+  "name": "Temporal Manipulation",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Take an extra turn after this one."
+}

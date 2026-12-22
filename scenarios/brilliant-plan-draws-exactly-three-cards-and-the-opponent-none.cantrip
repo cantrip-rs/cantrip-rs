@@ -1,0 +1,33 @@
+# Brilliant Plan, {4}{U} sorcery: "Draw three cards." (CR 121.1). Black Lotus (three blue) and two Moxen pay the five mana.
+# The caster draws exactly three from a library of 33 and the opponent draws nothing; the Lotus goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Brilliant Plan
+Island x3
+Island x33
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brilliant Plan.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 30
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Brilliant Plan; Black Lotus

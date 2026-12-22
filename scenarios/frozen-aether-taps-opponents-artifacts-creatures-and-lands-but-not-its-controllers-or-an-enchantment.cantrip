@@ -1,0 +1,58 @@
+# Frozen Aether ({3}{U}, "Artifacts, creatures, and lands your opponents control enter tapped"): the opposing Plains, Mox Pearl,
+# Ornithopter (an artifact creature) and Crimson Kobolds (a creature) all enter tapped (CR 614.1d), but Bot1's own Island, Mox Ruby and
+# Ornithopter enter untapped and so does the opponent's Authority of the Consuls, an enchantment.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Frozen Aether
+Mox Ruby
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Crimson Kobolds
+Authority of the Consuls
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Frozen Aether.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Plains.Tapped = true
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Crimson Kobolds.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Authority of the Consuls.Tapped = false
+Bot1.Battlefield.Ornithopter.Tapped = false

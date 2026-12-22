@@ -1,0 +1,8 @@
+{
+  "name": "Ronom Unicorn",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Unicorn",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: Destroy target enchantment."
+}

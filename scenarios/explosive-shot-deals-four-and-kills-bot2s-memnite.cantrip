@@ -1,0 +1,39 @@
+# Explosive Shot {1}{R} (sorcery): "deals 4 damage to target creature". Bot2's Memnite dies to it. Turn 3: Mox Ruby (R) and the Mountain
+# played on turn 1 pay {1}{R}. Explosive Shot goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Explosive Shot
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Explosive Shot.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Explosive Shot
+Stack.Count = 0

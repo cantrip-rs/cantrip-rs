@@ -1,0 +1,41 @@
+# Demon's Grasp {4}{B} gives -5/-5: Bot2's Memnite (1/1) dies, and Bot1's life is untouched (no Phyrexian mana on this card).
+# The same five mana as the shrink scenario (Swamp, Mox Jet, Mox Ruby, Mox Pearl, Plains) is used on turn 3.
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Jet
+Mox Pearl
+Plains
+Demon's Grasp
+Island
+Island x13
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Demon's Grasp.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Demon's Grasp

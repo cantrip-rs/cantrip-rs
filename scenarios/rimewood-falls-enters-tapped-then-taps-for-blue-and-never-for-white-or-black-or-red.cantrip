@@ -1,0 +1,32 @@
+# Rimewood Falls, a snow Forest Island land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Island type taps it for {U} and the colors of types it lacks ({W}, {B}, {R}) are refused. It is a colorless Land with no
+# power or toughness, and its Snow supertype is covered once by Avalanche in a separate scenario.
+
+[Bot1 Deck]
+Rimewood Falls
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rimewood Falls.Play
+? Bot1.Battlefield.Rimewood Falls.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Rimewood Falls.Activate(Ability: {W})
+! Bot1.Battlefield.Rimewood Falls.Activate(Ability: {B})
+! Bot1.Battlefield.Rimewood Falls.Activate(Ability: {R})
+Bot1.Battlefield.Rimewood Falls.Activate(Ability: {U})
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Rimewood Falls.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Rimewood Falls.Tapped = true
+Bot1.Battlefield.Rimewood Falls.Types = Land
+Bot1.Battlefield.Rimewood Falls.Subtypes = Forest; Island
+Bot1.Battlefield.Rimewood Falls.Supertypes = Snow
+Bot1.Battlefield.Rimewood Falls.Colors = (absent)
+Bot1.Battlefield.Rimewood Falls.Power = (absent)
+Bot1.Battlefield.Rimewood Falls.Toughness = (absent)

@@ -1,0 +1,27 @@
+# Carven Caryatid costs {1}{G}{G}. On turn 1 Bot1 has three mana (Mox Jet, Mox Pearl, Forest) with only one green: refused. Mox Emerald adds a second green and the cast works.
+[Bot1 Deck]
+Carven Caryatid
+Forest
+Mox Jet
+Mox Pearl
+Mox Emerald
+Plains
+Forest
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Carven Caryatid.Cast(Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carven Caryatid.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Forest; Mox Jet; Mox Pearl; Mox Emerald; Carven Caryatid

@@ -1,0 +1,6 @@
+{
+  "name": "Enhanced Awareness",
+  "manaCost": "{4}{U}",
+  "type": "Instant",
+  "oracleText": "Draw three cards, then discard a card."
+}

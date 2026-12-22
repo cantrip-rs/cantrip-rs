@@ -1,0 +1,11 @@
+{
+  "name": "Ghastbark Twins",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Treefolk",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nThis creature can block an additional creature each combat.",
+  "keywords": [
+    "Trample"
+  ]
+}

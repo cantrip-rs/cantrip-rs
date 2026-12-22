@@ -1,0 +1,43 @@
+# Backup Agent ({1}{W} 1/1): the enters trigger may target the Agent itself (CR 115.1). Bot1 targets it, so it is a 2/2 with one counter; Bot1's
+# Savannah Lions keeps its printed 2/1.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Backup Agent
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Ornithopter
+Plains x39
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Backup Agent.Cast
+Bot1.Pass
+Bot1.Target(Backup Agent)
+
+[Expect]
+Bot1.Battlefield.Backup Agent.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Backup Agent.Power = 2
+Bot1.Battlefield.Backup Agent.Toughness = 2
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2

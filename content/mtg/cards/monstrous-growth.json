@@ -1,0 +1,6 @@
+{
+  "name": "Monstrous Growth",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +4/+4 until end of turn."
+}

@@ -1,0 +1,48 @@
+# Viashino Fangtail is a 3/3 (CR 208.1). Attacking taps it (CR 508.1f) with no vigilance, so after combat its {T} ability is not
+# offered until it untaps. Bot2 has no creature to block, so the three combat damage goes through: Bot2 goes 20 to 17. Bot1's
+# activation on Bot2 in main phase two is refused because the attacker is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Viashino Fangtail
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Viashino Fangtail.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Viashino Fangtail > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+! Bot1.Battlefield.Viashino Fangtail.Activate(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Viashino Fangtail.Power = 3
+Bot1.Battlefield.Viashino Fangtail.Toughness = 3
+Bot1.Battlefield.Viashino Fangtail.Tapped = true

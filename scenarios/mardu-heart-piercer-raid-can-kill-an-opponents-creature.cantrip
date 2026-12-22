@@ -1,0 +1,54 @@
+# Mardu Heart-Piercer ({3}{R}, 2/3): "Raid — When this creature enters, if you attacked this turn, it deals 2 damage to any target."
+# "Any target" includes a creature: after Llanowar Elves attacks on turn 3, Black Lotus (red) and Mox Ruby pay {3}{R} and the trigger
+# deals 2 to Bot2's Ornithopter (0/2), which dies; Bot2 stays on 19 life from the Elves' hit (CR 603.4, 120.3, 704.5g).
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Black Lotus
+Mardu Heart-Piercer
+Mountain
+Island x14
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mardu Heart-Piercer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Forest; Mox Ruby; Mountain; Llanowar Elves; Mardu Heart-Piercer
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 19

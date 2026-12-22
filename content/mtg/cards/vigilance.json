@@ -1,0 +1,6 @@
+{
+  "name": "Vigilance",
+  "manaCost": "{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature has vigilance. (Attacking doesn't cause it to tap.)"
+}

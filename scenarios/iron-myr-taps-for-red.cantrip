@@ -1,0 +1,25 @@
+# Iron Myr adds exactly one red mana by tapping, after summoning sickness ends (CR 605.1a, 302.6).
+[Bot1 Deck]
+Iron Myr
+Black Lotus
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Iron Myr.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+! Bot1.Battlefield.Iron Myr.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Iron Myr.Activate
+? Bot1.Mana = {R}
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Iron Myr.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Iron Myr.Activate
+? Bot1.Mana = {R}
+[Expect]
+Bot1.Battlefield.Iron Myr.Tapped = true

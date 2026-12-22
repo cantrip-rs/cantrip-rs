@@ -1,0 +1,6 @@
+{
+  "name": "Morbid Plunder",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Return up to two target creature cards from your graveyard to your hand."
+}

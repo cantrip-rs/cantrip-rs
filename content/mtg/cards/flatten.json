@@ -1,0 +1,6 @@
+{
+  "name": "Flatten",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -4/-4 until end of turn."
+}

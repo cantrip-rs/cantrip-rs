@@ -1,0 +1,39 @@
+# Magus of the Candelabra {G} 1/2: "{X}, {T}: Untap X target lands." The {T} in its cost cannot be paid the turn it comes under its
+# controller's control (CR 302.6), so on turn 1 the activation is refused even with X = 0. On turn 3 it may untap only lands: Mox Emerald,
+# an artifact, is refused as its target, and Forest#1 is the legal target that is untapped.
+
+[Bot1 Deck]
+Mox Emerald
+Magus of the Candelabra
+Forest
+Forest
+Forest
+Island
+Island
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magus of the Candelabra.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Magus of the Candelabra.Activate(X: 0; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Magus of the Candelabra.Activate(X: 1; Spend: G)
+! Bot1.Target(Mox Emerald)
+Bot1.Target(Forest#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Magus of the Candelabra.Tapped = true
+Bot1.Battlefield.Forest#1.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false

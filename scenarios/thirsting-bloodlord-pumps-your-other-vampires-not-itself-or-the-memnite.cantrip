@@ -1,0 +1,49 @@
+# Thirsting Bloodlord (3/3 Vampire) pays {2}{B}{B} on turn 1 with Swamp and Mox Jet for the two blacks. Turn 3 Bot1 casts Barony
+# Vampire (3/2 Vampire, {2}{B}) and Memnite (1/1 Construct). Its static "Other Vampires you control get +1/+1" makes only Barony
+# 4/3; the Bloodlord itself and the Memnite (not a Vampire) keep their printed stats.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Thirsting Bloodlord
+Barony Vampire
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate(Ability: {B})
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thirsting Bloodlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barony Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thirsting Bloodlord.Power = 3
+Bot1.Battlefield.Thirsting Bloodlord.Toughness = 3
+Bot1.Battlefield.Barony Vampire.Power = 4
+Bot1.Battlefield.Barony Vampire.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

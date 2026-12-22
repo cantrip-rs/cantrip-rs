@@ -1,0 +1,45 @@
+# Blink of an Eye with its only target gone does nothing at all (CR 608.2b), so the kicker's card is not drawn: in response to the kicked
+# Blink of an Eye Bot2 bolts its own Ornithopter (it dies), the spell is countered on resolution and Bot1's hand stays 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Blink of an Eye
+Island x4
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x4
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blink of an Eye.Cast(Bot2.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Lightning Bolt
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Blink of an Eye; Black Lotus

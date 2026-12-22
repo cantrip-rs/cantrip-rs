@@ -1,0 +1,8 @@
+{
+  "name": "Crossbow Infantry",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier Archer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: This creature deals 1 damage to target attacking or blocking creature."
+}

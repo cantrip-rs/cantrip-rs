@@ -1,0 +1,52 @@
+# Qumulox (5/4 flying, {6}{U}{U}; affinity for artifacts, CR 702.41a): with four artifacts Bot1 controls (the Moxen) it costs
+# {2}{U}{U}, paid with four floated mana on turn 1. On turn 3 Bot2's Grizzly Bears, a ground creature, can't block the flyer,
+# so Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Qumulox
+Island
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Grizzly Bears
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Qumulox.Cast
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Qumulox > Bot2)
+! Bot2.Block(Grizzly Bears > Qumulox)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Qumulox.Power = 5
+Bot1.Battlefield.Qumulox.Toughness = 4
+Bot2.Life = 15

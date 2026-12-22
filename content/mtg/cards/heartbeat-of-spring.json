@@ -1,0 +1,6 @@
+{
+  "name": "Heartbeat of Spring",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced."
+}

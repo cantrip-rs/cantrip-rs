@@ -1,0 +1,6 @@
+{
+  "name": "Rain of Blades",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Rain of Blades deals 1 damage to each attacking creature."
+}

@@ -1,0 +1,55 @@
+# Engulfing Eruption is a sorcery (CR 307.1): on Bot2's turn 4, after its Ixalli's Diviner has resolved and explored, Bot1 has the
+# mana (Mountain, Forest, Mox Ruby, Mox Sapphire untapped), so only timing refuses the cast. Plain `!` is right. Bot1 keeps the card.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Sapphire
+Engulfing Eruption
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Ixalli's Diviner
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ixalli's Diviner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+! Bot1.Hand.Engulfing Eruption.Cast(Target: Ixalli's Diviner)
+
+[Expect]
+Bot2.Battlefield.Ixalli's Diviner.Damage = 0
+Bot1.Hand = Engulfing Eruption; Island; Island; Island
+Stack.Count = 0

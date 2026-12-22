@@ -1,0 +1,42 @@
+# Owl Familiar (Owl Familiar, {1}{U} 1/1): paid from Black Lotus, Mox Pearl and Mox Sapphire on turn 1. Its enters trigger draws the top Island and then discards one (CR 603.6a, 701.9a),
+# so the hand ends at three Islands, the library at 32, and the graveyard holds the discarded Island and Black Lotus. The Flying keyword and the base
+# 1/1 are the card's own (CR 702.9a), so a wrong base or a missing keyword fails the Expect block.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Owl Familiar
+Island x3
+Island x33
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Owl Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Battlefield.Owl Familiar.Keywords = Flying
+Bot1.Battlefield.Owl Familiar.Power = 1
+Bot1.Battlefield.Owl Familiar.Toughness = 1
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 32
+Bot1.Graveyard = Island; Black Lotus

@@ -1,0 +1,42 @@
+# Flame Javelin {2/R}{2/R}{2/R} (instant): each hybrid symbol can be paid with {R} or with two mana of any kind (CR 107.4f), so six
+# mana and no red at all will do. Bot1 has no red source: Mox Sapphire, Mox Pearl and Mox Emerald give three and Sol Ring (cast with Mox Jet)
+# gives two, five in all, which is one short (`!`, Mana: short). The Island played afterwards makes six, `Modes(1; 2; 3)` pays all three symbols with {2} each, and Flame Javelin deals 4 to Bot2: 20 -> 16.
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Sol Ring
+Flame Javelin
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Flame Javelin.Cast(Bot2; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flame Javelin.Cast(Bot2)
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Graveyard = Flame Javelin
+Stack.Count = 0

@@ -1,0 +1,53 @@
+# Protection from red also stops a red spell from targeting Vulshok Refugee (CR 702.16b). Bot2's Shock can't name the Refugee, but can
+# still destroy Bot1's 0/2 Ornithopter, which is not protected.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Ruby
+Vulshok Refugee
+Ornithopter
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vulshok Refugee.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Vulshok Refugee)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Vulshok Refugee.Power = 3
+Bot1.Battlefield.Vulshok Refugee.Toughness = 2
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Shock

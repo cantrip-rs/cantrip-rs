@@ -1,0 +1,31 @@
+# Snowfield Sinkhole, a snow Plains Swamp land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Plains type taps it for {W} and the colors of types it lacks ({U}, {R}, {G}) are refused. It is a colorless Land with no
+# power or toughness, and its Snow supertype is covered once by Avalanche in a separate scenario.
+
+[Bot1 Deck]
+Snowfield Sinkhole
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snowfield Sinkhole.Play
+? Bot1.Battlefield.Snowfield Sinkhole.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Snowfield Sinkhole.Activate(Ability: {U})
+! Bot1.Battlefield.Snowfield Sinkhole.Activate(Ability: {R})
+! Bot1.Battlefield.Snowfield Sinkhole.Activate(Ability: {G})
+Bot1.Battlefield.Snowfield Sinkhole.Activate(Ability: {W})
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Snowfield Sinkhole.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Snowfield Sinkhole.Tapped = true
+Bot1.Battlefield.Snowfield Sinkhole.Types = Land
+Bot1.Battlefield.Snowfield Sinkhole.Subtypes = Plains; Swamp
+Bot1.Battlefield.Snowfield Sinkhole.Supertypes = Snow
+Bot1.Battlefield.Snowfield Sinkhole.Colors = (absent)
+Bot1.Battlefield.Snowfield Sinkhole.Power = (absent)
+Bot1.Battlefield.Snowfield Sinkhole.Toughness = (absent)

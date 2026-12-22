@@ -1,0 +1,8 @@
+{
+  "name": "Angelfire Crusader",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier Knight",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn."
+}

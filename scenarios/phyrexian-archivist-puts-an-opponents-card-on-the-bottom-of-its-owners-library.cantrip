@@ -1,0 +1,55 @@
+# Phyrexian Archivist ({6} 4/5 artifact creature; "{2}, {T}: Put target card from a graveyard on the bottom of its owner's library"): the target is Bot2's Black Lotus in Bot2's graveyard, not one of Bot1's cards. Bot1 pays {6} with three Moxen and Black Lotus (blue, 3) on turn 1; Bot2 sacrifices its own Lotus on turn 2. On turn 3 Bot1 pays {2} from Mox Ruby and an Island, taps the Archivist, and the Lotus goes to the bottom of Bot2's library: Bot2's graveyard 0, library 33 (40 - 7 opening - 1 draw + 1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Phyrexian Archivist
+Mox Ruby
+Island
+Island x33
+
+[Bot2 Deck]
+Black Lotus
+Island x39
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Archivist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Phyrexian Archivist.Activate(Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 33
+Bot1.Battlefield.Phyrexian Archivist.Power = 4
+Bot1.Battlefield.Phyrexian Archivist.Toughness = 5

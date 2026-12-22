@@ -1,0 +1,47 @@
+# Hellkite Punisher costs {5}{R}{R} and is a 6/6 with flying. Bot1 pays seven with two Black Lotuses (RRRRRR) and Mox Ruby (R) on turn 3.
+# Unpumped, it hits Bot2 for 6 over Grizzly Bears, which cannot block a flier (CR 702.9b, 509.1b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Hellkite Punisher
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hellkite Punisher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hellkite Punisher.Power = 6
+? Bot1.Battlefield.Hellkite Punisher.Toughness = 6
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hellkite Punisher > Bot2)
+! Bot2.Block(Grizzly Bears > Hellkite Punisher)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Hellkite Punisher.Power = 6
+Bot1.Battlefield.Hellkite Punisher.Toughness = 6

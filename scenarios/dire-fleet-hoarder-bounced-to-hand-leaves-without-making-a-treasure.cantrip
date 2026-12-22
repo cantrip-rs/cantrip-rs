@@ -1,0 +1,50 @@
+# Dire Fleet Hoarder ({1}{B}, 2/1): "When this creature dies, create a Treasure token." It makes one only on dying, not whenever it leaves the battlefield.
+# Bot1 casts the Hoarder, then Regress ({2}{U}) returns it to Bot1's hand: it is back in hand, no Treasure Token exists, and Bot1's battlefield is only the five Moxen.
+
+[Bot1 Deck]
+Dire Fleet Hoarder
+Regress
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dire Fleet Hoarder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dire Fleet Hoarder.Power = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Regress.Cast(Bot1.Battlefield.Dire Fleet Hoarder)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Dire Fleet Hoarder
+Bot1.Graveyard = Regress
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Mox Ruby; Mox Emerald

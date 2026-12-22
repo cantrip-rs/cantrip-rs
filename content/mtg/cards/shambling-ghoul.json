@@ -1,0 +1,8 @@
+{
+  "name": "Shambling Ghoul",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "This creature enters tapped."
+}

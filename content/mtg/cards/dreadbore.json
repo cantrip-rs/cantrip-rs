@@ -1,0 +1,6 @@
+{
+  "name": "Dreadbore",
+  "manaCost": "{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature or planeswalker."
+}

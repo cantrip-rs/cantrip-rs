@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Jar",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice this creature: Each player exiles all cards from their hand face down and draws seven cards. At the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way."
+}

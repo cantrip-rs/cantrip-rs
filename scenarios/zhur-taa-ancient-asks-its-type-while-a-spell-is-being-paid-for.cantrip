@@ -1,0 +1,49 @@
+# Zhur-Taa Ancient's question - which type of the {W}{U} Azorius Chancery produced to add (CR 106.12a, 605.4a) - asked while a
+# spell is being paid for (CR 601.2g: mana abilities are activated during the payment). Turn 7 Bot1 casts Brainstorm with
+# an empty pool and taps the Chancery from the payment; Zhur-Taa Ancient asks, Bot1 chooses {U}, a {U} pays for Brainstorm and
+# {W}{U} are left in the pool. Brainstorm resolves: three cards drawn, two put back. The Chancery enters tapped on turn 5,
+# returning the Forest, and is untapped on turn 7.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Zhur-Taa Ancient
+Azorius Chancery
+Brainstorm
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Azorius Chancery.Play
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Brainstorm.Cast(Spend: U)
+Bot1.Battlefield.Azorius Chancery.Activate
+Bot1.Modes({U})
+Bot1.Pass
+? Bot1.Mana = {W}{U}
+Bot2.Pass
+Bot1.Choose(Island; Island)
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Brainstorm; Black Lotus
+Bot1.Battlefield.Azorius Chancery.Tapped = true

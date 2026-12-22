@@ -1,0 +1,46 @@
+# Cruel Tutor is a sorcery (CR 307.1). On Bot2's turn 6 Bot1 holds it with three untapped Swamps (its turn-1, 3 and 5
+# land drops), so mana is not the reason for the refusal; only the timing is. On its own turn 7 Bot1 casts it with the
+# same three Swamps and searches for Black Lotus. The Tutor costs 2 life,
+# so Bot1 goes 20 -> 18. Bot1 draws the Lotus on turn 9.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Cruel Tutor
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Black Lotus
+Swamp x8
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+! Bot1.Hand.Cruel Tutor.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Cruel Tutor.Cast
+Bot1.Search(Black Lotus)
+? Bot1.Library.Count = 9
+[T7 Bot1.Main2]
+? Bot1.Life = 18
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 8

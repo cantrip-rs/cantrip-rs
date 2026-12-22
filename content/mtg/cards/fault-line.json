@@ -1,0 +1,6 @@
+{
+  "name": "Fault Line",
+  "manaCost": "{X}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Fault Line deals X damage to each creature without flying and each player."
+}

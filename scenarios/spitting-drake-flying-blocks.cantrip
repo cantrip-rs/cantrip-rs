@@ -1,0 +1,37 @@
+# Spitting Drake's flying prevents a ground creature from blocking, but another flyer can block it (CR 702.9b).
+[Bot1 Deck]
+Spitting Drake
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Forest x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spitting Drake.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Spitting Drake.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Spitting Drake > Bot2)
+! Bot2.Block(Elvish Mystic > Spitting Drake)
+Bot2.Block(Ornithopter > Spitting Drake)
+? Combat.Blocks.Count = 1
+[Bot1.Main2]
+[Expect]
+Bot2.Life = 20

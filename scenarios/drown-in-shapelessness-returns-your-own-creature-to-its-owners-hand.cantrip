@@ -1,0 +1,30 @@
+# Drown in Shapelessness ({1}{U} instant: "Return target creature to its owner's hand"): Bot1 pays {1}{U} with two Islands and
+# returns its own Ornithopter (0/2) to hand. The creature leaves the battlefield and is Bot1's card in hand, not a graveyard card.
+
+[Bot1 Deck]
+Island
+Island
+Ornithopter
+Drown in Shapelessness
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate(Ability: {U})
+Bot1.Battlefield.Island#2.Activate(Ability: {U})
+Bot1.Hand.Drown in Shapelessness.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island
+Bot1.Hand.Ornithopter.Colors =
+Bot1.Graveyard = Drown in Shapelessness

@@ -1,0 +1,39 @@
+# Horrible Hordes (2/2, Rampage 1, CR 702.23a): becomes blocked by ONE creature (an Ornithopter, 0/2 flying), so it gets
+# nothing beyond the first blocker: it stays 2/2 through the declare-blockers step.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Horrible Hordes
+Island x16
+
+[Bot2 Deck]
+Ornithopter x4
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Horrible Hordes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horrible Hordes > Bot2)
+Bot2.Block(Ornithopter#1 > Horrible Hordes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horrible Hordes.Power = 2
+? Bot1.Battlefield.Horrible Hordes.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Horrible Hordes.Power = 2
+Bot2.Life = 20

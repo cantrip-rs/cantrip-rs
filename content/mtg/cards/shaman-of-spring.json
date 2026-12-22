@@ -1,0 +1,8 @@
+{
+  "name": "Shaman of Spring",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card."
+}

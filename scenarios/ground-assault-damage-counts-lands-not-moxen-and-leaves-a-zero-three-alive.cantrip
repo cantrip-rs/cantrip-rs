@@ -1,0 +1,64 @@
+# Ground Assault ({R}{G} sorcery): damage equal to the lands Bot1 controls (CR 120.3, "lands you control", not Moxen). Two lands
+# (Mountain, Forest) and two Moxen: the Moxen pay the cost, and the 2 damage leaves Bot2's 0/3 Ixalli's Diviner alive with 2 marked
+# (a count that took the Moxen would be 4 and kill it). Bot1 has Mox Ruby for {R}, Mox Emerald for {G}.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Ground Assault
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Ixalli's Diviner
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ixalli's Diviner.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Ground Assault.Cast(Target: Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ground Assault.Cast(Target: Ixalli's Diviner)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ixalli's Diviner.Damage = 2
+Bot2.Battlefield.Ixalli's Diviner.Toughness = 3
+Bot2.Graveyard =
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = true

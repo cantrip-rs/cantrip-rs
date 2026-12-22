@@ -1,0 +1,8 @@
+{
+  "name": "Steelclad Serpent",
+  "manaCost": "{5}{U}",
+  "type": "Artifact Creature — Serpent",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "This creature can't attack unless you control another artifact."
+}

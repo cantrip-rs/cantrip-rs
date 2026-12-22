@@ -1,0 +1,6 @@
+{
+  "name": "Fire Ambush",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Fire Ambush deals 3 damage to any target."
+}

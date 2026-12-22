@@ -1,0 +1,65 @@
+# Inspiring Unicorn: "Whenever this creature attacks, creatures you control get +1/+1 until end of turn." Bot1 casts the Unicorn on
+# turn 1 for {2}{W}{W} from Black Lotus (three white) and Plains. On turn 3 it attacks alone while Isamaru (cast that turn, so it
+# is not attacking) stays home: the trigger pumps both to 3/3 (CR 611.2a) and Bot2's own Isamaru stays 2/2, since only "creatures
+# you control" are pumped. The Unicorn connects for 3 (Bot2 20 to 17), and the pump wears off at end of turn (CR 514.2): on turn 4
+# both are 2/2 again.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Inspiring Unicorn
+Isamaru, Hound of Konda
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Inspiring Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Inspiring Unicorn > Bot2)
+? Stack.Count = 1
+? Bot1.Battlefield.Inspiring Unicorn.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Inspiring Unicorn.Power = 3
+? Bot1.Battlefield.Inspiring Unicorn.Toughness = 3
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 3
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Inspiring Unicorn.Power = 2
+Bot1.Battlefield.Inspiring Unicorn.Toughness = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2

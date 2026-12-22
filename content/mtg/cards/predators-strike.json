@@ -1,0 +1,6 @@
+{
+  "name": "Predator's Strike",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +3/+3 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)"
+}

@@ -1,0 +1,38 @@
+# Dragon Hatchling (0/1 Flying; "{R}: This creature gets +1/+0 until end of turn."). Turn 1: Mox Ruby and Mountain pay for it.
+# Turn 3: two Mountain-paid pumps leave it at Power 2 and Toughness 1 (CR 613.4c: a +1/+0 pump changes power only; the base toughness is 1).
+# Checked in turn 3 main phase 1, while the pumps last until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Dragon Hatchling
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Dragon Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Dragon Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Hatchling.Power = 2
+Bot1.Battlefield.Dragon Hatchling.Toughness = 1

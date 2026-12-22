@@ -1,0 +1,21 @@
+# Salt Marsh enters tapped (CR 614.1d): on the turn it is played it is tapped, so neither Blue nor Black can be had from it. After Bot1's next untap step it is untapped and taps for Black.
+
+[Bot1 Deck]
+Salt Marsh
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Salt Marsh.Play
+? Bot1.Battlefield.Salt Marsh.Tapped = true
+! Bot1.Battlefield.Salt Marsh.Activate(Color: Blue)
+! Bot1.Battlefield.Salt Marsh.Activate(Color: Black)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Salt Marsh.Tapped = false
+Bot1.Battlefield.Salt Marsh.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Salt Marsh.Tapped = true

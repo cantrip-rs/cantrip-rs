@@ -1,0 +1,23 @@
+# Enrage, {X}{R} (CR 107.4, 601.2f): with X = 0 it costs {R}. With Mox Pearl (white) as the only other source, Bot1 has no red
+# at all, so a cast of Enrage is refused and Savannah Lions stays at 2/1.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Enrage
+Island x37
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+! Bot1.Hand.Enrage.Cast(Bot1.Battlefield.Savannah Lions; X: 0; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Hand = Enrage; Island; Island; Island; Island

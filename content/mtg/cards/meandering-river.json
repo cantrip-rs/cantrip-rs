@@ -1,0 +1,5 @@
+{
+  "name": "Meandering River",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {W} or {U}."
+}

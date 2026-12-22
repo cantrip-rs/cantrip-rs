@@ -1,0 +1,11 @@
+{
+  "name": "Utrom Monitor",
+  "manaCost": "{4}{U}",
+  "type": "Artifact Creature — Utrom Scientist",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nFlying (This creature can't be blocked except by creatures with flying or reach.)",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,36 @@
+# Horizon Scholar's scry 2 is the player's choice: this time Black Lotus stays on top and Lightning Bolt goes to the bottom.
+[Bot1 Deck]
+Horizon Scholar
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+Plains
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Horizon Scholar.Cast
+Bot1.Pass
+Bot1.Arrange(Black Lotus | Lightning Bolt)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Horizon Scholar.Power = 4
+Bot1.Library = Black Lotus; Counterspell; Mountain; Plains; Lightning Bolt

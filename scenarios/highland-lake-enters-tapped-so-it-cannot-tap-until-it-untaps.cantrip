@@ -1,0 +1,22 @@
+# Highland Lake: "This land enters tapped." (CR 614.1d). Played on turn 1 it is tapped, so it cannot be tapped for mana in either color; on
+# turn 3, after the untap step, it can: it taps for {R} (and stays tapped).
+
+[Bot1 Deck]
+Highland Lake
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Highland Lake.Play
+? Bot1.Battlefield.Highland Lake.Tapped = true
+! Bot1.Battlefield.Highland Lake.Activate(Color: Blue)
+! Bot1.Battlefield.Highland Lake.Activate(Color: Red)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Highland Lake.Tapped = false
+Bot1.Battlefield.Highland Lake.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Highland Lake.Tapped = true

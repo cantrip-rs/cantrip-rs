@@ -1,0 +1,25 @@
+# Scythe Leopard ignores Bot2's land: Bot2 plays an Island on turn 2 and the Leopard stays 1/1.
+[Bot1 Deck]
+Forest
+Scythe Leopard
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scythe Leopard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Scythe Leopard.Power = 1
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Scythe Leopard.Power = 1

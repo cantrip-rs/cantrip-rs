@@ -1,0 +1,35 @@
+# Sisay's Ring, {4}, "{T}: Add {C}{C}." Corner: colourless mana cannot pay a coloured cost (CR 106.1b, 118.1). Four Moxen pay for the Ring
+# on turn 1; its {C}{C} is refused for Lightning Bolt ({R}) with the pool short, and the same two mana pay for Mind Stone ({2}).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Sisay's Ring
+Lightning Bolt
+Mind Stone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sisay's Ring.Cast
+Bot1.Battlefield.Sisay's Ring.Activate
+? Bot1.Mana = {C}{C}
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Mind Stone.Cast
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Sisay's Ring.Tapped = true
+Bot1.Battlefield.Mind Stone.Types = Artifact

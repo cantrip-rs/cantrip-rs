@@ -1,0 +1,43 @@
+# Squall Line with X = 0 costs only {G}{G} (CR 107.3) and deals 0 damage: Bot2's Ornithopter survives at 0/2 and both players stay at 20.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Squall Line
+Black Lotus
+Forest
+Forest
+Forest x33
+
+[Bot2 Deck]
+Ornithopter
+Forest x39
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Squall Line.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Life = 20
+Bot1.Life = 20

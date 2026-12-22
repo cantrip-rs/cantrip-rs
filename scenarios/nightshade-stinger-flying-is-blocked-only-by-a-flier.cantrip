@@ -1,0 +1,35 @@
+# Nightshade Stinger: "Flying" (CR 702.9b). Bot2's Memnite has no flying or reach, so its block of the attacking Stinger is refused, while
+# Bot2's Ornithopter (a flier) may block it (the control): the 1/1 Stinger takes no damage from the 0-power Ornithopter and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Nightshade Stinger
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightshade Stinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nightshade Stinger > Bot2)
+! Bot2.Block(Memnite > Nightshade Stinger)
+Bot2.Block(Ornithopter > Nightshade Stinger)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Nightshade Stinger.Damage = 0

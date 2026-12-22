@@ -1,0 +1,41 @@
+# Geistwave {1}{U}: bouncing a permanent you did not control returns it to its owner's hand and draws nothing (CR 608.2c).
+# Bot2's Memnite (cast turn 2) goes to Bot2's hand; Bot1's hand drops from 5 to 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Geistwave
+Island
+Island
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x6
+Plains x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Geistwave.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Hand.Count = 8
+Bot1.Hand.Count = 5

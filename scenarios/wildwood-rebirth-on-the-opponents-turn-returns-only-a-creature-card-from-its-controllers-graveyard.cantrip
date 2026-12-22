@@ -1,0 +1,59 @@
+# Wildwood Rebirth is an instant that returns a creature card from its caster's graveyard to their hand (CR 115.1a, 400.3): on turn 2,
+# Bot2's turn, with Bot1's Ornithopter and Shock in Bot1's graveyard and Bot2's Ornithopter and Shock in Bot2's, only Bot1's Ornithopter
+# is a legal target (the Shock is not a creature card, and Bot2's graveyard is not Bot1's). The Lotus pays {1}{G} and leaves one {G}.
+
+[Bot1 Deck]
+Ornithopter
+Mox Ruby
+Shock
+Black Lotus
+Wildwood Rebirth
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Shock
+Island x17
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Wildwood Rebirth.Cast(Bot2.Graveyard.Ornithopter)
+! Bot1.Hand.Wildwood Rebirth.Cast(Bot1.Graveyard.Shock)
+Bot1.Hand.Wildwood Rebirth.Cast(Bot1.Graveyard.Ornithopter)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Ornithopter.Power = 0
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Wildwood Rebirth; Black Lotus; Shock
+Bot2.Graveyard.Count = 2

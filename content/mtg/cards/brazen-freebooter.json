@@ -1,0 +1,8 @@
+{
+  "name": "Brazen Freebooter",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

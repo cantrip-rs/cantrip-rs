@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Dead",
+  "manaCost": "{B}{G}",
+  "type": "Creature — Zombie Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add {B}."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Deliberate",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Scry 2, then draw a card."
+}

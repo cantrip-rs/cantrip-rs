@@ -1,0 +1,56 @@
+# Firescreamer: "{R}: This creature gets +1/+0 until end of turn" (CR 611.2a). Base 2/2, cast on turn 1 for {3}{B} from all four
+# sources (Mox Ruby, Mox Jet, Mox Sapphire, Mountain). Turn 3 has three red sources: three activations, 5/2 that turn, 2/2 on turn 4. Mox Jet and Mox Sapphire stay untapped but make only black and blue, so a fourth pump is refused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Firescreamer
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Firescreamer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Firescreamer.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Firescreamer.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Firescreamer.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Firescreamer.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Firescreamer.Activate(Mana: short)
+? Bot1.Battlefield.Firescreamer.Power = 5
+? Bot1.Battlefield.Firescreamer.Toughness = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Firescreamer.Power = 2
+Bot1.Battlefield.Firescreamer.Toughness = 2

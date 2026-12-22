@@ -1,0 +1,44 @@
+# Knight's Pledge ({1}{W}, Aura): "Enchant creature. Enchanted creature gets +2/+2." Repaired from the held-back file: its Mountain and Ruby
+# cannot pay {W}. Bot2's Ornithopter (0/2) is a legal target for Bot1's Aura, so Bot1 enchants it with Plains and Mox Pearl: 2/4 (CR 303.4,
+# 613.4c). Only that creature changes; Bot1 keeps no creature on the battlefield to compare.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Knight's Pledge
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight's Pledge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Knight's Pledge.AttachedTo = Ornithopter
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Toughness = 4

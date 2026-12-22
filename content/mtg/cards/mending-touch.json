@@ -1,0 +1,6 @@
+{
+  "name": "Mending Touch",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Regenerate target creature."
+}

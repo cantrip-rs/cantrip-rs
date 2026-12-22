@@ -1,0 +1,43 @@
+# Bladed Battle-Fan {1}{B}: in the main phase of turn 3 only 1 of the 2 mana the cost needs are on the battlefield, untapped (Mox Jet), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 2nd; then it is cast and enters attached to the Memnite, which gets +1/+0.
+
+[Bot1 Deck]
+Bladed Battle-Fan
+Memnite
+Mox Jet
+Island
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Bladed Battle-Fan.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bladed Battle-Fan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bladed Battle-Fan.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2

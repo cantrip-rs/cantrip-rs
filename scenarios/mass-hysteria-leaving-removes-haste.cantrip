@@ -1,0 +1,31 @@
+# After Disenchant removes Mass Hysteria, a newly cast creature cannot attack that turn (CR 611.3b, 302.6).
+[Bot1 Deck]
+Mass Hysteria
+Mox Ruby
+Mountain x20
+[Bot2 Deck]
+Disenchant
+Savannah Lions
+Black Lotus
+Mox Pearl
+Plains x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mass Hysteria.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Mass Hysteria)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Graveyard = Mass Hysteria
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Leaf Gilder",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}."
+}

@@ -1,0 +1,28 @@
+# Golden Hind ({1}{G}): cast on turn 1 for {1}{G} with Island and Mox Emerald; on turn 3 it taps for one G, and that G plus Island (U), Mox Emerald (G)
+# are the only mana Bot1 has. Crooked Custodian needs {1}{B}, and nothing Bot1 controls makes B, so the cast is refused (`!`).
+[Bot1 Deck]
+Island
+Mox Emerald
+Golden Hind
+Crooked Custodian
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Golden Hind.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Golden Hind.Activate
+? Bot1.Mana = {G}
+! Bot1.Hand.Crooked Custodian.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crooked Custodian = (absent)
+Bot1.Battlefield.Golden Hind.Tapped = true

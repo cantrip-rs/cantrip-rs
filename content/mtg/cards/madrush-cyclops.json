@@ -1,0 +1,8 @@
+{
+  "name": "Madrush Cyclops",
+  "manaCost": "{1}{B}{R}{G}",
+  "type": "Creature — Cyclops Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Creatures you control have haste."
+}

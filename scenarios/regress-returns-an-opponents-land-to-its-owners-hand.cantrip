@@ -1,0 +1,38 @@
+# Regress returns Bot2's Forest, a land, to Bot2's hand: a permanent of any type can be its target (CR 110.1, 400.3). Bot1 pays {2}{U}
+# with two Mox Sapphires and an Island. Bot2 draws on turn 2, so its hand holds 8 cards once the Forest is back in it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Regress
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Regress.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Forest = (absent)
+Bot2.Hand.Forest.Colors =
+Bot2.Hand.Count = 8

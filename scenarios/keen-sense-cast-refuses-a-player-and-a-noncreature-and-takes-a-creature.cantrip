@@ -1,0 +1,33 @@
+# Keen Sense ({G}, Aura): "Enchant creature" - its target can only be a creature. With enough mana tapped, casting it on Bot2 (a player), on Bot1 (a player) or on Bot1's Mox (an artifact that is not a creature) is refused; the Ornithopter, a creature, is the legal target.
+
+[Bot1 Deck]
+Keen Sense
+Mox Emerald
+Ornithopter
+Memnite
+Memnite
+Memnite
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Keen Sense.Cast(Bot2)
+! Bot1.Hand.Keen Sense.Cast(Bot1)
+! Bot1.Hand.Keen Sense.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Hand.Keen Sense.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Keen Sense.Tapped = false

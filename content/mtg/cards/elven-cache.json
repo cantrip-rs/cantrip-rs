@@ -1,0 +1,6 @@
+{
+  "name": "Elven Cache",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return target card from your graveyard to your hand."
+}

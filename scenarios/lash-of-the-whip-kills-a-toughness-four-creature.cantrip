@@ -1,0 +1,53 @@
+# Lash of the Whip {4}{B} instant: target creature gets -4/-4. Dune Beetle has toughness 4, so it dies. Bot1 pays five with
+# Black Lotus (three black) and two Plains. (The toughness-5 half is covered by lash-of-the-whip-leaves-a-six-five-creature-alive-as-a-two-one.)
+
+[Bot1 Deck]
+Black Lotus
+Lash of the Whip
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Dune Beetle
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Lash of the Whip.Cast(Bot2.Battlefield.Dune Beetle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Dune Beetle
+Bot1.Graveyard.Count = 2

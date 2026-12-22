@@ -1,0 +1,6 @@
+{
+  "name": "Eviscerate",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature."
+}

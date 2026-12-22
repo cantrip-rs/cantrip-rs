@@ -1,0 +1,41 @@
+# Bone Picker {3}{B} (3/2 flying, deathtouch) costs {3} less if a creature died this turn. On turn 3 Bot1 has three mana (Mox Ruby,
+# Mox Jet, Mox Pearl): the four-mana cast is refused while no creature has died. Bolt on Bot2's Memnite (Ruby's R) kills a creature,
+# and then Bone Picker costs {B}, paid from the pool by Mox Jet (B); a reduced cost of {1}{B} would still owe a mana and be refused.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Lightning Bolt
+Bone Picker
+Plains
+Plains
+Plains x13
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Bone Picker.Cast(Mana: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bone Picker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Bone Picker.Power = 3
+Bot1.Battlefield.Bone Picker.Toughness = 2
+Bot2.Graveyard = Memnite

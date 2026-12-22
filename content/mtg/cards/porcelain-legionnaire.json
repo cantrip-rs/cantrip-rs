@@ -1,0 +1,11 @@
+{
+  "name": "Porcelain Legionnaire",
+  "manaCost": "{2}{W/P}",
+  "type": "Artifact Creature — Phyrexian Soldier",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "({W/P} can be paid with either {W} or 2 life.)\nFirst strike",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

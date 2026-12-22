@@ -1,0 +1,49 @@
+# Deeproot Champion {1}{G} 1/1: "Whenever you cast a noncreature spell, put a +1/+1 counter on this creature." Turn 1 it is cast with
+# Mox Emerald and Mox Sapphire, and Mox Ruby is cast before it so its own cast does not count. Turn 3: Ornithopter (a creature spell)
+# does not trigger it; Lightning Bolt (noncreature) does, exactly once: a 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Deeproot Champion
+Ornithopter
+Plains
+Plains
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deeproot Champion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deeproot Champion.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deeproot Champion.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Deeproot Champion.Power = 2
+Bot1.Battlefield.Deeproot Champion.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0

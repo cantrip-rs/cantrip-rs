@@ -1,0 +1,57 @@
+# Undersea Invader ({4}{U}{U}, 5/6, Flash): with the stack empty on turn 2, Bot2's turn, Bot1 taps an Island and five Moxen (U U W B R G) and casts it. It enters tapped, so it
+# is still tapped at the end of that turn, and untaps in Bot1's turn-3 untap step as a 5/6 with Flash.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Undersea Invader
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{U}{B}{R}{G}
+Bot1.Hand.Undersea Invader.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Undersea Invader.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Undersea Invader.Tapped = false
+? Bot1.Battlefield.Undersea Invader.Power = 5
+? Bot1.Battlefield.Undersea Invader.Toughness = 6
+? Bot1.Battlefield.Undersea Invader.Keywords = Flash
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Undersea Invader.Tapped = false

@@ -1,0 +1,57 @@
+# Golgari Findbroker ({B}{B}{G}{G}, CR 603.6a, 110.4): the enters trigger takes a permanent card from its controller's graveyard.
+# Bot1's two sacrificed Black Lotuses are permanent cards (one is returned). Bot1's Lightning Bolt in its graveyard is an instant and
+# cannot be targeted, and Bot2's sacrificed Black Lotus is in the wrong graveyard, so both stay. Bot1 pays with Black Lotus (BBB)
+# and two Mox Emeralds (GG); Lotus #1 was spent on turn 1 for Lightning Bolt to Bot2's face.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Golgari Findbroker
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Golgari Findbroker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Black Lotus
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Golgari Findbroker.Power = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Cyclops of Eternal Fury",
+  "manaCost": "{4}{R}{R}",
+  "type": "Enchantment Creature — Cyclops",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Creatures you control have haste."
+}

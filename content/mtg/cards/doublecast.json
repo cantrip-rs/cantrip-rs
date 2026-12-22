@@ -1,0 +1,6 @@
+{
+  "name": "Doublecast",
+  "manaCost": "{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+}

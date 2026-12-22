@@ -1,0 +1,39 @@
+# Arcum's Astrolabe: "{1}, {T}: Add one mana of any color." (CR 605.1a). Bot1 pays its {1} with a floating Island U, taps the
+# Astrolabe for red, and the Lightning Bolt spends that red to hit Bot2 for 3 (Bot2 goes 20 to 17). The Astrolabe is left tapped.
+
+[Bot1 Deck]
+Snow-Covered Island
+Arcum's Astrolabe
+Lightning Bolt
+Island
+Mountain
+Forest
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Arcum's Astrolabe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Arcum's Astrolabe.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Arcum's Astrolabe.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Mana =

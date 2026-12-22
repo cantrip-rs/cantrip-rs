@@ -1,0 +1,30 @@
+# Winter's Grasp targets a land only: Bot2's Memnite (an artifact creature, cast for 0 on turn 2) is refused as its target.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Winter's Grasp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Winter's Grasp.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,55 @@
+# Scion of the Wild's power and toughness are each equal to the number of creatures you control (a characteristic-defining
+# ability, CR 604.3). Giant Growth resolves first, so Scion is 4/4. Then Dress Down (flash enchantment, "Creatures lose all
+# abilities") is cast: the ability is gone, the base is 0/0 and Giant Growth's +3/+3 keeps the body alive as 3/3. The Dress Down
+# is sacrificed at the end step and the pump ends with the turn, leaving Scion 1/1 on turn 4. (Dress Down resolving before the
+# pump would kill Scion at 0/0 by state-based action, so the order here is the point.)
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Scion of the Wild
+Giant Growth
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Dress Down
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scion of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Scion of the Wild)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scion of the Wild.Power = 4
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scion of the Wild.Power = 3
+? Bot1.Battlefield.Scion of the Wild.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Scion of the Wild.Power = 1
+Bot1.Battlefield.Scion of the Wild.Toughness = 1

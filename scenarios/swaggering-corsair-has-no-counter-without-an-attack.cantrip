@@ -1,0 +1,24 @@
+# Swaggering Corsair ({2}{R}, 2/2): raid counter only if you attacked this turn. Black Lotus (red) pays {2}{R} on turn 1 with no attack
+# before it, so the Corsair enters as a 2/2 and no counter is put on it (CR 603.4, 122.1a).
+
+[Bot1 Deck]
+Black Lotus
+Swaggering Corsair
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Swaggering Corsair.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swaggering Corsair.Power = 2
+? Bot1.Battlefield.Swaggering Corsair.Toughness = 2
+
+[Expect]
+Bot1.Battlefield = Swaggering Corsair

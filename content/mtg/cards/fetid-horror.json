@@ -1,0 +1,8 @@
+{
+  "name": "Fetid Horror",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Shade Horror",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{B}: This creature gets +1/+1 until end of turn."
+}

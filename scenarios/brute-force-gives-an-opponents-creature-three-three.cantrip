@@ -1,0 +1,39 @@
+# Brute Force ({R}, instant): "Target creature gets +3/+3 until end of turn." The target is any creature, not only one Bot1 controls: Bot2's
+# Ornithopter (0/2) becomes 3/5 when Bot1 casts it with Mox Ruby. A player is not a legal target: with the same {R} available the cast aimed at
+# Bot2 is refused (CR 115.1, 608.2b).
+[Bot1 Deck]
+Mox Ruby
+Brute Force
+Island
+Island
+Island
+Island
+Island x14
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Brute Force.Cast(Bot2)
+Bot1.Hand.Brute Force.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 3
+? Bot2.Battlefield.Ornithopter.Toughness = 5
+[Expect]
+Bot1.Battlefield = Mox Ruby
+Bot1.Graveyard = Brute Force

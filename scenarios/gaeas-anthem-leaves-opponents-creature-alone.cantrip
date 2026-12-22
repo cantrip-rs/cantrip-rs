@@ -1,0 +1,45 @@
+# Gaea's Anthem ({1}{G}{G}, enchantment): "Creatures you control get +1/+1." Repaired from the held-back file, which cast a green Elves with a
+# white Mox and gave Bot2 a Plains deck. Black Lotus makes the three green for the Anthem, a Forest pays the Elves. Bot1's Elves is a 2/2,
+# and Bot2's Elves, cast on turn 2 with its own Forest, stays a 1/1 (CR 613.4c): the Anthem reaches only creatures its controller controls.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Gaea's Anthem
+Llanowar Elves
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Anthem.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

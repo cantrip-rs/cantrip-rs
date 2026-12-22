@@ -1,0 +1,61 @@
+# Failed Inspection ({2}{U}{U} instant): "Counter target spell. Draw a card, then discard a card" (CR 701.6a, 121.1). On Bot2's turn 4
+# Bot1 pays {2}{U}{U} with Mox Sapphire, two Islands and Mox Jet while Bot2's Ixalli's Diviner is on the stack. The Diviner is
+# countered (CR 608.2b) into Bot2's graveyard; Bot1 draws an Island and discards the Swamp. Library 18, hand 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Island
+Island
+Failed Inspection
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Ixalli's Diviner
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ixalli's Diviner.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Failed Inspection.Cast(Target: Stack.Ixalli's Diviner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot2.Graveyard = Ixalli's Diviner
+Bot2.Battlefield = Forest; Forest
+Bot1.Graveyard = Failed Inspection; Swamp
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 18
+Stack.Count = 0

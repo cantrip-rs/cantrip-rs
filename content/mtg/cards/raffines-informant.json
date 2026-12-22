@@ -1,0 +1,8 @@
+{
+  "name": "Raffine's Informant",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)"
+}

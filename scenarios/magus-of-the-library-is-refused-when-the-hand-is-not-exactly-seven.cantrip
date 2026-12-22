@@ -1,0 +1,35 @@
+# Magus of the Library's draw ability needs exactly seven cards in hand (CR 602.5b): on turn 3 Bot1 has five cards (opening seven, minus the three spent on
+# the Magus, plus the turn-3 draw), so the activation is refused and the hand stays at five with the library at 32 (the Magus is still untapped).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Magus of the Library
+Forest
+Mox Jet
+Mox Ruby
+Island
+Island x33
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Magus of the Library.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Magus of the Library.Activate(Ability: #2)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 32

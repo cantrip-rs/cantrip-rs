@@ -1,0 +1,50 @@
+# Slaughter Cry, {2}{R} instant: target creature gets +3/+0 and first strike until end of turn. Bot1's Memnite (1/1) attacks; Bot2's Grizzly Bears
+# block; Slaughter Cry makes Memnite a 4/1 first striker, so it kills the Bears before they deal damage and Memnite survives (power 4, not dealt damage).
+
+[Bot1 Deck]
+Memnite
+Slaughter Cry
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slaughter Cry.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 1

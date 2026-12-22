@@ -1,0 +1,6 @@
+{
+  "name": "Mind Shatter",
+  "manaCost": "{X}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards X cards at random."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Quicksilver Fisher",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Phyrexian Drake",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, draw a card, then discard a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Lifespring Druid",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Add one mana of any color."
+}

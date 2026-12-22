@@ -1,0 +1,26 @@
+# Drowsing Tyrannodon: "Defender" (CR 702.3b) and "as long as you control a creature with power 4 or greater, this creature can attack as though it
+# didn't have defender". Bot1 controls only the Tyrannodon (power 3) and a Llanowar Elves (1/1), so on T3 the Tyrannodon cannot be declared as an
+# attacker, though the Elves can be (the question is asked because one creature may attack) and deal 1.
+
+[Bot1 Deck]
+Black Lotus
+Drowsing Tyrannodon
+Llanowar Elves
+Forest x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Drowsing Tyrannodon.Cast
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Drowsing Tyrannodon > Bot2)
+Bot1.Attack(Llanowar Elves > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Drowsing Tyrannodon; Llanowar Elves

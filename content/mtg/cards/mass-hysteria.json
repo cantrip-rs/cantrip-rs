@@ -1,0 +1,6 @@
+{
+  "name": "Mass Hysteria",
+  "manaCost": "{R}",
+  "type": "Enchantment",
+  "oracleText": "All creatures have haste."
+}

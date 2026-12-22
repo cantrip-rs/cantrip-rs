@@ -1,0 +1,8 @@
+{
+  "name": "Wolf Cove Villager",
+  "manaCost": "{W}",
+  "type": "Creature — Human Peasant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature enters tapped."
+}

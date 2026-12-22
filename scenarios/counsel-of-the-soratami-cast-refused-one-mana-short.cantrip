@@ -1,0 +1,43 @@
+# Counsel of the Soratami ({2}{U}): refused one mana short. Turn 1: 2 of the 3 mana the cost needs are untapped. The cast is refused (the Counsel of the Soratami stays in hand). Turn 3: the drawn Mox Ruby completes the cost and the Counsel of the Soratami is cast.
+
+[Bot1 Deck]
+Counsel of the Soratami
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Counsel of the Soratami.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Counsel of the Soratami.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Counsel of the Soratami

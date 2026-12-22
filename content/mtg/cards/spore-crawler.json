@@ -1,0 +1,8 @@
+{
+  "name": "Spore Crawler",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Fungus",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature dies, draw a card."
+}

@@ -1,0 +1,50 @@
+# CR 601.2f: the total cost includes X, and the reduction takes {1} off the generic part. Turn 1: Iron Lad is paid by Island (U),
+# Mox Pearl and Mox Sapphire (U, for the hybrid pip). Mind Twist for X = 2 ({2}{B}) costs {1}{B} with Iron Lad out: Mox Jet (B) and
+# Mox Ruby pay it exactly, with the pool checked empty (a full-price {2}{B} would owe a third mana and the script would fail).
+# Bot2 discards two cards at random.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Iron Lad, Young Avenger
+Mind Twist
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Iron Lad, Young Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mind Twist.Cast(Bot2; X: 2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mind Twist
+Bot2.Hand.Count = 5
+Bot1.Battlefield.Mox Ruby.Tapped = true

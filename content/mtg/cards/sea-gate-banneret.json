@@ -1,0 +1,8 @@
+{
+  "name": "Sea Gate Banneret",
+  "manaCost": "{W}",
+  "type": "Creature — Kor Warrior",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{4}{W}: Creatures you control get +1/+1 until end of turn."
+}

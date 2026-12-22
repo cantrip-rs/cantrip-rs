@@ -1,0 +1,6 @@
+{
+  "name": "Engulfing Eruption",
+  "manaCost": "{2}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Engulfing Eruption deals 5 damage to target creature."
+}

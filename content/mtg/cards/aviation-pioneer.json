@@ -1,0 +1,8 @@
+{
+  "name": "Aviation Pioneer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying."
+}

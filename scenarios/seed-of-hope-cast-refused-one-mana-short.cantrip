@@ -1,0 +1,37 @@
+# Seed of Hope ({G}): refused one mana short. Turn 1: 0 of the 1 mana the cost needs are untapped. The cast is refused (the Seed of Hope stays in hand). Turn 3: the drawn Mox Emerald completes the cost and the Seed of Hope is cast.
+
+[Bot1 Deck]
+Seed of Hope
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Seed of Hope.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seed of Hope.Cast
+Bot1.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Graveyard.Count = 3

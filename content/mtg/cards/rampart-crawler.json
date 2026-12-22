@@ -1,0 +1,8 @@
+{
+  "name": "Rampart Crawler",
+  "manaCost": "{B}",
+  "type": "Creature — Lizard Mercenary",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked by Walls."
+}

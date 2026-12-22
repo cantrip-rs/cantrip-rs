@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Visionary",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, draw a card."
+}

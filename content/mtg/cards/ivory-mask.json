@@ -1,0 +1,6 @@
+{
+  "name": "Ivory Mask",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "You have shroud. (You can't be the target of spells or abilities.)"
+}

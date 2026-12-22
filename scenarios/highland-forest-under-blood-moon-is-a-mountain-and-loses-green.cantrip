@@ -1,0 +1,40 @@
+# Blood Moon makes nonbasic lands Mountains (CR 305.7): Highland Forest stops being a Mountain Forest and loses the "{T}: Add {G}" of its
+# type (CR 305.6), tapping for {R} only. On turn 3, before the Moon, it taps for {G} (the positive control); on turn 5
+# Blood Moon is cast and it is a Mountain whose {G} is refused while its {R} is offered.
+
+[Bot1 Deck]
+Highland Forest
+Mox Ruby
+Mountain
+Mountain
+Blood Moon
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Highland Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Highland Forest.Activate(Ability: {G})
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Blood Moon.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Highland Forest.Activate(Ability: {G})
+Bot1.Battlefield.Highland Forest.Activate(Ability: {R})
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Highland Forest.Types = Land
+Bot1.Battlefield.Highland Forest.Subtypes = Mountain

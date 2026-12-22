@@ -1,0 +1,43 @@
+# Cruel Tutor searches for any card, shuffles and puts that card on top of the library, and its caster loses 2 life
+# (life loss, not damage): Bot1 casts it on turn 5 with three Swamps, goes 20 -> 18, and draws the Black Lotus it put
+# on top on turn 7.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Cruel Tutor
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Black Lotus
+Swamp x8
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Cruel Tutor.Cast
+Bot1.Search(Black Lotus)
+? Bot1.Library.Count = 9
+[T5 Bot1.Main2]
+? Bot1.Life = 18
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Graveyard = Cruel Tutor
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 8

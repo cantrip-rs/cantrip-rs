@@ -1,0 +1,31 @@
+# Healing Leaves: "Prevent the next 3 damage that would be dealt to any target this turn." Bot1 shields itself on turn 1
+# and nothing damages it that turn; the effect ends in the cleanup step (CR 514.2, 615.3), so on turn 2 Bot2's Lightning
+# Bolt deals its 3 in full and nothing is prevented.
+
+[Bot1 Deck]
+Mox Emerald
+Healing Leaves
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Healing Leaves.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Healing Leaves
+Prevented = (absent)

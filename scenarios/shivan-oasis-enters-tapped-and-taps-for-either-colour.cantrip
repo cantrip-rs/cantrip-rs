@@ -1,0 +1,25 @@
+# Shivan Oasis: "enters tapped" and "{T}: Add {R} or {G}." It enters tapped on turn 1 (CR 614.1c), so tapping it then is refused; on turn 3
+# it taps for Red and, on turn 5, for Green (CR 605.1a).
+
+[Bot1 Deck]
+Shivan Oasis
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Shivan Oasis.Play
+? Bot1.Battlefield.Shivan Oasis.Tapped = true
+! Bot1.Battlefield.Shivan Oasis.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shivan Oasis.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Shivan Oasis.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield = Shivan Oasis

@@ -1,0 +1,29 @@
+# Porcelain Legionnaire, {2}{W/P} (CR 107.4f): a 3/1 first-strike artifact creature. With no white source the Phyrexian symbol
+# is paid with 2 life, so Bot1 goes from 20 to 18 and the two generic mana come from two Moxen.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Porcelain Legionnaire
+Island x37
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Porcelain Legionnaire.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Porcelain Legionnaire.Power = 3
+Bot1.Battlefield.Porcelain Legionnaire.Toughness = 1
+Bot1.Battlefield.Porcelain Legionnaire.Keywords = FirstStrike

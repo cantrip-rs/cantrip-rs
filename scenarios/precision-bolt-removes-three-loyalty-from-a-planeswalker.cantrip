@@ -1,0 +1,44 @@
+# "Any target" includes a planeswalker: 3 damage dealt to Karn, Scion of Urza removes 3 loyalty counters instead of marking
+# damage (CR 120.3c). Karn starts at 5 loyalty (Bot2 casts it on turn 2 with Sol Ring and two Moxen), so after the Precision Bolt
+# it has 2 and stays on the battlefield. Bot2's life is untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Precision Bolt
+Island x18
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Mox Pearl
+Mox Ruby
+Karn, Scion of Urza
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Precision Bolt.Cast(Bot2.Battlefield.Karn, Scion of Urza)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 2

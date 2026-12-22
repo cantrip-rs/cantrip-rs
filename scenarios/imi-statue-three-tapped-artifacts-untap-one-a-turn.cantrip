@@ -1,0 +1,37 @@
+# Imi Statue (CR 502.3): Bot1 has three tapped artifacts (Mox Pearl, Mox Sapphire, Mox Jet). In each of its untap steps it untaps
+# only the one it chooses: turn 3 Mox Pearl (Mox Sapphire and Mox Jet stay tapped), turn 5 Mox Sapphire (Mox Pearl, tapped again, and Mox Jet stay tapped).
+# Choosing two of them is refused.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Imi Statue
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imi Statue.Cast
+[T2 Bot2.Main1]
+! Bot1.Choose(Mox Pearl; Mox Sapphire)
+Bot1.Choose(Mox Pearl)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Choose(Mox Sapphire)
+[T5 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Imi Statue.Tapped = false

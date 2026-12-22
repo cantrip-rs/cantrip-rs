@@ -1,0 +1,6 @@
+{
+  "name": "Into the Core",
+  "manaCost": "{2}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Exile two target artifacts."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Mesmeric Fiend",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Nightmare Horror",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target opponent reveals their hand and you choose a nonland card from it. Exile that card.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand."
+}

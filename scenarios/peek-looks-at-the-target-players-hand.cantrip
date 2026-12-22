@@ -1,0 +1,28 @@
+# Peek: "Look at target player's hand. Draw a card." Bot1 looks at Bot2's hand - the seven cards Bot2 holds as the
+# spell resolves, each recorded as looked at - and then draws. A creature is not a legal target, but either player is.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Peek
+Plains x17
+
+[Bot2 Deck]
+Lightning Bolt
+Forest x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Peek.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Peek.Cast(Bot2)
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Looked = Lightning Bolt; Forest; Forest; Forest; Forest; Forest; Forest
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Peek

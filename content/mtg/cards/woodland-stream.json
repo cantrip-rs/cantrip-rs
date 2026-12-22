@@ -1,0 +1,5 @@
+{
+  "name": "Woodland Stream",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {G} or {U}."
+}

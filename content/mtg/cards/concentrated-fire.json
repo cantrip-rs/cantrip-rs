@@ -1,0 +1,6 @@
+{
+  "name": "Concentrated Fire",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Concentrated Fire deals 5 damage to target creature."
+}

@@ -1,0 +1,46 @@
+# Capture of Jingzhou {3}{U}{U} "Take an extra turn after this one." Two copies: the first is cast on turn 1 (Bot1's five Moxen), giving
+# extra turn 2. On turn 2 the Moxen untap and Bot1 casts the second copy, which gives extra turn 3. Turn 4 then goes to Bot2 (CR 500.7).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Capture of Jingzhou
+Capture of Jingzhou
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Capture of Jingzhou.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Capture of Jingzhou.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
+Bot1.Graveyard.Count = 2

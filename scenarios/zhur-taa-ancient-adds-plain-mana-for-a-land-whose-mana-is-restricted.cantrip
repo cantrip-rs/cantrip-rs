@@ -1,0 +1,45 @@
+# Zhur-Taa Ancient "doesn't care about any restrictions or riders your lands put on the mana they produce" (its ruling; CR
+# 106.6): Great Hall of the Biblioplex tapped (paying 1 life) for blue mana, which only instants and sorceries may spend,
+# and Zhur-Taa Ancient adds a {U} with no restriction. That unrestricted {U} pays for Flitterwing Nuisance, a creature
+# spell the Hall's {U} could not pay for, and the Hall's restricted {U} stays in the pool. Zhur-Taa is cast on turn 3 with
+# Black Lotus (three red), Mountain and Forest (five mana).
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Zhur-Taa Ancient
+Great Hall of the Biblioplex
+Flitterwing Nuisance
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Great Hall of the Biblioplex.Play
+Bot1.Battlefield.Great Hall of the Biblioplex.Activate(Ability: Pay 1 life; Color: U)
+? Bot1.Mana = {U} {U} (InstantOrSorcerySpells)
+Bot1.Hand.Flitterwing Nuisance.Cast
+? Bot1.Mana = {U} (InstantOrSorcerySpells)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot1.Battlefield.Zhur-Taa Ancient.Power = 7
+Bot1.Graveyard = Black Lotus

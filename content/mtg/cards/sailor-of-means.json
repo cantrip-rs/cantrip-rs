@@ -1,0 +1,8 @@
+{
+  "name": "Sailor of Means",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

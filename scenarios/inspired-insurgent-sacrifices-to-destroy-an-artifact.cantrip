@@ -1,0 +1,33 @@
+# Inspired Insurgent ({1}{W} 2/2): "{1}, Sacrifice this creature: Destroy target artifact or enchantment." Bot2's Mox Emerald (artifact, turn 2)
+# is destroyed on turn 3; Bot1 pays {1} with Mox Sapphire, and the Insurgent goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Inspired Insurgent
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inspired Insurgent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Inspired Insurgent.Activate(Bot2.Battlefield.Mox Emerald)
+
+[Expect]
+Bot2.Graveyard = Mox Emerald
+Bot1.Graveyard = Inspired Insurgent

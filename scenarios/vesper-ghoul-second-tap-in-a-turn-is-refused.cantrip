@@ -1,0 +1,41 @@
+# Vesper Ghoul is tapped by its first activation, so a second one the same turn is refused (CR 602.2, 605.1a) and costs no
+# further life: Bot1 stays at 19 after the blue activation. Set up as in its sibling scenario (cast on turn 3, usable on turn 5).
+
+[Bot1 Deck]
+Mox Jet
+Plains
+Plains
+Vesper Ghoul
+Ancestral Recall
+Plains
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Vesper Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vesper Ghoul.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Life = 19
+! Bot1.Battlefield.Vesper Ghoul.Activate(Color: Green)
+? Bot1.Life = 19
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Vesper Ghoul.Tapped = true

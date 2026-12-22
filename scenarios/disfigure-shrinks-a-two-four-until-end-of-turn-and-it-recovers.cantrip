@@ -1,0 +1,38 @@
+# Disfigure is -2/-2 "until end of turn" (CR 611.2a, 514.2): Six (2/4) is 0/2 and alive after it resolves - toughness 2 is not
+# lethal - and back to 2/4 once the turn is over (the Main1 of Bot2's turn 4 is after the cleanup step).
+
+[Bot1 Deck]
+Mox Jet
+Disfigure
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Six
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Six.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Six)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Six.Power = 0
+? Bot2.Battlefield.Six.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Six.Power = 2
+Bot2.Battlefield.Six.Toughness = 4
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Disfigure

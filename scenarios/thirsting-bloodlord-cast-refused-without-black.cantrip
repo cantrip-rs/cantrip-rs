@@ -1,0 +1,50 @@
+# Thirsting Bloodlord ({2}{B}{B}): refused for lack of black. Turn 1: 4 sources are untapped, enough in number but with 1 black for the 2 the cost needs. The cast is refused (the Thirsting Bloodlord stays in hand). Turn 3: the drawn Mox Jet completes the cost and the Thirsting Bloodlord is cast.
+
+[Bot1 Deck]
+Thirsting Bloodlord
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Ornithopter
+Ornithopter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Thirsting Bloodlord.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Thirsting Bloodlord.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thirsting Bloodlord.Tapped = false

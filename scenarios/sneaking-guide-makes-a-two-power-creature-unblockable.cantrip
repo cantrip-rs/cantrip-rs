@@ -1,0 +1,51 @@
+# Sneaking Guide ({R}, 1/1): "{2}, {T}: Target creature with power 2 or less can't be blocked this turn." The Guide is cast on turn 1
+# with Mox Ruby's {R}; on turn 5 two Moxen pay {2} and tap it for Grizzly Bears, which Bot2's Llanowar Elves cannot block (CR 509.1, 602.5).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Sneaking Guide
+Grizzly Bears
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sneaking Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sneaking Guide.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.Sneaking Guide.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18

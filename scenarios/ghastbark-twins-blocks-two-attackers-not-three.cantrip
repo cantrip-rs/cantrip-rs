@@ -1,0 +1,44 @@
+# CR 509.1a: Ghastbark Twins ("can block an additional creature each combat") can block two of three attackers, but a third block is refused.
+[Bot1 Deck]
+Ghastbark Twins
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Black Lotus
+Mountain x20
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Phyrexian Walker
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghastbark Twins.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Phyrexian Walker#1; Phyrexian Walker#2)
+! Bot1.Block(Ghastbark Twins > Memnite; Ghastbark Twins > Phyrexian Walker#1; Ghastbark Twins > Phyrexian Walker#2)
+Bot1.Block(Ghastbark Twins > Memnite; Ghastbark Twins > Phyrexian Walker#1)
+[T4 Bot2.Main2]
+[Expect]
+Bot2.Graveyard = Phyrexian Walker; Memnite
+Bot1.Life = 20

@@ -1,0 +1,37 @@
+# Precision Bolt deals 3 damage to any target (CR 120.3). On Steel Wall (0/4) the 3 damage stays marked and the Wall survives: toughness 4
+# is not exceeded. Precision Bolt is a sorcery, so it is cast in Bot1's main phase. Bot2 casts Steel Wall on turn 2 with Mox Pearl and Island.
+[Bot1 Deck]
+Mox Ruby
+Precision Bolt
+Island
+Island
+Island x14
+[Bot2 Deck]
+Steel Wall
+Mox Pearl
+Island
+Island x14
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Precision Bolt.Cast(Bot2.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Steel Wall.Damage = 3
+Bot2.Battlefield.Steel Wall.Power = 0

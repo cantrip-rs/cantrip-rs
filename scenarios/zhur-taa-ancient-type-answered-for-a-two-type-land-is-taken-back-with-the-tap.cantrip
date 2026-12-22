@@ -1,0 +1,49 @@
+# Zhur-Taa Ancient's question - which type of the {W}{U} Azorius Chancery produced to add (CR 106.12a, 605.4a) - is asked by a
+# triggered mana ability as the Chancery's mana ability resolves, and the tap is taken back with it (Bot1.Undo). Turn 7
+# Bot1 taps the Chancery, chooses {U} for {W}{U}{U}, and takes it back: the Chancery is untapped and the pool empty.
+# Tapped again, Zhur-Taa Ancient asks again and {W} is the answer, so the pool holds {W}{W}{U}. Zhur-Taa Ancient is cast on turn 3.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Zhur-Taa Ancient
+Azorius Chancery
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Azorius Chancery.Play
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Azorius Chancery.Activate
+Bot1.Modes({U})
+? Bot1.Mana = {W}{U}{U}
+? Bot1.Battlefield.Azorius Chancery.Tapped = true
+Bot1.Undo
+? Bot1.Mana =
+? Bot1.Battlefield.Azorius Chancery.Tapped = false
+Bot1.Battlefield.Azorius Chancery.Activate
+Bot1.Modes({W})
+? Bot1.Mana = {W}{W}{U}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Azorius Chancery.Tapped = true

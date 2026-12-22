@@ -1,0 +1,6 @@
+{
+  "name": "Final Reward",
+  "manaCost": "{4}{B}",
+  "type": "Instant",
+  "oracleText": "Exile target creature."
+}

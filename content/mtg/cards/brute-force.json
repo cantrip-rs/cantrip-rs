@@ -1,0 +1,6 @@
+{
+  "name": "Brute Force",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +3/+3 until end of turn."
+}

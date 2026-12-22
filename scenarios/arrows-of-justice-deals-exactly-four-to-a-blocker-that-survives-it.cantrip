@@ -1,0 +1,50 @@
+# Arrows of Justice {2}{R/W}: 4 damage to target attacking or blocking creature. Turn 3 Bot2's Barkweave Crusher (2/5) blocks
+# Bot1's Savannah Lions (2/1); Arrows deals exactly 4, so the Crusher survives with 4 damage marked. Then the Lions' 2 combat
+# damage makes 6 >= 5 and the Crusher dies; the Crusher's 2 damage kills the Lions too.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Arrows of Justice
+Plains x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Barkweave Crusher
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Barkweave Crusher.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Barkweave Crusher > Savannah Lions)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Arrows of Justice.Cast(Bot2.Battlefield.Barkweave Crusher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2

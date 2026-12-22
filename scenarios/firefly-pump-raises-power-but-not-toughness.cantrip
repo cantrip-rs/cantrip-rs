@@ -1,0 +1,40 @@
+# Firefly (1/1 Flying; "{R}: This creature gets +1/+0 until end of turn."), {3}{R}. Four Moxen pay for it on turn 1.
+# Turn 3: one Mountain-paid pump leaves it at Power 2 and Toughness 1 (CR 613.4c: a +1/+0 pump changes power only).
+# Checked in turn 3 main phase, while the pump lasts until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Firefly
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Firefly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Firefly.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Firefly.Power = 2
+Bot1.Battlefield.Firefly.Toughness = 1

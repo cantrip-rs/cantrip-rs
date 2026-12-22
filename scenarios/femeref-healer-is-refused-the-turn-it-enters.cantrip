@@ -1,0 +1,26 @@
+# Femeref Healer "{T}: Prevent the next 1 damage that would be dealt to any target this turn." Its {T} cost cannot be paid the turn it enters (CR 302.6, 602.5a): refused on turn 1, offered on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Femeref Healer
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Femeref Healer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Femeref Healer.Activate(Bot1; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Femeref Healer.Activate(Bot1)
+? Bot1.Battlefield.Femeref Healer.Tapped = true
+
+[Expect]
+Bot1.Life = 20

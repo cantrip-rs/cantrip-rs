@@ -1,0 +1,24 @@
+# Voidslime can target a spell its controller controls (CR 115.1, 701.6). Bot1 casts Ornithopter, then counters that own spell with
+# Voidslime paid by Black Lotus (blue) and Mox Emerald (green). Both spells' cards go to Bot1's graveyard and nothing stays on the stack.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Voidslime
+Ornithopter
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Voidslime.Cast(Stack.Ornithopter)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Voidslime; Ornithopter; Black Lotus
+Bot1.Battlefield = Mox Emerald

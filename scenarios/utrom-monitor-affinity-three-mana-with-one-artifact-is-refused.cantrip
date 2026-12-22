@@ -1,0 +1,36 @@
+# Utrom Monitor costs {4}{U} less one per artifact Bot1 controls. Bot1 has one Mox (cost {3}{U} = 4) and three mana by turn 3,
+# so the cast is refused. Bot2's four Ornithopters are artifacts it doesn't control and must not reduce the cost.
+
+[Bot1 Deck]
+Mox Sapphire
+Utrom Monitor
+Island x5
+Island x13
+
+[Bot2 Deck]
+Ornithopter x4
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Utrom Monitor.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5

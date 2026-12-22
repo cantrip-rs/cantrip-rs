@@ -1,0 +1,26 @@
+# Boros Recruit, cost {R/W} (CR 107.4e): paid with red from Mox Ruby it is the same 1/1 first striker, so the hybrid symbol
+# takes either colour. A second Recruit cannot be cast the same turn once the Mox is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Boros Recruit
+Boros Recruit
+Island x37
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boros Recruit.Cast
+Bot1.Pass
+! Bot1.Hand.Boros Recruit.Cast(Mana: short)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Boros Recruit.Power = 1
+Bot1.Battlefield.Boros Recruit.Toughness = 1
+Bot1.Battlefield.Boros Recruit.Keywords = FirstStrike
+Bot1.Hand = Boros Recruit; Island; Island; Island; Island

@@ -1,0 +1,11 @@
+{
+  "name": "Aesthir Glider",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Bird Construct",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can't block.",
+  "keywords": [
+    "Flying"
+  ]
+}

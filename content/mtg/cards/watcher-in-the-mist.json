@@ -1,0 +1,11 @@
+{
+  "name": "Watcher in the Mist",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+  "keywords": [
+    "Flying"
+  ]
+}

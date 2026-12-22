@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Bazaar",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{T}: Draw two cards, then discard three cards."
+}

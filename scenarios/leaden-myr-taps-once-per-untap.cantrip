@@ -1,0 +1,29 @@
+# Leaden Myr taps for {B} on turn 3 and a second activation the same turn is refused: it stays tapped until Bot1's next untap step.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Leaden Myr
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leaden Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Leaden Myr.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Leaden Myr.Activate
+[Expect]
+Bot1.Battlefield.Leaden Myr.Tapped = true

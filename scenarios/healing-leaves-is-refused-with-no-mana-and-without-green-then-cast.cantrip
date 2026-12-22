@@ -1,0 +1,27 @@
+# Healing Leaves costs {G}. With nothing on the battlefield it is refused (CR 601.2f, 118.3: no mana at all cannot pay {G}); with only a Mox Ruby, one mana of the wrong colour, it is refused again; with Mox Emerald it is cast, and its second mode prevents the next 3 damage to Bot1.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Healing Leaves
+Island x24
+[Bot2 Deck]
+Island x27
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Healing Leaves.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Healing Leaves.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Healing Leaves.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Healing Leaves

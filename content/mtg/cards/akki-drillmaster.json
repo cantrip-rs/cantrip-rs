@@ -1,0 +1,8 @@
+{
+  "name": "Akki Drillmaster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Target creature gains haste until end of turn."
+}

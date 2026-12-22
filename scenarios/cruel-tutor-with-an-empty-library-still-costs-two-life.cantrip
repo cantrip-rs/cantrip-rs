@@ -1,0 +1,28 @@
+# "You lose 2 life" is not conditional on finding anything (CR 608.2c): with an empty library the search finds nothing, and Bot1 still goes to 18.
+# Bot1's deck is exactly its seven opening cards, so the library is empty from the start.
+
+[Bot1 Deck]
+Black Lotus
+Cruel Tutor
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cruel Tutor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Library.Count = 0

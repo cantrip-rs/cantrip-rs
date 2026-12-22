@@ -1,0 +1,8 @@
+{
+  "name": "Utopia Tree",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "{T}: Add one mana of any color."
+}

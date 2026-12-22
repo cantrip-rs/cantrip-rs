@@ -1,0 +1,8 @@
+{
+  "name": "Akoum Boulderfoot",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, it deals 1 damage to any target."
+}

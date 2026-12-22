@@ -1,0 +1,8 @@
+{
+  "name": "Celebrity Fencer",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Alliance — Whenever another creature you control enters, put a +1/+1 counter on this creature."
+}

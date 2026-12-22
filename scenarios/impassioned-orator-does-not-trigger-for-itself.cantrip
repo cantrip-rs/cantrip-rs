@@ -1,0 +1,25 @@
+# Impassioned Orator, {1}{W} 2/2 Human Cleric: "Whenever another creature you control enters, you gain 1 life." (CR 603.2,
+# 603.6a). Cast with Black Lotus's white mana, it enters without a trigger on itself, so Bot1 stays at 20 life. The 2/2 body
+# is read from the card, not from its Oracle text.
+
+[Bot1 Deck]
+Black Lotus
+Impassioned Orator
+Island x38
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Impassioned Orator.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Impassioned Orator.Power = 2
+Bot1.Battlefield.Impassioned Orator.Toughness = 2
+Bot1.Battlefield.Impassioned Orator.Types = Creature
+Bot1.Life = 20

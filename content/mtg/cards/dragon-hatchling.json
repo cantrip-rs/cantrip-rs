@@ -1,0 +1,11 @@
+{
+  "name": "Dragon Hatchling",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dragon",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

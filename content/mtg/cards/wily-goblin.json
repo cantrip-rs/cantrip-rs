@@ -1,0 +1,8 @@
+{
+  "name": "Wily Goblin",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Goblin Pirate",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

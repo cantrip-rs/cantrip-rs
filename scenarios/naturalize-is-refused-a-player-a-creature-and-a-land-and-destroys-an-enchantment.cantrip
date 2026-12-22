@@ -1,0 +1,47 @@
+# Naturalize: "Destroy target artifact or enchantment." With {1}{G} paid for, it is refused Bot2 (a player), Bot2's Elvish Mystic (a nonartifact creature) and Bot2's Forest (a land) as targets (CR 115.1, 115.4); Bot2's Fastbond, an enchantment, is a legal target and is destroyed. The Mystic and the Forest stay.
+
+[Bot1 Deck]
+Forest
+Forest
+Naturalize
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Elvish Mystic
+Fastbond
+Forest x3
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Hand.Naturalize.Cast(Bot2)
+! Bot1.Hand.Naturalize.Cast(Bot2.Battlefield.Elvish Mystic)
+! Bot1.Hand.Naturalize.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Naturalize.Cast(Bot2.Battlefield.Fastbond)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Fastbond
+Bot2.Battlefield = Mox Emerald; Forest; Elvish Mystic
+Bot1.Graveyard = Naturalize

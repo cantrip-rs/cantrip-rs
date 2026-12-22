@@ -1,0 +1,26 @@
+# Vault of Whispers taps for {B} on turn 1; a second activation that turn is refused (tapped). On turn 3 it untaps and taps for {B} again.
+[Bot1 Deck]
+Vault of Whispers
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Vault of Whispers.Play
+Bot1.Battlefield.Vault of Whispers.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Vault of Whispers.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vault of Whispers.Activate
+? Bot1.Mana = {B}
+[Expect]
+Bot1.Battlefield.Vault of Whispers.Tapped = true

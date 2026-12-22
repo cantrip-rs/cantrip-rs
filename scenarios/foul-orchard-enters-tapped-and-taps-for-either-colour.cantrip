@@ -1,0 +1,25 @@
+# Foul Orchard: "enters tapped" and "{T}: Add {B} or {G}." It enters tapped on turn 1 (CR 614.1c), so tapping it then is refused; on turn 3
+# it taps for Black and, on turn 5, for Green (CR 605.1a).
+
+[Bot1 Deck]
+Foul Orchard
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Foul Orchard.Play
+? Bot1.Battlefield.Foul Orchard.Tapped = true
+! Bot1.Battlefield.Foul Orchard.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Foul Orchard.Activate(Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Foul Orchard.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield = Foul Orchard

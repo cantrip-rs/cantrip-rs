@@ -1,0 +1,30 @@
+# Keldon Raider {2}{R}{R} 4/3 (CR 603.1, 701.9a, 121.1): its enters trigger is accepted, Ornithopter is discarded and the top card of the library, Mox Jet, is drawn into the hand.
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Keldon Raider
+Lightning Bolt
+Ornithopter
+Plains
+Mox Jet
+Plains
+Mountain x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Raider.Cast
+Bot1.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand = Lightning Bolt; Mox Jet; Plains
+Bot1.Battlefield.Keldon Raider.Power = 4
+Bot1.Battlefield.Keldon Raider.Toughness = 3

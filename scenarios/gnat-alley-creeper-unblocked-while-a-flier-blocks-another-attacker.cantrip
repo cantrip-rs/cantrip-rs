@@ -1,0 +1,56 @@
+# Gnat Alley Creeper 3/1 {2}{R}: "can't be blocked by creatures with flying." On turn 5 Bot2's Ornithopter (a 0/2 flier) blocks Grizzly Bears.
+# The Creeper, which that flier cannot block, is unblocked and deals 3; the Ornithopter dies to the Bears. The refusal alone is in
+# gnat-alley-creeper-cannot-be-blocked-by-a-flier.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Gnat Alley Creeper
+Black Lotus
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gnat Alley Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gnat Alley Creeper > Bot2; Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)

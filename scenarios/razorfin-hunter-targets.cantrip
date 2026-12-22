@@ -1,0 +1,44 @@
+# Razorfin Hunter ({U}{R}, 1/1): "{T}: This creature deals 1 damage to any target." It can target a player (Bot2 here, then
+# Bot1 itself), it is tapped by the first activation so a second one is refused the same turn, and it is summoning sick on its
+# first turn (CR 602.5a). Mana: Mox Sapphire (U) and Mox Ruby (R) pay the {U}{R} exactly.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Razorfin Hunter
+Island
+Island
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Razorfin Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Razorfin Hunter.Activate(Bot2; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Razorfin Hunter.Activate(Bot2)
+! Bot1.Battlefield.Razorfin Hunter.Activate(Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Razorfin Hunter.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield.Razorfin Hunter.Tapped = true

@@ -1,0 +1,52 @@
+# Brute Force ({R}, instant): "Target creature gets +3/+3 until end of turn." Repaired from the held-back file: its Bot1 Llanowar Elves needed
+# green (Forest), and Bot2's Lightning Bolt needed red (Mountain). Bot1 targets its Elves; Bot2 answers with Bolt, which kills the 1/1 first.
+# Brute Force then has an illegal target and does nothing; it goes to the graveyard (CR 608.2b).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Brute Force
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Brute Force; Llanowar Elves
+Bot2.Graveyard = Lightning Bolt

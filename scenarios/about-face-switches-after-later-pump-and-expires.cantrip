@@ -1,0 +1,47 @@
+# About Face switches Giver of Runes from 1/2 to 2/1; a later +1/+0 (Dowsing Device) is applied before the switch, and both expire (CR 613.4d, 611.2a). Mox Ruby is refused as About Face's target (not a creature).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Giver of Runes
+About Face
+Dowsing Device
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Giver of Runes.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.About Face.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.About Face.Cast(Bot1.Battlefield.Giver of Runes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giver of Runes.Power = 2
+? Bot1.Battlefield.Giver of Runes.Toughness = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dowsing Device.Cast
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Giver of Runes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giver of Runes.Power = 2
+? Bot1.Battlefield.Giver of Runes.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Giver of Runes.Power = 1
+Bot1.Battlefield.Giver of Runes.Toughness = 2

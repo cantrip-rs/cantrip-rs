@@ -1,0 +1,6 @@
+{
+  "name": "Luminous Bonds",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature can't attack or block."
+}

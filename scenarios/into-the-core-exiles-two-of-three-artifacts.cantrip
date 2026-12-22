@@ -1,0 +1,45 @@
+# Into the Core exiles exactly the two targets named, out of three artifacts Bot2 controls (Memnite, Mox Pearl, Mox Sapphire). Turn 3:
+# Bot1 pays {2}{R}{R} (Black Lotus RRR plus Mox Jet) and names Memnite and Mox Pearl. Both are exiled; Mox Sapphire stays.
+[Bot1 Deck]
+Into the Core
+Black Lotus
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island x13
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Sapphire
+Island x17
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Into the Core.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Mox Pearl = (absent)
+Exile = Memnite; Mox Pearl
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Mox Sapphire.Tapped = false

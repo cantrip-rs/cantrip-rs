@@ -1,0 +1,6 @@
+{
+  "name": "Lapse of Certainty",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard."
+}

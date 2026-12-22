@@ -1,0 +1,32 @@
+# Sacred Peaks, a Mountain Plains land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Plains type taps it for {W} and the colors of types it lacks ({U}, {B}, {G}) are refused. It is a colorless Land with no
+# power or toughness.
+
+[Bot1 Deck]
+Sacred Peaks
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sacred Peaks.Play
+? Bot1.Battlefield.Sacred Peaks.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sacred Peaks.Activate(Ability: {U})
+! Bot1.Battlefield.Sacred Peaks.Activate(Ability: {B})
+! Bot1.Battlefield.Sacred Peaks.Activate(Ability: {G})
+Bot1.Battlefield.Sacred Peaks.Activate(Ability: {W})
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Sacred Peaks.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sacred Peaks.Tapped = true
+Bot1.Battlefield.Sacred Peaks.Types = Land
+Bot1.Battlefield.Sacred Peaks.Subtypes = Mountain; Plains
+Bot1.Battlefield.Sacred Peaks.Supertypes = (absent)
+Bot1.Battlefield.Sacred Peaks.Colors = (absent)
+Bot1.Battlefield.Sacred Peaks.Power = (absent)
+Bot1.Battlefield.Sacred Peaks.Toughness = (absent)

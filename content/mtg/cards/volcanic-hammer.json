@@ -1,0 +1,6 @@
+{
+  "name": "Volcanic Hammer",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Volcanic Hammer deals 3 damage to any target."
+}

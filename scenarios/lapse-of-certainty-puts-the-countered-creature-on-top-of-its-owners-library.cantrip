@@ -1,0 +1,54 @@
+# Lapse of Certainty counters a creature spell too: Bot1's Grizzly Bears (cast on turn 3, paid by Forest and Island) is put
+# on top of Bot1's library, not into its graveyard. Bot1 draws it on turn 5 and the battlefield has no Bears. Lapse is paid
+# by Bot2's Moxen and Plains as in the Bolt scenario.
+
+[Bot1 Deck]
+Forest
+Grizzly Bears
+Island
+Island x4
+Island x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Lapse of Certainty
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lapse of Certainty.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Lapse of Certainty
+Bot1.Hand = Island; Island; Island; Island; Island; Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)

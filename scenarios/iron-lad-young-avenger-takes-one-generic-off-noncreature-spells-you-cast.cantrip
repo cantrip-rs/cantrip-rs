@@ -1,0 +1,55 @@
+# "Noncreature spells you cast cost {1} less to cast" (CR 601.2f, 118.7a). Turn 1: Iron Lad is paid by Island, Mox Pearl and Mox Jet,
+# leaving Mox Ruby untapped. Lightning Greaves ({2}) then costs {1}: Mox Ruby alone pays it, with an empty pool checked. Turn 3:
+# Lightning Bolt ({R}) has no generic part, so the discount does not make it free: it is paid by Mox Ruby (checked: the pool is empty
+# after the cast, so no R was left over). Greaves's Equip {0} is an ability with no mana to pay.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Iron Lad, Young Avenger
+Lightning Greaves
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron Lad, Young Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Greaves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Iron Lad, Young Avenger)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Lightning Greaves.AttachedTo = Iron Lad, Young Avenger
+Bot1.Graveyard = Lightning Bolt

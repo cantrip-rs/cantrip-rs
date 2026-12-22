@@ -1,0 +1,40 @@
+# Affinity for artifacts (CR 702.41a): Somber Hoverguard costs {5}{U} less {1} per artifact Bot1 controls. Mox Pearl and Mox Sapphire
+# bring it to {3}{U}: Island on turn 1 and on turn 3 plus the two moxen make four mana, so it is cast on turn 3 as a 3/2 flier.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Island
+Somber Hoverguard
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Somber Hoverguard.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Somber Hoverguard.Power = 3
+Bot1.Battlefield.Somber Hoverguard.Toughness = 2

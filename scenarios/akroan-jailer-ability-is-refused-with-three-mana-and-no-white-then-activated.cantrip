@@ -1,0 +1,49 @@
+# Akroan Jailer: "{2}{W}, {T}: Tap target creature." The ability's {W} must be paid with white mana (CR 602.2b, 118.3). Turn 3: Mox Jet, Mox Ruby and Mox Sapphire are untapped, three mana but none of it white (the Mox Pearl was tapped away in the first main phase and its mana emptied at the end of the phase), so the ability is refused. Turn 5: everything has untapped and the Mox Pearl pays the {W}.
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Akroan Jailer
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Plains x16
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akroan Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Akroan Jailer.Activate(Bot1.Battlefield.Ornithopter; Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Akroan Jailer.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Akroan Jailer.Tapped = true

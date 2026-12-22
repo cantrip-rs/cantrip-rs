@@ -1,0 +1,43 @@
+# Fault Line ({X}{R}{R}, instant): X damage to each creature without flying and each player. On turn 3 Bot1 casts it with X=2
+# (Black Lotus RRR + Mox Jet B). Both Memnites (non-flying 1/1s) die; Bot2's Ornithopter (flying) survives; each player loses 2.
+[Bot1 Deck]
+Fault Line
+Black Lotus
+Mox Jet
+Memnite
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x18
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fault Line.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2

@@ -1,0 +1,44 @@
+# Magus of the Candelabra {G} 1/2: "{X}, {T}: Untap X target lands." (CR 602.2.) Cast on turn 1 with Mox Emerald's G.
+# On turn 3 (no summoning sickness now, CR 302.6) Bot1 taps Forest#1 for {G}, pays X = 1 with that mana, and the Magus untaps Forest#1:
+# the land is untapped and taps for {G} again. The Magus itself is tapped; Mox Emerald is untouched.
+
+[Bot1 Deck]
+Mox Emerald
+Magus of the Candelabra
+Forest
+Forest
+Forest
+Island
+Island
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magus of the Candelabra.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Magus of the Candelabra.Activate(X: 1; Spend: G)
+Bot1.Target(Forest#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest#1.Tapped = false
+? Bot1.Battlefield.Magus of the Candelabra.Tapped = true
+Bot1.Battlefield.Forest#1.Activate
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Magus of the Candelabra.Tapped = true
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false

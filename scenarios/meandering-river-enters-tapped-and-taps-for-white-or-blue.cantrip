@@ -1,0 +1,25 @@
+# Meandering River, a Land: "This land enters tapped. {T}: Add {W} or {U}" (CR 614.1d). It enters tapped and cannot be tapped for mana that
+# turn (refused). On turn 3 it taps for {W}; on turn 5, the other of its colors, {U}, and never red.
+
+[Bot1 Deck]
+Meandering River
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Meandering River.Play
+? Bot1.Battlefield.Meandering River.Tapped = true
+? Bot1.Battlefield.Meandering River.Types = Land
+! Bot1.Battlefield.Meandering River.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Meandering River.Activate(Color: White)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Meandering River.Activate(Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Meandering River.Activate(Color: Red)
+
+[Expect]
+Bot1.Battlefield.Meandering River.Tapped = true

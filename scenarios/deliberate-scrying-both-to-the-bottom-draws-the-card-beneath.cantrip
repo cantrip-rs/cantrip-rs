@@ -1,0 +1,30 @@
+# Scry 2 may put both looked-at cards on the bottom (CR 701.22a): Lightning Bolt then Black Lotus go under the library, so the
+# draw takes the third card, Counterspell, which was not looked at. Mox Sapphire and Island pay Deliberate's {1}{U}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Deliberate
+Island
+Island
+Island
+Island
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deliberate.Cast
+Bot1.Arrange( | Lightning Bolt; Black Lotus)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Counterspell
+Bot1.Library = Mountain; Lightning Bolt; Black Lotus

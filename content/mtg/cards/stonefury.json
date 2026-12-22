@@ -1,0 +1,6 @@
+{
+  "name": "Stonefury",
+  "manaCost": "{3}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Stonefury deals damage to target creature equal to the number of lands you control."
+}

@@ -1,0 +1,42 @@
+# Silver Raven ({U}, 1/1 flying): Flying (CR 702.9b). Cast on turn 1 (the scry sends a Mountain to the bottom). On turn 3 Bot2 has a
+# ground creature (Elvish Mystic) and a flier (Ornithopter): the Mystic's block is refused, the Ornithopter's is allowed, so the
+# Raven is blocked (1 block) and Bot2 stays at 20.
+
+[Bot1 Deck]
+Island
+Silver Raven
+Island
+Island
+Island
+Island
+Island
+Mountain
+Island x14
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Raven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Silver Raven > Bot2)
+! Bot2.Block(Elvish Mystic > Silver Raven)
+Bot2.Block(Ornithopter > Silver Raven)
+? Combat.Blocks.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20

@@ -1,0 +1,49 @@
+# Rise Again ({4}{B} sorcery): "Return target creature card from your graveyard to the battlefield." (CR 115.1, 608.2b) On turn 3,
+# Bot1 has five mana (Mox Ruby, Mox Pearl, Mox Jet, Mountain, Island) so mana is not the limit. The only card in the graveyard is
+# Lightning Bolt (not a creature card), so there is no legal target and the cast is refused. Lightning Bolt went to the graveyard on
+# turn 1 after hitting Bot2 for 3 (20 -> 17).
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain
+Rise Again
+Mox Pearl
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Rise Again.Cast(Bot1.Graveyard.Lightning Bolt)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 2
+Stack.Count = 0

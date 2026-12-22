@@ -1,0 +1,42 @@
+# Sky-Eel School (Sky-Eel School, {3}{U}{U} 3/3): paid from Black Lotus, Mox Pearl and Mox Sapphire on turn 1. Its enters trigger draws the top Island and then discards one (CR 603.6a, 701.9a),
+# so the hand ends at three Islands, the library at 32, and the graveyard holds the discarded Island and Black Lotus. The Flying keyword and the base
+# 3/3 are the card's own (CR 702.9a), so a wrong base or a missing keyword fails the Expect block.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sky-Eel School
+Island x3
+Island x33
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sky-Eel School.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Battlefield.Sky-Eel School.Keywords = Flying
+Bot1.Battlefield.Sky-Eel School.Power = 3
+Bot1.Battlefield.Sky-Eel School.Toughness = 3
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 32
+Bot1.Graveyard = Island; Black Lotus

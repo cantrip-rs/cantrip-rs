@@ -1,0 +1,28 @@
+# Gathering Throng: "you may search your library for any number of cards named Gathering Throng, reveal them, put them into your hand, then shuffle" (CR 701.23). Bot1 declines the search (Bot1.Decline), so
+# nothing is found or revealed: the hand is five cards and the third Gathering Throng, a legal find, is still in the library.
+
+[Bot1 Deck]
+Black Lotus
+Gathering Throng
+Gathering Throng
+Island x4
+Gathering Throng
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gathering Throng.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot1.Library = Gathering Throng; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Revealed = (absent)

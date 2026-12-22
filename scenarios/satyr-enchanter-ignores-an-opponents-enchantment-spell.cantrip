@@ -1,0 +1,35 @@
+# Satyr Enchanter draws for "you" only: Bot2's Flood on its turn 2 is not a spell Bot1 casts, so Bot1 draws nothing (CR 603.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Satyr Enchanter
+Island x10
+Island x4
+
+[Bot2 Deck]
+Island
+Flood
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Satyr Enchanter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Flood
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 3

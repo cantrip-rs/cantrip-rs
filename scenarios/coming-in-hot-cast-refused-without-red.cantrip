@@ -1,0 +1,41 @@
+# Coming In Hot ({R}): refused for lack of red. Turn 1: 1 sources are untapped, enough in number but with 0 red for the 1 the cost needs. The cast is refused (the Coming In Hot stays in hand). Turn 3: the drawn Mox Ruby completes the cost and the Coming In Hot is cast.
+
+[Bot1 Deck]
+Coming In Hot
+Mox Emerald
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Coming In Hot.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Coming In Hot.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Coming In Hot

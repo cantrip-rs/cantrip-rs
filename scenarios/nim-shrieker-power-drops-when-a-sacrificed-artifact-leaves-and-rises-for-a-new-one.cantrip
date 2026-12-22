@@ -1,0 +1,39 @@
+# Nim Shrieker counts the artifacts its controller controls as they are: Black Lotus is sacrificed when tapped for mana
+# (CR 701.17a), so it does not count when Nim is cast from its mana (2 Moxen left: power 2). Mox Sapphire cast on turn 3
+# makes it 3. The sacrifice happens before the cast, so the Lotus is not counted at all.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Nim Shrieker
+Mox Sapphire
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nim Shrieker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nim Shrieker.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nim Shrieker.Power = 3
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Mox Pearl.Tapped = false

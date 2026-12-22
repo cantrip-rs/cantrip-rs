@@ -1,0 +1,45 @@
+# Workshop Assistant: "When this creature dies, return another target artifact card from your graveyard to your hand."
+# (CR 603.10a: the trigger looks back at the Assistant; it goes on the stack with both creatures already in the graveyard.)
+# Bot1 controls the Assistant and a Memnite (the sacrificed Black Lotus is in the graveyard as well). Bot2's Pyroclasm kills both at once. The Assistant's own card is refused as a target; the Memnite
+# card that died with it is chosen over the Lotus and goes to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Workshop Assistant
+Memnite
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Pyroclasm
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Workshop Assistant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Workshop Assistant)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Memnite; Swamp; Swamp; Swamp; Swamp
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Workshop Assistant.Power = 1
+Bot1.Graveyard.Memnite = (absent)
+Bot1.Graveyard.Count = 2

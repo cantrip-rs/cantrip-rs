@@ -1,0 +1,41 @@
+# Aang's Defense costs {W} (CR 601.2f, 118.3). Bot1 taps its only Plains for the Lions on turn 1, and on turn 3 taps it again so the mana
+# empties and it stays tapped through Bot2's turn 4; the Island it plays gives {U}, not {W}. When Bot2's Elite Vanguard attacks and
+# Savannah Lions block it, the Lions is a legal target, but the instant is refused for want of white. The creatures trade, 2 damage each.
+
+[Bot1 Deck]
+Plains
+Island
+Savannah Lions
+Memnite
+Aang's Defense
+Plains x35
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Plains x38
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+[T4 Bot2.Main1]
+Bot2.Attack(Elite Vanguard > Bot1)
+Bot1.Block(Savannah Lions > Elite Vanguard)
+! Bot1.Hand.Aang's Defense.Cast(Bot1.Battlefield.Savannah Lions; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Elite Vanguard
+Bot1.Life = 20

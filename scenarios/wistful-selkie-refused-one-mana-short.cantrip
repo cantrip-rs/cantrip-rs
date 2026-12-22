@@ -1,0 +1,29 @@
+# Wistful Selkie ({G/U}{G/U}{G/U}, 2/2): "When this creature enters, draw a card." Repaired from the held-back file, which had the wrong cost.
+# Each hybrid symbol takes green or blue (CR 107.4e). A Forest and Mox Emerald give two green, one short of three hybrid symbols, so the
+# cast is refused. The one land per turn is spent on the Forest, so no third source is available (CR 601.2f).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Wistful Selkie
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Wistful Selkie.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald
+Bot1.Hand = Wistful Selkie; Island; Island; Island; Island

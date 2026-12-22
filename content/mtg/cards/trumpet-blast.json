@@ -1,0 +1,6 @@
+{
+  "name": "Trumpet Blast",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Attacking creatures get +2/+0 until end of turn."
+}

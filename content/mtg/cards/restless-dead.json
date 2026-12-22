@@ -1,0 +1,8 @@
+{
+  "name": "Restless Dead",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Skeleton",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}: Regenerate this creature."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Fledgling Djinn",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Djinn",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nAt the beginning of your upkeep, this creature deals 1 damage to you.",
+  "keywords": [
+    "Flying"
+  ]
+}

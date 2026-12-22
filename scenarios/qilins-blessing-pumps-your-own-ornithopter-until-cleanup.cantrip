@@ -1,0 +1,31 @@
+# Qilin's Blessing ({W} instant: "Target creature gets +2/+2 until end of turn"): Bot1 pays {W} with a Plains and pumps its own
+# Ornithopter (0/2) to 2/4. The pump ends at cleanup (CR 514.2): on turn 4 it is 0/2 again.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Qilin's Blessing
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate(Ability: {W})
+Bot1.Hand.Qilin's Blessing.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Qilin's Blessing
+Bot1.Life = 20

@@ -1,0 +1,42 @@
+# Bathe in Dragonfire's 4 damage on Bot1's own Armored Whirl Turtle (0/5) is not lethal: the Turtle stays on the battlefield (CR 704.5g).
+# Turtle is cast on turn 1 for three Moxen; Bathe on turn 3 is paid by the same three Moxen, the untapped second Mountain unused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Armored Whirl Turtle
+Bathe in Dragonfire
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Armored Whirl Turtle.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bathe in Dragonfire.Cast(Bot1.Battlefield.Armored Whirl Turtle)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Armored Whirl Turtle.Toughness = 5
+Bot1.Graveyard = Bathe in Dragonfire
+Stack.Count = 0

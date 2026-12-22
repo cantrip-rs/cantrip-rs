@@ -1,0 +1,6 @@
+{
+  "name": "Builder's Blessing",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "Untapped creatures you control get +0/+2."
+}

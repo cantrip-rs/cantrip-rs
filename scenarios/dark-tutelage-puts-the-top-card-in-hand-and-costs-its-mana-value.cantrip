@@ -1,0 +1,37 @@
+# Dark Tutelage ({2}{B}): at the beginning of Bot1's upkeep it reveals the top card (Lightning Bolt, mana value 1) and puts it in
+# hand, and Bot1 loses 1 life. The draw step then draws the next card (an Island), so the hand is Bot1's three Islands, Bolt, Island.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Dark Tutelage
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dark Tutelage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot1.Hand.Count = 5

@@ -1,0 +1,27 @@
+# Silver Raven ({U}, 1/1 flyer): "Flying. When this creature enters, scry 1." Repaired from the held-back file, which gave it {2}{W}.
+# Its cost is one blue mana. A Plains makes white, the wrong colour, so the cast is refused and the Raven stays in hand (CR 107.4, 601.2f).
+
+[Bot1 Deck]
+Plains
+Silver Raven
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Silver Raven.Cast(Mana: short)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Silver Raven.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains
+Bot1.Hand = Silver Raven; Island; Island; Island; Island; Island

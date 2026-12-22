@@ -1,0 +1,8 @@
+{
+  "name": "Viashino Fangtail",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Lizard Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}: This creature deals 1 damage to any target."
+}

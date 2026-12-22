@@ -1,0 +1,40 @@
+# Magus of the Mirror's exchange is "Activate only during your upkeep" (CR 602.5b). On turn 3 the Magus is no longer summoning sick
+# and untapped, so only the restriction can refuse it: the activation is refused in Bot1's main phase and offered in Bot1's upkeep on
+# turn 5, where it exchanges 12 and 5. Two Black Lotuses pay the {4}{B}{B} on turn 1.
+
+[Life]
+Bot1: 12
+Bot2: 5
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Magus of the Mirror
+Island
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Magus of the Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+? Bot1.Battlefield.Magus of the Mirror.Tapped = false
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 5
+Bot2.Life = 12
+Bot1.Graveyard.Count = 3

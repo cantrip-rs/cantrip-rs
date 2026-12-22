@@ -1,0 +1,41 @@
+# Bladed Battle-Fan "When this Equipment enters, attach it to target creature you control": Bot1 controls no creature, only Bot2's
+# Savannah Lions is on the battlefield. The trigger has no legal target (CR 603.3d, 608.2b), so the Fan stays unattached and the
+# Lions stay a 2/1 (no +1/+0 from it).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Bladed Battle-Fan
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bladed Battle-Fan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Damage = 0

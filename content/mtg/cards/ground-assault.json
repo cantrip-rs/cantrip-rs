@@ -1,0 +1,6 @@
+{
+  "name": "Ground Assault",
+  "manaCost": "{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Ground Assault deals damage to target creature equal to the number of lands you control."
+}

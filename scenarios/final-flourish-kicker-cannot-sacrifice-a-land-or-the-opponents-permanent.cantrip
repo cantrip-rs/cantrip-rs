@@ -1,0 +1,36 @@
+# Final Flourish ({1}{B}, Kicker—Sacrifice an artifact or creature): the sacrifice must be an artifact or creature the caster controls (CR 702.33a, 701.21a). Bot1 has a tapped Swamp (a land) and a Mox Pearl
+# (an artifact) beside Bot2's Memnite: sacrificing the Swamp or Bot2's Memnite is refused, the Mox Pearl is sacrificed and Bot2's Memnite dies.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Final Flourish
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Final Flourish.Cast(Bot2.Battlefield.Memnite)
+Bot1.Modes(Kicker—Sacrifice an artifact or creature)
+! Bot1.Choose(Swamp)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Final Flourish; Mox Pearl
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Swamp; Mox Jet

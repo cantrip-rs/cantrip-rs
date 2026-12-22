@@ -1,0 +1,43 @@
+# March of the Returned: "up to two" may be none (CR 601.2c): with Memnite in the graveyard, Bot1 chooses no target, the spell resolves and
+# Memnite stays in the graveyard. Turn 1 Entomb costs {1}{B} (Mox Jet and an Island); Black Lotus is kept and sacrificed on turn 3 for
+# the {3}{B} March of the Returned, so the card is paid with Lotus, two Islands and no target chosen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+March of the Returned
+Island x3
+Memnite
+Island x19
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.March of the Returned.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Graveyard = March of the Returned; Black Lotus; Entomb; Memnite

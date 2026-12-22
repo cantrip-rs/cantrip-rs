@@ -1,0 +1,6 @@
+{
+  "name": "Stony Silence",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Activated abilities of artifacts can't be activated."
+}

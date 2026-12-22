@@ -1,0 +1,46 @@
+# Outland Boar {2}{R}{G}: in the main phase of turn 3 only 3 of the 4 mana the cost needs are on the battlefield, untapped (Mox Ruby, Mox Emerald, Mox Pearl), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 4th; then it is cast and Outland Boar is on the battlefield with its printed power and toughness.
+
+[Bot1 Deck]
+Outland Boar
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Outland Boar.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Outland Boar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Outland Boar.Power = 4
+Bot1.Battlefield.Outland Boar.Toughness = 4

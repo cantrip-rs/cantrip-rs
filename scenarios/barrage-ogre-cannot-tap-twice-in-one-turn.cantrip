@@ -1,0 +1,35 @@
+# Barrage Ogre's ability taps it: after the turn-3 activation (Mox Ruby sacrificed, 2 to Bot2) a second activation is refused the same turn.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Barrage Ogre
+Mountain
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barrage Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Barrage Ogre.Activate(Bot2)
+Bot1.Choose(Mox Ruby)
+! Bot1.Battlefield.Barrage Ogre.Activate(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Mox Jet.Tapped = false

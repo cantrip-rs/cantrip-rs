@@ -1,0 +1,44 @@
+# Marrow Shards deals 1 damage to each attacking creature, Bot1's own included (CR 120.3, 508.1). Bot1 attacks with its Silver Myr (1/1) and
+# casts Marrow Shards paying 2 life for {W/P}: the Myr dies, Bot1 goes 20 -> 18. Bot2 has no creature and stays at 20.
+
+[Bot1 Deck]
+Marrow Shards
+Mox Jet
+Mox Ruby
+Silver Myr
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Silver Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Silver Myr > Bot2)
+Bot1.Hand.Marrow Shards.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Silver Myr; Marrow Shards
+Bot1.Life = 18
+Bot2.Life = 20

@@ -1,0 +1,42 @@
+# Sylvan Caryatid has hexproof: Bot1 cannot target it with Precision Bolt (CR 702.11b), though Bot1 has {2}{R} on turn 3 (Island,
+# Island and Mox Ruby, floated first). The same Precision Bolt aimed at Bot2's Ornithopter, with the same mana, is the positive
+# control: it resolves and kills the 0/2 Ornithopter. The Caryatid is unharmed.
+
+[Bot1 Deck]
+Mox Ruby
+Precision Bolt
+Island x18
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Sylvan Caryatid
+Ornithopter
+Forest x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sylvan Caryatid.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Precision Bolt.Cast(Bot2.Battlefield.Sylvan Caryatid)
+Bot1.Hand.Precision Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Mox Emerald; Sylvan Caryatid
+Bot2.Battlefield.Sylvan Caryatid.Damage = 0

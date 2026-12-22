@@ -1,0 +1,33 @@
+# Bot1 accepts the "may" but the search takes nothing: Bot1 chooses no card (CR 701.23b), so the hand keeps its three Islands and
+# the library keeps its eleven cards, the Forest among them.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Skittering Surveyor
+Island
+Island
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skittering Surveyor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 11

@@ -1,0 +1,41 @@
+# Merfolk Branchwalker (2/1) explores a Lightning Bolt (nonland, CR 701.44a): +1/+1 counter (3/2), and Bot1 accepts the offer to put
+# the Bolt into the graveyard. Library 20 -> 18: the turn-3 draw, then the binned Bolt leaves the library.
+
+[Bot1 Deck]
+Forest
+Island
+Merfolk Branchwalker
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Branchwalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Merfolk Branchwalker.Power = 3
+Bot1.Battlefield.Merfolk Branchwalker.Toughness = 2
+Bot1.Battlefield.Merfolk Branchwalker.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Count = 18

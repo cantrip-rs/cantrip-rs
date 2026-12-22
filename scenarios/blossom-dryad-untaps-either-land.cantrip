@@ -1,0 +1,48 @@
+# Blossom Dryad taps to untap lands controlled by either player, including an already untapped land (CR 602.2b, 602.2a).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Blossom Dryad
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Blossom Dryad.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Blossom Dryad.Activate(Bot1.Battlefield.Island; Cost: short)
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Blossom Dryad.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Blossom Dryad.Activate(Bot1.Battlefield.Island)
+? Bot1.Battlefield.Blossom Dryad.Tapped = true
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Blossom Dryad.Activate(Bot1.Battlefield.Island; Cost: short)
+? Stack = Blossom Dryad
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Blossom Dryad.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Battlefield.Blossom Dryad.Activate(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = false

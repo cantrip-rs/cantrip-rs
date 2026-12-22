@@ -1,0 +1,45 @@
+# Into the Core's second target (Bot2's Ornithopter) becomes illegal when Bot1's Lightning Bolt kills it in response; the first
+# target (Memnite) is still exiled, and the Ornithopter goes to the graveyard (killed, not exiled).
+[Bot1 Deck]
+Into the Core
+Black Lotus
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island x13
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Into the Core.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Exile = Memnite

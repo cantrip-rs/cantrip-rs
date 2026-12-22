@@ -1,0 +1,44 @@
+# An empty hand makes Gaze of Adamaro deal zero damage (CR 120.3). Bot1 casts its last card, Gaze, at itself with Black Lotus (RRR)
+# and Mox Pearl (W), so Bot1 holds no cards when it resolves and stays at 20.
+[Bot1 Deck]
+Black Lotus
+Gaze of Adamaro
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gaze of Adamaro.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard.Count = 2

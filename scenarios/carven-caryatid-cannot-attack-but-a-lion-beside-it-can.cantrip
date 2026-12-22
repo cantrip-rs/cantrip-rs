@@ -1,0 +1,35 @@
+# Carven Caryatid has Defender ({1}{G}{G}, 2/5), so it cannot be declared as an attacker (CR 702.3b); Savannah Lions cast beside it on turn 3 can attack on turn 5.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Carven Caryatid
+Savannah Lions
+Plains
+Plains
+Plains x14
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carven Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Attack(Carven Caryatid > Bot2)
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Carven Caryatid.Tapped = false

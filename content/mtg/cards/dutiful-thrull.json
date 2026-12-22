@@ -1,0 +1,8 @@
+{
+  "name": "Dutiful Thrull",
+  "manaCost": "{W}",
+  "type": "Creature — Thrull",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}: Regenerate this creature."
+}

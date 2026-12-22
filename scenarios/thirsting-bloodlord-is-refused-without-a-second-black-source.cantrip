@@ -1,0 +1,33 @@
+# Thirsting Bloodlord costs {2}{B}{B} (a 3/3 Vampire). Bot1 has four Moxen: only Mox Jet makes black, so the four mana cannot pay
+# the two black symbols. The cast is refused, and the Bloodlord stays in hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Thirsting Bloodlord
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Thirsting Bloodlord.Cast(Mana: short)
+
+[Expect]
+Bot1.Graveyard =
+Bot1.Battlefield.Count = 4

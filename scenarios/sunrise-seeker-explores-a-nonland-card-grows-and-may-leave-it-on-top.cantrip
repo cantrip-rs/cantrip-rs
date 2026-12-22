@@ -1,0 +1,58 @@
+# Sunrise Seeker explores a nonland card (CR 701.44a): the Lightning Bolt on top of the library gives the Seeker its counter (a 4/4)
+# and Bot1, offered the card, declines to put it into the graveyard, so the Bolt stays on top of the library. Nothing went into
+# the graveyard. Bot1 draws the Mountain on turn 3 (the draw comes before the explore), so the Bolt is what the explore reveals.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sunrise Seeker
+Island
+Mountain
+Lightning Bolt
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sunrise Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Sunrise Seeker.Power = 4
+Bot1.Battlefield.Sunrise Seeker.Toughness = 4
+Bot1.Battlefield.Sunrise Seeker.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard =
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 19

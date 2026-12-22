@@ -1,0 +1,33 @@
+# Aviation Pioneer ({2}{U}, 1/2): "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying." Three
+# Moxen pay on turn 1; the Thopter token is 1/1 and has flying (it is an artifact creature token, so it is no Treasure or Clue).
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Aviation Pioneer
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aviation Pioneer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Aviation Pioneer.Power = 1
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1

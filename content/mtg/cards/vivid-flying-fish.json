@@ -1,0 +1,8 @@
+{
+  "name": "Vivid Flying Fish",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Fish Lizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature has flying as long as it's attacking. (It can't be blocked except by creatures with flying or reach.)"
+}

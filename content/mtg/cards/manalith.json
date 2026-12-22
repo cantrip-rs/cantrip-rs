@@ -1,0 +1,6 @@
+{
+  "name": "Manalith",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color."
+}

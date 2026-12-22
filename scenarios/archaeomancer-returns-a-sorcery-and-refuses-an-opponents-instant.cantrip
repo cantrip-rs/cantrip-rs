@@ -1,0 +1,51 @@
+# Archaeomancer {2}{U}{U}: "When this creature enters, return target instant or sorcery card from your graveyard to your hand"
+# (CR 603.3c, 115.1). Bot1's Firebolt (a sorcery) is returned. Bot2's Lightning Bolt, in Bot2's graveyard, is never a target,
+# because the card must be in YOUR graveyard, so it stays there.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island
+Firebolt
+Archaeomancer
+Mountain x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firebolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Archaeomancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Firebolt; Mountain
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Lightning Bolt

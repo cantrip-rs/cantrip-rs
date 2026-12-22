@@ -1,0 +1,67 @@
+# Throttle's -4/-4 lasts until end of turn (CR 611.2a, CR 514.2): Wall of Mist (0/5) is -4/1 on turn 3 after Throttle resolves,
+# and is back to 0/5 on turn 4, when Bot2 is the active player. Paid with five sources: two Swamps, Mox Jet, Mox Pearl, Mox Ruby.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Throttle
+Throttle
+Swamp x15
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Swamp
+Dune Beetle
+Wall of Mist
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Wall of Mist.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Throttle.Cast(Bot2.Battlefield.Wall of Mist)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Wall of Mist.Power = -4
+? Bot2.Battlefield.Wall of Mist.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Wall of Mist.Power = 0
+? Bot2.Battlefield.Wall of Mist.Toughness = 5
+
+[Expect]
+Bot2.Battlefield.Wall of Mist.Power = 0
+Bot2.Battlefield.Wall of Mist.Toughness = 5
+Bot1.Graveyard = Throttle

@@ -1,0 +1,41 @@
+# Blanket of Night {1}{B}{B}: "Each land is a Swamp in addition to its other land types" (CR 305.6). Only lands gain the type: Memnite, an artifact
+# creature, is not a land and keeps just its Construct subtype. Bot2 turns its Forest into a Forest Swamp, a land, so it gains the type.
+
+
+[Bot1 Deck]
+Blanket of Night
+Mox Jet
+Swamp
+Mox Pearl
+Memnite
+Island
+Island x15
+
+[Bot2 Deck]
+Forest
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blanket of Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Forest.Subtypes = Forest; Swamp
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Subtypes = Construct
+? Bot1.Battlefield.Memnite.Types = Artifact; Creature
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Construct
+Bot2.Battlefield.Forest.Subtypes = Forest; Swamp

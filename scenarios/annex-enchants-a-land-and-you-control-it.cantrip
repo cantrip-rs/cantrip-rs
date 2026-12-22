@@ -1,0 +1,42 @@
+# Annex {2}{U}{U} (Aura, enchant land): you control enchanted land. Bot2's Island is enchanted on turn 3 and Bot1 taps it for
+# blue; Bot2 has no Island left on its battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Annex
+Island
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Annex.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Island.Tapped = true
+Bot2.Battlefield.Island = (absent)

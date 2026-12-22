@@ -1,0 +1,6 @@
+{
+  "name": "Divine Verdict",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target attacking or blocking creature."
+}

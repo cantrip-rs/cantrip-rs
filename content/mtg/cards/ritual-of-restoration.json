@@ -1,0 +1,6 @@
+{
+  "name": "Ritual of Restoration",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Return target artifact card from your graveyard to your hand."
+}

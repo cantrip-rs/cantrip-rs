@@ -1,0 +1,8 @@
+{
+  "name": "Primeval Shambler",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Horror Mercenary",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{B}: This creature gets +1/+1 until end of turn."
+}

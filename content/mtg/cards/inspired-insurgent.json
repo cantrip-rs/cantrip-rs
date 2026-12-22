@@ -1,0 +1,8 @@
+{
+  "name": "Inspired Insurgent",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Peasant Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}, Sacrifice this creature: Destroy target artifact or enchantment."
+}

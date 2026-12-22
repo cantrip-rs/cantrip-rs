@@ -1,0 +1,55 @@
+# Lapse of Certainty (CR 701.5a): Bot2's Lightning Bolt aimed at Bot1 is countered and goes on top of Bot2's library, not its graveyard.
+# Bot2 draws it again on turn 4 and recasts it at Bot1, so Bot1 goes from 20 to 17 and Bot2's graveyard holds only the recast Bolt (it was empty before the draw). Bot1 pays Lapse with
+# Mox Pearl, Mox Sapphire and Plains; Bot2 pays Bolt with Mox Ruby and Mountain.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Lapse of Certainty
+Island
+Island
+Island x13
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island x13
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lapse of Certainty.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard.Count = 1

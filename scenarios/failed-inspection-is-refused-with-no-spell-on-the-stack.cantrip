@@ -1,0 +1,45 @@
+# Failed Inspection ({2}{U}{U} instant): "Counter target spell" (CR 701.6a, 601.2c). On Bot1's own turn 3 the stack is empty, so there
+# is no legal target and the cast is refused (CR 601.2c). Bot1 has enough mana (Mox Sapphire, Mox Jet and two Islands, the second
+# played on turn 3 just before the refusal), so the refusal is about the missing target and not the cost. Hand is 4:
+# Failed Inspection, Swamp, Mountain, Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Island
+Island
+Failed Inspection
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Ixalli's Diviner
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Failed Inspection.Cast
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Failed Inspection; Swamp; Mountain; Island
+Bot1.Graveyard.Count = 0
+Stack.Count = 0
+Bot2.Life = 20

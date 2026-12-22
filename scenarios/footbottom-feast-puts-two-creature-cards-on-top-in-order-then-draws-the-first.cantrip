@@ -1,0 +1,47 @@
+# Footbottom Feast: "Put any number of target creature cards from your graveyard on top of your library. Draw a card."
+# Faithless Looting puts Ornithopter and Elvish Mystic into the graveyard; Footbottom Feast targets both, its caster orders
+# them in the order the caster arranges them (Elvish Mystic on top, reversing the default), and the draw takes Elvish Mystic, leaving Ornithopter on top.
+
+[Bot1 Deck]
+Footbottom Feast
+Faithless Looting
+Mox Jet
+Mox Ruby
+Ornithopter
+Elvish Mystic
+Island
+Island x7
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Elvish Mystic)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Footbottom Feast.Cast
+Bot1.Target(Ornithopter; Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Elvish Mystic; Ornithopter)
+
+[Expect]
+Bot1.Graveyard = Footbottom Feast; Faithless Looting
+Bot1.Hand = Island; Island; Elvish Mystic
+Bot1.Library = Ornithopter; Island; Island; Island; Island

@@ -1,0 +1,29 @@
+# Bloodcurdling Scream, {X}{B} sorcery (CR 307.1, 117.1a): it can be cast only at sorcery speed. On Bot2's turn 2, with Bot2's Savannah Lions on the battlefield and
+# Black Lotus's three black in Bot1's pool (X = 2 plus {B} is payable), Bot1 may not cast it; the Lions stays at its printed 2/1 and the Scream stays in Bot1's hand.
+[Bot1 Deck]
+Black Lotus
+Bloodcurdling Scream
+Island x38
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x18
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Bloodcurdling Scream.Cast(Bot2.Battlefield.Savannah Lions; X: 2)
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Hand.Count = 6

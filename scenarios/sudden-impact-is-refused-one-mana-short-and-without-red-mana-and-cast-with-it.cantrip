@@ -1,0 +1,41 @@
+# Sudden Impact {3}{R}: with three Moxen (white, blue, black) it is refused one mana short (Mana: short, CR 601.2f, 106.1); with a
+# fourth (green) there are four mana but none red, so it is refused again; Mox Ruby adds the red and it is cast on Bot2, who holds
+# seven cards and takes seven damage (CR 120.3).
+
+[Bot1 Deck]
+Sudden Impact
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Sudden Impact.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Sudden Impact.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sudden Impact.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot2.Hand.Count = 7

@@ -1,0 +1,12 @@
+{
+  "name": "Malcator's Watcher",
+  "manaCost": "{1}{U}",
+  "type": "Artifact Creature — Phyrexian Drone",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying, vigilance\nWhen this creature dies, draw a card.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

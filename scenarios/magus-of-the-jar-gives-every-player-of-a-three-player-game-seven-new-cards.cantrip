@@ -1,0 +1,56 @@
+# With three players the Jar still reaches "each player": Bot1 (two Swamps, drawn on turns 1 and 4: no player skips the first draw in a
+# multiplayer game), Bot2 (seven Islands) and Bot3 (seven cards: its eighth, drawn on turn 3, went to the hand-size discard) exile their
+# hands and each draws seven. At turn 4's end step each discards the seven it drew and gets back what it exiled: two, seven and seven.
+# Bot3 has fourteen Mountains so it can still draw seven.
+# Magus of the Jar is cast on turn 1 and sacrificed on turn 4, its first turn without summoning sickness.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Magus of the Jar
+Mountain
+Swamp x12
+
+[Bot2 Deck]
+Island x7
+Forest x14
+
+[Bot3 Deck]
+Plains x7
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Magus of the Jar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Magus of the Jar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 16
+? Bot2.Hand.Count = 7
+? Bot3.Hand.Count = 7
+[Bot1.End]
+
+[Expect]
+Turn = 4
+Step = End
+Exile.Count = 0
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7

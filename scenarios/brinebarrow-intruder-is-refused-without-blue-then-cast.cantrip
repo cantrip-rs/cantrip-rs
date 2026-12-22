@@ -1,0 +1,30 @@
+# Brinebarrow Intruder costs {U}. Turn 1: 1 Moxen (Mox Pearl) give 1 mana but no blue, so the cast is refused (CR 601.2f, 118.3). Turn 3: the Mox Sapphire joins and pays for it.
+
+[Bot1 Deck]
+Brinebarrow Intruder
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Brinebarrow Intruder.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brinebarrow Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brinebarrow Intruder.Tapped = false

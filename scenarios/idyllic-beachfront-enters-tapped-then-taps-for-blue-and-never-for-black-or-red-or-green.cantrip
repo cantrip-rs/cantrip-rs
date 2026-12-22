@@ -1,0 +1,32 @@
+# Idyllic Beachfront, a Plains Island land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Island type taps it for {U} and the colors of types it lacks ({B}, {R}, {G}) are refused. It is a colorless Land with no
+# power or toughness.
+
+[Bot1 Deck]
+Idyllic Beachfront
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Idyllic Beachfront.Play
+? Bot1.Battlefield.Idyllic Beachfront.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Idyllic Beachfront.Activate(Ability: {B})
+! Bot1.Battlefield.Idyllic Beachfront.Activate(Ability: {R})
+! Bot1.Battlefield.Idyllic Beachfront.Activate(Ability: {G})
+Bot1.Battlefield.Idyllic Beachfront.Activate(Ability: {U})
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Idyllic Beachfront.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Idyllic Beachfront.Tapped = true
+Bot1.Battlefield.Idyllic Beachfront.Types = Land
+Bot1.Battlefield.Idyllic Beachfront.Subtypes = Island; Plains
+Bot1.Battlefield.Idyllic Beachfront.Supertypes = (absent)
+Bot1.Battlefield.Idyllic Beachfront.Colors = (absent)
+Bot1.Battlefield.Idyllic Beachfront.Power = (absent)
+Bot1.Battlefield.Idyllic Beachfront.Toughness = (absent)

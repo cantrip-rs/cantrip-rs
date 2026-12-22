@@ -1,0 +1,36 @@
+# Raffine's Informant (2/1 for {1}{W}): "When this creature enters, it connives" (CR 701.50a). Bot1 draws Lightning Bolt and discards
+# it, a nonland card, so the Informant gets a +1/+1 counter (CR 701.50a): 3/2, not 2/1. The hand keeps its four Plains.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Raffine's Informant
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raffine's Informant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Raffine's Informant.Power = 3
+Bot1.Battlefield.Raffine's Informant.Toughness = 2
+Bot1.Battlefield.Raffine's Informant.Counters.PlusOnePlusOne = 1
+Bot1.Hand = Plains; Plains; Plains; Plains

@@ -1,0 +1,43 @@
+# Dragon Hatchling (0/1 Flying; "{R}: This creature gets +1/+0 until end of turn."). Bot1 casts it on turn 1 with Mox Ruby and a
+# Mountain (2 mana). On turn 3 two red sources pump it twice to 2/1 and it attacks past Bot2's empty board: 2 damage, life 18.
+# Its power falls back to 0 on turn 5 (the pump lasts until end of turn only).
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Dragon Hatchling
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Dragon Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Dragon Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Hatchling.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dragon Hatchling > Bot2)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Dragon Hatchling.Power = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dragon Hatchling.Power = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Golgari Findbroker",
+  "manaCost": "{B}{B}{G}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, return target permanent card from your graveyard to your hand."
+}

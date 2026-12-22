@@ -1,0 +1,45 @@
+# Quench ({1}{U}): refused one mana short. Turn 1: 1 of the 2 mana the cost needs is untapped (Mox Sapphire). Turn 2: Bot2 casts Ornithopter and the Quench aimed at that spell is refused (Mana: short). Turn 3: the drawn Mox Ruby completes the cost, Bot1 casts its own Ornithopter and Quenches it (Bot1 has no mana left for the {2}), so the Quench resolves and counters it.
+
+[Bot1 Deck]
+Quench
+Mox Sapphire
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+! Bot1.Hand.Quench.Cast(Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quench.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Quench; Ornithopter
+Bot2.Battlefield.Ornithopter.Tapped = false

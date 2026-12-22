@@ -1,0 +1,6 @@
+{
+  "name": "Sisay's Ring",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}{C}."
+}

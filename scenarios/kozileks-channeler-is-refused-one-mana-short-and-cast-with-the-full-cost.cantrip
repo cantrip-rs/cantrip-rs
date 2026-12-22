@@ -1,0 +1,50 @@
+# Kozilek's Channeler {5}: in the main phase of turn 3 only 4 of the 5 mana the cost needs are on the battlefield, untapped (Mox Pearl, Mox Pearl, Mox Pearl, Mox Pearl), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 5th; then it is cast and Kozilek's Channeler is on the battlefield with its printed power and toughness.
+
+[Bot1 Deck]
+Kozilek's Channeler
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Kozilek's Channeler.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Hand.Kozilek's Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kozilek's Channeler.Power = 4
+Bot1.Battlefield.Kozilek's Channeler.Toughness = 4

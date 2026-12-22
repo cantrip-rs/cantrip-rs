@@ -1,0 +1,26 @@
+# Welding Jar regenerates the targeted artifact in response to Smelt (CR 701.19a).
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Smelt
+Island x20
+[Bot2 Deck]
+Welding Jar
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smelt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Graveyard = Welding Jar
+Bot1.Graveyard = Smelt

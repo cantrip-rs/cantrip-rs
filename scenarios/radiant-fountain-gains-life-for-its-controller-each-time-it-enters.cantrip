@@ -1,0 +1,22 @@
+# The life is gained by the Fountain's controller: each player who plays one gains 2. Bot1 plays its Fountain on turn 1 and Bot2 its
+# own on turn 2, so both end at 22 (Bot2's Fountain does nothing for Bot1).
+
+[Bot1 Deck]
+Radiant Fountain
+Plains x19
+
+[Bot2 Deck]
+Radiant Fountain
+Plains x19
+
+[Actions]
+Bot1.Hand.Radiant Fountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Radiant Fountain.Play
+? Bot1.Life = 22
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 22
+Stack.Count = 0

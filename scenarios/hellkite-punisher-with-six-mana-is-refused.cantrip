@@ -1,0 +1,26 @@
+# Hellkite Punisher costs seven mana ({5}{R}{R}). With only two Black Lotuses (six mana) on turn 3 the cast is refused for lack of mana,
+# so the Punisher never reaches the battlefield and both Lotuses stay (CR 601.2f, 601.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hellkite Punisher
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Hellkite Punisher.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Black Lotus
+Bot1.Graveyard =

@@ -1,0 +1,25 @@
+# Dread Shade: {B}{B}{B} needs three black sources (CR 117.1). On turn 1 only Mox Jet (one black) and one Swamp are available, so the cast
+# is refused with "Mana: short"; the opening hand of five cards left after Mox Jet and the Swamp stays in hand.
+
+[Bot1 Deck]
+Mox Jet
+Dread Shade
+Swamp
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Dread Shade.Cast(Mana: short)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 5

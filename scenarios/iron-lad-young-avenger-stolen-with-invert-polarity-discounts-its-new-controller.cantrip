@@ -1,0 +1,65 @@
+# Control, not ownership: Bot2 casts Iron Lad on turn 2 (Island, Mox Pearl and Mox Jet). Bot1 answers with Invert Polarity
+# ({U}{U}{R}: Island, Mox Sapphire, Mox Ruby) and wins the flip ([Dice] 1), so Iron Lad resolves under Bot1's control. On turn 3
+# Bot1's Lightning Greaves ({2}) costs {1}: Mox Jet alone pays it (an empty pool is checked; without the discount it would still owe).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Invert Polarity
+Lightning Greaves
+Island x15
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Mox Jet
+Iron Lad, Young Avenger
+Lightning Greaves
+Island x15
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Iron Lad, Young Avenger.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invert Polarity.Cast(Iron Lad, Young Avenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Greaves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Iron Lad, Young Avenger.Power = 2
+Bot1.Battlefield.Lightning Greaves.Tapped = false

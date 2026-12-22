@@ -1,0 +1,6 @@
+{
+  "name": "Vampiric Link",
+  "manaCost": "{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever enchanted creature deals damage, you gain that much life."
+}

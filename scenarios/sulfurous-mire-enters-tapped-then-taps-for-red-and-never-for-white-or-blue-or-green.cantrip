@@ -1,0 +1,32 @@
+# Sulfurous Mire, a snow Swamp Mountain land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Mountain type taps it for {R} and the colors of types it lacks ({W}, {U}, {G}) are refused. It is a colorless Land with no
+# power or toughness, and its Snow supertype is covered once by Avalanche in a separate scenario.
+
+[Bot1 Deck]
+Sulfurous Mire
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sulfurous Mire.Play
+? Bot1.Battlefield.Sulfurous Mire.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sulfurous Mire.Activate(Ability: {W})
+! Bot1.Battlefield.Sulfurous Mire.Activate(Ability: {U})
+! Bot1.Battlefield.Sulfurous Mire.Activate(Ability: {G})
+Bot1.Battlefield.Sulfurous Mire.Activate(Ability: {R})
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Sulfurous Mire.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sulfurous Mire.Tapped = true
+Bot1.Battlefield.Sulfurous Mire.Types = Land
+Bot1.Battlefield.Sulfurous Mire.Subtypes = Mountain; Swamp
+Bot1.Battlefield.Sulfurous Mire.Supertypes = Snow
+Bot1.Battlefield.Sulfurous Mire.Colors = (absent)
+Bot1.Battlefield.Sulfurous Mire.Power = (absent)
+Bot1.Battlefield.Sulfurous Mire.Toughness = (absent)

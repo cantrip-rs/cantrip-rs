@@ -1,0 +1,39 @@
+# Giant Ladybug {2}{G}, 4/1 reach: "you may search your library for a basic land card ... shuffle and put that card on top." Bot1 pays
+# {2}{G} with Mox Emerald (G) and two other Moxen, then declines. The library is neither searched nor shuffled, so Lightning Bolt is
+# still on top and Bot1 draws it on turn 3. Nothing is revealed; Bot1 keeps three Plains and draws the Bolt.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Giant Ladybug
+Plains x3
+Lightning Bolt
+Island
+Plains x8
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Ladybug.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Lightning Bolt
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 9

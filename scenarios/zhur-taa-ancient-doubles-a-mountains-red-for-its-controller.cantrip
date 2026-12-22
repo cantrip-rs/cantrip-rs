@@ -1,0 +1,42 @@
+# Zhur-Taa Ancient (7/5, {3}{R}{G}): "Whenever a player taps a land for mana, that player adds one mana of any type that land
+# produced." Bot1 casts it on turn 3 with Mountain, Forest and three Moxen (5 mana). On turn 5 its second Mountain taps for {R}
+# and the trigger adds a second {R}: Bot1's mana pool holds {R}{R}.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Zhur-Taa Ancient
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Battlefield.Zhur-Taa Ancient.Power = 7
+Bot1.Battlefield.Zhur-Taa Ancient.Tapped = false

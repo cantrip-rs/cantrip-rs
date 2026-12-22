@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Outlander",
+  "manaCost": "{W}{U}",
+  "type": "Artifact Creature — Vedalken Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from red"
+}

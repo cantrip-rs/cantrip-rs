@@ -1,0 +1,8 @@
+{
+  "name": "Phase Dolphin",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elemental Whale",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, another target attacking creature can't be blocked this turn."
+}

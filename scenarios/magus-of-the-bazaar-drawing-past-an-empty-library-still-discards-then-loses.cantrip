@@ -1,0 +1,37 @@
+# Magus of the Bazaar: "{T}: Draw two cards, then discard three cards." Library holds one card when the ability resolves,
+# so the second draw is attempted from an empty library. The ability still finishes (discard included) and only then does
+# the state-based action make its controller lose (CR 704.5b). Turn 1: Island, Mox Jet, Magus paid with Island (U) + Jet (B).
+
+[Bot1 Deck]
+Magus of the Bazaar
+Island
+Mox Jet
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Magus of the Bazaar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magus of the Bazaar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Swamp; Swamp)
+
+[Expect]
+Result = Bot2 won
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 0
+Bot1.Hand = Lightning Bolt; Swamp; Swamp

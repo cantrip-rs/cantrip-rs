@@ -1,0 +1,53 @@
+# Keen-Eyed Raven {2}{W}: 3 sources are on the battlefield untapped (Mox Sapphire, Mox Sapphire, Mox Sapphire), enough mana for 3 but only 0 of the 1 white the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl adds the missing white: then it is cast and enters; its trigger puts a +1/+1 counter on the Memnite (not on itself).
+
+[Bot1 Deck]
+Keen-Eyed Raven
+Memnite
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Keen-Eyed Raven.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Keen-Eyed Raven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Keen-Eyed Raven.Power = 2
+Bot1.Battlefield.Keen-Eyed Raven.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

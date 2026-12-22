@@ -1,0 +1,24 @@
+# Forsaken Sanctuary "enters tapped" (CR 614.1d): played on turn 1 it is tapped, so neither {W} nor {B} can be taken from it
+# that turn, and it is still tapped until its controller's next untap step.
+
+[Bot1 Deck]
+Forsaken Sanctuary
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forsaken Sanctuary.Play
+? Bot1.Battlefield.Forsaken Sanctuary.Tapped = true
+! Bot1.Battlefield.Forsaken Sanctuary.Activate(Color: White)
+! Bot1.Battlefield.Forsaken Sanctuary.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Forsaken Sanctuary.Tapped = false
+Bot1.Battlefield.Forsaken Sanctuary.Activate(Color: Black)
+
+[Expect]
+Bot1.Mana = {B}
+Bot1.Battlefield.Forsaken Sanctuary.Tapped = true

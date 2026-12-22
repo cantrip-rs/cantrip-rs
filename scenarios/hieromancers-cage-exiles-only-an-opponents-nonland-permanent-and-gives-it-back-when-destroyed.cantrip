@@ -1,0 +1,64 @@
+# Hieromancer's Cage {3}{W} enchantment: "When this enchantment enters, exile target nonland permanent an opponent controls until this
+# enchantment leaves the battlefield" (CR 610.3). Turn 3: three Moxen (Pearl) and Mox Ruby pay {3}{W}; the trigger refuses Bot1's own
+# Ornithopter and Bot2's Plains (nonland only) and exiles Bot2's Ornithopter. Turn 4: Bot2's Disenchant destroys the Cage and the
+# exiled Ornithopter returns under its owner's control.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Hieromancer's Cage
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Ornithopter
+Plains x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hieromancer's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Hieromancer's Cage)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Hieromancer's Cage
+Bot2.Battlefield = Plains; Mox Pearl; Ornithopter

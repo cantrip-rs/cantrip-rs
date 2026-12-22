@@ -1,0 +1,6 @@
+{
+  "name": "Open Fire",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Open Fire deals 3 damage to any target."
+}

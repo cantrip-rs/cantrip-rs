@@ -1,0 +1,6 @@
+{
+  "name": "Wielding the Green Dragon",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +4/+4 until end of turn."
+}

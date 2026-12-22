@@ -1,0 +1,45 @@
+# Smelt {R}: in the main phase of turn 3 only 0 of the 1 mana the cost needs are on the battlefield, untapped (nothing), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Ruby makes the 1st; a player and a nonartifact land are not legal targets (both refused), then it is cast and destroys the Memnite.
+
+[Bot1 Deck]
+Smelt
+Island
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Smelt.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Smelt.Cast(Bot2)
+! Bot1.Hand.Smelt.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Smelt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Smelt

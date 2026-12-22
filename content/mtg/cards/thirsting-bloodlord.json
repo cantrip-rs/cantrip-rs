@@ -1,0 +1,8 @@
+{
+  "name": "Thirsting Bloodlord",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Other Vampires you control get +1/+1."
+}

@@ -1,0 +1,37 @@
+# Invigorating Surge ({2}{G}, instant): "Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on
+# that creature." Llanowar Elves (1/1) with no counters gets one, then doubled to two: a 3/3. Forest, Forest and Mox Emerald pay the three mana;
+# Mox Emerald is cast on turn 3 (CR 122.1, 601.2f).
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Llanowar Elves
+Invigorating Surge
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invigorating Surge.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Llanowar Elves

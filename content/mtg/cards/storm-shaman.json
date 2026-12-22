@@ -1,0 +1,8 @@
+{
+  "name": "Storm Shaman",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Cleric Shaman",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn."
+}

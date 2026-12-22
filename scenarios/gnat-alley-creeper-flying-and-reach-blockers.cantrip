@@ -1,0 +1,62 @@
+# Gnat Alley Creeper (3/1, {2}{R}) can't be blocked by creatures with flying, but a creature with reach can block it (CR 509.1b). Bot2's
+# Ornithopter (0/2 flier) is refused as a blocker of the Creeper, while the same Ornithopter can block Grizzly Bears. Giant Spider (2/4 reach)
+# blocks the Creeper: the Spider survives with 3 damage and the Creeper dies to its 2. Bot2 takes no damage (life 20).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Gnat Alley Creeper
+Black Lotus
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Giant Spider
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gnat Alley Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Spider.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gnat Alley Creeper > Bot2; Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter > Gnat Alley Creeper)
+Bot2.Block(Giant Spider > Gnat Alley Creeper; Ornithopter > Grizzly Bears)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Giant Spider.Damage = 3
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Gnat Alley Creeper; Black Lotus
+Bot2.Graveyard = Ornithopter; Black Lotus

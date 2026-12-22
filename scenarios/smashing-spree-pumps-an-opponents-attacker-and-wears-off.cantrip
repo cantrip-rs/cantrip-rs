@@ -1,0 +1,55 @@
+# Smashing Spree on an opponent's attacker: on turn 4 Bot2 attacks with Grizzly Bears and Bot1 casts it for exactly {1}{R},
+# the 2/2 Bears hits for 5 (CR 608.2b). On turn 5 the effect has ended (CR 611.2a): the Bears is 2/2 with no keywords
+# and hits for 2.
+# Smashing Spree {1}{R}: Instant
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Smashing Spree
+Plains x17
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast(Spend: G, G)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smashing Spree.Cast(Bot2.Battlefield.Grizzly Bears; Spend: R, R)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Damage]
+? Bot1.Life = 15
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+[T6 Bot2.BeginCombat]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 13

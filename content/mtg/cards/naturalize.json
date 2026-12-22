@@ -1,0 +1,6 @@
+{
+  "name": "Naturalize",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment."
+}

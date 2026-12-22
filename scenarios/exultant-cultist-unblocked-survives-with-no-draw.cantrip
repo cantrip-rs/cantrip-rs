@@ -1,0 +1,40 @@
+# Exultant Cultist (2/2, {2}{U}): "When this creature dies, draw a card." Corner: Bot2 has no creatures, so Cultist's attack on turn 3 is
+# unblocked and it survives. No death means no draw: Bot1's hand is 3 (turn-3 draw and land drop only), and Bot2 takes 2 (life 18).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Exultant Cultist
+Island x3
+Ornithopter
+Ornithopter x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Exultant Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exultant Cultist > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Exultant Cultist.Power = 2

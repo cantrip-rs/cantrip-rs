@@ -1,0 +1,11 @@
+{
+  "name": "Silver Raven",
+  "manaCost": "{U}",
+  "type": "Artifact Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "keywords": [
+    "Flying"
+  ]
+}

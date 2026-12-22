@@ -1,0 +1,6 @@
+{
+  "name": "Regress",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Return target permanent to its owner's hand."
+}

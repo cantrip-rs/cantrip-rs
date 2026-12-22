@@ -1,0 +1,31 @@
+# Volatile Fjord, a snow Island Mountain land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Island type taps it for {U} and the colors of types it lacks ({W}, {B}, {G}) are refused. It is a colorless Land with no
+# power or toughness, and its Snow supertype is covered once by Avalanche in a separate scenario.
+
+[Bot1 Deck]
+Volatile Fjord
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Volatile Fjord.Play
+? Bot1.Battlefield.Volatile Fjord.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Volatile Fjord.Activate(Ability: {W})
+! Bot1.Battlefield.Volatile Fjord.Activate(Ability: {B})
+! Bot1.Battlefield.Volatile Fjord.Activate(Ability: {G})
+Bot1.Battlefield.Volatile Fjord.Activate(Ability: {U})
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Volatile Fjord.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Volatile Fjord.Tapped = true
+Bot1.Battlefield.Volatile Fjord.Types = Land
+Bot1.Battlefield.Volatile Fjord.Subtypes = Island; Mountain
+Bot1.Battlefield.Volatile Fjord.Supertypes = Snow
+Bot1.Battlefield.Volatile Fjord.Colors = (absent)
+Bot1.Battlefield.Volatile Fjord.Power = (absent)
+Bot1.Battlefield.Volatile Fjord.Toughness = (absent)

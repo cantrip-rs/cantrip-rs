@@ -1,0 +1,44 @@
+# Dauntless Survivor ({1}{G} 1/1): the trigger may target the creature it is on (CR 115.1): the only creature Bot1 would otherwise be asked about is Grizzly Bears, so Bot1
+# targets Dauntless Survivor itself and it becomes 2/2 with one counter. Bot2's Ornithopter and Bot1's Grizzly Bears keep their printed stats.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Dauntless Survivor
+Forest
+Forest
+Forest
+Forest x33
+
+[Bot2 Deck]
+Ornithopter
+Forest x39
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dauntless Survivor.Cast
+Bot1.Pass
+Bot1.Target(Dauntless Survivor)
+
+[Expect]
+Bot1.Battlefield.Dauntless Survivor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dauntless Survivor.Power = 2
+Bot1.Battlefield.Dauntless Survivor.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Ornithopter.Power = 0

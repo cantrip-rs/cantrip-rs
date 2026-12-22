@@ -1,0 +1,8 @@
+{
+  "name": "Somberwald Stag",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elk",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may have it fight target creature you don't control."
+}

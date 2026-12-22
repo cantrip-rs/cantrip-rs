@@ -1,0 +1,6 @@
+{
+  "name": "Preemptive Strike",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell."
+}

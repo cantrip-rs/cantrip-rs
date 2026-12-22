@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Monitor",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Phyrexian Skeleton",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{B}: Regenerate this creature."
+}

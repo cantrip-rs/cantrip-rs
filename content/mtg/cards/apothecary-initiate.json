@@ -1,0 +1,8 @@
+{
+  "name": "Apothecary Initiate",
+  "manaCost": "{W}",
+  "type": "Creature — Kithkin Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life."
+}

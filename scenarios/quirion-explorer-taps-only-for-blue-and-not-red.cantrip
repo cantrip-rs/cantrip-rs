@@ -1,0 +1,38 @@
+# Quirion Explorer: "{T}: Add one mana of any color that a land an opponent controls could produce" (CR 605.1a, 106.1). Bot2 controls only Islands,
+# so the Explorer taps for blue. Turn 3 Activate(Color: Red) is refused, Activate(Color: Blue) succeeds, and a second tap in the turn is refused as tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Quirion Explorer
+Forest
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quirion Explorer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Quirion Explorer.Activate(Color: Red)
+Bot1.Battlefield.Quirion Explorer.Activate(Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Quirion Explorer.Activate(Color: Blue)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Quirion Explorer.Power = 1
+Bot1.Battlefield.Quirion Explorer.Toughness = 1

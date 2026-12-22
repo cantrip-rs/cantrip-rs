@@ -1,0 +1,45 @@
+# Zhur-Taa Ancient adds "one mana of any type that land produced": tapped for {U}, Shivan Reef makes {U}{U}, and for {R}, {R}{R}.
+# It never makes {U}{R} (CR 106.12a, 605.1b). With Zhur-Taa Ancient out and only the Reef untapped, Bot1 can't pay
+# Expressive Iteration's {U}{R} (not offered, CR 601.2g-h), but the single Reef tap pays Lord of Atlantis's {U}{U}, one
+# of its two blue from the tap and one from Zhur-Taa Ancient. The pool is then empty, and the untapped Mountain makes only red: no {U}, so Expressive is refused. Zhur-Taa is cast on turn 3 with Black Lotus, Mountain and Forest.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Zhur-Taa Ancient
+Shivan Reef
+Expressive Iteration
+Lord of Atlantis
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Shivan Reef.Play
+Bot1.Battlefield.Shivan Reef.Activate(Ability: {U} or {R}; Color: Blue)
+Bot1.Hand.Lord of Atlantis.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Expressive Iteration.Cast(Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot1.Battlefield.Lord of Atlantis.Power = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 3

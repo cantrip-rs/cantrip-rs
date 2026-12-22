@@ -1,0 +1,11 @@
+{
+  "name": "Cemetery Gate",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Defender (This creature can't attack.)\nProtection from black",
+  "keywords": [
+    "Defender"
+  ]
+}

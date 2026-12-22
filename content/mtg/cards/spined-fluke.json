@@ -1,0 +1,8 @@
+{
+  "name": "Spined Fluke",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Worm Horror",
+  "power": 5,
+  "toughness": 1,
+  "oracleText": "When this creature enters, sacrifice a creature.\n{B}: Regenerate this creature."
+}

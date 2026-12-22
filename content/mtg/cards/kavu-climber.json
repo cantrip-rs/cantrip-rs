@@ -1,0 +1,8 @@
+{
+  "name": "Kavu Climber",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Kavu",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, draw a card."
+}

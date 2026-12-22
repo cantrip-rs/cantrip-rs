@@ -1,0 +1,29 @@
+# Manakin is an artifact creature, not a land: it taps for {C} on Bot1's next turn and that mana pays Sol Ring's {1}. Its two-mana cost is paid by two Moxen.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Manakin
+Sol Ring
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Manakin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Manakin.Activate
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Manakin; Sol Ring
+Bot1.Battlefield.Manakin.Types = Artifact; Creature
+Bot1.Battlefield.Manakin.Subtypes = Construct
+Bot1.Battlefield.Manakin.Tapped = true

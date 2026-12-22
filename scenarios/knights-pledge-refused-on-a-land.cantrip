@@ -1,0 +1,31 @@
+# Knight's Pledge ({1}{W}, Aura): "Enchant creature. Enchanted creature gets +2/+2." Plains and Mox Pearl pay {1}{W} but the Plains
+# is a land, not a creature, so aiming the Aura at it is refused. Aimed at Bot1's Llanowar Elves the same cast
+# is offered, so the refusal comes from the target and not the mana (CR 303.4a, 601.2c).
+[Bot1 Deck]
+Forest
+Plains
+Mox Pearl
+Llanowar Elves
+Knight's Pledge
+Island
+Island x14
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Knight's Pledge.Cast(Bot1.Battlefield.Plains)
+Bot1.Hand.Knight's Pledge.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+[Expect]
+Bot1.Battlefield = Forest; Plains; Mox Pearl; Llanowar Elves; Knight's Pledge

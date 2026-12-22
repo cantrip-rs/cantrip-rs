@@ -1,0 +1,36 @@
+# Barrage Ogre ({3}{R}{R}, 3/3): "{T}, Sacrifice an artifact: This creature deals 2 damage to any target." Turn 1: Mountain, Black Lotus
+# (three red), Mox Ruby pay five. Turn 3: Bot1 sacrifices Mox Jet (artifact) to deal 2 to Bot2 (20 -> 18); Mox Jet is gone.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Barrage Ogre
+Mountain
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barrage Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Barrage Ogre.Activate(Bot2)
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Mox Jet = (absent)
+Bot1.Battlefield.Barrage Ogre.Tapped = true

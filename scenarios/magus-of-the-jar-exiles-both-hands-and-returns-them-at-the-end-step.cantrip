@@ -1,0 +1,38 @@
+# Magus of the Jar ({3}{U}{U}, 3/3): on turn 3 Bot1 taps and sacrifices it: each player exiles their hand face down and draws seven. At
+# the turn-3 end step each discards the drawn seven and gets the exiled cards back: Bot1 holds its four again, Bot2 its seven.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Magus of the Jar
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magus of the Jar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magus of the Jar.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7

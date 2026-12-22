@@ -1,0 +1,8 @@
+{
+  "name": "Slum Reaper",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, each player sacrifices a creature of their choice."
+}

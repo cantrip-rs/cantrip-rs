@@ -1,0 +1,52 @@
+# Dwarven Nomad: "{T}: Target creature with power 2 or less can't be blocked this turn." It is refused a power-3 creature (Hill Giant), a noncreature (Mox Emerald) and a player (Bot2) as targets (CR 115.1, 115.4); power 2 (Grizzly Bears) is accepted, and so is an opponent's creature later; the effect holds until end of turn even if the power later rises (CR 611.2a, 115.1c).
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Dwarven Nomad
+Grizzly Bears
+Hill Giant
+Giant Growth
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Dwarven Nomad.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Dwarven Nomad.Activate(Bot1.Battlefield.Hill Giant)
+! Bot1.Battlefield.Dwarven Nomad.Activate(Bot1.Battlefield.Mox Emerald)
+! Bot1.Battlefield.Dwarven Nomad.Activate(Bot2)
+Bot1.Battlefield.Dwarven Nomad.Activate(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.Dwarven Nomad.Tapped = true
+! Bot1.Battlefield.Dwarven Nomad.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.CantBeBlocked = true
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.CantBeBlocked = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.CantBeBlocked = (absent)
+Bot1.Battlefield.Dwarven Nomad.Activate(Bot2.Battlefield.Ornithopter)
+[Expect]
+Bot2.Battlefield.Ornithopter.CantBeBlocked = true

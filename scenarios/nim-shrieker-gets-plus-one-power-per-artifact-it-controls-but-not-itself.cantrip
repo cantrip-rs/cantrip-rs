@@ -1,0 +1,45 @@
+# Nim Shrieker (0/1 Flying Zombie, {3}{B}): "This creature gets +1/+0 for each artifact you control" (CR 613.4c). It is not an artifact
+# (it is a Zombie creature), so it does not count itself: three Moxen make it 3/1, a fourth Mox makes it 4/1. Bot2's Mox Jet is not one Bot1
+# controls (CR 109.5), and Bot1's Swamp is not an artifact.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp
+Nim Shrieker
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nim Shrieker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nim Shrieker.Power = 3
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nim Shrieker.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Nim Shrieker.Power = 4
+Bot1.Battlefield.Nim Shrieker.Toughness = 1
+Bot1.Battlefield.Nim Shrieker.Keywords = Flying

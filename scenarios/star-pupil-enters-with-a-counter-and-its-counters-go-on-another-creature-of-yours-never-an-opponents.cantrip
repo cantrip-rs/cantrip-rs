@@ -1,0 +1,55 @@
+# Star Pupil is a 0/0 that enters with a +1/+1 counter (1/1; CR 122.1, 614.1c). Bot2's Lightning Bolt kills it and its dies trigger asks for a target creature YOU control (CR 115.1): Bot2's Ornithopter is refused, Bot1's Ornithopter and Memnite are the legal choices, and the Memnite (1/1) gets the counter (2/2). The Ornithopter gets nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Star Pupil
+Memnite
+Ornithopter
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Mountain x4
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Star Pupil.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Star Pupil.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Star Pupil.Power = 1
+? Bot1.Battlefield.Star Pupil.Toughness = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Star Pupil)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Star Pupil
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

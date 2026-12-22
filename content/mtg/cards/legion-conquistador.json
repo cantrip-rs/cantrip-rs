@@ -1,0 +1,8 @@
+{
+  "name": "Legion Conquistador",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Vampire Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library for any number of cards named Legion Conquistador, reveal them, put them into your hand, then shuffle."
+}

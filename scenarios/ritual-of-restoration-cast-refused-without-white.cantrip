@@ -1,0 +1,48 @@
+# Ritual of Restoration ({W}): refused for lack of white. Turn 1: 1 sources are untapped, enough in number but with 0 white for the 1 the cost needs. The cast is refused on turn 3 once the opponent's turn has set up the target (the Ritual of Restoration stays in hand). Turn 3: the drawn Mox Pearl completes the cost and the Ritual of Restoration is cast.
+
+[Bot1 Deck]
+Ritual of Restoration
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Ritual of Restoration.Cast(Bot1.Graveyard.Ornithopter; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ritual of Restoration.Cast(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ritual of Restoration

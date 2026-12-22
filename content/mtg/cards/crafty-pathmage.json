@@ -1,0 +1,8 @@
+{
+  "name": "Crafty Pathmage",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature with power 2 or less can't be blocked this turn."
+}

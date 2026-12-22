@@ -1,0 +1,38 @@
+# Firefly (1/1 Flying; "{R}: This creature gets +1/+0 until end of turn."), {3}{R}. Corner: no pump is activated (Mox Ruby is untapped on
+# turn 3 and could pay for one, but Bot1 does not), so Firefly attacks as a 1/1 and deals 1 damage (life 19), not 2. Four Moxen pay for it on turn 1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Firefly
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Firefly.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Firefly > Bot2)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Firefly.Power = 1

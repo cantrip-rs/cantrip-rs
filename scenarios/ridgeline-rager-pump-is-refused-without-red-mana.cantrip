@@ -1,0 +1,34 @@
+# Ridgeline Rager: with no untapped red source the {R} pump is refused (CR 602.2, 117.1). The turn-1 red sources tap out for the creature, so on turn 2
+# the pump is refused with "Mana: short" (the untapped Mox Sapphire makes only blue, which cannot pay {R}) and the creature stays 1/2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Ridgeline Rager
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ridgeline Rager.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Ridgeline Rager.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ridgeline Rager.Power = 1
+Bot1.Battlefield.Ridgeline Rager.Toughness = 2

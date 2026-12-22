@@ -1,0 +1,46 @@
+# Divine Verdict {3}{W} instant: "Destroy target attacking or blocking creature." Bot1 attacks on turn 3 with one of two Ornithopters;
+# the idle Ornithopter is refused as a target (not attacking or blocking, CR 508.1). Island, Island, Mox Pearl (W) and Mox Ruby pay
+# {3}{W} and Verdict destroys the attacker (CR 701.8); the idle Ornithopter stays on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Ornithopter
+Ornithopter
+Divine Verdict
+Island
+Island
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1 > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Divine Verdict.Cast(Bot1.Battlefield.Ornithopter#2)
+Bot1.Hand.Divine Verdict.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Divine Verdict; Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 0

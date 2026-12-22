@@ -1,0 +1,29 @@
+# Senate Griffin ({2}{W/U}{W/U}, 3/2 flyer): "Flying. When this creature enters, scry 1." Repaired from the held-back file, which gave it {2}{W}.
+# Black Lotus makes three mana of the chosen colour, one short of the four the Griffin costs, and no land has been played yet. The cast is
+# refused and the Griffin stays in hand (CR 601.2f). The Griffin is cast later on turn 3, too late to be on the battlefield here.
+
+[Bot1 Deck]
+Black Lotus
+Senate Griffin
+Plains
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Senate Griffin.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Senate Griffin; Plains; Island; Island; Island; Island

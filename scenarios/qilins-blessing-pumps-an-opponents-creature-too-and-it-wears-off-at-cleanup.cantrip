@@ -1,0 +1,31 @@
+# "Target creature" is any creature (CR 115.1): Bot1's Qilin's Blessing ({W}) aimed at Bot2's Ornithopter makes it 2/4 for the turn
+# (CR 611.2a), and it is 0/2 again after cleanup (CR 514.2). Bot1 controls no creature.
+
+[Bot1 Deck]
+Plains
+Qilin's Blessing
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate(Ability: {W})
+Bot1.Hand.Qilin's Blessing.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Qilin's Blessing

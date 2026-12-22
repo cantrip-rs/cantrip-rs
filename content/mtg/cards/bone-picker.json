@@ -1,0 +1,12 @@
+{
+  "name": "Bone Picker",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Bird",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This spell costs {3} less to cast if a creature died this turn.\nFlying, deathtouch",
+  "keywords": [
+    "Flying",
+    "Deathtouch"
+  ]
+}

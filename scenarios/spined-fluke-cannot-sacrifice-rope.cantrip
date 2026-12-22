@@ -1,0 +1,67 @@
+# Spined Fluke ({2}{B}, 5/1): "When this creature enters, sacrifice a creature." March of the Machines (turn 3) makes Hithlain Rope (mana value 2)
+# a 2/2 artifact creature. "This artifact can't be sacrificed" still holds (CR 701.21a), so the Rope can't be chosen: the refusal holds and Bot1
+# sacrifices Memnite. Mox Pearl, Mox Sapphire and Black Lotus (mana value 0) become 0/0 artifact creatures and die. Fluke is cast on turn 7, once
+# the Island makes 3 mana; on turn 5 Plains and Swamp are 2 mana, one short, so the Fluke is refused. Expect: Rope 2/2 on the battlefield,
+# Memnite, Mox Pearl, Mox Sapphire and Black Lotus in the graveyard, Fluke 5/1.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Hithlain Rope
+Black Lotus
+March of the Machines
+Memnite
+Spined Fluke
+Swamp
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hithlain Rope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hithlain Rope.Power = 2
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Spined Fluke.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spined Fluke.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hithlain Rope)
+Bot1.Choose(Memnite)
+[Expect]
+Bot1.Battlefield.Hithlain Rope.Power = 2
+Bot1.Battlefield.Hithlain Rope.Toughness = 2
+Bot1.Graveyard = Memnite; Mox Sapphire; Mox Pearl; Black Lotus
+Bot1.Battlefield.Spined Fluke.Power = 5
+Bot1.Battlefield.Spined Fluke.Toughness = 1

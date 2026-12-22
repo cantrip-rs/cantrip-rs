@@ -1,0 +1,8 @@
+{
+  "name": "Bloodbond Vampire",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire Shaman Ally",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you gain life, put a +1/+1 counter on this creature."
+}

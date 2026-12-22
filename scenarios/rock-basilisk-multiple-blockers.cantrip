@@ -1,0 +1,51 @@
+# Basilisk prelude (turn 1): six Moxen pay {4}{R}{G} for Rock Basilisk. Turn 3 Bot2 double-blocks with two Kraken Hatchlings. Each blocker
+# is a non-Wall creature, so each gets its own end-of-combat destruction (CR 603.2, 511.1). The Basilisk's 4 damage can kill at most one
+# of the 0/4 Krakens, so the second one dies only to the trigger.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Rock Basilisk
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Kraken Hatchling
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Rock Basilisk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rock Basilisk > Bot2)
+Bot2.Block(Kraken Hatchling#1 > Rock Basilisk; Kraken Hatchling#2 > Rock Basilisk)
+[T3 Bot1.EndCombat]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling = (absent)
+Bot2.Graveyard.Count = 2

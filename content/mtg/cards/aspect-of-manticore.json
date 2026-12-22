@@ -1,0 +1,9 @@
+{
+  "name": "Aspect of Manticore",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nWhen this Aura enters, enchanted creature gains first strike until end of turn.\nEnchanted creature gets +2/+0.",
+  "keywords": [
+    "Flash"
+  ]
+}

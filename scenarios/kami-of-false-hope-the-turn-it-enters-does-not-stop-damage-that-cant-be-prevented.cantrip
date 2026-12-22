@@ -1,0 +1,43 @@
+# Kami of False Hope is sacrificed the turn it enters (its cost has no {T}, CR 302.6) during Bot1's combat, then Bot2's Skullcrack
+# says damage can't be prevented this turn: the Kami's effect still applies but prevents nothing (CR 615.12), so Bot1's
+# unblocked Memnite deals Bot2 its 1 combat damage.
+[Bot1 Deck]
+Plains
+Kami of False Hope
+Memnite
+Island x17
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Skullcrack
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kami of False Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Kami of False Hope.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Skullcrack.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 17
+Bot1.Graveyard = Kami of False Hope

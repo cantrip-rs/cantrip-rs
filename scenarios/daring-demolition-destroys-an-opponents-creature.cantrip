@@ -1,0 +1,41 @@
+# Daring Demolition {2}{B}{B}: "Destroy target creature or Vehicle." Bot1 pays from Black Lotus (BBB) and Mox Jet (B): exactly four mana.
+# Bot2's Mox Jet is an artifact but not a creature or Vehicle, so that target is refused; Bot2's Ornithopter (an artifact creature) dies.
+[Bot1 Deck]
+Black Lotus
+Daring Demolition
+Mox Jet
+Swamp x18
+
+[Bot2 Deck]
+Mox Jet
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Daring Demolition.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Daring Demolition.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Mox Jet
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Count = 2

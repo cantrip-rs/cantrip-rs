@@ -1,0 +1,51 @@
+# Astral Wingspan ({4}{U}, convoke): refused one mana short. Turn 1: three Moxen (Sapphire, Ruby, Ruby) and an Ornithopter that can convoke are 4 of the 5 the cost needs, so the cast is refused (Mana: short). Turn 3: the drawn Mox Ruby makes 5 and the Wingspan is cast on the Ornithopter, tapping it for convoke.
+
+[Bot1 Deck]
+Astral Wingspan
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Ornithopter
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Astral Wingspan.Cast(Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Astral Wingspan.Cast(Ornithopter; Convoke: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Astral Wingspan.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Tapped = true

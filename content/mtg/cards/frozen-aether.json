@@ -1,0 +1,6 @@
+{
+  "name": "Frozen Aether",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "Artifacts, creatures, and lands your opponents control enter tapped."
+}

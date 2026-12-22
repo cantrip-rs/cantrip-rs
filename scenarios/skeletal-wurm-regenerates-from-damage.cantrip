@@ -1,0 +1,60 @@
+# Skeletal Wurm ({7}{B}, 7/6, {B}: regenerate). Turn 3 pays {7}{B} with Black Lotus (3, one colour: B) and five moxen (5), leaving
+# Swamp (drawn on turn 3) untapped. On turn 4 Bot2 deals 6 with two Lightning Bolts (Lotus RRR), and the regeneration (paid with
+# Swamp's B) replaces the destruction: the Wurm is tapped and its damage removed.
+[Bot1 Deck]
+Skeletal Wurm
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Swamp
+Island x12
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x17
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skeletal Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Skeletal Wurm)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Skeletal Wurm)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Skeletal Wurm.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skeletal Wurm.Tapped = true
+Bot1.Battlefield.Skeletal Wurm.Damage = 0
+Bot1.Battlefield.Skeletal Wurm.Power = 7

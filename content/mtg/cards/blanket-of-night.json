@@ -1,0 +1,6 @@
+{
+  "name": "Blanket of Night",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Each land is a Swamp in addition to its other land types."
+}

@@ -1,0 +1,38 @@
+# Nim Shrieker: "Flying. This creature gets +1/+0 for each artifact you control." Base 0/1, a Zombie creature and not an
+# artifact (CR 613.4c, 205.3). Four Moxen (all artifacts) make it 4/1; the creature itself is not counted.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Nim Shrieker
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nim Shrieker.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nim Shrieker.Power = 4
+Bot1.Battlefield.Nim Shrieker.Toughness = 1
+Bot1.Battlefield.Nim Shrieker.Keywords = Flying
+Bot1.Hand = Swamp; Island

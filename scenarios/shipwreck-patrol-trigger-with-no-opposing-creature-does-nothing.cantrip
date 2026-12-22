@@ -1,0 +1,44 @@
+# Shipwreck Patrol ({3}{U}, 3/3): "When this creature enters, tap target creature an opponent controls and put a stun counter on it"
+# (CR 603.3d). Bot2 has no creature, so the enters trigger has no legal target and is removed from the stack without effect. Bot1's
+# own creatures are not "an opponent controls", so nothing of Bot1's is tapped either. Cast on turn 1 with four Moxen.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shipwreck Patrol
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shipwreck Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shipwreck Patrol.Tapped = false
+Bot1.Battlefield.Shipwreck Patrol.Power = 3
+Stack.Count = 0

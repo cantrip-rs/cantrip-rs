@@ -1,0 +1,35 @@
+# Skittering Surveyor ({3}, 1/2 artifact creature): paid by three Moxen on turn 1; its enters trigger ("you may search for a basic
+# land card, reveal it, put it into your hand, then shuffle") is accepted, and the Forest from the library goes to hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Skittering Surveyor
+Island
+Island
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skittering Surveyor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Hand.Forest.Colors.Count = 0
+Bot1.Battlefield.Skittering Surveyor.Power = 1
+Bot1.Battlefield.Skittering Surveyor.Toughness = 2
+Bot1.Library.Count = 10

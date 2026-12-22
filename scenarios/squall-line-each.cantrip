@@ -1,0 +1,48 @@
+# Squall Line, {X}{G}{G} instant (CR 107.3), X = 1: it deals 1 damage to each player and each flying creature, but not to a ground
+# creature (CR 120.3). Turn 3 pays {1}{G}{G} with Mox Emerald (G), Forest (G) and Mox Ruby (R). Bot2's Ornithopter (0/2 flying)
+# takes 1; Bot1's Grizzly Bears (ground) takes none; both players go from 20 to 19.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Squall Line
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Squall Line.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter.Damage = 1

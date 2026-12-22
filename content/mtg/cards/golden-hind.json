@@ -1,0 +1,8 @@
+{
+  "name": "Golden Hind",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elk",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}."
+}

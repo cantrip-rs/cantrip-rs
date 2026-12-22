@@ -1,0 +1,6 @@
+{
+  "name": "Flesh to Dust",
+  "manaCost": "{3}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature. It can't be regenerated."
+}

@@ -1,0 +1,26 @@
+# Coastal Tower (enters tapped; {T}: Add {W} or {U}) is untapped on turn 3 and, with an Island played that turn, pays {2} for Mind Stone: the land
+# taps for blue, the Island for the generic, and both are tapped afterwards.
+
+[Bot1 Deck]
+Coastal Tower
+Mind Stone
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Coastal Tower.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Coastal Tower.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}
+Bot1.Hand.Mind Stone.Cast
+
+[Expect]
+Bot1.Battlefield.Coastal Tower.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mind Stone.Types = Artifact

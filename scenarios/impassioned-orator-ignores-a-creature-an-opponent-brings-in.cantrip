@@ -1,0 +1,33 @@
+# Impassioned Orator triggers only for creatures its controller controls (CR 603.2): Bot2's Savannah Lions entering on Bot2's
+# turn 2 leaves Bot1 at 20 life. Bot2 pays {W} with its own Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Impassioned Orator
+Island x38
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Impassioned Orator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Life = 20

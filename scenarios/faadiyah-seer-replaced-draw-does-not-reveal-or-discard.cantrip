@@ -1,0 +1,45 @@
+# Alhammarret's Archive replaces Fa'adiyah Seer's draw with two draws, so neither replacement card is revealed or discarded (CR 121.6c, 614.6; the ruling names Enduring Renewal).
+
+[Bot1 Deck]
+Fa'adiyah Seer
+Alhammarret's Archive
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Forest
+Lightning Bolt
+Grizzly Bears
+Forest x15
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fa'adiyah Seer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Alhammarret's Archive.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fa'adiyah Seer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest; Lightning Bolt; Grizzly Bears
+Bot1.Graveyard = Black Lotus; Black Lotus

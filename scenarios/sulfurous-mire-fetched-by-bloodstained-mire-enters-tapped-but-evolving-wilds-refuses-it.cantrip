@@ -1,0 +1,37 @@
+# Sulfurous Mire is a Snow Land Swamp Mountain (same mana and entry as Geothermal Bog, plus the Snow supertype): the derived Expect checks it.
+# Sulfurous Mire is a Swamp Mountain, a "Swamp or Mountain card" for Bloodstained Mire (paying 1 life), and it is not a basic land
+# card, so Evolving Wilds refuses it. Put onto the battlefield by an effect, the Bog enters tapped (CR 614.1d). Turn 1: Mire fetches
+# it (tapped). Turn 3: Evolving Wilds refuses the Bog and fetches a Swamp, which also enters tapped; the Bog, untapped since its
+# turn-3 untap, is still on the battlefield. Misty Rainforest would refuse it too (it finds only Forest or Island cards).
+
+[Bot1 Deck]
+Bloodstained Mire
+Evolving Wilds
+Island x5
+Sulfurous Mire
+Island x4
+Swamp
+Sulfurous Mire
+Island x6
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Bloodstained Mire.Play
+Bot1.Battlefield.Bloodstained Mire.Activate
+Bot1.Search(Sulfurous Mire)
+? Bot1.Battlefield.Sulfurous Mire.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+! Bot1.Search(Sulfurous Mire)
+Bot1.Search(Swamp)
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot1.Battlefield = Sulfurous Mire; Swamp
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Battlefield.Sulfurous Mire.Tapped = false
+Bot1.Graveyard = Evolving Wilds; Bloodstained Mire

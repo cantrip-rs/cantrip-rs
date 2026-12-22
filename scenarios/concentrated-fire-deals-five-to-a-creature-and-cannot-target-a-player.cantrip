@@ -1,0 +1,44 @@
+# Concentrated Fire ({3}{R}): "deals 5 damage to target creature." Bot1 pays four mana with four Moxen (Ruby supplies the {R}) and
+# kills Bot2's Fanatic of Rhonas (1/4). A player is refused as a target (only creatures are legal), and the Fanatic is
+# accepted (positive control). Five damage is more than the Fanatic's toughness 4; Bot2's life is untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Concentrated Fire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Fanatic of Rhonas
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fanatic of Rhonas.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Concentrated Fire.Cast(Bot2)
+Bot1.Hand.Concentrated Fire.Cast(Bot2.Battlefield.Fanatic of Rhonas)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Fanatic of Rhonas
+Bot2.Life = 20
+Bot1.Graveyard = Concentrated Fire

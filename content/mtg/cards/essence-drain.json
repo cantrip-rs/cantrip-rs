@@ -1,0 +1,6 @@
+{
+  "name": "Essence Drain",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Essence Drain deals 3 damage to any target and you gain 3 life."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Squee's Toy",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{T}: Prevent the next 1 damage that would be dealt to target creature this turn."
+}

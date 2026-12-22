@@ -1,0 +1,37 @@
+# Volcanic Upheaval ({3}{R}) is an instant, so Bot1 casts it during Bot2's turn 2, right after Bot2 plays its only land: Four Moxen cast on
+# turn 1 (Mox Ruby gives the R) pay exactly {3}{R}, and Bot2's Island goes to its graveyard before Bot2 can use it (CR 117.1a, 701.8a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Volcanic Upheaval
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Volcanic Upheaval.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Island = (absent)
+Bot2.Graveyard = Island
+Bot1.Graveyard = Volcanic Upheaval

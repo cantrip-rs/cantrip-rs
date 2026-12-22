@@ -1,0 +1,36 @@
+# Nimble Innovator ({3}{U}, 2/2): "When this creature enters, draw a card." Three Islands (turns 1, 3 and 5) make three blue, one short of the four
+# the Innovator costs, so the cast is refused with all three lands tapped. Nothing enters and nothing is drawn (CR 601.2f, 603.6a).
+
+[Bot1 Deck]
+Nimble Innovator
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+! Bot1.Hand.Nimble Innovator.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island
+Bot1.Hand = Nimble Innovator; Island; Island; Island; Island; Island

@@ -1,0 +1,43 @@
+# Iron Lad, Young Avenger ({2}{U/R}, 2/2 flying): "Noncreature spells you cast cost {1} less." Black Lotus (red) pays its three mana.
+# Invigorating Surge costs {2}{G}; with the discount it is {1}{G}. On turn 3 a Forest alone is refused, then Mox Ruby (cast that turn)
+# pays the second mana. Surge puts a counter on Iron Lad and doubles them: two counters, a 4/4 (CR 601.2f).
+
+[Bot1 Deck]
+Black Lotus
+Iron Lad, Young Avenger
+Mox Ruby
+Forest
+Invigorating Surge
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Iron Lad, Young Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Iron Lad, Young Avenger.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Invigorating Surge.Cast(Iron Lad, Young Avenger; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Invigorating Surge.Cast(Iron Lad, Young Avenger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Iron Lad, Young Avenger.Power = 4
+? Bot1.Battlefield.Iron Lad, Young Avenger.Toughness = 4
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Ruby; Iron Lad, Young Avenger
+Bot1.Hand = Island; Island; Island

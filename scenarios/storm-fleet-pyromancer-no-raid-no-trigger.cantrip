@@ -1,0 +1,35 @@
+# Storm Fleet Pyromancer ({4}{R}, 3/2): "Raid -- When this creature enters, if you attacked this turn, this creature deals 2 damage to any target."
+# Five mana on turn 1: Black Lotus (three red), a Forest and Mox Ruby. No attack has happened, so the raid trigger does nothing and
+# Bot2 stays on 20 life (CR 603.4 intervening if).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Storm Fleet Pyromancer
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Storm Fleet Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Ruby; Storm Fleet Pyromancer
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 20

@@ -1,0 +1,52 @@
+# Steelclad Serpent with no other artifact (no Mox, no Treasure): it can't attack unless you control another artifact (CR 508.1c).
+# Black Lotus is cast on turn 1 and used on turn 5 for three blue, with three Islands, to pay {5}{U}. On turn 7 the Serpent is
+# untapped and not summoning sick, so the attack is refused (`!`). Lord of Atlantis (cast turn 3) can attack that turn, so
+# the declare-attackers step is reached and Bot2 takes two from the Lord alone, not four from the Serpent (Bot2 20 -> 18).
+[Bot1 Deck]
+Black Lotus
+Steelclad Serpent
+Lord of Atlantis
+Island x4
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Lord of Atlantis.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Steelclad Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Steelclad Serpent > Bot2)
+Bot1.Attack(Lord of Atlantis > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Steelclad Serpent.Power = 4
+Bot1.Battlefield.Steelclad Serpent.Tapped = false
+Bot1.Battlefield.Lord of Atlantis.Tapped = true

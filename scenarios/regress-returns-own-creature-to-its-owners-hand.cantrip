@@ -1,0 +1,35 @@
+# Regress ({2}{U} instant: "Return target permanent to its owner's hand."): Bot1 pays {2}{U} with two Mox Sapphires and an Island and
+# returns its own Ornithopter to its hand. A player is not a permanent, so Regress cannot name Bot2 (CR 110.1, 400.3).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Ornithopter
+Regress
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Regress.Cast(Bot2)
+Bot1.Hand.Regress.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Hand.Ornithopter.Colors =

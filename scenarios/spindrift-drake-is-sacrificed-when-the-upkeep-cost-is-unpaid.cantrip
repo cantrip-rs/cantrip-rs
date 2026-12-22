@@ -1,0 +1,32 @@
+# Spindrift Drake: Bot1 has no land and no mana at its turn-3 upkeep (Black Lotus paid for the Drake on turn 1 and is gone). The upkeep
+# trigger resolves first; then paying {U} is refused (no mana) and Bot1 declines, so the unpaid {U} sacrifices the Drake and it is in the
+# graveyard, and Black Lotus is in the graveyard too.
+[Bot1 Deck]
+Black Lotus
+Spindrift Drake
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spindrift Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+[Expect]
+Bot1.Battlefield.Spindrift Drake = (absent)
+Bot1.Graveyard.Count = 2

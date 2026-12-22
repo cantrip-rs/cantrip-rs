@@ -1,0 +1,52 @@
+# The discount is a static ability of Iron Lad on the battlefield. Turn 1: Bot1 casts Iron Lad off Island (U), Mox Jet and Mox Sapphire
+# (U, for the hybrid pip), then exiles it with its own Swords to Plowshares ({W}, paid by Mox Pearl). On turn 3 Lightning Greaves ({2})
+# costs the full {2}: Island and Mox Jet pay it with nothing left over (a surviving discount would leave one mana floating, checked
+# by the empty pool).
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Iron Lad, Young Avenger
+Swords to Plowshares
+Lightning Greaves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Iron Lad, Young Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Iron Lad, Young Avenger)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Greaves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Iron Lad, Young Avenger
+Bot1.Battlefield.Lightning Greaves.Tapped = false

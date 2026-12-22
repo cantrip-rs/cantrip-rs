@@ -1,0 +1,32 @@
+# Highland Forest, a snow Mountain Forest land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Forest type taps it for {G} and the colors of types it lacks ({W}, {U}, {B}) are refused. It is a colorless Land with no
+# power or toughness, and its Snow supertype is covered once by Avalanche in a separate scenario.
+
+[Bot1 Deck]
+Highland Forest
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Highland Forest.Play
+? Bot1.Battlefield.Highland Forest.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Highland Forest.Activate(Ability: {W})
+! Bot1.Battlefield.Highland Forest.Activate(Ability: {U})
+! Bot1.Battlefield.Highland Forest.Activate(Ability: {B})
+Bot1.Battlefield.Highland Forest.Activate(Ability: {G})
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Highland Forest.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Highland Forest.Tapped = true
+Bot1.Battlefield.Highland Forest.Types = Land
+Bot1.Battlefield.Highland Forest.Subtypes = Forest; Mountain
+Bot1.Battlefield.Highland Forest.Supertypes = Snow
+Bot1.Battlefield.Highland Forest.Colors = (absent)
+Bot1.Battlefield.Highland Forest.Power = (absent)
+Bot1.Battlefield.Highland Forest.Toughness = (absent)

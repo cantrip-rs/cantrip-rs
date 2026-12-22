@@ -1,0 +1,6 @@
+{
+  "name": "Annex",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land (Target a land as you cast this. This card enters attached to that land.)\nYou control enchanted land."
+}

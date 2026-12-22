@@ -1,0 +1,48 @@
+# Abrupt Decay "can't be countered" (its own text): Bot1's Lapse of Certainty aimed at Decay resolves and does nothing, so Decay
+# is not put on top of Bot2's library. Decay destroys Bot2's own Ornithopter (mana value 0) and goes to Bot2's graveyard.
+[Bot1 Deck]
+Island
+Mox Pearl
+Plains
+Lapse of Certainty
+Island x3
+Island x13
+[Bot2 Deck]
+Ornithopter
+Swamp
+Forest
+Abrupt Decay
+Island x3
+Island x13
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Abrupt Decay.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lapse of Certainty.Cast(Abrupt Decay)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Lapse of Certainty
+Bot1.Hand.Count = 4

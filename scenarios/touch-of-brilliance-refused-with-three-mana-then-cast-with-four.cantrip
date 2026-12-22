@@ -1,0 +1,39 @@
+# Touch of Brilliance costs {3}{U}: Black Lotus alone gives three mana, one short, so the cast is not offered (CR 601.2f). Once
+# an Island adds the fourth U the same main phase, it is offered and draws exactly two cards. The Lotus pool empties at the end
+# of the phase, so the four mana must be in the pool together.
+
+[Bot1 Deck]
+Black Lotus
+Touch of Brilliance
+Island
+Island
+Island
+Island
+Counterspell
+Mountain
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}
+! Bot1.Hand.Touch of Brilliance.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Touch of Brilliance.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Touch of Brilliance; Black Lotus
+Bot1.Hand = Island; Island; Island; Counterspell; Mountain; Swamp
+Bot1.Library.Count = 22
+Bot1.Mana =

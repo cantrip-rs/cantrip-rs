@@ -1,0 +1,24 @@
+# Boros Recruit: a 1/1 Goblin Soldier with first strike (its Oracle is the hybrid {R/W} cost, reminder text only). Cast for
+# {R/W} paid with white from Mox Pearl (CR 107.4e, 702.7): the card's own power, toughness and first strike.
+
+[Bot1 Deck]
+Mox Pearl
+Boros Recruit
+Island x38
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Boros Recruit.Power = 1
+Bot1.Battlefield.Boros Recruit.Toughness = 1
+Bot1.Battlefield.Boros Recruit.Keywords = FirstStrike
+Bot1.Life = 20

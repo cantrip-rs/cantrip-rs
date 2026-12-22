@@ -1,0 +1,38 @@
+# Magus of the Library ({G}{G} 1/1): "{T}: Add {C}" and "{T}: Draw a card. Activate only if you have exactly seven cards
+# in hand" (CR 602.5b). Bot1 casts Magus on turn 1 with Forest and Mox Emerald and plays no more lands, so its hand
+# grows by one draw per turn: 4 after turn 1, 8 on turn 9 (draws on turns 3, 5, 7 and 9). The draw ability is refused
+# at eight cards, while the {C} ability on the same untapped Magus still works (it taps for colorless, Magus Tapped = true).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Magus of the Library
+Forest
+Island
+Island
+Island
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Magus of the Library.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 8
+! Bot1.Battlefield.Magus of the Library.Activate(Ability: Draw)
+Bot1.Battlefield.Magus of the Library.Activate(Ability: Add)
+? Bot1.Battlefield.Magus of the Library.Tapped = true
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Battlefield.Magus of the Library.Tapped = true

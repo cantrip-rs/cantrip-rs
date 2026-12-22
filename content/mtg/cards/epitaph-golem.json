@@ -1,0 +1,8 @@
+{
+  "name": "Epitaph Golem",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "{2}: Put target card from your graveyard on the bottom of your library."
+}

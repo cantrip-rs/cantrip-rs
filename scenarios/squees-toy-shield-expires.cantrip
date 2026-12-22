@@ -1,0 +1,38 @@
+# Squee's Toy's shield is not kept for later: Bot1 targets Bot2's Steel Wall on turn 3 with no damage coming, and the shield
+# ends at that turn's cleanup (CR 514.2, 615.7), so on turn 4 Lightning Bolt deals its full three to Steel Wall.
+[Bot1 Deck]
+Squee's Toy
+Island x6
+Island x13
+[Bot2 Deck]
+Steel Wall
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Squee's Toy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Squee's Toy.Activate(Bot2.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Steel Wall)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Battlefield.Steel Wall.Damage = 3

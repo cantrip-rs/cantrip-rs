@@ -1,0 +1,47 @@
+# Conclave Naturalists ({4}{G}, 4/4): "When this creature enters, you may destroy target artifact or enchantment." The enchantment
+# half: Bot2's Blood Moon (an enchantment, not an artifact) is destroyed (CR 701.8a). Bot1 pays five with Black Lotus's GGG, Mox
+# Emerald and a Forest, then accepts the "may". Blood Moon goes to Bot2's graveyard beside the sacrificed Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Conclave Naturalists
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Blood Moon
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Blood Moon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Conclave Naturalists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Blood Moon)
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield.Blood Moon = (absent)
+Bot2.Graveyard = Blood Moon; Black Lotus
+Bot1.Battlefield.Conclave Naturalists.Power = 4
+Stack.Count = 0

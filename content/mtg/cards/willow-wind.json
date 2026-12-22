@@ -1,0 +1,11 @@
+{
+  "name": "Willow-Wind",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, scry 2.",
+  "keywords": [
+    "Flying"
+  ]
+}

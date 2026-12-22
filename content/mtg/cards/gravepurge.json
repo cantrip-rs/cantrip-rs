@@ -1,0 +1,6 @@
+{
+  "name": "Gravepurge",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Put any number of target creature cards from your graveyard on top of your library.\nDraw a card."
+}

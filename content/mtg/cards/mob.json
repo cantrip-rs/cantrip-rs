@@ -1,0 +1,7 @@
+{
+  "name": "Mob",
+  "manaCost": "{4}{B}",
+  "type": "Instant",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy target creature.",
+  "convoke": true
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Cleansing Screech",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Cleansing Screech deals 4 damage to any target."
+}

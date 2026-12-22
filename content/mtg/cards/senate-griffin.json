@@ -1,0 +1,11 @@
+{
+  "name": "Senate Griffin",
+  "manaCost": "{2}{W/U}{W/U}",
+  "type": "Creature — Griffin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, scry 1.",
+  "keywords": [
+    "Flying"
+  ]
+}

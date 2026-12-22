@@ -1,0 +1,57 @@
+# Steel Leaf Champion (5/4, {G}{G}{G}; CR 509.1b): "can't be blocked by creatures with power 2 or less". Bot2's only creature is a
+# Grizzly Bears (2/2), which may not block it, so the block is refused and the 5 damage goes through: Bot2 20 -> 15.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Steel Leaf Champion
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steel Leaf Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Steel Leaf Champion > Bot2)
+Bot1.Pass
+! Bot2.Block(Grizzly Bears > Steel Leaf Champion)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Steel Leaf Champion.Damage = 0

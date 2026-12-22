@@ -1,0 +1,8 @@
+{
+  "name": "Kozilek's Channeler",
+  "manaCost": "{5}",
+  "type": "Creature — Eldrazi",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{T}: Add {C}{C}."
+}

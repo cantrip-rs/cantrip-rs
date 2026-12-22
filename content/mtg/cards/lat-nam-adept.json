@@ -1,0 +1,8 @@
+{
+  "name": "Lat-Nam Adept",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you draw your second card each turn, put a +1/+1 counter on this creature."
+}

@@ -1,0 +1,42 @@
+# Razorfin Hunter's 1 damage goes to "any target": a creature, a player, a planeswalker or a battle. An Island and an artifact
+# (Mox Sapphire) are not targets, so neither activation is offered (CR 115.4). Its power and toughness are 1/1, and the one
+# activation that is legal taps it and deals exactly 1 to Bot2 (CR 120.3).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Razorfin Hunter
+Island
+Island
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Razorfin Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Razorfin Hunter.Activate(Bot1.Battlefield.Island)
+! Bot1.Battlefield.Razorfin Hunter.Activate(Bot1.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Razorfin Hunter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Razorfin Hunter.Power = 1
+Bot1.Battlefield.Razorfin Hunter.Toughness = 1
+Bot1.Battlefield.Razorfin Hunter.Tapped = true

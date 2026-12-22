@@ -1,0 +1,30 @@
+# Shambling Goblin costs {B}. Turn 1: 1 Moxen (Mox Pearl) give 1 mana but no black, so the cast is refused (CR 601.2f, 118.3). Turn 3: the Mox Jet joins and pays for it.
+
+[Bot1 Deck]
+Shambling Goblin
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Shambling Goblin.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shambling Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shambling Goblin.Tapped = false

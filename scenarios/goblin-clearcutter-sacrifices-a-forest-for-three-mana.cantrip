@@ -1,0 +1,35 @@
+# Goblin Clearcutter ({3}{R}, 3/3): "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}." Turn 1: Forest, Black
+# Lotus (three red) and Mox Ruby pay for it. Turn 3: sacrifice the Forest for three mana and spend it on Ghirapur Gearcrafter ({2}{R}).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Clearcutter
+Forest
+Ghirapur Gearcrafter
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Clearcutter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Clearcutter.Activate
+Bot1.Hand.Ghirapur Gearcrafter.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Goblin Clearcutter.Tapped = true
+Bot1.Battlefield.Ghirapur Gearcrafter.Power = 2
+Bot1.Battlefield.Thopter Token.Power = 1

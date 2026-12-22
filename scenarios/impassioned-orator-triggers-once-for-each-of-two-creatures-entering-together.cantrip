@@ -1,0 +1,44 @@
+# Lingering Souls makes two 1/1 Spirits at once; each is another creature entering under Bot1's control, so Impassioned Orator
+# triggers twice (CR 603.2c, 603.2) and Bot1 gains 2 life, ending on 22 (20 + 2). Orator costs {1}{W}: Mox Pearl pays W and a
+# second Mox Pearl pays 1. Lingering Souls costs {2}{W}: two more Mox Pearls and the Island pay it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Impassioned Orator
+Lingering Souls
+Island
+Island x14
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Impassioned Orator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Battlefield.Count = 8

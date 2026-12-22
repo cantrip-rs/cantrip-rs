@@ -1,0 +1,36 @@
+# Unmake ({W/B}{W/B}{W/B}): "Exile target creature." (CR 107.4e, 115.1, 701.13a). One Mox Pearl and two Mox Jets pay {W}{B}{B} (a mix of both halves).
+# A player is not a creature, so naming Bot2 as the target is refused; the Memnite is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Unmake
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Hand.Unmake.Cast(Bot2)
+Bot1.Hand.Unmake.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Memnite
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,11 @@
+{
+  "name": "Thaumaturge's Familiar",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Bird",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, scry 1.",
+  "keywords": [
+    "Flying"
+  ]
+}

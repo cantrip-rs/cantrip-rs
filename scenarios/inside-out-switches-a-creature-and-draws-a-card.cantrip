@@ -1,0 +1,30 @@
+# Inside Out switches a creature's power and toughness until end of turn and draws a card (CR 613.4d, 121.1).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Giver of Runes
+Inside Out
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Giver of Runes.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inside Out.Cast(Bot1.Battlefield.Giver of Runes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giver of Runes.Power = 2
+? Bot1.Battlefield.Giver of Runes.Toughness = 1
+[Expect]
+Bot1.Graveyard = Inside Out
+Bot1.Battlefield.Giver of Runes.Power = 2
+Bot1.Battlefield.Giver of Runes.Toughness = 1
+Bot1.Hand.Count = 5

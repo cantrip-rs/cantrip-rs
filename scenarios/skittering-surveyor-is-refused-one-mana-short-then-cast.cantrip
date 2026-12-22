@@ -1,0 +1,35 @@
+# Skittering Surveyor ({3}): refused one mana short. Turn 1: 2 of the 3 mana the cost needs are on the battlefield, untapped (Mox Pearl, Mox Sapphire), so the cast is refused with the card still in hand. Turn 3: the Mox Jet makes 3, all are tapped and the Skittering Surveyor is cast.
+
+[Bot1 Deck]
+Skittering Surveyor
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Skittering Surveyor.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skittering Surveyor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skittering Surveyor.Tapped = false

@@ -1,0 +1,6 @@
+{
+  "name": "Stroke of Genius",
+  "manaCost": "{X}{2}{U}",
+  "type": "Instant",
+  "oracleText": "Target player draws X cards."
+}

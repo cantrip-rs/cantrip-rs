@@ -1,0 +1,35 @@
+# Mystic Meditation, {3}{U}: draw three, then discard two unless you discard a creature card. The three draws are Grizzly Bears, Island,
+# Island; Bot1 discards the Bears alone, so hand goes from 5 to 4.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mystic Meditation
+Island x2
+Grizzly Bears
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mystic Meditation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Graveyard = Mystic Meditation; Grizzly Bears
+Bot1.Hand.Count = 4

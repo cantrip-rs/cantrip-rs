@@ -1,0 +1,11 @@
+{
+  "name": "Brinebarrow Intruder",
+  "manaCost": "{U}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, target creature an opponent controls gets -2/-0 until end of turn.",
+  "keywords": [
+    "Flash"
+  ]
+}

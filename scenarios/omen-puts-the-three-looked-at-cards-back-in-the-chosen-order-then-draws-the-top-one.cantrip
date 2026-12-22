@@ -1,0 +1,35 @@
+# Omen ({1}{U} sorcery): "Look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card."
+# Bot1 looks at Counterspell, Lightning Bolt and Swords to Plowshares, puts Swords on top, then Bolt, then Counterspell, and does not
+# shuffle: the draw takes Swords to Plowshares, and Lightning Bolt, Counterspell and the Islands behind them stay in that order.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Omen
+Plains
+Plains
+Plains
+Plains
+Counterspell
+Lightning Bolt
+Swords to Plowshares
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Omen.Cast
+Bot1.Arrange(Swords to Plowshares; Lightning Bolt; Counterspell)
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Omen
+Bot1.Hand.Count = 5
+Bot1.Library = Lightning Bolt; Counterspell; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Hand = Swords to Plowshares; Plains; Plains; Plains; Plains

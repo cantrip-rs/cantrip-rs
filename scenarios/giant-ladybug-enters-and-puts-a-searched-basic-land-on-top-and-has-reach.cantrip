@@ -1,0 +1,49 @@
+# Giant Ladybug: Reach, and "When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put
+# that card on top." Bot1 casts it for {2}{G} (Mox Emerald, Pearl, Ruby) and accepts: only a basic land card of Bot1's own library may be found.
+# The Tropical Island (nonbasic) and Lightning Bolt are refused (Bot2's Forest is in its own library, which is never searched). The Island is revealed and ends
+# on top, so Bot1 draws it on turn 3. Bot2's library is 12 cards after its opening hand and its turn-2 draw.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Giant Ladybug
+Plains x3
+Lightning Bolt
+Island
+Tropical Island
+Plains x8
+
+[Bot2 Deck]
+Swamp x10
+Forest
+Swamp x9
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Ladybug.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Island)
+? Bot1.Revealed = Island
+? Bot1.Battlefield.Giant Ladybug.Keywords = Reach
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Island
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Emerald; Giant Ladybug
+Bot1.Revealed = Island
+Bot2.Library.Count = 12
