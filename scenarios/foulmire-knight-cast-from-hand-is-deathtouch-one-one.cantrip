@@ -1,0 +1,26 @@
+# Foulmire Knight (CR 702.2): a {B} 1/1 with Deathtouch, cast from hand on turn 1 with Mox Jet. It is the creature, not the Adventure, so
+# Profane Insight is not used: Bot1 does not draw and does not lose life, and nothing is exiled.
+
+[Bot1 Deck]
+Foulmire Knight
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Foulmire Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Foulmire Knight.Keywords = Deathtouch
+
+[Expect]
+Turn = 1
+Exile.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Foulmire Knight.Power = 1
+Bot1.Battlefield.Foulmire Knight.Toughness = 1
