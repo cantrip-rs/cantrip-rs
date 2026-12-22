@@ -1,0 +1,53 @@
+# Trynn's end step trigger has the intervening-if "if you attacked this turn" (CR 603.4): on turn 5 Bot1 does not attack, so
+# when the end step begins the ability does not trigger and no Human Soldier exists. On turn 7 an attack makes the token, so
+# the trigger still works after the miss.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Trynn, Champion of Freedom
+Plains
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trynn, Champion of Freedom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 0
+? Bot1.Battlefield.Human Soldier Token = (absent)
+[T7 Bot1.BeginCombat]
+Bot1.Attack(Trynn, Champion of Freedom > Bot2)
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Human Soldier Token.Power = 1
