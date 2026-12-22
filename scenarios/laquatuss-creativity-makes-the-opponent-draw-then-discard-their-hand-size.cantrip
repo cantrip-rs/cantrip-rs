@@ -1,0 +1,35 @@
+# Laquatus's Creativity {4}{U} targeting the opponent: Bot2 holds seven cards, so it draws seven and then discards seven, leaving
+# seven in hand, six in library. Bot1 is not the target: its hand (Forest, Island, Mountain) and its library are unchanged.
+
+[Bot1 Deck]
+Laquatus's Creativity
+Mox Sapphire
+Black Lotus
+Mox Pearl
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Laquatus's Creativity.Cast(Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 7
+Bot2.Library.Count = 6

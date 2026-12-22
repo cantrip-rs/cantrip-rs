@@ -1,0 +1,43 @@
+# Bot2 answers Laquatus's Creativity with Veil of Summer, whose hexproof from blue makes Bot2 an illegal target: the spell doesn't
+# resolve (CR 608.2b). Bot2 has drawn one card, Veil's own, and discarded none.
+
+[Bot1 Deck]
+Laquatus's Creativity
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Forest x3
+Forest x10
+
+[Bot2 Deck]
+Mox Emerald
+Veil of Summer
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Laquatus's Creativity.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Veil of Summer.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Veil of Summer
+Bot2.Library.Count = 13
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Laquatus's Creativity; Black Lotus
