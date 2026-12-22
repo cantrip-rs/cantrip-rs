@@ -1,0 +1,8 @@
+{
+  "name": "Tavern Scoundrel",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you win a coin flip, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{1}, {T}, Sacrifice another permanent: Flip a coin."
+}

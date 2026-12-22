@@ -1,0 +1,42 @@
+# Tavern Scoundrel: {1}, {T}, sacrifice another permanent (not itself): the flip is won, and its other ability makes two untapped Treasures, which give mana.
+
+[Bot1 Deck]
+Tavern Scoundrel
+Mox Ruby
+Mountain
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tavern Scoundrel.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tavern Scoundrel.Activate
+! Bot1.Choose(Tavern Scoundrel)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Memnite
+? Bot1.Battlefield.Tavern Scoundrel.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Ruby; Tavern Scoundrel; Treasure Token; Treasure Token
+? Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Green)
+
+[Expect]
+Bot1.Mana = {G}
+Bot1.Battlefield = Mountain; Mox Ruby; Tavern Scoundrel; Treasure Token
