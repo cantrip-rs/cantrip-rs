@@ -1,0 +1,38 @@
+# "Target creature" is any creature: with an Ornithopter on each side as Festering Mummy is sacrificed to Ashnod's Altar,
+# Bot1 targets Bot2's and accepts as the ability resolves. It becomes -1/1; Bot1's stays 0/2.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Altar
+Mox Jet
+Festering Mummy
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Festering Mummy.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Festering Mummy)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Ornithopter.Toughness = 2

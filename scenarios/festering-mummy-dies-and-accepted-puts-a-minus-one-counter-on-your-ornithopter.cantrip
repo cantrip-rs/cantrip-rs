@@ -1,0 +1,36 @@
+# Festering Mummy's "you may put a -1/-1 counter on target creature": Bot2's Flame Slash kills the Mummy, and the only creature to
+# target is Bot1's Ornithopter. Bot1 accepts, so the Ornithopter gets a -1/-1 counter (0/2 becomes -1/1).
+
+[Bot1 Deck]
+Swamp
+Festering Mummy
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Festering Mummy.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Festering Mummy)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Festering Mummy
+Bot1.Battlefield.Ornithopter.Power = -1
+Bot1.Battlefield.Ornithopter.Toughness = 1
