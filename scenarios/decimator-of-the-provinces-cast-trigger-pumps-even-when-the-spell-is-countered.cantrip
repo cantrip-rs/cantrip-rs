@@ -1,0 +1,84 @@
+# Decimator of the Provinces emerged on turn 13 (the seven-mana emerge of the other scenario, the first Bears sacrificed). Its cast
+# trigger is above the spell when Bot2 answers with Counterspell aimed at the spell: the Counterspell counters Decimator, and then
+# the trigger still resolves, so the surviving Grizzly Bears gets +2/+2 and trample until end of turn. Bot2 plays an Island on each
+# of its turns, so by turn 13 it has six Islands for {U}{U}.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Decimator of the Provinces
+Forest x13
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Hand.Decimator of the Provinces.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Decimator of the Provinces)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main2]
+
+[Expect]
+Turn = 13
+Bot1.Graveyard = Decimator of the Provinces; Grizzly Bears
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Forest; Forest; Forest; Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot2.Graveyard = Counterspell
+Bot1.Mana =
+Stack.Count = 0

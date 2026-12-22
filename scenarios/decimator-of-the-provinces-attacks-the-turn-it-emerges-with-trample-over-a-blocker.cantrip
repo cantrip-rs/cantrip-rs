@@ -1,0 +1,70 @@
+# Decimator of the Provinces has haste (it attacks the turn it is cast) and trample. Emerged on turn 13 from the first Bears, the
+# cast trigger pumps the second Bears to 4/4 trample. Both attack Bot2. Bot2 blocks Decimator (7/7 trample) with a 1/1 Memnite,
+# so 6 damage tramples over; the unblocked pumped Bears adds 4. Bot2 goes from 20 to 10.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Decimator of the Provinces
+Forest x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Hand.Decimator of the Provinces.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Decimator of the Provinces > Bot2; Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Decimator of the Provinces)
+[T13 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Decimator of the Provinces.Power = 7
+Bot1.Battlefield.Grizzly Bears.Power = 4
