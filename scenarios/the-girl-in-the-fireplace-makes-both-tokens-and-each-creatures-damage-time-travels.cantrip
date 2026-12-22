@@ -1,0 +1,76 @@
+# The Girl in the Fireplace: chapter I makes a 1/1 Human Noble with vanishing 3, which Bot2's Lightning Bolt can't hurt;
+# chapter II a 2/2 Horse. After chapter III the Saga is gone, but both creatures' combat damage on turn 5 brings a time travel
+# each, and the Noble goes from one time counter to three. On turn 7 the attack brings none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+The Girl in the Fireplace
+Plains x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.The Girl in the Fireplace.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Girl in the Fireplace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Noble Token.Power = 1
+? Bot1.Battlefield.Human Noble Token.Toughness = 1
+? Bot1.Battlefield.Human Noble Token.Colors = White
+? Bot1.Battlefield.Human Noble Token.Subtypes = Human; Noble
+? Bot1.Battlefield.Human Noble Token.Counters.Time = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Human Noble Token)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Human Noble Token.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horse Token.Power = 2
+? Bot1.Battlefield.Horse Token.Toughness = 2
+? Bot1.Battlefield.Horse Token.Colors = White
+? Bot1.Battlefield.Horse Token.Subtypes = Horse
+? Bot1.Battlefield.Human Noble Token.Counters.Time = 2
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = The Girl in the Fireplace
+? Bot1.Battlefield.Human Noble Token.Counters.Time = 1
+Bot1.Attack(Human Noble Token > Bot2; Horse Token > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Human Noble Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Human Noble Token)
+? Bot1.Battlefield.Human Noble Token.Counters.Time = 3
+[T7 Bot1.Main1]
+Bot1.Attack(Horse Token > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Human Noble Token.Counters.Time = 2

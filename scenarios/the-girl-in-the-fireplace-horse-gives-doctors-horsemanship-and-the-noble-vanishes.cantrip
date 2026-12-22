@@ -1,0 +1,69 @@
+# The Girl in the Fireplace: with the Horse on the battlefield The Tenth Doctor has horsemanship, so Bot2's Memnite can't
+# block it (CR 702.31b), though it can block the Horse, which has none. Left alone, the Human Noble loses its last time
+# counter on turn 7 and is sacrificed (CR 702.63a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+The Girl in the Fireplace
+Black Lotus
+Mox Sapphire
+The Tenth Doctor
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Girl in the Fireplace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Tenth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(The Tenth Doctor > Bot2; Horse Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > The Tenth Doctor)
+Bot2.Block(Memnite > Horse Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target()
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Horse Token; Mox Jet; Mox Pearl; Mox Ruby; The Tenth Doctor
