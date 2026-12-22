@@ -1,0 +1,30 @@
+# Decommission: the artifact is destroyed first and revolt is looked at after that, as the spell's second instruction. Bot1 destroys
+# its own Mox Ruby, so a permanent has left the battlefield under Bot1's control and Bot1 gains 3 life (CR 608.2c, 207.2c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Decommission
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Decommission.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot1.Graveyard = Decommission; Mox Ruby
