@@ -2937,7 +2937,8 @@ pub fn tap_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem) -
 /// 608.2b): the targets still legal are tapped together, then each is held tapped through the next untap step of whoever controls
 /// it as that step comes, one already tapped included; with none chosen it does nothing.
 /// Tamiyo, Compleated Sage (up to one artifact or creature), Tamiyo, Field Researcher (up to two nonland permanents), Chilling
-/// Grasp and Snow Day (up to two creatures) and Ojutai's Breath and Abominable Treefolk (one creature) print it.
+/// Grasp and Snow Day (up to two creatures), Ojutai's Breath and Abominable Treefolk (one creature) and Berg Strider (if snow
+/// mana was spent) print it.
 pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
     g.tap_together(&permanents);
@@ -2951,7 +2952,7 @@ pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 }
 
 /// "Tap [N] target [permanents]" (CR 701.26a, 608.2b): each target that is still legal as the ability resolves. Divining
-/// Duelist (as a mode), Quake, Agent of S.H.I.E.L.D., Raft Security Officer and Rimefur Reindeer print it.
+/// Duelist (as a mode), Quake, Agent of S.H.I.E.L.D., Raft Security Officer, Rimefur Reindeer and Berg Strider (with no snow mana spent) print it.
 pub fn tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
     g.tap_together(&permanents);
