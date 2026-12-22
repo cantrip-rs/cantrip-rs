@@ -1,0 +1,3 @@
+{"name": "Illusion // Reality", "oracleText": "", "halves": [
+{"name": "Illusion", "manaCost": "{U}", "type": "Instant", "oracleText": "Target spell or permanent becomes the color of your choice until end of turn."},
+{"name": "Reality", "manaCost": "{2}{G}", "type": "Instant", "oracleText": "Destroy target artifact."}]}

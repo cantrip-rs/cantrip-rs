@@ -1,0 +1,38 @@
+# Illusion is {U}: "Target spell or permanent becomes the color of your choice until end of turn." Bot1 answers Bot2's
+# Savannah Lions, a white spell, and makes it blue. The effect goes on applying to the permanent the spell becomes (CR
+# 400.7a), so the Lions are only blue on the battlefield that turn, and white again on the next. Red mana doesn't cast
+# Illusion.
+
+[Bot1 Deck]
+Mox Ruby
+Illusion // Reality
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Savannah Lions
+Plains x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Illusion // Reality.Cast(Ability: Illusion; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illusion // Reality.Cast(Stack.Savannah Lions; Ability: Illusion)
+? Bot1.Mana =
+? Stack.Illusion.ManaValue = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Colors = Blue
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Savannah Lions.Colors = White
