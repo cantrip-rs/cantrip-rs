@@ -1,0 +1,29 @@
+# Tajuru Stalwart: two colorless from Sol Ring and one green from a Mox are one color, not three: it enters with one counter.
+# Sol Ring is paid for with the Forest's green, which is not spent on Tajuru Stalwart.
+
+[Bot1 Deck]
+Sol Ring
+Mox Emerald
+Tajuru Stalwart
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Tajuru Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tajuru Stalwart.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tajuru Stalwart.Power = 1
+Bot1.Battlefield.Tajuru Stalwart.Toughness = 2

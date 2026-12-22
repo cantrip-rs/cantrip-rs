@@ -1,0 +1,23 @@
+# Tajuru Stalwart: three green mana from Black Lotus is one color, not three: it enters with one counter, a 1/2.
+
+[Bot1 Deck]
+Black Lotus
+Tajuru Stalwart
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tajuru Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tajuru Stalwart.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tajuru Stalwart.Power = 1
+Bot1.Battlefield.Tajuru Stalwart.Toughness = 2
