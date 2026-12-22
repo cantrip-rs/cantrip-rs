@@ -1,7 +1,9 @@
 //! An X the text of an activated ability defines (CR 107.3c), over a test card with no targets ("{X}, {T}: ... X is the
 //! number of cards in your hand", as Bargaining Table's "in an opponent's hand"): its controller announces no X; X is read
 //! as the total cost is determined (CR 601.2f by way of 602.2b) and is the ability's X on the stack; and the ability is
-//! offered only where the cost at that X could be paid. Reflecting Mirror's scenarios show one that reads its target.
+//! offered only where the cost at that X could be paid. Reflecting Mirror's scenarios show one that reads its target. And an X
+//! that counts its targets ("up to X target lands, where X is the number of page counters on this", Rumbling Crescendo's),
+//! read as they are chosen (CR 601.2c by way of 602.2b), before its cost takes what it reads (CR 601.2h).
 
 use crate::actions::payable_options;
 use crate::{Cx, Game, Setup};
@@ -49,9 +51,36 @@ static TOLL: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "The number of page counters on this artifact."
+fn pages(q: &dyn Query, asker: &Asker) -> u32 {
+    q.obj(asker.source).counters(CounterKind::Page).max(0) as u32
+}
+
+fn a_land(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.obj(id).zone.is(ZoneKind::Battlefield) && q.chars(id).is(CardType::Land))
+}
+
+fn destroy_each(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    cantrip_mechanics::effects::destroy_each_target(g, item)
+}
+
+/// "Sacrifice this artifact: Destroy up to X target lands, where X is the number of page counters on this artifact."
+static LEDGER: CardDef = CardDef {
+    name: "Defined X Ledger",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(
+        SACRIFICE_THIS,
+        destroy_each,
+        "Sacrifice this artifact: Destroy up to X target lands, where X is the number of page counters on this artifact.",
+    )
+    .targets(&[target(a_land).between(0, TargetSpec::COUNTED)])
+    .counted_by(pages)],
+    ..CardDef::BLANK
+};
+
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TABLE, &TOLL])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TABLE, &TOLL, &LEDGER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -154,4 +183,47 @@ fn an_x_the_text_defines_composes_with_a_phyrexian_symbol_paid_with_life_and_the
     assert_eq!(g.state.stack.last().map(|i| (i.object, i.x)), Some((toll, hand)), "X is the cards in your hand");
     assert_eq!(g.state.player(YOU).pool.total(), 0, "X less {{1}} paid with mana");
     assert_eq!(g.state.player(YOU).life, 18, "{{W/P}} paid with 2 life");
+}
+
+/// The Ledger with `counters` page counters and three lands on the battlefield, its ability just activated.
+fn ledger_activated(counters: i32) -> (Game, ObjectId, [ObjectId; 3], Request) {
+    let mut g = game();
+    let ledger = put(&mut g, &LEDGER, Zone::BATTLEFIELD);
+    let lands = [(); 3].map(|()| put(&mut g, &FILLER, Zone::BATTLEFIELD));
+    if counters > 0 {
+        let mut cx = Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        crate::counters::put(&mut cx, ledger, CounterKind::Page, counters, YOU, crate::counters::How::Effect);
+    }
+    let r = next(&mut g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.source == Some(ledger)).expect("it is offered").clone();
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    let r = next(&mut g);
+    (g, ledger, lands, r)
+}
+
+#[test]
+fn up_to_x_targets_reads_the_x_its_text_defines_before_the_source_is_sacrificed() {
+    let (mut g, ledger, lands, r) = ledger_activated(2);
+    let RequestKind::ChooseTarget { candidates, least, count, .. } = &r.kind else { panic!("its targets are asked: {:?}", r.kind) };
+    assert_eq!((candidates.len(), *least, *count), (3, 0, 2), "up to two of the three lands (CR 601.2c)");
+    assert!(g.state.battlefield().contains(&ledger), "the sacrifice is paid once the targets are chosen (CR 601.2h)");
+    assert!(g.answer(r.id, r.player, Answer::Targets(lands.map(Target::Object).to_vec())).is_err(), "not all three");
+    g.answer(r.id, r.player, Answer::Targets(vec![Target::Object(lands[0]), Target::Object(lands[2])])).expect("two of them");
+    let mut r = next(&mut g);
+    assert!(!g.state.battlefield().contains(&ledger));
+    assert_eq!(g.state.stack.last().map(|i| (i.counted, i.x, i.target_count)), Some((2, 0, 2)), "a count, and no X announced (CR 107.3c)");
+    while !g.state.stack.is_empty() {
+        g.answer(r.id, r.player, Answer::Pass).expect("priority");
+        r = next(&mut g);
+    }
+    assert_eq!(lands.map(|id| g.state.battlefield().contains(&id)), [false, true, false]);
+}
+
+#[test]
+fn an_x_of_nothing_asks_for_no_target_and_the_ability_is_still_activated() {
+    let (g, ledger, _, r) = ledger_activated(0);
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "no target to choose, got {:?}", r.kind);
+    assert!(!g.state.battlefield().contains(&ledger));
+    assert_eq!(g.state.stack.last().map(|i| i.target_count), Some(0));
 }

@@ -435,7 +435,7 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
                                 item.acquired = acquired;
                                 item.words = words;
                                 item.x = x;
-                                item.counted = x;
+                                item.counted = def.counted_by.map_or(x, |count| count(&*run, &asker));
                                 run.as_ability(id, words, |run| -> R<()> {
                                     if let Some(modal) = def.modal {
                                         item.modes = hypothetical_modes(run, &asker, ability, modal, x)?;
@@ -443,12 +443,12 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
                                     run.st().stack_push(item);
                                     if let Some(modal) = def.modal {
                                         let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), &mode_specs(modal, item.modes),
-                                            x, 0, announced_x(&item), by)?;
+                                            item.counted, 0, announced_x(&item), by)?;
                                         set_item_targets(run, &targets, &of);
                                     } else if let Some(divide) = def.divide.filter(|_| !def.targets.is_empty()) {
                                         announce_divided(run, player, id, false, divide, def.targets, &item, x, by)?;
                                     } else {
-                                        let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, x, 0, announced_x(&item), by)?;
+                                        let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, item.counted, 0, announced_x(&item), by)?;
                                         set_item_targets(run, &targets, &of);
                                     }
                                     Ok(())

@@ -1149,11 +1149,15 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { counted_by_amount: true, ..triggered_def(self, "only a triggered ability is counted by an event's amount") })
     }
 
-    /// "Up to X target ..." where X is read from the game as the ability is put on the stack (CR 603.3d, 601.2c): a
-    /// `TargetSpec::COUNTED` bound reads `count`, asked of the ability's source and controller. It is fixed there; the ability's
-    /// own text reads the game again as it resolves.
+    /// "Up to X target ..." where X is read from the game as the ability is put on the stack (CR 603.3d, 601.2c, 602.2b): a
+    /// `TargetSpec::COUNTED` bound reads `count`, asked of the ability's source and controller - for an activated ability
+    /// before its costs are paid (CR 601.2h), so of a source its cost sacrifices. It is fixed there; the ability's own text
+    /// reads the game again as it resolves.
     pub const fn counted_by(self, count: fn(&dyn crate::Query, &Asker) -> u32) -> AbilityDef {
-        AbilityDef::Triggered(TriggeredDef { counted_by: Some(count), ..triggered_def(self, "only a triggered ability is counted by the game") })
+        match self {
+            AbilityDef::Activated(d) => AbilityDef::Activated(ActivatedDef { counted_by: Some(count), ..d }),
+            _ => AbilityDef::Triggered(TriggeredDef { counted_by: Some(count), ..triggered_def(self, "only an activated or triggered ability is counted by the game") }),
+        }
     }
 
     /// Its first target slot divides a total among its targets (CR 601.2d).
