@@ -3118,6 +3118,10 @@ impl AbilityRef {
     /// Delayed abilities are numbered after a card's printed ones, up to the band of its rules (`RULE`); the indexes past
     /// that band are read as delayed ones too, as they always were (a spell's stack item names `u8::MAX`).
     pub const DELAYED: u8 = 128;
+    /// The last of the delayed band, which no card's delayed ability has: a permission to play cards "from among cards exiled with
+    /// [this]" (`Playable::ExiledWith`), as a play or cast by it is made by (`Grant`). One ability may give that beside a permission
+    /// for one card (Court of Locthwain's, CR 601.3), and a card both cover is cast by the one its caster chooses (CR 601.2b).
+    pub const AMONG_EXILED: u8 = 159;
     /// The band a card's rules beside its abilities are named in, each a static ability of the card (or, for a list of
     /// what a resolved spell or ability of it does for a duration, that effect's rule) with no place in an ability list:
     /// the kth of them, counted through the kinds of `cantrip_api::RuleList` in order and each kind's list in order
@@ -3290,7 +3294,12 @@ impl AbilityRef {
     }
 
     pub fn is_delayed(self) -> bool {
-        self.index >= AbilityRef::DELAYED && self.as_rule().is_none()
+        self.index >= AbilityRef::DELAYED && self.index != AbilityRef::AMONG_EXILED && self.as_rule().is_none()
+    }
+
+    /// The permission an ability of `card` gave to play cards exiled with an object (`AMONG_EXILED`).
+    pub fn among_exiled(card: CardId) -> AbilityRef {
+        AbilityRef { card, index: AbilityRef::AMONG_EXILED }
     }
 
     /// The `place`th of `card`'s rules beside its abilities (`RULE`).
