@@ -1,0 +1,46 @@
+# Revolutionist: "Madness {3}{R}". On turn 1 Bot1 casts Faithless Looting for {R} from Mox Ruby, with Mountain, Mox Jet,
+# Mox Pearl and Mox Sapphire tapped into the pool, so exactly four mana is left after Looting. Looting discards
+# Revolutionist and an Island; Revolutionist goes to exile and Bot1 casts it for {3}{R} with those four mana. The enter
+# trigger returns Faithless Looting from the graveyard to Bot1's hand (its only instant or sorcery card there).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Faithless Looting
+Revolutionist
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Revolutionist; Island)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Revolutionist
+Bot1.Graveyard = Island
+Bot1.Hand.Count = 2
+Exile.Count = 0
