@@ -1,0 +1,47 @@
+# The Tenth Doctor: Grizzly Bears, exiled as Bot1 attacks on turn 3, has gained suspend, so its last time counter comes off on
+# turn 9 and Bot1 casts it for nothing; it attacks at once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+The Tenth Doctor
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x11
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Tenth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(The Tenth Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Grizzly Bears.Counters.Time = 3
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
