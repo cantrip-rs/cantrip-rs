@@ -1,0 +1,70 @@
+# Boreal Outrider: "Whenever you cast a creature spell, if {S} of any of that spell's colors was spent to cast it, that creature
+# enters with an additional +1/+1 counter on it" (CR 603.4, 107.4h, 614.1c). Bot2's Llanowar Elves, cast for green snow mana,
+# isn't Bot1's spell. In turn 3 Bot1 casts Grizzly Bears for {G} from Snow-Covered Forest and {U} from Mox Sapphire, and it
+# enters 3/3. In turn 5 the Forest's {G} pays for Llanowar Elves, which gets a counter; then Grizzly Bears is paid with {U} from
+# Snow-Covered Island and {G} from Mox Emerald. That snow mana is blue and that green mana isn't snow, so it enters 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Boreal Outrider
+Mox Sapphire
+Mox Emerald
+Snow-Covered Forest
+Snow-Covered Island
+Grizzly Bears
+Grizzly Bears
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boreal Outrider.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+? Bot1.Battlefield.Boreal Outrider.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Snow-Covered Forest.Play
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Forest.Play
+Bot2.Battlefield.Snow-Covered Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack = Llanowar Elves
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack = Boreal Outrider; Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Hand.Snow-Covered Island.Play
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack = Boreal Outrider; Llanowar Elves
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack = Grizzly Bears
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#1.Power = 3
+Bot1.Battlefield.Grizzly Bears#2.Power = 2
+Bot1.Battlefield.Grizzly Bears#2.Counters.PlusOnePlusOne = (absent)

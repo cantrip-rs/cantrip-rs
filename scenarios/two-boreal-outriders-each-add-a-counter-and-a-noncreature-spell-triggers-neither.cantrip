@@ -1,0 +1,56 @@
+# Two Boreal Outriders: the second, a green creature spell cast with snow {G}, makes the first trigger and enters with a counter. After
+# that a Grizzly Bears cast with snow {G} makes both trigger, and the Bears enters with two counters (CR 603.2, 616.1). Rampant Growth, a
+# green spell paid with the same snow mana, is no creature spell and triggers neither.
+
+[Bot1 Deck]
+Black Lotus
+Boreal Outrider
+Boreal Outrider
+Mox Emerald
+Mox Sapphire
+Snow-Covered Forest
+Snow-Covered Forest
+Grizzly Bears
+Rampant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boreal Outrider.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Boreal Outrider.Cast
+
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Boreal Outrider#2.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+? Stack.Count = 3
+
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Snow-Covered Forest#2.Activate
+Bot1.Hand.Rampant Growth.Cast
+? Stack = Rampant Growth
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Boreal Outrider#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Rampant Growth; Black Lotus
