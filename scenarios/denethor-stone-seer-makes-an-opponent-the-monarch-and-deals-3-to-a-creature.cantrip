@@ -1,0 +1,60 @@
+# Denethor's ability (CR 602.2): sacrificed to pay, its first target Bot2 becomes the monarch (CR 726.1) and its second, Bot2's Ornithopter,
+# takes 3 damage and dies (CR 120.3). The damage comes from Denethor, which has left the battlefield (CR 608.2h). Bot2 is the monarch afterwards.
+
+[Bot1 Deck]
+Denethor, Stone Seer
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island
+Island
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Denethor, Stone Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Lightning Bolt; Black Lotus)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Denethor, Stone Seer.Activate
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Monarch = Bot2
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Denethor, Stone Seer = (absent)
+Bot1.Graveyard = Denethor, Stone Seer
