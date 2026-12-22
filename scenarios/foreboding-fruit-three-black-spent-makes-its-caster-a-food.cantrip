@@ -1,0 +1,27 @@
+# Foreboding Fruit, adamant: three black mana (Black Lotus) pay {2}{B}. The target, Bot2, draws two cards and loses 2 life; the Food is the
+# caster's, whoever was the target.
+
+[Bot1 Deck]
+Black Lotus
+Foreboding Fruit
+Swamp x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Foreboding Fruit.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 9
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Food Token
+Bot1.Battlefield.Food Token.Subtypes = Food
+Bot2.Battlefield.Count = 0

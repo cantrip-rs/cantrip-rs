@@ -1,0 +1,31 @@
+# Foreboding Fruit: two black mana (a Swamp and a Mox Jet) and a red one are one black fewer than adamant asks. Bot1, its own target, draws
+# two and loses 2, and there is no Food.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Foreboding Fruit
+Swamp x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Foreboding Fruit.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby
