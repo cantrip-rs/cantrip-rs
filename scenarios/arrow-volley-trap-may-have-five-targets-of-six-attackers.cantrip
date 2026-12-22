@@ -1,0 +1,44 @@
+# Arrow Volley Trap: "any number of target attacking creatures" has no upper limit but the 5 damage, of which each target
+# must get at least 1 (CR 601.2d). Bot2 attacks with six Memnites; five of them get 1 each and die, all six at once is
+# refused, and the sixth deals its 1: Bot1 at 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Arrow Volley Trap
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1; Memnite#4 > Bot1; Memnite#5 > Bot1; Memnite#6 > Bot1)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Arrow Volley Trap.Cast(Ability: Pay {1}{W})
+! Bot1.Divide(Bot2.Battlefield.Memnite#1: 1; Bot2.Battlefield.Memnite#2: 1; Bot2.Battlefield.Memnite#3: 1; Bot2.Battlefield.Memnite#4: 1; Bot2.Battlefield.Memnite#5: 1; Bot2.Battlefield.Memnite#6: 1)
+Bot1.Divide(Bot2.Battlefield.Memnite#1: 1; Bot2.Battlefield.Memnite#2: 1; Bot2.Battlefield.Memnite#3: 1; Bot2.Battlefield.Memnite#4: 1; Bot2.Battlefield.Memnite#5: 1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard.Count = 5
