@@ -1,0 +1,57 @@
+# Greater Gargadon (CR 702.62b): declined when its last time counter is gone, it is in exile but not suspended, so nothing can
+# be sacrificed for it.
+
+[Bot1 Deck]
+Mox Ruby
+Greater Gargadon
+Ornithopter x5
+Mountain x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Greater Gargadon.Suspend
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Decline
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Exile.Greater Gargadon.Activate
+
+[Expect]
+Exile = Greater Gargadon
+Bot1.Battlefield = Mountain

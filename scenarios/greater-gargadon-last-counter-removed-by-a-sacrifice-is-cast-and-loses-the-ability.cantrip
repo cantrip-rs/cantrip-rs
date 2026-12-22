@@ -1,0 +1,65 @@
+# Greater Gargadon: five Ornithopters and a Mox sacrificed on turn 1 leave four counters, and three upkeeps one. On turn 7 a
+# land takes the last, so it is cast (CR 702.62a) and attacks with haste for nine. On the battlefield its sacrifice ability
+# can't be activated.
+
+[Bot1 Deck]
+Mox Ruby
+Greater Gargadon
+Ornithopter x5
+Mountain x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Greater Gargadon.Suspend
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Greater Gargadon.Counters.Time = 4
+[T7 Bot1.Main1]
+? Bot1.Exile.Greater Gargadon.Counters.Time = 1
+Bot1.Hand.Mountain.Play
+Bot1.Exile.Greater Gargadon.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Greater Gargadon.Activate
+Bot1.Attack(Greater Gargadon > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11

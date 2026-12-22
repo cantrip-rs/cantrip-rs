@@ -1,0 +1,8 @@
+{
+  "name": "Greater Gargadon",
+  "manaCost": "{9}{R}",
+  "type": "Creature — Beast",
+  "power": 9,
+  "toughness": 7,
+  "oracleText": "Suspend 10—{R}\nSacrifice an artifact, creature, or land: Remove a time counter from this card. Activate only if this card is suspended."
+}
