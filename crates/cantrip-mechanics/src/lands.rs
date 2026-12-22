@@ -596,6 +596,14 @@ pub const fn fetch_land<const A: u16, const B2: u16>(text: &'static str) -> Abil
     ability(TAP.and(life(1)).and(SACRIFICE_THIS), fetch_two_types::<A, B2>, text)
 }
 
+/// A slow fetch land's ability (CR 701.23): "{T}, Sacrifice this land: Search your library for a [type A] or [type B] card, put it
+/// onto the battlefield, then shuffle." `text` is the full text. It is `fetch_land` with no life to pay, on a land that enters
+/// tapped (`enters: Some(mana::enters_tapped)`); the card found enters untapped. Bad River, Flood Plain and Grasslands print it, as
+/// do Mountain Valley and Rocky Tar Pit.
+pub const fn slow_fetch_land<const A: u16, const B2: u16>(text: &'static str) -> AbilityDef {
+    ability(TAP.and(SACRIFICE_THIS), fetch_two_types::<A, B2>, text)
+}
+
 fn fetch_basic(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     search_basic_land_to_battlefield(g, item.controller, item.object, false)
 }
@@ -616,6 +624,13 @@ fn search_three_basic_types<const A: u16, const B2: u16, const C: u16>(g: &mut d
 /// Sheltering, Tranquil and Twisted Landscape.
 pub const fn fetch_three_basic_types<const A: u16, const B2: u16, const C: u16>(text: &'static str) -> AbilityDef {
     ability(TAP.and(SACRIFICE_THIS), search_three_basic_types::<A, B2, C>, text)
+}
+
+/// A panorama's search ability (CR 701.23): "{1}, {T}, Sacrifice this land: Search your library for a basic [type A], [type B], or
+/// [type C] card, put it onto the battlefield tapped, then shuffle." `text` is the full text. It is `fetch_three_basic_types` for {1}
+/// more. Bant Panorama and Esper Panorama print it, as do Grixis, Jund and Naya Panorama.
+pub const fn panorama<const A: u16, const B2: u16, const C: u16>(text: &'static str) -> AbilityDef {
+    ability(cost("{1}, {T}").and(SACRIFICE_THIS), search_three_basic_types::<A, B2, C>, text)
 }
 
 /// A fetch land that finds any basic land: "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land
