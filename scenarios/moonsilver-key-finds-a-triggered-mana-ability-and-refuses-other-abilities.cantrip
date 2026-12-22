@@ -1,0 +1,53 @@
+# Moonsilver Key: a mana ability may be a triggered one (CR 605.1b). Gauntlet of Might ("Whenever a Mountain is tapped for mana, its
+# controller adds an additional {R}") is found. Icy Manipulator, whose activated ability adds no mana, and Howling Mine, whose
+# triggered ability adds none, are refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Moonsilver Key
+Island
+Island
+Island
+Island
+Ornithopter
+Volcanic Island
+Island
+Icy Manipulator
+Howling Mine
+Gauntlet of Might
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Moonsilver Key.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Moonsilver Key.Activate
+? Bot1.Mana =
+! Bot1.Search(Icy Manipulator)
+! Bot1.Search(Howling Mine)
+Bot1.Search(Gauntlet of Might)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Gauntlet of Might
+Bot1.Graveyard = Moonsilver Key
+Bot1.Revealed = Gauntlet of Might
+Bot1.Library.Count = 11

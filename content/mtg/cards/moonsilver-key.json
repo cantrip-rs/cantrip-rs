@@ -1,0 +1,6 @@
+{
+  "name": "Moonsilver Key",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}, Sacrifice this artifact: Search your library for an artifact card with a mana ability or a basic land card, reveal it, put it into your hand, then shuffle."
+}
