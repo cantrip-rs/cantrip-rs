@@ -1,0 +1,75 @@
+# "Whenever you cast a spell during your turn, untap target creature." Turn 3: Bot1's Memnite attacks and is tapped; casting
+# Ornithopter untaps it. Turn 4: Bot2's Memnite attacks; Bot1 casting Unsummon and Bot2 casting Ornithopter in Bot2's turn
+# trigger nothing. Turn 5: Bot1's Mox Ruby untaps Bot2's tapped Memnite ("target creature").
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Chakram Retriever
+Memnite
+Ornithopter
+Unsummon
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chakram Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Ornithopter.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
