@@ -1,0 +1,3 @@
+{"name": "Pure // Simple", "oracleText": "", "halves": [
+{"name": "Pure", "manaCost": "{1}{R}{G}", "type": "Sorcery", "oracleText": "Destroy target multicolored permanent."},
+{"name": "Simple", "manaCost": "{1}{G}{W}", "type": "Sorcery", "oracleText": "Destroy all Auras and Equipment."}]}

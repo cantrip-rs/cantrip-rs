@@ -1,0 +1,69 @@
+# Pure is {1}{R}{G}: "Destroy target multicolored permanent." Three mana without green doesn't cast it. Bot2's Savannah
+# Lions (white) and Memnite (colorless) are not multicolored (CR 105.2), so neither is a target; its Time Sieve ({U}{B},
+# no creature) is one, and is destroyed. Watchwolf ({G}{W}) was a target too. Assault //
+# Battery in Bot1's graveyard is multicolored but no permanent, and is refused.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Mox Emerald
+Pure // Simple
+Mountain
+Assault // Battery
+Forest x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Watchwolf
+Time Sieve
+Memnite
+Savannah Lions
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Assault // Battery.Cast(Bot2; Ability: Assault)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Time Sieve.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Pure // Simple.Cast(Bot2.Battlefield.Time Sieve; Ability: Pure; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Pure // Simple.Cast(Bot2.Battlefield.Savannah Lions; Ability: Pure)
+! Bot1.Hand.Pure // Simple.Cast(Bot2.Battlefield.Memnite; Ability: Pure)
+! Bot1.Hand.Pure // Simple.Cast(Bot1.Graveyard.Assault // Battery; Ability: Pure)
+Bot1.Hand.Pure // Simple.Cast(Bot2.Battlefield.Time Sieve; Ability: Pure)
+? Bot1.Mana = {C}
+? Stack.Pure.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Time Sieve
+Bot2.Battlefield = Memnite; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Savannah Lions; Watchwolf
