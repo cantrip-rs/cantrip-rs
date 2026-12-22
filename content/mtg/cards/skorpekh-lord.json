@@ -1,0 +1,11 @@
+{
+  "name": "Skorpekh Lord",
+  "manaCost": "{2}{B}",
+  "type": "Artifact Creature — Necron Noble",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Menace\nCommand Protocols — Other artifact creatures you control get +1/+0 and have menace.\nUnearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Menace"
+  ]
+}

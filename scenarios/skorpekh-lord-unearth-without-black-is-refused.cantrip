@@ -1,0 +1,37 @@
+# Skorpekh Lord: unearth {2}{B} (CR 702.84a, 601.2h) is refused with three mana and no black: Mox Ruby and two Islands make {R}{U}{U}.
+# The Lord, discarded to Faithless Looting on turn 1, stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Skorpekh Lord
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Skorpekh Lord; Island)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana = {U}{U}{R}
+! Bot1.Graveyard.Skorpekh Lord.Activate(Ability: Unearth; Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
