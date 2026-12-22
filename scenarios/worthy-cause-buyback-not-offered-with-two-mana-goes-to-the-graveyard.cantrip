@@ -1,0 +1,39 @@
+# With only two mana (Plains for W and Mox Pearl), the {2} buyback cost is short: the kicked cast is taken back (CR 734.1), and the
+# plain {W} cast sacrifices the Ornithopter, gains its toughness of 2 (CR 608.2h), and the card goes to the graveyard (CR 608.2n).
+# Life goes 20 to 22.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Worthy Cause
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Worthy Cause.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Worthy Cause.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Worthy Cause; Ornithopter
+Bot1.Life = 22
+Bot1.Battlefield.Ornithopter = (absent)
