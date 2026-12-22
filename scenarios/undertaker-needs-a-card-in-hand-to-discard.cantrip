@@ -1,0 +1,70 @@
+# Undertaker's cost includes "Discard a card". On turn 3 Bot1 has played its last card: with {B} available, the Undertaker
+# untapped and creature cards in the graveyard, the ability can't be activated. On turn 5 the card drawn for the turn pays the
+# discard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus
+Undertaker
+Ornithopter
+Memnite
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Duress
+Swamp
+Forest
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undertaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Undertaker.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Undertaker.Activate(Bot1.Graveyard.Hill Giant)
+Bot1.Choose(Forest)
+? Bot1.Graveyard.Forest.Colors.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Hill Giant
