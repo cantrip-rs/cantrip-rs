@@ -1,0 +1,29 @@
+# Nyxborn Unicorn cast for {1}{W} on turn 1 (Black Lotus adds three white): a 2/2 Enchantment Creature, not attached to anything.
+
+[Bot1 Deck]
+Black Lotus
+Nyxborn Unicorn
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nyxborn Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nyxborn Unicorn.Power = 2
+Bot1.Battlefield.Nyxborn Unicorn.Toughness = 2
+Bot1.Battlefield.Nyxborn Unicorn.Types = Enchantment; Creature
+Bot1.Battlefield.Nyxborn Unicorn.AttachedTo = (absent)

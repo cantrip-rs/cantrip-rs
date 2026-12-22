@@ -1,0 +1,57 @@
+# Nyxborn Unicorn bestowed for {3}{W} on Bot1's Memnite on turn 5 (CR 702.103): the enchanted Memnite is 3/3 and has mentor (CR 613.1f,
+# 702.134a). Lotus (White) adds three and Plains one: exactly four, so the pool is empty after the cast. The granted mentor, attacking with
+# the Memnite, puts a +1/+1 counter on the attacking Llanowar Elves (power 1, less than 3): the Elves are 2/2. Bot2 takes 3 + 2 = 5 (CR 510.2).
+
+[Bot1 Deck]
+Plains
+Memnite
+Black Lotus
+Nyxborn Unicorn
+Llanowar Elves
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Nyxborn Unicorn.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2; Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Nyxborn Unicorn.AttachedTo = Memnite
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Power = 2
