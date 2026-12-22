@@ -1,0 +1,38 @@
+# Icehide Golem's {S} is not paid by a basic land's mana: with only an Island, its {U} in the pool cannot pay {S} (no amount of
+# that mana can), so the cast is offered but its payment can't be finished. It is cancelled, the Golem stays in hand and the
+# pooled {U} is still there. The same cast goes through once the Snow-Covered Island is in play and pays for it, with the
+# basic Island left untapped (CR 107.4h, 601.2h).
+
+[Bot1 Deck]
+Icehide Golem
+Island
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Icehide Golem.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Mana = {U}
+? Bot1.Hand.Icehide Golem.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Battlefield.Snow-Covered Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Icehide Golem.Power = 2
+Bot1.Battlefield.Icehide Golem.Supertypes = Snow
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Mana =

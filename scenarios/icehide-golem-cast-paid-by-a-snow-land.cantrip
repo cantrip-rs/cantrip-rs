@@ -1,0 +1,27 @@
+# Icehide Golem costs {S}: a Snow-Covered Island pays it, and the pool is empty once it resolves (CR 107.4h, 205.4g).
+# Bot1 plays only the snow land on turn 1 and pays for the Golem with it: the Golem is a snow 2/2 artifact creature.
+
+[Bot1 Deck]
+Icehide Golem
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Battlefield.Snow-Covered Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Icehide Golem.Power = 2
+
+[Expect]
+Bot1.Battlefield.Icehide Golem.Power = 2
+Bot1.Battlefield.Icehide Golem.Toughness = 2
+Bot1.Battlefield.Icehide Golem.Supertypes = Snow
+Bot1.Battlefield.Icehide Golem.Subtypes = Golem
+Bot1.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Mana =
