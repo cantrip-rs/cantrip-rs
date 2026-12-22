@@ -1,0 +1,56 @@
+# Bot2 becomes the monarch in response to the upkeep ability, so Bot1 may have Court of Vantress become a copy of Sol
+# Ring instead: no token. It has kept the ability, which triggers again on turn 5, and by declining Bot1 keeps it a Sol
+# Ring.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Court of Vantress
+Island x4
+Island x30
+
+[Bot2 Deck]
+Mox Jet
+Sol Ring
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Island x2
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Court of Vantress.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Court of Vantress = (absent)
+? Bot1.Battlefield.Sol Ring.Tapped = false
+? Bot1.Battlefield.Sol Ring#2 = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Sol Ring.Tapped = false
+? Bot1.Battlefield.Mox Jet = (absent)
+[T5 Bot1.Main1]

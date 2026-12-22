@@ -1,0 +1,6 @@
+{
+  "name": "Court of Vantress",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, choose up to one other target enchantment or artifact. If you're the monarch, you may create a token that's a copy of it. If you're not the monarch, you may have this enchantment become a copy of it, except it has this ability."
+}

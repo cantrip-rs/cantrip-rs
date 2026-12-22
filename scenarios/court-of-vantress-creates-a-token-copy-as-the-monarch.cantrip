@@ -1,0 +1,47 @@
+# In its upkeep Bot1 can target Bot2's Sol Ring, not Court of Vantress itself or Bot2's Elvish Mystic. As the monarch it
+# may create a token that's a copy of Sol Ring; on turn 5 it targets nothing and nothing is asked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Court of Vantress
+Island x4
+Island x30
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Mox Jet
+Sol Ring
+Island x3
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Court of Vantress.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Target(Court of Vantress)
+! Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sol Ring.Token = true
+? Bot1.Battlefield.Court of Vantress.Tapped = false
+[T5 Bot1.Upkeep]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sol Ring#2 = (absent)
+[T5 Bot1.Main1]
