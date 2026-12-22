@@ -1,0 +1,44 @@
+# Overwhelming Denial "This spell can't be countered." (CR 101.2): on turn 3 Bot1 casts Ornithopter, then Overwhelming Denial
+# for surge ({U}{U}, two Islands) targeting that Ornithopter. Bot2 answers with Counterspell (Mox Sapphire and Island) targeting
+# the Denial. Counterspell resolves without countering it, so the Denial resolves and counters the Ornithopter: it never
+# reaches the battlefield.
+
+[Bot1 Deck]
+Island
+Island
+Ornithopter
+Overwhelming Denial
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Overwhelming Denial.Cast(Ability: Surge; Stack.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Overwhelming Denial)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Island
+Bot1.Graveyard = Overwhelming Denial; Ornithopter
+Bot2.Graveyard = Counterspell
