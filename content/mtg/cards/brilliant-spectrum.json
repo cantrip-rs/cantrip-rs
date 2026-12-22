@@ -1,0 +1,6 @@
+{
+  "name": "Brilliant Spectrum",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Converge — Draw X cards, where X is the number of colors of mana spent to cast this spell. Then discard two cards."
+}

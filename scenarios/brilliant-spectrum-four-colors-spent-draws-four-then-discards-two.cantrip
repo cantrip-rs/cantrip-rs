@@ -1,0 +1,39 @@
+# Brilliant Spectrum, converge: Mox Sapphire (U), Mox Pearl (W), Mox Jet (B) and Mox Ruby (R) pay {3}{U}: four colors, so Bot1 draws
+# four, then chooses two Islands from its hand to discard. Hand 7 - 5 spent + 4 drawn - 2 discarded = 4 after the spell resolves.
+
+[Bot1 Deck]
+Brilliant Spectrum
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brilliant Spectrum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard = Brilliant Spectrum; Island; Island
