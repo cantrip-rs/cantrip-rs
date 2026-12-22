@@ -1,0 +1,64 @@
+# "Sliver creatures you control have afflict 2" (CR 702.130a): Lazotep Sliver attacks Bot2, who blocks with two Memnites and
+# loses 2 life, once. Metallic Sliver attacks Bot3 unblocked and deals 1; Bot1's Memnite, no Sliver, is blocked by Bot3 and
+# nobody loses life for it. On turn 6 Bot3's Metallic Sliver is blocked by Bot1's and Bot1 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lazotep Sliver
+Metallic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Bot3 Deck]
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot3.Choose(Metallic Sliver)
+Bot1.Hand.Lazotep Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Lazotep Sliver > Bot2; Metallic Sliver > Bot3; Memnite > Bot3)
+Bot2.Block(Memnite#1 > Lazotep Sliver; Memnite#2 > Lazotep Sliver)
+Bot3.Block(Metallic Sliver > Memnite)
+[T4 Bot1.Main2]
+? Bot1.Life = 20
+? Bot2.Life = 18
+? Bot3.Life = 19
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Count = 0
