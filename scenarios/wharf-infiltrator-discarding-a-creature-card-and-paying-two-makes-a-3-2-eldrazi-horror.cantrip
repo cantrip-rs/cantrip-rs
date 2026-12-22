@@ -1,0 +1,51 @@
+# Wharf Infiltrator's second ability (CR 701.9a, 603.2): on turn 3 Faithless Looting discards Grizzly Bears, a creature card that is not an
+# artifact, so Bot1 may pay {2}. Mox Pearl and Mox Jet are exactly two mana, so the payment is exactly {2}, not {3}, and the token is a
+# 3/2 colorless Eldrazi Horror (CR 111.4). The Island discarded alongside it is not a creature card and triggers nothing. Black Lotus pays
+# for Wharf Infiltrator on turn 1 and its leftover blue empties before turn 3, so no floating mana helps the payment.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Wharf Infiltrator
+Faithless Looting
+Grizzly Bears
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wharf Infiltrator.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Eldrazi Horror Token.Token = true
+Bot1.Battlefield.Eldrazi Horror Token.Power = 3
+Bot1.Battlefield.Eldrazi Horror Token.Toughness = 2
+Bot1.Battlefield.Eldrazi Horror Token.Colors = (absent)
+Bot1.Hand.Count = 2
