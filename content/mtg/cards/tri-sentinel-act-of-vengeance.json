@@ -1,0 +1,13 @@
+{
+  "name": "Tri-Sentinel, Act of Vengeance",
+  "manaCost": "{7}",
+  "type": "Legendary Artifact Creature — Robot Villain",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Flying, menace, trample\nWhen Tri-Sentinel enters, for each opponent, Tri-Sentinel deals 3 damage to up to one target creature that player controls.\nUnearth {7} ({7}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Flying",
+    "Menace",
+    "Trample"
+  ]
+}

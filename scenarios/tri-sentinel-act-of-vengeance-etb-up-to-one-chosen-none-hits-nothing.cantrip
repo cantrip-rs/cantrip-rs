@@ -1,0 +1,52 @@
+# Tri-Sentinel, Act of Vengeance: the ETB's target is "up to one", so choosing no creature (CR 115.1, 601.2c) deals no damage and
+# Bot2's Phyrexian Walker (0/3) survives. Same board as the damage scenario: Black Lotus and four Moxen pay the {7} on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Tri-Sentinel, Act of Vengeance
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tri-Sentinel, Act of Vengeance.Cast
+Bot1.Pass
+! Bot1.Target(Tri-Sentinel, Act of Vengeance)
+Bot1.Target()
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Tri-Sentinel, Act of Vengeance.Power = 7
