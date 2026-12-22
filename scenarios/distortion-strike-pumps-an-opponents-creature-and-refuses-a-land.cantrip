@@ -1,0 +1,46 @@
+# Distortion Strike (CR 702.88a, 611.2a): "Target creature gets +1/+0 until end of turn and can't be blocked this turn."
+# Turn 3: Bot1 pays {U} with its Island and targets the opponent's Elvish Mystic (1/1). The Forest on the battlefield is refused
+# as a target for a creature. The Mystic is 2/1 on turn 3, and the Strike
+# is exiled for its rebound. The effect ends with the turn: on turn 4 the Mystic attacks as a 1/1 and Bot1's Memnite may block it.
+
+[Bot1 Deck]
+Memnite
+Island
+Distortion Strike
+Plains x4
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Distortion Strike.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Distortion Strike.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 2
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+? Exile.Count = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Elvish Mystic > Bot1)
+Bot1.Block(Memnite > Elvish Mystic)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Graveyard = Elvish Mystic
+Bot1.Graveyard = Memnite
+Exile.Count = 1
