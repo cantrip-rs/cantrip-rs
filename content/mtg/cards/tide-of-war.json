@@ -1,0 +1,6 @@
+{
+  "name": "Tide of War",
+  "manaCost": "{4}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever one or more creatures block, flip a coin. If you win the flip, each blocking creature is sacrificed by its controller. If you lose the flip, each blocked creature is sacrificed by its controller."
+}
