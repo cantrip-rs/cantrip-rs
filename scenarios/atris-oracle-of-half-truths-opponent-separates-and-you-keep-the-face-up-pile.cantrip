@@ -1,0 +1,49 @@
+# Atris, Oracle of Half-Truths: "target opponent looks at the top three cards of your library and separates them into a face-down pile
+# and a face-up pile. Put one pile into your hand and the other into your graveyard." Bot2 (the target) separates Island, Swamp and
+# Plains, putting the Island alone face down. Bot1 chooses the face-up pile (Swamp and Plains) for its hand, and the Island goes to
+# its graveyard. Bot1 paid {2}{U}{B} with Mox Sapphire, Mox Jet, Mox Pearl and Mox Ruby.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Atris, Oracle of Half-Truths
+Swamp
+Swamp
+Island
+Swamp
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atris, Oracle of Half-Truths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Modes(Face-up pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Atris, Oracle of Half-Truths.Power = 3
+Bot1.Hand = Plains; Swamp; Swamp; Swamp
+Bot2.Revealed = Plains; Swamp
+Bot1.Graveyard = Island
+Bot1.Library.Count = 10

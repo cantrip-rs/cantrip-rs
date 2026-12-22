@@ -1,0 +1,47 @@
+# Atris, Oracle of Half-Truths, the other pile: Bot2 separates Island, Swamp and Plains with Island and Swamp face down and Plains face
+# up. Bot1 chooses the face-down pile for its hand, so the face-up Plains goes to its graveyard. Only the Plains is ever revealed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Atris, Oracle of Half-Truths
+Swamp
+Swamp
+Island
+Swamp
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atris, Oracle of Half-Truths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Swamp)
+Bot1.Modes(Face-down pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Atris, Oracle of Half-Truths.Power = 3
+Bot1.Hand = Island; Swamp; Swamp; Swamp
+Bot2.Revealed = Plains
+Bot1.Graveyard = Plains
+Bot1.Library.Count = 10

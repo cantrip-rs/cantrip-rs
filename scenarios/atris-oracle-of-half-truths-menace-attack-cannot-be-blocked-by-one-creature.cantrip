@@ -1,0 +1,72 @@
+# Atris, Oracle of Half-Truths (Menace): "target opponent separates the top three cards of your library into two piles" (see the separate
+# scenario). Here Atris is cast on turn 1 from four Moxes and Bot2 separates Island, Swamp and Plains. On turn 3 Atris attacks; Bot2's
+# Grizzly Bears alone cannot block it, because menace needs two or more blockers (CR 702.111b). Bot2 takes 3 (20 -> 17).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Atris, Oracle of Half-Truths
+Swamp
+Swamp
+Island
+Swamp
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atris, Oracle of Half-Truths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Modes(Face-up pile)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Atris, Oracle of Half-Truths > Bot2)
+! Bot2.Block(Grizzly Bears > Atris, Oracle of Half-Truths)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Atris, Oracle of Half-Truths.Power = 3
+Bot2.Life = 17

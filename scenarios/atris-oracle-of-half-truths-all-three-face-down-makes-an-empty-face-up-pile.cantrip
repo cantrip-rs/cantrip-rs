@@ -1,0 +1,41 @@
+# Atris, Oracle of Half-Truths: a pile may be empty (the ruling of 2020-01-24, CR 700.3d). Bot2 puts all three cards face
+# down, so nothing is revealed, and Bot1, taking the empty face-up pile, gets no card: all three go to its graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Atris, Oracle of Half-Truths
+Swamp x2
+Island
+Forest
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atris, Oracle of Half-Truths.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Forest; Plains)
+? Bot1.Revealed = (absent)
+Bot1.Modes(Face-up pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Swamp; Swamp
+Bot1.Graveyard.Count = 3

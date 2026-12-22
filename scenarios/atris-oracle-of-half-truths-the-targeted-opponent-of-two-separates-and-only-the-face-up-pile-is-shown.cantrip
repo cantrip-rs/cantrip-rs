@@ -1,0 +1,56 @@
+# Atris, Oracle of Half-Truths: "target opponent" is one of Bot2 and Bot3, and never Bot1. Bot3 is targeted and separates
+# Island, Forest and Plains with the Island face down. Once the piles are made the Forest and the Plains are revealed to
+# everyone, the Island is not, and it is Bot1 who picks the pile (CR 700.3, 701.20a). Bot1 takes the face-down pile: the
+# Island goes to its hand and is never revealed; the face-up cards go to its graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Atris, Oracle of Half-Truths
+Swamp x2
+Mountain
+Island
+Forest
+Plains
+Mountain x9
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atris, Oracle of Half-Truths.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Revealed = (absent)
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot3.Choose(Island)
+? Bot3.Revealed = Forest; Plains
+Bot1.Modes(Face-down pile)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Mountain; Swamp; Swamp
+Bot1.Graveyard = Plains; Forest
+Bot1.Revealed = (absent)
+Bot3.Revealed = Forest; Plains
+Bot2.Sees.Bot1.Hand =

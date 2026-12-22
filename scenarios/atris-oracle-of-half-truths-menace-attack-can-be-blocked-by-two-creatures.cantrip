@@ -1,0 +1,54 @@
+# Atris, Oracle of Half-Truths (Menace, CR 702.111b): one Ornithopter alone cannot block it, two can. Bot2 takes nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Atris, Oracle of Half-Truths
+Swamp x2
+Island
+Forest
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter x2
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atris, Oracle of Half-Truths.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+Bot1.Modes(Face-up pile)
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Atris, Oracle of Half-Truths > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ornithopter#1 > Atris, Oracle of Half-Truths)
+Bot2.Block(Ornithopter#1 > Atris, Oracle of Half-Truths; Ornithopter#2 > Atris, Oracle of Half-Truths)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Atris, Oracle of Half-Truths.Tapped = true
