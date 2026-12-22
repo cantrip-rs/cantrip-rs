@@ -1,0 +1,47 @@
+# Both parts of the buyback cost must be paid (CR 118.3): with no other card in hand Bot1 can't discard one, so buyback isn't offered
+# (the ruling) and no life is paid. Cast without it, Flowstone Flood destroys Bot1's own Mountain and goes to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Emerald
+Flowstone Flood
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter x5
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Hand = Flowstone Flood
+Bot1.Hand.Flowstone Flood.Cast(Bot1.Battlefield.Mountain)
+! Bot1.Modes(Buyback—Pay 3 life, Discard a card at random)
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Flowstone Flood; Mountain
+Bot2.Battlefield = Island
