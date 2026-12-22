@@ -1,0 +1,5 @@
+{
+  "name": "Vivid Meadow",
+  "type": "Land",
+  "oracleText": "This land enters tapped with two charge counters on it.\n{T}: Add {W}.\n{T}, Remove a charge counter from this land: Add one mana of any color."
+}
