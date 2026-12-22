@@ -1,0 +1,42 @@
+# Kithkin Spellduster's ability needs {W}. Bot1 casts the Spellduster on turn three with Black Lotus and both Moxen, then plays a second Island: two mana, but no white, so the activation is refused for colour even though the total is enough.
+
+[Bot1 Deck]
+Kithkin Spellduster
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Authority of the Consuls
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kithkin Spellduster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Kithkin Spellduster.Activate(Bot2.Battlefield.Authority of the Consuls; Mana: short)
+
+[Expect]
+Bot2.Battlefield.Authority of the Consuls.ManaValue = 1
+Bot1.Battlefield.Kithkin Spellduster.Power = 2
+Bot1.Battlefield.Kithkin Spellduster.Toughness = 3

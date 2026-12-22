@@ -1,0 +1,11 @@
+{
+  "name": "Kithkin Spellduster",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Kithkin Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{1}{W}, Sacrifice this creature: Destroy target enchantment.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+  "keywords": [
+    "Flying"
+  ]
+}
