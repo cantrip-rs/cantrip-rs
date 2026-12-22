@@ -1,0 +1,57 @@
+# Sudden Death (split second, CR 702.61a; -4/-4 until end of turn, CR 611.2a): Wall of Mist (0/5) becomes -4/1 and survives,
+# so the exact -4 shows. While Sudden Death is on the stack Bot2 can't cast Lightning Bolt at Bot1, though Bot2 has Mox Ruby
+# untapped and a legal target. Next turn the Wall is 0/5 again (the effect ended).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Swamp
+Sudden Death
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Wall of Mist
+Lightning Bolt
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Wall of Mist.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Sudden Death.Cast(Bot2.Battlefield.Wall of Mist)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack = Sudden Death
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Wall of Mist.Power = -4
+? Bot2.Battlefield.Wall of Mist.Toughness = 1
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Wall of Mist.Power = 0
+? Bot2.Battlefield.Wall of Mist.Toughness = 5

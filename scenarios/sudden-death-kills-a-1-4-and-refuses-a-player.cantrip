@@ -1,0 +1,44 @@
+# Sudden Death: target creature, not player (CR 115.1). Bot1 can't target Bot2 with it (it has the mana, Swamp, Swamp, Mox Jet,
+# and a legal creature, Dune Beetle). Dune Beetle (1/4) gets -4/-4 and dies with toughness 0 (CR 704.5f), so -4 is exact.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Swamp
+Sudden Death
+Island x3
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Sapphire
+Dune Beetle
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Sudden Death.Cast(Bot2)
+! Bot1.Hand.Sudden Death.Cast(Bot2.Battlefield.Swamp)
+Bot1.Hand.Sudden Death.Cast(Bot2.Battlefield.Dune Beetle)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Dune Beetle
+? Bot1.Graveyard = Sudden Death
+? Bot2.Life = 20
