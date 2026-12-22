@@ -8,9 +8,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let enchantments: Vec<(ObjectId, PlayerId, bool)> = g
         .state()
-        .zone(Zone::graveyard(you))
-        .iter()
-        .copied()
+        .graveyard_cards(you)
         .filter(|&card| g.chars(card).is(CardType::Enchantment))
         .map(|card| (card, you, false))
         .collect();
