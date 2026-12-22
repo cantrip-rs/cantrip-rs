@@ -1,0 +1,58 @@
+# Flame On! (CR 608.2h): X is the number of noncreature, nonland cards in Bot1's graveyard, read as the spell resolves. Here the Lightning
+# Bolt stays in hand, so X is 0 on turn 3 and on turn 5's rebound: the Mystic stays 1/1 and only gains flying until end of turn each time.
+# The creature target is refused where a Mox (an artifact, not a creature) is named.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Flame On!
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Flame On!.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Flame On!.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Elvish Mystic.Keywords = Flying
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+? Exile.Count = 0
+? Bot1.Graveyard = Flame On!
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot1.Graveyard = Flame On!
+Exile.Count = 0
