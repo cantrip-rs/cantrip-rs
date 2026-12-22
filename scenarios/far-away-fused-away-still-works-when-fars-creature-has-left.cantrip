@@ -1,0 +1,57 @@
+# Far // Away fused, with Far's target gone when the spell resolves (CR 608.2b, 702.102d): Bot2 answers with Unsummon on its
+# first Ornithopter, which returns to Bot2's hand, so Far does nothing. Away still resolves, its player target legal, and
+# Bot2 sacrifices its second Ornithopter, its only creature then. Both costs were paid on cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Far // Away
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Unsummon
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Far // Away.Cast(Ability: Fuse)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Target(Bot2)
+? Stack.Far // Away.ManaValue = 5
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter; Unsummon
+Bot1.Graveyard = Far // Away

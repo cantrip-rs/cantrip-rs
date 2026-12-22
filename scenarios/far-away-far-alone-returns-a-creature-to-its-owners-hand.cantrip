@@ -1,0 +1,31 @@
+# Far (instant half, {1}{U}) cast alone from Bot1's hand returns Bot2's Ornithopter to its owner's hand (CR 702.102a: one
+# half alone). Mox Sapphire and Mox Jet pay {1}{U} exactly. The split card goes to Bot1's graveyard as one card.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Far // Away
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Far // Away.Cast(Bot2.Battlefield.Ornithopter; Ability: Far)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Far // Away
