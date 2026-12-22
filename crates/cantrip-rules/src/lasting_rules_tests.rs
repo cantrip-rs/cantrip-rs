@@ -28,6 +28,7 @@ fn creatures_and_lands_of(q: &dyn Query, _: &Asker, about: Target, id: ObjectId)
 const CANT_BLOCK: u8 = 0;
 const MUST_ATTACK: u8 = 1;
 const DOESNT_UNTAP: u8 = 2;
+const CANT_BE_BLOCKED: u8 = 3;
 
 static RULES: CardDef = CardDef {
     name: "Lasting Rule Test Rules",
@@ -40,6 +41,7 @@ static RULES: CardDef = CardDef {
             rule: LastingRuleKind::DoesntUntap,
             applies: creatures_and_lands_of,
         },
+        LastingRule { text: "Creatures without flying can't be blocked this turn.", rule: LastingRuleKind::CantBeBlocked, applies: without_flying },
     ],
     ..CardDef::BLANK
 };
@@ -129,6 +131,31 @@ fn a_rule_that_has_ended_bars_nothing() {
     let (_, blocks) = combat(&mut g, |_| vec![(attacker, Target::Player(P1))]);
     let RequestKind::DeclareBlockers { eligible, .. } = blocks.expect("asked").kind else { unreachable!() };
     assert_eq!(eligible, vec![bear]);
+}
+
+/// "Creatures can't be blocked this turn" of a set (Veiling Oddity): an attacker that arrived after the rule began, or that has
+/// lost its abilities, can't be blocked; one the set leaves out, or any once the rule has ended, can.
+#[test]
+fn a_rule_that_creatures_cant_be_blocked_reaches_one_that_arrives_later_and_none_outside_its_set() {
+    let set_up = |ended: bool| {
+        let mut g = game();
+        let early = permanent(&mut g, &BEAR, P0);
+        rule(&mut g, CANT_BE_BLOCKED, Target::None, Duration::EndOfTurn);
+        let late = permanent(&mut g, &BEAR, P0);
+        let flyer = permanent(&mut g, &FLYER, P0);
+        let blocker = permanent(&mut g, &FLYER, P1);
+        effect(&mut g, early, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+        if ended {
+            g.state.effects_retain(|e| !matches!(e.kind, EffectKind::LastingRule { .. }));
+        }
+        let (_, blocks) = combat(&mut g, |_| [early, late, flyer].map(|id| (id, Target::Player(P1))).to_vec());
+        let RequestKind::DeclareBlockers { allowed, .. } = blocks.expect("asked").kind else { unreachable!() };
+        (allowed.iter().map(|&(by, attacker)| { assert_eq!(by, blocker); attacker }).collect::<Vec<_>>(), [early, late, flyer])
+    };
+    let (attackers, [_, _, flyer]) = set_up(false);
+    assert_eq!(attackers, vec![flyer]);
+    let (attackers, all) = set_up(true);
+    assert_eq!(attackers, all.to_vec());
 }
 
 /// Goblin Diplomats: each creature that arrives later, and one that has lost its abilities, must attack - one requirement
