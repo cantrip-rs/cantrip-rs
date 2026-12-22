@@ -1,0 +1,44 @@
+# Frantic Purification (CR 701.8): "Destroy target enchantment." Bot2's Oath of Druids is destroyed for {2}{W} paid with Mox Pearl,
+# Mox Jet and Mox Ruby. Bot2's Forest, a land that is not an enchantment, is refused as the target.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Frantic Purification
+Island x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Oath of Druids
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Oath of Druids.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Frantic Purification.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Frantic Purification.Cast(Bot2.Battlefield.Oath of Druids)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Oath of Druids
+Bot1.Graveyard = Frantic Purification
+Bot2.Battlefield = Forest; Mox Emerald

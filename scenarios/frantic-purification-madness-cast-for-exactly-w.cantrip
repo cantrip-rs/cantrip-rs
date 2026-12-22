@@ -1,0 +1,44 @@
+# Frantic Purification's madness cost is {W} (CR 702.35a): discarded to Faithless Looting paid with Mox Ruby, with Mox Pearl's {W}
+# in the pool, exactly the madness cost. Bot1 casts it at Bot2's Oath of Druids and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Faithless Looting
+Frantic Purification
+Island x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Oath of Druids
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Oath of Druids.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Frantic Purification; Island)
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Oath of Druids)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Oath of Druids
+Bot1.Graveyard = Frantic Purification; Faithless Looting; Island
+Exile.Count = 0
