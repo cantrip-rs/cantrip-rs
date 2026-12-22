@@ -1,0 +1,6 @@
+{
+  "name": "Soulless Revival",
+  "manaCost": "{1}{B}",
+  "type": "Instant — Arcane",
+  "oracleText": "Return target creature card from your graveyard to your hand.\nSplice onto Arcane {1}{B} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+}

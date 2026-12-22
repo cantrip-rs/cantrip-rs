@@ -1,0 +1,46 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Kodama's Might ({G}) is aimed at Memnite and Soulless Revival (splice {1}{B})
+# at the Ornithopter card in Bot1's graveyard, {G}{1}{B} in all. The Ornithopter returns to hand, where the Revival still
+# is, and Memnite is 3/3 on the battlefield.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Memnite
+Ornithopter
+Kodama's Might
+Soulless Revival
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Ornithopter
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Soulless Revival)
+Bot1.Target(Bot1.Graveyard.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Graveyard = Kodama's Might
+Bot1.Hand = Island; Ornithopter; Soulless Revival
