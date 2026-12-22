@@ -1,0 +1,43 @@
+# Combat Courier's unearth {U} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. Mox Ruby is one mana but not blue,
+# so the unearth is refused; an Island pays it and Mox Ruby stays untapped. It has haste and attacks for 1, and it is exiled at the
+# beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Island
+Swamp
+Swamp
+Swamp
+Combat Courier
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Combat Courier)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Combat Courier.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Combat Courier.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Attack(Combat Courier > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Exile = Combat Courier
+Bot1.Graveyard = Entomb

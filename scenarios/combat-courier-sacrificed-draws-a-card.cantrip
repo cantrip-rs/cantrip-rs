@@ -1,0 +1,38 @@
+# Combat Courier: "{2}, Sacrifice this creature: Draw a card." (CR 602.2). Bot1 casts it for {1} (Mox Ruby) on turn 1, then pays {2}
+# with Mox Pearl and an Island and sacrifices it. The Courier is in the graveyard and Bot1 draws one card (library 18 -> 17). Bot1
+# stays at 20 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Combat Courier
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Combat Courier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Combat Courier.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Count = 17
+Bot1.Graveyard = Combat Courier
