@@ -1,0 +1,57 @@
+# Mirror-Style Master backs itself up (CR 702.165a): one +1/+1 counter, 4/4, and nothing for Memnite. On turn 5 it attacks with Memnite,
+# which has no counter, Equipment or Aura and is not modified (CR 700.9), while an Ornithopter with Bot1's own Holy Strength is modified
+# but stays home. So only the Master is copied: one tapped, attacking 3/3 token without the counter (CR 707.2). The token was never
+# declared as an attacker (CR 508.4), so its own attack trigger does not make another; it did enter, so its backup triggers and
+# goes on Memnite (2/2). Bot2 takes 4 + 2 + 3 (11). The token is exiled at end of combat; the Master stays.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Memnite
+Mirror-Style Master
+Ornithopter
+Holy Strength
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mirror-Style Master.Cast
+Bot1.Target(Mirror-Style Master)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mirror-Style Master.Power = 4
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Ornithopter)
+Bot1.Attack(Mirror-Style Master; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+? Combat.Attackers = Memnite > Bot2; Mirror-Style Master > Bot2; Mirror-Style Master > Bot2
+? Bot1.Battlefield.Mirror-Style Master#2.Token = true
+? Bot1.Battlefield.Mirror-Style Master#2.Tapped = true
+? Bot1.Battlefield.Mirror-Style Master#2.Power = 3
+? Bot1.Battlefield.Mirror-Style Master#2.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main2]
+? Bot2.Life = 11
+
+[Expect]
+Bot1.Battlefield.Mirror-Style Master.Token = (absent)
+Bot1.Battlefield.Mirror-Style Master#2 = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
