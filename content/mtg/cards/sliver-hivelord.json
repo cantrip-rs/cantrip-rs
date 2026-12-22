@@ -1,0 +1,8 @@
+{
+  "name": "Sliver Hivelord",
+  "manaCost": "{W}{U}{B}{R}{G}",
+  "type": "Legendary Creature — Sliver",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Sliver creatures you control have indestructible. (Damage and effects that say \"destroy\" don't destroy them.)"
+}
