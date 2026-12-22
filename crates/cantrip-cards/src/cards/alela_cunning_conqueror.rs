@@ -17,11 +17,6 @@ fn goad_the_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Target creature that player controls", the player the damage was dealt to being the event's subject.
-fn creature_that_player_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::controlled_by_that_player(q, id) && q.chars(id).is(CardType::Creature))
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -35,7 +30,7 @@ pub static CARD: CardDef = CardDef {
             "Whenever one or more Faeries you control deal combat damage to a player, goad target creature that player controls.",
         )
         .sums_per_subject()
-        .targets(&[target(creature_that_player_controls)]),
+        .targets(&[target(targets::creature_that_player_controls)]),
     ],
     ..oracle::ALELA_CUNNING_CONQUEROR
 };
