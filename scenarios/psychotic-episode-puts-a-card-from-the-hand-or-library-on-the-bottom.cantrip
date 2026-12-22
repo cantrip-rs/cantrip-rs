@@ -1,0 +1,38 @@
+# Psychotic Episode, three players: cast for {1}{B}{B} at Bot2 (CR 701.20a, 608.2d), Bot1 is shown Bot2's hand and the top card of its library and
+# chooses exactly one; the second card of the library, Swamp, isn't revealed. Shock, Bot2's top card, goes to the bottom: Bot2 draws the card that was under it, Swamp.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Psychotic Episode
+Forest x18
+
+[Bot2 Deck]
+Island x7
+Shock
+Swamp
+Plains x14
+
+[Bot3 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Psychotic Episode.Cast(Bot2)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Revealed = Island; Island; Island; Island; Island; Island; Island; Shock
+! Bot1.Choose(Island; Shock)
+! Bot1.Choose()
+! Bot1.Choose(Swamp)
+Bot1.Choose(Shock)
+[T2 Bot2.Main1]
+? Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Swamp
+
+[Expect]
+Bot2.Library.Count = 15
+Bot1.Graveyard = Psychotic Episode; Black Lotus

@@ -1,0 +1,40 @@
+# Psychotic Episode cast for exactly its madness cost {1}{B} (CR 702.35a): discarded to Faithless Looting (paid with a Mox Ruby) with Mox
+# Pearl and Mox Jet's {W}{B} in the pool, which it empties. Bot1 chooses Bot2's Shock, from its hand: the hand is one card
+# smaller and Bot2's library one larger, and Bot2 then draws its old top card, Swamp.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Psychotic Episode
+Mox Pearl
+Mox Jet
+Forest x18
+
+[Bot2 Deck]
+Shock
+Island x6
+Swamp
+Plains x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Psychotic Episode; Forest)
+Bot1.Accept
+Bot1.Target(Bot2)
+? Bot1.Mana = 
+Bot1.Pass
+Bot1.Choose(Shock)
+? Bot2.Hand.Count = 6
+? Bot2.Library.Count = 16
+[T2 Bot2.Main1]
+? Bot2.Hand = Island; Island; Island; Island; Island; Island; Swamp
+
+[Expect]
+Bot1.Graveyard = Psychotic Episode; Faithless Looting; Forest
