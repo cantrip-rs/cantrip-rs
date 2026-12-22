@@ -1,0 +1,68 @@
+# Biting Rain {2}{B}{B}: on turn 7 it gives every creature -2/-2. Bot1's Vampire Nighthawk (2/3) survives as a 0/1 and
+# Bot2's Grizzly Bears (2/2) dies; Memnite, cast later that turn, was not on the battlefield as the spell resolved and
+# stays a 1/1 (CR 611.2c). On turn 9 the Nighthawk is a 2/3 again: the effect ended with the turn.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Vampire Nighthawk
+Biting Rain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Biting Rain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Nighthawk.Power = 0
+? Bot1.Battlefield.Vampire Nighthawk.Toughness = 1
+? Bot2.Battlefield = Forest; Forest; Mountain
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Vampire Nighthawk.Power = 2
+Bot1.Battlefield.Vampire Nighthawk.Toughness = 3
+Bot2.Battlefield = Forest; Forest; Mountain
+Bot1.Graveyard.Biting Rain.Colors = Black
