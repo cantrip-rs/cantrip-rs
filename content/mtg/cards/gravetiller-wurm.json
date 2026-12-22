@@ -1,0 +1,11 @@
+{
+  "name": "Gravetiller Wurm",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Wurm",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nMorbid — This creature enters with four +1/+1 counters on it if a creature died this turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
