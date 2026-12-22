@@ -3309,6 +3309,10 @@ pub enum ManaRestriction {
     /// it is on the stack while the mana is spent (CR 601.2h), the subtypes read through the source's words as the mana is
     /// added (CR 612.2, `restriction_from`) and kept with the mana.
     SubtypeGainsHaste(SubtypeSet),
+    /// "If that mana is spent on an instant or sorcery spell, that spell can't be countered" (CR 106.6, 701.6a; Boseiju,
+    /// Who Shelters All): it may be spent on anything, as `GainsHaste`'s may, and does that only to a spell that is an instant
+    /// or a sorcery as it is on the stack while the mana is spent (CR 601.2h).
+    InstantOrSorceryUncounterable,
     /// "Spend this mana only to cast a legendary spell, and that spell can't be countered" (CR 106.6, 701.6; Delighted
     /// Halfling): a limit and an effect, each independent of the other, carried by the mana itself.
     LegendaryUncounterable,
@@ -3720,11 +3724,12 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 30] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 31] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
         (ManaRestriction::GainsHaste, "GainsHaste"),
+        (ManaRestriction::InstantOrSorceryUncounterable, "InstantOrSorcerySpellsCantBeCountered"),
         (ManaRestriction::LegendaryUncounterable, "LegendarySpells, CantBeCountered"),
         (ManaRestriction::LegendarySpells, "LegendarySpells"),
         (ManaRestriction::YourCommander, "YourCommander"),
@@ -3759,6 +3764,7 @@ impl ManaRestriction {
             | (ManaRestriction::CumulativeUpkeep, ManaRestriction::CumulativeUpkeep)
             | (ManaRestriction::XCosts, ManaRestriction::XCosts)
             | (ManaRestriction::GainsHaste, ManaRestriction::GainsHaste)
+            | (ManaRestriction::InstantOrSorceryUncounterable, ManaRestriction::InstantOrSorceryUncounterable)
             | (ManaRestriction::LegendaryUncounterable, ManaRestriction::LegendaryUncounterable)
             | (ManaRestriction::LegendarySpells, ManaRestriction::LegendarySpells)
             | (ManaRestriction::YourCommander, ManaRestriction::YourCommander)
@@ -3850,9 +3856,9 @@ impl ManaRestriction {
     }
 
     /// Whether it limits what the mana may be spent on at all: mana that only does something to what it pays for, and may
-    /// pay for anything (`GainsHaste`, `SubtypeGainsHaste`), is spent as ordinary mana is (CR 106.6).
+    /// pay for anything (`GainsHaste`, `SubtypeGainsHaste`, `InstantOrSorceryUncounterable`), is spent as ordinary mana is (CR 106.6).
     pub fn limits(self) -> bool {
-        !matches!(self, ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_))
+        !matches!(self, ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
     }
 
     /// The card it limits mana to (`Card`), whose spell is the only one it pays for.
@@ -3896,7 +3902,7 @@ impl ManaRestriction {
             // "Can't be spent to cast spells from your hand": everything but casting a spell from the hand.
             (ManaRestriction::NotSpellsFrom(zone), ManaPayment::Spell { from, .. }) => from != zone,
             (ManaRestriction::NotSpellsFrom(_), _) => true,
-            (ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_), _) => true,
+            (ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable, _) => true,
             (ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells, ManaPayment::Spell { legendary, .. }) => legendary,
             (ManaRestriction::YourCommander, ManaPayment::Spell { commander, .. }) => commander,
             (ManaRestriction::Card(only), ManaPayment::Spell { card, .. }) => only != ObjectId::NONE && card == only,
@@ -3928,7 +3934,7 @@ impl ManaRestriction {
     pub fn effects(self) -> u8 {
         match self {
             ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) => MANA_GIVES_HASTE,
-            ManaRestriction::LegendaryUncounterable => MANA_MAKES_UNCOUNTERABLE,
+            ManaRestriction::LegendaryUncounterable | ManaRestriction::InstantOrSorceryUncounterable => MANA_MAKES_UNCOUNTERABLE,
             ManaRestriction::Subtypes(s) if s.uncounterable => MANA_MAKES_UNCOUNTERABLE,
             _ => 0,
         }
@@ -3936,20 +3942,27 @@ impl ManaRestriction {
 
     /// What spending this mana on `payment` does to it (CR 106.6): `effects`, but for `SubtypeGainsHaste` haste only for a
     /// creature spell with one of its subtypes, as it is on the stack (CR 601.2h) - `payment`'s subtypes filled
-    /// (`effects_ask_payment`) - and nothing for anything else.
+    /// (`effects_ask_payment`) - and for `InstantOrSorceryUncounterable` only what it does to an instant or sorcery spell; nothing
+    /// for anything else.
     pub fn effects_on(self, payment: &ManaPayment) -> u8 {
         match (self, payment) {
             (ManaRestriction::SubtypeGainsHaste(wanted), ManaPayment::Spell { types, subtypes, .. }) => {
                 if types.has(CardType::Creature) && wanted.intersects(*subtypes) { MANA_GIVES_HASTE } else { 0 }
             }
             (ManaRestriction::SubtypeGainsHaste(_), _) => 0,
+            (ManaRestriction::InstantOrSorceryUncounterable, ManaPayment::Spell { types, .. })
+                if types.has(CardType::Instant) || types.has(CardType::Sorcery) =>
+            {
+                MANA_MAKES_UNCOUNTERABLE
+            }
+            (ManaRestriction::InstantOrSorceryUncounterable, _) => 0,
             _ => self.effects(),
         }
     }
 
     /// Whether what it does depends on what it is spent on (`effects_on`), which is then worked out.
     pub fn effects_ask_payment(self) -> bool {
-        matches!(self, ManaRestriction::SubtypeGainsHaste(_))
+        matches!(self, ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
     }
 
     /// The name a scenario's `Spend:` and the state dump write it by: the limit and the effect, as the C# engine does.

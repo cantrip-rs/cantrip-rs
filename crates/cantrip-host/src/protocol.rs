@@ -434,6 +434,7 @@ pub enum ManaSpendEffectView {
     /// A creature spell it pays for gains haste until end of turn - with no filter and subtypes beside it, only a creature
     /// spell with one of them (`spend_subtypes`).
     GainsHaste,
+    /// A spell it pays for can't be countered - with no filter, only an instant or sorcery spell (Boseiju, Who Shelters All).
     CantBeCountered,
 }
 
