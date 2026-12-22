@@ -1,0 +1,49 @@
+# Loot Dispute gives Bot1 the initiative and one Treasure. Bot1's attack on turn 3 makes none, as Bot2 hasn't the
+# initiative. Bot2's Memnite then takes it with combat damage (CR 727.2), and on turn 5 Bot1's two attackers make
+# exactly one more: it triggers once for attacking the player.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Loot Dispute
+Memnite
+Memnite
+Mountain x3
+Mountain x30
+
+[Bot2 Deck]
+Memnite
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Loot Dispute.Cast
+Bot1.Search(Mountain)
+? Initiative = Bot1
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+Bot2.Search(Island)
+? Initiative = Bot2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1; Memnite#2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)

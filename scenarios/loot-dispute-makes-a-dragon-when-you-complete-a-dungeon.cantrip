@@ -1,0 +1,36 @@
+# Bot1 walks the Undercity to its last room and completes it on turn 9 (CR 309.7): Loot Dispute makes a 5/5 red Dragon
+# with flying, and the Dragon attacks for 5 on turn 11.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Loot Dispute
+Mountain x5
+Mountain x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Loot Dispute.Cast
+Bot1.Search(Mountain)
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T5 Bot1.Upkeep]
+Bot1.Modes(Stash)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Dragon Token = (absent)
+[T9 Bot1.Main1]
+? Bot1.DungeonsCompleted = 1
+? Bot1.Battlefield.Dragon Token.Power = 5
+? Bot1.Battlefield.Dragon Token.Toughness = 5
+? Bot1.Battlefield.Dragon Token.Keywords = Flying
+? Bot1.Battlefield.Dragon Token.Colors = Red
+
+[Expect]
+Bot1.Battlefield.Dragon Token#2 = (absent)
