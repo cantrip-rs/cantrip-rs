@@ -1,0 +1,44 @@
+# Thunderous Wrath cast from hand for {4}{R}{R} (no miracle: it is in the opening hand) at Rhox Faithmender, Bot2's 1/5:
+# 5 damage is lethal, and the six mana is paid from Mountain (R), Mox Ruby (R), Sol Ring (CC), Mox Pearl and Mox Sapphire.
+# Each mana source is tapped into the pool first, so the cast spends all six and the pool is empty afterwards. Bot1's turn-3
+# draw step draws a Mountain, so two cards are left: the Mountain still in the opening hand and the one drawn on turn 3.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Thunderous Wrath
+Mountain x20
+[Bot2 Deck]
+Plains
+Black Lotus
+Rhox Faithmender
+Plains x14
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Rhox Faithmender.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thunderous Wrath.Cast(Bot2.Battlefield.Rhox Faithmender)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+[Expect]
+Bot2.Graveyard = Rhox Faithmender; Black Lotus
+Bot1.Hand.Count = 2

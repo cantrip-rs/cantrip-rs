@@ -1,0 +1,27 @@
+# Thunderous Wrath is the second card Bot1 draws on turn 3: the draw step takes a Plains first, then Ancestral Recall draws
+# three, and Wrath is among them. Miracle is offered only for the first card drawn in a turn (CR 702.94a), so nothing is
+# revealed, no question is asked, and Wrath stays in hand with its life total of 20 untouched.
+
+[Bot1 Deck]
+Island
+Ancestral Recall
+Plains x5
+Plains
+Thunderous Wrath
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Draw]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main1]
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 9
+Bot1.Graveyard = Ancestral Recall

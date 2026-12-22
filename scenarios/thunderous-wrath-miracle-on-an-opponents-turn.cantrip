@@ -1,0 +1,47 @@
+# Miracle asks for the first card drawn in a turn, whichever player's turn it is (CR 702.94a). In Bot2's upkeep on turn 4 Bot1 casts Ancestral
+# Recall: Thunderous Wrath is the first of the three cards, Bot1's first this turn. With Mox Jet's {B} in the pool the cast still owes {R},
+# which Mox Ruby pays. Bot1 may choose any target and takes Bot2's Savannah Lions, not Bot2: the Lions die and Bot2 stays at 20.
+
+[Bot1 Deck]
+Island
+Ancestral Recall
+Mox Ruby
+Mox Jet
+Plains x4
+Thunderous Wrath
+Forest
+Swamp
+Plains x10
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Turn = 4
+? Bot1.Revealed = Thunderous Wrath
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {B}
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot2.Life = 20
+Bot1.Graveyard = Thunderous Wrath; Ancestral Recall
