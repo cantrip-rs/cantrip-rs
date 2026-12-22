@@ -1,0 +1,32 @@
+# Tempt with Bunnies: "For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token." Bot2 and Bot3 both
+# accept, so Bot1, with its first time, draws three cards and has three Rabbits. Each opponent draws one card and has one Rabbit.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Tempt with Bunnies
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Library.Count = 20
+Bot1.Hand.Tempt with Bunnies.Cast
+Bot2.Accept
+Bot3.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Plains; Rabbit Token; Rabbit Token; Rabbit Token
+Bot1.Library.Count = 17
+Bot2.Battlefield = Rabbit Token
+Bot2.Library.Count = 12
+Bot3.Battlefield = Rabbit Token
+Bot3.Library.Count = 12

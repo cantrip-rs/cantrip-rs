@@ -1,0 +1,28 @@
+# Tempt with Bunnies: Bot1 draws and gets a Rabbit; Bot2 accepts, so Bot2 draws and gets a Rabbit too (Bot2 library 10 to 9); then
+# for the one opponent who accepted, Bot1 draws again and gets a second Rabbit. Bot1's library goes 20 to 18: two draws in all.
+# Both Rabbits are Bot1's, and Bot2's Rabbit is Bot2's.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Tempt with Bunnies
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Tempt with Bunnies.Cast
+Bot2.Accept
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Plains; Rabbit Token; Rabbit Token
+Bot2.Battlefield = Rabbit Token
+Bot1.Library.Count = 18
+Bot2.Library.Count = 9

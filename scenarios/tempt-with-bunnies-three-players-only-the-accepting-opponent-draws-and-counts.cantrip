@@ -1,0 +1,35 @@
+# Tempt with Bunnies with two opponents: Bot2 accepts and Bot3 declines. Bot1 draws and gets a Rabbit, then once more for Bot2's
+# acceptance (one "for each opponent who does") and gets a second Rabbit. Bot2 draws and gets one Rabbit. Bot3 does nothing and
+# keeps its library. In a three-player game Bot1's library starts one card lower than the two-player decks (19 before the
+# spell, not 20), so after its two draws it holds 17.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Tempt with Bunnies
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x17
+
+[Bot3 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Tempt with Bunnies.Cast
+Bot2.Accept
+Bot3.Decline
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Plains; Rabbit Token; Rabbit Token
+Bot2.Battlefield = Rabbit Token
+Bot3.Battlefield =
+Bot1.Library.Count = 17
+Bot2.Library.Count = 9
+Bot3.Library.Count = 10
