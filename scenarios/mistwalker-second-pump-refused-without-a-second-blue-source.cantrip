@@ -1,0 +1,64 @@
+# Mistwalker: on turn 3 Bot1 has three mana but only one blue source (Mox Sapphire), so the first pump ({1}{U}) is paid with Sapphire and Ruby
+# and a second pump is refused: the Jet alone cannot pay {1}{U}. Mistwalker attacks as 2/3 (Bot2 20 to 18). The pump is gone on turn 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mistwalker
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mistwalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mistwalker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mistwalker.Power = 2
+! Bot1.Battlefield.Mistwalker.Activate(Mana: short)
+Bot1.Attack(Mistwalker > Bot2)
+! Bot2.Block(Elvish Mystic > Mistwalker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mistwalker.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Mistwalker.Power = 1

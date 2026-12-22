@@ -1,0 +1,48 @@
+# Affa Guard Hound has flash: it is cast in Bot2's end step for {2}{W}, paid by Plains, Mox Pearl and Mox Jet.
+# On Bot1's turn 1 with only Plains and Mox Pearl it is refused (one mana short).
+# Its enters trigger targets Bot1's Memnite (two creatures are legal) and gives +0/+3 until end of turn, so Memnite is 1/4 at
+# the end step (its power stays 1: the pump is +0/+3) and back to 1/1 on turn 3.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Memnite
+Affa Guard Hound
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+! Bot1.Hand.Affa Guard Hound.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T2 Bot2.End]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Affa Guard Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Affa Guard Hound.Power = 2
+Bot1.Battlefield.Affa Guard Hound.Toughness = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 20

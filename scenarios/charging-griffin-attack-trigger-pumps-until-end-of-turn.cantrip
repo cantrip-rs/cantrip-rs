@@ -1,0 +1,57 @@
+# Charging Griffin: "Whenever this creature attacks, it gets +1/+1 until end of turn." Cast on turn 1 with four Moxen. On turn 3 it attacks
+# unblocked (Bot2 has no creature): the trigger makes it 3/3 and it deals 3 (Bot2 20 -> 17). On turn 4 the bonus has ended and it is 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Charging Griffin
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Charging Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Charging Griffin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charging Griffin.Power = 3
+? Bot1.Battlefield.Charging Griffin.Toughness = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Charging Griffin.Power = 2
+? Bot1.Battlefield.Charging Griffin.Toughness = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Charging Griffin.Power = 2
+Bot1.Battlefield.Charging Griffin.Toughness = 2

@@ -1,0 +1,11 @@
+{
+  "name": "Bazaar Trademage",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, draw two cards, then discard three cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,57 @@
+# Jenara, Asura of War ({G}{W}{U}, 3/3 Flying). Cast on turn 1 with Mox Emerald, Mox Pearl and Mox Sapphire. On turn 3 {1}{W} puts a +1/+1
+# counter on Jenara (Plains plus Mox Emerald). She attacks as a 4/4 and Bot2's Elvish Mystic cannot block her (flying): 20 to 16.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Jenara, Asura of War
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jenara, Asura of War.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Jenara, Asura of War.Activate(Ability: {1}{W})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jenara, Asura of War.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Jenara, Asura of War > Bot2)
+! Bot2.Block(Elvish Mystic > Jenara, Asura of War)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Jenara, Asura of War.Counters.PlusOnePlusOne = 1

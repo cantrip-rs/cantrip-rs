@@ -1,0 +1,50 @@
+# Charging Griffin's +1/+1 is an "attacks" trigger only: blocking is not attacking. Cast on turn 1 with four Moxen. On turn 4 Bot2's Memnite attacks and the
+# Griffin blocks it. Nothing goes on the stack, the Griffin stays 2/2 and kills the 1/1 Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Charging Griffin
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Charging Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Charging Griffin > Memnite)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Charging Griffin.Power = 2
+Bot1.Battlefield.Charging Griffin.Toughness = 2
+Bot1.Battlefield.Charging Griffin.Damage = 1

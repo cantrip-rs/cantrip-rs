@@ -1,0 +1,43 @@
+# Arborback Stomper costs five. With no Black Lotus, Bot1 has four lands on turn 7 (Forest, Forest, Island, Island), taps all four
+# for four mana, and the cast is refused (Mana: short). No life is gained (Bot1 stays at 20).
+
+[Bot1 Deck]
+Forest
+Arborback Stomper
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Arborback Stomper.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20

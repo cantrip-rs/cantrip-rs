@@ -1,0 +1,58 @@
+# Sarpadian Simulacrum: "{3}{R}, Sacrifice this creature: It deals 4 damage to target creature." (CR 120.3). Bot1's Earth Servant has no Mountain, so it is 4/4 and the 4 damage is lethal: it dies. Mox Ruby pays the {R}. Sarpadian is cast on turn 1 for {R}, and sacrificed on turn 5 with four moxen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Sarpadian Simulacrum
+Earth Servant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sarpadian Simulacrum.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Earth Servant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Earth Servant.Toughness = 4
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sarpadian Simulacrum.Activate(Bot1.Battlefield.Earth Servant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Earth Servant = (absent)
+Bot1.Battlefield.Sarpadian Simulacrum = (absent)

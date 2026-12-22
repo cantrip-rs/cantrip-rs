@@ -1,0 +1,43 @@
+# Mardu Hateblade {B}: gains deathtouch until end of turn (CR 702.2b). Blocked by a 0/3 Phyrexian Walker after attacking on turn 3, Bot1 pays
+# {B} with Mox Jet during the declare blockers step: the 1 damage the Hateblade deals is lethal, so the Walker dies. The Hateblade takes 0
+# damage from it and lives; Bot2 takes nothing because the attack was blocked.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mardu Hateblade
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mardu Hateblade.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mardu Hateblade > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Mardu Hateblade)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mardu Hateblade.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mardu Hateblade.Keywords = Deathtouch
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Mardu Hateblade.Power = 1
+Bot1.Battlefield.Mardu Hateblade.Toughness = 1
+Bot2.Life = 20
+Bot1.Life = 20

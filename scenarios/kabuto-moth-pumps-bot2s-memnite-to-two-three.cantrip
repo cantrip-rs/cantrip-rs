@@ -1,0 +1,47 @@
+# Kabuto Moth {2}{W}, 1/2 flying: "{T}: Target creature gets +1/+2 until end of turn." Any creature is a legal target, an opponent's included: Kabuto is cast
+# on turn 1 (Mox Pearl, Mox Ruby, Mox Jet) and on turn 3 taps to make Bot2's Memnite 2/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Kabuto Moth
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kabuto Moth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kabuto Moth.Activate(Ability: {T}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Kabuto Moth.Tapped = true

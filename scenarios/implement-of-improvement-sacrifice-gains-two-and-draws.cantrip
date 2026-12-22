@@ -1,0 +1,42 @@
+# Implement of Improvement ({1} artifact): "{W}, Sacrifice this artifact: You gain 2 life." and "When this artifact is put into a graveyard from
+# the battlefield, draw a card." Turn 1: Mox Pearl (W) pays {1} for the Implement. Turn 3: Plains pays {W}; the sacrifice gains 2 (20 to 22)
+# and the death trigger draws one. Hand: 4 Islands, +1 draw turn 3, +1 death draw = 6.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Implement of Improvement
+Island
+Island
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Implement of Improvement.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Implement of Improvement.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1

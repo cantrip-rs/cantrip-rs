@@ -1,0 +1,24 @@
+# Odious Trow ({B/G}) is refused with enough mana but none of it black or green: 1 untapped sources (Mox Pearl).
+
+[Bot1 Deck]
+Odious Trow
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Odious Trow.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

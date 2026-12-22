@@ -1,0 +1,59 @@
+# Chief of the Foundry buffs only artifact creatures its controller controls: Bot2's Kiln Walker (cast on turn 2 with Black Lotus) stays 0/3 and attacks as 3/3.
+# Bot2's Walker attacks Bot1 on turn 4 for 3 (Bot1 20 to 17), not 4 as it would with the Chief's +1/+1, and is 0/3 again on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Chief of the Foundry
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Kiln Walker
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chief of the Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kiln Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Kiln Walker > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Kiln Walker.Power = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Kiln Walker.Power = 0
+Bot2.Battlefield.Kiln Walker.Toughness = 3

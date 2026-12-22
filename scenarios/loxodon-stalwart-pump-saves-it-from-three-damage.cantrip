@@ -1,0 +1,69 @@
+# Loxodon Stalwart ({3}{W}{W}, 3/3, vigilance, "{W}: +0/+1"): on Bot2's turn 6 Bot2 casts Lightning Bolt (3 damage) at it. Bot1 holds
+# one untapped Plains (untapped since its turn 5 untap) and pumps in response: 3/4. The Bolt's 3 damage does not kill it; the damage
+# stays marked until the cleanup step (checked mid-turn). Bot1 stays at 20.
+
+[Bot1 Deck]
+Island
+Plains
+Plains
+Black Lotus
+Loxodon Stalwart
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loxodon Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Loxodon Stalwart)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Loxodon Stalwart.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loxodon Stalwart.Damage = 3
+? Bot1.Battlefield.Loxodon Stalwart.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Graveyard = Lightning Bolt
+
+[Expect]
+Bot1.Battlefield.Loxodon Stalwart.Power = 3
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt

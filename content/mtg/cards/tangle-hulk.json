@@ -1,0 +1,8 @@
+{
+  "name": "Tangle Hulk",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Phyrexian Beast",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "{2}{G}: Regenerate this creature."
+}

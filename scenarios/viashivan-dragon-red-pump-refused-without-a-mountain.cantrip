@@ -1,0 +1,58 @@
+# Viashivan Dragon: the {R} +1/+0 ability is refused on T3 with no red source. Mountains stay in hand (the T3 land drop is not played), so
+# the only untapped lands are Forest (G) and Mox Emerald (G): the {R} cost is one red short with no other source able to pay it. The Dragon stays 4/4 and deals 4 (Bot2 20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Forest
+Viashivan Dragon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viashivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Viashivan Dragon > Bot2)
+! Bot1.Battlefield.Viashivan Dragon.Activate(Ability: +1/+0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Viashivan Dragon.Power = 4

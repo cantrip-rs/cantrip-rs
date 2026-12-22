@@ -1,0 +1,60 @@
+# Junktroller ({4}, 0/6 Defender): "{T}: Put target card from a graveyard on the bottom of its owner's library." Bot1 casts its own Shock
+# at Bot2 on turn 1, so the Shock is in Bot1's graveyard (the controller's own graveyard). Junktroller is cast on turn 3 and, on turn 5,
+# puts that Shock on the bottom of Bot1's library. Bot1's library is 13 cards after the opening hand, 12 after the turn-3 draw, 11
+# after the turn-5 draw; the Shock goes under them, so 12 cards with the Shock last.
+
+[Bot1 Deck]
+Mox Ruby
+Shock
+Mox Pearl
+Mox Jet
+Junktroller
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Junktroller.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Junktroller.Activate(Bot1.Graveyard.Shock; Cost: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Junktroller.Activate(Bot1.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 12
+Bot1.Library = Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Shock
+Bot1.Battlefield.Junktroller.Tapped = true
+Bot1.Life = 20

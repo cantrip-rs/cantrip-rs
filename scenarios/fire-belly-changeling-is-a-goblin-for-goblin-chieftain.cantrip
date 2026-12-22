@@ -1,0 +1,40 @@
+# Fire-Belly Changeling: "Changeling (This card is every creature type.)" Goblin Chieftain gives each Goblin you control +1/+1 and haste. Black Lotus (three red) pays for Goblin Chieftain on turn 1; Mox Ruby and Mox Pearl pay {1}{R} for Fire-Belly Changeling. The changeling counts as a Goblin, so it is 2/2 (1/1 base + 1/1) rather than 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Goblin Chieftain
+Fire-Belly Changeling
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fire-Belly Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fire-Belly Changeling.Power = 2
+Bot1.Battlefield.Fire-Belly Changeling.Toughness = 2

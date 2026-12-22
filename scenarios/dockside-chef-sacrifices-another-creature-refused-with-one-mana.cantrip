@@ -1,0 +1,50 @@
+# Dockside Chef (1/2, {B}): "{1}{B}, Sacrifice an artifact or creature: Draw a card." Bot1 casts Mox Jet and the Chef on turn 1 (Jet's
+# black mana pays for the Chef). On turn 3 Bot1 plays a Plains, taps it for Savannah Lions, and has only Mox Jet untapped: one mana,
+# so the ability is refused as Mana: short. On turn 5 Mox Jet and the untapped Plains pay {1}{B}, and the Chef sacrifices Savannah Lions:
+# the Lions reach the graveyard and the Chef stays on the battlefield as a 1/2 (Power 1).
+
+[Bot1 Deck]
+Mox Jet
+Dockside Chef
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dockside Chef.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dockside Chef.Activate(Ability: Draw a card; Mana: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Dockside Chef.Activate(Sacrifice: Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Savannah Lions
+
+[Expect]
+Bot1.Graveyard = Savannah Lions
+Bot1.Battlefield.Dockside Chef.Power = 1

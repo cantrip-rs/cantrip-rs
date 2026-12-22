@@ -1,0 +1,49 @@
+# Carnassid (cost {4}{G}{G}, 5/4 trample): cast on turn 1 with six mana: Black Lotus's three green, plus Mox Pearl, Mox Jet and Mox Ruby.
+# On turn 3 it attacks and Bot2's 0/3 Phyrexian Walker blocks. Trample: 5 damage, 3 must be assigned to the Walker (lethal), so 2 goes through
+# (20 -> 18) and the Walker dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Carnassid
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Carnassid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Carnassid > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Carnassid)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot1.Battlefield.Carnassid.Power = 5
+Bot1.Battlefield.Carnassid.Toughness = 4
+Bot1.Battlefield.Carnassid.Keywords = Trample

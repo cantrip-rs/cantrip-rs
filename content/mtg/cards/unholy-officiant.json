@@ -1,0 +1,11 @@
+{
+  "name": "Unholy Officiant",
+  "manaCost": "{W}",
+  "type": "Creature — Vampire Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Vigilance\n{4}{W}: Put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,52 @@
+# Albino Troll's echo is paid at turn 5 upkeep from two Forests. Echo is a one-time trigger: at turn 7 upkeep no echo trigger is on the stack
+# and the Troll is still a 3/3 on the battlefield.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Albino Troll
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Albino Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost(Spend: G, G)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Albino Troll.Power = 3
+Bot1.Life = 20

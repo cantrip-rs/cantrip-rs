@@ -1,0 +1,35 @@
+# Ceta Disciple {U}, 1/1: "{G}, {T}: Add one mana of any color." On turn 3 Forest pays the {G} and Ceta makes red, which casts Lightning Bolt at
+# Bot2 for three (20 -> 17).
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Ceta Disciple
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ceta Disciple.Activate(Ability: {G}, {T}; Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17

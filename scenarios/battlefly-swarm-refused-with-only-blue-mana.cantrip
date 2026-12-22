@@ -1,0 +1,36 @@
+# Battlefly Swarm: "{B}: Battlefly Swarm gains deathtouch until end of turn." (CR 602.2). Mox Jet pays for Battlefly Swarm on turn 1 and stays tapped through Bot2's turn 2. Bot1's only untapped mana on turn 2 is an Island (blue), so the {B} ability is refused (Cost: short) and the Swarm does not gain deathtouch.
+
+[Bot1 Deck]
+Mox Jet
+Battlefly Swarm
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Battlefly Swarm.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+! Bot1.Battlefield.Battlefly Swarm.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Battlefly Swarm.Power = 1
+Bot1.Battlefield.Battlefly Swarm.Toughness = 1

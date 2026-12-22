@@ -1,0 +1,9 @@
+{
+  "name": "Omen of the Forge",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nWhen this enchantment enters, it deals 2 damage to any target.\n{2}{R}, Sacrifice this enchantment: Scry 2.",
+  "keywords": [
+    "Flash"
+  ]
+}

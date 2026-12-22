@@ -1,0 +1,53 @@
+# Stingscourger {1}{R} 2/2; its ETB ("return target creature an opponent controls") has no legal target, because Bot2 controls no creature. Bot1 casts it
+# on turn 3 (Mox Ruby, Mox Pearl). Nothing goes on the stack, nothing is returned, and Stingscourger stays on the battlefield as a 2/2. Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Stingscourger
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stingscourger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Stingscourger.Power = 2
+Bot1.Battlefield.Stingscourger.Toughness = 2
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0

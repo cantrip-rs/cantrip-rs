@@ -1,0 +1,53 @@
+# Siegebreaker Giant (6/3, cost {3}{R}{R}), trample: attacking on turn 3 into Phyrexian Walker (0/3), three damage is lethal to the
+# Walker and the other three go to Bot2 (20 -> 17). The Walker dies. The Giant is paid with Ruby and the Mountain for the two red.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Siegebreaker Giant
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Siegebreaker Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Siegebreaker Giant > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Siegebreaker Giant)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Siegebreaker Giant.Power = 6

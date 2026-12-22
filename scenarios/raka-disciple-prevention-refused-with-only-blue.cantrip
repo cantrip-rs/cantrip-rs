@@ -1,0 +1,42 @@
+# Raka Disciple's prevention costs {W},{T}. Bot1 has only an Island (blue) on turn 4, so the {W} prevention is refused. Memnite's 1 damage then
+# kills the 1/1 Raka in the block (Raka deals 1 back, so Memnite dies too), and Raka is in the graveyard.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Raka Disciple
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raka Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Raka Disciple > Memnite)
+! Bot1.Battlefield.Raka Disciple.Activate(Ability: {W}; Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Raka Disciple.Colors = Red
+Bot2.Graveyard = Memnite

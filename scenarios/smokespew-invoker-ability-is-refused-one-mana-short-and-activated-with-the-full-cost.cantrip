@@ -1,0 +1,73 @@
+# Smokespew Invoker ({7}{B}): cast on turn 1 with Black Lotus. On turn 5 five Moxen and two Plains make seven mana, one short of the cost, so
+# the ability is refused (Mana: short) and the Invoker is still 3/1. On turn 7 a second Black Lotus adds three black mana and the ability is paid:
+# the Invoker gets -3/-3 and dies.
+# Bot2 (a player) is refused as the target of this creature-targeting ability; a creature is accepted.
+
+[Bot1 Deck]
+Black Lotus
+Smokespew Invoker
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Plains
+Plains
+Black Lotus
+Plains x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Smokespew Invoker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Smokespew Invoker.Activate(Target: Smokespew Invoker; Mana: short)
+? Bot1.Battlefield.Smokespew Invoker.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Smokespew Invoker.Activate(Ability: Target creature gets -3/-3 until end of turn; Target: Bot2)
+Bot1.Battlefield.Smokespew Invoker.Activate(Ability: Target creature gets -3/-3 until end of turn; Bot1.Battlefield.Smokespew Invoker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Smokespew Invoker = (absent)

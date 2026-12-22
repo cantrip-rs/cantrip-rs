@@ -1,0 +1,61 @@
+# Guardian of Pilgrims {1}{W}, 2/2: its enters trigger targets its own creature (+1/+1). It is 3/3 on turn 3 and back to 2/2 on turn 4.
+# Bot2's Ornithopters are untouched.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Guardian of Pilgrims
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Guardian of Pilgrims.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Guardian of Pilgrims)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian of Pilgrims.Power = 3
+? Bot1.Battlefield.Guardian of Pilgrims.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Guardian of Pilgrims.Power = 2
+Bot1.Battlefield.Guardian of Pilgrims.Toughness = 2
+Bot2.Battlefield.Ornithopter#1.Power = 0
+Bot2.Battlefield.Ornithopter#1.Toughness = 2

@@ -1,0 +1,11 @@
+{
+  "name": "Ravenous Skirge",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian Imp",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature attacks, it gets +2/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

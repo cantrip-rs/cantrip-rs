@@ -1,0 +1,35 @@
+# Ana Disciple ({B} ability): cast on turn 1 with Mox Emerald and activated on turn 3. The sources tapped for the ability (Mox Emerald) make 1 mana,
+# the cost's worth, but none of it is black, so the activation is refused (Mana: short); after Mox Jet is added and tapped it is activated (CR 602.2b,
+# 118.3).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Ana Disciple
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ana Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Ana Disciple.Activate(Ability: {B}; Target: Ana Disciple; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Ana Disciple.Activate(Ability: {B}; Target: Bot2)
+Bot1.Battlefield.Ana Disciple.Activate(Ability: {B}; Target: Ana Disciple)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Ana Disciple.Tapped = true
+Bot1.Battlefield.Ana Disciple.Power = -1

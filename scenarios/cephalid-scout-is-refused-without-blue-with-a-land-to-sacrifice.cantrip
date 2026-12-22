@@ -1,0 +1,46 @@
+# Cephalid Scout's {2}{U} sacrifice ability is refused on turn 3. A Plains is there to sacrifice and Mox Pearl, Mox Jet and Mox Emerald
+# give three mana, but none of it is blue (the Black Lotus was the Scout's only blue, spent on turn 1). Nothing is sacrificed or drawn.
+
+[Bot1 Deck]
+Black Lotus
+Cephalid Scout
+Mox Pearl
+Mox Jet
+Mox Emerald
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Scout.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cephalid Scout.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cephalid Scout.Tapped = false
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Life = 20

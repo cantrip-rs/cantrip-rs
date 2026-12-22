@@ -1,0 +1,45 @@
+# Fetid Imp ({1}{B}, 1/2 Flying; "{B}: This creature gains deathtouch until end of turn."): on turn 3 Mox Jet's black pays the first
+# deathtouch. Then Mox Pearl and a Plains give two white mana with no black: the second deathtouch is refused as Mana: short, and the
+# Imp keeps Flying and gains only the one deathtouch.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Fetid Imp
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fetid Imp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Fetid Imp.Activate(Ability: This creature gains deathtouch until end of turn)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Fetid Imp.Activate(Ability: This creature gains deathtouch until end of turn; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fetid Imp.Keywords = Deathtouch; Flying
+
+[Expect]
+Bot1.Battlefield.Fetid Imp.Keywords = Deathtouch; Flying

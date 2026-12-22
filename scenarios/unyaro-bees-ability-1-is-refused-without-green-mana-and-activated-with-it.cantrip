@@ -1,0 +1,32 @@
+# Unyaro Bees ({G} ability): cast on turn 1 with Black Lotus (3 green); its ability then. The sources tapped for the ability (Mox Pearl) make 1 mana,
+# the cost's worth, but none of it is green, so the activation is refused (Mana: short); after Mox Emerald is added and tapped it is activated (CR
+# 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Unyaro Bees
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unyaro Bees.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Unyaro Bees.Activate(Ability: #1; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Unyaro Bees.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Unyaro Bees.Power = 1
+Bot1.Battlefield.Unyaro Bees.Toughness = 2

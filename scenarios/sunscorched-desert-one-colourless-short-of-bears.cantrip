@@ -1,0 +1,41 @@
+# Sunscorched Desert: on turn 1 the Desert's ETB trigger is resolved first (passes), then the Desert's {C} is the only mana, and Grizzly Bears
+# ({1}{G}) needs two, so the cast is refused (Mana: short). Turn 3: Forest (land drop) and Desert ({C}) pay for the Bears.
+
+[Bot1 Deck]
+Sunscorched Desert
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Sunscorched Desert.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Sunscorched Desert.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 19

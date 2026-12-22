@@ -1,0 +1,74 @@
+# Mistwalker ({2}{U}, 1/4 Changeling Flying; {1}{U}: +1/-1). Cast on turn 1. On turn 3 two pumps make it 3/2 (toughness 4 to 2); Bot2's
+# Elvish Mystic cannot block it (refused), so 3 damage goes through (20 to 17). On turn 5 the pumps are gone: 1 power, 4 toughness, 1 damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mistwalker
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mistwalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mistwalker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mistwalker.Power = 2
+Bot1.Battlefield.Mistwalker.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mistwalker.Toughness = 2
+Bot1.Attack(Mistwalker > Bot2)
+! Bot2.Block(Elvish Mystic > Mistwalker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mistwalker.Power = 1
+Bot1.Attack(Mistwalker > Bot2)
+! Bot2.Block(Elvish Mystic > Mistwalker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Mistwalker.Toughness = 4

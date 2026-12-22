@@ -1,0 +1,11 @@
+{
+  "name": "Kabuto Moth",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}: Target creature gets +1/+2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

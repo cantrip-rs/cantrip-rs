@@ -1,0 +1,45 @@
+# Wall of Tanglecord {2} 0/6 Defender, "{G}: This creature gains reach until end of turn" (CR 611.2a, 514.2): the reach paid for on turn 4
+# is gone by turn 6, so the Ornithopter attacking then cannot be blocked by the Wall (the reach is gone). Defender (CR 702.3b) also stops the Wall attacking
+# on Bot1's own turn 5: it has the Defender keyword, shown on the battlefield, and Bot1 passes without an attacker.
+
+[Bot1 Deck]
+Wall of Tanglecord
+Mox Jet
+Mox Emerald
+Island
+Island x4
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wall of Tanglecord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wall of Tanglecord.Activate(Ability: gains reach)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Wall of Tanglecord.Keywords = Defender
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Block(Wall of Tanglecord > Ornithopter)
+? Combat.Blocks.Count = 0
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Wall of Tanglecord.Tapped = false

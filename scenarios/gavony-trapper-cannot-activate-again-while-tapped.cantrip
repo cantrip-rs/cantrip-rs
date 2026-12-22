@@ -1,0 +1,45 @@
+# Gavony Trapper: "{2}, {T}: Tap target creature." On turn 3 it taps itself and the Ornithopter. Then Bot1 casts its second Black Lotus,
+# so there is mana for {2} and the only thing wrong is the tapped Gavony Trapper: the second activation is refused with `Cost: short`.
+# Afterwards the Lotus pays nothing, and both creatures stay tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gavony Trapper
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gavony Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Gavony Trapper.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+! Bot1.Battlefield.Gavony Trapper.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Gavony Trapper.Tapped = true
+Bot1.Battlefield.Black Lotus.Tapped = false

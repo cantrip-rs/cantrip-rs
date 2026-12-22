@@ -1,0 +1,46 @@
+# Strongarm Monk ({4}{W} 3/3; noncreature spell cast: creatures you control +1/+1 until end of turn). T1 Lotus (white) + Plains + Sapphire cast it. T3 Jet and Ruby (noncreature) are cast: two triggers, Monk 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Strongarm Monk
+Plains
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Strongarm Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Strongarm Monk.Power = 5
+Bot1.Battlefield.Strongarm Monk.Toughness = 5

@@ -1,0 +1,64 @@
+# Trueheart Duelist ({1}{W} 1/2; Embalm {2}{W}). Turn 1: Mox Pearl#1 and Mox Jet pay the Duelist, Mox Ruby pays a Lightning Bolt on it and it dies.
+# Left untapped: Mox Pearl#2 and Mox Sapphire = two mana, white among them, one short of {2}{W}, so the embalm is refused (Mana: short);
+# an embalm costing {1}{W} would be paid. Turn 3: everything untaps; Pearl#2, Sapphire and Pearl#1 pay {2}{W} and the token is made:
+# a white 2/2 Zombie Human Warrior, the card exiled.
+
+[Bot1 Deck]
+Trueheart Duelist
+Lightning Bolt
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trueheart Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Trueheart Duelist)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Trueheart Duelist.Activate(Ability: Embalm; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Graveyard.Trueheart Duelist.Activate(Ability: Embalm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trueheart Duelist.Power = 2
+Bot1.Battlefield.Trueheart Duelist.Toughness = 2
+Bot1.Battlefield.Trueheart Duelist.Colors = White
+Exile = Trueheart Duelist

@@ -1,0 +1,8 @@
+{
+  "name": "Tenth District Guard",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, target creature gets +0/+1 until end of turn."
+}

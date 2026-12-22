@@ -1,0 +1,74 @@
+# Foundation Breaker (2/2, {3}{G}) "When this creature enters, you may destroy target artifact or enchantment": Bot1 hard-casts it on turn 3
+# with Forest and three Moxen. Bot2 has a Grizzly Bears (a creature) and an Island (a land) on the battlefield: neither is an artifact or
+# enchantment, so targeting either is refused. Phyrexian Arena (an enchantment) is a legal target, is chosen and is destroyed. Bot2 casts the
+# Arena (Black Lotus for black) and the Bears (a second Black Lotus for green) on turn 2; both Lotuses are in its graveyard afterwards.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Foundation Breaker
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Phyrexian Arena
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Phyrexian Arena.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Foundation Breaker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Phyrexian Arena)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Phyrexian Arena; Black Lotus; Black Lotus
+
+[Expect]
+Bot1.Battlefield.Foundation Breaker.Power = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard = Phyrexian Arena; Black Lotus; Black Lotus

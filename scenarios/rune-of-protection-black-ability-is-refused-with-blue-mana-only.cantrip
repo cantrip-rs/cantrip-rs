@@ -1,0 +1,25 @@
+# Rune of Protection: Black: the {W} ability (CR 602.2) needs white mana. Mox Pearl and Mox Jet pay the Rune's {1}{W} on turn 1 and the Rune resolves; then Mox Sapphire is tapped and its blue
+# mana alone is offered, so the activation is refused (Mana: short): blue mana cannot pay {W}, and with no mana at all the cost would be refused too.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Rune of Protection: Black
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Black.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Rune of Protection: Black.Activate(Mana: short)
+[Expect]
+Bot1.Battlefield.Count = 4

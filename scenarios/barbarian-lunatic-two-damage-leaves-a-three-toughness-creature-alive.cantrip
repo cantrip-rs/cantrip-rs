@@ -1,0 +1,59 @@
+# Barbarian Lunatic's ability deals 2 damage to a creature. Turn 1: Black Lotus (red) pays for the Lunatic, then the Mountain and
+# Mox Ruby, Mox Jet and Mox Sapphire pay for Living Airship (a 2/3). Turn 3: the Lunatic is sacrificed to deal 2 damage to the
+# Airship, which has toughness 3, so the Airship survives. Only three damage would kill it.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Barbarian Lunatic
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Living Airship
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbarian Lunatic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Living Airship.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Barbarian Lunatic.Activate(Bot2)
+Bot1.Battlefield.Barbarian Lunatic.Activate(Bot1.Battlefield.Living Airship)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Barbarian Lunatic = (absent)
+Bot1.Graveyard = Barbarian Lunatic; Black Lotus
+Bot1.Battlefield.Living Airship.Toughness = 3
+Bot1.Life = 20
+Bot2.Life = 20

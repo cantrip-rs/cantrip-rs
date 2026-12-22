@@ -1,0 +1,32 @@
+# Toxic Abomination ({1}{B}, 3/2) enters on turn 1 paid by Swamp and Mox Jet. Its enters trigger makes YOU lose 2 life:
+# Bot1 goes from 20 to 18 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Toxic Abomination
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Toxic Abomination.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Toxic Abomination.Power = 3
+Bot1.Battlefield.Toxic Abomination.Toughness = 2

@@ -1,0 +1,44 @@
+# Raka Disciple (1/1, {W},{T}: prevent the next 1 damage that would be dealt to any target this turn). On turn 4 Bot2's Memnite (1/1) attacks
+# and Raka blocks it. Raka pays {W} (Plains) and prevents the 1 damage that would kill it: Raka survives, and the Memnite dies.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Raka Disciple
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raka Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Raka Disciple > Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Raka Disciple.Activate(Bot1.Battlefield.Raka Disciple)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raka Disciple.Power = 1
+Bot2.Graveyard = Memnite

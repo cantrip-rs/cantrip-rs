@@ -1,0 +1,49 @@
+# Omen of the Dead, "{2}{B}, Sacrifice this enchantment: Scry 2." Bot1 has Mox Jet and two Forests on turn 3 ({B} from Jet, {2} from the Forests).
+# Bot1 draws Swamp on turn 3, then scries 2 over Island and Mountain: Mountain stays on top, Island goes to the bottom. Omen goes to the graveyard, and the
+# turn-5 draw is that Mountain (placed on top by the scry), the only Mountain Bot1 can have, so playing it on turn 5 proves the order.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Omen of the Dead
+Forest
+Forest
+Forest
+Forest
+Swamp
+Island
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Omen of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Omen of the Dead.Activate(Ability: {2}{B})
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Island)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Omen of the Dead
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Bot1.Graveyard = Omen of the Dead
+Bot1.Library.Count = 21

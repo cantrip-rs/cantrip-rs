@@ -1,0 +1,85 @@
+# Trueheart Duelist (Embalm {2}{W}: exile it from the graveyard for a token copy, a white Zombie Human Warrior 2/2; sorcery speed).
+# T4: Bot2 attacks with two Grizzly Bears; Trueheart blocks both and dies. On Bot2's turn 4 (main phase 2) Bot1 has exactly
+# three untapped mana including white (Plains, Mox Pearl, Island), enough for {2}{W}, so the embalm is refused for timing alone
+# (sorcery speed). T5: Plains and two Islands pay {2}{W}; the embalm succeeds, the token is a white Zombie Human Warrior 2/2
+# and the card is in exile.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Trueheart Duelist
+Island
+Island
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Trueheart Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears#1; Grizzly Bears#2 > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Trueheart Duelist > Grizzly Bears#1; Trueheart Duelist > Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+! Bot1.Graveyard.Trueheart Duelist.Activate(Ability: Embalm)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Trueheart Duelist.Activate(Ability: Embalm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trueheart Duelist.Power = 2
+Bot1.Battlefield.Trueheart Duelist.Toughness = 2
+Bot1.Battlefield.Trueheart Duelist.Colors = White
+Bot1.Battlefield.Trueheart Duelist.Subtypes = Human; Warrior; Zombie
+Exile = Trueheart Duelist

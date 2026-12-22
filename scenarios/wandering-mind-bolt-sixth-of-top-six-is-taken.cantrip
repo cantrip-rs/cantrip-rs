@@ -1,0 +1,55 @@
+# Wandering Mind: "When this creature enters, look at the top six cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand."
+# Bolt is the sixth card of the top six (library position 7 before the turn-3 draw: Island drawn, then Island x5, then Bolt). Those are the only six cards looked at, so the sixth card is in range and the engine takes it: hand goes from 4 to 5.
+# Pairs with the seventh-card scenario, where the Bolt is just outside the look.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Wandering Mind
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wandering Mind.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Battlefield.Wandering Mind.Power = 2
+Bot1.Battlefield.Wandering Mind.Toughness = 1
+Bot1.Hand.Count = 5

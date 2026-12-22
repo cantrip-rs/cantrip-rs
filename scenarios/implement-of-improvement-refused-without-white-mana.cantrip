@@ -1,0 +1,39 @@
+# Implement of Improvement: "{W}, Sacrifice this artifact: You gain 2 life." Turn 1: Island is played, Mox Pearl's W pays {1} for the Implement.
+# With only Island (blue) untapped and no land left in hand, the {W} sacrifice is refused for missing white: Mana: short (wrong colour).
+# Then a second refusal with nothing untapped (after Island is tapped) is refused for the same reason.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Implement of Improvement
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Implement of Improvement.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Implement of Improvement.Activate(Mana: short)
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Implement of Improvement.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Implement of Improvement.Tapped = false

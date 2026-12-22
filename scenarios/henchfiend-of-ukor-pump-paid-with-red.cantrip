@@ -1,0 +1,44 @@
+# Henchfiend of Ukor (3/2, haste): cast on turn 1 for {3}{R}. Its {B/R} ability is paid with RED this time: Black Lotus's red
+# makes it 4/2 for the attack (the same {B/R} as the black pump in the other scenario). Bot2 takes 4 (20 to 16).
+# Expect Bot1.Graveyard = Black Lotus; Black Lotus: both Black Lotuses (spent for mana) are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Henchfiend of Ukor
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Henchfiend of Ukor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Henchfiend of Ukor.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Henchfiend of Ukor.Power = 4
+? Bot1.Battlefield.Henchfiend of Ukor.Toughness = 2
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Henchfiend of Ukor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Henchfiend of Ukor.Tapped = true
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = Black Lotus; Black Lotus

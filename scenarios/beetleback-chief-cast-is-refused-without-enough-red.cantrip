@@ -1,0 +1,28 @@
+# Beetleback Chief ({2}{R}{R}) is refused with enough mana but too little red: 4 untapped sources (Mox Ruby, Mox Pearl, Mox
+# Sapphire, Mox Jet) and one too few red among them.
+
+[Bot1 Deck]
+Beetleback Chief
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Beetleback Chief.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

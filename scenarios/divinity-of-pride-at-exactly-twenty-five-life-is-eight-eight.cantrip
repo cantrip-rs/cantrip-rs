@@ -1,0 +1,64 @@
+# Divinity of Pride at exactly 25 life: lifelink alone only reaches 20, 24, 28 (its power is 4). So Bot2 Bolts Bot1 on turn 4 (24 to 21), and the
+# turn-5 attack gains 4 (21 to 25). At 25 or more life the +4/+4 applies: Power 8, Toughness 8. Bot2 goes 20 to 16 (turn 3) to 12 (turn 5).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Divinity of Pride
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Divinity of Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Divinity of Pride > Bot2)
+! Bot2.Block(Grizzly Bears > Divinity of Pride)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Divinity of Pride > Bot2)
+! Bot2.Block(Grizzly Bears > Divinity of Pride)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 12
+Bot1.Battlefield.Divinity of Pride.Power = 8
+Bot1.Battlefield.Divinity of Pride.Toughness = 8

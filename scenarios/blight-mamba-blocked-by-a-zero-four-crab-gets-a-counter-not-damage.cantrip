@@ -1,0 +1,54 @@
+# Blight Mamba (1/1 infect) is cast on turn 1 with Black Lotus (3 green). Bot2's Shorecomber Crab (0/4) blocks it on turn 3. Infect
+# damage to a creature is a -1/-1 counter: the Crab becomes 0/3 with one counter, and no damage is marked on it.
+
+[Bot1 Deck]
+Black Lotus
+Blight Mamba
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Shorecomber Crab
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Blight Mamba.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shorecomber Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blight Mamba > Bot2)
+Bot2.Block(Shorecomber Crab > Blight Mamba)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shorecomber Crab.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Shorecomber Crab.Toughness = 3
+Bot2.Battlefield.Shorecomber Crab.Damage = 0
+Bot2.Life = 20
+Bot1.Battlefield.Blight Mamba.Tapped = true

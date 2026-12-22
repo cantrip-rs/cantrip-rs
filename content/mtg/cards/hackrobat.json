@@ -1,0 +1,8 @@
+{
+  "name": "Hackrobat",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Spectacle {B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\n{B}: This creature gains deathtouch until end of turn.\n{R}: This creature gets +2/-2 until end of turn."
+}

@@ -1,0 +1,68 @@
+# Henchfiend of Ukor: "Echo {1}{B}" and "{B/R}: +1/+0". Cast on turn 1 for {3}{R} (Mox Ruby, Mox Pearl, Mox Emerald, Mox Sapphire); Mox Jet stays untapped.
+# Turn 3 upkeep, echo asked: refused with no mana, then refused with two mana and no black (Mox Ruby's red, Mox Pearl's white: the {1} is covered, the {B} is not),
+# then paid with Mox Jet's black and Mox Sapphire's blue. Henchfiend of Ukor stays. Turn 3 main: only Mox Emerald (green) and a played Island (blue) are untapped,
+# so the {B/R} pump is refused (Mana: short): neither colour of the hybrid is there, and two mana are, so a pump costing {1} would be paid.
+
+[Bot1 Deck]
+Henchfiend of Ukor
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Henchfiend of Ukor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost(Spend: B, U)
+? Bot1.Battlefield.Henchfiend of Ukor.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Henchfiend of Ukor.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Henchfiend of Ukor.Power = 3
+Bot1.Battlefield.Henchfiend of Ukor.Toughness = 2

@@ -1,0 +1,11 @@
+{
+  "name": "Troll Ascetic",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Troll Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\n{1}{G}: Regenerate this creature.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

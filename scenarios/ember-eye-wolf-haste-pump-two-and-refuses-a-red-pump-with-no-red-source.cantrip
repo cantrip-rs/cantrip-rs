@@ -1,0 +1,53 @@
+# Ember-Eye Wolf {1}{R}, 1/2 haste: "{1}{R}: This creature gets +2/+0 until end of turn." Haste: the Wolf attacks on turn 1 (20 -> 19). Its turn-1
+# red pump is refused because only Mox Pearl and Mox Sapphire (white and blue) are left untapped. On turn 3 Mountain and Mox Jet pump it to 3/2
+# and it hits for 3 (19 -> 16).
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ember-Eye Wolf
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ember-Eye Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ember-Eye Wolf.Activate(Ability: {1}{R}; Mana: short)
+Bot1.Attack(Ember-Eye Wolf > Bot2)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ember-Eye Wolf.Activate(Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ember-Eye Wolf.Power = 3
+? Bot1.Battlefield.Ember-Eye Wolf.Toughness = 2
+Bot1.Attack(Ember-Eye Wolf > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Ember-Eye Wolf.Power = 3

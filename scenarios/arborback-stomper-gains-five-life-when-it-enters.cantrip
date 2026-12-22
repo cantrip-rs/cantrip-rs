@@ -1,0 +1,45 @@
+# Arborback Stomper ({3}{G}{G}, 5/4 trample; "When this creature enters, you gain 5 life"): cast on turn 7 with exactly five mana:
+# Black Lotus (3, green) and two Forests. Its enters trigger gains Bot1 5 life (20 to 25).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Arborback Stomper
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arborback Stomper.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot1.Battlefield.Arborback Stomper.Power = 5

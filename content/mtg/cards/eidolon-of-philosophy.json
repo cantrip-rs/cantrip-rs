@@ -1,0 +1,8 @@
+{
+  "name": "Eidolon of Philosophy",
+  "manaCost": "{U}",
+  "type": "Enchantment Creature — Spirit",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{6}{U}, Sacrifice this creature: Draw three cards."
+}

@@ -1,0 +1,53 @@
+# Dirtwater Wraith {3}{B}, 1/3: "Swampwalk" does nothing while Bot2 has no Swamp, so Memnite (1/1) can block. Memnite dies to 1 damage and the Wraith
+# takes 1 (1/3 with 1 damage). Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Dirtwater Wraith
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dirtwater Wraith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dirtwater Wraith > Bot2)
+Bot2.Block(Memnite > Dirtwater Wraith)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T3 Bot1.End]
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Dirtwater Wraith.Toughness = 3

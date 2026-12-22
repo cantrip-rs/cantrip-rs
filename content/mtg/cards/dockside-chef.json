@@ -1,0 +1,8 @@
+{
+  "name": "Dockside Chef",
+  "manaCost": "{B}",
+  "type": "Enchantment Creature — Human Citizen",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}{B}, Sacrifice an artifact or creature: Draw a card."
+}

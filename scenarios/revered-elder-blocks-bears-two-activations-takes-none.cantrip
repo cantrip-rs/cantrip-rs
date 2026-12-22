@@ -1,0 +1,65 @@
+# Revered Elder (1/2) blocks Grizzly Bears (2/2) on turn 4. Two activations, each paid with one {1} (Mox Emerald, then Mox Jet), each
+# with its own pass pair before damage: each prevents one of the Bears' 2 damage, so the Elder has Damage 0 and the Bears take 1 from the
+# Elder's power (Bears Damage 1, survive). Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Emerald
+Revered Elder
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Revered Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Revered Elder > Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Revered Elder.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Revered Elder.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Revered Elder.Damage = 0
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Revered Elder.Power = 1
+Bot1.Battlefield.Revered Elder.Toughness = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

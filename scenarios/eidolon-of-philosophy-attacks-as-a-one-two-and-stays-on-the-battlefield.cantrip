@@ -1,0 +1,36 @@
+# Eidolon of Philosophy {U}, 1/2: attacks as a 1/2 on turn 3 with nothing to block it (Bot2 has no creature), so Bot2 goes 20 -> 19. Bot1 does not
+# activate the {6}{U} ability, so Eidolon stays on the battlefield with toughness 2.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Eidolon of Philosophy
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Eidolon of Philosophy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Eidolon of Philosophy > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T3 Bot1.End]
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Eidolon of Philosophy.Toughness = 2
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Eidolon of Philosophy.Toughness = 2

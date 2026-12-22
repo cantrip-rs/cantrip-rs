@@ -1,0 +1,8 @@
+{
+  "name": "Smokespew Invoker",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Mutant",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{7}{B}: Target creature gets -3/-3 until end of turn."
+}

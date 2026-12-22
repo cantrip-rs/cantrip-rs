@@ -1,0 +1,38 @@
+# Rathi Trapper: "{B}, {T}: Tap target creature" cannot target a player. With a Swamp tapped, aiming the ability at Bot2 is refused;
+# aiming it at Bot2's Ornithopter is then accepted and taps it and the Trapper.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rathi Trapper
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rathi Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Rathi Trapper.Activate(Bot2)
+Bot1.Battlefield.Rathi Trapper.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Rathi Trapper.Tapped = true

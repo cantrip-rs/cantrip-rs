@@ -1,0 +1,38 @@
+# Esper Battlemage: "{W}, {T}: Prevent the next 2 damage that would be dealt to you this turn." (CR 602.2). Bot1 has no white source (Mox Jet, Mox Sapphire, Mox Ruby only; the Battlemage is cast with those). On turn 3 the {W} ability is refused (Cost: short) with only black mana untapped, and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Esper Battlemage
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Esper Battlemage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Esper Battlemage.Activate(Ability: #1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Esper Battlemage.Tapped = false
+Bot1.Life = 20

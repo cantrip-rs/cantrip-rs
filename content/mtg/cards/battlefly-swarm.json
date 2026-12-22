@@ -1,0 +1,11 @@
+{
+  "name": "Battlefly Swarm",
+  "manaCost": "{B}",
+  "type": "Creature — Phyrexian Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{B}: This creature gains deathtouch until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

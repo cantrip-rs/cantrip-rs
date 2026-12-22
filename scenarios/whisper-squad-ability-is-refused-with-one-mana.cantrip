@@ -1,0 +1,40 @@
+# Whisper Squad's {1}{B} ability: with only Mox Jet (one mana) on turn 3 it is refused (Mana: short). Once a Swamp is played the ability is paid
+# and a second Whisper Squad enters tapped (Tapped = true, the same turn).
+
+[Bot1 Deck]
+Mox Jet
+Whisper Squad
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x13
+Whisper Squad
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whisper Squad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Whisper Squad.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Whisper Squad.Activate
+Bot1.Search(Whisper Squad)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Whisper Squad#2.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Whisper Squad#2.Tapped = true

@@ -1,0 +1,39 @@
+# Jenara, Asura of War ({1}{W} ability): cast on turn 1 with Mox Pearl, Mox Sapphire, Mox Emerald; its ability then. The sources tapped for the
+# ability (Plains) make 1 mana, one fewer than the cost, so the activation is refused (Mana: short); after Mox Jet is added and tapped it is activated
+# (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Plains
+Mox Jet
+Jenara, Asura of War
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jenara, Asura of War.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Jenara, Asura of War.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jenara, Asura of War.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Jenara, Asura of War.Power = 4
+Bot1.Battlefield.Jenara, Asura of War.Toughness = 4

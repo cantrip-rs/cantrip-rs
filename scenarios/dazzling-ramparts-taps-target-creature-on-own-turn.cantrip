@@ -1,0 +1,57 @@
+# Dazzling Ramparts ({4}{W} 0/7 Defender, {1}{W},{T}: tap target creature). T1 Plains, Mox Sapphire and Black Lotus (BBB) pay the Ramparts.
+# T3 Plains (W) and Mox Sapphire (U) pay {1}{W}; Bot2's Grizzly Bears (cast T2) becomes tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Plains
+Dazzling Ramparts
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dazzling Ramparts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Dazzling Ramparts.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Dazzling Ramparts.Tapped = true

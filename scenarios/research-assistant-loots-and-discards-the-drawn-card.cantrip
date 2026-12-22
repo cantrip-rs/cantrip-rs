@@ -1,0 +1,50 @@
+# Research Assistant (1/3): "{3}{U}, {T}: Draw a card, then discard a card." Cast on turn 1 for {1}{U} (Mox Sapphire's blue and Mox
+# Pearl's white). Turn 1, Black Lotus is on the battlefield untapped: the loot is refused while the creature is summoning sick
+# (Cost: short, with mana present). Turn 3: Bot1 draws Lightning Bolt in the draw step; the loot draws a Mountain, and Bot1 discards that
+# drawn Mountain (the draw comes before the discard). Black Lotus pays the blue, Forest the generic. Lightning Bolt and two Moxen stay.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Research Assistant
+Mox Jet
+Mox Emerald
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Research Assistant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Research Assistant.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Research Assistant.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+
+[Expect]
+Bot1.Battlefield.Research Assistant.Tapped = true
+Bot1.Battlefield.Research Assistant.Power = 1
+Bot1.Battlefield.Research Assistant.Toughness = 3
+Bot1.Graveyard.Count = 2
+Bot1.Hand = Mox Jet; Mox Emerald; Lightning Bolt

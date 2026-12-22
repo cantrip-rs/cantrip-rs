@@ -1,0 +1,51 @@
+# Bazaar Trademage: its flying refuses Bot2's Elvish Mystic block on turn 3, so the 3 damage goes through (20 to 17). Bot2 keeps the Mystic.
+# ETB on turn 1: draw two Islands, discard Plains, Plains and Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bazaar Trademage
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bazaar Trademage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Plains; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Bazaar Trademage > Bot2)
+! Bot2.Block(Elvish Mystic > Bazaar Trademage)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Elvish Mystic.Tapped = false

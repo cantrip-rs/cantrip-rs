@@ -1,0 +1,60 @@
+# Almighty Brushwagg (G, 1/1 Trample): T3 Black Lotus (GGG) + Forest pay {3}{G}: the pump makes it 4/4. Bot2's Memnite (1/1) chump-blocks it.
+# Trample: 1 damage is lethal to Memnite, so 3 goes through (Bot2 20 to 17) and Memnite dies.
+
+[Bot1 Deck]
+Forest
+Almighty Brushwagg
+Black Lotus
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Almighty Brushwagg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Almighty Brushwagg.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Almighty Brushwagg.Power = 4
+? Bot1.Battlefield.Almighty Brushwagg.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Almighty Brushwagg > Bot2)
+Bot2.Block(Memnite > Almighty Brushwagg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Almighty Brushwagg.Keywords = Trample

@@ -1,0 +1,11 @@
+{
+  "name": "Vigilant Drake",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{U}: Untap this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

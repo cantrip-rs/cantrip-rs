@@ -1,0 +1,63 @@
+# Wind Dancer ({1}{U}, 1/1, {T}: target creature gains flying) is summoning sick on turn 1, so its ability is refused
+# with Memnite on the battlefield. On turn 3 the Memnite flies over Bot2's ground Memnite (block refused, Bot2 20 -> 19). On turn 5
+# the flying has worn off, and Bot2's Memnite may block the same Memnite: both 1/1s die.
+
+[Bot1 Deck]
+Black Lotus
+Wind Dancer
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wind Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Wind Dancer.Activate(Bot1.Battlefield.Memnite; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wind Dancer.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Graveyard = Memnite

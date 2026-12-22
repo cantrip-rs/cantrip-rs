@@ -1,0 +1,68 @@
+# Chief of the Foundry (2/3, {3}) gives other artifact creatures you control +1/+1: Kiln Walker (0/3) is 1/4 with it and 4/4 when it attacks (+3/+0).
+# Chief itself stays 2/3. Chief attacks alone on turn 3 (Bot2 20 to 18); on turn 5 Chief (2) and Kiln Walker (4) attack (Bot2 18 to 12); the scenario ends in turn 5 combat, where the attack pump (until end of turn) still applies, so Walker is 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Chief of the Foundry
+Kiln Walker
+Mox Pearl
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chief of the Foundry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kiln Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiln Walker.Power = 1
+? Bot1.Battlefield.Kiln Walker.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chief of the Foundry > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Chief of the Foundry > Bot2)
+Bot1.Attack(Kiln Walker > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kiln Walker.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Kiln Walker.Power = 4
+Bot1.Battlefield.Kiln Walker.Toughness = 4

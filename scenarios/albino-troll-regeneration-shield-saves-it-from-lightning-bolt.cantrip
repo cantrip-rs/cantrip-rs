@@ -1,0 +1,65 @@
+# Albino Troll's regeneration ({1}{G}): the Troll is cast on turn 3 and echo is paid at turn 5 upkeep from the two Forests. On turn 8 Bot2's
+# Lightning Bolt (3 damage) is answered by regeneration paid with a Forest and an Island (both untapped since turn 7), so the Troll survives.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Albino Troll
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Albino Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost(Spend: G, G)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Albino Troll)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Albino Troll.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Albino Troll.Power = 3
+Bot1.Battlefield.Albino Troll.Tapped = true

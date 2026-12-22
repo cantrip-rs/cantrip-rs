@@ -1,0 +1,63 @@
+# Jadecraft Artisan {3}{G}, 3/3: its enters trigger targets its own creature (+2/+2). It is 5/5 on turn 3 and 3/3 on turn 4.
+# Bot2's Ornithopters are untouched.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Jadecraft Artisan
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jadecraft Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Jadecraft Artisan)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jadecraft Artisan.Power = 5
+? Bot1.Battlefield.Jadecraft Artisan.Toughness = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Jadecraft Artisan.Power = 3
+Bot1.Battlefield.Jadecraft Artisan.Toughness = 3
+Bot2.Battlefield.Ornithopter#1.Power = 0
+Bot2.Battlefield.Ornithopter#1.Toughness = 2

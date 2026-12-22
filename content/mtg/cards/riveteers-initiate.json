@@ -1,0 +1,8 @@
+{
+  "name": "Riveteers Initiate",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Lizard Citizen",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{B/G}: This creature gains deathtouch until end of turn."
+}

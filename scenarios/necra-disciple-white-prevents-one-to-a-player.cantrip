@@ -1,0 +1,47 @@
+# Necra Disciple: "{W}, {T}: Prevent the next 1 damage that would be dealt to any target this turn." Turn 4 Bot2's Memnite attacks Bot1 and
+# Bot1 targets itself with the Disciple, paying {W} from Plains: the 1 damage is prevented and Bot1 stays at 20. The Disciple is tapped,
+# so a second activation in the same turn is refused (its cost cannot be paid again, the Disciple is already tapped).
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Necra Disciple
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necra Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Necra Disciple.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Necra Disciple.Tapped = true
+! Bot1.Battlefield.Necra Disciple.Activate(Bot1; Cost: short)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Necra Disciple.Tapped = true
+Prevented = 1 Memnite > Bot1 by Necra Disciple

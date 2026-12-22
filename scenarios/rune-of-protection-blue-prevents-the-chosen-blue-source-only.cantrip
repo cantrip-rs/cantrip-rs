@@ -1,0 +1,47 @@
+# Rune of Protection: Blue ({1}{W}; {W}: the next time a blue source of your choice would deal damage to you this turn, prevent that damage; CR 615.1, 609.7a).
+# Turn 4 beginning of combat: Bot1 chooses Fugitive Wizard (blue, 1/1). Raging Goblin (red) cannot be chosen. Both attack: the chosen Wizard's damage is prevented and Raging Goblin deals 1: Bot1 20 -> 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Blue
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Fugitive Wizard
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Blue.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Blue.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Raging Goblin)
+Bot1.Choose(Fugitive Wizard)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fugitive Wizard; Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

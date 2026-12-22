@@ -1,0 +1,48 @@
+# Storm Caller: "When this creature enters, it deals 2 damage to each opponent." (CR 603.2, 608.2b). Bot2 answers the trigger by shocking Storm Caller; Storm Caller dies, but the trigger still resolves from its own text and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Storm Caller
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Storm Caller.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Storm Caller)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Storm Caller = (absent)

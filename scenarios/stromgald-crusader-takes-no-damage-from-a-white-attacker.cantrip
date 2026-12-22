@@ -1,0 +1,60 @@
+# Protection from white: Stromgald Crusader does not attack on turn 3, so it is untapped on turn 4 when the white Votary attacks.
+# It blocks; the Votary's 1 damage to the Crusader is prevented, the Crusader's 2 damage kills the Votary (no green to regenerate).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Stromgald Crusader
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Votary of the Conclave
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stromgald Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Votary of the Conclave.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Votary of the Conclave > Bot1)
+Bot1.Block(Stromgald Crusader > Votary of the Conclave)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Votary of the Conclave
+Bot2.Life = 20
+Bot1.Life = 20

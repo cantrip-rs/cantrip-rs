@@ -1,0 +1,45 @@
+# Whisper Squad ({B}, 1/1): its {1}{B} ability searches the library for a second Whisper Squad and puts it onto the battlefield tapped. Turn 3
+# uses Mox Jet and a Swamp. The fetched copy is still tapped on turn 4 and untaps in Bot1's untap step on turn 5.
+
+[Bot1 Deck]
+Mox Jet
+Whisper Squad
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x13
+Whisper Squad
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whisper Squad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Whisper Squad.Activate
+Bot1.Search(Whisper Squad)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Whisper Squad#2.Tapped = true
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Whisper Squad#2.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Whisper Squad#2.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Whisper Squad#2.Tapped = false

@@ -1,0 +1,68 @@
+# Blood Vassal: sacrificed while it is blocking. Turn 1: Bot1 casts Blood Vassal with three moxen. Turn 2: Bot2 casts Grizzly Bears
+# (Black Lotus, green). Turn 4: Bears attacks Bot1 and the Vassal blocks it; then the Vassal is sacrificed for {B}{B} during
+# the declare-blockers step. Bears was blocked, so it deals no damage: Bot1 stays at 20. The {B}{B} is in the pool (checked mid-run).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Blood Vassal
+Island
+Plains x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blood Vassal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Blood Vassal > Grizzly Bears)
+Bot1.Battlefield.Blood Vassal.Activate(Ability: Add {B}{B})
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Battlefield.Grizzly Bears.Tapped = true

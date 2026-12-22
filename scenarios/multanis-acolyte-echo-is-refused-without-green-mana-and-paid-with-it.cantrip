@@ -1,0 +1,36 @@
+# Multani's Acolyte: echo {G}{G} (CR 702.30a). Cast on turn 1 with Mox Emerald and Forest; Mox Pearl and Mox Sapphire are on the battlefield too. At the turn 3 upkeep Bot1 taps Mox Pearl and Mox Sapphire (two mana, none of it green): the payment is refused; after Mox Emerald and Forest are tapped too it is paid and the Acolyte stays.
+[Bot1 Deck]
+Mox Emerald
+Forest
+Mox Pearl
+Mox Sapphire
+Multani's Acolyte
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Multani's Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Multani's Acolyte.Power = 2

@@ -1,0 +1,39 @@
+# Tibalt's Rager (1/2, {1}{R}: +2/+0; when it dies it deals 1 damage to any target). Bot2's Shock (2 damage) kills it; the death
+# trigger goes on the stack and Bot1 chooses Bot2 as its target, so Bot2 takes 1 and goes from 20 to 19 (CR 603.3d, 120.3a).
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Tibalt's Rager
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tibalt's Rager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Tibalt's Rager)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Tibalt's Rager
+Bot2.Graveyard = Shock

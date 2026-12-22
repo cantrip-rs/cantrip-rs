@@ -1,0 +1,11 @@
+{
+  "name": "Shadowstorm Vizier",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cycle or discard a card, this creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

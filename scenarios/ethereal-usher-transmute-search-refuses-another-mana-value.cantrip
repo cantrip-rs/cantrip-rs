@@ -1,0 +1,39 @@
+# Ethereal Usher's transmute {1}{U}{U} (on turn 3, Bot1's main phase) discards the Usher and searches for mana value 6. The search for an
+# Island (mana value 0) is refused, and the search for the second Ethereal Usher (mana value 6) succeeds: the Usher is in the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Ethereal Usher
+Island
+Island
+Island x13
+Ethereal Usher
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ethereal Usher.Activate(Ability: Transmute)
+! Bot1.Search(Island)
+Bot1.Search(Ethereal Usher)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ethereal Usher

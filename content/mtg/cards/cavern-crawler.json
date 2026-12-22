@@ -1,0 +1,11 @@
+{
+  "name": "Cavern Crawler",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Insect",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)\n{R}: This creature gets +1/-1 until end of turn.",
+  "keywords": [
+    "Mountainwalk"
+  ]
+}

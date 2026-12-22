@@ -1,0 +1,26 @@
+# Monstrous Carabid's cycling {B/R} (CR 702.29a): cycled from hand on turn 1 with Mox Jet's black. The Carabid is discarded to the graveyard
+# and Bot1 draws the top card of its library (a Mountain). It never reaches the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Monstrous Carabid
+Plains x5
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Monstrous Carabid.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Monstrous Carabid
+Bot1.Battlefield.Monstrous Carabid = (absent)
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Mountain
+Bot1.Battlefield.Mox Jet.Tapped = true

@@ -1,0 +1,23 @@
+# Asphodel Wanderer ({B}) is refused one mana short: 0 untapped sources (nothing) cover everything but one coloured mana, so
+# the cast is unpayable.
+
+[Bot1 Deck]
+Asphodel Wanderer
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Asphodel Wanderer.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

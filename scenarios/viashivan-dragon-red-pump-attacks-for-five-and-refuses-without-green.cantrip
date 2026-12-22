@@ -1,0 +1,68 @@
+# Viashivan Dragon: {R}: +1/+0 and {G}: +0/+1 (until end of turn). T3: Forest and Mox Emerald are tapped for mana in the main phase, which
+# empties before the attack. In the declare-attackers step only a Mountain is untapped (R), so the {G} +0/+1 is refused (Mana: short). Then
+# Mountain pays {R} for +1/+0: the Dragon is 5/4 and deals 5 (Bot2 20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Forest
+Viashivan Dragon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viashivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Viashivan Dragon > Bot2)
+! Bot1.Battlefield.Viashivan Dragon.Activate(Ability: +0/+1; Mana: short)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Viashivan Dragon.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashivan Dragon.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 15

@@ -1,0 +1,26 @@
+# Flesh-Eater Imp ({3}{B}): the sources tapped (Mox Jet, Mox Pearl, Mox Sapphire) make 3 mana, one fewer than the cost, so the cast is refused (Mana:
+# short); after Mox Ruby is added and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Flesh-Eater Imp
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Flesh-Eater Imp.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flesh-Eater Imp.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Flesh-Eater Imp = (absent)

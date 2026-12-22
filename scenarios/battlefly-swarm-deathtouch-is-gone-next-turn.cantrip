@@ -1,0 +1,53 @@
+# Battlefly Swarm: "{B}: Battlefly Swarm gains deathtouch until end of turn." (CR 702.2, 611.2). On turn 3 Bot1 pays {B} with Mox Jet, so the flying blocker Ornithopter dies to deathtouch. On turn 5 Bot1 does not pay: the deathtouch of turn 3 has ended, and the second Ornithopter (0/2) survives the 1 damage it blocks.
+
+[Bot1 Deck]
+Mox Jet
+Battlefly Swarm
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Battlefly Swarm.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battlefly Swarm > Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Battlefly Swarm.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Blockers]
+Bot2.Block(Ornithopter > Battlefly Swarm)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Battlefly Swarm > Bot2)
+[T5 Bot1.Blockers]
+Bot2.Block(Ornithopter > Battlefly Swarm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Ornithopter.Toughness = 2

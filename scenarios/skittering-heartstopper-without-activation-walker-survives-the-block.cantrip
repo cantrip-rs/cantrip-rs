@@ -1,0 +1,34 @@
+# Skittering Heartstopper without paying {B}: on turn 3 Bot1 does not activate its deathtouch ability, so the 1-power blocked Heartstopper
+# deals 1 damage to the 0/3 Phyrexian Walker and the Walker survives. The Heartstopper gains no keyword and is not destroyed by the block.
+
+[Bot1 Deck]
+Mox Jet
+Skittering Heartstopper
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skittering Heartstopper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skittering Heartstopper > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Skittering Heartstopper)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skittering Heartstopper.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Skittering Heartstopper.Toughness = 2
+Bot2.Life = 20

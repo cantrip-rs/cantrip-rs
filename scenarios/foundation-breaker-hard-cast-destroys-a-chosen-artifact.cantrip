@@ -1,0 +1,48 @@
+# Foundation Breaker (2/2, cost {3}{G}): hard-cast on turn 1 with Forest + Mox Jet + Mox Ruby + Mox Pearl. Its enters trigger is "may destroy
+# target artifact or enchantment"; Bot1 accepts and targets Mox Emerald (untapped, on the battlefield). Mox Emerald goes to the graveyard;
+# Foundation Breaker stays on the battlefield as a 2/2 (the evoke sacrifice does not apply).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Foundation Breaker
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Foundation Breaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Foundation Breaker.Power = 2
+? Bot1.Battlefield.Foundation Breaker.Toughness = 2
+? Bot1.Graveyard = Mox Emerald
+
+[Expect]
+Bot1.Battlefield.Foundation Breaker.Power = 2
+Bot1.Battlefield.Foundation Breaker.Toughness = 2
+Bot1.Graveyard = Mox Emerald

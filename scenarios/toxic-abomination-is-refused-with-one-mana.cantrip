@@ -1,0 +1,32 @@
+# Toxic Abomination ({1}{B}) is refused with a single Swamp. Once Mox Jet adds a second mana it is cast and its enters
+# trigger makes Bot1 lose 2 life (20 to 18). Bot2 is not affected.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Toxic Abomination
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Toxic Abomination.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Toxic Abomination.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Toxic Abomination.Power = 3

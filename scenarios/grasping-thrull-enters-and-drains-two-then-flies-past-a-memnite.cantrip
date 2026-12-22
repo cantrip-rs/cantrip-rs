@@ -1,0 +1,52 @@
+# Grasping Thrull ({3}{W}{B}, 3/3 flying): cast on turn 1 with Black Lotus (3 black), Mox Pearl (W), Mox Jet (B). Its ETB
+# deals 2 to Bot2 (20 -> 18) and gains Bot1 2 (20 -> 22). On turn 3 Bot2's Memnite cannot block the flier, so 3 gets through (18 -> 15).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Grasping Thrull
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grasping Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grasping Thrull > Bot2)
+! Bot2.Block(Memnite > Grasping Thrull)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 22

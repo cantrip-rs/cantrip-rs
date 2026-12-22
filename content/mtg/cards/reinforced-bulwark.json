@@ -1,0 +1,11 @@
+{
+  "name": "Reinforced Bulwark",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\n{T}: Prevent the next 1 damage that would be dealt to you this turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

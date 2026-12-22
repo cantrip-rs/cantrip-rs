@@ -1,0 +1,8 @@
+{
+  "name": "Blister Beetle",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target creature gets -1/-1 until end of turn."
+}

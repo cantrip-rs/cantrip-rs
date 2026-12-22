@@ -1,0 +1,65 @@
+# Reinforced Bulwark: "{T}: Prevent the next 1 damage that would be dealt to you this turn." On turn 4 (Bot2's turn) Bot1 taps the Bulwark
+# in Bot2's main phase: the shield prevents 1 of the first Lightning Bolt (3 to 2). A second Bolt is not prevented (3). Bot1 goes 20 to 15.
+# The Bulwark is then tapped, so a second activation is refused (Cost: short). Bolts are paid from Bot2's Mountain and Black Lotus (red).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Reinforced Bulwark
+Island
+Plains
+Forest
+Island
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Forest
+Forest
+Forest
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reinforced Bulwark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Reinforced Bulwark.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Reinforced Bulwark.Activate(Cost: short)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot1.Battlefield.Reinforced Bulwark.Tapped = true
+Prevented = 1 Lightning Bolt > Bot1 by Reinforced Bulwark

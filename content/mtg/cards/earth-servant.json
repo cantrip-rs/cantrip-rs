@@ -1,0 +1,8 @@
+{
+  "name": "Earth Servant",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This creature gets +0/+1 for each Mountain you control."
+}

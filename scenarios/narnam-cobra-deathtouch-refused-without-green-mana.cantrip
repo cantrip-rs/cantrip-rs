@@ -1,0 +1,38 @@
+# Narnam Cobra's {G} deathtouch ability is refused on turn 3 when only the Mox Jet (black) and Mox Pearl (white) are untapped: no green
+# source is on the battlefield. Mox Emerald is not in play. The Walker blocks and takes 2 damage, survives (0/3), and the Cobra has no deathtouch.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Narnam Cobra
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Narnam Cobra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Narnam Cobra > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Narnam Cobra)
+! Bot1.Battlefield.Narnam Cobra.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Narnam Cobra.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Narnam Cobra.Power = 2
+Bot2.Life = 20

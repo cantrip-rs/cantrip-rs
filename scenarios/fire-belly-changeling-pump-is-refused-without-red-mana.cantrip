@@ -1,0 +1,33 @@
+# Fire-Belly Changeling: {R}: this creature gets +1/+0 until end of turn (CR 602.2). Mox Ruby and Mox Sapphire pay its {1}{R} on turn 1. Mox Pearl is then tapped and its white mana floats:
+# it cannot pay {R}, so the pump is refused and the Changeling stays 1/1; after a Mountain is played and tapped the pump is paid and it is 2/1.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Fire-Belly Changeling
+Mox Pearl
+Mountain
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fire-Belly Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Fire-Belly Changeling.Activate(Mana: short)
+? Bot1.Battlefield.Fire-Belly Changeling.Power = 1
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire-Belly Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Fire-Belly Changeling.Power = 2
+Bot1.Battlefield.Fire-Belly Changeling.Toughness = 1

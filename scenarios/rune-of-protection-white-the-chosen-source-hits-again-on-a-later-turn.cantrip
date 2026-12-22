@@ -1,0 +1,49 @@
+# Rune of Protection: White: the chosen Savannah Lions (2 power) is prevented on turn 4 (it attacks alone: Bot1 stays 20); its hit on turn 6 gets through for 2: 18 (CR 615.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: White
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Raging Goblin
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: White.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: White.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

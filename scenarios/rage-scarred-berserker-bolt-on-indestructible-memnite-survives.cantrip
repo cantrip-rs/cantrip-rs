@@ -1,0 +1,83 @@
+# Rage-Scarred Berserker (5/4, cost {4}{B}): its enters trigger targets a creature you control, +1/+0 and indestructible until end of turn.
+# Bot1 has Memnite (cast turn 1) and five Moxen. On turn 3 Bot1 casts the Berserker with the Moxen; Bot2 has its own Memnite (turn 2), so
+# Bot2's Memnite is refused as the trigger target and Bot1's Memnite is chosen. Bot2 then casts Lightning Bolt (3) at Bot1's Memnite: it is
+# 2/1 indestructible, so it survives with 3 damage on it. The damage and the indestructible both wear off at the cleanup step.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Rage-Scarred Berserker
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rage-Scarred Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Damage = 3
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Rage-Scarred Berserker.Power = 5
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 20

@@ -1,0 +1,35 @@
+# Agent of Horizons ({2}{U} ability): cast on turn 1 with Black Lotus (3 green); its ability then. The sources tapped for the ability (Mox Pearl, Mox
+# Sapphire) make 2 mana, one fewer than the cost, so the activation is refused (Mana: short); after Mox Jet is added and tapped it is activated (CR
+# 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Agent of Horizons
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Agent of Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Agent of Horizons.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Agent of Horizons.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Agent of Horizons.Power = 3

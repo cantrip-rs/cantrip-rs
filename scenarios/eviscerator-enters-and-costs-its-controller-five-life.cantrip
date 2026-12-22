@@ -1,0 +1,59 @@
+# Eviscerator ({3}{B}{B}, 5/5, protection from white) is cast on turn 1 with five black mana: Black Lotus (BBB), Mox Jet (B) and
+# Swamp (B). Its enters trigger makes its controller lose 5 life (Bot1 to 15). On turn 3 the white Votary cannot block it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Eviscerator
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Votary of the Conclave
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Eviscerator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 15
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Votary of the Conclave.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Eviscerator > Bot2)
+! Bot2.Block(Votary of the Conclave > Eviscerator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 15

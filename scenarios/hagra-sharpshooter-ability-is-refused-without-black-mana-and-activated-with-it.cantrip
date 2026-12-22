@@ -1,0 +1,47 @@
+# Hagra Sharpshooter ({4}{B} ability): cast on turn 1 with Black Lotus (3 black) and activated on turn 3. The sources tapped for the ability (Mox
+# Pearl, Mox Sapphire, Mox Ruby, Mox Emerald, Plains) make 5 mana, the cost's worth, but none of it is black, so the activation is refused (Mana:
+# short); after Mox Jet is added and tapped it is activated (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Plains
+Hagra Sharpshooter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hagra Sharpshooter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Hagra Sharpshooter.Activate(Target: Hagra Sharpshooter; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Hagra Sharpshooter.Activate(Target: Hagra Sharpshooter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Hagra Sharpshooter.Power = 1
+Bot1.Battlefield.Hagra Sharpshooter.Toughness = 1

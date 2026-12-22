@@ -1,0 +1,51 @@
+# Riveteers Initiate ({1}{R} 2/2; {1}{B/G}: gains deathtouch until end of turn). The hybrid {B/G} can also be paid with black. T1 Lotus
+# (red) casts it. T3 Mox Jet (black) pays the hybrid, Ruby pays {1}: the Initiate has Deathtouch (checked on T3, gone on T5).
+
+[Bot1 Deck]
+Black Lotus
+Riveteers Initiate
+Mox Jet
+Mox Ruby
+Mountain
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Riveteers Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Riveteers Initiate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riveteers Initiate.Keywords = Deathtouch
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Riveteers Initiate.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Riveteers Initiate.Power = 2
+Bot1.Battlefield.Riveteers Initiate.Keywords = (absent)
+Bot1.Life = 20

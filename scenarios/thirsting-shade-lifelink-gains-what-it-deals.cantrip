@@ -1,0 +1,45 @@
+# Thirsting Shade ({B}, 1/1 Lifelink): cast turn 1 with Mox Jet. On turn 3 it attacks unpumped: Bot1 gains 1 (21), Bot2 drops to 19.
+# Lifelink shows in its Keywords.
+
+[Bot1 Deck]
+Mox Jet
+Thirsting Shade
+Mox Ruby
+Mox Sapphire
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thirsting Shade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thirsting Shade.Keywords = Lifelink
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Thirsting Shade > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Thirsting Shade.Keywords = Lifelink

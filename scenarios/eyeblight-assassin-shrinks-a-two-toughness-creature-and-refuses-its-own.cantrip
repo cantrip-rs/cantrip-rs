@@ -1,0 +1,60 @@
+# Eyeblight Assassin {2}{B}, 2/2: "When this creature enters, target creature an opponent controls gets -1/-1 until end of turn." Bot2 has Ornithopter
+# (0/2) and Memnite, so the question is asked. Bot1's own Memnite is refused. Ornithopter becomes 0/1 and survives (no death); it is 0/2 again next turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Eyeblight Assassin
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eyeblight Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = -1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 20

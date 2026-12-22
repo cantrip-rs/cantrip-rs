@@ -1,0 +1,53 @@
+# Hackrobat {1}{B}{R}, 2/3: "{R}: This creature gets +2/-2 until end of turn." On turn 3 Mountain's red makes it 4/1 for its attack (20 -> 16). On turn 5
+# the pump has worn off and Hackrobat is 2/3 again.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Hackrobat
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hackrobat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hackrobat.Activate(Ability: {R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hackrobat.Power = 4
+? Bot1.Battlefield.Hackrobat.Toughness = 1
+Bot1.Attack(Hackrobat > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T3 Bot1.End]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hackrobat.Power = 2
+? Bot1.Battlefield.Hackrobat.Toughness = 3
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Hackrobat.Power = 2
+Bot1.Battlefield.Hackrobat.Toughness = 3

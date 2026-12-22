@@ -1,0 +1,32 @@
+# Tectonic Fiend ({4}{R}{R}): the sources tapped (Mox Ruby, Mountain, Mox Pearl, Mox Sapphire, Mox Jet) make 5 mana, one fewer than the cost, so the
+# cast is refused (Mana: short); after Mox Emerald is added and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Tectonic Fiend
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Tectonic Fiend.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tectonic Fiend.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Tectonic Fiend = (absent)

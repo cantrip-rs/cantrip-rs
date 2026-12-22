@@ -1,0 +1,32 @@
+# Shaper Guildmage cast on turn 1 with Mox Sapphire: both its {W}, {T} and {B}, {T} abilities are refused on turn 1 with Cost: short (summoning
+# sickness), while Mox Pearl and Mox Jet are activated and the colours are there. The Guildmage stays untapped and Mox Pearl's mana is unspent.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Shaper Guildmage
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shaper Guildmage.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Shaper Guildmage.Activate(Ability: Target creature gains first strike until end of turn; Bot1.Battlefield.Shaper Guildmage; Cost: short)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Shaper Guildmage.Activate(Ability: Target creature gets +1/+0 until end of turn; Bot1.Battlefield.Shaper Guildmage; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shaper Guildmage.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Shaper Guildmage.Tapped = false
+Bot1.Battlefield.Shaper Guildmage.Power = 1

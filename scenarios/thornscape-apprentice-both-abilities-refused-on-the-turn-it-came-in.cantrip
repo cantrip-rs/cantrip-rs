@@ -1,0 +1,40 @@
+# Thornscape Apprentice cast on turn 1 with Mox Emerald: both its {R}, {T} and {W}, {T} abilities are refused on turn 1 with Cost: short
+# (summoning sickness), while Mox Ruby and Mox Pearl are activated and the colours are there. The Apprentice stays untapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Thornscape Apprentice
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thornscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Thornscape Apprentice.Activate(Ability: Target creature gains first strike until end of turn; Bot1.Battlefield.Thornscape Apprentice; Cost: short)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Thornscape Apprentice.Activate(Ability: Tap target creature.; Bot1.Battlefield.Thornscape Apprentice; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thornscape Apprentice.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Thornscape Apprentice.Tapped = false

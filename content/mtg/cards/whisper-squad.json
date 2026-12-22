@@ -1,0 +1,8 @@
+{
+  "name": "Whisper Squad",
+  "manaCost": "{B}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{B}: Search your library for a card named Whisper Squad, put it onto the battlefield tapped, then shuffle."
+}

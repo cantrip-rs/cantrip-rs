@@ -1,0 +1,8 @@
+{
+  "name": "Flowstone Overseer",
+  "manaCost": "{2}{R}{R}{R}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{R}{R}: Target creature gets +1/-1 until end of turn."
+}

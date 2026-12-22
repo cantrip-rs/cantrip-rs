@@ -1,0 +1,11 @@
+{
+  "name": "Junktroller",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 0,
+  "toughness": 6,
+  "oracleText": "Defender\n{T}: Put target card from a graveyard on the bottom of its owner's library.",
+  "keywords": [
+    "Defender"
+  ]
+}

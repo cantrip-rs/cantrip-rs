@@ -1,0 +1,53 @@
+# Thornscape Apprentice: "{W}, {T}: Tap target creature." Mox Pearl pays {W}. On turn 5 the Apprentice taps Bot2's Elvish Mystic;
+# a second {W} use the same turn is refused because the Apprentice is tapped. The Mystic untaps in Bot2's own untap step on turn 6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Thornscape Apprentice
+Plains x4
+Plains x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thornscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Thornscape Apprentice.Activate(Ability: Tap target creature; Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+? Bot1.Battlefield.Thornscape Apprentice.Tapped = true
+! Bot1.Battlefield.Thornscape Apprentice.Activate(Ability: Tap target creature; Cost: short)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Tapped = false
+Bot1.Battlefield.Thornscape Apprentice.Tapped = true
+Bot1.Life = 20

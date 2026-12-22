@@ -1,0 +1,59 @@
+# Flamekin Spitfire's {3}{R} ping is refused on turn 4 with three mana untapped and no red: Mountain, Mox Pearl and Mox Jet are tapped during
+# Bot2's attack (the mana empties before blockers), so Mox Emerald, Mox Sapphire and Plains (three mana, one short, no red) remain.
+# The Walker's 0 damage is unchanged and the Walker takes no damage.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Plains
+Flamekin Spitfire
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flamekin Spitfire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareBlockers]
+! Bot1.Battlefield.Flamekin Spitfire.Activate(Bot2.Battlefield.Phyrexian Walker; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Life = 20

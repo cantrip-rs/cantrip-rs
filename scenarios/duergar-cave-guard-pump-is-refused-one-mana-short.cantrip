@@ -1,0 +1,35 @@
+# Duergar Cave-Guard ({3}{R}): its ability "{R/W}" is refused one mana short (0 untapped sources). Mox Ruby, Mox Pearl, Mox
+# Sapphire, Mox Jet pay for the Duergar Cave-Guard itself; nothing stay untapped for the ability.
+
+[Bot1 Deck]
+Duergar Cave-Guard
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duergar Cave-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Duergar Cave-Guard.Activate(Ability: gets +1/+0; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

@@ -1,0 +1,45 @@
+# Thirsting Shade ({B}, 1/1 Lifelink): "{2}{B}: This creature gets +1/+1 until end of turn." On turn 1 Bot1 casts Mox Ruby and Mox Sapphire
+# and taps Mox Jet for the Shade's black mana. With Jet tapped, the pump has only two mana from the two untapped Moxen: refused as
+# Mana: short. On turn 3 all three Moxen are tapped for the pump, which is paid and Thirsting Shade is 2/2 until end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Thirsting Shade
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thirsting Shade.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thirsting Shade.Activate(Ability: This creature gets +1/+1 until end of turn; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Thirsting Shade.Activate(Ability: This creature gets +1/+1 until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thirsting Shade.Power = 2
+
+[Expect]
+Bot1.Battlefield.Thirsting Shade.Power = 2

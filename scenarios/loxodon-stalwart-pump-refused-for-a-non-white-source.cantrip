@@ -1,0 +1,63 @@
+# Loxodon Stalwart ({3}{W}{W}, 3/3): "{W}: This creature gets +0/+1 until end of turn." Turn 5: two Plains pay two {W} activations (+0/+2,
+# 3/5). With only the Island left untapped, a third activation is refused (Mana: short) because the Island makes no white. Once the
+# pumps resolve it is 3/5; at the end of turn 5 it goes back to 3/3.
+
+[Bot1 Deck]
+Island
+Plains
+Plains
+Black Lotus
+Loxodon Stalwart
+Grizzly Bears
+Grizzly Bears
+Plains
+Island
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loxodon Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Loxodon Stalwart.Activate
+Bot1.Battlefield.Loxodon Stalwart.Activate
+! Bot1.Battlefield.Loxodon Stalwart.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loxodon Stalwart.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Loxodon Stalwart.Toughness = 3
+Bot1.Battlefield.Loxodon Stalwart.Power = 3
+Bot1.Life = 20

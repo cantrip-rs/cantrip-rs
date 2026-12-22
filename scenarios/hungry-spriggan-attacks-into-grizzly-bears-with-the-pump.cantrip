@@ -1,0 +1,60 @@
+# Hungry Spriggan (1/1, trample) attacks on turn 3; its attack trigger makes it 4/4 trample in combat (+3/+3).
+# The Bears take 2 lethal damage and 2 tramples over to Bot2 (20 to 18). The Bears die; its 2 damage leaves it alive.
+[Bot1 Deck]
+Black Lotus
+Hungry Spriggan
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hungry Spriggan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hungry Spriggan > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Grizzly Bears > Hungry Spriggan)
+? Bot1.Battlefield.Hungry Spriggan.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard = Grizzly Bears

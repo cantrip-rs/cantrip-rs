@@ -1,0 +1,67 @@
+# Loxodon Stalwart ({3}{W}{W}, 3/3): Vigilance, and "{W}: This creature gets +0/+1 until end of turn." Cast on turn 3 with Black Lotus
+# (white) and Island + Plains. On turn 3 the pump is refused with no untapped land (Mana: short). On turn 5 one Plains pays {W} for +0/+1
+# (3/4 until end of turn), and the Stalwart attacks without tapping (vigilance). Bot2 has no blockers, so Bot2 goes 20 to 17. At the end
+# of turn 5 the pump wears off, and it is 3/3 on turn 6.
+
+[Bot1 Deck]
+Island
+Plains
+Plains
+Black Lotus
+Loxodon Stalwart
+Grizzly Bears
+Grizzly Bears
+Plains
+Island
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Loxodon Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Loxodon Stalwart.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Loxodon Stalwart.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loxodon Stalwart.Toughness = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Loxodon Stalwart > Bot2)
+? Bot1.Battlefield.Loxodon Stalwart.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Loxodon Stalwart.Toughness = 3
+Bot1.Battlefield.Loxodon Stalwart.Tapped = false

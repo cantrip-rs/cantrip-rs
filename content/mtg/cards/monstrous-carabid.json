@@ -1,0 +1,8 @@
+{
+  "name": "Monstrous Carabid",
+  "manaCost": "{3}{B}{R}",
+  "type": "Creature — Insect",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This creature attacks each combat if able.\nCycling {B/R} ({B/R}, Discard this card: Draw a card.)"
+}

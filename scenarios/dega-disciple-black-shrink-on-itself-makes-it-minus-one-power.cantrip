@@ -1,0 +1,35 @@
+# Dega Disciple {W}, 1/1: "{B}, {T}: Target creature gets -2/-0 until end of turn." Any creature is a legal target, Dega's own controller's included:
+# on turn 3 Mox Jet's black pays and Dega shrinks itself to -1/1 (it taps).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Dega Disciple
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dega Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dega Disciple.Activate(Ability: {B}, {T}; Bot1.Battlefield.Dega Disciple)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dega Disciple.Power = -1
+? Bot1.Battlefield.Dega Disciple.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Dega Disciple.Power = -1
+Bot1.Battlefield.Dega Disciple.Tapped = true

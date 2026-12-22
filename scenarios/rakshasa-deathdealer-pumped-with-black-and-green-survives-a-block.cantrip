@@ -1,0 +1,64 @@
+# Rakshasa Deathdealer ({B}{G}, 2/2; {B}{G}: +2/+2 until end of turn; {B}{G}: Regenerate) is cast on turn 1 with Mox Jet (B) and
+# Forest (G). On turn 3 it attacks, Memnite blocks, and Swamp and Forest pay {B}{G} for +2/+2: 4/4, it survives and kills Memnite.
+# The pump wears off by turn 5.
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Rakshasa Deathdealer
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rakshasa Deathdealer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rakshasa Deathdealer > Bot2)
+Bot2.Block(Memnite > Rakshasa Deathdealer)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Rakshasa Deathdealer.Activate(Ability: gets +2/+2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rakshasa Deathdealer.Toughness = 4
+? Bot1.Battlefield.Rakshasa Deathdealer.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Rakshasa Deathdealer.Toughness = 2
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Battlefield.Rakshasa Deathdealer.Toughness = 2
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Life = 20
+Bot1.Life = 20

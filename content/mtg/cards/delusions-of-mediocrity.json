@@ -1,0 +1,6 @@
+{
+  "name": "Delusions of Mediocrity",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you gain 10 life.\nWhen this enchantment leaves the battlefield, you lose 10 life."
+}

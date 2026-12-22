@@ -1,0 +1,50 @@
+# Mudbutton Torchrunner (1/1) dies to Shock on turn 2. Its dies trigger deals 3 damage to any target: Bot1 targets Bot2's
+# Ornithopter (0/2), which dies. Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Mudbutton Torchrunner
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Ornithopter
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mudbutton Torchrunner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mudbutton Torchrunner)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mudbutton Torchrunner; Black Lotus
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter; Shock
+Bot2.Life = 20

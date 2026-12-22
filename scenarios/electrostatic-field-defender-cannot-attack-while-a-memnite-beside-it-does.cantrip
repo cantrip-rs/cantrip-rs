@@ -1,0 +1,35 @@
+# Electrostatic Field (0/4, Defender: can't attack, CR 702.3b). Turn 1: Black Lotus's red mana casts it and a Memnite beside it. On turn 3 both are able to attack, neither is summoning sick: the attack with Electrostatic Field is refused and Memnite's attack is allowed (Bot2 20 -> 19), so the refusal is not because nothing can attack.
+
+[Bot1 Deck]
+Black Lotus
+Electrostatic Field
+Memnite
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Electrostatic Field.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Electrostatic Field > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Electrostatic Field.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true

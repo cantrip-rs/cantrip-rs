@@ -1,0 +1,39 @@
+# Electrostatic Field (Defender Wall, 0/4): "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent."
+# Cast on turn 1 for {1}{R} (Black Lotus's red). On turn 3 Bot1 casts Lightning Bolt at Bot2: the Bolt deals 3 and the Field's trigger deals 1
+# more, so Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Electrostatic Field
+Lightning Bolt
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Electrostatic Field.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16

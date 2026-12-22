@@ -1,0 +1,52 @@
+# Devotee of Strength (3/2, {2}{G}; {4}{G}: target creature gets +2/+2 until end of turn): cast on turn 1 with Moxen Emerald, Pearl and Jet.
+# On turn 3 Bot1 has four mana (Moxen Emerald, Pearl, Jet, Ruby): the {4}{G} pump costs five, so it is refused as Mana: short and the
+# Devotee stays 3/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Devotee of Strength
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devotee of Strength.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Devotee of Strength.Activate(Ability: Target creature gets +2/+2 until end of turn; Bot1.Battlefield.Devotee of Strength; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devotee of Strength.Power = 3
+
+[Expect]
+Bot1.Battlefield.Devotee of Strength.Power = 3
+Bot1.Battlefield.Devotee of Strength.Toughness = 2

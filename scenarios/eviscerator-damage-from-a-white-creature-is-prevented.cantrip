@@ -1,0 +1,73 @@
+# Eviscerator (5/5, protection from white) is cast on turn 1 with Black Lotus (3 black), Mox Jet (B) and Mox Pearl (W): it costs its
+# controller 5 life (20 -> 15). On turn 4 Bot2's Savannah Lions (white, 2/1, no protection) attacks and Eviscerator blocks it.
+# The Lions' 2 damage to Eviscerator is prevented, Eviscerator's 5 damage kills the Lions. (White Shield Crusader has protection
+# from black, so it could not be blocked by Eviscerator; Savannah Lions is used instead.)
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Eviscerator
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eviscerator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 15
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Eviscerator > Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Eviscerator.Damage = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Eviscerator.Tapped = false
+Bot1.Life = 15
+Bot2.Life = 20

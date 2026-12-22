@@ -1,0 +1,39 @@
+# Stromgald Crusader's {B}{B} pump is refused on turn 3: Mox Jet and the first Swamp pay for the Crusader's cast, leaving only the
+# newly played Swamp (one black). One mana short, so the Crusader stays 2/1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Stromgald Crusader
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stromgald Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Stromgald Crusader.Activate(Ability: gets +1/+0; Mana: short)
+? Bot1.Battlefield.Stromgald Crusader.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stromgald Crusader.Power = 2
+Bot2.Life = 20

@@ -1,0 +1,6 @@
+{
+  "name": "Ogre's Cleaver",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +5/+0.\nEquip {5}"
+}

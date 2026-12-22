@@ -1,0 +1,50 @@
+# Bramble Creeper attacks alone on turn 3: its attack trigger makes it 5/3 during combat and it deals 5 (Bot2 20 to 15); on turn 5 it is 0/3 again.
+[Bot1 Deck]
+Black Lotus
+Bramble Creeper
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bramble Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bramble Creeper > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bramble Creeper.Power = 5
+? Bot1.Battlefield.Bramble Creeper.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Bramble Creeper.Power = 0
+Bot1.Battlefield.Bramble Creeper.Toughness = 3

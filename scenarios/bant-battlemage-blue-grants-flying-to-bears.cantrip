@@ -1,0 +1,75 @@
+# Bant Battlemage ({2}{W} 2/2; {U},{T}: target creature gains flying until end of turn). T1 Plains + Lotus (blue) cast it.
+# T4 Bot2's Grizzly Bears attack Bot1; in that declare-attackers step Bot1's Island ({U}) and Battlemage ({T}) give the Bears flying.
+# Memnite is the only untapped creature Bot1 has, and it has no flying, so it is refused as a blocker (`!`) and Bot1 takes 2 (18).
+# The Battlemage does not fly either; it is tapped from its own ability.
+# Flying is gone on T5 (until end of turn): the Bears have no keywords.
+
+[Bot1 Deck]
+Black Lotus
+Bant Battlemage
+Plains
+Island
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bant Battlemage.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bant Battlemage.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = Flying
+[T4 Bot2.DeclareBlockers]
+! Bot1.Block(Memnite > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bant Battlemage.Tapped = true
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)

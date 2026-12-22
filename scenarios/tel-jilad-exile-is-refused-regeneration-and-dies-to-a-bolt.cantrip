@@ -1,0 +1,52 @@
+# Tel-Jilad Exile's {1}{G} regeneration is refused on turn 4: Mox Emerald was tapped on turn 3 and stays tapped, so only an Island is
+# untapped (one generic, no green). Bot2's Lightning Bolt destroys the Exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Tel-Jilad Exile
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tel-Jilad Exile.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tel-Jilad Exile)
+! Bot1.Battlefield.Tel-Jilad Exile.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Tel-Jilad Exile = (absent)
+Bot1.Life = 20
+Bot2.Life = 20

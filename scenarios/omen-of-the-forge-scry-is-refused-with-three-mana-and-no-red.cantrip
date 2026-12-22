@@ -1,0 +1,44 @@
+# Omen of the Forge: "{2}{R}, Sacrifice this enchantment: Scry 2." Mox Ruby and Mox Pearl cast the Omen. Mox Jet, Mox Sapphire and Mox Emerald
+# are tapped for black, blue and green: three mana, but no red, so the sacrifice is refused and the Omen stays on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Omen of the Forge
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Omen of the Forge.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Omen of the Forge.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Omen of the Forge.Types = Enchantment

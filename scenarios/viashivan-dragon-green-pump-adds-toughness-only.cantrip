@@ -1,0 +1,65 @@
+# Viashivan Dragon (4/4 flying): {G}: +0/+1 until end of turn. T3: Forest pays {G} in the declare-attackers step (the Forest was left untapped
+# in the main phase). The pump makes the Dragon 4/5 (power unchanged) and it deals 4 (Bot2 20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Forest
+Viashivan Dragon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viashivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Viashivan Dragon > Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Viashivan Dragon.Activate(Ability: +0/+1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashivan Dragon.Toughness = 5
+? Bot1.Battlefield.Viashivan Dragon.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 16

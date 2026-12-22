@@ -1,0 +1,60 @@
+# Pyre Spawn ({4}{R}{R}, 6/4) is refused with five mana; Black Lotus, Mountain, Mox Ruby and Mox Jet make six and it is cast.
+# On turn 2 Bot2 Shocks it twice (4 damage, toughness 4): it dies and its dies trigger deals 3 to Bot2's Ornithopter.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Jet
+Pyre Spawn
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Shock
+Ornithopter
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Pyre Spawn.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyre Spawn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Pyre Spawn)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Pyre Spawn)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Pyre Spawn; Black Lotus
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter; Shock; Shock
+Bot2.Life = 20

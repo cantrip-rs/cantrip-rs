@@ -1,0 +1,8 @@
+{
+  "name": "Skyshroud Troll",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Troll Giant",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{G}: Regenerate this creature."
+}

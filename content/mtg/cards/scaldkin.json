@@ -1,0 +1,11 @@
+{
+  "name": "Scaldkin",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{2}{R}, Sacrifice this creature: It deals 2 damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

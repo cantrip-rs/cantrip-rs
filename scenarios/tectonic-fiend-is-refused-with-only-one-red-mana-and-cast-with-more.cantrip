@@ -1,0 +1,29 @@
+# Tectonic Fiend ({4}{R}{R}): the sources tapped (Mox Ruby, Black Lotus (3 white), Mox Pearl, Mox Sapphire) make 6 mana, the cost's worth, but only 1
+# of it is red (2 needed), so the cast is refused (Mana: short); after Mountain is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mountain
+Tectonic Fiend
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Tectonic Fiend.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tectonic Fiend.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Tectonic Fiend = (absent)

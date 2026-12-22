@@ -1,0 +1,59 @@
+# Ana Disciple {G} 1/1: "{U}, {T}: Target creature gains flying until end of turn." On turn 3 Bot1 casts Ana with Forest (G). On turn 5 it pays {U}
+# (Mox Sapphire) and taps to give itself flying: Keywords Flying and tapped until the next untap step. Flying ends at end of turn 5.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ana Disciple
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ana Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ana Disciple.Activate(Ability: {U}; Target: Ana Disciple)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ana Disciple.Keywords = Flying
+? Bot1.Battlefield.Ana Disciple.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ana Disciple.Keywords = (absent)
+Bot1.Battlefield.Ana Disciple.Tapped = true

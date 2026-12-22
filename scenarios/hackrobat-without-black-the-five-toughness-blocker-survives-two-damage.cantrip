@@ -1,0 +1,47 @@
+# Hackrobat {1}{B}{R}, 2/3: without {B} paid there is no deathtouch. Bot2's Aegis Turtle (0/5) blocks it on turn 3 and takes 2 damage but survives
+# (Damage 2, toughness 5). Hackrobat takes nothing (Turtle has 0 power). Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Hackrobat
+Forest x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hackrobat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hackrobat > Bot2)
+Bot2.Block(Aegis Turtle > Hackrobat)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Aegis Turtle.Damage = 2
+? Bot2.Battlefield.Aegis Turtle.Toughness = 5
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Toughness = 5
+Bot2.Life = 20

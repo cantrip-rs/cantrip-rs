@@ -1,0 +1,11 @@
+{
+  "name": "Vampiric Spirit",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Spirit",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you lose 4 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

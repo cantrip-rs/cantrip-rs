@@ -1,0 +1,43 @@
+# Tibalt's Rager (1/2, {1}{R}: This creature gets +2/+0 until end of turn). One activation makes it 3/2 for the combat, so the
+# unblocked Rager deals 3 and Bot2 goes from 20 to 17; its toughness is untouched (CR 613.4c, 602.2).
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Tibalt's Rager
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tibalt's Rager.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Tibalt's Rager > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tibalt's Rager.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tibalt's Rager.Power = 3
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Tibalt's Rager.Power = 3
+Bot1.Battlefield.Tibalt's Rager.Toughness = 2

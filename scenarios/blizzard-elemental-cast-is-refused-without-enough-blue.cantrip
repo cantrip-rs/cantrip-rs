@@ -1,0 +1,34 @@
+# Blizzard Elemental ({5}{U}{U}) is refused with enough mana but too little blue: 7 untapped sources (Mox Sapphire, Mox Pearl,
+# Mox Jet, Mox Ruby, Mox Emerald, Plains, Swamp) and one too few blue among them.
+
+[Bot1 Deck]
+Blizzard Elemental
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Blizzard Elemental.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

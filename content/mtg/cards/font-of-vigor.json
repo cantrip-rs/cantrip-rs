@@ -1,0 +1,6 @@
+{
+  "name": "Font of Vigor",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "{2}{W}, Sacrifice this enchantment: You gain 7 life."
+}

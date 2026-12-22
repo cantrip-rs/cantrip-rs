@@ -1,0 +1,8 @@
+{
+  "name": "Dega Disciple",
+  "manaCost": "{W}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}, {T}: Target creature gets -2/-0 until end of turn.\n{R}, {T}: Target creature gets +2/+0 until end of turn."
+}

@@ -1,0 +1,67 @@
+# Squallmonger: "Any player may activate this ability." On turn 4 Bot2, not the controller, pays {2} with its own Forest and Elvish Mystic
+# and activates Bot1's Squallmonger. Both players lose 1 (19 each); Bot2's Ornithopter takes 1 and survives.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Squallmonger
+Forest
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Elvish Mystic
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Squallmonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Elvish Mystic.Activate
+Bot2.Battlefield.Squallmonger.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot2.Life = 19
+? Bot2.Battlefield.Ornithopter.Damage = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Squallmonger.Damage = 0

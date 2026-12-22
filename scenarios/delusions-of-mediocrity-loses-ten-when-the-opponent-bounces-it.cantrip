@@ -1,0 +1,57 @@
+# Delusions of Mediocrity: Bot1 gains 10 on entering (20 to 30, turn 3). On turn 4 Bot2's Blink of an Eye returns it to Bot1's hand:
+# the leave trigger makes Bot1, the controller, lose 10 (back to 20). Bot2's two Islands pay {1}{U}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Delusions of Mediocrity
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Blink of an Eye
+Island
+Island
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Delusions of Mediocrity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 30
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Blink of an Eye.Cast(Bot1.Battlefield.Delusions of Mediocrity)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Blink of an Eye

@@ -1,0 +1,54 @@
+# Thornscape Apprentice ({G}, 1/1): "{R}, {T}: Target creature gains first strike until end of turn." Its first use on turn 5
+# gives Savannah Lions first strike and taps the Apprentice; a second use the same turn is refused (tapped). Mox Ruby pays {R}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Thornscape Apprentice
+Savannah Lions
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thornscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Thornscape Apprentice.Activate(Ability: Target creature gains first strike until end of turn; Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = FirstStrike
+? Bot1.Battlefield.Thornscape Apprentice.Tapped = true
+! Bot1.Battlefield.Thornscape Apprentice.Activate(Ability: Target creature gains first strike until end of turn; Cost: short)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Thornscape Apprentice.Tapped = false
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)

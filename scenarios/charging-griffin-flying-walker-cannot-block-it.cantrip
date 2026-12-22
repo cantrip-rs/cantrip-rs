@@ -1,0 +1,61 @@
+# Charging Griffin (2/2 flying, cost {3}{W}): cast on turn 1 with four Moxen (Mox Pearl supplies the {W}). It has flying, so Bot2's Phyrexian
+# Walker (0/3, no reach) cannot block it. The Griffin's attack trigger makes it 3/3 for the turn, and it deals 3 (Bot2 20 -> 17).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Charging Griffin
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Charging Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Charging Griffin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Charging Griffin.Power = 3
+? Bot1.Battlefield.Charging Griffin.Toughness = 3
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Phyrexian Walker > Charging Griffin)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Charging Griffin.Keywords = Flying
+Bot1.Battlefield.Charging Griffin.Power = 3
+Bot1.Battlefield.Charging Griffin.Toughness = 3

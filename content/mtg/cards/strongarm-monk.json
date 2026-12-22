@@ -1,0 +1,8 @@
+{
+  "name": "Strongarm Monk",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Monk",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a noncreature spell, creatures you control get +1/+1 until end of turn."
+}

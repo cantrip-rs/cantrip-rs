@@ -1,0 +1,17 @@
+# Ana Disciple ({G}): the sources tapped (none) make 0 mana, one fewer than the cost, so the cast is refused (Mana: short); after Mox Emerald is added
+# and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Emerald
+Ana Disciple
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Ana Disciple.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ana Disciple.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Ana Disciple = (absent)

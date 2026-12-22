@@ -1,0 +1,6 @@
+{
+  "name": "Font of Fortunes",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "{1}{U}, Sacrifice this enchantment: Draw two cards."
+}

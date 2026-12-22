@@ -1,0 +1,63 @@
+# Sledding Otter-Penguin ({2}{W}, 2/3): "{3}: Put a +1/+1 counter on this creature." Cast on turn 1 with Black Lotus (white). On turn 1
+# the ability is refused with two sources (Plains and Mox Pearl, Mana: short). On turn 3, Plains + Island + Mox Pearl pay {3} once (3/4).
+# On turn 5 Forest from hand (the land drop) and the Plains and Island pool pay the third mana: the second counter makes it 4/5.
+# No turn-5 refusal: a land still in hand counts as payable, since a land drop can still be made. Counters stay across turns.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Sledding Otter-Penguin
+Plains
+Island
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sledding Otter-Penguin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sledding Otter-Penguin.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sledding Otter-Penguin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sledding Otter-Penguin.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sledding Otter-Penguin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sledding Otter-Penguin.Power = 4
+
+[Expect]
+Bot1.Battlefield.Sledding Otter-Penguin.Power = 4
+Bot1.Battlefield.Sledding Otter-Penguin.Toughness = 5
+Bot1.Life = 20

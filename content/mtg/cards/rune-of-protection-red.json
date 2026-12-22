@@ -1,0 +1,6 @@
+{
+  "name": "Rune of Protection: Red",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "{W}: The next time a red source of your choice would deal damage to you this turn, prevent that damage.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

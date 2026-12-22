@@ -1,0 +1,40 @@
+# Ceta Disciple {U}, 1/1: "{R}, {T}: Target creature gets +2/+0 until end of turn." Cast on turn 1 with Mox Sapphire. On turn 3 Mountain pays {R}
+# and the pump makes Ceta 3/1 (toughness stays 1); Ceta is tapped and the pump wears off by turn 4 (back to 1/1).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Ceta Disciple
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Ceta Disciple.Activate(Ability: {R}, {T}; Bot1.Battlefield.Ceta Disciple)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ceta Disciple.Power = 3
+? Bot1.Battlefield.Ceta Disciple.Toughness = 1
+? Bot1.Battlefield.Ceta Disciple.Tapped = true
+[T3 Bot1.End]
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ceta Disciple.Power = 1
+
+[Expect]
+Bot1.Battlefield.Ceta Disciple.Power = 1
+Bot1.Battlefield.Ceta Disciple.Toughness = 1

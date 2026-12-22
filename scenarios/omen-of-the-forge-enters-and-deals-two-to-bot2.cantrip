@@ -1,0 +1,28 @@
+# Omen of the Forge: Flash enchantment; "When this enchantment enters, it deals 2 damage to any target." Cast on turn 1 with Black Lotus's red,
+# and the ETB targets Bot2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Omen of the Forge
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Omen of the Forge.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Omen of the Forge.Tapped = false

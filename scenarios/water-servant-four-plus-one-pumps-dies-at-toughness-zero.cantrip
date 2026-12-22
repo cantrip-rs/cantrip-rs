@@ -1,0 +1,61 @@
+# Water Servant (3/4): on turn 5 four {U} activations of +1/-1 leave it 7/0, so it dies (state-based action, CR 704.5f) and goes to
+# Bot1's graveyard. Four blue sources: Mox Sapphire and the three Islands.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Water Servant
+Island
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Water Servant.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Water Servant.Activate(Ability: +1/-1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Water Servant.Power = 4
+? Bot1.Battlefield.Water Servant.Toughness = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Water Servant.Activate(Ability: +1/-1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Water Servant.Activate(Ability: +1/-1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Water Servant.Activate(Ability: +1/-1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Water Servant

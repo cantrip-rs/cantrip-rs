@@ -1,0 +1,59 @@
+# Thirsting Shade: "{2}{B}: This creature gets +1/+1 until end of turn." On turn 3, three mana pumps it to 2/2 before it attacks: Bot1 gains 2
+# (22) and Bot2 drops 2 (18). On turn 5 it is back to 1/1 (the pump wore off at cleanup).
+
+[Bot1 Deck]
+Mox Jet
+Thirsting Shade
+Mox Ruby
+Mox Sapphire
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thirsting Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Thirsting Shade.Activate(Ability: This creature gets +1/+1 until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thirsting Shade.Power = 2
+? Bot1.Battlefield.Thirsting Shade.Toughness = 2
+Bot1.Attack(Thirsting Shade > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Thirsting Shade.Power = 1
+? Bot1.Battlefield.Thirsting Shade.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Thirsting Shade.Power = 1
+Bot1.Battlefield.Thirsting Shade.Toughness = 1
+Bot1.Life = 22
+Bot2.Life = 18

@@ -1,0 +1,11 @@
+{
+  "name": "Blistergrub",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nWhen this creature dies, each opponent loses 2 life.",
+  "keywords": [
+    "Swampwalk"
+  ]
+}

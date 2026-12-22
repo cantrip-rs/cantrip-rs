@@ -1,0 +1,11 @@
+{
+  "name": "Hungry Spriggan",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nWhenever this creature attacks, it gets +3/+3 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

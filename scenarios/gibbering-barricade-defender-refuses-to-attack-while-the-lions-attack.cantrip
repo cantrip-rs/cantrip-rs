@@ -1,0 +1,61 @@
+# Gibbering Barricade (2/4 Defender). On turn 5 "Attack with Gibbering Barricade" is refused; the Savannah Lions (cast turn 1) attacks alongside
+# and is unblocked: Bot2 goes 20 to 18 on turn 3 and 18 to 16 on turn 5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Savannah Lions
+Gibbering Barricade
+Mox Ruby
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gibbering Barricade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Gibbering Barricade.Keywords = Defender
+! Bot1.Attack(Gibbering Barricade > Bot2)
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Gibbering Barricade.Tapped = false

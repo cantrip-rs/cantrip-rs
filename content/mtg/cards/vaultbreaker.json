@@ -1,0 +1,8 @@
+{
+  "name": "Vaultbreaker",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Orc Rogue",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, you may discard a card. If you do, draw a card.\nDash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Bone Shredder",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian Minion",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nEcho {2}{B} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, destroy target nonartifact, nonblack creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

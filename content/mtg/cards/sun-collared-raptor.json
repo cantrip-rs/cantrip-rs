@@ -1,0 +1,11 @@
+{
+  "name": "Sun-Collared Raptor",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Trample\n{2}{R}: This creature gets +3/+0 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

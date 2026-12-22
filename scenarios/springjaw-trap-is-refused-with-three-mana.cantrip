@@ -1,0 +1,47 @@
+# Springjaw Trap {1} artifact with flash; {4}, {T}, sacrifice: 3 damage to any target. On turn 1 Bot1 plays Forest and flashes Springjaw Trap in for {1}.
+# On turn 5 Bot1 has three untapped lands (Forest, Island, Island): its {4} ability is refused and Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Springjaw Trap
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Springjaw Trap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Springjaw Trap.Activate(Target: Bot2; Mana: short)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0

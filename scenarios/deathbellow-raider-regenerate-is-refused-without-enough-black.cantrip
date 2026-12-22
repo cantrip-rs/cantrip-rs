@@ -1,0 +1,34 @@
+# Deathbellow Raider ({1}{R}): its ability "{2}{B}" is refused with enough mana but too little black (3 untapped sources). Mox
+# Ruby, Mox Pearl pay for the Deathbellow Raider itself; Mox Sapphire, Mox Emerald, Plains stay untapped for the ability.
+
+[Bot1 Deck]
+Deathbellow Raider
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deathbellow Raider.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Deathbellow Raider.Activate(Ability: Regenerate; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

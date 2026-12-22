@@ -1,0 +1,57 @@
+# Divinity of Pride: the same cast and the turn-3 attack as the four-four scenario (Bot1 24 after lifelink). On turn 5 Bot1 is still at 24 when
+# attacks are declared, so Divinity is 4/4 and hits Bot2 for 4 (16 to 12); its lifelink then takes Bot1 from 24 to 28, which is 25 or more,
+# so at the end it is 8/8 (base 4/4 +4/+4).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Divinity of Pride
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Divinity of Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Divinity of Pride > Bot2)
+! Bot2.Block(Grizzly Bears > Divinity of Pride)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Divinity of Pride > Bot2)
+! Bot2.Block(Grizzly Bears > Divinity of Pride)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 28
+Bot1.Battlefield.Divinity of Pride.Power = 8
+Bot1.Battlefield.Divinity of Pride.Toughness = 8

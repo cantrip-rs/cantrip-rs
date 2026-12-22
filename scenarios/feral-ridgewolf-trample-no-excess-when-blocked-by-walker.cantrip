@@ -1,0 +1,49 @@
+# Feral Ridgewolf (1/2, trample, cost {2}{R}) with no pump: blocked by Phyrexian Walker (0/3) on turn 3, its 1 power is all lethal-or-less
+# damage to the Walker, so no excess tramples over (Bot2 stays at 20). The Walker survives with 1 damage and the Ridgewolf takes none.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Feral Ridgewolf
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feral Ridgewolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Feral Ridgewolf > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Feral Ridgewolf)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Feral Ridgewolf.Keywords = Trample
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Feral Ridgewolf.Power = 1
+Bot1.Battlefield.Feral Ridgewolf.Toughness = 2

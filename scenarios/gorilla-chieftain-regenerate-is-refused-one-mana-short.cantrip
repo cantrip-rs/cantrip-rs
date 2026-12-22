@@ -1,0 +1,39 @@
+# Gorilla Chieftain ({2}{G}{G}): its ability "{1}{G}" is refused one mana short (1 untapped sources). Mox Emerald, Forest, Mox
+# Pearl, Mox Sapphire pay for the Gorilla Chieftain itself; Forest stay untapped for the ability.
+
+[Bot1 Deck]
+Gorilla Chieftain
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Forest
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gorilla Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gorilla Chieftain.Activate(Ability: Regenerate; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

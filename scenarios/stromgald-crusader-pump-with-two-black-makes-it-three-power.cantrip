@@ -1,0 +1,48 @@
+# Stromgald Crusader ({B}{B}: gets +1/+0; base 2/1): cast on turn 1 with Mox Jet and a Swamp. On turn 3 Mox Jet and the first Swamp
+# (both untapped again) pay {B}{B}; the Crusader is 3/1 for the turn and its attack deals 3 (20 -> 17).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Stromgald Crusader
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stromgald Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stromgald Crusader.Activate(Ability: gets +1/+0)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Stromgald Crusader.Power = 3
+? Bot1.Battlefield.Stromgald Crusader.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Crusader > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

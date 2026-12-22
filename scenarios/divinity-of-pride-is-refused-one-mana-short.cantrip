@@ -1,0 +1,28 @@
+# Divinity of Pride ({W/B}x5) is refused with four mana: Black Lotus's {W}{W}{W} and Mox Pearl's {W} are all white and all available, one short of five.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Divinity of Pride
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Divinity of Pride.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Divinity of Pride = (absent)

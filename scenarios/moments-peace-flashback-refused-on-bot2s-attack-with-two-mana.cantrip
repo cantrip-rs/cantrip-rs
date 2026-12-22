@@ -1,0 +1,78 @@
+# Moment's Peace: flashback is refused on Bot2's turn during Bot2's attack with two mana. Turn 4: Bot2's Grizzly Bears attacks Bot1 and Bot1
+# casts Moment's Peace from hand ({1}{G}: Forest and Island): no combat damage, and the card goes to the graveyard. Turn 6: Bears attacks
+# again. Bot1 has only Forest and Island untapped (no land is played on turn 5), so the {2}{G} flashback is one mana short
+# (Mana: short) and is refused. Bears deals 2 damage: Bot1 goes 20 to 18, and Moment's Peace stays in the graveyard.
+
+[Bot1 Deck]
+Forest
+Island
+Moment's Peace
+Forest
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Moment's Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Graveyard.Moment's Peace.Cast(Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Graveyard = Moment's Peace

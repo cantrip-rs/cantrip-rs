@@ -1,0 +1,44 @@
+# Wall of Tanglecord {2} 0/6 Defender, "{G}: This creature gains reach until end of turn" (CR 702.17 reach, 113.x). Cast on turn 1 for
+# {2} (Mox Jet and an Island). On turn 4 Bot2's Ornithopter (flying, 0 power) attacks; Bot1 pays {G} with Mox Emerald (untapped since
+# turn 3) at the beginning of combat, and the Wall, now with reach, blocks it: exactly one block is recorded.
+
+[Bot1 Deck]
+Wall of Tanglecord
+Mox Jet
+Mox Emerald
+Island
+Island x4
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wall of Tanglecord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wall of Tanglecord.Activate(Ability: gains reach)
+Bot1.Pass
+Bot2.Pass
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Wall of Tanglecord > Ornithopter)
+? Combat.Blocks.Count = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Wall of Tanglecord.Power = 0
+Bot1.Battlefield.Wall of Tanglecord.Toughness = 6
+Bot2.Battlefield.Ornithopter.Damage = 0

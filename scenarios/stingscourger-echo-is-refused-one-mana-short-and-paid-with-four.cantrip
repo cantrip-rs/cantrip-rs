@@ -1,0 +1,38 @@
+# Stingscourger: echo {3}{R} (CR 702.30a). Cast on turn 1 with Mox Ruby and Mox Pearl (Bot2 has no creature, so its enter trigger has no target); Mox Jet, Mox Sapphire and Mox Emerald are on the battlefield too. At the turn 3 upkeep Bot1 taps Mox Ruby, Mox Jet and Mox Sapphire (three mana, one of it red, one short): the payment is refused; after Mox Emerald is tapped too it is paid and Stingscourger stays.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Stingscourger
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stingscourger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Stingscourger.Power = 2

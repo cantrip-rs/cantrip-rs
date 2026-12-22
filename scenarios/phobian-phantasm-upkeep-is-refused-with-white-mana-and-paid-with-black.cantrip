@@ -1,0 +1,46 @@
+# Phobian Phantasm has cumulative upkeep {B}, black only, not generic. At the turn-3 upkeep the first age counter is added; Mox Pearl's white
+# mana does not pay the {B} (the payment is refused), then the Swamp's black pays it and the Phantasm stays at age 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Phobian Phantasm
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phobian Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Phobian Phantasm.Counters.Age = 1
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phobian Phantasm.Counters.Age = 1
+Bot1.Life = 20

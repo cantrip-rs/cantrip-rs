@@ -1,0 +1,38 @@
+# Eidolon of Philosophy ({U}): its ability "{6}{U}" is refused one mana short (6 untapped sources). Mox Sapphire pay for the
+# Eidolon of Philosophy itself; Island, Mox Pearl, Mox Jet, Mox Ruby, Mox Emerald, Plains stay untapped for the ability.
+
+[Bot1 Deck]
+Eidolon of Philosophy
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eidolon of Philosophy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Eidolon of Philosophy.Activate(Ability: Draw three; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

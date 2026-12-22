@@ -1,0 +1,40 @@
+# Mesa Falcon ({1}{W}): "{1}{W}: This creature gets +0/+1 until end of turn." Mox Pearl and Mox Jet cast the Falcon; Mox Sapphire and Mox Ruby
+# are tapped for blue and red. Two mana is enough for {1}{W} only if one of it is white, so the pump is refused and the Falcon stays 1/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mesa Falcon
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mesa Falcon.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Mesa Falcon.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Mesa Falcon.Power = 1
+Bot1.Battlefield.Mesa Falcon.Toughness = 1

@@ -1,0 +1,52 @@
+# Rune of Protection: Artifacts: the shield on Memnite is unused on turn 4 (Memnite does not attack), so it ends at the end of that turn (CR 514.2).
+# Turn 4: Raging Goblin attacks alone: 20 -> 19. Turn 6: Memnite attacks with no shield left: 19 -> 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Artifacts
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Memnite
+Muck Rats
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Artifacts.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Muck Rats.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Artifacts.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

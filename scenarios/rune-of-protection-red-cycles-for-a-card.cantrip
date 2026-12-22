@@ -1,0 +1,28 @@
+# Rune of Protection: Red {1}{W} enchantment, "Cycling {2}" (CR 702.29a): Bot1 pays two with Mox Pearl and Mox Jet, discards the Rune
+# and draws a card. The Rune goes to the graveyard and the hand is the four Islands plus the drawn card: five cards, the same count as
+# before the cycle.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Red
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Red.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Rune of Protection: Red
+Bot1.Hand.Count = 5

@@ -1,0 +1,23 @@
+# Mental Discipline ({1}{U}{U}): the sources tapped (Mox Sapphire, Island) make 2 mana, one fewer than the cost, so the cast is refused (Mana: short);
+# after Mox Pearl is added and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Pearl
+Mental Discipline
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Mental Discipline.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mental Discipline.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Mental Discipline = (absent)

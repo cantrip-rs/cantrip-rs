@@ -1,0 +1,52 @@
+# Stromgald Crusader ({B}{B}, 2/1, protection from white) is cast on turn 1 with Mox Jet and Swamp. On turn 3 the white Votary
+# of the Conclave cannot block it: the block is refused, so Bot2 goes to 18. It has no flying, so Votary is the only blocker.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Stromgald Crusader
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Votary of the Conclave
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stromgald Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Votary of the Conclave.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Crusader > Bot2)
+! Bot2.Block(Votary of the Conclave > Stromgald Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

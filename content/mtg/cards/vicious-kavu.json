@@ -1,0 +1,8 @@
+{
+  "name": "Vicious Kavu",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Kavu",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, it gets +2/+0 until end of turn."
+}

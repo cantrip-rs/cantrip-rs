@@ -1,0 +1,28 @@
+# Divinity of Pride costs {W/B} five times, and each hybrid symbol may be paid with white OR black. Two Black Lotuses give six BLACK mana and no white,
+# which is enough: the Divinity is cast and stays (4/4 at 20 life).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Divinity of Pride
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Divinity of Pride.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Divinity of Pride.Power = 4
+Bot1.Battlefield.Divinity of Pride.Toughness = 4

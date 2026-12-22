@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Tanglecord",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 6,
+  "oracleText": "Defender\n{G}: This creature gains reach until end of turn. (It can block creatures with flying.)",
+  "keywords": [
+    "Defender"
+  ]
+}

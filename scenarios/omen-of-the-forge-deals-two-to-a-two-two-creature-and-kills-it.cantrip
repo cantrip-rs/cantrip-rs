@@ -1,0 +1,45 @@
+# Omen of the Forge: its ETB "deals 2 damage to any target" can hit a creature. On turn 3 Bot1 casts it with Black Lotus's red and targets Bot2's
+# Grizzly Bears (2/2, cast on turn 2): the Bears die, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Omen of the Forge
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Omen of the Forge.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2

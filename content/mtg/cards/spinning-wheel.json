@@ -1,0 +1,6 @@
+{
+  "name": "Spinning Wheel",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\n{5}, {T}: Tap target creature."
+}

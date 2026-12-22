@@ -1,0 +1,44 @@
+# Deathtouch from Twilight Panther's activation is gone on the next turn: the same block as the kill scenario, then at turn 4 the Keywords are (absent).
+# Twilight Panther {W} (1/2) with {B}: deathtouch until end of turn (CR 702.2b). Cast with Mox Pearl's white on turn 1 with Mox Jet on the battlefield.
+# Blocked by a 0/3 Phyrexian Walker on turn 3, Bot1 pays {B} with Mox Jet during the declare blockers step. The Panther's 1 damage is lethal to
+# the Walker; the Walker deals 0 back, so the Panther survives.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Twilight Panther
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Twilight Panther.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Twilight Panther > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Twilight Panther)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Twilight Panther.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Twilight Panther.Keywords = Deathtouch
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Twilight Panther.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Twilight Panther.Toughness = 2
+Bot2.Life = 20

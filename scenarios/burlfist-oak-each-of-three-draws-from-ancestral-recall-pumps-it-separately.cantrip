@@ -1,0 +1,63 @@
+# Burlfist Oak: "Whenever you draw a card, Burlfist Oak gets +2/+2 until end of turn." (Each trigger is its own ability, CR 603.2.) Bot1 casts Burlfist Oak (2/3) on turn 3, then Ancestral Recall, which draws three cards. Each draw triggers the Oak separately: three triggers go on the stack, and each pass pair resolves one, giving 4/5, 6/7, then 8/9.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Burlfist Oak
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burlfist Oak.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burlfist Oak.Power = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burlfist Oak.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burlfist Oak.Power = 4
+? Bot1.Battlefield.Burlfist Oak.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burlfist Oak.Power = 6
+? Bot1.Battlefield.Burlfist Oak.Toughness = 7
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burlfist Oak.Power = 8
+? Bot1.Battlefield.Burlfist Oak.Toughness = 9
+
+[Expect]
+Bot1.Battlefield.Burlfist Oak.Power = 8
+Bot1.Battlefield.Burlfist Oak.Toughness = 9
+Bot1.Hand.Count = 4

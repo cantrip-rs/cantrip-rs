@@ -1,0 +1,45 @@
+# Squallmonger ({3}{G}, 3/3; "{2}: ... Any player may activate this ability."): cast on turn 1 with Black Lotus (three green) and Mox Emerald,
+# which spends the Lotus. On turn 3 Bot1 has only Mox Emerald (one mana): the {2} activation is refused as Mana: short. A Plains makes two
+# and Bot1 activates it: both players lose 1 (19 each).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Squallmonger
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Squallmonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Squallmonger.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Squallmonger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19

@@ -1,0 +1,6 @@
+{
+  "name": "Mental Discipline",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "{1}{U}, Discard a card: Draw a card."
+}

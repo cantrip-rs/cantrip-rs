@@ -1,0 +1,57 @@
+# Mudbutton Torchrunner (1/1) is cast on turn 1 with Black Lotus (3 red). Bot2's Shock kills it on turn 4; its death trigger deals 3 damage
+# to Bot2's Shorecomber Crab (0/4). The Crab survives with 3 damage marked, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mudbutton Torchrunner
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Shorecomber Crab
+Mountain
+Shock
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mudbutton Torchrunner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shorecomber Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Mudbutton Torchrunner)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Shorecomber Crab)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shorecomber Crab.Damage = 3
+
+[Expect]
+Bot1.Graveyard = Mudbutton Torchrunner; Black Lotus
+Bot2.Battlefield.Shorecomber Crab.Damage = 3
+Bot2.Graveyard = Shock
+Bot2.Life = 20

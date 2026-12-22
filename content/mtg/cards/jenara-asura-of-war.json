@@ -1,0 +1,11 @@
+{
+  "name": "Jenara, Asura of War",
+  "manaCost": "{G}{W}{U}",
+  "type": "Legendary Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{1}{W}: Put a +1/+1 counter on Jenara.",
+  "keywords": [
+    "Flying"
+  ]
+}

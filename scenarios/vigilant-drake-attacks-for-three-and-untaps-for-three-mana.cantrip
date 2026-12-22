@@ -1,0 +1,62 @@
+# Vigilant Drake {4}{U}, 3/3 flying: "{2}{U}: Untap this creature." Cast on turn 1 with Island and four Moxen. On turn 3 it attacks for 3 (20 -> 17)
+# and is tapped. In the second main phase {2}{U} (Sapphire, Ruby, Pearl) untaps it, the Tapped flag clears after both pass, and a second untap is
+# refused: Island and Mox Jet make only two mana.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Vigilant Drake
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vigilant Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Vigilant Drake > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Vigilant Drake.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Vigilant Drake.Activate(Ability: {2}{U})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vigilant Drake.Tapped = false
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Vigilant Drake.Activate(Ability: {2}{U}; Mana: short)
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Vigilant Drake.Tapped = false

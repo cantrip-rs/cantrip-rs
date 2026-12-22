@@ -1,0 +1,8 @@
+{
+  "name": "Ordruun Commando",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Minotaur Soldier",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "{W}: Prevent the next 1 damage that would be dealt to this creature this turn."
+}

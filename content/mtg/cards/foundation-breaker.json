@@ -1,0 +1,8 @@
+{
+  "name": "Foundation Breaker",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may destroy target artifact or enchantment.\nEvoke {1}{G} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Wind Dancer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{T}: Target creature gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

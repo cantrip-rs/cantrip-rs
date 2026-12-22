@@ -1,0 +1,46 @@
+# Goblin Picker: {T} in its cost, so it cannot be activated on the turn it was cast. T1 Lotus pays {1}{R} for the Picker, one red
+# is left in the pool, Mountain is untapped and the hand holds Islands: {R} and a card are both there, only summoning sickness refuses
+# the activation (!). On T3 the same Picker activates with Mountain and discards the chosen Island.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Picker
+Mountain
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Picker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Goblin Picker.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Goblin Picker.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Picker.Tapped = true
+Bot1.Hand.Count = 4

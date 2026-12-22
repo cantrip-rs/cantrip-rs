@@ -1,0 +1,69 @@
+# Cunning Breezedancer ({4}{W}{U} 4/4 Flying): two noncreature spells (Mox Ruby, Mox Emerald) on Turn 3 each give +2/+2.
+# It is 8/8 and attacks for 8 (Bot2 20 to 12). The pump ends at cleanup: on Turn 4 it is 4/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Cunning Breezedancer
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cunning Breezedancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cunning Breezedancer.Power = 8
+? Bot1.Battlefield.Cunning Breezedancer.Toughness = 8
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cunning Breezedancer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Cunning Breezedancer.Power = 4
+? Bot1.Battlefield.Cunning Breezedancer.Toughness = 4
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Cunning Breezedancer.Power = 4
+Bot1.Battlefield.Cunning Breezedancer.Toughness = 4

@@ -1,0 +1,39 @@
+# Fan Bearer: "{2}, {T}: Tap target creature." Turn 1 it is cast with Black Lotus's {W}; turn 3 it is no longer summoning sick, so
+# its ability is offered and paid with two Islands (one from turn 1, one from turn 3). It taps Bot2's Ornithopter and itself.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fan Bearer
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Fan Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Fan Bearer.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Fan Bearer.Tapped = true

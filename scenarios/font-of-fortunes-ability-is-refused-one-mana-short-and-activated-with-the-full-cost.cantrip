@@ -1,0 +1,35 @@
+# Font of Fortunes ({1}{U} ability): cast on turn 1 with Mox Pearl, Mox Sapphire; its ability then. The sources tapped for the ability (Island) make 1
+# mana, one fewer than the cost, so the activation is refused (Mana: short); after Mox Jet is added and tapped it is activated (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Island
+Mox Jet
+Font of Fortunes
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Font of Fortunes.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Font of Fortunes.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Font of Fortunes.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Font of Fortunes = (absent)
+Bot1.Graveyard.Count = 1

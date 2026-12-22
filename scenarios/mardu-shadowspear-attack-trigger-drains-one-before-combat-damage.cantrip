@@ -1,0 +1,32 @@
+# Mardu Shadowspear (1/1, cost {B}): "Whenever this creature attacks, each opponent loses 1 life." Hard-cast with Mox Jet on turn 1, it attacks on
+# turn 3 into an empty board: the attack trigger takes Bot2 from 20 to 19, then 1 combat damage takes it to 18.
+
+[Bot1 Deck]
+Mox Jet
+Mardu Shadowspear
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mardu Shadowspear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mardu Shadowspear > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Mardu Shadowspear.Power = 1

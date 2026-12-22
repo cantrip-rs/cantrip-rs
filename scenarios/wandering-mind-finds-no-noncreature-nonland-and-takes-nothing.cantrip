@@ -1,0 +1,48 @@
+# Wandering Mind: "You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order." Top six after the turn-3 draw: Memnite, Mountain, Island x4. None is a noncreature nonland card (Memnite is a creature, Mountain is a land), so nothing is put into hand. Hand stays at 4 (3 Islands + turn-3 draw), graveyard empty.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Wandering Mind
+Island
+Island
+Island
+Memnite
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wandering Mind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Wandering Mind.Power = 2
+Bot1.Battlefield.Wandering Mind.Toughness = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0

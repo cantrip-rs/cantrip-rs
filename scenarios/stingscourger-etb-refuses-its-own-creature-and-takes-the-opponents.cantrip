@@ -1,0 +1,63 @@
+# Stingscourger ETB: "return target creature an opponent controls". Bot1 has Ana Disciple on the battlefield and Bot2 has two Ornithopters, so the
+# ETB has two legal targets (Ornithopter#1 and #2) and prompts for one. Targeting Ana Disciple is refused; Ornithopter#1 is returned to hand.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Stingscourger
+Island
+Ana Disciple
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ana Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stingscourger.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Ana Disciple)
+Bot1.Target(Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter#1 = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ana Disciple.Power = 1
+Bot1.Battlefield.Stingscourger.Power = 2
+Bot2.Battlefield.Ornithopter#1 = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0

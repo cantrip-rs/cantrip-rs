@@ -1,0 +1,30 @@
+# Necra Disciple's {G},{T} mana ability is refused on turn 3: the untapped sources are Plains (white) and Mox Jet (black), so no
+# green is available and the Disciple's cost cannot be paid. It stays untapped and adds no mana.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Necra Disciple
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necra Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Necra Disciple.Activate(Color: Red; Cost: short)
+? Bot1.Battlefield.Necra Disciple.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Necra Disciple.Tapped = false
+Bot1.Battlefield.Necra Disciple.Power = 1

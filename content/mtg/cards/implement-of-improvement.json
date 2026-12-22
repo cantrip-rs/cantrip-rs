@@ -1,0 +1,6 @@
+{
+  "name": "Implement of Improvement",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{W}, Sacrifice this artifact: You gain 2 life.\nWhen this artifact is put into a graveyard from the battlefield, draw a card."
+}

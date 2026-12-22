@@ -1,0 +1,8 @@
+{
+  "name": "Horseshoe Crab",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Crab",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{U}: Untap this creature."
+}

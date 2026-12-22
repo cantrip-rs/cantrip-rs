@@ -1,0 +1,31 @@
+# Votary of the Conclave ({W}): its ability "{2}{G}" is refused one mana short (2 untapped sources). Mox Pearl pay for the
+# Votary of the Conclave itself; Mox Emerald, Mox Sapphire stay untapped for the ability.
+
+[Bot1 Deck]
+Votary of the Conclave
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Votary of the Conclave.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Votary of the Conclave.Activate(Ability: Regenerate; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

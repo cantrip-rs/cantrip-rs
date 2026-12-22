@@ -1,0 +1,8 @@
+{
+  "name": "Grisly Survivor",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cycle or discard a card, this creature gets +2/+0 until end of turn."
+}

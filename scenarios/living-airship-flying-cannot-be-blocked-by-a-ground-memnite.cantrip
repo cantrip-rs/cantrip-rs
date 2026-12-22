@@ -1,0 +1,47 @@
+# Living Airship (2/3 flying, {3}{U}) is cast on turn 1 with Black Lotus (3 blue) and Mox Sapphire (U). On turn 3 it attacks over
+# Bot2's ground Memnite: the block is refused and the Airship's 2 damage goes through (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Living Airship
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Living Airship.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Living Airship > Bot2)
+! Bot2.Block(Memnite > Living Airship)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

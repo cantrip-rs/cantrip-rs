@@ -1,0 +1,53 @@
+# Almighty Brushwagg (ability {3}{G}): refused one mana short. The Almighty Brushwagg is cast on turn 1; on turn 3 the sources not under test are tapped in upkeep, so only Mox Emerald, Mox Pearl, Mox Jet untapped in main: 3 of the 4 mana, so the ability is refused (Mana: short). The drawn Mox Ruby makes 4 and the ability is paid.
+
+[Bot1 Deck]
+Almighty Brushwagg
+Mox Emerald
+Mox Pearl
+Mox Jet
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Almighty Brushwagg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Almighty Brushwagg.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Almighty Brushwagg.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Almighty Brushwagg.Power = 4
+Bot1.Battlefield.Almighty Brushwagg.Toughness = 4

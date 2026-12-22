@@ -1,0 +1,8 @@
+{
+  "name": "Sea Scryer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add {U}."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Mothrider Patrol",
+  "manaCost": "{W}",
+  "type": "Creature — Fox Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{3}{W}, {T}: Tap target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Hellkite Overlord",
+  "manaCost": "{4}{B}{R}{R}{G}",
+  "type": "Creature — Dragon",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Flying, trample, haste\n{R}: This creature gets +1/+0 until end of turn.\n{B}{G}: Regenerate this creature.",
+  "keywords": [
+    "Flying",
+    "Trample",
+    "Haste"
+  ]
+}

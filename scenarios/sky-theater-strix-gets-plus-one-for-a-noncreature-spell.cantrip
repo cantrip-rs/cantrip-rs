@@ -1,0 +1,43 @@
+# Sky Theater Strix ({1}{U}, 1/2 flying): cast on turn 1 with Black Lotus (blue). On turn 3 Bot1 casts Mox Jet, a noncreature spell,
+# so the Strix gets +1/+0 (power 2) and attacks unblocked: 20 -> 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sky Theater Strix
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sky Theater Strix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Theater Strix.Power = 2
+? Bot1.Battlefield.Sky Theater Strix.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sky Theater Strix > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

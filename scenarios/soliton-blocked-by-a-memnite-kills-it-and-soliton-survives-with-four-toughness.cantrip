@@ -1,0 +1,62 @@
+# Soliton {5}, 3/4 artifact creature: "{U}: This creature untaps." Attacks on turn 3 into Bot2's Memnite; the Memnite dies and Soliton survives with four
+# toughness. A {U} untap is refused for mana (short) after the Moxes are spent.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Soliton
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soliton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Attack(Soliton > Bot2)
+Bot2.Block(Memnite > Soliton)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Soliton.Toughness = 4
+! Bot1.Battlefield.Soliton.Activate(Ability: {U}; Mana: short)
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Soliton.Toughness = 4

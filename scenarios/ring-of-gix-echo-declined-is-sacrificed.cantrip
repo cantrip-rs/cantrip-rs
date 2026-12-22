@@ -1,0 +1,38 @@
+# Ring of Gix's echo {3} (CR 702.30a): the Ring came under Bot1's control on turn 1, so at turn 3 upkeep the echo asks. Declining it sacrifices
+# the Ring to the graveyard before it can use its {1},{T} ability. Bot2's Phyrexian Walker stays untapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ring of Gix
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ring of Gix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Ring of Gix
+Bot1.Battlefield.Ring of Gix = (absent)
+Bot2.Battlefield.Phyrexian Walker.Tapped = false
+Bot2.Life = 20

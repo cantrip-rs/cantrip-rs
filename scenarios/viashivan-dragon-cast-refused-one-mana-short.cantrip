@@ -1,0 +1,55 @@
+# Viashivan Dragon ({2}{R}{R}{G}{G}): refused one mana short. Turn 1: 5 of the 6 mana the cost needs are on the battlefield, untapped (Mox Ruby, Mox Ruby, Mox Emerald, Mox Emerald, Mox Pearl), so the cast is refused with the card still in hand. Turn 3: the drawn Mox Jet makes 6, all are tapped and the Viashivan Dragon is cast.
+
+[Bot1 Deck]
+Viashivan Dragon
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Ornithopter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Viashivan Dragon.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viashivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Viashivan Dragon.Tapped = false

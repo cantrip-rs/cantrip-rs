@@ -1,0 +1,42 @@
+# Horizon Chimera: 3/2 Flash, Flying, Trample. On turn 3 it attacks Bot2 and Bot2's Ornithopter (0/2, flying) blocks it. Trample: 2 of the
+# 3 damage is lethal to the Ornithopter, and the other 1 goes to Bot2 (20 to 19). The Ornithopter dies; the Chimera takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Horizon Chimera
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Horizon Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horizon Chimera > Bot2)
+Bot2.Block(Ornithopter > Horizon Chimera)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Horizon Chimera.Toughness = 2

@@ -1,0 +1,56 @@
+# Shaper Guildmage: "{W}, {T}: Target creature gains first strike until end of turn." Plains pays {W} on turn 7 and gives Savannah Lions
+# first strike; the Guildmage is tapped, so a second activation the same turn is refused. First strike is gone on turn 9.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Shaper Guildmage
+Savannah Lions
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shaper Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Shaper Guildmage.Activate(Ability: Target creature gains first strike until end of turn; Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = FirstStrike
+? Bot1.Battlefield.Shaper Guildmage.Tapped = true
+! Bot1.Battlefield.Shaper Guildmage.Activate(Ability: Target creature gains first strike until end of turn; Cost: short)
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Shaper Guildmage.Tapped = false
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)

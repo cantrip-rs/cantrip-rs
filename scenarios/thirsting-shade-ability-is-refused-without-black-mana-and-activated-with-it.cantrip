@@ -1,0 +1,33 @@
+# Thirsting Shade ({2}{B} ability): cast on turn 1 with Mox Jet; its ability then. The sources tapped for the ability (Black Lotus (3 white)) make 3
+# mana, the cost's worth, but none of it is black, so the activation is refused (Mana: short); after Swamp is added and tapped it is activated (CR
+# 602.2b, 118.3).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Swamp
+Thirsting Shade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thirsting Shade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Thirsting Shade.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Thirsting Shade.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Thirsting Shade.Power = 2
+Bot1.Battlefield.Thirsting Shade.Toughness = 2

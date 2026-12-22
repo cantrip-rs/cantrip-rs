@@ -1,0 +1,40 @@
+# Tattered Mummy (1/2, {1}{B}): when it dies, each opponent loses 2 life, whoever killed it. Bot2's own Shock kills the Mummy on
+# turn 4, and Bot2 loses 2 (20 to 18). Bot1 loses nothing (stays at 20).
+
+[Bot1 Deck]
+Mox Jet
+Tattered Mummy
+Plains x18
+
+[Bot2 Deck]
+Shock
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tattered Mummy.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Tattered Mummy)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Tattered Mummy

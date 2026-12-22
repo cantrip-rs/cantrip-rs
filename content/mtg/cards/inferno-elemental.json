@@ -1,0 +1,8 @@
+{
+  "name": "Inferno Elemental",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage to that creature."
+}

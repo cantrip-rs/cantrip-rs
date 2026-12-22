@@ -1,0 +1,33 @@
+# Tocasia's Dig Site: "{T}: Add {C}." It pays the {1} of Ember-Eye Wolf {1}{R} while Mox Ruby pays the {R}: the Wolf is cast on turn 1 and attacks on turn 3 for 1 (20 -> 19).
+
+[Bot1 Deck]
+Tocasia's Dig Site
+Mox Ruby
+Ember-Eye Wolf
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tocasia's Dig Site.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tocasia's Dig Site.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ember-Eye Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ember-Eye Wolf > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19

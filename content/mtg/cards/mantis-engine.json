@@ -1,0 +1,8 @@
+{
+  "name": "Mantis Engine",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Insect",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}: This creature gains flying until end of turn. (It can't be blocked except by creatures with flying or reach.)\n{2}: This creature gains first strike until end of turn. (It deals combat damage before creatures without first strike.)"
+}

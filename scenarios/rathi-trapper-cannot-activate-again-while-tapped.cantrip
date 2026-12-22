@@ -1,0 +1,43 @@
+# Rathi Trapper: "{B}, {T}: Tap target creature." On turn 3 it taps itself and the Ornithopter. Then Bot1 casts its second Black Lotus,
+# so there is black mana for {B} and the only thing wrong is the tapped Rathi Trapper: the second activation is refused with `Cost: short`.
+# Afterwards the Lotus is still untapped and both creatures stay tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rathi Trapper
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rathi Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Rathi Trapper.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+! Bot1.Battlefield.Rathi Trapper.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Rathi Trapper.Tapped = true
+Bot1.Battlefield.Black Lotus.Tapped = false

@@ -1,0 +1,50 @@
+# Rune-Cervin Rider's {G/W}{G/W} pump is refused on turn 3 with one green and no white: Plains, Mox Jet, Mox Sapphire and Mox Ruby paid the
+# {3}{W} cost on turn 1; on turn 3 Plains is tapped during the attack and only Mox Emerald (green) is untapped, one hybrid source short.
+# The Walker cannot block the Rider (Rune-Cervin has flying), so the Rider stays at 2 power and deals 2 to the opponent: Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Rune-Cervin Rider
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rune-Cervin Rider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rune-Cervin Rider > Bot2)
+Bot1.Battlefield.Plains.Activate
+[T3 Bot1.DeclareBlockers]
+! Bot1.Battlefield.Rune-Cervin Rider.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rune-Cervin Rider.Power = 2
+Bot2.Life = 18
+Bot1.Life = 20

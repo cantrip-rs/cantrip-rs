@@ -1,0 +1,8 @@
+{
+  "name": "Tectonic Fiend",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Echo {4}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nThis creature attacks each combat if able."
+}

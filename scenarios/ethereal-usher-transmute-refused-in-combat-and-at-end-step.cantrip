@@ -1,0 +1,39 @@
+# Ethereal Usher's transmute {1}{U}{U} is sorcery speed: it is refused at the beginning of combat and in the end step of turn 3 (Bot1's
+# turn), even though Mox Sapphire, Mox Jet and an Island are untapped. The Usher stays in hand, and the end-step refusal is checked after
+# the combat refusal. Deck and turn structure follow the sorcery-speed transmute scenario.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Ethereal Usher
+Island
+Island
+Island x13
+Ethereal Usher
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+! Bot1.Hand.Ethereal Usher.Activate(Ability: Transmute)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+! Bot1.Hand.Ethereal Usher.Activate(Ability: Transmute)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0

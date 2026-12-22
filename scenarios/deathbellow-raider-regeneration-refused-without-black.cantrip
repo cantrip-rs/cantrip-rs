@@ -1,0 +1,49 @@
+# Deathbellow Raider's {2}{B} regeneration is refused on turn 2 when Bolted: Mox Ruby and Mox Pearl paid for the Raider on turn 1, and only
+# Mox Emerald and Mox Sapphire are untapped (two mana, no black). The Bolt's 3 damage kills the 2/3 Raider.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Deathbellow Raider
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deathbellow Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Deathbellow Raider)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+! Bot1.Battlefield.Deathbellow Raider.Activate(Ability: Regenerate; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Deathbellow Raider
+Bot2.Graveyard = Lightning Bolt
+Bot1.Life = 20

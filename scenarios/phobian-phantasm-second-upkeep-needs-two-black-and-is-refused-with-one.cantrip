@@ -1,0 +1,59 @@
+# Phobian Phantasm has cumulative upkeep {B}: one more {B} for each age counter. The turn-3 upkeep is paid with the Swamp's black
+# (age 1). The turn-5 upkeep needs {B}{B} (age 2). Mox Jet's black alone is refused, then the Swamp's black is added and the
+# cost is paid, leaving the Phantasm at age 2.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Phobian Phantasm
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phobian Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Phobian Phantasm.Counters.Age = 1
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Phobian Phantasm.Counters.Age = 2
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phobian Phantasm.Counters.Age = 2
+Bot1.Life = 20
+Bot2.Life = 20

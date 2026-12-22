@@ -1,0 +1,6 @@
+{
+  "name": "Barbed Battlegear",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +4/-1.\nEquip {2}"
+}

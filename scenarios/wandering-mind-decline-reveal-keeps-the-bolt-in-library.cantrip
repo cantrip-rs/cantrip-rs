@@ -1,0 +1,48 @@
+# Wandering Mind: "You may reveal a noncreature, nonland card from among them and put it into your hand." Lightning Bolt is the sixth of the top six (library position 7 before the turn-3 draw), a legal reveal, but Bot1 declines (an Arrange with nothing before the bar): the Bolt does not go to hand, the hand stays at 4, and the graveyard stays empty (CR 603.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Wandering Mind
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wandering Mind.Cast
+Bot1.Arrange( | Lightning Bolt; Island; Island; Island; Island; Island)
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Wandering Mind.Power = 2
+Bot1.Battlefield.Wandering Mind.Toughness = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0

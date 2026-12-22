@@ -1,0 +1,26 @@
+# Cephalid Scout ({1}{U}) is refused with enough mana but too little blue: 2 untapped sources (Mox Pearl, Mox Jet) and no blue
+# among them.
+
+[Bot1 Deck]
+Cephalid Scout
+Mox Pearl
+Mox Jet
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cephalid Scout.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

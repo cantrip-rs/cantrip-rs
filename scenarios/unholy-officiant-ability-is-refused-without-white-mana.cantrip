@@ -1,0 +1,28 @@
+# Unholy Officiant: {4}{W}: put a +1/+1 counter on this creature (CR 602.2). On turn 1 Mox Pearl pays its {W}. Then Black Lotus (three blue), Mox Sapphire and Mox Jet are tapped: five mana,
+# the cost's worth, but none of it white (Mox Pearl is tapped), so the activation is refused and the Officiant stays 1/2.
+[Bot1 Deck]
+Mox Pearl
+Unholy Officiant
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unholy Officiant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Unholy Officiant.Activate(Mana: short)
+[Expect]
+Bot1.Battlefield.Unholy Officiant.Power = 1
+Bot1.Battlefield.Unholy Officiant.Toughness = 2

@@ -1,0 +1,23 @@
+# Rune of Protection: White: Cycling {2} (CR 702.29a) needs two mana. With only Mox Pearl's {W} floating the cycling is refused (Mana: short); after Mox Jet is added the Rune is discarded and a card is drawn.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: White
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Hand.Rune of Protection: White.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: White.Activate(Ability: Cycling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Rune of Protection: White
+Bot1.Hand = Island; Island; Island; Island; Island

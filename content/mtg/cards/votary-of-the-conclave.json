@@ -1,0 +1,8 @@
+{
+  "name": "Votary of the Conclave",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{G}: Regenerate this creature."
+}

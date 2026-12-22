@@ -1,0 +1,61 @@
+# Dirtwater Wraith {3}{B}, 1/3: "Swampwalk" and "{B}: This creature gets +1/+0 until end of turn." Bot2 has a Swamp on turn 2, so Memnite cannot block.
+# On turn 3 the {B} pump from Mox Jet makes the Wraith 2/3 and it hits for 2 (20 -> 18). A second {B} is refused (only red, white and blue sources are left).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Dirtwater Wraith
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dirtwater Wraith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dirtwater Wraith.Activate(Ability: {B})
+! Bot1.Battlefield.Dirtwater Wraith.Activate(Ability: {B}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dirtwater Wraith.Power = 2
+Bot1.Attack(Dirtwater Wraith > Bot2)
+! Bot2.Block(Memnite > Dirtwater Wraith)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T3 Bot1.End]
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dirtwater Wraith.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dirtwater Wraith.Power = 1
+Bot1.Battlefield.Dirtwater Wraith.Toughness = 3

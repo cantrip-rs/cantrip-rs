@@ -1,0 +1,45 @@
+# Bone Shredder's ETB needs a nonblack target. With only Bot2's black Typhoid Rats (and the black Bone Shredder itself) in play there is no
+# legal target (CR 603.3c), so Typhoid Rats survives and Bone Shredder stays.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Bone Shredder
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Typhoid Rats
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bone Shredder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Typhoid Rats
+Bot1.Battlefield = Bone Shredder; Mox Jet; Mox Ruby; Mox Pearl

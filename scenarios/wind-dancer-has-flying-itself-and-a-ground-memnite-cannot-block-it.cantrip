@@ -1,0 +1,39 @@
+# Wind Dancer (1/1 flying) is cast on turn 1 with Black Lotus (3 blue). On turn 3 it attacks and Bot2's Memnite, a ground creature
+# cast on turn 2, cannot block it: the block is refused and Wind Dancer's 1 damage goes through (Bot2 20 to 19). Its own ability is not used.
+
+[Bot1 Deck]
+Black Lotus
+Wind Dancer
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wind Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wind Dancer > Bot2)
+! Bot2.Block(Memnite > Wind Dancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

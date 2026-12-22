@@ -1,0 +1,8 @@
+{
+  "name": "Necra Disciple",
+  "manaCost": "{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{G}, {T}: Add one mana of any color.\n{W}, {T}: Prevent the next 1 damage that would be dealt to any target this turn."
+}

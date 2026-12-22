@@ -1,0 +1,54 @@
+# Odious Trow is cast on turn 1 with Forest. On turn 4 Shock is lethal and the {1}{B/G} regeneration is refused: the Forest is
+# tapped (used on turns 1 and 3), so the only mana left is Mox Ruby (red) and the Island (blue). Neither is black or green, so
+# the hybrid cost cannot be paid and Odious Trow dies.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Odious Trow
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Odious Trow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Odious Trow)
+? Stack.Count = 1
+! Bot1.Battlefield.Odious Trow.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Odious Trow
+Bot2.Graveyard = Shock
+Bot1.Life = 20

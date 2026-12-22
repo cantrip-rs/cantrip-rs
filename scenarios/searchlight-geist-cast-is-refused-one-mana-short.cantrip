@@ -1,0 +1,26 @@
+# Searchlight Geist ({2}{B}) is refused one mana short: 2 untapped sources (Mox Jet, Mox Pearl) cover everything but one
+# generic mana, so the cast is unpayable.
+
+[Bot1 Deck]
+Searchlight Geist
+Mox Jet
+Mox Pearl
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Searchlight Geist.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

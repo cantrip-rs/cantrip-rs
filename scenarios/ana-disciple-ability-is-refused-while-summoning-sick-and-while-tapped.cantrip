@@ -1,0 +1,56 @@
+# Ana Disciple {G} 1/1; {B}, {T}: target creature gets -2/-0 until end of turn. Bot1 casts Ana on turn 3 (Forest), with Swamp untapped. Ana cannot use its {T}
+# ability while summoning sick, so the -2/-0 on Bot2's Ornithopter is refused. On turn 5 Swamp pays for Ana's ability on the Ornithopter (Ornithopter becomes -2/2),
+# and a second activation the same turn is refused because Ana is tapped (Cost: short). The -2/-0 ends at cleanup, so the Ornithopter is 0/2 again on turn 6.
+
+[Bot1 Deck]
+Forest
+Swamp
+Mox Jet
+Ana Disciple
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ana Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ana Disciple.Activate(Ability: {B}; Target: Ornithopter; Cost: short)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Ana Disciple.Activate(Ability: {B}; Target: Ornithopter)
+! Bot1.Battlefield.Ana Disciple.Activate(Ability: {B}; Target: Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ana Disciple.Toughness = 1

@@ -1,0 +1,62 @@
+# Implement of Improvement: destroyed by a spell of Bot2. Bot2 casts Shatter ("Destroy target artifact") on turn 4 at the Implement;
+# Bot1 does not respond. The Implement goes to the graveyard, its "when put into a graveyard from the battlefield" trigger draws one card
+# (hand: 4 Islands, +1 turn 3 draw, +1 death draw = 6), and Bot1 stays at 20 (no sacrifice, so no life gained).
+# Bot2 pays {2}{R} with Mox Ruby (red) and two Islands on turn 4; Shatter is in Bot2's opening hand.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Implement of Improvement
+Island
+Island
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Island
+Island
+Shatter
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Implement of Improvement.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Implement of Improvement)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard = Shatter

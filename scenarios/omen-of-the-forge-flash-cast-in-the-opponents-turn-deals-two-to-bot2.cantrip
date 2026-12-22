@@ -1,0 +1,33 @@
+# Omen of the Forge: Flash. Bot1 casts it in Bot2's turn 2 main phase, paid with Mox Ruby's red and an Island's blue ({1}{R}). Its enter trigger
+# deals 2 damage to Bot2 (20 to 18), and the enchantment stays on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Omen of the Forge
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Omen of the Forge.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Omen of the Forge.Tapped = false

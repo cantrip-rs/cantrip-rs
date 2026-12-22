@@ -1,0 +1,54 @@
+# Rune of Protection: Red's shield is for a red source only (CR 609.7a, 615.1): the Rune is chosen on Raging Goblin (red), which stays home,
+# while Muck Rats (black) attacks Bot1 and deals its 1 damage, so Bot1 goes to 19. The Rune's effect is not used up by the black source.
+
+[Bot1 Deck]
+Mox Pearl x2
+Rune of Protection: Red
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Raging Goblin
+Muck Rats
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rune of Protection: Red.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Rune of Protection: Red.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Raging Goblin)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Muck Rats > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

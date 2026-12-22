@@ -1,0 +1,28 @@
+# Grasping Thrull ({3}{W}{B}) is refused one mana short: 4 untapped sources (Mox Pearl, Mox Jet, Mox Sapphire, Mox Ruby) cover
+# everything but one generic mana, so the cast is unpayable.
+
+[Bot1 Deck]
+Grasping Thrull
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grasping Thrull.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

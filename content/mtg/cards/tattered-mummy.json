@@ -1,0 +1,8 @@
+{
+  "name": "Tattered Mummy",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Jackal",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature dies, each opponent loses 2 life."
+}

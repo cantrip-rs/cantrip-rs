@@ -1,0 +1,35 @@
+# Mardu Hateblade's {B} deathtouch ability cannot be paid with only Mox Pearl (white) untapped on turn 3: no black source is on the battlefield,
+# so the activation is refused. The Walker blocks, takes 1 damage and survives (0/3), and the Hateblade keeps no deathtouch.
+
+[Bot1 Deck]
+Mox Pearl
+Mardu Hateblade
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mardu Hateblade.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mardu Hateblade > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Mardu Hateblade)
+! Bot1.Battlefield.Mardu Hateblade.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mardu Hateblade.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Mardu Hateblade.Power = 1
+Bot2.Life = 20

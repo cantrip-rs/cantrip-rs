@@ -1,0 +1,60 @@
+# Mantis Engine (cast on turn 7 for five). On turn 9 Bot1 spends four lands on flying and first strike, leaving one Island. On turn 10 Bot1 tries
+# to activate flying again with that one mana: the {2} cost is short, so the activation is refused. On turn 11 Mantis has no keywords.
+
+[Bot1 Deck]
+Black Lotus
+Mantis Engine
+Plains
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mantis Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mantis Engine.Activate(Ability: Flying)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mantis Engine.Activate(Ability: First Strike)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Upkeep]
+! Bot1.Battlefield.Mantis Engine.Activate(Ability: Flying; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mantis Engine.Keywords = (absent)

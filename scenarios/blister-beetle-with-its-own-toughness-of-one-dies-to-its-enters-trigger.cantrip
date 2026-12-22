@@ -1,0 +1,60 @@
+# Blister Beetle {1}{B}, 1/1: its "target creature gets -1/-1 until end of turn" trigger targets Blister Beetle itself. It is a 0/0
+# once the trigger resolves, so state-based actions put it into Bot1's graveyard (CR 704.5f). Bot2's two Ornithopters are untouched.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Blister Beetle
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blister Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Blister Beetle)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Blister Beetle
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Blister Beetle = (absent)
+Bot1.Graveyard = Blister Beetle
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Ornithopter#1.Toughness = 2

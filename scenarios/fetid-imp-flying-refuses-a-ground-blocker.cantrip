@@ -1,0 +1,49 @@
+# Fetid Imp has Flying: "! Bot2.Block(Elvish Mystic > Fetid Imp)" is refused on turn 3, so the Imp is unblocked and Bot2 goes 20 to 19.
+# Without the {B} ability the Imp has only Flying (checked as Keywords = Flying).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Fetid Imp
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fetid Imp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Fetid Imp > Bot2)
+! Bot2.Block(Elvish Mystic > Fetid Imp)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Fetid Imp.Keywords = Flying
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Fetid Imp.Keywords = Flying

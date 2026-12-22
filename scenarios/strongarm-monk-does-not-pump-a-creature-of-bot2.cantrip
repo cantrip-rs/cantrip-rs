@@ -1,0 +1,52 @@
+# Strongarm Monk: it pumps creatures you control, not Bot2's. Bot2 casts Memnite (0 mana, 1/1) on Turn 2.
+# On Turn 3 Bot1 casts Mox Jet (a noncreature spell): the Monk is 4/4 and Memnite stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Strongarm Monk
+Plains
+Mox Sapphire
+Ornithopter
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Strongarm Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Strongarm Monk.Power = 4
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Strongarm Monk.Power = 4
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1

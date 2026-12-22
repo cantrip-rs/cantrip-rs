@@ -1,0 +1,43 @@
+# Ravenous Skirge's +2/+0 comes from its attack trigger and lasts until end of turn: on turn 3 it attacks as 3/1 (Bot2 20 -> 17), and on
+# turn 4 (Bot2's turn) it is back to its printed 1/1 when it is not attacking.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ravenous Skirge
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenous Skirge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ravenous Skirge > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravenous Skirge.Power = 3
+? Bot1.Battlefield.Ravenous Skirge.Toughness = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ravenous Skirge.Power = 1
+? Bot1.Battlefield.Ravenous Skirge.Toughness = 1
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ravenous Skirge.Power = 1

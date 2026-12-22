@@ -1,0 +1,50 @@
+# Feral Ridgewolf's {1}{R} pump is refused on turn 3 when Bot1 has only Mox Pearl, Mox Jet and Mox Emerald untapped (no red: Mountain was tapped
+# during the attack). The pump is refused, so the Ridgewolf stays 1/2: blocked by the Walker (0/3), it deals 1 damage and is still
+# Power 1 on turn 4. (The paid pump is shown in feral-ridgewolf-red-pump-paid-gone-next-turn.)
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Emerald
+Feral Ridgewolf
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feral Ridgewolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Feral Ridgewolf > Bot2)
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Feral Ridgewolf)
+! Bot1.Battlefield.Feral Ridgewolf.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Feral Ridgewolf.Power = 1
+
+[Expect]
+Bot1.Battlefield.Feral Ridgewolf.Power = 1
+Bot1.Battlefield.Feral Ridgewolf.Toughness = 2
+Bot2.Life = 20

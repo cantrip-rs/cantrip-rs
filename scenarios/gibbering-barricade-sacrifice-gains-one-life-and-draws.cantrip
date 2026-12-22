@@ -1,0 +1,53 @@
+# Gibbering Barricade: "{2}{B}, Sacrifice a creature: You gain 1 life and draw a card." On turn 3 Bot1 casts Savannah Lions, then sacrifices it
+# to the Barricade (Jet, Ruby and Plains pay {2}{B}). Bot1 goes 20 to 21 and draws: the library drops from 11 to 10 (turn-3 draw, then the draw).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Gibbering Barricade
+Savannah Lions
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gibbering Barricade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Gibbering Barricade.Activate(Sacrifice: Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 10
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard = Savannah Lions
+Bot1.Library.Count = 10

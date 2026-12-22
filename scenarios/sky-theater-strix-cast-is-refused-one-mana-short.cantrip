@@ -1,0 +1,25 @@
+# Sky Theater Strix ({1}{U}) is refused one mana short: 1 untapped sources (Mox Sapphire) cover everything but one generic
+# mana, so the cast is unpayable.
+
+[Bot1 Deck]
+Sky Theater Strix
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sky Theater Strix.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

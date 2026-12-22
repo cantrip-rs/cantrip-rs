@@ -1,0 +1,8 @@
+{
+  "name": "Geralf's Mindcrusher",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When this creature enters, target player mills five cards.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)"
+}

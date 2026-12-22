@@ -1,0 +1,37 @@
+# Keldon Champion: 3/2 Haste; "When this creature enters, it deals 3 damage to target player or planeswalker." Cast on turn 1 for {2}{R}{R}
+# (Black Lotus's red and an Island). The ETB targets Bot2 (20 to 17), and haste lets it attack on turn 1 for 3 more (17 to 14).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Keldon Champion
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Champion.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Keldon Champion > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Keldon Champion.Tapped = true

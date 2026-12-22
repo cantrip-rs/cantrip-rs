@@ -1,0 +1,52 @@
+# Pyre Spawn's trigger is for itself only ("when this creature dies"): Bot2 Shocks its own Ornithopter on turn 2, which dies, and nothing goes on the stack.
+# Bot2 stays at 20 and Pyre Spawn is untouched.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Jet
+Pyre Spawn
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Shock
+Ornithopter
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyre Spawn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Pyre Spawn.Toughness = 4

@@ -1,0 +1,50 @@
+# Horizon Chimera: {2}{G}{U}, 3/2 Flash, Flying, trample; "Whenever you draw a card, you gain 1 life." Cast on turn 1 (Black Lotus's green
+# and an Island's blue). On turn 3 it attacks Bot2 for 3 over Bot2's Grizzly Bears, which cannot block a flyer (block refused), and Bot1's
+# turn 3 draw gains 1 life (20 to 21).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Horizon Chimera
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Horizon Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horizon Chimera > Bot2)
+! Bot2.Block(Grizzly Bears > Horizon Chimera)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 21

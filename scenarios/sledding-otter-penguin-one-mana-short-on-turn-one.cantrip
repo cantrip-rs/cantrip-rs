@@ -1,0 +1,48 @@
+# Sledding Otter-Penguin ({2}{W}, 2/3): "{3}: Put a +1/+1 counter on this creature." Turn 1: Black Lotus pays the cast, so Plains and Mox
+# Pearl (two mana) are one short of {3} and the ability is refused (Mana: short). Turn 3: a third source (Island) lets the ability
+# resolve once, giving a 3/4. Nothing else changes the creature's size.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Sledding Otter-Penguin
+Plains
+Island
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sledding Otter-Penguin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sledding Otter-Penguin.Activate(Mana: short)
+? Bot1.Battlefield.Sledding Otter-Penguin.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sledding Otter-Penguin.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sledding Otter-Penguin.Power = 3
+Bot1.Battlefield.Sledding Otter-Penguin.Toughness = 4
+Bot1.Life = 20

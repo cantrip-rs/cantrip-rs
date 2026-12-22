@@ -1,0 +1,29 @@
+# Bulwark Giant ({5}{W}): the sources tapped (Black Lotus (3 blue), Mox Sapphire, Mox Jet, Mox Ruby) make 6 mana, the cost's worth, but none of it is
+# white, so the cast is refused (Mana: short); after Mox Pearl is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Bulwark Giant
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bulwark Giant.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bulwark Giant.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Bulwark Giant = (absent)

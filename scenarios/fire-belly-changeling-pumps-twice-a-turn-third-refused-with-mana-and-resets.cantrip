@@ -1,0 +1,57 @@
+# Fire-Belly Changeling: "{R}: This creature gets +1/+0 until end of turn. Activate no more than twice each turn." Bot1 casts it on turn 1 with Mox Ruby and Mox Pearl. On turn 3 it is pumped twice with two Mountains (1/1 -> 3/1). A third activation is refused although Mox Ruby still has red mana. On turn 5 the limit is available again: one activation, 1/1 -> 2/1 (the turn-3 pumps ended at cleanup).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Fire-Belly Changeling
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fire-Belly Changeling.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire-Belly Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Fire-Belly Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fire-Belly Changeling.Power = 3
+! Bot1.Battlefield.Fire-Belly Changeling.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire-Belly Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fire-Belly Changeling.Power = 2
+
+[Expect]
+Bot1.Battlefield.Fire-Belly Changeling.Power = 2
+Bot1.Battlefield.Fire-Belly Changeling.Toughness = 1

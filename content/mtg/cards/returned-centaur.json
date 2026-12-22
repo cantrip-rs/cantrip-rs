@@ -1,0 +1,8 @@
+{
+  "name": "Returned Centaur",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie Centaur",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, target player mills four cards."
+}

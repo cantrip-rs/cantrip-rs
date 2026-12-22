@@ -1,0 +1,56 @@
+# Almighty Brushwagg (G, 1/1 Trample): "{3}{G}: +3/+3 until end of turn." T1 Forest casts it. T3: Black Lotus green (GGG) + second Forest (G)
+# pay {3}{G}: the pump makes it 4/4 and it attacks; Bot2 has no blockers, so Bot2 20 to 16. Trample: the damage is not blocked.
+
+[Bot1 Deck]
+Forest
+Almighty Brushwagg
+Black Lotus
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Almighty Brushwagg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Almighty Brushwagg.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Almighty Brushwagg.Power = 4
+? Bot1.Battlefield.Almighty Brushwagg.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Almighty Brushwagg > Bot2)
+? Bot1.Battlefield.Almighty Brushwagg.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 16

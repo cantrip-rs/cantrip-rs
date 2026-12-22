@@ -1,0 +1,38 @@
+# Raka Disciple pays {U},{T} for flying on turn 3 (Island, then Raka's ability targeting itself), and the flying is gone on turn 5: Raka has no
+# keywords left. Raka was cast on turn 1 with Black Lotus's red, so it is not summoning sick on turn 3.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Raka Disciple
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raka Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Raka Disciple.Activate(Ability: {U}; Bot1.Battlefield.Raka Disciple)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raka Disciple.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Raka Disciple.Keywords = (absent)

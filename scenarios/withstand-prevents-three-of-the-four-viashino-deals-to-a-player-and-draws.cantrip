@@ -1,0 +1,80 @@
+# Withstand {2}{W}: prevent the next 3 damage to any target this turn, and draw a card. Pumped Viashino Slaughtermaster (2/2 double strike)
+# deals 2 + 2 = 4 to Bot2 on turn 5. 3 are prevented, Bot2 goes from 20 to 19. Hand is 2 before the cast and 2 after it: the 1 card left plus the draw.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Viashino Slaughtermaster
+Withstand
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viashino Slaughtermaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Withstand.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Viashino Slaughtermaster.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Slaughtermaster.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Viashino Slaughtermaster > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Withstand
+Bot1.Hand.Count = 2

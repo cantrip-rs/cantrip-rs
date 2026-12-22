@@ -1,0 +1,51 @@
+# Reito Lantern ({2} artifact, "{3}: Put target card from a graveyard on the bottom of its owner's library."): on turn 3 Bot1 has two
+# mana (Mox Pearl and Mox Jet) and the {3} ability is refused as Mana: short. A Plains makes the third mana and the Lantern puts Bot2's
+# Shock on the bottom of Bot2's library. Bot2 Shocks Bot1 on turn 2 (Bot1 18 life).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Reito Lantern
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Shock
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reito Lantern.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Reito Lantern.Activate(Bot2.Graveyard.Shock; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Reito Lantern.Activate(Bot2.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Library = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Shock
+Bot1.Life = 18

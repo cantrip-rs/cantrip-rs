@@ -1,0 +1,11 @@
+{
+  "name": "Fire-Belly Changeling",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Changeling (This card is every creature type.)\n{R}: This creature gets +1/+0 until end of turn. Activate no more than twice each turn.",
+  "keywords": [
+    "Changeling"
+  ]
+}

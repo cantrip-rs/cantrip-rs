@@ -1,0 +1,26 @@
+# Agent of Horizons ({2}{G}): the sources tapped (Mox Pearl, Mox Sapphire, Mox Jet) make 3 mana, the cost's worth, but none of it is green, so the
+# cast is refused (Mana: short); after Mox Emerald is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Agent of Horizons
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Agent of Horizons.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Agent of Horizons.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Agent of Horizons = (absent)

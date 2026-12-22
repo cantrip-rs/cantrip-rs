@@ -1,0 +1,59 @@
+# Hekma Sentinels {2}{U} 2/3: "Whenever you cycle or discard a card, this creature gets +1/+1 until end of turn." Bot1 casts it on turn 3 (Island, Mox Pearl,
+# Mox Jet). On turn 4 Bot2 cycles its own Wreck Remover (Cycling {2}, paid with two Islands). That discard is Bot2's, so Bot1's Hekma Sentinels stays 2/3.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Hekma Sentinels
+Island x20
+[Bot2 Deck]
+Wreck Remover
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hekma Sentinels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wreck Remover.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Hekma Sentinels.Power = 2
+Bot1.Battlefield.Hekma Sentinels.Toughness = 3
+Bot2.Graveyard = Wreck Remover

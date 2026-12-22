@@ -1,0 +1,53 @@
+# Trip Noose {2}, artifact: "{2}, {T}: Tap target creature." On turn 3 Bot2 has Mox Sapphire (a noncreature artifact) and a Memnite. Bot1 is refused
+# with Bot2 (a player) and with Mox Sapphire (not a creature), then taps Bot2's Memnite with Mox Ruby and a Forest.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Trip Noose
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trip Noose.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Trip Noose.Activate(Ability: {2}, {T}; Bot2)
+! Bot1.Battlefield.Trip Noose.Activate(Ability: {2}, {T}; Bot2.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Trip Noose.Activate(Ability: {2}, {T}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Life = 20

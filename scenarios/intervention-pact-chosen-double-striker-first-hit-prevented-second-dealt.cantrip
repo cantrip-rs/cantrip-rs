@@ -1,0 +1,44 @@
+# Intervention Pact with a double striker as the chosen source. Bot2's Zetalpa, Primal Dawn (4/8, double strike, flying, trample, vigilance,
+# indestructible; cast turn 2 with three Black Lotus) attacks Bot1 on turn 4. Bot1 chooses Zetalpa with the Pact. The first-strike hit
+# of 4 is the chosen source's next damage: it is prevented, and Bot1 gains 4 life (the damage prevented, 20 -> 24). The Pact is used up,
+# so the regular-damage hit of 4 is dealt (24 -> 20). Bot1 ends at 20 (the engine's life gain equals the damage prevented, as the Pact's
+# text says: "You gain life equal to the damage prevented this way").
+
+[Bot1 Deck]
+Intervention Pact
+Plains x20
+
+[Bot2 Deck]
+Black Lotus x3
+Zetalpa, Primal Dawn
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#3.Activate(Color: White)
+Bot2.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Zetalpa, Primal Dawn.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Zetalpa, Primal Dawn > Bot1)
+Bot1.Hand.Intervention Pact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Zetalpa, Primal Dawn)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Zetalpa, Primal Dawn.Power = 4
+
+[Expect]
+Bot1.Life = 20

@@ -1,0 +1,62 @@
+# Crimson Muckwader {1}{R}, 2/1: "This creature gets +1/+1 as long as you control a Swamp." and "{2}{B}: Regenerate this creature." With a Swamp it
+# is 3/2 (cast T1 with Mox Ruby and Swamp). It attacks for 3 on turn 3 (20 -> 17). On turn 4 Bot2 Bolts it; Bot1 pays {2}{B} (Swamp, Mox Jet, Island)
+# to regenerate: Muckwader survives undamaged and Lightning Bolt goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Swamp
+Crimson Muckwader
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crimson Muckwader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Muckwader.Power = 3
+? Bot1.Battlefield.Crimson Muckwader.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Crimson Muckwader > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.End]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Crimson Muckwader)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crimson Muckwader.Activate(Ability: {2}{B})
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Crimson Muckwader.Power = 3
+Bot1.Battlefield.Crimson Muckwader.Damage = 0
+Bot2.Graveyard = Lightning Bolt
+Bot2.Life = 17

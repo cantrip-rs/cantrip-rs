@@ -1,0 +1,8 @@
+{
+  "name": "Ashiok's Skulker",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Nightmare",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "{3}{U}: This creature can't be blocked this turn."
+}
