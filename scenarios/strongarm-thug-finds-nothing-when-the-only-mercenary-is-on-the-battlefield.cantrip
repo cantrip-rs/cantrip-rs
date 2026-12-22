@@ -1,0 +1,57 @@
+# Strongarm Thug: its ETB targets a Mercenary card in your graveyard (CR 115.1). Here Bot1's only Mercenary, Cateran Brute, is alive on the
+# battlefield, so no card in the graveyard is a legal target: the trigger has nothing to return, nothing moves, and the Brute stays put.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Plains
+Cateran Brute
+Strongarm Thug
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cateran Brute.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Strongarm Thug.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Strongarm Thug.Power = 1
+Bot1.Battlefield.Cateran Brute.Power = 2
+Bot1.Graveyard.Count = 0

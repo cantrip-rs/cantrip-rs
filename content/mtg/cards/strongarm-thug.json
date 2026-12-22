@@ -1,0 +1,8 @@
+{
+  "name": "Strongarm Thug",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Mercenary",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may return target Mercenary card from your graveyard to your hand."
+}

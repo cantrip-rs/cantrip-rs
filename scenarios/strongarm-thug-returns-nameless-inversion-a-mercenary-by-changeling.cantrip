@@ -1,0 +1,48 @@
+# Strongarm Thug: "When this creature enters, you may return target Mercenary card from your graveyard to your hand." Any
+# Mercenary card will do, permanent or not: Nameless Inversion (a Kindred instant with changeling, CR 702.73a, so a Mercenary
+# in the graveyard too) kills Bot1's own Llanowar Elves on turn 3, and the Thug, entering on turn 5, returns it to the hand.
+# The Elves (not a Mercenary) are no legal target, so the Inversion is chosen without a question and the Elves stay.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Swamp
+Nameless Inversion
+Strongarm Thug
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Llanowar Elves; Nameless Inversion
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Strongarm Thug.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Llanowar Elves
+Bot1.Hand = Island; Island; Island; Nameless Inversion
