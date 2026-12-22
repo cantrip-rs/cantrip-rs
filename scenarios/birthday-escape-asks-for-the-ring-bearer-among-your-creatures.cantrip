@@ -1,0 +1,35 @@
+# Birthday Escape with two creatures: after drawing Mox Ruby, Bot1 must choose a Ring-bearer and chooses Ornithopter; Memnite is not one.
+
+[Bot1 Deck]
+Island
+Birthday Escape
+Memnite
+Ornithopter
+Island
+Island
+Island
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Mox Ruby
+Bot1.Battlefield.Ornithopter.RingBearer = true
+Bot1.Battlefield.Memnite.RingBearer = (absent)
+Bot1.RingTempted = 1
