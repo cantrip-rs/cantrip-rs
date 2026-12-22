@@ -1,0 +1,33 @@
+# Pitfall Trap: its target must be an attacking creature without flying. Bot2's Ornithopter attacks alone on turn 4, so the
+# condition "exactly one attacker" holds, but the only attacker flies and cannot be targeted. The {W} cast is refused and the
+# Ornithopter (0 power) deals no damage. Bot2 has no other permanent, so Bot2's battlefield is just the Ornithopter.
+
+[Bot1 Deck]
+Plains
+Pitfall Trap
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Hand.Pitfall Trap.Cast(Bot2.Battlefield.Ornithopter#1; Ability: Pay {W})
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Count = 1

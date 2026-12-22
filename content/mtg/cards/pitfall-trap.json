@@ -1,0 +1,6 @@
+{
+  "name": "Pitfall Trap",
+  "manaCost": "{2}{W}",
+  "type": "Instant — Trap",
+  "oracleText": "If exactly one creature is attacking, you may pay {W} rather than pay this spell's mana cost.\nDestroy target attacking creature without flying."
+}
