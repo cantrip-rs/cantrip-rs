@@ -1,0 +1,30 @@
+# Tavern Scoundrel: a lost flip triggers nothing; the permanent, here a land, stays sacrificed.
+
+[Bot1 Deck]
+Tavern Scoundrel
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tavern Scoundrel.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tavern Scoundrel.Activate(Sacrifice: Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mountain
+Bot1.Battlefield = Mox Ruby; Tavern Scoundrel
