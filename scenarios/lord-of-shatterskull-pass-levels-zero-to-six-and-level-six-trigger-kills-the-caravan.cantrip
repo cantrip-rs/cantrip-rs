@@ -1,0 +1,146 @@
+# Lord of Shatterskull Pass (CR 711.2a, CR 702.87): 3/3 at level 0 (one below the first band), 6/6 at level 1 and at level 5 (first and
+# last of the band, no attack trigger), and at level 6 (first of the next band) it still attacks as 6/6 but its trigger "Whenever this
+# creature attacks, it deals 6 damage to each creature defending player controls" kills Bot2's Caravan Escort before blocks. Level up
+# {1}{R} is paid from Mountains and the moxen; at level 5 Caravan Escort survives the attack. The level-6 trigger deals exactly 6 to
+# each creature Bot2 controls, so Wall of Stone (0/8) is left with 6 damage, and none to Bot2's planeswalker Chandra, Acolyte of Flame,
+# which keeps its 4 loyalty (Bot2 casts both on turn 6).
+
+[Bot1 Deck]
+Mountain x2
+Lord of Shatterskull Pass
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Caravan Escort
+Wall of Stone
+Chandra, Acolyte of Flame
+Mox Ruby
+Mox Jet
+Mountain
+Mountain x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lord of Shatterskull Pass.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 3
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caravan Escort.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 1
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 3
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 6
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lord of Shatterskull Pass > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+? Bot2.Battlefield.Caravan Escort.Power = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Chandra, Acolyte of Flame.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Chandra, Acolyte of Flame.Counters.Loyalty = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 6
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Lord of Shatterskull Pass > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Graveyard = Caravan Escort
+? Bot2.Battlefield.Wall of Stone.Damage = 6
+? Bot2.Battlefield.Chandra, Acolyte of Flame.Counters.Loyalty = 4
+? Bot2.Life = 8
+
+[Expect]
+Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 6
+Bot1.Battlefield.Lord of Shatterskull Pass.Power = 6
+Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 6
+Bot2.Graveyard.Count = 1
+Bot2.Life = 8
+Bot2.Battlefield.Wall of Stone.Damage = 6
+Bot2.Battlefield.Chandra, Acolyte of Flame.Counters.Loyalty = 4

@@ -1,0 +1,8 @@
+{
+  "name": "Lord of Shatterskull Pass",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Minotaur Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Level up {1}{R} ({1}{R}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-5\n6/6\nLEVEL 6+\n6/6\nWhenever this creature attacks, it deals 6 damage to each creature defending player controls."
+}
