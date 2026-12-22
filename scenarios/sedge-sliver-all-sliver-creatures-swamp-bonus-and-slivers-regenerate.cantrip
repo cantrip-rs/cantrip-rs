@@ -1,0 +1,53 @@
+# Sedge Sliver {2}{R}, 2/2: "All Sliver creatures have "This creature gets +1/+1 as long as you control a Swamp."" and "All
+# Slivers have "{B}: Regenerate this permanent."" Bot1 casts Sedge on turn 1 with a Swamp (so Sedge gets its bonus: 3/3), then
+# Plated Sliver (Bot2, cast turn 2) gets no bonus because Bot2 controls no Swamp. Plated's own +0/+1 shows as toughness 2, and
+# Sedge's toughness is 4 once Plated is in play (Plated gives every Sliver +0/+1). Regenerate is refused when no black mana is
+# left (turn 1), and works on turn 3.
+
+[Bot1 Deck]
+Sedge Sliver
+Mox Ruby
+Mox Jet
+Swamp x21
+
+[Bot2 Deck]
+Plated Sliver
+Mox Pearl
+Plains x21
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sedge Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sedge Sliver.Power = 3
+! Bot1.Battlefield.Sedge Sliver.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plated Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Plated Sliver.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sedge Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sedge Sliver.Power = 3
+Bot1.Battlefield.Sedge Sliver.Toughness = 4
+Bot2.Battlefield.Plated Sliver.Power = 1
+Bot2.Battlefield.Plated Sliver.Toughness = 2

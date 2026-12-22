@@ -1,0 +1,62 @@
+# Sedge Sliver: "All Slivers" have the regeneration, so Firdoch Core, a Sliver that is no creature, has it. Nameless Inversion
+# takes Sedge's creature types: it is no Sliver, and has neither the Swamp bonus nor the regeneration, though Bot1 controls
+# Swamps. Giant Growth keeps it alive: 2/2, +3/+3 and +3/-3 is 8/2, not 9/3.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Sedge Sliver
+Firdoch Core
+Giant Growth
+Nameless Inversion
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sedge Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sedge Sliver.Power = 2
+Bot1.Hand.Swamp.Play
+? Bot1.Battlefield.Sedge Sliver.Power = 3
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Firdoch Core.Activate(Ability: any color; Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Sedge Sliver)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sedge Sliver.Power = 6
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Sedge Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Sedge Sliver.Activate
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Sedge Sliver.Subtypes = (absent)
+Bot1.Battlefield.Sedge Sliver.Power = 8
+Bot1.Battlefield.Sedge Sliver.Toughness = 2
