@@ -1,0 +1,11 @@
+{
+  "name": "Silkweaver Elite",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Archer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nRevolt — When this creature enters, if a permanent left the battlefield under your control this turn, draw a card.",
+  "keywords": [
+    "Reach"
+  ]
+}
