@@ -2994,7 +2994,7 @@ pub fn tap_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem) -
 /// 608.2b): the targets still legal are tapped together, then each is held tapped through the next untap step of whoever controls
 /// it as that step comes, one already tapped included; with none chosen it does nothing.
 /// Tamiyo, Compleated Sage (up to one artifact or creature), Tamiyo, Field Researcher (up to two nonland permanents), Chilling
-/// Grasp and Snow Day (up to two creatures), Ojutai's Breath and Abominable Treefolk (one creature) and Berg Strider (if snow
+/// Grasp, Permafrost Trap and Snow Day (up to two creatures), Ojutai's Breath and Abominable Treefolk (one creature) and Berg Strider (if snow
 /// mana was spent) print it.
 pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
@@ -3692,6 +3692,13 @@ pub fn target_becomes_color<const COLOR: u8>(g: &mut dyn Game, item: &StackItem)
     let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
     let colors = g.words(item.object).colors(ColorSet::of(Color::ALL[COLOR as usize]));
     g.add_effect(item.object, object, EffectKind::SetColors(colors), Duration::Indefinite);
+    Ok(())
+}
+
+/// "[This] deals N damage divided as you choose among [targets]" as the whole effect (CR 601.2d, 608.2b): `damage_divided`, each
+/// target still legal dealt the share announced for it. Twin Bolt, Pyrokinesis, Fire Covenant and Arrow Volley Trap print it.
+pub fn damage_divided_among_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::damage_divided(g, item);
     Ok(())
 }
 
@@ -4715,6 +4722,15 @@ pub fn first_target_becomes_artifact_creature_with_base_pt(g: &mut dyn Game, ite
         g.add_effect(item.object, permanent, EffectKind::SetPt(power, toughness), Duration::EndOfTurn);
     });
     true
+}
+
+/// "[This spell] deals damage to target player equal to the number of cards in that player's hand" (CR 608.2h, 120.3): the hand
+/// as it is when this resolves, and no damage at all from an empty one (CR 120.8). Storm Seeker and Runeflare Trap print it.
+pub fn damage_target_player_for_cards_in_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let amount = damage_for_cards_in_hand(g, player);
+    g.damage_together(&[(item.object, Target::Player(player), amount)]);
+    Ok(())
 }
 
 /// Damage equal to the number of cards in a player's hand (CR 608.2h).

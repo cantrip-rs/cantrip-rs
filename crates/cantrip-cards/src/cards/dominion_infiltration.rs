@@ -21,17 +21,8 @@ fn infiltration(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Exile those tokens at the beginning of the next end step." Only the same token objects still on the battlefield
-/// are exiled; tokens that changed zones are no longer those permanents (CR 603.7c, 400.7).
-fn exile_created(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let created = g.event_objects(item).to_vec();
-    let still_present: Vec<_> = created.into_iter().filter(|&id| targets::permanent(g, id)).collect();
-    g.exile_all(&still_present);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE_AN_OPPONENT_CONTROLS.counted()], infiltration),
-    delayed: &[delayed_trigger(exile_created, "Exile those tokens at the beginning of the next end step.")],
+    delayed: &[delayed_trigger(delayed::exile_subject, "Exile those tokens at the beginning of the next end step.")],
     ..oracle::DOMINION_INFILTRATION
 };
