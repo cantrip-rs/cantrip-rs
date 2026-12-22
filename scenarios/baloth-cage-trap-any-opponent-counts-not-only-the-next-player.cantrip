@@ -1,0 +1,56 @@
+# Baloth Cage Trap: "an opponent" is any of them. In a three-player game Bot3, who is not the next player after Bot1, has an
+# artifact enter on its turn 3 and Bot2 has none: Bot1 pays {1}{G}. While only Bot2's green creature has entered, on turn 2,
+# the {1}{G} way is refused.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Baloth Cage Trap
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Bot3 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+! Bot1.Hand.Baloth Cage Trap.Cast(Ability: Pay {1}{G})
+? Bot1.Mana = {G}{G}
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Baloth Cage Trap.Cast(Ability: Pay {1}{G})
+? Bot1.Mana =
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Beast Token.Power = 4
+Bot1.Battlefield.Count = 5
+Bot3.Battlefield.Count = 1
+Bot1.Graveyard = Baloth Cage Trap

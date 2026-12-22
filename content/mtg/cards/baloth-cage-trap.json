@@ -1,0 +1,6 @@
+{
+  "name": "Baloth Cage Trap",
+  "manaCost": "{3}{G}{G}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent had an artifact enter the battlefield under their control this turn, you may pay {1}{G} rather than pay this spell's mana cost.\nCreate a 4/4 green Beast creature token."
+}

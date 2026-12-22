@@ -1,0 +1,38 @@
+# Baloth Cage Trap: "If an opponent had an artifact enter the battlefield under their control this turn, you may pay {1}{G} rather
+# than pay this spell's mana cost." Bot2 casts Ornithopter on turn 2; Bot1 holds priority in that main phase, pays {1}{G} with two
+# Mox Emeralds, and makes a 4/4 green Beast for Bot1. Bot2's Ornithopter is still there and Bot2's life is unchanged.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Baloth Cage Trap
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Baloth Cage Trap.Cast(Ability: Pay {1}{G})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Beast Token.Power = 4
+Bot1.Battlefield.Beast Token.Toughness = 4
+Bot1.Battlefield.Beast Token.Colors = Green
+Bot1.Battlefield.Beast Token.Types = Creature
+Bot2.Battlefield.Count = 1
+Bot1.Life = 20
+Bot2.Life = 20
