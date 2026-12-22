@@ -130,6 +130,7 @@ pub mod mentor;
 pub mod monarch;
 pub mod mutate;
 pub mod myriad;
+pub mod exploit;
 pub mod extort;
 pub mod evolve;
 pub mod mobilize;
