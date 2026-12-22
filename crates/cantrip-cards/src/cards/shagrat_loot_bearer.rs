@@ -7,12 +7,13 @@ use cantrip_oracle as oracle;
 
 /// "Whenever Shagrat attacks, attach up to one target Equipment to it. Then amass Orcs X, where X is the number of Equipment attached
 /// to Shagrat." (CR 701.3a, 701.47a): the Equipment is attached first, then every Equipment attached to Shagrat is counted, including
-/// any already there; with no Equipment chosen X is that count, and with the chosen Equipment illegal nothing happens.
+/// any already there; with no Equipment chosen X is that count, and with the chosen Equipment illegal nothing happens. If Shagrat has
+/// left the battlefield, nothing is attached and X is the number attached to it as it last was there (CR 608.2h, 113.7a).
 fn attach_then_amass_by_equipment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(equipment) = targets::object(g, item, 0) {
         g.attach(equipment, item.object);
     }
-    let x = attach::equipment_attached_to(g, item.object).len() as i32;
+    let x = attach::equipment_last_attached_to(g, item.object).len() as i32;
     amass(g, item.controller, item.object, &tokens::ORC_ARMY, Subtype::Orc, x)
 }
 

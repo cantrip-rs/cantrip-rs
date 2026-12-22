@@ -157,9 +157,28 @@ pub fn attach_together(g: &mut dyn Game, attachments: &[ObjectId], host: ObjectI
 }
 
 /// The Equipment attached to `creature` (CR 301.5a, 301.5c), through the layers, whoever controls them: those permanents on the
-/// battlefield that are Equipment and attached to it. Whiplash counts them; Cloud, Midgar Mercenary asks whether there are any.
+/// battlefield that are Equipment and attached to it. Light of Judgment chooses among them. An ability that asks it of a permanent
+/// that may have left by then asks `equipment_last_attached_to`.
 pub fn equipment_attached_to(q: &dyn Query, creature: ObjectId) -> Vec<ObjectId> {
     q.state().battlefield().iter().copied().filter(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment)).collect()
+}
+
+/// The Equipment attached to `permanent` as an ability about it asks when it resolves (CR 608.2h, 113.7a): those attached now
+/// while it is on the battlefield, or, once it has left, those that were as it last was there, wherever they have gone since:
+/// the ones that left with it included, one that had moved or left before it not (`Event::Unattached::equipped_left`). A
+/// permanent that is phased out does not exist (CR 702.26b), so nothing is seen attached to it. Shagrat, Loot Bearer and
+/// Whiplash count them, Cloud, Midgar Mercenary asks whether there were any, and Zack Fair attaches one that is still there.
+pub fn equipment_last_attached_to(q: &dyn Query, permanent: ObjectId) -> Vec<ObjectId> {
+    if is_live(q, permanent) {
+        return equipment_attached_to(q, permanent);
+    }
+    let unattached = q.history().select(EventQuery::kind(EventMask::UNATTACHED).object(permanent));
+    unattached
+        .filter_map(|r| match r.event {
+            Event::Unattached { attachment, from, equipped_left: true } if from == permanent => Some(attachment),
+            _ => None,
+        })
+        .collect()
 }
 
 /// "The number of other creatures you control with a [subtype] attached to them" (CR 301.5, 205.3g): `controller`'s creatures
@@ -187,8 +206,8 @@ pub fn auras_and_equipment_attached_to(view: &dyn LayerQuery, host: ObjectId) ->
         .count()
 }
 
-/// "Equipped" (CR 301.5a): an Equipment is attached to `creature`. Whiplash, Swordsman, Sharp Scoundrel and Cloud, Midgar Mercenary
-/// ask it.
+/// "Equipped" (CR 301.5a): an Equipment is attached to `creature`, on the battlefield now. Swordsman, Sharp Scoundrel, Barret
+/// Wallace and Item Shopkeep ask it.
 pub fn is_equipped(q: &dyn Query, creature: ObjectId) -> bool {
     q.state().battlefield().iter().any(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment))
 }

@@ -1,0 +1,51 @@
+# Shagrat, Loot Bearer attacks with Paradise Mantle attached and no Equipment targeted; Bot2 exiles it with Swords to
+# Plowshares in response. X is the number of Equipment attached to Shagrat as it last was on the battlefield (CR 608.2h,
+# 113.7a), one: Bot1 amasses Orcs 1, though the Mantle is attached to nothing now.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Paradise Mantle
+Shagrat, Loot Bearer
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shagrat, Loot Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Bot1.Battlefield.Shagrat, Loot Bearer; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Shagrat, Loot Bearer > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Shagrat, Loot Bearer)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Paradise Mantle.AttachedTo = (absent)

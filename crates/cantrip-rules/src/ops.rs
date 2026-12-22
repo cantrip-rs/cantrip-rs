@@ -308,12 +308,13 @@ fn move_together_seen(cx: &mut Cx, moves: &[Moving], reason: ZoneReason) -> (Vec
 
 /// The attachments a departure ends (CR 701.3d), read before anything leaves: each permanent of `battlefield` attached to a
 /// permanent still there, where it or what it is attached to is `leaving` - an attachment leaving, and every one attached to
-/// something leaving. Each pair once, as `battlefield` holds each permanent once.
+/// something leaving. Each pair once, as `battlefield` holds each permanent once. An Equipment whose host leaves is told to
+/// have been on it as it left (`equipped_left`), its characteristics read here, before anything has.
 fn attachments_ending<'a>(cx: &'a Cx, battlefield: &'a [ObjectId], leaving: impl Fn(ObjectId) -> bool + 'a) -> impl Iterator<Item = Event> + 'a {
     battlefield.iter().filter_map(move |&a| {
         let host = cx.s().obj(a).attached_to?;
         (live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host)))
-            .then_some(Event::Unattached { attachment: a, from: host })
+            .then(|| Event::Unattached { attachment: a, from: host, equipped_left: leaving(host) && cx.chars(a).has_subtype(Subtype::Equipment) })
     })
 }
 
@@ -721,7 +722,12 @@ fn move_together_entering_moves(
     // of theirs ends for their sake.
     if !regenerating.is_empty() || !shielded.is_empty() || !replaced.is_empty() || plans.len() < planned {
         let moving = |id: &ObjectId| plans.iter().any(|p| p.m.id == *id);
-        events.retain(|e| !matches!(e, Event::Unattached { attachment, from } if !moving(attachment) && !moving(from)));
+        events.retain(|e| !matches!(e, Event::Unattached { attachment, from, .. } if !moving(attachment) && !moving(from)));
+        for event in &mut events {
+            if let Event::Unattached { from, equipped_left, .. } = event {
+                *equipped_left &= moving(from);
+            }
+        }
     }
     let mut rebounds: Vec<(ObjectId, PlayerId, CardId)> = Vec::new();
     let mut plots: Vec<ObjectId> = Vec::new();
@@ -1232,7 +1238,7 @@ pub fn attach(cx: &mut Cx, attachment: ObjectId, host: ObjectId) -> bool {
         && live(cx.s(), old)
         && cx.s().obj(old).zone.is(ZoneKind::Battlefield)
     {
-        cx.emit(Event::Unattached { attachment, from: old });
+        cx.emit(Event::Unattached { attachment, from: old, equipped_left: false });
     }
     cx.st().update_obj(attachment, |o| o.attached_to = Some(host));
     cx.st().give_new_timestamp(attachment);
@@ -1261,7 +1267,7 @@ pub fn unattach(cx: &mut Cx, attachment: ObjectId) {
     // A host that has already left was unattached from as it left, and announced then. Announced before it happens: what
     // triggers on it looks back on the game as it was just before (CR 603.10c), still attached.
     if live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) {
-        cx.emit(Event::Unattached { attachment, from: host });
+        cx.emit(Event::Unattached { attachment, from: host, equipped_left: false });
     }
     cx.st().update_obj(attachment, |o| (o.attached_to, o.bestowed) = (None, false));
     // The board changed after the event was announced: what "for as long as" durations (CR 611.2b) and control (CR 613.1b)

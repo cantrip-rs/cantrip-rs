@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// time (CR 603.10c), so leaving the battlefield triggers it. "That permanent" is the one it was attached to.
 fn unattached(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::Unattached { attachment, from } if *attachment == source => Fired::about(Target::Object(*from)),
+        Event::Unattached { attachment, from, .. } if *attachment == source => Fired::about(Target::Object(*from)),
         _ => None,
     }
 }

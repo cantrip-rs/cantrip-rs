@@ -491,7 +491,13 @@ pub enum Event {
     /// resolved, or the gift triggered ability of a permanent they control resolved.
     GaveGift { player: PlayerId, to: PlayerId, gift: Gift },
     /// An Aura or Equipment stopped being attached to `from` (CR 701.3d): moved, unattached, or either one left.
-    Unattached { attachment: ObjectId, from: ObjectId },
+    Unattached { attachment: ObjectId, from: ObjectId,
+        /// `from` left the battlefield in this same event, equipped by `attachment` (CR 301.5a), which was an Equipment then:
+        /// what was attached to it as it last was there (CR 608.2h). Derived from the actual moves after replacement and
+        /// kept here because records side by side cannot tell an Equipment that left with its creature from one that left
+        /// just before it. `cantrip_mechanics::attach::equipment_last_attached_to` asks it.
+        equipped_left: bool,
+    },
     /// An Aura, Equipment or Fortification became attached to `to` (CR 701.3a, 301.5, 303.4): an object, or a player an
     /// Aura enchants. Raised wherever it really does - attached by an effect or an equip, reconfigure or bestow ability, moved
     /// onto it from something else (after that move's `Unattached`, CR 701.3d), or entering the battlefield attached to it
@@ -973,7 +979,7 @@ impl Event {
             | Event::BecameSaddled { permanent } => permanent == object,
             Event::Mutated { permanent, spell, .. } => permanent == object || spell == object,
             Event::Melded { permanent, card } => permanent == object || card == object,
-            Event::Unattached { attachment, from } => attachment == object || from == object,
+            Event::Unattached { attachment, from, .. } => attachment == object || from == object,
             Event::Attached { attachment, to } => attachment == object || to == Target::Object(object),
             Event::ManaSpent { source, on, .. } => source == object || on == object,
             Event::SpentOnX { on, .. } => on == object,
