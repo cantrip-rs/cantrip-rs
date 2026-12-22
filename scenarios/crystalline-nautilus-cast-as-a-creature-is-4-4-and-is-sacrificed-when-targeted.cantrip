@@ -1,0 +1,40 @@
+# Crystalline Nautilus cast as a creature for {2}{U} on turn 1 (Black Lotus adds three blue): a 4/4 Enchantment Creature. When an
+# opponent's Disenchant targets it, its own trigger ("becomes the target of a spell or ability, sacrifice it", CR 603.2, 701.21a) sacrifices
+# it before Disenchant resolves. The Lotus pays for the whole cast, so the pool is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Crystalline Nautilus
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crystalline Nautilus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Crystalline Nautilus)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Crystalline Nautilus = (absent)
+
+[Expect]
+Bot1.Battlefield.Crystalline Nautilus = (absent)
+Bot2.Life = 20
