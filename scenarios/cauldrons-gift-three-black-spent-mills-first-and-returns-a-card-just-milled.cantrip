@@ -1,0 +1,45 @@
+# Cauldron's Gift, adamant: three black mana (Black Lotus) with a red and a white pay {4}{B}, so Bot1 mills four cards first. The creature
+# card may be one just milled: Hill Giant (3/3) comes back with a +1/+1 counter, a 4/4. Lightning Bolt is no creature card, and two creature
+# cards are one too many.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Cauldron's Gift
+Swamp
+Swamp
+Swamp
+Hill Giant
+Lightning Bolt
+Grizzly Bears
+Swamp
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cauldron's Gift.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library = Plains; Swamp
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Hill Giant; Grizzly Bears)
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hill Giant.Power = 4
+Bot1.Battlefield.Hill Giant.Toughness = 4
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Graveyard = Cauldron's Gift; Swamp; Grizzly Bears; Lightning Bolt; Black Lotus

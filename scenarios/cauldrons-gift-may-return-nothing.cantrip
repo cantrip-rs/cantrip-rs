@@ -1,0 +1,36 @@
+# Cauldron's Gift: "You may choose a creature card in your graveyard." Bot1, having milled Hill Giant with three black mana spent, chooses
+# none: the card stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Cauldron's Gift
+Swamp
+Swamp
+Swamp
+Hill Giant
+Swamp
+Swamp
+Swamp
+Plains
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cauldron's Gift.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Pearl
+Bot1.Graveyard = Cauldron's Gift; Swamp; Swamp; Swamp; Hill Giant; Black Lotus
