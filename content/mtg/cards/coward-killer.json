@@ -1,0 +1,18 @@
+{
+  "name": "Coward // Killer",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Coward",
+      "manaCost": "{1}{R}",
+      "type": "Sorcery",
+      "oracleText": "Target creature can't block this turn and becomes a Coward in addition to its other types until end of turn.\nTime travel. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)"
+    },
+    {
+      "name": "Killer",
+      "manaCost": "{2}{R}{R}",
+      "type": "Sorcery",
+      "oracleText": "Killer deals 3 damage to target creature and each other creature that shares a creature type with it."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# Killer ({2}{R}{R}): it targets Bot2's Goblin Piker, and Bot1's and Bot2's Raging Goblins share Goblin with it, so all three
+# are dealt 3 damage. The Memnite, a Construct, shares no type and is unharmed.
+
+[Bot1 Deck]
+Mountain
+Raging Goblin
+Black Lotus
+Mox Jet
+Coward // Killer
+Mountain x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Raging Goblin
+Goblin Piker
+Memnite
+Black Lotus
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coward // Killer.Cast(Bot2.Battlefield.Goblin Piker; Ability: Killer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet
+Bot2.Battlefield = Memnite; Mountain; Mox Pearl; Mox Ruby
+Bot2.Battlefield.Memnite.Damage = 0

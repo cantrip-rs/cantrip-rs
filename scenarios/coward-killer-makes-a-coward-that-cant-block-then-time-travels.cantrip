@@ -1,0 +1,58 @@
+# Coward ({1}{R}): Bot2's Memnite becomes a Coward as well as a Construct and can't block this turn, and Bot1 time travels:
+# the Rotating Fireplace's one time counter becomes two. The turn after, the Memnite is no Coward and can block.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Rotating Fireplace
+Mox Ruby
+Mox Jet
+Coward // Killer
+Mountain x14
+
+[Bot2 Deck]
+Memnite
+Mountain x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rotating Fireplace.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Coward // Killer.Cast(Bot2.Battlefield.Memnite; Ability: Coward; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coward // Killer.Cast(Bot2.Battlefield.Memnite; Ability: Coward)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Rotating Fireplace)
+? Bot1.Battlefield.Rotating Fireplace.Counters.Time = 2
+? Bot2.Battlefield.Memnite.Subtypes = Construct; Coward
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite; Mountain

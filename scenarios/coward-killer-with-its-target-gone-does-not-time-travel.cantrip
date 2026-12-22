@@ -1,0 +1,51 @@
+# Coward (CR 608.2b): Bot2 kills the target Memnite in response, so the spell does nothing: no time travel, and the Rotating
+# Fireplace keeps one time counter.
+
+[Bot1 Deck]
+Black Lotus
+Rotating Fireplace
+Mox Ruby
+Mox Jet
+Coward // Killer
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rotating Fireplace.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coward // Killer.Cast(Bot2.Battlefield.Memnite; Ability: Coward)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Rotating Fireplace.Counters.Time = 1
+Bot1.Graveyard = Coward // Killer; Black Lotus
