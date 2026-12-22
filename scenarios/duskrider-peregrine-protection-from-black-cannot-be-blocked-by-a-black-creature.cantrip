@@ -1,0 +1,63 @@
+# Duskrider Peregrine, Protection from black: Bot2's black Abyssal Specter (a flier, so it could otherwise block) cannot block it.
+# The block is rejected (!) and the 3-power attacker is unblocked, so Bot2 goes to 17.
+
+[Bot1 Deck]
+Plains
+Plains
+Duskrider Peregrine
+Plains x17
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Abyssal Specter
+Swamp x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Duskrider Peregrine.Suspend
+? Bot1.Exile.Duskrider Peregrine.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Swamp#3.Activate
+Bot2.Battlefield.Swamp#4.Activate
+Bot2.Hand.Abyssal Specter.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Duskrider Peregrine > Bot2)
+[T9 Bot1.DeclareBlockers]
+! Bot2.Block(Abyssal Specter > Duskrider Peregrine)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Duskrider Peregrine.Tapped = true

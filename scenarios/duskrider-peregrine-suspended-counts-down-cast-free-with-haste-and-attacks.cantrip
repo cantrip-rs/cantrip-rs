@@ -1,0 +1,39 @@
+# Duskrider Peregrine (Suspend 3-{1}{W}, CR 702.62a): 3 time counters on it when exiled on turn 3; one comes off at each of Bot1's
+# upkeeps; the last comes off on turn 9 and it is cast without paying its mana cost. It has haste, so it attacks that turn.
+
+[Bot1 Deck]
+Plains
+Plains
+Duskrider Peregrine
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Duskrider Peregrine.Suspend
+? Bot1.Exile.Duskrider Peregrine.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Duskrider Peregrine.Counters.Time = 2
+[T7 Bot1.Main1]
+? Bot1.Exile.Duskrider Peregrine.Counters.Time = 1
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.Main1]
+Bot1.Pass
+? Bot1.Battlefield.Duskrider Peregrine.Keywords = Flying; Haste; Suspend
+Bot1.Attack(Duskrider Peregrine > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Duskrider Peregrine.Tapped = true
