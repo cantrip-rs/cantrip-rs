@@ -95,6 +95,10 @@ impl Query for Announcing<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -268,6 +272,11 @@ impl Query for Watch<'_> {
     fn can_untap(&self, permanent: ObjectId) -> bool {
         self.w.told.set(true);
         self.q.can_untap(permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.w.told.set(true);
+        self.q.can_gain_life(player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {

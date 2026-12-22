@@ -420,6 +420,10 @@ impl Query for Given<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -591,6 +595,10 @@ impl Query for Reader<'_> {
 
     fn can_untap(&self, permanent: ObjectId) -> bool {
         crate::ops::can_untap(self, self.cards, permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        crate::ops::can_gain_life(self, self.cards, player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {

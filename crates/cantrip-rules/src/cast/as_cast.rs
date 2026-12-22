@@ -256,6 +256,10 @@ impl Query for AsSpell<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -414,6 +418,10 @@ impl Query for WithWords<'_> {
 
     fn can_untap(&self, permanent: ObjectId) -> bool {
         self.q.can_untap(permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
@@ -767,6 +775,10 @@ impl Query for AsFace<'_> {
         self.cx.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.cx.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.cx.goaders(creature)
     }
@@ -965,6 +977,10 @@ impl Query for QueryAsFace<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -1094,6 +1110,10 @@ impl Query for WithX<'_> {
 
     fn can_untap(&self, permanent: ObjectId) -> bool {
         self.q.can_untap(permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {

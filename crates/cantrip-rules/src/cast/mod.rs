@@ -437,7 +437,7 @@ pub(crate) fn cast(
         || def.kicker.is_some()
         || modes_after_costs
         || def.cost_of_targets.is_some()
-        || !splice::onto(cx, player, spell).is_empty();
+        || !splice::onto(cx, player, spell, &extra_parts).is_empty();
     let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || !def.own_cost_changes.is_empty() || lasting_changes(cx));
     let mut lessened: Vec<Lessened> = Vec::new();
     {
@@ -663,7 +663,7 @@ pub(crate) fn cast(
     }
     // CR 702.47a-b: as an Arcane spell is cast, cards with splice onto Arcane may be revealed from the hand and their
     // cost paid; their spell abilities are added to this spell's, after its own, in the order chosen.
-    let eligible = splice::onto(cx, player, spell);
+    let eligible = splice::onto(cx, player, spell, &extra_parts);
     if !eligible.is_empty() {
         // Any number of different cards, each once (CR 702.47a-b).
         let count = eligible.len() as u32;
@@ -681,8 +681,10 @@ pub(crate) fn cast(
             item.data[0] = spliced.len() as u32;
         }
         for &c in &spliced {
-            let splice_card = cx.s().obj(c).card;
-            cost.mana = cost.mana.plus(&cx.card(splice_card).splice.expect("a splice card"));
+            let splice_cost = cx.card(cx.s().obj(c).card).splice.expect("a splice card").cost;
+            extra_parts.push((CostOrigin::Splice(c), splice_cost));
+            extra = add_extra_totals(extra, splice_cost).ok_or(Stop::Cancel)?;
+            cost.mana = cost.mana.plus(&splice_cost.mana);
         }
     }
     let x_life = if extra.pays_x_life() { item.x } else { 0 };

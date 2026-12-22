@@ -323,6 +323,10 @@ impl Query for AsText<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }

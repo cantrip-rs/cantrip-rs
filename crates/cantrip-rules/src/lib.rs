@@ -3084,6 +3084,10 @@ impl Query for Game {
         ops::can_untap(self, self.cards, permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        ops::can_gain_life(self, self.cards, player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         static_rules::goaders(self, self.cards, creature)
     }
@@ -3194,6 +3198,10 @@ impl Query for Cx<'_> {
 
     fn can_untap(&self, permanent: ObjectId) -> bool {
         ops::can_untap(self, self.cards(), permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        ops::can_gain_life(self, self.cards(), player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
@@ -4400,10 +4408,6 @@ impl cantrip_api::Game for Cx<'_> {
         if amount > 0 {
             ops::change_life(self, player, amount);
         }
-    }
-
-    fn can_gain_life(&self, player: PlayerId) -> bool {
-        !static_rules::cant_gain_life(self, self.cards(), player) && !ops::life_total_cant_change(self.s(), player)
     }
 
 

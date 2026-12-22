@@ -32,10 +32,20 @@ const ARCANE: CardDef = CardDef {
 static SPARK: CardDef = CardDef { name: "Splice Test Spark", spell: spell(&[target(player)], effects::damage_first_target::<1>), ..ARCANE };
 
 /// "This spell deals 2 damage to target player. Splice onto Arcane {1}"
-static RAY: CardDef = CardDef { name: "Splice Test Ray", spell: spell(&[target(player)], effects::damage_first_target::<2>), splice: Some(mana("{1}")), ..ARCANE };
+static RAY: CardDef = CardDef { name: "Splice Test Ray", spell: spell(&[target(player)], effects::damage_first_target::<2>), splice: Some(Splice::onto_arcane(cost("{1}"))), ..ARCANE };
 
 /// "This spell deals 2 damage to target creature. Splice onto Arcane {1}"
-static HUNT: CardDef = CardDef { name: "Splice Test Hunt", spell: spell(&[target(creature)], effects::damage_first_target::<2>), splice: Some(mana("{1}")), ..ARCANE };
+static HUNT: CardDef = CardDef { name: "Splice Test Hunt", spell: spell(&[target(creature)], effects::damage_first_target::<2>), splice: Some(Splice::onto_arcane(cost("{1}"))), ..ARCANE };
+
+fn land(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Land)
+}
+
+/// "You gain 1 life. Splice onto Arcane—Sacrifice two lands."
+static QUARRY: CardDef = CardDef { name: "Splice Test Quarry", spell: spell(&[], effects::gain_life_amount::<1>), splice: Some(Splice::onto_arcane(Cost::sacrifice(2, land))), ..ARCANE };
+
+/// "You gain 10 life. Splice onto Arcane—Exile two cards from your graveyard."
+static GRAVE: CardDef = CardDef { name: "Splice Test Grave", spell: spell(&[], effects::gain_life_amount::<10>), splice: Some(Splice::onto_arcane(exile_from_graveyard(2))), ..ARCANE };
 
 static CHOICES: ModalDef = modes(&[
     mode(effects::damage_first_target::<1>, "This spell deals 1 damage to target player.").targets(&[target(player)]),
@@ -71,7 +81,7 @@ static WATCHER: CardDef = CardDef {
 
 /// Your main phase with priority and six mana in your pool.
 fn game() -> Game {
-    let defs: Vec<&'static CardDef> = vec![&LAND, &SPARK, &RAY, &HUNT, &CHOICE, &LEFT, &RIGHT, &FUSED, &WATCHER];
+    let defs: Vec<&'static CardDef> = vec![&LAND, &SPARK, &RAY, &HUNT, &CHOICE, &LEFT, &RIGHT, &FUSED, &WATCHER, &QUARRY, &GRAVE];
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new(defs)));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -128,6 +138,15 @@ fn cast_and_resolve(g: &mut Game, card: ObjectId, answers: &Answers) -> Option<V
                 Answer::Cards(answers.splice.clone())
             }
             RequestKind::ChooseTarget { .. } => Answer::Targets(vec![targets.next().expect("a target for each asked for")]),
+            // Sacrifices before the rest, where the payer is asked the order.
+            RequestKind::ChooseCostPayment { choices, .. } => {
+                Answer::CostPayment(choices.iter().position(|c| c.kind == CostPaymentKind::Sacrifice).unwrap_or(0))
+            }
+            // The first cards listed that make a legal answer: each land pays as well as any other.
+            RequestKind::ChooseCards { cards, rule, .. } => {
+                let n = rule.count.most().expect("a number of cards") as usize;
+                Answer::Cards(cards.iter().copied().filter(|&c| rule.listed_card(c)).take(n).collect())
+            }
             RequestKind::PayCosts { options, .. } => {
                 let pay = options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).expect("the pool pays it");
                 Answer::Act(Action::of(pay))
@@ -207,4 +226,62 @@ fn a_card_with_no_legal_target_cannot_be_spliced() {
     let spark = put(&mut g, &SPARK, Zone::hand(YOU));
     let ray = put(&mut g, &RAY, Zone::hand(YOU));
     assert_eq!(cast_and_resolve(&mut g, spark, &Answers { targets: vec![THEM], ..Answers::default() }), Some(vec![ray]));
+}
+
+/// CR 702.47a, 118.3: a card whose splice cost can't be paid can't be spliced: two lands to sacrifice, and one isn't enough.
+#[test]
+fn a_card_whose_splice_cost_cannot_be_paid_is_not_offered() {
+    for lands in [1, 2] {
+        let mut g = game();
+        for _ in 0..lands {
+            put(&mut g, &LAND, Zone::BATTLEFIELD);
+        }
+        let spark = put(&mut g, &SPARK, Zone::hand(YOU));
+        let ray = put(&mut g, &RAY, Zone::hand(YOU));
+        let quarry = put(&mut g, &QUARRY, Zone::hand(YOU));
+        let offered = if lands == 2 { vec![ray, quarry] } else { vec![ray] };
+        assert_eq!(cast_and_resolve(&mut g, spark, &Answers { targets: vec![THEM], ..Answers::default() }), Some(offered), "{lands} lands");
+    }
+}
+
+/// CR 601.2h: the costs of a cast are paid in any order, so the lands one splice cost sacrifices are cards another exiles from
+/// the graveyard. With nothing to put them there, the card isn't offered.
+#[test]
+fn a_splice_cost_may_exile_the_cards_another_put_into_the_graveyard() {
+    let mut g = game();
+    for _ in 0..2 {
+        put(&mut g, &LAND, Zone::BATTLEFIELD);
+    }
+    let spark = put(&mut g, &SPARK, Zone::hand(YOU));
+    let quarry = put(&mut g, &QUARRY, Zone::hand(YOU));
+    let grave = put(&mut g, &GRAVE, Zone::hand(YOU));
+    let offered = cast_and_resolve(&mut g, spark, &Answers { splice: vec![quarry, grave], targets: vec![THEM], ..Answers::default() });
+    assert_eq!(offered, Some(vec![quarry, grave]));
+    assert_eq!(life(&g), (31, 19), "both texts are carried out");
+    assert_eq!(g.state.zone(Zone::exile(YOU)).len(), 2, "the lands sacrificed were exiled");
+
+    let mut g = game();
+    let spark = put(&mut g, &SPARK, Zone::hand(YOU));
+    put(&mut g, &GRAVE, Zone::hand(YOU));
+    assert_eq!(cast_and_resolve(&mut g, spark, &Answers { targets: vec![THEM], ..Answers::default() }), None);
+}
+
+/// CR 118.3, 601.2h: a land sacrificed for one splice cost pays no other: two cards that each sacrifice two lands need four, and
+/// with three the cast is taken back.
+#[test]
+fn two_splice_costs_never_take_the_same_permanent() {
+    for lands in [3, 4] {
+        let mut g = game();
+        for _ in 0..lands {
+            put(&mut g, &LAND, Zone::BATTLEFIELD);
+        }
+        let spark = put(&mut g, &SPARK, Zone::hand(YOU));
+        let quarries = vec![put(&mut g, &QUARRY, Zone::hand(YOU)), put(&mut g, &QUARRY, Zone::hand(YOU))];
+        let offered = cast_and_resolve(&mut g, spark, &Answers { splice: quarries.clone(), targets: vec![THEM], ..Answers::default() });
+        assert_eq!(offered, Some(quarries));
+        let paid = lands == 4;
+        assert_eq!(life(&g), if paid { (22, 19) } else { (20, 20) }, "{lands} lands");
+        assert_eq!(g.state.zone(Zone::hand(YOU)).contains(&spark), !paid, "{lands} lands: taken back where it can't be paid");
+        assert_eq!(g.state.battlefield().len(), if paid { 0 } else { 3 });
+    }
 }

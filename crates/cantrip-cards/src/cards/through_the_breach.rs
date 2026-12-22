@@ -27,7 +27,7 @@ fn put_creature_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], put_creature_in),
-    splice: Some(mana("{2}{R}{R}")),
+    splice: Some(Splice::onto_arcane(cost("{2}{R}{R}"))),
     delayed: &[delayed_trigger(cantrip_mechanics::delayed::sacrifice_subject, "Sacrifice that creature at the beginning of the next end step.")],
     ..oracle::THROUGH_THE_BREACH
 };

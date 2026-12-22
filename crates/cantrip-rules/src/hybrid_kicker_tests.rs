@@ -53,7 +53,7 @@ static SPLICER: CardDef = CardDef {
     has_cost: true,
     types: TypeSet::of(&[CardType::Instant]),
     spell: spell(&[], nothing),
-    splice: Some(mana("{W/U}")),
+    splice: Some(Splice::onto_arcane(cost("{W/U}"))),
     ..CardDef::BLANK
 };
 

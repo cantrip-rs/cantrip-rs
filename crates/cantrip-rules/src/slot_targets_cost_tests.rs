@@ -308,7 +308,7 @@ static GRAFT: CardDef = CardDef {
     has_cost: true,
     types: TypeSet::of(&[CardType::Instant]),
     spell: spell(&[target(permanent)], gain_three),
-    splice: Some(ManaCost { generic: 1, ..ManaCost::ZERO }),
+    splice: Some(Splice::onto_arcane(cost("{1}"))),
     ..CardDef::BLANK
 };
 
