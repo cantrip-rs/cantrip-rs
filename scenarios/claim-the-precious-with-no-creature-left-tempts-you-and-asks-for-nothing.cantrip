@@ -1,0 +1,43 @@
+# Claim the Precious (CR 701.54a, 701.54 ruling "you choose a creature you control"): Bot1 has no creature when the spell resolves,
+# because Bot1's only creature, Memnite, is not on the battlefield (Bot1 never cast it). Bot2's Ornithopter is destroyed and the Ring
+# still tempts Bot1: Bot1 gets The Ring emblem and is asked nothing, since there is no creature to choose as Ring-bearer.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Claim the Precious
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Claim the Precious.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Emblems = The Ring
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
