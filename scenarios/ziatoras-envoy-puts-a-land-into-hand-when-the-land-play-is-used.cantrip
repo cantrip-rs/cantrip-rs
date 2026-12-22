@@ -1,0 +1,36 @@
+# Ziatora's Envoy lets Bot1 play a land from the library, not one more land (CR 305.2): with an Island already played this
+# turn, the Swamp on top goes to hand. The four coloured and generic mana are exactly {2}{B}{R}{G}.
+
+[Bot1 Deck]
+Ziatora's Envoy
+Gleemox x5
+Island
+Swamp
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ziatora's Envoy.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ziatora's Envoy > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Swamp
+Bot1.Battlefield.Swamp = (absent)
