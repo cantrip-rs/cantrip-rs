@@ -7,7 +7,7 @@
 //! modular-sunburst; a plain "Modular N" enters with N +1/+1 counters, which no card in the engine prints yet. The counters moved are
 //! the ones the permanent last had (CR 603.10a, 608.2h).
 
-use crate::effects::ask_may;
+use crate::effects::{self, ask_may};
 use crate::targets;
 use crate::triggers::THIS_DIES;
 use cantrip_api::*;
@@ -22,10 +22,8 @@ const ASK: Question = Question::new(
 
 /// A +1/+1 counter on the target for each one the permanent had as it last was on the battlefield (CR 603.10a).
 fn move_the_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let counters = g.obj(item.object).counters(CounterKind::PlusOne);
-    if ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
-        g.add_counters(creature, CounterKind::PlusOne, counters);
+    if targets::object(g, item, 0).is_some() && ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
+        return effects::put_its_counters_of_kind_on_target::<{ CounterKind::PlusOne as usize }>(g, item);
     }
     Ok(())
 }
