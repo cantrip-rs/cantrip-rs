@@ -1,0 +1,35 @@
+# Bombadil's Song targets only a creature you control (CR 115.1): Bot1 may not target Bot2's Ornithopter, so the cast is refused,
+# nothing is pumped, and the Ring does not tempt anyone.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Bombadil's Song
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Bombadil's Song.Cast(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Emblems = 
