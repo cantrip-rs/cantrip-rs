@@ -1,0 +1,6 @@
+{
+  "name": "Into the Fray",
+  "manaCost": "{R}",
+  "type": "Instant — Arcane",
+  "oracleText": "Target creature attacks this turn if able.\nSplice onto Arcane {R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+}
