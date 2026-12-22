@@ -1,0 +1,29 @@
+# Greenwheel Liberator: "Revolt - This creature enters with two +1/+1 counters on it if a permanent left the battlefield under your
+# control this turn." Bot1 sacrifices its own Black Lotus for three green mana (a permanent leaving without dying, CR 207.2c), and
+# casts the Liberator with two of it, leaving one green in the pool. It enters as a 4/3 with two counters (CR 614.1c).
+
+[Bot1 Deck]
+Black Lotus
+Greenwheel Liberator
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Greenwheel Liberator.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+? Bot1.Battlefield.Greenwheel Liberator.Power = 4
+? Bot1.Battlefield.Greenwheel Liberator.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Greenwheel Liberator.Counters.PlusOnePlusOne = 2
