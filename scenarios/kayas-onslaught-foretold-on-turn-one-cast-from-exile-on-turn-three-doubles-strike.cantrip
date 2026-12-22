@@ -1,0 +1,49 @@
+# Kaya's Onslaught, foretold on turn 1 for {2} (CR 702.143a), cast from exile on turn 3 for its foretell cost {W} on Bot1's own
+# Llanowar Elves (1/1): it becomes 2/2 with double strike until the cleanup step of turn 3 (CR 611.2a, 514.2). On turn 4 it is 1/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Kaya's Onslaught
+Llanowar Elves
+Plains x3
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kaya's Onslaught.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Kaya's Onslaught.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = DoubleStrike
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Graveyard = Kaya's Onslaught
+Exile =
