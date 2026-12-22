@@ -1,0 +1,51 @@
+# Nightshade Assassin's target is chosen as its trigger goes on the stack, and the black cards as it resolves (the
+# rulings, 2021-03-19). Bot1 targets Bot2's Llanowar Elves, can't reveal the Island, and reveals Hell Mongrel: X is 1
+# and the Elves gets -1/-1 and dies.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Nightshade Assassin
+Hell Mongrel
+Island x18
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nightshade Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Revealed = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Hell Mongrel)
+? Bot1.Revealed = Hell Mongrel
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Nightshade Assassin; Swamp
+Bot1.Hand.Hell Mongrel.Power = 4
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Llanowar Elves
