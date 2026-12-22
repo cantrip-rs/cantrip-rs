@@ -1,0 +1,47 @@
+# Cavalry Drillmaster {1}{W}: "When this creature enters, target creature gets +2/+0 and gains first strike until end of turn." A Mox Pearl
+# and a Mox Sapphire pay two. Elvish Mystic is a 3/1 with first strike until end of turn (CR 611.2a, 702.7); a Mox is refused as a
+# non-creature (CR 115.1). On turn 4 the Mystic is 1/1 without first strike (CR 514.2).
+
+[Bot1 Deck]
+Cavalry Drillmaster
+Mox Pearl
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cavalry Drillmaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Sapphire)
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 3
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+? Bot2.Battlefield.Elvish Mystic.Keywords = FirstStrike
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot2.Battlefield.Elvish Mystic.Toughness = 1
