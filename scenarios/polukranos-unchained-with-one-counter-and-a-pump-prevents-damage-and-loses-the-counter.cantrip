@@ -1,0 +1,82 @@
+# Polukranos, Unchained, with a +1/+1 counter, prevents damage dealt to it and removes that many counters (CR 615.5, 122.1).
+# Turn 1: Swamp and Sol Ring. Turn 3: Forest, then Polukranos is cast (six counters). Turn 4: Bot2's Lightning Bolt (3) and
+# Shock (2) leave it with exactly one counter, a 1/1. Turn 6: Bot2 casts a Bolt and Bot1 answers with Giant Growth (+3/+3),
+# so the Bolt is prevented and the one counter comes off: a 3/3 with no counters. The mid-game check shows that. The last
+# Bolt then hits a creature with no counters: it is dealt (CR 615.1 only applies while there is a counter), and Polukranos
+# dies.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Polukranos, Unchained
+Forest
+Forest
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Polukranos, Unchained.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Polukranos, Unchained)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Polukranos, Unchained)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Polukranos, Unchained.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Polukranos, Unchained)
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Polukranos, Unchained)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Polukranos, Unchained.Power = 3
+? Bot1.Battlefield.Polukranos, Unchained.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Polukranos, Unchained)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Polukranos, Unchained = (absent)
+Bot1.Graveyard.Count = 2

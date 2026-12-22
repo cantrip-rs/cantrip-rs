@@ -1,0 +1,66 @@
+# Polukranos, Unchained cannot escape with five *other* cards (CR 702.138a). The same line as the escape scenario, but
+# Lightning Bolt stays in hand: the graveyard holds Polukranos and five others, and five others are one too few. Mana is
+# enough for {4}{B}{G} (Swamp, Forest, two Mountains and Sol Ring), so the refusal is due to the count alone.
+
+[Bot1 Deck]
+Mountain
+Polukranos, Unchained
+Faithless Looting
+Faithless Looting
+Lightning Bolt
+Sol Ring
+Island
+Mountain
+Forest
+Swamp
+Mountain
+Island x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Polukranos, Unchained; Island)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Graveyard.Polukranos, Unchained.Cast(Ability: Escape; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 6
+Bot1.Hand.Count = 3

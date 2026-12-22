@@ -1,0 +1,52 @@
+# Polukranos, Unchained, while it has +1/+1 counters, prevents damage dealt to it and removes that many counters (CR 615.5).
+# Turn 1: Swamp, then Sol Ring. Turn 3: Forest, then Polukranos is cast (six counters). Turn 4: the opponent's Lightning
+# Bolt deals 3 to it; the 3 damage is prevented and three counters come off, leaving 3 counters: a 3/3, not a 0/0 that dies.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Polukranos, Unchained
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Polukranos, Unchained.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Polukranos, Unchained)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Polukranos, Unchained.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Polukranos, Unchained.Power = 3
+Bot1.Battlefield.Polukranos, Unchained.Toughness = 3

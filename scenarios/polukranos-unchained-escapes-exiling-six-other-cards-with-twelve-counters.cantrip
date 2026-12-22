@@ -1,0 +1,71 @@
+# Polukranos, Unchained escapes for {4}{B}{G} and exiles six *other* cards (CR 702.138a); it escapes with twelve +1/+1
+# counters, not six. Polukranos must reach the graveyard first: Faithless Looting #1 (T1) discards it with an Island. That
+# puts the Looting and the Island beside it; Faithless Looting #2 (T5) adds itself and two Islands; Lightning Bolt at the
+# opponent (T7) adds the last. That is six others. T9: Swamp, Forest, two Islands and Sol Ring pay {4}{B}{G}.
+
+[Bot1 Deck]
+Mountain
+Polukranos, Unchained
+Faithless Looting
+Faithless Looting
+Lightning Bolt
+Sol Ring
+Island
+Island
+Forest
+Swamp
+Island
+Island x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Polukranos, Unchained; Island)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Polukranos, Unchained.Cast(Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 6
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Polukranos, Unchained.Power = 12
+Bot1.Battlefield.Polukranos, Unchained.Toughness = 12
+Bot1.Battlefield.Polukranos, Unchained.Counters.PlusOnePlusOne = 12
