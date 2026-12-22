@@ -1,0 +1,47 @@
+# Bot1 is the monarch as turn 2 begins, and Bot2 becomes the monarch that turn with Throne of the High City: Bot2 loses
+# 2 life and Bot1 gains 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Knights of the Black Rose
+Plains x3
+Plains x30
+
+[Bot2 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knights of the Black Rose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+? Bot1.Life = 22
+? Bot2.Life = 18
+[T2 Bot2.Main2]
