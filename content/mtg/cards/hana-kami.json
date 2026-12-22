@@ -1,0 +1,8 @@
+{
+  "name": "Hana Kami",
+  "manaCost": "{G}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{G}, Sacrifice this creature: Return target Arcane card from your graveyard to your hand."
+}
