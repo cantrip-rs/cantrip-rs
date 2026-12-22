@@ -1,0 +1,38 @@
+# Goblin Festival with two opponents: it deals 1 damage to Bot2, the flip is lost, and Bot1 chooses Bot3, who gains control of it for
+# good (CR 611.2a). Bot1 itself is no opponent.
+
+[Bot1 Deck]
+Goblin Festival
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Festival.Cast
+Bot1.Battlefield.Goblin Festival.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+? Bot3.Battlefield = Goblin Festival
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot2.Battlefield =
+Bot2.Life = 19
+Bot3.Battlefield = Goblin Festival
