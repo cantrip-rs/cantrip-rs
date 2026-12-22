@@ -1,0 +1,62 @@
+# Resurgence ({3}{R}{W}, a sorcery) cast in turn 5's first main phase, paid by Mountain, Plains, Mox Ruby and Sol Ring (5 mana). Bot1's
+# Memnite gains first strike and vigilance until end of turn; Bot2's Ornithopter, a creature Bot1 does not control, gains nothing. Turn
+# 4 (Bot2's turn) refuses it as a sorcery. After Resurgence resolves, the additional combat comes next, and the Memnite attacks in it
+# and stays untapped (vigilance); then the additional main phase, then the turn's own combat. Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Mox Ruby
+Memnite
+Plains
+Response // Resurgence
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+! Bot1.Hand.Response // Resurgence.Cast(Ability: Resurgence)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Response // Resurgence.Cast(Ability: Resurgence)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike; Vigilance
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.EndCombat]
+? Bot2.Life = 19
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter.Keywords = Flying
