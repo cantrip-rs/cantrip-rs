@@ -1,0 +1,60 @@
+# Tide of War: the flip is lost: each blocked creature is sacrificed. The unblocked attacker deals its damage, and the blockers live. It is anyone's combat: on turn 4 Bot2's attacker is blocked, and that flip is lost too.
+
+[Bot1 Deck]
+Tide of War
+Black Lotus
+Black Lotus
+Memnite
+Raging Goblin
+Mountain
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Raging Goblin
+Mountain
+Mountain x20
+
+[Dice]
+2; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tide of War.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Raging Goblin > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Phyrexian Walker; Raging Goblin; Tide of War
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot2.Battlefield = Ornithopter
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T4 Bot2.Blockers]
+Bot1.Block(Phyrexian Walker > Raging Goblin)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mountain; Phyrexian Walker; Raging Goblin; Tide of War
+Bot2.Battlefield = Mountain; Ornithopter
+Bot2.Graveyard = Raging Goblin

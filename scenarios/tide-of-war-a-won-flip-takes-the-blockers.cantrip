@@ -1,0 +1,52 @@
+# Tide of War: two creatures block, which triggers it once (CR 603.2c). The flip is won: each blocking creature is sacrificed, and the attackers they blocked stay blocked (CR 506.4), so only the unblocked Raging Goblin deals its 1.
+
+[Bot1 Deck]
+Tide of War
+Black Lotus
+Black Lotus
+Memnite
+Memnite
+Mountain
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Phyrexian Walker
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tide of War.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2; Raging Goblin > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Ornithopter > Memnite#1; Memnite > Memnite#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Phyrexian Walker
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Memnite; Memnite; Mountain; Raging Goblin; Tide of War
+Bot2.Graveyard = Memnite; Ornithopter
