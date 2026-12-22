@@ -2528,3 +2528,13 @@ pub static PLANT: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Plant)
 };
+
+/// The 0/0 black Sliver Army creature token amass Slivers makes when its controller has no Army (CR 701.47a). Lazotep Sliver
+/// amasses Slivers.
+pub static SLIVER_ARMY: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(0),
+    ..token!(Sliver Army)
+};

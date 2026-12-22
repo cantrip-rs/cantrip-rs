@@ -2,12 +2,14 @@
 //! at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery." Phyrexian
 //! Dragon Engine prints it.
 //!
-//! A card with unearth lists `ability(cost, text)` among its `abilities` and `EXILE` as its first `delayed` ability.
+//! A card with unearth lists `ability(cost, text)` among its `abilities` and `EXILE` as its first `delayed` ability. So does a
+//! card that gives other cards unearth (Dregscape Sliver), whose static ability grants an `ability(cost, text)` it lists after
+//! `EXILE` in its `delayed`: the exile is the granting card's, whatever card has the ability.
 
 use cantrip_api::*;
 
-/// Return the card from the graveyard, hasty, and exile it at the beginning of the next end step (the card's delayed
-/// ability 0) or if it would leave the battlefield. Nothing if it has left the graveyard.
+/// Return the card from the graveyard, hasty, and exile it at the beginning of the next end step (delayed ability 0 of the
+/// card this unearth ability is printed on) or if it would leave the battlefield. Nothing if it has left the graveyard.
 fn unearth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let card = item.object;
     if g.obj(card).became.is_some() || !g.obj(card).zone.is(ZoneKind::Graveyard) {
@@ -19,12 +21,11 @@ fn unearth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }
     crate::effects::gain_haste(g, item.object, returned);
     g.exile_on_leave(returned);
-    let this = g.obj(returned).card;
     g.delayed_trigger(
         DelayedWhen::Step { step: Step::End, on_turn_of: None },
         card,
         item.controller,
-        AbilityRef::delayed(this, 0),
+        AbilityRef::delayed(item.ability.card, 0),
         Target::Object(returned),
     );
     Ok(())

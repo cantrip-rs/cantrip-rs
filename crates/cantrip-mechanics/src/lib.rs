@@ -4,6 +4,7 @@
 
 pub mod adapt;
 pub mod affinity;
+pub mod afflict;
 pub mod amass;
 pub mod assist;
 pub mod assimilate;
