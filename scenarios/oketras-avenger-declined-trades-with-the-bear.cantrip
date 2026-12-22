@@ -1,0 +1,43 @@
+# Declining Oketra's Avenger's exert on turn 5 means the Bears' 2 combat damage is not prevented: the 3/1 Avenger dies, and the Bears
+# die to its 3. Both are in their graveyards, and Bot2 stays on 20.
+
+[Bot1 Deck]
+Plains
+Oketra's Avenger
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Oketra's Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Oketra's Avenger > Bot2)
+Bot1.Decline
+Bot2.Block(Grizzly Bears > Oketra's Avenger)
+[T5 Bot1.Main2]
+? Bot1.Graveyard.Oketra's Avenger.Power = 3
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+
+[Expect]
+Turn = 5
+Bot2.Life = 20

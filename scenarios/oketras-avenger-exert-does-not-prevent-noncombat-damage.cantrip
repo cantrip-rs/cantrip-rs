@@ -1,0 +1,37 @@
+# Only combat damage to Oketra's Avenger is prevented when it is exerted: with the shield up, Bot2's Shock still kills the 3/1 (CR 615.1).
+
+[Bot1 Deck]
+Black Lotus
+Oketra's Avenger
+Plains x16
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oketra's Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Oketra's Avenger > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Oketra's Avenger)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Oketra's Avenger; Black Lotus
+Bot2.Life = 20

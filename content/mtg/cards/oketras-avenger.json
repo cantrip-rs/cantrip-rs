@@ -1,0 +1,8 @@
+{
+  "name": "Oketra's Avenger",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "You may exert this creature as it attacks. When you do, prevent all combat damage that would be dealt to it this turn. (An exerted creature won't untap during your next untap step.)"
+}
