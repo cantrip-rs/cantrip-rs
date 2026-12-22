@@ -1,14 +1,18 @@
 use cantrip_api::*;
+use cantrip_mechanics::day_night;
 use cantrip_mechanics::triggers::DAY_BECOMES_NIGHT_OR_NIGHT_BECOMES_DAY;
-use cantrip_mechanics::{day_night, effects};
 use cantrip_oracle as oracle;
 
 static RETURN: Question =
     Question::new("ReturnToBattlefield", "pay {cost} to return {subject} from your graveyard to the battlefield tapped?", "", "Pay {cost}", "Leave it");
 
-/// "You may pay {1}{R}. If you do, return this card from your graveyard to the battlefield tapped."
+/// "You may pay {1}{R}. If you do, return this card from your graveyard to the battlefield tapped." (CR 118.12, 400.7): as
+/// `effects::may_pay_to_return_this_to_the_battlefield`, but tapped. Once the card is no longer the object that triggered, nothing is asked.
 fn pay_to_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::may_pay_to_return_this_to_the_battlefield(g, item, cost("{1}{R}"), &RETURN, true, &[])
+    if is_live(g, item.object) && g.may_pay(g.item_asker(item, item.controller), item.object, cost("{1}{R}"), &RETURN)? {
+        g.put_onto_battlefield_with_counters(item.object, item.controller, true, &[])?;
+    }
+    Ok(())
 }
 
 pub static CARD: CardDef = CardDef {
