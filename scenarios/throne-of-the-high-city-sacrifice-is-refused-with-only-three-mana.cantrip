@@ -1,0 +1,42 @@
+# Throne of the High City: the monarch ability costs {4} besides the Throne's own {T}. With three Mox Pearls' mana the activation is refused,
+# the Throne stays untapped on the battlefield, and nobody becomes the monarch (the fourth Mox stays in hand, unactivated).
+[Bot1 Deck]
+Throne of the High City
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Throne of the High City.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+! Bot1.Battlefield.Throne of the High City.Activate(Ability: monarch; Mana: short)
+
+[Expect]
+Monarch = (absent)
+Bot1.Battlefield.Throne of the High City.Tapped = false
+Bot1.Graveyard.Count = 0
