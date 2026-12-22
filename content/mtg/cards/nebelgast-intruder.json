@@ -1,0 +1,12 @@
+{
+  "name": "Nebelgast Intruder",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, up to one target creature an opponent controls gets -2/-0 until end of turn.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
