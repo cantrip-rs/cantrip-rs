@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects::untap_attackers_and_add_a_combat_phase;
 use cantrip_mechanics::lands;
 use cantrip_mechanics::statics::itself;
 use cantrip_mechanics::triggers::you_attack_with_total_power_at_least;
@@ -30,19 +31,11 @@ fn attack_with_total_power_for_the_first_time_each_turn(q: &dyn Query, me: &Aske
     if attacked_with_total_power_this_turn(q, me.controller) { None } else { Fired::PLAIN }
 }
 
-/// Untap all attacking creatures (CR 701.26b). After this phase, there is an additional combat phase (CR 500.8).
-fn untap_attackers_and_extra_combat(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    let attacking: Vec<ObjectId> = g.state().attackers.iter().map(|a| a.id).collect();
-    g.untap_together(&attacking);
-    g.add_combat_phase();
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     statics: &[static_ability(Layer::PtModify, itself, lands::plus_per_subtype_you_control::<{ lands::sub(Subtype::Mountain) }, false, 2, 0>, "This creature gets +2/+0 for each Mountain you control.")],
     abilities: &[triggered(
         when_asked(EventMask::ATTACKERS_DECLARED, attack_with_total_power_for_the_first_time_each_turn).for_the_first_time(),
-        untap_attackers_and_extra_combat,
+        untap_attackers_and_add_a_combat_phase,
         "Whenever you attack with creatures with total power 12 or greater for the first time each turn, untap all attacking creatures. After this phase, there is an additional combat phase.",
     )],
     ..oracle::DESERT_WERE_WORM

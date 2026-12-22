@@ -1,9 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::attach::living_weapon;
-use cantrip_mechanics::attach::{attached_object, equip};
-use cantrip_mechanics::triggers::THIS_ENTERS;
+use cantrip_mechanics::attach::{attached_object, equip, LIVING_WEAPON};
 use cantrip_oracle as oracle;
-
 
 /// "Equipped creature gets +1/+1 for each artifact and/or enchantment you control" (layer 7c): one count per
 /// permanent, so one that is both counts once, read afresh on every pass.
@@ -26,7 +23,7 @@ fn plus_one_for_each(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(THIS_ENTERS, living_weapon, "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)"),
+        LIVING_WEAPON,
         equip(mana("{2}"), "Equip {2}"),
     ],
     statics: &[static_ability(Layer::PtModify, attached_object, plus_one_for_each, "Equipped creature gets +1/+1 for each artifact and/or enchantment you control.")],
