@@ -1,0 +1,33 @@
+# Bleeding Edge: the -2/-2 applies to Bot2's Memnite (1/1), which dies, and the amass also happens. Bot1 casts Black Lotus on turn 1 and
+# uses it on turn 3 to cast Bleeding Edge. Bot2's Memnite goes to Bot2's graveyard; Bot1 gets a 2/2 Zombie Army.
+
+[Bot1 Deck]
+Black Lotus
+Bleeding Edge
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bleeding Edge.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Zombie Army Token.Power = 2
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2
