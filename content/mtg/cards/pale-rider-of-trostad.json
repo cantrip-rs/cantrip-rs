@@ -1,0 +1,11 @@
+{
+  "name": "Pale Rider of Trostad",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Skulk (This creature can't be blocked by creatures with greater power.)\nWhen this creature enters, discard a card.",
+  "keywords": [
+    "Skulk"
+  ]
+}
