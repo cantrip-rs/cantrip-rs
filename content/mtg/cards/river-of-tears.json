@@ -1,0 +1,5 @@
+{
+  "name": "River of Tears",
+  "type": "Land",
+  "oracleText": "{T}: Add {U}. If you played a land this turn, add {B} instead."
+}
