@@ -1,0 +1,78 @@
+# Bladehold War-Whip: "Equip abilities you activate of other Equipment cost {1} less to activate" (CR 601.2f, 602.2b).
+# Bot2 bolted the Rebel, so the War-Whip is attached to nothing and still counts: each equip of Bot1's Shadowspear,
+# Equip {2}, costs exactly {1}. Reconfigure is no equip ability, so with one Mox left Simian Sling, Reconfigure {2}, is
+# refused for its cost. Bot2's own Shadowspear, with one Mox left, is refused too: Bot1's War-Whip lowers only what Bot1
+# activates.
+
+[Bot1 Deck]
+Bladehold War-Whip
+Mox Ruby
+Mox Pearl
+Mox Jet
+Shadowspear
+Simian Sling
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Lightning Bolt
+Shadowspear
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bladehold War-Whip.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rebel Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shadowspear.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Shadowspear.Activate(Bot2.Battlefield.Memnite; Ability: Equip; Mana: short)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bladehold War-Whip.AttachedTo = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Simian Sling.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowspear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shadowspear.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shadowspear.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shadowspear.Activate(Bot1.Battlefield.Simian Sling; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Simian Sling.Activate(Bot1.Battlefield.Memnite; Ability: Attach; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Shadowspear.AttachedTo = Simian Sling
+Bot1.Battlefield.Mox Pearl.Tapped = false
