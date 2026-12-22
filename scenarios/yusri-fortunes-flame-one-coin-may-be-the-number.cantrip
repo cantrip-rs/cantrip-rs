@@ -1,0 +1,29 @@
+# Yusri, Fortune's Flame: the number may be 1. One coin, won: one card, and no damage.
+
+[Bot1 Deck]
+Yusri, Fortune's Flame
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yusri, Fortune's Flame.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yusri, Fortune's Flame > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Number(1)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Life = 20

@@ -1,0 +1,42 @@
+# Yusri, Fortune's Flame: five coins, four of them won: four cards and 2 damage, but Shock is not free. Memnite can't block a creature with flying; Ornithopter could, and doesn't.
+
+[Bot1 Deck]
+Yusri, Fortune's Flame
+Black Lotus
+Shock
+Hill Giant
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Dice]
+1; 1; 2; 1; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yusri, Fortune's Flame.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yusri, Fortune's Flame > Bot2)
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(5)
+? Bot1.Hand.Count = 9
+? Bot1.Life = 18
+! Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying their mana costs)
+[T3 Bot1.Blockers]
+! Bot2.Block(Memnite > Yusri, Fortune's Flame)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

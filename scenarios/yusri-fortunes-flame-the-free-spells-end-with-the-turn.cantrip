@@ -1,0 +1,41 @@
+# Yusri, Fortune's Flame: "this turn" ends in the cleanup step (CR 514.2). Shock was free on the turn five flips were won; on the next
+# turn it must be paid for.
+
+[Bot1 Deck]
+Yusri, Fortune's Flame
+Black Lotus
+Shock
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 1; 1; 1; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yusri, Fortune's Flame.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yusri, Fortune's Flame > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(5)
+Bot1.Hand.Shock#1.Cast(Bot2; Ability: Without paying their mana costs)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying their mana costs)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
