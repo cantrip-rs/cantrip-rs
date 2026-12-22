@@ -342,13 +342,6 @@ pub fn target_creature_gets_and_gains_hexproof<const P: i32, const T: i32>(g: &m
     target_creature_gets_and_gains(g, item, P, T, Keyword::Hexproof)
 }
 
-/// "Target creature gets +`P`/+`T` and gains shroud until end of turn" (CR 611.2a, 702.18a): one instruction, the creature being
-/// the ability's first target; nothing if it is no longer a legal target as the spell resolves (CR 608.2b). Stonewood
-/// Invocation (+5/+5) prints it.
-pub fn target_creature_gets_and_gains_shroud<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    target_creature_gets_and_gains(g, item, P, T, Keyword::Shroud)
-}
-
 /// "Target creature gets +`P`/+`T` and gains lifelink until end of turn" (CR 611.2a, 702.15): one instruction, the creature
 /// being the ability's first target; nothing if it is no longer a legal target as the spell or ability resolves (CR 608.2b).
 /// Give In to Violence (+2/+2) and Reverent Howl's second mode (+2/+2) print it.
