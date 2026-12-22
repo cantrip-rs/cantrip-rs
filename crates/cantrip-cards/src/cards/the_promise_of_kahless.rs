@@ -33,9 +33,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let warrior = g.words(item.object).subtype(Subtype::Warrior);
     let cards: Vec<(ObjectId, PlayerId)> = g
         .state()
-        .zone(Zone::graveyard(you))
-        .to_vec()
-        .into_iter()
+        .graveyard_cards(you)
         .filter(|&card| {
             let chars = g.chars(card);
             chars.is(CardType::Creature)

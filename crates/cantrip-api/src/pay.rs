@@ -1196,7 +1196,7 @@ impl<'a> Payment<'a> {
     /// The cards of the payer's graveyard, but the source and those another part took.
     pub fn graveyard(&self, q: &dyn Query) -> Vec<ObjectId> {
         let source = self.asker.source;
-        self.others(q.state().zone(Zone::graveyard(self.payer())).iter().copied().filter(|&c| c != source).collect())
+        self.others(q.state().graveyard_cards(self.payer()).filter(|&c| c != source).collect())
     }
 
     /// Those of `from` that no other part took (CR 118.3): what a part that takes from elsewhere than `permanents` and `graveyard`

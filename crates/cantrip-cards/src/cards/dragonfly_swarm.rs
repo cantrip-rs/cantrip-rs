@@ -7,8 +7,8 @@ use cantrip_oracle as oracle;
 /// characteristic-defining ability, so it applies in every zone and counts only its controller's graveyard as the layers are
 /// worked out, by the characteristics of the preceding layers; a card the graveyard holds is only the card it is there.
 fn power_is_noncreature_nonland_cards_in_your_graveyard(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let graveyard = q.state().zone(Zone::graveyard(q.state().obj(source).controller));
-    chars.power = Some(graveyard.iter().filter(|&&card| !q.chars(card).is(CardType::Creature) && !q.chars(card).is(CardType::Land)).count() as i32);
+    let graveyard = q.state().graveyard_cards(q.state().obj(source).controller);
+    chars.power = Some(graveyard.filter(|&card| !q.chars(card).is(CardType::Creature) && !q.chars(card).is(CardType::Land)).count() as i32);
 }
 
 /// "If there's a Lesson card in your graveyard" (CR 603.4): checked as it dies, with the graveyard it died into, and again as the

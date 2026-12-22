@@ -305,7 +305,7 @@ pub static EXILE_FROM_A_GRAVEYARD: PayRule = PayRule {
         let mut graveyards = 0;
         let mut from = Vec::new();
         for seat in seats {
-            let cards = p.others(q.state().zone(cantrip_state::Zone::graveyard(seat)).iter().copied().filter(|&c| c != source && p.passes(q, c)).collect());
+            let cards = p.others(q.state().graveyard_cards(seat).filter(|&c| c != source && p.passes(q, c)).collect());
             if cards.len() >= p.n as usize {
                 graveyards += 1;
                 from.extend(cards);

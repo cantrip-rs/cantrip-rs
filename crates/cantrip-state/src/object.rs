@@ -748,6 +748,12 @@ impl ExileLink {
 }
 
 impl Obj {
+    /// Whether it is a card (CR 108.2): not a token (CR 108.2b), nor a copy of a card. Either stays where it was put until the
+    /// state-based actions end it (CR 111.7), and what counts or chooses cards there passes it over.
+    pub fn is_card(&self) -> bool {
+        !self.token && !self.card_copy
+    }
+
     /// Whether its record names another object: what it became, what it was prepared from, what it is attached to, what it
     /// entered with, what exiled it, what it is phased out until. Every field is named here, with no rest pattern, so a field
     /// added to `ObjRow` or `Marks` must be sorted into a link or not before the crate compiles (the announcement search in

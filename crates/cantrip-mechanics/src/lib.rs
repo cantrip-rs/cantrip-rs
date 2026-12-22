@@ -662,7 +662,7 @@ pub fn subtype_cards_in_graveyard(q: &dyn Query, player: PlayerId, subtype: Subt
 /// more card types among cards in your graveyard" reads it again against six as its ability resolves.
 pub fn card_types_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
     let mut types = TypeSet::NONE;
-    for &id in q.graveyard_of(player) {
+    for id in q.graveyard_of(player) {
         for t in q.chars(id).types.iter() {
             types = types.with(t);
         }
@@ -1545,7 +1545,7 @@ fn look_for_one(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usi
 pub fn shuffle_hands_and_graveyards_in_and_draw_seven(g: &mut dyn Game, players: &[PlayerId]) {
     let mut cards: Vec<ObjectId> = Vec::new();
     for &p in players {
-        cards.extend(g.state().zone(Zone::hand(p)).iter().chain(g.state().zone(Zone::graveyard(p)).iter()).copied());
+        cards.extend(g.state().zone(Zone::hand(p)).iter().copied().chain(g.state().graveyard_cards(p)));
     }
     g.put_into_library(&cards, LibraryPlace::Top);
     for &p in players {

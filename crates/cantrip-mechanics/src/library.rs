@@ -44,7 +44,8 @@ fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Ob
     let may_search = g.may_search(searcher, owner);
     let also_zones = also.iter().fold(ZoneKinds::NONE, |kinds, zone| kinds.with(zone.kind()));
     let zones = if may_search { also_zones.with(ZoneKind::Library) } else { also_zones };
-    let also: Vec<ObjectId> = also.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).collect();
+    // Cards are searched for, so a token that died earlier in this resolution is not among them (CR 108.2b, 111.7).
+    let also: Vec<ObjectId> = also.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).collect();
     let library: Vec<ObjectId> = if may_search {
         also.into_iter().chain(searched_cards(g, owner)).collect()
     } else {
@@ -237,7 +238,7 @@ pub fn search_zone_and_or_library(
         let found = search_with(g, player, player, source, destination, rule, zones)?;
         return Ok((found, true));
     }
-    let cards: Vec<ObjectId> = zones.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).collect();
+    let cards: Vec<ObjectId> = zones.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).collect();
     // A hidden zone (the hand) with a card in it is searched even when no card there fits: skipped, it would tell the other
     // seats there is one (CR 400.2).
     let hidden = zones.iter().any(|zone| zone.kind().is_hidden());
@@ -389,7 +390,7 @@ fn exile_named_from_graveyard_hand_and_library(
     named: impl Fn(&dyn Query, ObjectId) -> bool,
 ) -> Result<u32, Suspend> {
     let graveyard_and_hand = [Zone::graveyard(owner), Zone::hand(owner)];
-    let shown: Vec<ObjectId> = graveyard_and_hand.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).chain(searched_cards(g, owner)).collect();
+    let shown: Vec<ObjectId> = graveyard_and_hand.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).chain(searched_cards(g, owner)).collect();
     let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| named(g, c)).collect();
     let rule = Selection::listed(count, &shown, eligible);
     let found = search_with(g, searcher, owner, source, SearchDestination::Exile, rule, &graveyard_and_hand)?;
@@ -1747,7 +1748,7 @@ pub fn object_has_an_adventure(obj: &Obj, printing: &CardDef) -> bool {
 /// at once and the library is shuffled, which it is even when no card arrives. Emrakul, the Aeons Torn, Spirit Water
 /// Revival and Quest for Ancient Secrets print it.
 pub fn shuffle_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
-    let graveyard: Vec<ObjectId> = g.state().zone(Zone::graveyard(player)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
     g.put_into_library(&graveyard, LibraryPlace::Top);
     g.shuffle(player);
 }
@@ -1827,7 +1828,7 @@ pub fn mill_then_return_a_card(g: &mut dyn Game, item: &StackItem, count: u32, r
 /// for a "you may"). `mill_then_return_a_card` follows a mill with it; Under the Skin follows a manifest dread with it.
 pub fn return_a_card_from_your_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
     let you = item.controller;
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     let chosen = crate::choose::select(g, you, item.object, Purpose::PutIntoHand, graveyard, rule)?;
     g.return_to_hand(&chosen);
     Ok(())
@@ -1842,7 +1843,7 @@ pub fn mill_then_return_a_card_to_the_battlefield_tapped(g: &mut dyn Game, item:
     let you = item.controller;
     g.mill(you, count);
     g.end_sentence();
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     if let Some(&card) = crate::choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {
         g.put_onto_battlefield(card, you, true)?;
     }
@@ -1858,9 +1859,8 @@ pub fn mill_two_then_counters_for_each_artifact_or_creature_card(g: &mut dyn Gam
     let amount = {
         let q: &dyn Query = g;
         q.state()
-            .zone(Zone::graveyard(item.controller))
-            .iter()
-            .filter(|&&id| q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Creature))
+            .graveyard_cards(item.controller)
+            .filter(|&id| q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Creature))
             .count() as i32
     };
     g.add_counters_together(&[(item.object, CounterKind::PlusOne, amount)]);

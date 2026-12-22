@@ -196,7 +196,7 @@ pub fn may_put_from_hand_or_graveyard_onto_battlefield(
     selection: crate::select::Selection,
 ) -> Result<Option<ObjectId>, Suspend> {
     let mut shown = g.state().zone(Zone::hand(player)).to_vec();
-    shown.extend_from_slice(g.state().zone(Zone::graveyard(player)));
+    shown.extend(g.state().graveyard_cards(player));
     let chosen = choose::select(g, player, source, Purpose::PutOntoBattlefield, shown, selection)?;
     match chosen.first() {
         Some(&card) => Ok(Some(g.put_onto_battlefield(card, player, false)?)),

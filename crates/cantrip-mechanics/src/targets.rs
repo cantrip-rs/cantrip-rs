@@ -661,7 +661,7 @@ pub fn card_in_graveyard(q: &dyn Query, t: Target, types: &[CardType]) -> bool {
     match t {
         Target::Object(id) => {
             let obj = q.obj(id);
-            obj.zone.is(ZoneKind::Graveyard) && obj.became.is_none() && types.iter().any(|&ty| q.chars(id).is(ty))
+            obj.zone.is(ZoneKind::Graveyard) && obj.is_card() && obj.became.is_none() && types.iter().any(|&ty| q.chars(id).is(ty))
         }
         _ => false,
     }
@@ -1102,7 +1102,7 @@ fn land_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 }
 
 fn card_in_a_graveyard_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if { let o = q.obj(id); o.zone.is(ZoneKind::Graveyard) && o.became.is_none() })
+    matches!(t, Target::Object(id) if { let o = q.obj(id); o.zone.is(ZoneKind::Graveyard) && o.is_card() && o.became.is_none() })
 }
 
 fn creature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1609,7 +1609,7 @@ pub const CARD_IN_A_GRAVEYARD: TargetSpec = target(card_in_a_graveyard_filter);
 pub fn card_in_an_opponents_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if {
         let o = q.obj(id);
-        o.zone.is(ZoneKind::Graveyard) && o.zone.player != asker.controller && o.became.is_none()
+        o.zone.is(ZoneKind::Graveyard) && o.is_card() && o.zone.player != asker.controller && o.became.is_none()
     })
 }
 
@@ -1622,7 +1622,7 @@ pub const CARD_IN_AN_OPPONENTS_GRAVEYARD: TargetSpec = target(card_in_an_opponen
 pub fn card_in_defending_players_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if {
         let o = q.obj(id);
-        o.zone.is(ZoneKind::Graveyard) && o.became.is_none() && q.defending_player(asker.source) == Some(o.zone.player)
+        o.zone.is(ZoneKind::Graveyard) && o.is_card() && o.became.is_none() && q.defending_player(asker.source) == Some(o.zone.player)
     })
 }
 
@@ -1779,8 +1779,7 @@ pub fn card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, types: &[
         Target::Object(id) => {
             let obj = q.obj(id);
             obj.zone == Zone::graveyard(asker.controller)
-                && !obj.card_copy // A copy of a card is not a card (CR 108.2).
-                && !obj.token // A token is not a card, even before state-based actions remove it (CR 111.6).
+                && obj.is_card() // Not a token, even before state-based actions remove it (CR 108.2b, 111.7).
                 && obj.became.is_none()
                 && (types.is_empty() || types.iter().any(|&ty| q.chars(id).is(ty)))
         }

@@ -7,7 +7,7 @@ use cantrip_api::*;
 /// "This spell costs {1} less to cast for each instant and sorcery card in your graveyard" (CR 601.2f, 118.7a): counted as
 /// the cost is determined, the cards as they are in the graveyard. Eddymurk Crab and The Dawning Archaic print it.
 pub fn for_each_instant_and_sorcery_in_your_graveyard(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    let cards = q.state().zone(Zone::graveyard(player)).iter().filter(|&&id| q.chars(id).is(CardType::Instant) || q.chars(id).is(CardType::Sorcery)).count();
+    let cards = q.state().graveyard_cards(player).filter(|&id| q.chars(id).is(CardType::Instant) || q.chars(id).is(CardType::Sorcery)).count();
     CostDelta::less(cards as u32)
 }
 

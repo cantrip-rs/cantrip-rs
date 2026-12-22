@@ -2500,7 +2500,7 @@ pub fn next_spell_cant_be_countered(g: &mut dyn Game, item: &StackItem) -> Resul
 /// Gix's Command (its third mode) and Another Chance print it.
 pub fn return_up_to_two_creature_cards_from_your_graveyard_to_your_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
-    let mut graveyard: Vec<ObjectId> = g.state().zone(Zone::graveyard(player)).to_vec();
+    let mut graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
     graveyard.reverse();
     if !graveyard.iter().any(|&card| g.chars(card).is(CardType::Creature)) {
         return Ok(());
@@ -4033,7 +4033,7 @@ pub fn greatest_mana_value_creature_or_planeswalker(q: &dyn Query, player: Playe
 pub fn exile_each_opponents_graveyard(g: &mut dyn Game, controller: PlayerId) {
     let mut cards = Vec::new();
     for opponent in g.state().opponents(controller).collect::<Vec<_>>() {
-        cards.extend_from_slice(g.state().zone(Zone::graveyard(opponent)));
+        cards.extend(g.state().graveyard_cards(opponent));
     }
     g.exile_all(&cards);
 }
@@ -4044,7 +4044,7 @@ pub fn exile_each_opponents_graveyard(g: &mut dyn Game, controller: PlayerId) {
 /// apply). Kutzil's Flanker and Tormod's Crypt print it, Assimilation Assessor with its linked trigger.
 pub fn exile_first_target_players_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(player) = crate::targets::player(g, item, 0) {
-        let cards = g.state().zone(Zone::graveyard(player)).to_vec();
+        let cards: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
         g.exile_with(&cards, g.linked(item), false);
     }
     Ok(())
@@ -4056,7 +4056,7 @@ pub fn exile_first_target_players_graveyard(g: &mut dyn Game, item: &StackItem) 
 pub fn exile_target_players_graveyards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cards: Vec<ObjectId> = crate::targets::legal_players(g, item)
         .into_iter()
-        .flat_map(|player| g.state().zone(Zone::graveyard(player)).to_vec())
+        .flat_map(|player| g.state().graveyard_cards(player).collect::<Vec<_>>())
         .collect();
     g.exile_all(&cards);
     Ok(())
@@ -4077,7 +4077,7 @@ pub fn exile_all_creatures(g: &mut dyn Game) -> usize {
 pub fn exile_all_graveyards(g: &mut dyn Game) {
     let mut cards: Vec<ObjectId> = Vec::new();
     for owner in g.state().seats() {
-        cards.extend(g.state().zone(Zone::graveyard(owner)).iter().copied());
+        cards.extend(g.state().graveyard_cards(owner));
     }
     g.exile_all(&cards);
 }

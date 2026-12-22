@@ -1345,7 +1345,7 @@ fn covers_spell(
 /// How many cards in `player`'s graveyard delve could exile for the cast of `card` (CR 702.66a), `exiled` of them exiled for
 /// another part of its cost.
 fn delvable(cx: &Cx, player: PlayerId, card: ObjectId, exiled: u32) -> u32 {
-    let there = cx.s().zone(Zone::graveyard(player)).iter().filter(|&&c| c != card).count();
+    let there = cx.s().graveyard_cards(player).filter(|&c| c != card).count();
     count_u32(there).saturating_sub(exiled)
 }
 

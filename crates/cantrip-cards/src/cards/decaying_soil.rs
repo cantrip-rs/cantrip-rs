@@ -22,9 +22,8 @@ fn exile_from_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 fn threshold_before(q: &dyn Query, player: PlayerId) -> bool {
     let h = q.history();
     q.state()
-        .zone(Zone::graveyard(player))
-        .iter()
-        .filter(|&&card| {
+        .graveyard_cards(player)
+        .filter(|&card| {
             h.all().iter().any(|r| matches!(r.event, Event::ZoneChange { new, to, .. } if new == card && to == Zone::graveyard(player)))
         })
         .count()

@@ -7,7 +7,7 @@ use cantrip_api::*;
 /// creature card in a graveyard", Echoing Deeps's "a land card in a graveyard" and Necrotic Ooze's "creature cards in all
 /// graveyards". The caller narrows them by card type.
 pub fn cards_in_graveyards(s: &GameState) -> impl Iterator<Item = ObjectId> + '_ {
-    s.seats().flat_map(|p| s.zone(Zone::graveyard(p)).iter().copied())
+    s.seats().flat_map(|p| s.graveyard_cards(p))
 }
 
 /// "As this enters, exile [`count`] creature cards from your graveyard" (CR 614.1c, 614.12): a replacement effect, so the choice

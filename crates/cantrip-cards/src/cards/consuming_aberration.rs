@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// cards its owner owns (CR 404.1).
 fn power_and_toughness_are_cards_in_opponents_graveyards(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let state = q.state();
-    let n: usize = state.opponents(q.controller(source)).map(|p| state.zone(Zone::graveyard(p)).len()).sum();
+    let n: usize = state.opponents(q.controller(source)).map(|p| state.graveyard_cards(p).count()).sum();
     chars.power = Some(n as i32);
     chars.toughness = Some(n as i32);
 }

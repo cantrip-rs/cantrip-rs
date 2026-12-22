@@ -269,6 +269,8 @@ mod together_targets_tests;
 #[cfg(test)]
 mod stale_move_tests;
 #[cfg(test)]
+mod graveyard_cards_tests;
+#[cfg(test)]
 mod library_cards_tests;
 #[cfg(test)]
 mod left_token_tests;

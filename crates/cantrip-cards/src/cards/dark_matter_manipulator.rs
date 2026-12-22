@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// afresh in the graveyard of its controller every time the layers are applied; tokens are not cards and are never there.
 fn plus_two_per_seven(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let state = view.state();
-    let sevens = state.zone(Zone::graveyard(state.obj(source).controller)).len() / 7;
+    let sevens = state.graveyard_cards(state.obj(source).controller).count() / 7;
     chars.power = chars.power.map(|p| p + 2 * sevens as i32);
 }
 

@@ -336,7 +336,7 @@ pub fn itself_with_threshold(q: &dyn LayerQuery, source: ObjectId, affected: Obj
 /// characteristics are computed: the condition of a threshold static that affects more than the source itself (Mindwhisker).
 pub fn source_has_threshold(q: &dyn LayerQuery, source: ObjectId) -> bool {
     let state = q.state();
-    state.zone(Zone::graveyard(state.obj(source).controller)).len() >= 7
+    state.graveyard_cards(state.obj(source).controller).count() >= 7
 }
 
 /// "Descend N - This creature has/gets ... as long as there are N or more permanent cards in your graveyard" (CR 207.2c, 604.1,
@@ -353,7 +353,7 @@ pub fn itself_with_permanent_cards_in_your_graveyard<const N: usize>(q: &dyn Lay
 /// Stupefaction's -X/-0 use it, as do the descend statics.
 pub fn permanent_cards_in_your_graveyard(q: &dyn LayerQuery, source: ObjectId) -> usize {
     let state = q.state();
-    state.zone(Zone::graveyard(state.obj(source).controller)).iter().filter(|&&card| crate::targets::is_permanent_card(&q.chars(card))).count()
+    state.graveyard_cards(state.obj(source).controller).filter(|&card| crate::targets::is_permanent_card(&q.chars(card))).count()
 }
 
 /// The number of cards of a card type in the graveyard of `source`'s controller (never tokens, CR 111.7), each judged as the layers
@@ -361,7 +361,7 @@ pub fn permanent_cards_in_your_graveyard(q: &dyn LayerQuery, source: ObjectId) -
 /// Wakanda, Knight of the Reliquary and Undercover Skrull use it.
 pub fn card_type_cards_in_your_graveyard(q: &dyn LayerQuery, source: ObjectId, card_type: CardType) -> usize {
     let state = q.state();
-    state.zone(Zone::graveyard(state.obj(source).controller)).iter().filter(|&&card| q.chars(card).is(card_type)).count()
+    state.graveyard_cards(state.obj(source).controller).filter(|&card| q.chars(card).is(card_type)).count()
 }
 
 /// "As long as there are two or more creature cards in your graveyard" (CR 604.1, 611.3a) as a static ability's `StaticDef::affects`:
@@ -377,7 +377,7 @@ pub fn itself_with_two_creature_cards_in_your_graveyard(q: &dyn LayerQuery, sour
 /// Cadets use it.
 pub fn itself_with_a_lesson_in_your_graveyard(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     let state = q.state();
-    source == affected && state.zone(Zone::graveyard(state.obj(source).controller)).iter().any(|&card| q.chars(card).has_subtype(Subtype::Lesson))
+    source == affected && state.graveyard_cards(state.obj(source).controller).any(|card| q.chars(card).has_subtype(Subtype::Lesson))
 }
 
 /// "This creature gets +1/+1 for each <card type> card in your graveyard" (CR 613.4c, layer 7c) as a static ability's `StaticDef::apply`,
@@ -803,7 +803,7 @@ pub fn delirium(view: &dyn LayerQuery, source: ObjectId) -> bool {
     let state = view.state();
     let you = state.obj(source).controller;
     let mut seen = TypeSet::NONE;
-    for &card in state.zone(Zone::graveyard(you)) {
+    for card in state.graveyard_cards(you) {
         for t in view.chars(card).types.iter() {
             seen = seen.with(t);
         }
@@ -817,7 +817,7 @@ pub fn delirium(view: &dyn LayerQuery, source: ObjectId) -> bool {
 pub fn instant_and_sorcery_cards_in_your_graveyard(view: &dyn LayerQuery, source: ObjectId) -> usize {
     let state = view.state();
     let you = state.obj(source).controller;
-    state.zone(Zone::graveyard(you)).iter().filter(|&&c| view.chars(c).is(CardType::Instant) || view.chars(c).is(CardType::Sorcery)).count()
+    state.graveyard_cards(you).filter(|&c| view.chars(c).is(CardType::Instant) || view.chars(c).is(CardType::Sorcery)).count()
 }
 
 /// Spell mastery (an ability word, CR 207.2c) for a static ability's condition: two or more instant and/or sorcery cards in the

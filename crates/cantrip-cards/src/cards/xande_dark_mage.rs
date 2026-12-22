@@ -7,9 +7,8 @@ use cantrip_oracle as oracle;
 fn plus_one_per_noncreature_nonland_card_in_your_graveyard(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let state = view.state();
     let n = state
-        .zone(Zone::graveyard(state.obj(source).controller))
-        .iter()
-        .filter(|&&card| {
+        .graveyard_cards(state.obj(source).controller)
+        .filter(|&card| {
             let card = view.chars(card);
             !card.is(CardType::Creature) && !card.is(CardType::Land)
         })

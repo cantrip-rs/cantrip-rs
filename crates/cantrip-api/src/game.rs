@@ -810,11 +810,12 @@ pub trait Query {
     }
 
     /// The cards in a player's graveyard, in its order - of one who has left the game, those in it just before they left, as
-    /// they were there (CR 800.4i).
-    fn graveyard_of(&self, player: PlayerId) -> &[ObjectId] {
+    /// they were there (CR 800.4i). A token still there until the state-based actions end it is none of them (CR 108.2b,
+    /// 111.7, `GameState::graveyard_cards`).
+    fn graveyard_of(&self, player: PlayerId) -> Vec<ObjectId> {
         match self.had_on_leaving(player) {
-            Some(had) => self.state().members(had.graveyard()),
-            None => self.state().zone(Zone::graveyard(player)),
+            Some(had) => self.state().members(had.graveyard()).iter().copied().filter(|&id| self.obj(id).is_card()).collect(),
+            None => self.state().graveyard_cards(player).collect(),
         }
     }
 

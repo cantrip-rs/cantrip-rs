@@ -924,9 +924,7 @@ pub fn return_target_land_card_from_graveyard_tapped(g: &mut dyn Game, item: &St
 pub fn return_all_land_cards_from_graveyard_tapped(g: &mut dyn Game, player: PlayerId) -> Result<(), Suspend> {
     let lands: Vec<(ObjectId, PlayerId, bool)> = g
         .state()
-        .zone(Zone::graveyard(player))
-        .iter()
-        .copied()
+        .graveyard_cards(player)
         .filter(|&card| g.chars(card).is(CardType::Land))
         .map(|card| (card, player, true))
         .collect();

@@ -12,7 +12,7 @@ fn graveyard_elf_abilities(view: &dyn LayerQuery, source: ObjectId, chars: &mut 
     let s = view.state();
     let elf = view.words(source).subtype(Subtype::Elf);
     let cards: Vec<_> =
-        s.zone(Zone::graveyard(s.obj(source).controller)).iter().map(|&id| (id, view.chars(id))).filter(|(_, card)| card.has_subtype(elf)).map(|(id, card)| (id, card.card)).collect();
+        s.graveyard_cards(s.obj(source).controller).map(|id| (id, view.chars(id))).filter(|(_, card)| card.has_subtype(elf)).map(|(id, card)| (id, card.card)).collect();
     grant_activated_abilities_from(view, &cards, chars);
 }
 
