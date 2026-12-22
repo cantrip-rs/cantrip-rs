@@ -1,0 +1,39 @@
+# Elvish Fury cast for {G} alone: no buyback, so the card goes to the graveyard as it resolves (CR 608.2n, CR 702.27a). The target is
+# Bot2's Ornithopter, which is a creature the spell may target (CR 115.1): it becomes 2/4 until end of turn. Bot1's own
+# Forest is refused as the target.
+
+[Bot1 Deck]
+Elvish Fury
+Forest
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Elvish Fury.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Elvish Fury.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot1.Graveyard = Elvish Fury
+Bot1.Battlefield = Forest
+Bot2.Battlefield = Ornithopter
+Stack.Count = 0
