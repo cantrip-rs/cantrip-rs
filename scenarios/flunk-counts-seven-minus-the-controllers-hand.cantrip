@@ -1,0 +1,46 @@
+# Flunk, {1}{B} instant (CR 608.2h): X is 7 minus the cards in the hand of the creature's controller, Bot2, which holds 5 (Bot1 holds 2).
+# Bot2's Leatherback Baloth (4/5) gets -2/-2: a 2/3 until end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Memnite
+Flunk
+Swamp
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot2.Hand.Count = 5
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flunk.Cast(Bot2.Battlefield.Leatherback Baloth)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 2
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5
