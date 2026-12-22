@@ -1,0 +1,83 @@
+# On turn 7 Pyroclasm kills four creatures. The three that Bot2 controls are exiled with a hit counter, among them the
+# Memnite that Bot1 owns and gave away; Bot1's own Ornithopter dies. The attack on turn 7 is before Bot1 completes a
+# dungeon, so nothing triggers. On turn 9, after the Undercity, Bot2 loses 2 life for the two
+# exiled cards Bot2 owns that have a hit counter; the Elvish Spirit Guide in the same exile has none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ravenloft Adventurer
+Memnite
+Ornithopter
+Harmless Offering
+Pyroclasm
+Mountain x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Forest x4
+Elvish Spirit Guide
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ravenloft Adventurer.Cast
+Bot1.Search(Mountain)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Elvish Spirit Guide.Activate
+[T3 Bot1.Upkeep]
+Bot1.Modes(Forge)
+Bot1.Target(Ravenloft Adventurer)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Upkeep]
+Bot1.Modes(Trap)
+Bot1.Target(Bot2)
+[T5 Bot1.Main1]
+? Bot2.Life = 15
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Memnite)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Ornithopter; Pyroclasm; Harmless Offering; Black Lotus
+? Bot2.Graveyard = Black Lotus
+? Bot1.Exile.Memnite.Counters.Hit = 1
+? Bot2.Exile.Memnite.Counters.Hit = 1
+? Bot2.Exile.Grizzly Bears.Counters.Hit = 1
+? Bot2.Exile.Elvish Spirit Guide.Counters.Hit = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ravenloft Adventurer)
+? Stack.Count = 0
+[T7 Bot1.Main2]
+? Bot2.Life = 10
+[T9 Bot1.DeclareAttackers]
+? Bot1.DungeonsCompleted = 1
+Bot1.Attack(Ravenloft Adventurer)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 8
+? Bot1.Life = 20
+[T9 Bot1.Main2]
+? Bot2.Life = 3
+[T10 Bot2.Main1]
