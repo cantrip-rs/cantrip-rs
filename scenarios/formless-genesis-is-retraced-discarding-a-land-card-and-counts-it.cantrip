@@ -1,0 +1,60 @@
+# Formless Genesis (CR 111.1, 608.2h): X is the number of land cards in Bot1's graveyard as it resolves. Cast from hand on
+# turn 5 with two Islands in the graveyard (discarded to Faithless Looting on turn 3) it makes a 2/2. On turn 7 it is
+# retraced for {2}{G} with an Island discarded from hand (CR 702.81a, 118.9d); that Island is in the graveyard when X is
+# counted, so X is 3 and it is a 3/3. It goes back to the graveyard.
+
+[Bot1 Deck]
+Forest
+Mountain
+Formless Genesis
+Faithless Looting
+Forest
+Island
+Island
+Island
+Island
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Formless Genesis.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 4
+Bot1.Hand.Mountain.Play
+Bot1.Graveyard.Formless Genesis.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Shapeshifter Token#2.Power = 3
+Bot1.Battlefield.Shapeshifter Token#2.Toughness = 3
+Bot1.Battlefield.Shapeshifter Token#2.Keywords = Changeling; Deathtouch

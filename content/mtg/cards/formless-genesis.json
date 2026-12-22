@@ -1,0 +1,9 @@
+{
+  "name": "Formless Genesis",
+  "manaCost": "{2}{G}",
+  "type": "Kindred Sorcery — Shapeshifter",
+  "oracleText": "Changeling (This card is every creature type.)\nCreate an X/X colorless Shapeshifter creature token with changeling and deathtouch, where X is the number of land cards in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+  "keywords": [
+    "Changeling"
+  ]
+}
