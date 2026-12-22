@@ -1,0 +1,66 @@
+# Thunderblust's persist (CR 702.79a): two Llanowar Elves block it, dealing two damage, so it dies with no -1/-1 counter on it and
+# returns under Bot1's control with one, as a 6/1. With no counter on it as it was blocked, it had no trample, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Thunderblust
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thunderblust.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Thunderblust > Bot2)
+Bot2.Block(Llanowar Elves > Thunderblust; Llanowar Elves#2 > Thunderblust)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Llanowar Elves#2 = (absent)
+Bot1.Battlefield.Thunderblust.Power = 6
+Bot1.Battlefield.Thunderblust.Toughness = 1
+Bot1.Battlefield.Thunderblust.Counters.MinusOneMinusOne = 1
