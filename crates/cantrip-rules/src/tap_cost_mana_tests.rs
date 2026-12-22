@@ -165,10 +165,18 @@ static ANY_ELF: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "{2}, {Q}: Add one mana of any color." (Pili-Pala.)
+static PILI: CardDef = CardDef {
+    name: "Tap Cost Pili",
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    abilities: &[mana_ability(cost("{2}, {Q}"), add_any_color(1), "{2}, {Q}: Add one mana of any color.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
         &FILLER, &PARENTS, &DRUM, &BODY, &ELF, &POLLINATOR, &PLAINS, &MIXED, &FREE, &URZA, &SPAWN, &SPAWN_RITE, &TAP_SACRIFICE, &ALTAR,
-        &RESTRICTED_FILTH, &SNOW_SPAWN, &ANY_ALTAR, &IRONWORKS, &MOX, &TREASURE, &ANY_ELF,
+        &RESTRICTED_FILTH, &SNOW_SPAWN, &ANY_ALTAR, &IRONWORKS, &MOX, &TREASURE, &ANY_ELF, &PILI,
     ])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -594,4 +602,33 @@ fn a_cost_taps_creatures_cast_this_turn_and_one_whose_mana_does_not_tap_it() {
     let (mut g, source) = board(&[&FREE, &PLAINS]);
     assert!(crate::mana::available::claimed_covers(&cx(&mut g), YOU, source, &Cost::tap_untapped(1, creature), &mana("{B}"), false));
     assert!(!crate::mana::available::claimed_covers(&cx(&mut g), YOU, source, &Cost::tap_untapped(1, creature), &mana("{B}{1}"), false));
+}
+
+/// CR 107.6, 605.3a: "{2}, {Q}: Add one mana of any color" is paid once while its source is tapped, as nothing here taps it
+/// again, and not at all while it is untapped.
+#[test]
+fn a_mana_ability_with_the_untap_symbol_counts_once_and_only_while_its_source_is_tapped() {
+    let (mut g, source) = board(&[&PLAINS, &PLAINS, &PLAINS]);
+    let pili = put(&mut g, &PILI);
+    assert!(!pays(&mut g, source, "{U}"), "an untapped permanent can't be untapped again to pay the cost");
+    g.state.update_obj(pili, |o| o.tapped = true);
+    assert!(pays(&mut g, source, "{U}"));
+    assert!(pays(&mut g, source, "{W}{U}"));
+    assert!(!pays(&mut g, source, "{W}{W}{U}"), "two of the three Plains pay for it");
+    assert!(!pays(&mut g, source, "{4}"));
+
+    let (mut g, source) = board(&[&PLAINS, &PLAINS, &PLAINS, &PLAINS]);
+    let pili = put(&mut g, &PILI);
+    g.state.update_obj(pili, |o| o.tapped = true);
+    assert!(!pays(&mut g, source, "{U}{U}"), "untapped once, it isn't tapped to be untapped again");
+}
+
+/// CR 605.3a: beside a mana ability that taps it, that one may be activated again and again, and the search neither loops nor
+/// says it can't be paid: Urza taps it for {U}, which with a Plains's {W} pays for {B}.
+#[test]
+fn an_untap_symbol_whose_source_a_mana_ability_taps_again_is_left_open() {
+    let (mut g, source) = board(&[&PLAINS, &URZA, &PILI]);
+    assert!(pays(&mut g, source, "{B}"));
+    let (mut g, source) = board(&[&PLAINS, &PLAINS, &PILI]);
+    assert!(!pays(&mut g, source, "{B}"), "with nothing to tap it, it stays untapped");
 }

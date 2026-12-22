@@ -12,9 +12,9 @@
 //!   has its payer pay while that can't cause them to discard.
 //! - A part that puts counters on what it takes can't take what counters of its kind can't be put on (CR 101.2, 118.3; Solemnity's
 //!   ruling: a loyalty ability's plus, "put a page counter on this artifact"), but where it puts none.
-//! - A part that taps its source is the {T} symbol (`Does::taps_source`): a creature that hasn't been under its controller's
-//!   control continuously since their most recent turn began can't pay it, unless it has haste or a static ability lets its
-//!   abilities be activated as though it had (CR 302.6).
+//! - A part that taps its source is the {T} symbol, and one that untaps it the {Q} symbol (`Does::is_source_symbol`, CR 107.5,
+//!   107.6): a creature that hasn't been under its controller's control continuously since their most recent turn began can't pay
+//!   either, unless it has haste or a static ability lets its abilities be activated as though it had (CR 302.6).
 //! - A part a ban on costs reads as a keyword's act (`PayRule::banned_as`: beam me up's return) can't take what a static ability
 //!   forbids that act for a cost to cast or activate (Marooned's "can't be beamed up", CR 101.2).
 //! - Life paid to cast a spell or activate an ability (CR 119.4) is judged by `may_pay_life`, which every reader of a ban on
@@ -76,12 +76,12 @@ pub(crate) fn payable(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &P
 }
 
 /// Whether a part could be forbidden something it takes: it takes from the battlefield or a hand to a graveyard, puts counters, is
-/// {T}, or a ban on costs reads it as a keyword's act (`PayRule::banned_as`).
+/// {T} or {Q}, or a ban on costs reads it as a keyword's act (`PayRule::banned_as`).
 fn judged(rule: &PayRule) -> bool {
     let does = &rule.does;
     does.act == Act::Remove && does.to == Zones::GRAVEYARD && does.from.meets(Zones::BATTLEFIELD.and(Zones::HAND))
         || does.act == Act::PutCounters
-        || does.taps_source()
+        || does.is_source_symbol()
         || rule.banned_as.is_some()
 }
 
@@ -91,7 +91,7 @@ pub(crate) fn may_take_for(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rul
 }
 
 /// Whether the payer of `paying` may take `id` for `rule`'s part, of a cost paid for `paid`: a sacrifice, a discard, counters put,
-/// a {T} or a keyword's act that the rules allow (the module's words). Anything else a part does no ban reaches.
+/// a {T}, a {Q} or a keyword's act that the rules allow (the module's words). Anything else a part does no ban reaches.
 fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id: ObjectId) -> bool {
     if !judged(rule) {
         return true;
@@ -105,7 +105,7 @@ fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id
     let does = &rule.does;
     if !(does.act == Act::Remove && does.to == Zones::GRAVEYARD && does.from.meets(Zones::BATTLEFIELD.and(Zones::HAND))
         || does.act == Act::PutCounters
-        || does.taps_source())
+        || does.is_source_symbol())
     {
         return true;
     }
@@ -114,7 +114,7 @@ fn may_take(cx: &Cx, paid: Option<CostFor>, paying: &Payment, rule: &PayRule, id
             || paying.kind().is_none_or(|kind| !static_rules::counters_banned(cx, cx.cards(), id, cx.s().obj(id).controller, kind));
     }
     let payer = paying.payer();
-    if does.taps_source() {
+    if does.is_source_symbol() {
         return !crate::layers::summoning_sick(cx.cards(), cx.s(), &cx.g.log, id) || static_rules::activates_as_though_haste(cx, payer, id);
     }
     match cx.s().obj(id).zone.kind() {

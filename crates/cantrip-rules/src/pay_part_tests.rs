@@ -613,6 +613,84 @@ fn the_tap_symbol_of_a_summoning_sick_creature_cant_be_paid() {
     assert!(judged(&mut b, &TAP, creature, None), "its abilities may be activated as though it had haste");
 }
 
+/// CR 107.6, 302.6: {Q} untaps its source. "A permanent that's already untapped can't be untapped again to pay the cost", one
+/// kept from becoming untapped can't be at all, and a summoning-sick creature pays it no more than {T}.
+#[test]
+fn the_untap_symbol_needs_a_tapped_source_not_summoning_sick() {
+    use cantrip_api::pay::source::UNTAP;
+    let judged = |b: &mut Board, source: ObjectId| {
+        let p = Payment::new(b.g.ability_asker(source, YOU, 0), None, 1, &[]);
+        let payable = crate::pay::bans::payable(&cx(&mut b.g), Some(CostFor::Ability), &p, &UNTAP);
+        assert_eq!(payable, crate::pay::offer::can_pay_other(&cx(&mut b.g), source, YOU, &cost("{Q}")), "the offer and the payment agree");
+        payable
+    };
+    let mut b = board(&ONE, &[&HASTY], &[], &[]);
+    let (creature, hasty) = (b.source, b.creatures[0]);
+    assert!(!judged(&mut b, creature), "an untapped permanent can't be untapped again");
+    b.g.state.update_player(YOU, |p| p.turn_began = 1);
+    for id in [creature, hasty] {
+        b.g.state.update_obj(id, |o| o.tapped = true);
+    }
+    assert!(judged(&mut b, creature));
+    for id in [creature, hasty] {
+        b.g.state.update_obj(id, |o| o.controlled_since = 1);
+    }
+    assert!(!judged(&mut b, creature), "it came under its controller's control this turn");
+    assert!(judged(&mut b, hasty), "one with haste can");
+
+    let mut b = board(&ONE, &[&HASTENS], &[], &[]);
+    let creature = b.source;
+    b.g.state.update_player(YOU, |p| p.turn_began = 1);
+    b.g.state.update_obj(creature, |o| { o.controlled_since = 1; o.tapped = true; });
+    assert!(judged(&mut b, creature), "its abilities may be activated as though it had haste");
+}
+
+/// CR 118.3, 701.26b: {Q} untaps its source, and "Untap two tapped creatures you control" two that are tapped: neither an
+/// untapped one, nor, beside {Q}, the source that {Q} untaps.
+#[test]
+fn untapping_permanents_as_a_cost_takes_tapped_ones() {
+    let mut b = board(&ONE, &[&THREE, &MINUS, &CREWS], &[], &[]);
+    let (source, two, spare) = (b.source, [b.creatures[0], b.creatures[1]], b.creatures[2]);
+    let both = UNTAP.and(untap_tapped(2, any_creature));
+    // Under their controller's control since before their turn began (CR 302.6).
+    b.g.state.update_player(YOU, |p| p.turn_began = 1);
+    let offered = |b: &mut Board, cost: &Cost| crate::pay::offer::can_pay_other(&cx(&mut b.g), source, YOU, cost);
+    b.g.state.update_obj(source, |o| o.tapped = true);
+    b.g.state.update_obj(two[0], |o| o.tapped = true);
+    assert!(offered(&mut b, &untap_tapped(2, any_creature)), "without {{Q}} the source is one of the two");
+    assert!(!offered(&mut b, &both), "beside {{Q}} it isn't");
+    b.g.state.update_obj(two[1], |o| o.tapped = true);
+    assert!(offered(&mut b, &both));
+    b.answers(vec![Answer::Cards(two.to_vec())]);
+    b.pay_as(&both, PaymentScope::Spell).expect("paid");
+    assert!([source, two[0], two[1], spare].iter().all(|&id| !b.g.state.obj(id).tapped));
+}
+
+/// {Q} beside "Untap two tapped creatures you control" asks what {T} beside "Tap two untapped creatures you control" does: no
+/// order of the two, which can't matter, and which two creatures, forced or not (`choose_part`), the source, paid first by its
+/// own symbol, not among them.
+#[test]
+fn the_untap_parts_of_a_cost_ask_no_more_than_the_tap_parts() {
+    for (cost, tapped) in [(TAP.and(tap_untapped(2, any_creature)), false), (UNTAP.and(untap_tapped(2, any_creature)), true)] {
+        let ready = || {
+            let mut b = board(&ONE, &[&THREE, &MINUS], &[], &[]);
+            b.g.state.update_player(YOU, |p| p.turn_began = 1);
+            for id in [b.source, b.creatures[0], b.creatures[1]] {
+                b.g.state.update_obj(id, |o| o.tapped = tapped);
+            }
+            b
+        };
+        let mut b = ready();
+        assert!(matches!(b.pay_as(&cost, PaymentScope::Spell), Err(Stop::Suspend)));
+        assert!(matches!(b.asked(), RequestKind::ChooseCards { cards, .. } if *cards == b.creatures), "{:?}", b.asked());
+        // That one answer is all the payment needs.
+        let mut b = ready();
+        b.answers(vec![Answer::Cards(b.creatures.clone())]);
+        b.pay_as(&cost, PaymentScope::Spell).expect("paid");
+        assert!([b.source, b.creatures[0], b.creatures[1]].iter().all(|&id| b.g.state.obj(id).tapped != tapped));
+    }
+}
+
 /// What reveals a choice made in secret (`PayRule::reveals`) is listed after the rest, what is done to the source among them,
 /// as the old step was, however the card prints it: "Reveal the creature type you chose" printed before "Sacrifice this" is
 /// still listed after it (`Steps::Reveals`), though the reveal names the source as such a part does.

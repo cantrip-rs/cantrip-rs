@@ -1,6 +1,6 @@
 //! The parts that take objects the payer chooses (`What::Chosen`, CR 601.2h, 118.3), or that the core takes for them (the whole
 //! hand, cards at random): permanents - "Sacrifice a creature", "Return a land you control to its owner's hand", "Exile a
-//! creature you control", "Tap an untapped creature you control" - and cards - "Discard a card", "Discard your hand", "Discard a
+//! creature you control", "Tap an untapped creature you control", "Untap two tapped blue creatures you control" - and cards - "Discard a card", "Discard your hand", "Discard a
 //! card at random", "Exile a blue card from your hand", "Exile three cards from your graveyard". Each is a rule
 //! with the number it takes and a filter of what it may take (`PayPart::filter`), asked as the spell or ability whose cost it
 //! is; the cards write the constructors of `cantrip_api::ability` (`sacrifice(1, creature)`, `tap_untapped`, ...), which give
@@ -134,6 +134,24 @@ pub static TAP: PayRule = PayRule {
     words: |_, p| format!("Tap {}", permanents_words(p.n)),
     governs: "the number of permanents you tap",
     most: PayRule::COUNTS,
+    ..PayRule::NOTHING
+};
+
+/// "Untap N tapped [permanents] you control" (CR 118.3, 701.26b): not the {Q} symbol (CR 107.6), so a creature that came under
+/// its controller's control this turn may be untapped for it. None that something keeps from becoming untapped
+/// (`Query::can_untap`). Chosen as the cost is paid, after the mana abilities (CR 601.2g-h), so one tapped for mana while paying
+/// may be untapped; and one another part of the same cost taps. The source of a cost with {Q} is untapped by that part, so it
+/// isn't one of these.
+pub static UNTAP: PayRule = PayRule {
+    does: Does::new(Act::Untap, Zones::BATTLEFIELD, Zones::NONE).counting().of_tapped(),
+    takes: |q, p| {
+        let mut from = permanents(q, p);
+        from.retain(|&id| q.can_untap(id) || p.tapped_by_others().contains(&id));
+        let kind = if all_creatures(q, &from) { "tapped creature" } else { "tapped permanent" };
+        take(p, from, kind)
+    },
+    pay: |g, p, chosen| Ok(pay_with(g, p, PermanentAction::Untap, chosen)),
+    words: |_, p| format!("Untap {}", permanents_words(p.n)),
     ..PayRule::NOTHING
 };
 
