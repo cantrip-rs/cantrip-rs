@@ -1,0 +1,39 @@
+# Fanning the Flames without its buyback: X 5 ({5}{R}{R}) deals 5 damage to Bot2's Wall of Ice (0/7), and the card goes to the
+# graveyard. A Mox is no target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Fanning the Flames
+Ornithopter
+Mountain x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Forest x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Fanning the Flames.Cast(Bot1.Battlefield.Mox Ruby; Kicked: 0; X: 5)
+Bot1.Hand.Fanning the Flames.Cast(Wall of Ice; Kicked: 0; X: 5)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Ice.Damage = 5
+Bot2.Life = 20
+Bot1.Graveyard = Fanning the Flames; Black Lotus; Black Lotus
