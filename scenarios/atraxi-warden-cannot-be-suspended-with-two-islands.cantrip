@@ -1,0 +1,37 @@
+# Atraxi Warden's suspend costs {1}{W}. On turn three Bot1 has two untapped Islands (two blue mana, no white), so the suspend is
+# refused. Then a Plains comes into play, the Island and the Plains pay {1}{W} exactly, and the Atraxi is exiled with five time
+# counters, leaving the second Island untapped.
+
+[Bot1 Deck]
+Atraxi Warden
+Island x2
+Plains x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Atraxi Warden.Suspend(Mana: short)
+? Stack.Count = 0
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Atraxi Warden.Suspend
+? Bot1.Exile.Atraxi Warden.Counters.Time = 5
+? Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Island#2.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false

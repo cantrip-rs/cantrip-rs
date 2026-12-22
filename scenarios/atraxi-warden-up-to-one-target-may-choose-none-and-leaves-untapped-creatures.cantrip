@@ -1,0 +1,70 @@
+# Atraxi Warden's suspend costs {1}{W}: with one Island in play it cannot be suspended. On turn three it is suspended with an Island
+# and a Plains. Bot2's Memnite stays untapped all game, so it is not a legal target of "exile up to one target tapped creature"
+# (CR 115.1, 608.2b). The enters trigger has no target to choose and does nothing, and Memnite stays on the battlefield.
+
+[Bot1 Deck]
+Atraxi Warden
+Island
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Atraxi Warden.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Atraxi Warden.Suspend
+? Bot1.Exile.Atraxi Warden.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T13 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Memnite.Tapped = false

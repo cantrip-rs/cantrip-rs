@@ -1,0 +1,92 @@
+# Atraxi Warden is suspended for {1}{W} on turn three, its five time counters come off at the upkeeps of turns five, seven, nine,
+# eleven and thirteen, and it is cast free at the upkeep of turn thirteen. On turn six Bot2 casts Wind Drake, a 2/2 flyer, and
+# on turn fifteen Bot1 attacks with Atraxi. Bot2's Memnite has no flying, so it cannot block it (CR 702.9b) and the attempt is
+# refused; the Wind Drake can block it, and does, so Bot2 stays at 20 and the Wind Drake goes to the graveyard.
+
+[Bot1 Deck]
+Atraxi Warden
+Island
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Wind Drake
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Atraxi Warden.Suspend
+? Bot1.Exile.Atraxi Warden.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Attack(Atraxi Warden > Bot2)
+[T15 Bot1.Blockers]
+! Bot2.Block(Memnite > Atraxi Warden)
+Bot2.Block(Wind Drake > Atraxi Warden)
+[T15 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 1
