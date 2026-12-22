@@ -8,7 +8,7 @@ const THREE_PLUS: &str = "3+ | {T}: Target creature can't be blocked this turn."
 /// "When this Spacecraft enters, mill five cards. You may put up to two artifact cards from among them into your hand."
 /// (CR 701.17a, 608.2d): the five milled cards are the ones offered, artifact cards only, up to two of them.
 fn mill_five_then_up_to_two_artifacts(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::mill_then_up_to_two_to_hand(g, item, 5, select::artifact_cards(select::up_to(2)))
+    library::mill_then_select_to_hand(g, item, 5, select::artifact_cards(select::up_to(2)))
 }
 
 pub static CARD: CardDef = CardDef {

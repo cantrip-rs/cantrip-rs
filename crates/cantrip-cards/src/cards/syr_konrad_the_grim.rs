@@ -39,13 +39,6 @@ fn creature_card_put_into_a_graveyard_not_from_the_battlefield(q: &dyn Query, ev
     }
 }
 
-/// "{1}{B}: Each player mills a card." (CR 701.17a, 101.4): every player in the game mills one card, all at once.
-fn each_player_mills_a_card(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    let mills: Vec<(PlayerId, u32)> = g.state().apnap().map(|p| (p, 1)).collect();
-    g.mill_together(&mills);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -53,7 +46,7 @@ pub static CARD: CardDef = CardDef {
             effects::damage_each_opponent_n::<1>,
             "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad deals 1 damage to each opponent.",
         ),
-        ability(cost("{1}{B}"), each_player_mills_a_card, "{1}{B}: Each player mills a card."),
+        ability(cost("{1}{B}"), effects::each_player_mills::<1>, "{1}{B}: Each player mills a card."),
     ],
     ..oracle::SYR_KONRAD_THE_GRIM
 };

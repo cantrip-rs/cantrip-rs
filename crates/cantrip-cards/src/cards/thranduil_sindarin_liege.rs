@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 /// went (a graveyard, or exile by a replacement effect); the player chooses up to two of the land cards among them, none if there
 /// are none, and nothing is asked when none were milled. The exile is the core's (CR 716.4), done only if the spell resolves.
 fn mill_four_then_up_to_two_lands_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::mill_then_up_to_two_to_hand(g, item, 4, select::land_cards(select::up_to(2)))
+    library::mill_then_select_to_hand(g, item, 4, select::land_cards(select::up_to(2)))
 }
 
 pub static SILVAN_RALLY: CardDef = CardDef { spell: spell(&[], mill_four_then_up_to_two_lands_to_hand), ..oracle::SILVAN_RALLY };

@@ -22,7 +22,7 @@ pub static GREENHOUSE: CardDef = CardDef {
 /// Rickety Gazebo: "When you unlock this door, mill four cards, then return up to two permanent cards from among them to
 /// your hand" (CR 701.17a, 608.2d): the cards offered are those the mill moved, where they went.
 fn mill_four_then_up_to_two_permanents_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::mill_then_up_to_two_to_hand(g, item, 4, select::Selection::of(select::up_to(2), &[select::PERMANENT_CARD]).called("permanent"))
+    library::mill_then_select_to_hand(g, item, 4, select::Selection::of(select::up_to(2), &[select::PERMANENT_CARD]).called("permanent"))
 }
 
 pub static RICKETY_GAZEBO: CardDef = CardDef {
