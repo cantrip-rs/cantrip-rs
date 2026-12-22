@@ -1,0 +1,73 @@
+# Cateran Enforcer: its search finds nothing (CR 701.23b), but the library is still shuffled (CR 701.24a). Only Overzealous Muscle and Thermal Glider are in
+# the library, and neither is on offer: Overzealous Muscle has mana value 5 and Thermal Glider is not a Mercenary.
+
+[Bot1 Deck]
+Cateran Enforcer
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Overzealous Muscle
+Thermal Glider
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Enforcer.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Cateran Enforcer.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Cateran Enforcer.Tapped = true
+Bot1.Battlefield.Mercenaries = (absent)
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
