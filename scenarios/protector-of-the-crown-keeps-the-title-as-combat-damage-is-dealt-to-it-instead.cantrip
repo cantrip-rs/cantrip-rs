@@ -1,0 +1,31 @@
+# Unblocked combat damage from Bot2's Memnite is dealt to Protector of the Crown, so no creature deals combat damage to
+# the monarch and Bot1 keeps the title (CR 726.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Protector of the Crown
+Plains x4
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Swamp x6
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Protector of the Crown.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Monarch = Bot1
+Bot1.Life = 20
+Bot1.Battlefield.Protector of the Crown.Damage = 1
