@@ -1178,6 +1178,15 @@ pub fn plus_pt<const P: i32, const T: i32>(_: &dyn LayerQuery, _: ObjectId, char
     chars.toughness = chars.toughness.map(|v| v + T);
 }
 
+/// "[Gets] +1/+1 for each charge counter on this" and "+X/+X, where X is the number of charge counters on this" (CR 613.4c, 122.1), as the
+/// `apply` of a `Layer::PtModify` static: the source's counters are counted each time the layer is, so a counter put on it counts at once.
+/// Door of Destinies, Excalibur II and Opaline Bracers print it.
+pub fn plus_one_plus_one_per_charge_counter_on_this(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = q.state().obj(source).counters(CounterKind::Charge);
+    chars.power = chars.power.map(|v| v + n);
+    chars.toughness = chars.toughness.map(|v| v + n);
+}
+
 /// "Creatures you control get +1/+1." (CR 613.4c, layer 7c): every creature its controller controls, itself among them once
 /// it is one (an Opalescence-animated Glorious Anthem pumps itself), judged on what the earlier layers made each object.
 /// Glorious Anthem, Warleader's Call and Cosmium Kiln (Clay-Fired Bricks' back face) print it.
