@@ -1,0 +1,48 @@
+# Fourth Bridge Prowler {B}: "you may have target creature get -1/-1 until end of turn." Bot1 accepts on Ornithopter (0/2): it is -1/1 and
+# survives, since toughness 1 is above zero (CR 704.5f); the Mystic is untouched. Mox Jet is refused as not a creature (CR 115.1). On turn 4
+# the Ornithopter is 0/2 again (CR 514.2).
+
+[Bot1 Deck]
+Fourth Bridge Prowler
+Mox Jet
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fourth Bridge Prowler.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Jet)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Elvish Mystic.Power = 1
