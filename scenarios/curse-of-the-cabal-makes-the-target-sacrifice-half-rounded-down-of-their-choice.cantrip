@@ -1,0 +1,46 @@
+# Curse of the Cabal: nobody sacrifices to its upkeep trigger, so its last time counter comes off on turn 5 and it is cast.
+# Bot2 controls five permanents and sacrifices two of its choice, one of them a land; Bot1's own are untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Curse of the Cabal
+Swamp x17
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Ruby
+Mox Pearl
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Curse of the Cabal.Suspend
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Mountain; Mox Pearl; Memnite)
+Bot2.Choose(Mountain; Mox Pearl)
+
+[Expect]
+Bot2.Battlefield = Memnite; Mox Ruby; Ornithopter
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard = Curse of the Cabal; Black Lotus
