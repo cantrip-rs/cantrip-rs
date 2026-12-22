@@ -1,0 +1,42 @@
+# Sibsig Host: "When this creature enters, each player mills three cards." (CR 701.17a, 101.4) The controller mills too. Bot1 casts it
+# for {4}{B} on turn 1 from Black Lotus (three black) and four Moxes (seven mana). Bot1 mills three (library 10 -> 7) and Bot2 mills
+# three (library 13 -> 10). Two players, so Bot1 is on the play and draws nothing before it casts.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Sibsig Host
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sibsig Host.Cast
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sibsig Host.Power = 2
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 7
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 10
