@@ -1,0 +1,42 @@
+# Braidwood Sextant: "basic land card" is a quality, so the search may find none (CR 701.23b). On turn 3 Bot1 declines to take a land
+# (Search()): the Sextant is still sacrificed for its cost, nothing enters the hand, and the library is still shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Braidwood Sextant
+Island
+Island
+Island
+Island
+Island
+Volcanic Island
+Ornithopter
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Braidwood Sextant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Braidwood Sextant.Activate
+Bot1.Search()
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Graveyard = Braidwood Sextant
+Bot1.Library.Count = 11
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
