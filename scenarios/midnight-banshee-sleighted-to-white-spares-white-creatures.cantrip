@@ -1,0 +1,57 @@
+# Sleight of Mind turns Midnight Banshee's "nonblack" into "nonwhite" (CR 612.2): at Bot1's turn-3 upkeep the black Banshee itself and Bot2's
+# black Diregraf Ghoul each get a -1/-1 counter, and Bot2's white Devoted Hero gets none.
+[Bot1 Deck]
+Midnight Banshee
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sleight of Mind
+Island x20
+[Bot2 Deck]
+Mox Jet
+Diregraf Ghoul
+Mox Pearl
+Devoted Hero
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Midnight Banshee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Midnight Banshee)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Devoted Hero.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Midnight Banshee.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Diregraf Ghoul.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Devoted Hero.Counters.MinusOneMinusOne = (absent)

@@ -1,0 +1,49 @@
+# Midnight Banshee puts one -1/-1 counter on each nonblack creature of both players at its controller's upkeep: both Phyrexian Walkers (0/3)
+# have one after turn 3. The Banshee and Bot2's Diregraf Ghoul are black and get none. Bot2's turn-4 upkeep adds nothing.
+[Bot1 Deck]
+Midnight Banshee
+Black Lotus
+Black Lotus
+Phyrexian Walker
+Island x20
+[Bot2 Deck]
+Phyrexian Walker
+Mox Jet
+Diregraf Ghoul
+Island x20
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Midnight Banshee.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+? Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+[T4 Bot2.Main1]
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Diregraf Ghoul.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Midnight Banshee.Counters.MinusOneMinusOne = (absent)
