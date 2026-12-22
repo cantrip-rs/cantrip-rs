@@ -1,0 +1,43 @@
+# Amass's creature type is a word of the card (CR 612.2, 701.47a): with Zombie changed to Goblin on the stack by Artificial
+# Evolution, Commence the Endgame makes a Goblin Army, 2/2 for the two cards it has just drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Sol Ring
+Island
+Commence the Endgame
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Commence the Endgame.Cast
+Bot1.Hand.Artificial Evolution.Cast(Stack.Commence the Endgame)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Goblin Army Token.Subtypes = Army; Goblin
+Bot1.Battlefield.Goblin Army Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Zombie Army Token = (absent)
