@@ -1,0 +1,63 @@
+# Widespread Brutality {1}{B}{R}{R}: "Amass Zombies 2, then the Army you amassed deals damage equal to its power to each non-Army
+# creature." The new 2/2 Zombie Army deals 2 to every creature of both players that is no Army: both Ornithopters (0/2) die and
+# both Phyrexian Walkers (0/3) have 2 damage. Bot2's Universal Automaton (1/1, a changeling, so an Army) is spared, and so is the
+# Zombie Army itself. The black Army is the source, not the black and red sorcery, so Silver Knight's protection from red doesn't
+# help it (CR 702.16e).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Ornithopter
+Phyrexian Walker
+Widespread Brutality
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Silver Knight
+Universal Automaton
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Silver Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Widespread Brutality.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Ornithopter; Widespread Brutality
+Bot2.Graveyard = Silver Knight; Ornithopter
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Universal Automaton.Damage = 0
+Bot1.Battlefield.Zombie Army Token.Damage = 0
+Bot1.Battlefield.Zombie Army Token.Power = 2
