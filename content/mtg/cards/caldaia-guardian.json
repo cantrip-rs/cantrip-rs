@@ -1,0 +1,8 @@
+{
+  "name": "Caldaia Guardian",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Soldier",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Whenever this creature or another creature you control with mana value 4 or greater dies, create two 1/1 green and white Citizen creature tokens.\nBlitz {2}{G} (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)"
+}
