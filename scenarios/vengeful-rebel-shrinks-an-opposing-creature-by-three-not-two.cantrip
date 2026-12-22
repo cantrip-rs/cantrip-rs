@@ -1,0 +1,60 @@
+# Vengeful Rebel: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, target creature an opponent controls gets
+# -3/-3 until end of turn." Bot2 casts Canyon Crab (0/5) on turn 4; on turn 5 Bot1 sacrifices Black Lotus (BBB) to cast the 3/2 for {2}{B}, and its
+# trigger's only target is the Crab, which survives at 0-3 power and 2 toughness (CR 207.2c, 603.4, 603.3d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Vengeful Rebel
+Island x14
+
+[Bot2 Deck]
+Island
+Island
+Canyon Crab
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Canyon Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vengeful Rebel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Canyon Crab.Power = -3
+Bot2.Battlefield.Canyon Crab.Toughness = 2
+Bot1.Battlefield.Vengeful Rebel.Power = 3

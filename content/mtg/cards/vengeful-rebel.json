@@ -1,0 +1,8 @@
+{
+  "name": "Vengeful Rebel",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Aetherborn Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, target creature an opponent controls gets -3/-3 until end of turn."
+}
