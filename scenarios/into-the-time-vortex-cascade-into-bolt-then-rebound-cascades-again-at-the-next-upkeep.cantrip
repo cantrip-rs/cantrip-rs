@@ -1,0 +1,67 @@
+# Into the Time Vortex (mana value 5) is cast from hand on turn 3 off four Moxen and a Mountain. Its cascade (CR 702.85a)
+# exiles the Island (a land) and Enlisted Wurm (mana value 6, not less than 5), then Lightning Bolt, which Bot1 casts
+# without paying its mana cost at Bot2 (Bot2 20 -> 17). The exiled Island and Enlisted Wurm go to the bottom.
+# The Vortex is exiled as it resolves (rebound, CR 702.88a). At Bot1's next upkeep (turn 5) Bot1 casts it from exile
+# for nothing: the rebound cast is a cast, so cascade triggers again. It exiles a Mountain (a land, to the bottom) and a
+# second Lightning Bolt, which Bot1 casts at Bot2 (17 -> 14). The Vortex then goes to the graveyard, since it was not
+# cast from hand. The expectations are read at the upkeep, before the draw step, so the library holds 14 cards.
+
+[Bot1 Deck]
+Into the Time Vortex
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Mountain
+Island
+Island
+Enlisted Wurm
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Into the Time Vortex.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 14
+Exile.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 14
