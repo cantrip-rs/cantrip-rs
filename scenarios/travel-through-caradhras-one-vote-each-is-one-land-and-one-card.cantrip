@@ -1,0 +1,43 @@
+# Travel Through Caradhras: Bot1 votes Redhorn Pass and Bot2 Mines of Moria, so Bot1 puts one basic land onto the battlefield, not two,
+# shuffles, and returns one card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus
+Travel Through Caradhras
+Lightning Bolt
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Travel Through Caradhras.Cast
+Bot1.Modes(Redhorn Pass)
+Bot2.Modes(Mines of Moria)
+! Bot1.Search(Forest; Island)
+Bot1.Search(Forest)
+Bot1.Choose(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Sapphire; Mox Emerald; Forest
+Bot1.Hand = Lightning Bolt
+Bot1.Graveyard = Black Lotus
+Bot1.Shuffles = 1
+Exile = Travel Through Caradhras
