@@ -1,0 +1,82 @@
+# Bot2 takes the monarchy on turn 4 with Court of Grace, so at Bot1's turn-5 upkeep Bot1 is not the monarch: the Ornithopter goes to
+# Bot1's hand, not the battlefield. The ability's one legal target is chosen without a prompt. Bot1 has three cards then: the Plains it
+# drew on turn 3 and another at its turn-3 end step (as the monarch), plus the Ornithopter.
+[Bot1 Deck]
+Court of Ardenvale
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Plains
+Ornithopter
+Lightning Bolt
+Plains
+Plains x10
+
+[Bot2 Deck]
+Court of Grace
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Court of Ardenvale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Court of Grace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+
+[Expect]
+Monarch = Bot2
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Ornithopter = (absent)

@@ -1,0 +1,36 @@
+# Bot1 casts Court of Ardenvale on turn 1 from two Mox Pearls, a Mox Ruby and a Plains; its enters trigger makes Bot1 the monarch.
+[Bot1 Deck]
+Court of Ardenvale
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Plains
+Ornithopter
+Lightning Bolt
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Court of Ardenvale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Monarch = Bot1
+Bot1.Life = 20
