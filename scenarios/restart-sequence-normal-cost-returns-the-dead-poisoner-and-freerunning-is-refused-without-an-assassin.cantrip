@@ -1,0 +1,60 @@
+# Hired Poisoner dies to our own Lightning Bolt on turn 1, so a creature card is in Bot1's graveyard. On turn 4, with no
+# Assassin having dealt combat damage, freerunning {1}{B} is refused, and Restart Sequence is cast for {3}{B} from four
+# sources (Mox Jet for the black, Mox Pearl, Mox Ruby, Swamp), returning Hired Poisoner to the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Hired Poisoner
+Lightning Bolt
+Restart Sequence
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Restart Sequence.Cast(Bot1.Graveyard.Hired Poisoner; Ability: Freerunning)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Restart Sequence.Cast(Bot1.Graveyard.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Restart Sequence; Lightning Bolt
+Bot1.Battlefield.Hired Poisoner.Tapped = false
+Bot1.Battlefield.Count = 5
