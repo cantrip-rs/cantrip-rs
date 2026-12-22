@@ -1,0 +1,33 @@
+# Cast from hand, Ultimate Magic: Meteor deals 7 damage to each creature and destroys no artifact or land: Bot2 keeps its Mox and Forest.
+
+[Bot1 Deck]
+Ultimate Magic: Meteor
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Kalonian Tusker
+Mox Emerald
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Kalonian Tusker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ultimate Magic: Meteor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Kalonian Tusker
+Bot2.Battlefield = Forest; Mox Emerald

@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Magic: Meteor",
+  "manaCost": "{5}{R}",
+  "type": "Sorcery",
+  "oracleText": "Ultimate Magic: Meteor deals 7 damage to each creature. If this spell was cast from exile, for each opponent, choose an artifact or land that player controls. Destroy the chosen permanents.\nForetell {5}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}
