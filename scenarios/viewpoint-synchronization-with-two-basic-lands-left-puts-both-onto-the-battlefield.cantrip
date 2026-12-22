@@ -1,0 +1,45 @@
+# The library holds only two basic lands, Island and Mountain, when Viewpoint Synchronization is cast on turn 3. "Up to three" finds both
+# (CR 701.23b); both are put onto the battlefield tapped and there is no other for the hand, so no choice between them is asked. The
+# normal cost {4}{G} is paid by three Moxes and two Forests.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Viewpoint Synchronization
+Memnite
+Ornithopter
+Island
+Mountain
+Ornithopter x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Viewpoint Synchronization.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island; Mountain)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Forest; Forest; Island; Mountain
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Hand = Memnite; Ornithopter
+Bot1.Library.Count = 5
+Bot1.Shuffles = 1
+Bot1.Revealed = Island; Mountain
