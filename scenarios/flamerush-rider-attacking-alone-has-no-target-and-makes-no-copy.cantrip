@@ -1,0 +1,43 @@
+# Flamerush Rider dashed (the same {2}{R}{R} paid exactly) attacks alone: the Ornithopter stays home, so the attack trigger's "another
+# target attacking creature" has no legal target and is removed (CR 603.3d). No token is made (Battlefield 6 during combat), and only
+# Flamerush Rider's 3 damage is dealt (Bot2 goes 20 to 17).
+
+[Bot1 Deck]
+Flamerush Rider
+Ornithopter
+Mountain
+Mountain
+Mox Ruby
+Mox Emerald
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flamerush Rider.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Attack(Flamerush Rider > Bot2)
+? Bot1.Battlefield.Count = 6
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Mox Emerald; Ornithopter
