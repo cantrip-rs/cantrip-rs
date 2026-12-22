@@ -1,0 +1,84 @@
+# Drana's Silencer with a full party (CR 700.8c): Cabal Evangel (Cleric), Fugitive Wizard (Wizard), Defense Force Aggressor (Klingon
+# Warrior) and the Silencer (Rogue) make four, so X is 4. Bot2's Dune Beetle (1/4) gets -4/-4 and dies. Three would leave it alive as a
+# 1/1, so the death is the four. Mana: Evangel 2 on T1, Fugitive 1 on T3, Aggressor 1 on T5, Silencer 6 on T7 (four lands + two Moxen).
+
+[Bot1 Deck]
+Swamp
+Island
+Mountain
+Mox Jet
+Mox Pearl
+Cabal Evangel
+Fugitive Wizard
+Defense Force Aggressor
+Drana's Silencer
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Swamp
+Dune Beetle
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Defense Force Aggressor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drana's Silencer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Dune Beetle
