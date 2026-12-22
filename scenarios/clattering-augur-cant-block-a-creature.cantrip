@@ -1,0 +1,34 @@
+# Clattering Augur (1/1, can't block): Bot2's Memnite (1/1) attacks Bot1 on turn 4, and Bot1's only creature, the Augur, is refused as its blocker, so the Memnite's damage goes through: Bot1 goes 20 -> 19 on the Augur's entry and 19 -> 18 from the Memnite.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Clattering Augur
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clattering Augur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Clattering Augur > Memnite)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Clattering Augur.Power = 1
