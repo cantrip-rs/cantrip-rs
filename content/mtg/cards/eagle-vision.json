@@ -1,0 +1,6 @@
+{
+  "name": "Eagle Vision",
+  "manaCost": "{4}{U}",
+  "type": "Sorcery",
+  "oracleText": "Freerunning {1}{U} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nDraw three cards."
+}
