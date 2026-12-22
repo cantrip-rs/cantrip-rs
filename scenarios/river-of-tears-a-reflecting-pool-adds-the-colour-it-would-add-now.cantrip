@@ -1,0 +1,26 @@
+# What River of Tears could produce is what its ability would add if it resolved now (CR 106.7): {B} once Bot1 has played a land this
+# turn, {U} otherwise. On turn 3 Bot1 plays Reflecting Pool, which adds {B}; on turn 5, with no land played, it adds {U}. It is one type each
+# time, so nothing is asked.
+[Bot1 Deck]
+River of Tears
+Reflecting Pool
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.River of Tears.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Reflecting Pool.Play
+Bot1.Battlefield.Reflecting Pool.Activate
+! Bot1.Modes
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Reflecting Pool.Activate
+! Bot1.Modes
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.River of Tears.Tapped = false

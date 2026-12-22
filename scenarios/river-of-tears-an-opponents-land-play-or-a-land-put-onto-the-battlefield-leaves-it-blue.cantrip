@@ -1,0 +1,32 @@
+# River of Tears: "If you played a land this turn, add {B} instead." Bot1 plays Evolving Wilds on turn 3. On turn 4 Bot2 plays an Island and Bot1's
+# River adds {U}: Bot1 has played no land this turn. On turn 5 the Wilds puts a basic land onto the battlefield, which is not playing one
+# (CR 305.4), and the River adds {U} again.
+[Bot1 Deck]
+River of Tears
+Evolving Wilds
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.River of Tears.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.River of Tears.Activate(Ability: #1)
+? Bot1.Mana = {U}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+? Bot1.Battlefield = River of Tears; Island
+Bot1.Battlefield.River of Tears.Activate(Ability: #1)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Evolving Wilds
