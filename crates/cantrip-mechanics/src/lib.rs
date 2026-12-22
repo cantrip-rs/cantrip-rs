@@ -100,6 +100,7 @@ pub mod freerunning;
 pub mod kicker;
 pub mod learn;
 pub mod level_up;
+pub mod join_forces;
 pub mod lands;
 pub mod land_until_cast;
 pub mod lasting_rules;
