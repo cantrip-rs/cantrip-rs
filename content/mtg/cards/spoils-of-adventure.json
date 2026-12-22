@@ -1,0 +1,6 @@
+{
+  "name": "Spoils of Adventure",
+  "manaCost": "{4}{W}{U}",
+  "type": "Instant",
+  "oracleText": "This spell costs {1} less to cast for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)\nYou gain 3 life and draw three cards."
+}
