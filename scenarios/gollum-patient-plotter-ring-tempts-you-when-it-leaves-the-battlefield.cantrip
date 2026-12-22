@@ -1,0 +1,49 @@
+# Gollum, Patient Plotter (CR 603.10a, 701.54a): when Gollum leaves the battlefield, the Ring tempts you. Lightning Bolt kills Gollum,
+# and the leave trigger resolves with Ornithopter still on the battlefield, so Bot1 chooses Ornithopter as Ring-bearer.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Plains
+Gollum, Patient Plotter
+Lightning Bolt
+Ornithopter
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Gollum, Patient Plotter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gollum, Patient Plotter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Ornithopter.RingBearer = true
+Bot1.Battlefield.Gollum, Patient Plotter = (absent)
+Bot1.Graveyard.Count = 2
