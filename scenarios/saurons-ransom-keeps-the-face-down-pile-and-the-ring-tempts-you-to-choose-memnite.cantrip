@@ -1,0 +1,55 @@
+# Sauron's Ransom {1}{U}{B} instant, "Choose an opponent. They look at the top four cards of your library and separate them into a
+# face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard. The Ring tempts you." Bot1
+# controls Memnite, so the Ring's choice of a creature is offered: choosing none is refused, and Choose(Memnite) makes it the
+# Ring-bearer with the Ring emblem. Bot2 puts Lightning Bolt and Counterspell face down and Dark Ritual and Mox Emerald face
+# up; Bot1 keeps the face-down pile, so Bolt and Counterspell go to hand and the other two to the
+# graveyard along with the Ransom itself. The library holds 20 - 7 opening - 1 draw - 4 = 8 cards.
+
+[Bot1 Deck]
+Island x3
+Mox Sapphire
+Mox Jet
+Memnite
+Sauron's Ransom
+Island
+Lightning Bolt
+Counterspell
+Dark Ritual
+Mox Emerald
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sauron's Ransom.Cast
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Lightning Bolt; Bot1.Library.Counterspell)
+Bot1.Modes(Face-down pile)
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.RingBearer = true
+? Bot1.Emblems = The Ring
+
+[Expect]
+Bot2.Revealed = Dark Ritual; Mox Emerald
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Bot1.Hand.Count = 4
+Bot1.Hand = Island; Island; Lightning Bolt; Counterspell
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard = Sauron's Ransom; Mox Emerald; Dark Ritual
+Bot1.Battlefield = Island; Island; Mox Sapphire; Mox Jet; Memnite

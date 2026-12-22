@@ -1,0 +1,47 @@
+# Sauron's Ransom with Bot1 controlling no creature: Memnite stays in hand. Bot2 separates the top four and Bot1 keeps the face-down pile
+# (Lightning Bolt, Counterspell), so those two go to hand and Dark Ritual and Mox Emerald to the graveyard with the Ransom. The Ring
+# still tempts Bot1 and the emblem is made (CR 701.54a), but there is no creature to choose, so nothing is asked and the stack
+# ends empty with no Ring-bearer.
+
+[Bot1 Deck]
+Island x3
+Mox Sapphire
+Mox Jet
+Memnite
+Sauron's Ransom
+Island
+Lightning Bolt
+Counterspell
+Dark Ritual
+Mox Emerald
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sauron's Ransom.Cast
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Lightning Bolt; Bot1.Library.Counterspell)
+Bot1.Modes(Face-down pile)
+? Stack.Count = 0
+? Bot1.Emblems = The Ring
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Hand.Count = 5
+Bot1.Hand = Island; Island; Memnite; Lightning Bolt; Counterspell
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard = Sauron's Ransom; Mox Emerald; Dark Ritual
+Bot1.Battlefield = Island; Island; Mox Sapphire; Mox Jet

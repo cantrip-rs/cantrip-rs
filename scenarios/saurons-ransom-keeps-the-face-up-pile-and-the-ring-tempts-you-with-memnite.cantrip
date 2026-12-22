@@ -1,0 +1,51 @@
+# Sauron's Ransom with the same top four as the face-down scenario: Bot2 puts Lightning Bolt and Counterspell face down and leaves Dark
+# Ritual and Mox Emerald face up. Bot1 keeps the face-up pile, so Dark Ritual and Mox Emerald go to hand and Lightning Bolt and
+# Counterspell to the graveyard with the Ransom. The Ring then tempts Bot1 and Memnite becomes its Ring-bearer.
+
+[Bot1 Deck]
+Island x3
+Mox Sapphire
+Mox Jet
+Memnite
+Sauron's Ransom
+Island
+Lightning Bolt
+Counterspell
+Dark Ritual
+Mox Emerald
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sauron's Ransom.Cast
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot1.Library.Lightning Bolt; Bot1.Library.Counterspell)
+Bot1.Modes(Face-up pile)
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.RingBearer = true
+? Bot1.Emblems = The Ring
+
+[Expect]
+Bot2.Revealed = Dark Ritual; Mox Emerald
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Bot1.Hand.Count = 4
+Bot1.Hand = Island; Island; Dark Ritual; Mox Emerald
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard = Sauron's Ransom; Counterspell; Lightning Bolt
+Bot1.Battlefield = Island; Island; Mox Sapphire; Mox Jet; Memnite
