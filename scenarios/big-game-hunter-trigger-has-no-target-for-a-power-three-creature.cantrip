@@ -1,0 +1,39 @@
+# Big Game Hunter (CR 115.1): its trigger targets a creature with power 4 or greater only. Bot2's Attuned Hunter (3/3) is not a
+# legal target, so the trigger has nothing to destroy and the 3/3 survives Big Game Hunter entering.
+
+[Bot1 Deck]
+Black Lotus
+Big Game Hunter
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Attuned Hunter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Attuned Hunter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Big Game Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Attuned Hunter
+Bot1.Battlefield = Big Game Hunter

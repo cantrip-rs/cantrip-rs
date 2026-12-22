@@ -1,0 +1,50 @@
+# Big Game Hunter's "It can't be regenerated" (CR 701.19c): Bot2 answers the trigger with Yavimaya Hollow's regeneration shield on
+# Juggernaut (power 5), paid with Mox Emerald's {G}. The shield would save Juggernaut from ordinary destruction, but the trigger
+# destroys it without regeneration: Juggernaut is in the graveyard and the Hollow's shield is wasted.
+
+[Bot1 Deck]
+Black Lotus
+Big Game Hunter
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Yavimaya Hollow
+Juggernaut
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Yavimaya Hollow.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Big Game Hunter.Cast
+Bot1.Pass
+Bot2.Battlefield.Yavimaya Hollow.Activate(Bot2.Battlefield.Juggernaut; Ability: Regenerate)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Juggernaut; Black Lotus
+Bot1.Battlefield = Big Game Hunter
