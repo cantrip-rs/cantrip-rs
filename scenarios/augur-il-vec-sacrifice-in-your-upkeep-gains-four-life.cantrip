@@ -1,0 +1,30 @@
+# Augur il-Vec ("Sacrifice this creature: You gain 4 life. Activate only during your upkeep."; CR 602.5): Bot1 casts it on turn 1
+# with Black Lotus (white) and sacrifices it in its own turn-3 upkeep, gaining 4 from 20 to 24. The sacrifice is the cost.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Augur il-Vec
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Augur il-Vec.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Augur il-Vec.Activate
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 24
+Bot1.Battlefield.Augur il-Vec = (absent)
