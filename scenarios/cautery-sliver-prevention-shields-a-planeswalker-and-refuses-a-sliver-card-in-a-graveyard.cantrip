@@ -1,0 +1,66 @@
+# Cautery Sliver: "Prevent the next 1 damage that would be dealt to target player, planeswalker, or Sliver creature this
+# turn." Bot1's Quick Sliver sacrifices itself for 1 damage to Bot2 (20 -> 19). In the graveyard it is a card, not a Sliver
+# creature (CR 109.2), so it is refused as the target. Chandra, Torch of Defiance (loyalty 4), Bot2's planeswalker, is not:
+# Lightning Bolt then takes 2 loyalty from her, not 3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Cautery Sliver
+Quick Sliver
+Mox Emerald
+Mox Ruby
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Omniscience
+Chandra, Torch of Defiance
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Cautery Sliver)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Chandra, Torch of Defiance.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Quick Sliver.Activate(Bot2; Ability: deals)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Cautery Sliver.Activate(Bot1.Graveyard.Quick Sliver; Ability: Prevent)
+Bot1.Battlefield.Cautery Sliver.Activate(Bot2.Battlefield.Chandra, Torch of Defiance; Ability: Prevent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Chandra, Torch of Defiance)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 2

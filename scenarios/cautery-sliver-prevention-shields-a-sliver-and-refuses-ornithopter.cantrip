@@ -1,0 +1,76 @@
+# Cautery Sliver: "{1}, Sacrifice this permanent: Prevent the next 1 damage that would be dealt to target player, planeswalker, or Sliver
+# creature this turn." On turn 3 Bot1's Cautery Sliver cannot target Bot2's Ornithopter (an artifact creature that is not a Sliver): the
+# activation is refused and Cautery Sliver stays on the battlefield. On turn 4 Bot2's Bladeback Sliver attacks, Bot1's Quick Sliver blocks,
+# and Cautery Sliver is sacrificed to shield Bladeback Sliver (a Sliver creature) from Quick Sliver's 1 damage; Bladeback survives and Quick
+# Sliver dies to 2 damage. The positive control is the accepted Sliver target on turn 4.
+
+[Bot1 Deck]
+Cautery Sliver
+Quick Sliver
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Bladeback Sliver
+Ornithopter
+Mox Ruby
+Mountain
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cautery Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bladeback Sliver.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Cautery Sliver.Activate(Bot2.Battlefield.Ornithopter; Ability: Prevent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Bladeback Sliver > Bot1)
+Bot1.Block(Quick Sliver > Bladeback Sliver)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Cautery Sliver.Activate(Bot2.Battlefield.Bladeback Sliver; Ability: Prevent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Cautery Sliver = (absent)
+Bot1.Battlefield.Quick Sliver = (absent)
+Bot2.Battlefield.Bladeback Sliver.Power = 2
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Life = 20
+Bot2.Life = 20
