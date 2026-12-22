@@ -1,0 +1,45 @@
+# Welcome to the Fold cast for its madness cost {X}{U}{U} (CR 702.35a, 608.2c), all of it in the pool and none left over:
+# with X 1 Bot2's Ornithopter (0/2) is one too tough and stays Bot2's, though a cast from the hand would take it.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Welcome to the Fold
+Mox Pearl
+Mox Sapphire
+Island
+Forest x16
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Welcome to the Fold; Forest)
+Bot1.Accept(X: 1)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite; Ornithopter
