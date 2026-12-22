@@ -1,0 +1,50 @@
+# Bot2 kills the exerted Clockwork Droid with Shock while its trigger is on the stack. There is no Droid left to make unblockable, but Bot1 still scries 1 (CR
+# 609.3) and puts the Forest on the bottom: the Swamp is drawn on turn 5.
+
+[Bot1 Deck]
+Sol Ring
+Clockwork Droid
+Island
+Island
+Island
+Island
+Island
+Mountain
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Clockwork Droid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Clockwork Droid > Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Clockwork Droid)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Clockwork Droid
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Island; Island; Island; Island; Mountain; Swamp
+Bot2.Life = 20
