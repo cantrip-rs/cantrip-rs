@@ -1,0 +1,47 @@
+# Sunscourge Champion's eternalize {2}{W}{W}, Discard a card (CR 702.129a, 701.9a): discarded to Faithless Looting on turn 1, it is
+# eternalized on turn 3 with Plains, Plains, Mox Pearl and Mox Ruby as exactly four mana, discarding an Island as the cost. The card is
+# exiled and a 4/4 black Zombie Human Wizard token copy is made. Its enters trigger reads the token's own power of 4, so Bot1 goes from
+# 20 to 24 life (not 22, the 2 the printed 2/3 would gain).
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Sunscourge Champion
+Mox Pearl
+Plains
+Plains
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Sunscourge Champion; Island)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Sunscourge Champion.Activate(Ability: Eternalize)
+Bot1.Choose(Island)
+Bot1.Pass
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot1.Life = 24
+Exile = Sunscourge Champion
+Bot1.Battlefield.Sunscourge Champion.Power = 4
+Bot1.Battlefield.Sunscourge Champion.Toughness = 4
+Bot1.Battlefield.Sunscourge Champion.Colors = Black
+Bot1.Battlefield.Sunscourge Champion.Types = Creature
+Bot1.Battlefield.Sunscourge Champion.Subtypes = Human; Wizard; Zombie

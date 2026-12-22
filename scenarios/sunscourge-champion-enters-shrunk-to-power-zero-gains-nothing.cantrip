@@ -1,0 +1,48 @@
+# Sunscourge Champion's enters trigger reads its power as it last was (CR 113.7a, 608.2h) and a power of zero gains nothing (CR 107.1b). On
+# turn 3 Bot1 casts the Champion (2/3) with Mox Pearl, Mox Pearl and Plains, and Bot2 answers the enters trigger with Moment of Craving
+# (-2/-2, gain 2 life) paid by Mox Jet and Mana Crypt. The Champion survives as 0/1 and its trigger resolves with power zero: Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Plains
+Sunscourge Champion
+Island x17
+
+[Bot2 Deck]
+Mox Jet
+Mana Crypt
+Moment of Craving
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mana Crypt.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sunscourge Champion.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Sunscourge Champion)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 22
+Bot1.Battlefield.Sunscourge Champion.Power = 0
+Bot1.Battlefield.Sunscourge Champion.Toughness = 1
