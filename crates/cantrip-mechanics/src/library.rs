@@ -371,16 +371,17 @@ pub fn ask_may_search(g: &mut dyn Game, player: PlayerId, source: ObjectId, ques
     crate::effects::ask_may(g, player, source, Purpose::Ask(question))
 }
 
-/// "Search [`owner`]'s graveyard, hand, and library for [`count`] cards with [a name `named` accepts] and exile them. That
+/// "Search [`owner`]'s graveyard, hand, and library for [`count`, or all] cards with [a name `named` accepts] and exile them. That
 /// player shuffles" (CR 701.23, 406.2): how many of the cards found reached exile from the hand, for what "for each card
 /// exiled from their hand this way" gives after the shuffle. One search of the three zones (CR 701.23a): `searcher` looks
 /// at every card in all of them - the whole hand and the whole library, whether or not they hold a card of the name and
 /// however many the graveyard could supply - and then finds the cards, the count shared among the zones, so where the
 /// cards are taken from is chosen having seen them all. Asked whenever the zones hold a card, which every seat can count.
-/// The cards of the name are not all to be found: the count says how many may be (CR 701.23b). Everything found is
-/// exiled at once, each to its owner's exile, and `owner` shuffles whether or not anything was found; a card a
-/// replacement sent elsewhere is not counted. A library search the spell or ability can't cause (`Game::may_search`)
-/// leaves the library out and the graveyard and hand searched.
+/// The cards of the name are not all to be found: the count says how many may be (CR 701.23b), but for the ones in `must`,
+/// which are found whatever the searcher chooses and are not offered to them. Everything found is exiled at once, each to
+/// its owner's exile, and `owner` shuffles whether or not anything was found; a card a replacement sent elsewhere is not
+/// counted. A library search the spell or ability can't cause (`Game::may_search`) leaves the library out and the graveyard
+/// and hand searched.
 fn exile_named_from_graveyard_hand_and_library(
     g: &mut dyn Game,
     searcher: PlayerId,
@@ -388,12 +389,14 @@ fn exile_named_from_graveyard_hand_and_library(
     source: ObjectId,
     count: crate::select::Count,
     named: impl Fn(&dyn Query, ObjectId) -> bool,
+    must: Vec<ObjectId>,
 ) -> Result<u32, Suspend> {
     let graveyard_and_hand = [Zone::graveyard(owner), Zone::hand(owner)];
     let shown: Vec<ObjectId> = graveyard_and_hand.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).chain(searched_cards(g, owner)).collect();
-    let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| named(g, c)).collect();
+    let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| named(g, c) && !must.contains(&c)).collect();
     let rule = Selection::listed(count, &shown, eligible);
-    let found = search_with(g, searcher, owner, source, SearchDestination::Exile, rule, &graveyard_and_hand)?;
+    let mut found = must;
+    found.extend(search_with(g, searcher, owner, source, SearchDestination::Exile, rule, &graveyard_and_hand)?);
     let from_hand: Vec<bool> = found.iter().map(|&c| g.obj(c).zone == Zone::hand(owner)).collect();
     let moves: Vec<(ObjectId, Zone)> = found.iter().map(|&c| (c, Zone::exile(g.obj(c).owner))).collect();
     let moved = g.move_together(&moves, MoveReason::Exile);
@@ -429,7 +432,24 @@ pub fn exile_any_number_named_from_graveyard_hand_and_library(
     names: &[&'static str],
 ) -> Result<u32, Suspend> {
     let has_name = |q: &dyn Query, c: ObjectId| object_names(q, c).iter().any(|n| names.contains(n));
-    exile_named_from_graveyard_hand_and_library(g, searcher, owner, source, crate::select::ANY_NUMBER, has_name)
+    exile_named_from_graveyard_hand_and_library(g, searcher, owner, source, crate::select::ANY_NUMBER, has_name, Vec::new())
+}
+
+/// "Search [`owner`]'s graveyard, hand, and library for all cards with [one of `names`] and exile them. Then that player
+/// shuffles" (CR 701.23, 201.2a): as `exile_any_number_named_from_graveyard_hand_and_library`, but the cards of the name in the
+/// graveyard, a public zone, are all found; the searcher chooses any number of those in the hand and the library, hidden
+/// zones where cards with a stated quality need not be found (CR 701.23b, whose example is Splinter's search). Extirpate prints
+/// it, and so do Splinter, Eradicate and Quash.
+pub fn exile_all_named_from_graveyard_hand_and_library(
+    g: &mut dyn Game,
+    searcher: PlayerId,
+    owner: PlayerId,
+    source: ObjectId,
+    names: &[&'static str],
+) -> Result<u32, Suspend> {
+    let has_name = |q: &dyn Query, c: ObjectId| object_names(q, c).iter().any(|n| names.contains(n));
+    let must: Vec<ObjectId> = g.state().zone(Zone::graveyard(owner)).iter().copied().filter(|&c| has_name(g, c)).collect();
+    exile_named_from_graveyard_hand_and_library(g, searcher, owner, source, crate::select::ANY_NUMBER, has_name, must)
 }
 
 /// "Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile
@@ -466,7 +486,7 @@ fn exile_up_to_four_named(g: &mut dyn Game, item: &StackItem) -> Result<Option<(
     // A card has "that name" when it is the card name chosen; with no name chosen nothing has it.
     let named = |q: &dyn Query, c: ObjectId| matches!(name, Answer::Name(Some(wanted)) if object_has_name(q, c, wanted));
     // Up to four in all, whichever zones they are found in.
-    let from_hand = exile_named_from_graveyard_hand_and_library(g, you, owner, item.object, crate::select::up_to(4), named)?;
+    let from_hand = exile_named_from_graveyard_hand_and_library(g, you, owner, item.object, crate::select::up_to(4), named, Vec::new())?;
     Ok(Some((owner, from_hand)))
 }
 

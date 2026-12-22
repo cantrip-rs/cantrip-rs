@@ -1244,6 +1244,24 @@ pub const ANNIHILATOR: Trigger = when(EventMask::ATTACKS, this_attacks_defender)
 /// on the bottom of your library in a random order." Bloodbraid Challenger and Bloodbraid Elf print it.
 pub const CASCADE: AbilityDef = triggered(CAST_THIS_SPELL, cascade_resolves, "Cascade");
 
+/// "When a spell or ability an opponent controls causes you to discard this card" (CR 701.9a, 609.1): the discard of this card,
+/// wherever it ends (`WHERE_A_DISCARD_ENDS`, the zones an ability with this condition functions in, CR 113.6k), by an effect of a
+/// spell or ability of an opponent of the player discarding it; a discard paid as a cost, or the cleanup step's, has no
+/// effect causing it (`Query::effect_controller`). The subject is the controller of that spell or ability, Psychic Purge's "that
+/// player"; Quagnoth, which returns to its owner's hand, prints it without one.
+pub fn an_opponent_makes_you_discard_this(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Discarded { player, card, .. } if *card == source => {
+            let by = q.effect_controller()?;
+            q.state().opponents(*player).any(|opponent| opponent == by).then(|| Fired::about(Target::Player(by))).flatten()
+        }
+        _ => None,
+    }
+}
+
+/// `an_opponent_makes_you_discard_this` as a trigger condition.
+pub const AN_OPPONENT_MAKES_YOU_DISCARD_THIS: Trigger = when(EventMask::DISCARDED, an_opponent_makes_you_discard_this);
+
 /// "When you cycle this card" (CR 702.29c): "When you discard this card to pay an activation cost of a cycling ability",
 /// typecycling's included (CR 702.29f), from whatever zone the card winds up in (`WHERE_A_DISCARD_ENDS`). `Event::Cycled`
 /// names the card where the discard put it, which is the ability's source. The ability is about the card cycled; `data[0]`
