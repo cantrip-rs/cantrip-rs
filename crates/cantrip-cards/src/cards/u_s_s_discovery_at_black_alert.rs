@@ -5,18 +5,11 @@ use cantrip_oracle as oracle;
 
 const SIX_PLUS: &str = "6+ | Flying (5/5)";
 
-/// "Whenever U.S.S. Discovery enters or attacks, discover 5" (CR 701.57a, 603.6a, 508.1m): one ability with two trigger
-/// events, not two abilities.
-fn discover_five(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    discover::discover(g, item.controller, 5)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             THIS_ENTERS_OR_ATTACKS,
-            discover_five,
+            discover::discover_n::<5>,
             "Whenever U.S.S. Discovery enters or attacks, discover 5.",
         ),
         station::ability("Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 6+.)"),

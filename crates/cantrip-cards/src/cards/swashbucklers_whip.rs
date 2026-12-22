@@ -11,10 +11,7 @@ pub static CARD: CardDef = CardDef {
         ability(cost("{2}").and(TAP), effects::tap_targets, "{2}, {T}: Tap target artifact or creature.").targets(&[targets::ARTIFACT_OR_CREATURE]),
         ability(
             cost("{8}").and(TAP),
-            |g, item| {
-                discover::discover(g, item.controller, 10)?;
-                Ok(())
-            },
+            discover::discover_n::<10>,
             "{8}, {T}: Discover 10.",
         ),
     ],
