@@ -1,0 +1,62 @@
+# Cosmic Intervention is cast from exile for {1}{W}; Bot1 then casts Ornithopter, and Pyroclasm kills it, Bot1's Memnite and Bot2's Ornithopter. Bot1's
+# two are exiled, the one that came later too, and each has its own delayed trigger for the end step (CR 603.7); Bot2's goes to its graveyard. On turn 4 the
+# effect is over: Lightning Bolt puts Memnite into the graveyard for good.
+
+[Bot1 Deck]
+Cosmic Intervention
+Mox Pearl
+Mox Ruby
+Memnite
+Ornithopter
+Pyroclasm
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cosmic Intervention.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Exile.Cosmic Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Ornithopter
+? Bot1.Graveyard = Pyroclasm; Cosmic Intervention
+? Bot2.Graveyard = Ornithopter
+? Delayed.Count = 2
+[T4 Bot2.Main1]
+? Exile =
+? Bot1.Battlefield = Memnite; Mountain; Mox Pearl; Mox Ruby; Ornithopter; Plains
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Memnite; Pyroclasm; Cosmic Intervention
+Exile =
+Delayed.Count = 0
