@@ -1,0 +1,5 @@
+{
+  "name": "Peat Bog",
+  "type": "Land",
+  "oracleText": "This land enters tapped with two depletion counters on it.\n{T}, Remove a depletion counter from this land: Add {B}{B}. If there are no depletion counters on this land, sacrifice it."
+}

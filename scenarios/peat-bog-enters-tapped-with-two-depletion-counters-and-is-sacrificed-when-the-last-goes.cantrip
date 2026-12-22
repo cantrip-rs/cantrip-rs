@@ -1,0 +1,34 @@
+# Peat Bog: "This land enters tapped with two depletion counters on it." Turn 1 it is tapped with two counters and its ability is
+# refused. Turn 3 it untaps; tapping it and removing one counter adds {B}{B} and leaves it on the battlefield with one counter. Turn 5 removing the last counter adds
+# {B}{B} as the ability resolves, and only then is the land sacrificed, since no depletion counter is left on it.
+[Bot1 Deck]
+Peat Bog
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Peat Bog.Play
+? Bot1.Battlefield.Peat Bog.Tapped = true
+? Bot1.Battlefield.Peat Bog.Counters.Depletion = 2
+! Bot1.Battlefield.Peat Bog.Activate(Ability: {T}, Remove a depletion counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Peat Bog.Activate(Ability: {T}, Remove a depletion counter)
+? Bot1.Mana = {B}{B}
+? Bot1.Battlefield.Peat Bog.Counters.Depletion = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Peat Bog.Activate(Ability: {T}, Remove a depletion counter)
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Peat Bog = (absent)
+Bot1.Graveyard = Peat Bog
