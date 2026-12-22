@@ -1,0 +1,40 @@
+# Graven Lore: "Scry X, where X is the amount of {S} spent to cast this spell, then draw three cards" (CR 701.22a, 107.4h). Bot1 pays with
+# two Snow-Covered Islands and {B}{B}{B} from Black Lotus: X is 2. It looks at Plains and Swamp, puts the Plains on the bottom and
+# keeps the Swamp, then draws the Swamp, the Forest and the Mountain.
+
+[Bot1 Deck]
+Snow-Covered Island
+Snow-Covered Island
+Black Lotus
+Graven Lore
+Island
+Island
+Island
+Island
+Plains
+Swamp
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Black Lotus.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Graven Lore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | Plains)
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Island; Island; Mountain; Swamp
+Bot1.Library.Top = Island
+Bot1.Graveyard = Graven Lore; Black Lotus

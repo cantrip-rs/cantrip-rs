@@ -1,0 +1,42 @@
+# X is the amount of {S} spent, and which mana pays is the payer's choice (CR 107.4h, 601.2h). Bot1 holds {U} from Snow-Covered
+# Island, {U} from Mox Sapphire, {U}{U}{U} from Black Lotus and {C}{C}{C} from Mana Vault, three {U} more than {3}{U}{U} takes,
+# and spends the snow {U} as one of its two: X is 1, and Bot1 looks at Plains and puts it on the bottom.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Graven Lore
+Mana Vault
+Island
+Plains
+Swamp
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Graven Lore.Cast(Spend: U Snow, U NonSnow, C, C, C)
+Bot1.Pass
+? Bot1.Mana = {U}{U}{U}
+Bot2.Pass
+Bot1.Arrange( | Plains)
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain; Swamp

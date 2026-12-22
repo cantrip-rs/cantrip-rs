@@ -1,0 +1,37 @@
+# Graven Lore cast with mana from Mox Sapphire, Mox Jet and Black Lotus, no snow source, scries 0: no scry happens (CR 701.22b), so
+# Bot1 is asked nothing and draws the top three cards of the library: Plains, Swamp and Forest.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Graven Lore
+Island
+Island
+Island
+Plains
+Swamp
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Graven Lore.Cast
+Bot1.Pass
+! Bot1.Arrange
+Bot2.Pass
+
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Island; Plains; Swamp
+Bot1.Library.Top = Mountain
