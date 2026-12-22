@@ -1,0 +1,56 @@
+# Ballista Watcher by day (CR 702.145c, 120.3): "{2}{R}, {T}: This creature deals 1 damage to any target." Bot2 casts two spells on turn 2
+# (Black Lotus, Grizzly Bears), so day holds on turn 3. On turn 3 the Watcher, not summoning sick, taps for {2}{R} (Black Lotus, 3 red) and
+# deals 1 to Bot2 (20 to 19). Grizzly Bears takes nothing.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Ballista Watcher
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ballista Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Ballista Watcher.Keywords = Daybound
+? Bot1.Battlefield.Ballista Watcher.Power = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Ballista Watcher.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot2.Life = 19
+Bot1.Battlefield.Ballista Watcher.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Damage = 0

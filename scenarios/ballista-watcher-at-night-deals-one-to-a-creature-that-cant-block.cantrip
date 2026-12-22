@@ -1,0 +1,78 @@
+# Ballista Watcher at night (CR 702.145c, 509.1b, 120.3): Bot1 casts nothing on turn 3, so turn 4 is night and turn 5 stays night (Bot2 casts
+# no spell on turn 4, and Bot1 casts only one on turn 5). The Watcher turns over into Ballista Wielder (5/5, Nightbound) and loses its tap
+# ability. Its back's "{2}{R}" (no tap) deals 1 to Grizzly Bears (2/2, damage 1), which then can't block this turn: Bot2's refused block
+# holds. The unblocked Wielder deals 5 (20 to 15) to Bot2. On turn 7, still
+# night, the Bears may block again: they do, and die to the 5/5, and Bot2 stays at 15.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Ballista Watcher
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ballista Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Night
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Ballista Wielder.Power = 5
+? Bot1.Battlefield.Ballista Wielder.Keywords = Nightbound
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Ballista Wielder.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Attack(Ballista Wielder > Bot2)
+! Bot2.Block(Grizzly Bears > Ballista Wielder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot2.Life = 15
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ballista Wielder > Bot2)
+Bot2.Block(Grizzly Bears > Ballista Wielder)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+DayNight = Night
+Bot2.Life = 15
+Bot1.Battlefield.Ballista Wielder.Transformed = true
+Bot1.Battlefield.Ballista Wielder.Power = 5
