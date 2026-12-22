@@ -899,6 +899,17 @@ pub fn this_deals_damage_to_a_player(_: &dyn Query, source: ObjectId, event: &Ev
     }
 }
 
+/// "Whenever this creature deals damage" (CR 603.2, 120.2, 120.8), to anything and in combat or not: damage of more than 0 dealt by
+/// `source`, how much in the trigger's data. The ability adds `sums_per_subject()` to trigger once for all the damage dealt at the same
+/// time (CR 510.2), or `sums_at_least(n)` for "deals n or more damage". Cecil, Dark Knight, The Foretold Soldier and Spinneret and
+/// Spiderling (4 or more) print it.
+pub fn this_deals_damage(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: from, amount, .. } if *from == source && *amount > 0 => Some(Fired { subject: Target::None, data: [*amount as u32, 0] }),
+        _ => None,
+    }
+}
+
 /// "Whenever this creature deals damage to an opponent" (CR 603.2, 120.2): damage of more than 0 dealt by `asker.source` to one of its
 /// controller's opponents, the player the subject. Hypnotic Specter and Nicol Bolas print it.
 pub fn this_deals_damage_to_opponent(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
@@ -2123,6 +2134,15 @@ pub fn you_cast_an_instant_or_sorcery_from_your_hand(q: &dyn Query, me: &Asker, 
         Some(fired) if matches!(event, Event::SpellCast { spell, .. } if crate::cast_from_your_hand(q, *spell, me.controller)) => Some(fired),
         _ => None,
     }
+}
+
+/// "[When you next] cast an instant or sorcery spell with mana value `MAX` or less" (CR 202.3, 603.2): `you_cast_instant_or_sorcery`,
+/// the spell's mana value read as it stands on the stack once cast, so an X is what was chosen for it (CR 202.3e). Gadwick's First Duel
+/// (3) and Dual Strike (4) print it.
+pub fn you_cast_an_instant_or_sorcery_with_mana_value_at_most<const MAX: u32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_cast_instant_or_sorcery(q, me, event)?;
+    let Event::SpellCast { spell, .. } = event else { return None };
+    (q.mana_value(*spell) <= MAX).then_some(fired)
 }
 
 /// "Whenever an opponent casts an instant or sorcery spell" (CR 603.2, 601.2i): a spell cast, not one copied (CR 707.10), by a
