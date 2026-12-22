@@ -1,0 +1,6 @@
+{
+  "name": "Burning Inquiry",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Each player draws three cards, then discards three cards at random."
+}
