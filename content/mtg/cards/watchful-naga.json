@@ -1,0 +1,8 @@
+{
+  "name": "Watchful Naga",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "You may exert this creature as it attacks. When you do, draw a card. (An exerted creature won't untap during your next untap step.)"
+}
