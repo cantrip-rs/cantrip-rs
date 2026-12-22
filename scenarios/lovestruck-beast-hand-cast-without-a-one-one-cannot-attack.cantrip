@@ -1,0 +1,47 @@
+# Lovestruck Beast (CR 508.1c): with no 1/1 creature under Bot1's control on turn 5, the Beast cannot be declared as an attacker,
+# while Grizzly Bears (cast on turn 1, not sick on turn 5) can. The Beast is cast from hand on turn 3 for {2}{G}; no Heart's Desire
+# is cast. Bot2's Memnite is a 1/1, but not one Bot1 controls.
+
+[Bot1 Deck]
+Forest x3
+Mox Emerald
+Lovestruck Beast
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lovestruck Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Attack(Lovestruck Beast > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,14 @@
+{
+  "name": "Lovestruck Beast",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Beast Noble",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "This creature can't attack unless you control a 1/1 creature.",
+  "adventure": {
+    "name": "Heart's Desire",
+    "manaCost": "{G}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Create a 1/1 white Human creature token. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
