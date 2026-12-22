@@ -1,0 +1,43 @@
+# Chaos Imps entered without unleash's counter, so it has no trample. Snakeskin Veil then puts a +1/+1 counter on it: "as long as it has a +1/+1
+# counter on it" now holds, and the 7/6 blocked by Ornithopter (toughness 2) tramples 5 over to Bot2 (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chaos Imps
+Mox Emerald
+Snakeskin Veil
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaos Imps.Cast
+Bot1.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Chaos Imps.Keywords = Flying
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Chaos Imps)
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Chaos Imps > Bot2)
+Bot2.Block(Ornithopter > Chaos Imps)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Ornithopter = (absent)
