@@ -1,0 +1,50 @@
+# Shivan Sand-Mage's first mode removes two time counters, or as many as there are (CR 609.3): Nantuko Shaman's only one is
+# removed, so its suspend lets Bot1 cast it at once (CR 702.62a), on the turn it was suspended.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Black Lotus
+Nantuko Shaman
+Shivan Sand-Mage
+Mox Jet
+Mountain x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nantuko Shaman.Suspend
+? Bot1.Mana =
+? Bot1.Exile.Nantuko Shaman.Counters.Time = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shivan Sand-Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot1.Exile.Nantuko Shaman)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Exile =
+Bot1.Battlefield.Nantuko Shaman.Power = 3
