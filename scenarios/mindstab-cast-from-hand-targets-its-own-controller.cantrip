@@ -1,0 +1,66 @@
+# Mindstab ({5}{B}) cast from hand on turn eleven, targeting its own controller: "Target player discards three cards" (CR 701.9a)
+# applies to the player who cast it, not only to an opponent. Bot1 has six Swamps for the cost and holds six cards before the cast,
+# five after it; it discards three Swamps and keeps two. Mindstab itself then goes to Bot1's graveyard, so the graveyard holds four.
+# Bot2 is untouched and keeps its seven cards.
+
+[Bot1 Deck]
+Mindstab
+Swamp x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Hand.Mindstab.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Swamp; Swamp)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 4
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
+Exile.Count = 0

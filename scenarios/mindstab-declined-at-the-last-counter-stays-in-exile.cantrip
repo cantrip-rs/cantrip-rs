@@ -1,0 +1,46 @@
+# Mindstab's Suspend 4 (CR 702.62a): when the last counter comes off at turn nine's upkeep Bot1 declines the free cast, so the
+# spell is not cast, Bot2 discards nothing and keeps all seven cards, and Mindstab stays in exile with no time counters.
+
+[Bot1 Deck]
+Mindstab
+Swamp x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Mindstab.Suspend
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Exile.Count = 1
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
