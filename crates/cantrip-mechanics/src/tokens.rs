@@ -1106,7 +1106,7 @@ pub static ROGUE: CardDef = CardDef {
 };
 
 /// The 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target." (CR 111.1, 111.4). Ob Nixilis,
-/// the Adversary and Pugnacious Pugilist make it.
+/// the Adversary, Pugnacious Pugilist and Spiked Corridor make it.
 pub static DEVIL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
