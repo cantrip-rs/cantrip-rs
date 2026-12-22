@@ -1,0 +1,54 @@
+# Honor of the Pure: "White creatures you control get +1/+1." Turn 1: Bot1 pays {1}{W} with Plains and Mox Pearl for the Honor. Turn 2: Bot2 casts its own
+# white Lions. Turn 3: Bot1 casts a second white Lions, a 3/2 at once, and a green Grizzly Bears, which stays a 2/2 (CR 105.2, CR 109.5).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Honor of the Pure
+Savannah Lions
+Forest
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x6
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor of the Pure.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Honor of the Pure.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1
