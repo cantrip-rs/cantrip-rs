@@ -1,0 +1,57 @@
+# Council Guardian: Bot1 votes black and Bot2 green, one vote each, so both are tied for most votes and the Guardian gains protection
+# from black and from green. Bot2's Unholy Strength (black) and Giant Growth (green) can't target it, and can target Bot2's Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Council Guardian
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Memnite
+Unholy Strength
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Council Guardian.Cast
+Bot1.Modes(black)
+Bot2.Modes(green)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Unholy Strength.Cast(Bot1.Battlefield.Council Guardian)
+! Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Council Guardian)
+Bot2.Hand.Unholy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 6
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Council Guardian.ProtectionFrom = Black; Green
+Bot2.Battlefield = Mox Jet; Mox Emerald; Memnite; Unholy Strength
