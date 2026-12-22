@@ -432,7 +432,7 @@ pub(crate) fn cast(
     // CR 601.2b: what the parts that take something off the total take is chosen as their costs are, before X and any target
     // (`PayRule::less`): emerge's permanent (CR 702.119c), harmonize's creature (CR 702.180b), the cards a March exiles. What is
     // announced after them could still change the generic mana they come off (CR 601.2b-f): X, a kicker, the modes a payment
-    // decides, splicing onto Arcane, a cost its targets define, and the targets themselves where a cost change could read them.
+    // decides, cards spliced onto it, a cost its targets define, and the targets themselves where a cost change could read them.
     let later = cost.mana.x > 0
         || def.kicker.is_some()
         || modes_after_costs
@@ -661,7 +661,7 @@ pub(crate) fn cast(
             for i in 1..usize::from(modal.chosen(mask)) { extra_parts.push((CostOrigin::Modal(i - 1), escalate)); }
         }
     }
-    // CR 702.47a-b: as an Arcane spell is cast, cards with splice onto Arcane may be revealed from the hand and their
+    // CR 702.47a-b: as a spell is cast, cards with splice onto what it is may be revealed from the hand and their
     // cost paid; their spell abilities are added to this spell's, after its own, in the order chosen.
     let eligible = splice::onto(cx, player, spell, &extra_parts);
     if !eligible.is_empty() {

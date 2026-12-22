@@ -1792,17 +1792,40 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
     .find_map(|(has, what)| has.then_some(what))
 }
 
-/// "Splice onto Arcane [cost]" (CR 702.47a): "You may reveal this card from your hand as you cast an Arcane spell. If you do, that
-/// spell gains the text of this card's rules text and you pay [cost] as an additional cost to cast that spell."
+/// "Splice onto [quality] [cost]" (CR 702.47a): "You may reveal this card from your hand as you cast a [quality] spell. If you do,
+/// that spell gains the text of this card's rules text and you pay [cost] as an additional cost to cast that spell."
 #[derive(Clone, Copy)]
 pub struct Splice {
+    pub onto: SpliceOnto,
     pub cost: Cost,
+}
+
+/// The [quality] of the spells a card is spliced onto (CR 702.47a).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SpliceOnto {
+    Arcane,
+    InstantOrSorcery,
+}
+
+impl SpliceOnto {
+    /// Whether a spell of these card types and subtypes has the quality.
+    pub fn met_by(self, types: TypeSet, subtypes: &SubtypeSet) -> bool {
+        match self {
+            SpliceOnto::Arcane => subtypes.has(Subtype::Arcane),
+            SpliceOnto::InstantOrSorcery => types.has(CardType::Instant) || types.has(CardType::Sorcery),
+        }
+    }
 }
 
 impl Splice {
     /// "Splice onto Arcane [cost]".
     pub const fn onto_arcane(cost: Cost) -> Splice {
-        Splice { cost }
+        Splice { onto: SpliceOnto::Arcane, cost }
+    }
+
+    /// "Splice onto instant or sorcery [cost]".
+    pub const fn onto_instant_or_sorcery(cost: Cost) -> Splice {
+        Splice { onto: SpliceOnto::InstantOrSorcery, cost }
     }
 }
 

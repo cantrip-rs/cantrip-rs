@@ -86,7 +86,7 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
     let mut wrong = Vec::new();
     // The splice costs a spell could be asked together: a cast joins them all (`CostOrigin::Splice`).
     let spliced = |spell: &CardDef| {
-        let costs = table.cards.iter().filter_map(|c| c.splice).filter(|_| spell.subtypes.has(Subtype::Arcane)).map(|s| s.cost);
+        let costs = table.cards.iter().filter_map(|c| c.splice).filter(|s| s.onto.met_by(spell.types, &spell.subtypes)).map(|s| s.cost);
         costs.map(Some).fold(Some(Cost::NONE), |a, b| join(a?, b?))
     };
     for card in table.cards.iter() {
