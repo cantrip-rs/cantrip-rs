@@ -1,0 +1,38 @@
+# Stormbound Geist (2/2 flying, "can block only creatures with flying"): Bot1 casts it on turn 1 with Black Lotus (blue for
+# {1}{U}{U}). On turn 4 Bot2 attacks with Elvish Mystic (a ground creature) and Ornithopter (a flyer). The Geist may not block
+# the Mystic (refusal) but may block the Ornithopter (positive control: 2 damage kills the 0/2). The Mystic's 1 damage goes through.
+
+[Bot1 Deck]
+Black Lotus
+Stormbound Geist
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stormbound Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Elvish Mystic; Ornithopter)
+! Bot1.Block(Stormbound Geist > Elvish Mystic)
+Bot1.Block(Stormbound Geist > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Stormbound Geist
