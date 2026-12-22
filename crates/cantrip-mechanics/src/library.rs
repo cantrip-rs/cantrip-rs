@@ -109,6 +109,27 @@ pub fn search_for_two_basic_lands_onto_the_battlefield_tapped(g: &mut dyn Game, 
     Ok(())
 }
 
+/// "Search your library for a [subtype] permanent card with mana value N or less, put it onto the battlefield, then shuffle."
+/// (CR 701.23, 701.24) as an ability's whole effect. `SUBTYPE` is the subtype's `lands::sub` number, read through the words of the
+/// asking text (CR 612.2); the card may be any permanent card (CR 110.4a), untapped as it enters. The search of a hidden zone may
+/// find nothing (CR 701.23b), and the library is shuffled either way. Cateran Persuader (a Mercenary, N = 1) and Ramosian Sergeant
+/// (a Rebel, N = 2) print it, and so do the other Mercenary and Rebel abilities of their size.
+pub fn search_for_a_subtype_permanent_to_battlefield<const SUBTYPE: u16, const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    search_for_a_subtype_permanent_with_mana_value_at_most(g, item, crate::lands::printed(SUBTYPE), N)
+}
+
+/// `search_for_a_subtype_permanent_to_battlefield` with the limit `n` known only as the ability resolves: Lin Sivvi, Defiant
+/// Hero's "a Rebel permanent card with mana value X or less" passes the X paid (CR 107.3). `subtype` is the printed word, read
+/// through the asking text's words (CR 612.2).
+pub fn search_for_a_subtype_permanent_with_mana_value_at_most(g: &mut dyn Game, item: &StackItem, subtype: Subtype, n: u32) -> Result<(), Suspend> {
+    let rule = crate::select::cards(crate::select::up_to(1))
+        .with(crate::select::subtype_card(subtype))
+        .with(crate::select::PERMANENT_CARD)
+        .with(crate::select::mana_value_at_most(n));
+    find_to_battlefield(g, item.controller, item.object, rule, false)?;
+    Ok(())
+}
+
 /// "You may sacrifice [`what`]. If you do, search your library for [`rule`], put them onto the battlefield tapped, then
 /// shuffle." (CR 701.21a, 701.23, 701.24): declining is the empty answer to an up-to-one choice, and only a sacrifice that
 /// happened lets the search happen. Fewer cards than `rule` allows may be found, or none, and the library is shuffled whenever
