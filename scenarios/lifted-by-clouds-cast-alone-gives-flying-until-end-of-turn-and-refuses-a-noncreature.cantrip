@@ -1,0 +1,43 @@
+# Lifted by Clouds cast alone ({2}{U}, paid exactly by Mox Sapphire, Mox Jet and the Forest): target creature gains flying
+# until end of turn (CR 702.9b, 611.2a). Bot1's Mox Jet is an artifact, not a creature, so it is refused as the target
+# before the cast. Memnite has no flying before the cast, flies after it on turn 3, and has lost flying by turn 4 (the
+# grant ends at the cleanup step, CR 514.2).
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Memnite
+Lifted by Clouds
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+! Bot1.Hand.Lifted by Clouds.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Lifted by Clouds.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Lifted by Clouds

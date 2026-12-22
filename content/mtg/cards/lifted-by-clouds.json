@@ -1,0 +1,6 @@
+{
+  "name": "Lifted by Clouds",
+  "manaCost": "{2}{U}",
+  "type": "Instant — Arcane",
+  "oracleText": "Target creature gains flying until end of turn.\nSplice onto Arcane {1}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+}
