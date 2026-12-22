@@ -1,0 +1,75 @@
+# Archipelagore goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Archipelagore's abilities each time (CR 702.140e), and "whenever this creature
+# mutates" triggers for each of the two (CR 702.140d). X is 1 the first time, and two targets are too many; it is 2 the second
+# time (CR 603.3d). Savannah Lions is tapped by the first and chosen again, tapped as it is, with Bot2's Ornithopter. Both stay
+# tapped through Bot2's untap step on turn 4 (CR 502.3), and untap on turn 6; Bot2's Memnite is never tapped.
+
+[Bot1 Deck]
+Ornithopter
+Archipelagore
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Savannah Lions
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archipelagore.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Savannah Lions; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Mox Pearl.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false
