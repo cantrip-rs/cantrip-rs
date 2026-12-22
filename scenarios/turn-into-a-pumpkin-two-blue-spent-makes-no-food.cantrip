@@ -1,0 +1,36 @@
+# Turn into a Pumpkin: two blue mana (an Island and a Mox Sapphire), one black and one red are one blue fewer than adamant asks: the
+# permanent goes back, a card is drawn, and there is no Food. Bot1 takes its own Ornithopter: any nonland permanent may be the target.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Turn into a Pumpkin
+Swamp
+Forest
+Swamp x5
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Turn into a Pumpkin.Cast(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp; Ornithopter; Forest
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby
+Bot1.Graveyard = Turn into a Pumpkin

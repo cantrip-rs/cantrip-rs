@@ -1,0 +1,32 @@
+# Turn into a Pumpkin cast with three blue mana at Bot2's Lotus Petal, which Bot2 sacrifices for mana in response: the only target is
+# illegal, so the spell does not resolve (CR 608.2b). No card is drawn and there is no Food.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Turn into a Pumpkin
+Swamp x10
+
+[Bot2 Deck]
+Lotus Petal
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Turn into a Pumpkin.Cast(Bot2.Battlefield.Lotus Petal)
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Mox Jet
+Bot2.Graveyard = Lotus Petal
+Bot1.Graveyard = Turn into a Pumpkin; Black Lotus
