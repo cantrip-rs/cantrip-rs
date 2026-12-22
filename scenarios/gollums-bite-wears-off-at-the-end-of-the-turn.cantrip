@@ -1,0 +1,37 @@
+# Gollum's Bite gives -2/-2 until end of turn: Bot2's Hill Giant is 1/1 on Bot1's turn 3 and 3/3 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Swamp
+Gollum's Bite
+Memnite
+Swamp x17
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gollum's Bite.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Toughness = 3
+Bot1.Emblems =
