@@ -1,0 +1,57 @@
+# Reiterate with buyback needs six mana; with five (Black Lotus and two Mountains, no Mox Ruby) the buyback can't be paid, so the
+# cast without it goes ahead, the copy is pointed at Bot2, and Reiterate goes to the graveyard (CR 118.8, 608.2n).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Black Lotus
+Island
+Reiterate
+Island
+Island
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Reiterate.Cast(Stack.Lightning Bolt; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Reiterate.Cast(Stack.Lightning Bolt)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Hand = Island; Island; Island; Mountain
+Bot1.Graveyard = Reiterate; Black Lotus
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,6 @@
+{
+  "name": "Reiterate",
+  "manaCost": "{1}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCopy target instant or sorcery spell. You may choose new targets for the copy."
+}

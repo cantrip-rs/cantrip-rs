@@ -1,0 +1,55 @@
+# Reiterate costs {1}{R}{R} and buyback {3}: six red mana, from Black Lotus (three), two Mountains and Mox Ruby. Bot2's Lightning
+# Bolt is copied and the copy is pointed at Bot2; the original hits Bot1. Reiterate returns to hand as it resolves (CR 702.27a).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Black Lotus
+Mox Ruby
+Reiterate
+Island
+Island
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reiterate.Cast(Stack.Lightning Bolt; Kicked: 1)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Hand = Island; Island; Mountain; Reiterate
+Bot2.Graveyard = Lightning Bolt
