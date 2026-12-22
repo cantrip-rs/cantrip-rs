@@ -1,0 +1,33 @@
+# Flagstones of Trokair: it triggers only when it is put into a graveyard from the battlefield. Bot2's Boomerang returns it to Bot1's
+# hand, so nothing goes on the stack and Bot1 does not search.
+
+[Bot1 Deck]
+Flagstones of Trokair
+Island x6
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Boomerang
+Island x20
+
+[Actions]
+Bot1.Hand.Flagstones of Trokair.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Flagstones of Trokair)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Flagstones of Trokair; Island; Island; Island; Island; Island; Island
+Bot1.Battlefield.Count = 0
+Bot1.Shuffles = 0
