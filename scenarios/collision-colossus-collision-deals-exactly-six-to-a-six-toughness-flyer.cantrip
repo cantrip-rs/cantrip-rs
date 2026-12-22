@@ -1,0 +1,53 @@
+# Collision ({1}{R/G}) deals 6 damage to target creature with flying: Bot2's Hover Barrier (0/6, flying, defender, {2}{U}) takes
+# exactly 6 and dies. Bot2 casts the Barrier on turn 6 with three Islands; Bot1 pays Collision with Mountain (R) and Island.
+
+[Bot1 Deck]
+Mountain
+Island
+Collision // Colossus
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Hover Barrier
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Hover Barrier.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Hover Barrier.Toughness = 6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Collision // Colossus.Cast(Bot2.Battlefield.Hover Barrier; Ability: Collision)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hover Barrier

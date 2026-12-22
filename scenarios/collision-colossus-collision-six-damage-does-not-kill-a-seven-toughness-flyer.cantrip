@@ -1,0 +1,86 @@
+# Collision ({1}{R/G}) deals exactly 6 damage to Bot2's Goliath Sphinx (8/7, flying, {5}{U}{U}): 6 is less than its 7 toughness,
+# so the Sphinx survives with 6 damage marked. Bot2 plays one Island a turn and casts the Sphinx on turn 14 with seven Islands.
+# Bot1 pays Collision with Mountain (R) and Island on turn 15.
+
+[Bot1 Deck]
+Mountain
+Island
+Collision // Colossus
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Goliath Sphinx
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Island#4.Activate
+Bot2.Battlefield.Island#5.Activate
+Bot2.Battlefield.Island#6.Activate
+Bot2.Battlefield.Island#7.Activate
+Bot2.Hand.Goliath Sphinx.Cast
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+? Bot2.Battlefield.Goliath Sphinx.Toughness = 7
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Collision // Colossus.Cast(Bot2.Battlefield.Goliath Sphinx; Ability: Collision)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Goliath Sphinx.Damage = 6
