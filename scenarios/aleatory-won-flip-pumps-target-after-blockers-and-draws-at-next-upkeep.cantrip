@@ -1,0 +1,70 @@
+# Aleatory is cast only after blockers: refused in the declare attackers step, cast in the declare blockers step.
+# A won flip (face 1) gives Bot2's Hill Giant (it is in no combat) +1/+1 until end of turn; the pump is gone next turn. The spell's
+# draw happens at the beginning of the next turn's upkeep (turn 4, Bot2's turn).
+[Bot1 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Mountain
+Aleatory
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Island
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+? Bot2.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+! Bot1.Hand.Aleatory.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Blockers]
+Bot1.Hand.Aleatory.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 4
+? Bot2.Battlefield.Hill Giant.Toughness = 4
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.Toughness = 3
+Bot1.Hand.Count = 4
+Bot2.Life = 17
