@@ -1,0 +1,8 @@
+{
+  "name": "Shieldmage Advocate",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be dealt to any target this turn by a source of your choice."
+}
