@@ -2936,8 +2936,8 @@ pub struct BlockersInstead {
 pub type OpenSet = fn(&dyn Query, &Asker, Target, ObjectId) -> bool;
 
 /// What a `LastingRule` says of each permanent it applies to: the rules read of one object (`EffectKind`'s `CantBlock` and
-/// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Can't attack", "can't
-/// be blocked" and "blocks if able" join it with the first printed card that says one of a set. Two are about cards outside the
+/// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Can't be
+/// blocked" and "blocks if able" (whichever attacker) join it with the first printed card that says one of a set. Two are about cards outside the
 /// battlefield rather than permanents: "can't be played" and "revealed in a hand".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LastingRuleKind {
@@ -2961,6 +2961,12 @@ pub enum LastingRuleKind {
     /// blocking it, however many do (as `CardDef::must_be_blocked` of a printed ability), and so none of an attacker no creature may
     /// block. A rule of the game about an open set, so it reaches creatures that arrive later (CR 611.2c). Joraga Invocation.
     MustBeBlocked,
+    /// "[The set] able to block [that creature] do so" (CR 509.1c): each creature the rule takes in blocks the creature the
+    /// effect's words named (the rule's `about`, `Target::Object`) if able, one requirement for each such effect and each of
+    /// those creatures the restrictions let block it as blockers are declared (as `CardDef::block_requirements` of a printed
+    /// ability, Lure). A rule of the game about an open set, so it reaches a creature that arrives, untaps or becomes one after
+    /// the effect began (CR 611.2c). Dangerous (Armed // Dangerous) and Lead (Destined // Lead).
+    MustBlockTheOneNamed,
     /// "Doesn't untap during [its controller's] untap step" (CR 502.3), as `EffectKind::DoesntUntap` reads it: in the untap
     /// step of the player who controls the permanent, and with `Duration::DuringNextUntapStepOf`, only in that player's.
     /// Exhaustion, Mana Vapors.

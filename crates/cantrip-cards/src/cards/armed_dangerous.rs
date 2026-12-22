@@ -12,9 +12,10 @@ pub static ARMED: CardDef = CardDef {
     ..oracle::ARMED
 };
 
-/// "All creatures able to block target creature this turn do so." (CR 509.1c): the shared rule with Destined // Lead's Lead.
+/// "All creatures able to block target creature this turn do so." (CR 509.1c, 611.2c): the shared rule with Destined // Lead's Lead.
 pub static DANGEROUS: CardDef = CardDef {
     spell: spell(&[targets::CREATURE], combat::all_creatures_able_to_block_target_do_so),
+    lasting_rules: &[combat::ALL_CREATURES_ABLE_TO_BLOCK_IT_DO_SO],
     ..oracle::DANGEROUS
 };
 

@@ -1414,6 +1414,19 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
             }
         }
     }
+    // "All creatures able to block target creature this turn do so" from a resolved rule (`LastingRuleKind::MustBlockTheOneNamed`):
+    // one requirement for each such effect and each allowed block of the creature it names by one its set takes in now (CR 509.1c, 611.2c).
+    for e in &cx.s().effects {
+        let EffectKind::LastingRule { card, index, about: Target::Object(named) } = e.kind else { continue };
+        let Some(rule) = cx.cards().get(card).lasting_rules.get(index as usize).filter(|r| r.rule == LastingRuleKind::MustBlockTheOneNamed) else { continue };
+        let reads = WithWords::effect(cx, &e);
+        let asker = lasting_asker(cx, e, RuleList::LastingRules, card, usize::from(index));
+        for &(blocker, attacker) in allowed {
+            if attacker == named && (rule.applies)(&reads, &asker, Target::Object(named), blocker) {
+                required.push(RequiredBlock { blocker: Some(blocker), attacker: Some(attacker) });
+            }
+        }
+    }
     required
 }
 

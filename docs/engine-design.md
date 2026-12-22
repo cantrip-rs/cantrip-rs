@@ -4540,7 +4540,9 @@ true making one requirement with no blocker (Raphael, Ninja Destroyer); "target
 creature blocks this turn if able" is a resolved effect, `EffectKind::MustBlock` (an effect, not an ability: a creature that
 loses its abilities still must), one requirement per effect of a creature that may block something; provoke's "blocks this creature
 this combat if able" is `EffectKind::MustBlockAttacker(attacker)` with `Duration::EndOfCombat`, one requirement naming the blocker and
-that attacker, made only while the restrictions allow that block. A creature that is
+that attacker, made only while the restrictions allow that block; "all creatures able to block target creature this turn do so"
+is a rule about an open set, `LastingRuleKind::MustBlockTheOneNamed` about that creature, one requirement per effect of each
+creature able to block it as blockers are declared, however late it arrived (CR 611.2c: Dangerous, Lead). A creature that is
 tapped, can't block or may block no attacker is required nothing. Costs to block (CR 509.1d) are data in the question
 (`BlockRequirements::costs`, one `BlockCost` per block and ability that taxes it), from the static abilities that make blocking
 cost something (`CardDef::block_costs`, a `BlockCostRule` asked of each allowed block: Hipparion's "can't block creatures with

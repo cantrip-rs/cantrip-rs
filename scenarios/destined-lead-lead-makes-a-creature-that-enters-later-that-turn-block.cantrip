@@ -1,0 +1,67 @@
+# Lead (Destined // Lead), cast from the graveyard on T5: "All creatures able to block target creature this turn do so." It resolves on Bot1's
+# Grizzly Bears while Bot2 has no creature; Bot2 then flashes in Ambush Viper, which the effect takes in too (CR 611.2c): declaring no
+# block is refused (CR 509.1c), and the Viper blocks. The Bears and the Viper trade, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Destined // Lead
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Ambush Viper
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Destined)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Lead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Ambush Viper > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ambush Viper
+Bot1.Graveyard = Grizzly Bears
+Exile = Destined // Lead
