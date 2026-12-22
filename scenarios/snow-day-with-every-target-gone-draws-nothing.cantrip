@@ -1,0 +1,52 @@
+# Bot2 exiles its own Ornithopter, Snow Day's only target, with Swords to Plowshares in response. With no legal target left the spell
+# doesn't resolve (CR 608.2b): Bot1 draws no card and discards none, so its hand is still the Mountain and the turn-3 Forest.
+
+[Bot1 Deck]
+Snow Day
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Mountain
+Forest
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Snow Day.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Exile = Ornithopter
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Mountain
+Bot1.Library.Count = 12
+Bot1.Graveyard = Snow Day; Black Lotus
