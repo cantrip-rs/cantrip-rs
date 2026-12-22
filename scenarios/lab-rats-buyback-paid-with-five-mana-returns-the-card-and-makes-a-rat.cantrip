@@ -1,0 +1,42 @@
+# Lab Rats with buyback costs {B} plus {4} (CR 702.27a): five mana, one of them black. The Swamp gives five with the four Moxen.
+# The Rat token is made, the pool is empty after, and the card goes to Bot1's hand as it resolves, not to the graveyard.
+
+[Bot1 Deck]
+Lab Rats
+Swamp
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lab Rats.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Ornithopter; Lab Rats
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Swamp; Mox Pearl; Mox Jet; Mox Sapphire; Mox Emerald; Rat Token
+Bot1.Battlefield.Rat Token.Power = 1
+Bot1.Battlefield.Rat Token.Toughness = 1
+Bot1.Battlefield.Rat Token.Colors = Black

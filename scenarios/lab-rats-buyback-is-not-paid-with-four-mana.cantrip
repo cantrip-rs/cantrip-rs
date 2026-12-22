@@ -1,0 +1,39 @@
+# Lab Rats with buyback needs five mana. Four Moxen make four ({W}, {U}, {B}, {G}) and cannot pay {B} plus {4}, so the kicked
+# cast is taken back (Bot1.Cancel, CR 734.1). The plain {B} cast then uses the Mox Jet and the card goes to the graveyard.
+
+[Bot1 Deck]
+Lab Rats
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lab Rats.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Lab Rats.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter
+Bot1.Graveyard = Lab Rats
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Sapphire; Mox Emerald; Rat Token
