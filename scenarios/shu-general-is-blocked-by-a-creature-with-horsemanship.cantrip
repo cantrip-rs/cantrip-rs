@@ -1,0 +1,47 @@
+# Horsemanship (CR 702.31b): Shu Cavalry ({2}{W}, 2/2, horsemanship) is a creature with horsemanship, so it may block Shu General.
+# Bot2 pays for it on turn 2 with Plains and two Moxen. On turn 3 the two 2/2s trade, and Shu Cavalry is the card in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Shu General
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Shu Cavalry
+Plains
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shu General.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Shu Cavalry.Cast
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Shu General > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Shu Cavalry > Shu General)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Step = Main1
+Bot2.Graveyard = Shu Cavalry
