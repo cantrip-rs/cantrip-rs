@@ -1,0 +1,58 @@
+# Felix Five-Boots: only combat damage counts (CR 603.2d). Bot1's Prodigal Sorcerer (1/1) carries Curiosity ("Whenever enchanted creature
+# deals damage to an opponent, you may draw a card."). Its combat damage to Bot2 on turn 3 triggers Curiosity twice: two cards. Its
+# own ability's 1 damage to Bot2 on turn 5 is not combat damage, so Curiosity triggers once: one card, and no second offer.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Prodigal Sorcerer
+Curiosity
+Felix Five-Boots
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curiosity.Cast(Bot1.Battlefield.Prodigal Sorcerer)
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Felix Five-Boots.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Bot1.Hand.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Prodigal Sorcerer > Bot2)
+Bot1.Accept
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot1.Accept
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 4

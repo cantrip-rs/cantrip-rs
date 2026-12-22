@@ -1,0 +1,11 @@
+{
+  "name": "Felix Five-Boots",
+  "manaCost": "{2}{B}{G}{U}",
+  "type": "Legendary Creature — Ooze Rogue",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Menace, ward {2}\nIf a creature you control dealing combat damage to a player causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+  "keywords": [
+    "Menace"
+  ]
+}
