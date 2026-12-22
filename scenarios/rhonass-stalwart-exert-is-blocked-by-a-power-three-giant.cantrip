@@ -1,0 +1,52 @@
+# Rhonas's Stalwart exerts as it attacks: a creature with power 3 is not excluded, so Bot2's Hill Giant (3/3) may block it.
+# They trade (3 damage each), and Bot2 stays on 20. Same exert as rhonass-stalwart-exert-cannot-be-blocked-by-a-bear, with a blocker it can take.
+
+[Bot1 Deck]
+Forest
+Rhonas's Stalwart
+Forest x14
+
+[Bot2 Deck]
+Mountain
+Hill Giant
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rhonas's Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T9 Bot1.Main1]
+Bot1.Attack(Rhonas's Stalwart > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Block(Hill Giant > Rhonas's Stalwart)
+[T9 Bot1.Main2]
+? Bot2.Graveyard.Hill Giant.Power = 3
+
+[Expect]
+Turn = 9
+Bot2.Life = 20
