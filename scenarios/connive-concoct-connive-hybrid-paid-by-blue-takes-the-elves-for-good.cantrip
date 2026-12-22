@@ -1,0 +1,75 @@
+# Connive, {2}{U/B}{U/B}: "Gain control of target creature with power 2 or less." (CR 107.4e, 115.1, 611.2a.) Bot2's Llanowar Elves (power 1)
+# is the target. Turn 7 Bot1 has three Mountains and an Island: the two hybrid pips need blue or black, so a Mountain cannot pay
+# them and the spell is refused (Mana: short). Turn 9 a second Island pays the pips and two Mountains pay the {2}. Connive has no
+# duration, so Bot1 still controls the Elves on turn 11, after its own untap step.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Island
+Island
+Connive // Concoct
+Island
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Connive // Concoct.Cast(Llanowar Elves; Ability: Connive; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Connive // Concoct.Cast(Llanowar Elves; Ability: Connive)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield = Forest
