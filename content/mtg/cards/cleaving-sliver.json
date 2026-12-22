@@ -1,0 +1,8 @@
+{
+  "name": "Cleaving Sliver",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sliver creatures you control get +2/+0."
+}
