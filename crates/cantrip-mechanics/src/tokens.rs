@@ -1687,6 +1687,13 @@ pub fn create_a_3_3_beast(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// "create a 3/3 green Dinosaur creature token with trample" as an effect (CR 111.1): one `GREEN_DINOSAUR_TRAMPLE` under the
+/// controller of the resolving ability. Regisaur Alpha (when it enters) and Raptor Hatchling (enrage) print it.
+pub fn create_a_green_dinosaur_trample(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &GREEN_DINOSAUR_TRAMPLE, 1)?;
+    Ok(())
+}
+
 /// The 3/3 green Frog Lizard creature token (CR 111.1, 111.4). Rapid Hybridization and Incubation // Incongruity make it.
 pub static FROG_LIZARD: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
