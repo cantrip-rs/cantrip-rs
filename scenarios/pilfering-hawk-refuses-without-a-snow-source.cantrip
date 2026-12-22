@@ -1,0 +1,27 @@
+# Pilfering Hawk's {S} needs one mana from a snow source (CR 107.4h): with only Islands on turn 5 the activation is refused with Cost:
+# short, so nothing is drawn (the hand stays at 6, the Hawk untapped).
+
+[Bot1 Deck]
+Pilfering Hawk
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Pilfering Hawk.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Pilfering Hawk.Activate(Cost: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Pilfering Hawk.Tapped = false

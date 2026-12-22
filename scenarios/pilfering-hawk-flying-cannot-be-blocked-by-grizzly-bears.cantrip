@@ -1,0 +1,34 @@
+# Pilfering Hawk has flying (CR 702.9b): Grizzly Bears has neither flying nor reach, so it can't block the attacking Hawk (the refusal).
+# The Hawk is unblocked and deals its 1 damage: Bot2 is at 19.
+
+[Bot1 Deck]
+Black Lotus
+Pilfering Hawk
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Pilfering Hawk.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pilfering Hawk > Bot2)
+! Bot2.Block(Grizzly Bears > Pilfering Hawk)
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 19
