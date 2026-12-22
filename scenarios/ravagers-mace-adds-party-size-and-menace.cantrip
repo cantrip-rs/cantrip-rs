@@ -1,0 +1,69 @@
+# Ravager's Mace attaches to Triton Shorethief (Rogue) when it enters. With Cabal Evangel (Cleric) the party is two, so Triton is a 3/2
+# with menace (1/2 base +2). Fugitive Wizard (Wizard) joins on Bot1's third turn: the party is three, so Triton becomes a 4/2.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Sapphire
+Triton Shorethief
+Cabal Evangel
+Ravager's Mace
+Fugitive Wizard
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ravager's Mace.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Triton Shorethief)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Triton Shorethief.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Triton Shorethief.Power = 4
+Bot1.Battlefield.Triton Shorethief.Keywords = Menace
+Bot1.Battlefield.Cabal Evangel.Power = 2
