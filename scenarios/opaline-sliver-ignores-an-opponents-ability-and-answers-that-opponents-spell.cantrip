@@ -1,0 +1,58 @@
+# Opaline Sliver: "All Slivers have "Whenever this permanent becomes the target of a spell an opponent controls, you may draw a card."" Bot2's
+# Prodigal Sorcerer aims its ability at Bot1's Opaline: an ability is not a spell (CR 112.1, 113.1), so nothing triggers and Bot1 draws nothing. Bot2's
+# Shock at Bot1's Metallic Sliver is a spell: the Metallic Sliver's own trigger lets Bot1 draw a card.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Opaline Sliver
+Metallic Sliver
+Plains x20
+
+[Bot2 Deck]
+Prodigal Sorcerer
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Prodigal Sorcerer)
+Bot1.Hand.Opaline Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Opaline Sliver)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Opaline Sliver.Damage = 1
+? Bot1.Hand.Count = 2
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Metallic Sliver)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Metallic Sliver; Show and Tell; Black Lotus

@@ -1,0 +1,63 @@
+# Same board, but Bot2 declines the "you may draw a card": Bot2's Lancer still dies to the Bolt and Bot2's hand does not grow.
+
+[Bot1 Deck]
+Opaline Sliver
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Lancer Sliver
+Memnite
+Plains x4
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Opaline Sliver.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Hand.Lancer Sliver.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Lancer Sliver)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 3
+Bot2.Graveyard = Lancer Sliver
