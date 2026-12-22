@@ -1,0 +1,58 @@
+# Bubbling Cauldron: "{1}, {T}, Sacrifice a creature named Festering Newt: Each opponent loses 4 life. You gain life equal to the life lost
+# this way." In a game of three Bot1 sacrifices the Newt (the Ornithopter, a creature with another name, is refused): Bot2 and Bot3 go
+# to 16 and Bot1 gains the 8 lost, to 28. No opponent has a creature, so the Newt's own trigger has no target.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Bubbling Cauldron
+Festering Newt
+Ornithopter
+Swamp x16
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bubbling Cauldron.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Festering Newt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bubbling Cauldron.Activate(Ability: Each opponent loses 4 life)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Festering Newt)
+? Bot1.Mana =
+? Bot1.Graveyard = Festering Newt
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Battlefield.Bubbling Cauldron.Tapped = true
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Stack.Count = 0
