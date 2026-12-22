@@ -1,0 +1,5 @@
+{
+  "name": "Koskun Keep",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add {R}.\n{2}, {T}: Add {B} or {G}."
+}
