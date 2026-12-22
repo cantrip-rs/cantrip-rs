@@ -1,0 +1,8 @@
+{
+  "name": "Merry, Warden of Isengard",
+  "manaCost": "{1}{G}{W}",
+  "type": "Legendary Creature — Halfling Advisor",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Partner with Pippin, Warden of Isengard (When this creature enters, target player may put Pippin into their hand from their library, then shuffle.)\nWhenever one or more artifacts you control enter, create a 1/1 white Soldier creature token with lifelink. This ability triggers only once each turn."
+}
