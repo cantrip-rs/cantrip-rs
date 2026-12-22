@@ -1,0 +1,8 @@
+{
+  "name": "Ardent Electromancer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, add {R} for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)"
+}
