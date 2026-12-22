@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{destroy_target_no_regen, targets};
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "Target nonartifact, nonblack creature" (CR 115.1).
@@ -11,13 +11,7 @@ fn nonartifact_nonblack_creature(q: &dyn Query, asker: &Asker, t: Target) -> boo
     })
 }
 
-/// "Destroy target nonartifact, nonblack creature. It can't be regenerated" (CR 701.8a, 701.19c).
-fn destroy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    destroy_target_no_regen(g, item, 0);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[target(nonartifact_nonblack_creature)], destroy),
+    spell: spell(&[target(nonartifact_nonblack_creature)], effects::destroy_first_target_no_regen),
     ..oracle::TERROR
 };
