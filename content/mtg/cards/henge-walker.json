@@ -1,0 +1,8 @@
+{
+  "name": "Henge Walker",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Adamant — If at least three mana of the same color was spent to cast this spell, this creature enters with a +1/+1 counter on it."
+}
