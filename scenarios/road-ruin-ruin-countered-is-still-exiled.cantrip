@@ -1,0 +1,59 @@
+# Ruin (aftermath, CR 702.127a): on turn 3 Bot1 casts Ruin from its graveyard at its own Ornithopter, and Bot2 answers with Counterspell
+# (paid with Mox Sapphire and an Island). Ruin is countered, the Ornithopter survives, and the split card is still exiled rather than
+# returned to the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mountain
+Road // Ruin
+Ornithopter
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Road // Ruin.Cast(Ability: Road)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Road // Ruin.Cast(Bot1.Battlefield.Ornithopter; Ability: Ruin)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Ruin)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Road // Ruin.Colors = Green; Red
+Bot2.Graveyard = Counterspell
+Bot1.Battlefield.Ornithopter.Tapped = false
