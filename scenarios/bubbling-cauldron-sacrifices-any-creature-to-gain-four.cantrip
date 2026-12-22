@@ -1,0 +1,52 @@
+# Bubbling Cauldron: "{1}, {T}, Sacrifice a creature: You gain 4 life." Bot1 pays {1} with Mox Pearl, taps the Cauldron the turn it was
+# cast and sacrifices an Ornithopter, which need not be a Festering Newt (the Cauldron itself, no creature, is refused): Bot1 is at 24
+# and Bot2 still at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Bubbling Cauldron
+Festering Newt
+Ornithopter
+Swamp x16
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bubbling Cauldron.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Festering Newt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bubbling Cauldron.Activate(Ability: You gain 4 life)
+! Bot1.Choose(Bubbling Cauldron)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+? Bot1.Graveyard = Ornithopter
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Bubbling Cauldron.Tapped = true
+Bot1.Battlefield.Festering Newt.Power = 1
+Bot1.Graveyard = Ornithopter

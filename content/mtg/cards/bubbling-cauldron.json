@@ -1,0 +1,6 @@
+{
+  "name": "Bubbling Cauldron",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}, Sacrifice a creature: You gain 4 life.\n{1}, {T}, Sacrifice a creature named Festering Newt: Each opponent loses 4 life. You gain life equal to the life lost this way."
+}
