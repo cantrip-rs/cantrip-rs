@@ -1,0 +1,8 @@
+{
+  "name": "Canal Courier",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you become the monarch.\nWhenever this creature and another creature attack different players, this creature can't be blocked this combat."
+}

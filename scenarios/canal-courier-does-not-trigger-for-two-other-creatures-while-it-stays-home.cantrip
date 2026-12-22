@@ -1,0 +1,36 @@
+# Two Memnites attack different players while Canal Courier stays home: "this creature and another creature" isn't met,
+# and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Canal Courier
+Memnite
+Memnite
+Island x3
+Island x30
+
+[Bot2 Deck]
+Swamp x7
+Swamp x30
+
+[Bot3 Deck]
+Swamp x7
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Canal Courier.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 19
