@@ -1,0 +1,6 @@
+{
+  "name": "Sweet Oblivion",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player mills four cards.\nEscape—{3}{U}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+}
