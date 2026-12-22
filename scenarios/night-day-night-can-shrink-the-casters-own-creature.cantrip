@@ -1,0 +1,47 @@
+# Night ({B}) targets any creature, including one its caster controls (Bot1's own Ornithopter, 0/2, goes to -1/1), and
+# the same creature is back to 0/2 at Bot1's next turn. Bot2's creature is not a target here: Bot2 has no creature.
+# Paid with one Swamp.
+
+[Bot1 Deck]
+Swamp
+Night // Day
+Swamp
+Ornithopter
+Plains
+Plains
+Plains
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Night // Day.Cast(Bot1.Battlefield.Ornithopter; Ability: Night)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -1
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

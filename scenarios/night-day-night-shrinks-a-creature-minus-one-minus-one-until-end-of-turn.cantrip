@@ -1,0 +1,48 @@
+# Night ({B}) gives target creature -1/-1 until end of turn (CR 611.2). Bot2's Ornithopter (0/2) becomes -1/1 and
+# survives. Night can't target a player or a Swamp (refused). It is back to 0/2 at Bot1's turn 5. Paid with one Swamp.
+
+[Bot1 Deck]
+Swamp
+Night // Day
+Swamp
+Plains
+Plains
+Plains
+Ornithopter
+Swamp x10
+
+[Bot2 Deck]
+Ornithopter
+Mox Emerald
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Night // Day.Cast(Bot2; Ability: Night)
+! Bot1.Hand.Night // Day.Cast(Bot1.Battlefield.Swamp; Ability: Night)
+Bot1.Hand.Night // Day.Cast(Bot2.Battlefield.Ornithopter; Ability: Night)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
