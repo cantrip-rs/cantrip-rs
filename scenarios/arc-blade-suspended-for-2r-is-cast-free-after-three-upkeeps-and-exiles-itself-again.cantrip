@@ -1,0 +1,47 @@
+# Arc Blade's Suspend 3 (CR 702.62a): Bot1 pays {2}{R} on turn five and exiles it with three time counters, one off at each of
+# the next three upkeeps. At turn eleven's upkeep the last comes off and Bot1 casts it for free at Bot2's Ornithopter, which dies
+# to the 2 damage; the card then exiles itself again with three counters, as its own text says.
+
+[Bot1 Deck]
+Arc Blade
+Mountain x19
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Arc Blade.Suspend
+? Bot1.Exile.Arc Blade.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Exile.Arc Blade.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Exile.Arc Blade.Counters.Time = 1
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Exile.Count = 1
+Bot1.Exile.Arc Blade.Counters.Time = 3
