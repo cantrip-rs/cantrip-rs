@@ -471,3 +471,29 @@ fn a_choice_that_gives_an_earlier_player_one_restarts_the_order() {
     assert_eq!(players(&asked), [THIRD, ACTIVE, FIRST]);
     assert!(matches!(knowing[1][..], [(THIRD, about, ChoiceMade::Effect { of, .. })] if about == source && of == away), "{knowing:?}");
 }
+
+/// What was told as a player was asked stays where it was in the history when another concedes at that question (CR 104.3a),
+/// where the event is not worked out again from its start: the leaving comes after it, and it is recorded once.
+#[test]
+fn a_choice_told_before_a_concession_stays_before_it() {
+    let game = game(&[&ONE, &OTHER]);
+    let mut run = game.clone();
+    let frame = run.state.agenda.len() - 1;
+    let play = |run: &mut RulesGame| {
+        let mut cx = Cx { g: run, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        mill_together(&mut cx, &[(ACTIVE, 1), (THIRD, 1)]);
+        cx.asked_at
+    };
+    run.state.update_frame(frame, |f| f.answers = vec![(Some(ACTIVE), Answer::Index(0))]);
+    let mut again = run.clone();
+    // As the question is put: the run goes on past it, and is wound back to there (`Game::run`).
+    let told = play(&mut run).expect("a question").1;
+    assert_eq!(run.pending().expect("a question").player, THIRD);
+    let (answers, events) = run.state.agenda[frame].leave_at;
+    assert!(matches!(run.log[told - 1].event, Event::Chose { player: ACTIVE, .. }));
+    again.state.update_frame(frame, |f| f.conceded.push((answers, events, THIRD)));
+    play(&mut again);
+    assert!(again.state.player(THIRD).lost);
+    assert_eq!(again.log[..told], run.log[..told]);
+    assert_eq!(again.log.iter().filter(|r| matches!(r.event, Event::Chose { .. })).count(), 1);
+}

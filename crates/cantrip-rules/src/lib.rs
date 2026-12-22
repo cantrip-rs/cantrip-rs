@@ -1972,6 +1972,11 @@ impl<'a> Cx<'a> {
         while !self.g.state.is_over() {
             let conceding = self.conceding_here().next();
             let Some(player) = conceding else { break };
+            // They leave at the question they conceded at, which what was chosen before it was told ahead of (`tell_waiting`): the
+            // history up to there is what it was, however often the run is redone.
+            for chose in std::mem::take(&mut self.g.choices_waiting) {
+                self.record_only(chose);
+            }
             takeback::leave(self, player);
             changed = true;
         }
