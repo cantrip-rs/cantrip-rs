@@ -1,0 +1,8 @@
+{
+  "name": "Oversoul of Dusk",
+  "manaCost": "{G/W}{G/W}{G/W}{G/W}{G/W}",
+  "type": "Creature — Spirit Avatar",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Protection from blue, from black, and from red"
+}
