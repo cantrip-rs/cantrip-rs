@@ -1,0 +1,37 @@
+# Shire Scarecrow (defender, CR 702.3b) can block: on turn 4 Bot2's Grizzly Bears attacks Bot1 and the 0/3 Scarecrow blocks it, so Bot1 takes no
+# damage.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Shire Scarecrow
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shire Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Shire Scarecrow > Grizzly Bears)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Grizzly Bears.Damage = 0

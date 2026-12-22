@@ -1,0 +1,37 @@
+# Shire Scarecrow: "{1}: Add one mana of any color." The mana is the color Bot1 chose: Bot1 chooses blue on turn 1, so the pool holds {U} and no red, and a
+# Lightning Bolt is refused with that pool while no other source is untapped. On turn 3 Bot1 chooses red and the Bolt is cast with it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Shire Scarecrow
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shire Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shire Scarecrow.Activate(Ability: {1}: Add one mana of any color; Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Shire Scarecrow.Activate(Ability: {1}: Add one mana of any color; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
