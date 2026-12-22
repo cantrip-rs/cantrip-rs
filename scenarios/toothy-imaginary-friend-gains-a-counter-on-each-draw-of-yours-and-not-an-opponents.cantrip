@@ -1,0 +1,47 @@
+# Toothy's "Whenever you draw a card, put a +1/+1 counter on Toothy." (CR 121.2, 122.1): Toothy is cast on turn 1 for {3}{U}
+# from four Moxen. Bot2 draws on turn 2 and Toothy stays 1/1; Bot1 draws on turn 3 and Toothy becomes 2/2. Bot1's library:
+# 20 - 7 - 1 = 12; Bot2's: 20 - 7 - 1 = 12.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Toothy, Imaginary Friend
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toothy, Imaginary Friend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Toothy, Imaginary Friend.Power = 1
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Bot1.Battlefield.Toothy, Imaginary Friend.Power = 2
+
+[Expect]
+Bot1.Battlefield.Toothy, Imaginary Friend.Power = 2
+Bot1.Battlefield.Toothy, Imaginary Friend.Toughness = 2
+Bot1.Library.Count = 12
+Bot2.Library.Count = 12
