@@ -1,0 +1,8 @@
+{
+  "name": "Moonsnare Specialist",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Ninja",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhen this creature enters, return up to one target creature to its owner's hand."
+}
