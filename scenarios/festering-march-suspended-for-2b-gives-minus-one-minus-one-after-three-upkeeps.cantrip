@@ -1,0 +1,58 @@
+# Festering March suspended on turn five for {2}{B} with three counters: the counters come off at the upkeeps of turns seven, nine
+# and eleven, and the last casts it free. Memnite dies to -1/-1 while Ornithopter survives, then Festering March exiles itself
+# again with three time counters.
+
+[Bot1 Deck]
+Festering March
+Swamp x19
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Festering March.Suspend
+? Bot1.Exile.Festering March.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Life = 20
+Exile.Count = 1
+Bot1.Exile.Festering March.Counters.Time = 3
