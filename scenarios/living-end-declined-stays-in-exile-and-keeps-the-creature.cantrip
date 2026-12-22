@@ -1,0 +1,48 @@
+# Living End: declined at its last time counter on turn 13, it stays in exile, so no creature is sacrificed and Arboreal Grazer survives.
+
+[Bot1 Deck]
+Swamp
+Living End
+Forest
+Arboreal Grazer
+Swamp
+Swamp
+Swamp
+Lightning Bolt x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Arboreal Grazer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Living End.Suspend
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Upkeep]
+Bot1.Decline
+
+
+? Exile.Count = 1
+? Bot1.Battlefield = Arboreal Grazer; Forest; Swamp; Swamp; Swamp; Swamp
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,51 @@
+# Living End (Suspend 3-{2}{B}{B}): suspended on turn 7 with four lands; its last counter comes off on turn 13's upkeep and it is cast
+# free. Each player sacrifices every creature, so Arboreal Grazer dies; Living End itself then goes to the graveyard too.
+
+[Bot1 Deck]
+Swamp
+Living End
+Forest
+Arboreal Grazer
+Swamp
+Swamp
+Swamp
+Lightning Bolt x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Arboreal Grazer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Living End.Suspend
+? Bot1.Exile.Living End.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield = Forest; Swamp; Swamp; Swamp; Swamp
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 2
