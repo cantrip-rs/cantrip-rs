@@ -1,0 +1,32 @@
+# Rally for the Throne, adamant: three white mana (Black Lotus) pay {2}{W}. The two Humans are made first, so Bot1's creatures are three
+# with its Ornithopter: 3 life. Bot2's Memnite is not counted.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Rally for the Throne
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rally for the Throne.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield = Ornithopter; Human Token; Human Token
+Bot1.Battlefield.Human Token#1.Power = 1
+Bot1.Battlefield.Human Token#1.Toughness = 1
+Bot1.Battlefield.Human Token#1.Colors = White
