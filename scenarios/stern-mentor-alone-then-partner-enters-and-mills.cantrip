@@ -1,0 +1,48 @@
+# Stern Mentor entering with no other creature is unpaired, so on turn 3 its tap ability is refused (CR 702.95a). Memnite entering
+# after it pairs the two, and Stern Mentor then taps to mill Bot2 two Islands (CR 613.1f, CR 701.17a). Bot2 discards one Island
+# at its turn 2 cleanup (eight cards in hand), so its graveyard holds three Islands at the end.
+
+[Bot1 Deck]
+Stern Mentor
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stern Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stern Mentor.PairedWith = (absent)
+? Bot1.Mana =
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Stern Mentor.Activate(Bot2)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Stern Mentor.PairedWith = Memnite
+Bot1.Battlefield.Stern Mentor.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stern Mentor.Tapped = true
+
+[Expect]
+Bot2.Graveyard = Island; Island; Island
+Bot1.Battlefield.Stern Mentor.PairedWith = Memnite
