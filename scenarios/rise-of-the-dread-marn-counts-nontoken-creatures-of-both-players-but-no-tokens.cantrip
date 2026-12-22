@@ -1,0 +1,50 @@
+# Pyroclasm kills Bot1's Memnite and two Goblin tokens and Bot2's Ornithopter at once on turn 3. Rise of the Dread Marn counts the two nontoken
+# creatures, whoever controlled them, and not the tokens: two Zombie Berserkers.
+
+[Bot1 Deck]
+Black Lotus
+Dragon Fodder
+Memnite
+Mox Jet
+Mox Ruby
+Rise of the Dread Marn
+Pyroclasm
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rise of the Dread Marn.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Rise of the Dread Marn.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Zombie Berserker Token#2.Power = 2
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Rise of the Dread Marn",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Create X 2/2 black Zombie Berserker creature tokens, where X is the number of nontoken creatures that died this turn.\nForetell {B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}
