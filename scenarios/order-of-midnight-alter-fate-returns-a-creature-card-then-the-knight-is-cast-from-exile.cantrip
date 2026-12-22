@@ -1,0 +1,61 @@
+# Order of Midnight // Alter Fate (CR 716). Turn 1: Memnite is killed by Lightning Bolt, so it is a creature card in Bot1's
+# graveyard. Turn 3: Alter Fate ({1}{B}, a sorcery) returns Memnite to hand (the Bolt, no creature card, is refused) and the card is
+# exiled. Memnite is cast for {0}. Turn 5: Order of Midnight is cast from exile for {1}{B}: a 2/2 with flying.
+
+[Bot1 Deck]
+Memnite
+Lightning Bolt
+Mox Ruby
+Swamp
+Order of Midnight
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Graveyard.Count = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Order of Midnight.Cast(Bot1.Graveyard.Lightning Bolt; Ability: Alter Fate)
+Bot1.Hand.Order of Midnight.Cast(Bot1.Graveyard.Memnite; Ability: Alter Fate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Order of Midnight
+? Bot1.Graveyard.Count = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Exile.Order of Midnight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+? Bot1.Battlefield.Order of Midnight.Power = 2
+? Bot1.Battlefield.Order of Midnight.Toughness = 2
+? Bot1.Battlefield.Order of Midnight.Keywords = CantBlock; Flying
+
+[Expect]
+Bot1.Battlefield.Order of Midnight.Keywords = CantBlock; Flying
