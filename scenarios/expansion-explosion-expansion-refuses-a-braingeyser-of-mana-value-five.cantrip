@@ -1,0 +1,53 @@
+# Expansion copies only an instant or sorcery spell with mana value 4 or less (CR 115.1, 202.3). Braingeyser cast with X = 3 is a
+# sorcery of mana value 5 (X counts as the value chosen for it), so Expansion is refused on the stack even though Bot1 has an Island
+# and a Mountain untapped for its {U/R}{U/R}. Braingeyser then resolves and Bot1 draws its 3 cards: library 14 - 1 - 3 = 10.
+
+[Bot1 Deck]
+Island
+Mountain
+Mountain
+Island
+Plains
+Expansion // Explosion
+Forest
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Braingeyser
+Island
+Island
+Swamp x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Braingeyser.Cast(Bot1; X: 3)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Expansion // Explosion.Cast(Ability: Expansion; Stack.Braingeyser)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 4
+Bot1.Library.Count = 10
+Bot1.Hand.Count = 9
+Bot2.Graveyard.Count = 2

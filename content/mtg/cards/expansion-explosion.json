@@ -1,0 +1,18 @@
+{
+  "name": "Expansion // Explosion",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Expansion",
+      "manaCost": "{U/R}{U/R}",
+      "type": "Instant",
+      "oracleText": "Copy target instant or sorcery spell with mana value 4 or less. You may choose new targets for the copy."
+    },
+    {
+      "name": "Explosion",
+      "manaCost": "{X}{U}{U}{R}{R}",
+      "type": "Instant",
+      "oracleText": "Explosion deals X damage to any target. Target player draws X cards."
+    }
+  ]
+}
