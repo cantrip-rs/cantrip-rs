@@ -1,0 +1,11 @@
+{
+  "name": "Conifer Wurm",
+  "manaCost": "{4}{G}",
+  "type": "Snow Creature — Wurm",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\n{3}{G}: This creature gets +X/+X until end of turn, where X is the number of snow permanents you control.",
+  "keywords": [
+    "Trample"
+  ]
+}

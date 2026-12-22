@@ -1,0 +1,72 @@
+# {3}{G}: Conifer Wurm gets +X/+X until end of turn, where X is the snow permanents its controller controls (CR 608.2h, 205.4g).
+# Snow-Covered Forest, Snow-Covered Plains and the Wurm itself, a snow creature, make X = 3: the 4/4 becomes 7/7 and keeps
+# trample. Bot2's Snow-Covered Island doesn't count. On turn 6 the Wurm is 4/4 again.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Snow-Covered Plains
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Conifer Wurm
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Island
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Hand.Conifer Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Conifer Wurm.Power = 4
+
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Conifer Wurm.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Conifer Wurm.Power = 7
+? Bot1.Battlefield.Conifer Wurm.Toughness = 7
+? Bot1.Battlefield.Conifer Wurm.Keywords = Trample
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Conifer Wurm.Power = 4
+Bot1.Battlefield.Conifer Wurm.Toughness = 4
+Bot1.Battlefield.Conifer Wurm.Keywords = Trample
