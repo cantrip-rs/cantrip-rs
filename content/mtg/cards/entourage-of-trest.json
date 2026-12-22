@@ -1,0 +1,8 @@
+{
+  "name": "Entourage of Trest",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elf Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you become the monarch.\nThis creature can block an additional creature each combat as long as you're the monarch."
+}
