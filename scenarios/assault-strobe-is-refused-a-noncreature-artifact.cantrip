@@ -1,0 +1,34 @@
+# Assault Strobe, sorcery {R}: "Target creature gains double strike until end of turn." With the mana ready and a legal target,
+# the Memnite, in play, Bot1 is refused its Mox Ruby, a noncreature artifact (CR 115.1). The same cast at the Memnite, an artifact that
+# is a creature, is then allowed and resolves.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Memnite
+Assault Strobe
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Assault Strobe.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Assault Strobe.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+Bot1.Battlefield.Mox Ruby.Keywords = (absent)
+Bot1.Graveyard = Assault Strobe
