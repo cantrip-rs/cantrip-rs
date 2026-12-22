@@ -15,19 +15,13 @@ fn enchanted_creature_deals_damage_to_a_player(q: &dyn Query, asker: &Asker, eve
     }
 }
 
-/// "Target creature that player controls" (CR 115.1, 603.3d): a creature controlled by the player the damage was dealt to,
-/// the trigger's subject. With none, the trigger is removed from the stack.
-fn creature_that_player_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::controlled_by_that_player(q, id) && q.chars(id).is(CardType::Creature))
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask::DAMAGE, enchanted_creature_deals_damage_to_a_player),
         effects::return_first_target_to_hand,
         "Whenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand.",
     )
-    .targets(&[target(creature_that_player_controls)])],
+    .targets(&[target(targets::creature_that_player_controls)])],
     enchant: Some(targets::CREATURE),
     ..oracle::SIGIL_OF_SLEEP
 };

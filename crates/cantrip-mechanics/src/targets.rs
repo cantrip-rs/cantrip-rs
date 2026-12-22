@@ -1541,6 +1541,14 @@ fn creature_card_in_a_graveyard_filter(q: &dyn Query, _: &Asker, t: Target) -> b
 /// the Catacombs, Portal to Phyrexia and Virtue of Persistence print it.
 pub const CREATURE_CARD_IN_A_GRAVEYARD: TargetSpec = target(creature_card_in_a_graveyard_filter);
 
+fn creature_card_in_an_opponents_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_an_opponents_graveyard(q, asker, t) && card_in_graveyard(q, t, &[CardType::Creature])
+}
+
+/// "Target creature card from an opponent's graveyard" (CR 115.1, 404.1): a creature card in the graveyard of a player other
+/// than the ability's controller. Borg Queen, Perfection Manifest and Puppeteer Clique print it.
+pub const CREATURE_CARD_IN_AN_OPPONENTS_GRAVEYARD: TargetSpec = target(creature_card_in_an_opponents_graveyard_filter);
+
 fn creature_card_exiled_with_this_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if q.chars(id).is(CardType::Creature) && q.exiled_with(q.linked_to(asker)).contains(&id))
 }
@@ -2061,6 +2069,14 @@ pub fn creature_card_in_that_players_graveyard(q: &dyn Query, _: &Asker, t: Targ
 
 /// "Up to one target creature card from that player's graveyard": see `creature_card_in_that_players_graveyard`.
 pub const UP_TO_ONE_CREATURE_CARD_IN_THAT_PLAYERS_GRAVEYARD: TargetSpec = target(creature_card_in_that_players_graveyard).optional();
+
+/// "Target creature that player controls" (CR 115.1, 603.3d): a creature under the control of the trigger's subject
+/// (`controlled_by_that_player`), the player dealt the damage or whose upkeep it is. With none, a trigger that needs the target is
+/// removed from the stack. Alela, Cunning Conqueror, Fear of Burning Alive, Mistblade Shinobi and Sigil of Sleep print it, and
+/// Persistent Constrictor "up to one" of it.
+pub fn creature_that_player_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if controlled_by_that_player(q, id) && q.chars(id).is(CardType::Creature))
+}
 
 /// "A nontoken artifact" (CR 111.1): an artifact permanent that is a card, not a token. Thopter Foundry sacrifices one as a
 /// cost (`filters::nontoken_artifact`) and Lorehold Charm makes each opponent sacrifice one.
