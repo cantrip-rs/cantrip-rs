@@ -1,0 +1,53 @@
+# Bot1 casts Memnite for 0 life through Access Maze. That was the once of this turn: Ornithopter can't be cast that way
+# as well, though it still can for its own {0}. In Bot2's turn Lightning Bolt can't be cast for life.
+
+[Bot1 Deck]
+Cramped Vents // Access Maze
+Black Lotus
+Mox Jet
+Mox Ruby
+Sol Ring
+Swamp
+Memnite
+Ornithopter
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cramped Vents // Access Maze.Cast(Ability: Access Maze)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ornithopter.Cast(Ability: Once during each of your turns)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T6 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once during each of your turns)
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17

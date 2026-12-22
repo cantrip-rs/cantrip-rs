@@ -1,0 +1,57 @@
+# Cramped Vents is {3}{B}; four mana without black don't cast it. Unlocked as it enters, it deals 6 damage to target
+# creature an opponent controls: Bot1's own Memnite is refused. Bot2's Phyrexian Walker (toughness 3) has 2 damage
+# marked from Shock, so 1 would be lethal and 5 is excess (CR 120.10): Bot1 gains 5. The Access Maze door is locked and
+# lets Bot1 cast nothing for life.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Cramped Vents // Access Maze
+Memnite
+Shock
+Island
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Cramped Vents // Access Maze.Cast(Ability: Cramped Vents; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Cramped Vents // Access Maze.Cast(Ability: Cramped Vents)
+? Bot1.Mana =
+? Stack.Cramped Vents.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Cramped Vents.Doors = Cramped Vents

@@ -1,0 +1,61 @@
+# Bot1 has 4 life. Lurrus of the Dream-Den (mana value 3) costs 3 of them. With 1 left Watchwolf (2) can't be cast
+# through Access Maze (CR 119.4). Memnite in the graveyard may be cast because of Lurrus, for {0}, but not through
+# Access Maze, which is only for a spell from the hand.
+
+[Bot1 Deck]
+Cramped Vents // Access Maze
+Black Lotus
+Mox Jet
+Mox Ruby
+Sol Ring
+Swamp
+Memnite
+Lurrus of the Dream-Den
+Watchwolf
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Swamp x15
+
+[Life]
+Bot1: 4
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cramped Vents // Access Maze.Cast(Ability: Access Maze)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lurrus of the Dream-Den.Cast(Ability: you may cast a spell from your hand by paying life)
+? Bot1.Life = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Watchwolf.Cast(Ability: Once during each of your turns; Cost: short)
+! Bot1.Graveyard.Memnite.Cast(Ability: you may cast a spell from your hand by paying life)
+Bot1.Graveyard.Memnite.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Count = 1
