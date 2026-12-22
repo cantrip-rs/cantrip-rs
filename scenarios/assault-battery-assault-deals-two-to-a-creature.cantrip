@@ -1,0 +1,39 @@
+# Assault ({R}, instant): "Assault deals 2 damage to any target" (CR 120.3). Bot2's Wall of Omens (0/4) takes exactly 2: it survives
+# with 2 damage marked, and no player is hit.
+
+[Bot1 Deck]
+Mox Ruby
+Assault // Battery
+Island x20
+
+[Bot2 Deck]
+Plains
+Wall of Omens
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Assault // Battery.Cast(Ability: Assault; Bot2.Battlefield.Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Damage = 2
+
+[Expect]
+Bot2.Battlefield = Plains; Plains; Wall of Omens
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Assault // Battery
