@@ -604,7 +604,7 @@ mod tests {
                     assert!(a.cost.crafts().is_none() || a.cost.exiles_self(), "{}: craft exiles its source with its materials", def.name);
                 }
             }
-            let spell_costs = def.ways.iter().map(|w| w.cost).chain(def.additional_cost).chain(def.optional_cost.map(|o| o.cost));
+            let spell_costs = def.ways.iter().map(|w| w.cost).chain(def.additional_cost).chain(def.optional_cost.map(|o| o.cost)).chain(def.splice.map(|s| s.cost));
             for cost in spell_costs.chain(def.additional_choice.iter().map(|c| c.cost)) {
                 assert!(cost.crafts().is_none(), "{}: a spell's cost can't exile craft materials", def.name);
             }
@@ -623,8 +623,8 @@ mod tests {
             for way in def.ways {
                 assert!(bends_nothing(&way.cost), "{}: an alternative cost's waterbend would not be paid as one", def.name);
             }
-            for cost in def.optional_cost.map(|o| o.cost).into_iter().chain(def.additional_choice.iter().map(|c| c.cost)) {
-                assert!(bends_nothing(&cost), "{}: an optional or chosen cost's waterbend would not be paid as one", def.name);
+            for cost in def.optional_cost.map(|o| o.cost).into_iter().chain(def.additional_choice.iter().map(|c| c.cost)).chain(def.splice.map(|s| s.cost)) {
+                assert!(bends_nothing(&cost), "{}: an optional, chosen or splice cost's waterbend would not be paid as one", def.name);
             }
             for ability in def.abilities.iter().chain(def.delayed.iter()) {
                 if let AbilityDef::Activated(a) = ability {
@@ -670,12 +670,15 @@ mod tests {
     /// is a spell's additional cost (Soul Immolation), its X announced with the spell's (CR 601.2b) and paid at it. "Waterbend
     /// {X}" (`Cost::waterbend`, `pay::for_mana::WATERBEND` with X as its number) is one too (Crashing Wave): its {X} is mana of
     /// the cost itself (`ForMana::own`), the spell's X, announced with it and paid with the mana (CR 701.67a-b).
+    ///
+    /// A splice cost has no X: the X announced is the spell's, and none printed asks for one of its own.
     #[test]
     fn a_part_of_x_is_announced_or_only_a_resolution_payment() {
         let x_life = |p: cantrip_api::pay::PayPart| p.rule.does.draws == Some(cantrip_api::pay::Draws::Life);
         let x_blight = |p: cantrip_api::pay::PayPart| std::ptr::eq(p.rule, &cantrip_api::pay::chosen::BLIGHT);
         let x_bent = |p: cantrip_api::pay::PayPart| p.rule.for_mana.is_some_and(|f| f.own);
         for def in &cards().cards {
+            assert!(def.splice.is_none_or(|s| s.cost.mana.x == 0 && !s.cost.parts.has_x()), "{}: a splice cost has an X", def.name);
             for cost in def.additional_cost.iter().chain(def.optional_cost.iter().map(|o| &o.cost)) {
                 assert!(cost.parts.iter().all(|p| !p.x || p.measures_x() || x_life(p) || x_blight(p) || x_bent(p)), "{}: a spell's cost has a part of X that is no measured cost, X life, blight X or waterbend X", def.name);
             }

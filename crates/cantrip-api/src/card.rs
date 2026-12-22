@@ -1792,6 +1792,20 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
     .find_map(|(has, what)| has.then_some(what))
 }
 
+/// "Splice onto Arcane [cost]" (CR 702.47a): "You may reveal this card from your hand as you cast an Arcane spell. If you do, that
+/// spell gains the text of this card's rules text and you pay [cost] as an additional cost to cast that spell."
+#[derive(Clone, Copy)]
+pub struct Splice {
+    pub cost: Cost,
+}
+
+impl Splice {
+    /// "Splice onto Arcane [cost]".
+    pub const fn onto_arcane(cost: Cost) -> Splice {
+        Splice { cost }
+    }
+}
+
 /// A terminal color-combination instruction (CR 106.4, 608.2c-d). The preparation runs fully and
 /// returns the actual amount its preceding instructions produced, for example counters removed.
 /// There is no opaque callback after the mana choice: actual resolution and CR 106.7 use this same
@@ -4383,9 +4397,8 @@ pub struct CardDef {
     /// order can ever be told apart, and nobody is asked. A card that creates an object whose text reads it declares it too.
     /// `cantrip-cards/tests/graveyard_order_matches_oracle.rs` holds it to the Oracle text.
     pub reads_graveyard_order: bool,
-    /// Splice onto Arcane (CR 702.47): the cost paid to add this card's spell effect to an Arcane spell as it is cast. The
-    /// spell ability it adds must have no targets.
-    pub splice: Option<ManaCost>,
+    /// Splice (CR 702.47): the cost paid to add this card's text to a spell as it is cast, its targets chosen with the spell's.
+    pub splice: Option<Splice>,
     /// A dungeon card (CR 309): for each room, the rooms the arrows from it lead to (CR 309.5a); a room with none is
     /// the bottommost. The room's ability is the ability of the same index, and its name and text the label.
     pub dungeon: &'static [&'static [u8]],

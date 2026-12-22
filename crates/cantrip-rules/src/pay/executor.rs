@@ -207,6 +207,7 @@ fn source_label(cx: &Cx, scope: PaymentScope, permission: Option<Grant>, name: &
             CostOrigin::Optional => format!("optional cost of {name}"),
             CostOrigin::Kicker(_) => format!("kicker cost of {name}"),
             CostOrigin::Modal(_) => format!("escalate cost of {name}"),
+            CostOrigin::Splice(card) => format!("splice cost of {}", cx.chars(card).name),
             CostOrigin::Imposed(by) => format!("additional cost from {}", cx.chars(by).name),
             _ => format!("cost of {name}"),
         },

@@ -6108,6 +6108,11 @@ pub fn life_total_cant_change(s: &GameState, player: PlayerId) -> bool {
     !s.effects.is_empty() && s.effects.iter().any(|e| e.kind == EffectKind::LifeTotalCantChange(player))
 }
 
+/// Whether `player` could gain life now (`Query::can_gain_life`, CR 119.7).
+pub fn can_gain_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
+    !crate::static_rules::cant_gain_life(q, cards, player) && !life_total_cant_change(q.state(), player)
+}
+
 /// `player`'s life total goes up or down by `delta` (CR 119.3): an effect's, a cost's (CR 119.4), or a life total set to a
 /// number (CR 119.5). Simultaneous losses and damage results use the same preparation through `prepare_life_changes`,
 /// deferring their updates and announcement until every player's change is prepared.

@@ -1127,7 +1127,8 @@ proves it on the whole card table (`every_join_a_cast_or_an_activation_makes_hol
 joined with what every permission in the table adds, escalate's, each of its ways of paying, its optional cost, its kicker's
 (each paid once and paid again: multikicker, replicate and escalate pay one cost so many times, `Cost::times`, never one more
 part for each) and the cost its targets define, and each activated ability's cost with each of its ways of paying it - more
-than any game allows: two at most today, held to three. Splice onto Arcane adds mana alone (`CardDef::splice`), and a copy
+than any game allows: two at most today, held to three. The costs of the cards spliced onto a
+spell (`CardDef::splice`) come on top of these, two parts between them however many are spliced. A copy
 pays no cost (CR 707.10).
 
 **Scenarios.** None: no printed card reaches it. Unit tests: `costs_joined_past_what_a_cost_holds_are_refused_without_a_panic`

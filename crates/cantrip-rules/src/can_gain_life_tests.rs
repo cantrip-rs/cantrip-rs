@@ -22,11 +22,11 @@ fn a_player_who_cant_gain_life_could_not_pay_a_cost_that_has_them_gain_it() {
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let id = game.state.push_obj(Obj::new(table.id_of(&KNIGHT), YOU, Zone::BATTLEFIELD));
     let cx = Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
-    assert!(cantrip_api::Game::can_gain_life(&cx, THEM));
+    assert!(cantrip_api::Query::can_gain_life(&cx, THEM));
     cx.g.state.zone_push(Zone::BATTLEFIELD, id);
     cx.g.state.see_statics();
-    assert!(cantrip_api::Game::can_gain_life(&cx, YOU));
-    assert!(!cantrip_api::Game::can_gain_life(&cx, THEM));
+    assert!(cantrip_api::Query::can_gain_life(&cx, YOU));
+    assert!(!cantrip_api::Query::can_gain_life(&cx, THEM));
 }
 
 /// "You can't lose life."
