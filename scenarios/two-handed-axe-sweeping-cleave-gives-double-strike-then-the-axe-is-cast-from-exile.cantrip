@@ -1,0 +1,58 @@
+# Sweeping Cleave ({1}{R}) can't target a creature an opponent controls. The attacking Memnite gains double strike and deals 1
+# damage twice. After combat Two-Handed Axe is cast from exile for {2}{R}, and on turn 4 the Memnite has lost double strike.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sol Ring
+Memnite
+Two-Handed Axe
+Mountain x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Two-Handed Axe.Cast(Bot2.Battlefield.Ornithopter; Ability: Sweeping Cleave)
+Bot1.Hand.Two-Handed Axe.Cast(Bot1.Battlefield.Memnite; Ability: Sweeping Cleave)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Exile = Two-Handed Axe
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.Two-Handed Axe.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Two-Handed Axe.Tapped = false
