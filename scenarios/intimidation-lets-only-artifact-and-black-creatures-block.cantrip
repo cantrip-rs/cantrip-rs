@@ -1,0 +1,61 @@
+# Intimidation gives Bot1's creatures fear (CR 702.36b): green Grizzly Bears cannot be blocked by white Savannah Lions, on turn 3, but
+# black Typhoid Rats and Ornithopter, an artifact creature, may both block it. Bot2's creatures have no fear: Bot1's Grizzly Bears blocks
+# Savannah Lions on turn 6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Intimidation
+Forest
+Mox Emerald
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Mox Jet
+Typhoid Rats
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Intimidation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Fear
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Savannah Lions > Grizzly Bears)
+Bot2.Block(Ornithopter > Grizzly Bears; Typhoid Rats > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears = (absent)
