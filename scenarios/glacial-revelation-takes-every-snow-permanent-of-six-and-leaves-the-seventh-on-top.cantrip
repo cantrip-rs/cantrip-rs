@@ -1,0 +1,39 @@
+# Glacial Revelation (CR 701.20, 404.3): reveal the top six; any number of snow permanent cards may go to the hand, the rest to the
+# graveyard. The six are Snow-Covered Forest, Lightning Bolt, Phyrexian Soulgorger (a snow artifact creature), Forest, Snow-Covered Swamp
+# and Grizzly Bears. All three snow permanents are taken, and the Bolt, Forest and Bears go to the graveyard. The Snow-Covered Island below
+# the six stays on top.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Glacial Revelation
+Island
+Island
+Island
+Snow-Covered Forest
+Lightning Bolt
+Phyrexian Soulgorger
+Forest
+Snow-Covered Swamp
+Grizzly Bears
+Snow-Covered Island
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glacial Revelation.Cast
+Bot1.Arrange(Snow-Covered Forest; Phyrexian Soulgorger; Snow-Covered Swamp | Lightning Bolt; Forest; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 4
+Bot1.Library = Snow-Covered Island
+Bot2.Library.Count = 17
