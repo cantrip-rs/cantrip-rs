@@ -1,0 +1,11 @@
+{
+  "name": "Jenny Flint",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Detective",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Partner with Madame Vastra\nFirst strike\nTraining (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)\nWhenever you sacrifice a Clue or Food, put a +1/+1 counter on another target creature you control.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

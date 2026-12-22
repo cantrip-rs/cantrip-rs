@@ -1,0 +1,46 @@
+# Jenny Flint's partner with Madame Vastra (CR 702.124j): Bot1 targets Bot2, so Bot2 is asked, finds Madame Vastra in its
+# own library, reveals it and shuffles. Bot1 has a Madame Vastra in its library too: Bot1 is neither asked nor shuffled.
+# Jenny is cast with three Moxen for {1}{U}{R}, and Bot1 targets Bot2 with the trigger.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Jenny Flint
+Island
+Island
+Island
+Madame Vastra
+Island x12
+
+[Bot2 Deck]
+Island x7
+Madame Vastra
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jenny Flint.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Madame Vastra)
+? Bot2.Revealed = Madame Vastra
+
+[Expect]
+Bot1.Battlefield.Jenny Flint.Power = 2
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0
+Bot2.Hand = Madame Vastra; Island; Island; Island; Island; Island; Island; Island
+Bot2.Library.Count = 12
+Bot2.Shuffles = 1
