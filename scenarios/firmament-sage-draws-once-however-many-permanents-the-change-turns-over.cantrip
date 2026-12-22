@@ -1,0 +1,49 @@
+# Night falls over two daybound Tavern Ruffians on turn 3: both are transformed by the one change (CR 702.145b, 732.1a),
+# so the Firmament Sage triggers once and draws one card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Firmament Sage
+Tavern Ruffian
+Tavern Ruffian
+Plains
+Swamp
+Forest
+Island x15
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firmament Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tavern Ruffian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tavern Ruffian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+? Bot1.Battlefield = Firmament Sage; Tavern Smasher; Tavern Smasher
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Plains
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Swamp
