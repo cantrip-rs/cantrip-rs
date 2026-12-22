@@ -1,0 +1,50 @@
+# Lethargy Trap: "Attacking creatures get -3/-0 until end of turn." Bot2 attacks with Colossal Dreadmaw (6/6) and two
+# Memnites (1/1) and keeps an Ornithopter (0/2) home. The Dreadmaw becomes 3/6 and a Memnite -2/1 (it deals no damage, CR
+# 107.1b), the Ornithopter stays 0/2, and only the Dreadmaw's 3 get through: Bot1 at 17. On the next turn the Dreadmaw is
+# 6/6 again.
+
+[Bot1 Deck]
+Mox Sapphire
+Lethargy Trap
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Colossal Dreadmaw
+Memnite
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Colossal Dreadmaw > Bot1; Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lethargy Trap.Cast(Ability: Pay {U})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Colossal Dreadmaw.Power = 3
+? Bot2.Battlefield.Colossal Dreadmaw.Toughness = 6
+? Bot2.Battlefield.Memnite#1.Power = -2
+? Bot2.Battlefield.Memnite#1.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+[T5 Bot1.Main1]
+? Turn = 5
+
+[Expect]
+Bot2.Battlefield.Colossal Dreadmaw.Power = 6
+Bot1.Life = 17
