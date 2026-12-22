@@ -1,0 +1,45 @@
+# Mortarpod: living weapon makes a 0/0 black Phyrexian Germ and attaches this to it (CR 702.92a), a 0/1 that lives. In
+# Bot2's turn Bot1 sacrifices the Germ as a cost (gone before the ability resolves) and has it deal 1 damage to Bot2's
+# Memnite, which dies; Bot2's Ornithopter is untouched. Mortarpod stays, attached to nothing.
+
+[Bot1 Deck]
+Mortarpod
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mortarpod.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mortarpod.AttachedTo = Phyrexian Germ Token
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 0
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Subtypes = Germ; Phyrexian
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.End]
+Bot1.Battlefield.Phyrexian Germ Token.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Phyrexian Germ Token = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Mortarpod.AttachedTo = (absent)
