@@ -1,0 +1,41 @@
+# Girder Goons blitzed for {3}{B}: refused with four blue mana, and {U} is left once the black is there. It attacks for 4;
+# at the end step its death makes a tapped 2/2 black Rogue and draws a card.
+
+[Bot1 Deck]
+Girder Goons
+Gleemox x5
+Island
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Girder Goons.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Girder Goons.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Girder Goons.Keywords = Haste
+Bot1.Attack(Girder Goons > Bot2)
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Rogue Token.Tapped = true
+Bot1.Battlefield.Rogue Token.Power = 2
+Bot1.Battlefield.Rogue Token.Toughness = 2
+Bot1.Battlefield.Rogue Token.Colors = Black
+Bot1.Hand = Craw Wurm; Island

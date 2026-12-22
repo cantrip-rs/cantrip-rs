@@ -1,0 +1,45 @@
+# Girder Goons cast for {4}{B} is a 4/4 without haste that stays past the end step. Bot2's Murder kills it: a tapped Rogue,
+# and no card.
+
+[Bot1 Deck]
+Girder Goons
+Gleemox x5
+Island
+Island x12
+
+[Bot2 Deck]
+Murder
+Gleemox x3
+Forest x3
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Girder Goons.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Girder Goons.Keywords = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Girder Goons.Toughness = 4
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Girder Goons)
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Rogue Token.Tapped = true
+Bot1.Hand.Count = 1

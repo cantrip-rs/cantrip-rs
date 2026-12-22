@@ -1,0 +1,52 @@
+# A creature that enters as a copy of a blitzed Girder Goons was not itself blitzed (the ruling): Phantasmal Image's copy
+# has no haste and stays when the original is sacrificed at the end step. When Bot2 targets it the Image is sacrificed: a
+# Rogue, and no card.
+
+[Bot1 Deck]
+Girder Goons
+Phantasmal Image
+Black Lotus
+Gleemox x3
+Island
+Craw Wurm
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Shock
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Girder Goons.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Girder Goons#1.Keywords = Haste
+? Bot1.Battlefield.Girder Goons#2.Keywords = (absent)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Girder Goons.Power = 4
+? Bot1.Graveyard = Girder Goons; Black Lotus
+? Bot1.Hand = Craw Wurm; Island
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Girder Goons)
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Girder Goons = (absent)
+Bot1.Battlefield.Rogue Token#2.Power = 2
+Bot1.Hand = Craw Wurm; Island
