@@ -1,0 +1,42 @@
+# Tiger Shark, Abyssal Hunter: "Whenever Tiger Shark enters or attacks, he connives" (CR 701.50a). Four Moxen pay {2}{U/B}{U/B} exactly on
+# turn 1 (Mox Jet for black, Mox Sapphire for blue). The connive draw is Lightning Bolt and the discard is that Bolt, a nonland card, so
+# Tiger Shark gets a counter and is a 3/4 (base 2/3).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Tiger Shark, Abyssal Hunter
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tiger Shark, Abyssal Hunter.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Choose(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Power = 3
+Bot1.Battlefield.Tiger Shark, Abyssal Hunter.Toughness = 4
+Bot1.Graveyard = Lightning Bolt
