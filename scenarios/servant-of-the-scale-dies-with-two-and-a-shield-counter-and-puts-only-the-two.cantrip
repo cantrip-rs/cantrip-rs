@@ -1,0 +1,66 @@
+# Servant of the Scale gets Iron Apprentice's +1/+1 counter and Brokers Veteran's shield counter as each is sacrificed to
+# Ashnod's Altar. Sacrificed itself, X is its two +1/+1 counters: they go on the Ornithopter Bot1 chooses, Bot2's being
+# refused, and the shield counter is not put on anything.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Altar
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Iron Apprentice
+Servant of the Scale
+Memnite
+Brokers Veteran
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Brokers Veteran.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Iron Apprentice)
+Bot1.Target(Bot1.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Brokers Veteran)
+Bot1.Target(Bot1.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Servant of the Scale.Counters.Shield = 1
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Servant of the Scale)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.Shield = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

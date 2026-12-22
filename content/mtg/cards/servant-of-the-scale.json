@@ -1,0 +1,8 @@
+{
+  "name": "Servant of the Scale",
+  "manaCost": "{G}",
+  "type": "Creature — Human Soldier",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with a +1/+1 counter on it.\nWhen this creature dies, put X +1/+1 counters on target creature you control, where X is the number of +1/+1 counters on this creature."
+}
