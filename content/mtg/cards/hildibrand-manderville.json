@@ -1,0 +1,14 @@
+{
+  "name": "Hildibrand Manderville",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human Detective",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Creature tokens you control get +1/+1.\nWhen Hildibrand Manderville dies, you may cast it from your graveyard as an Adventure until the end of your next turn.",
+  "adventure": {
+    "name": "Gentleman's Rise",
+    "manaCost": "{2}{B}",
+    "type": "Instant — Adventure",
+    "oracleText": "Create a 2/2 black Zombie creature token. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
