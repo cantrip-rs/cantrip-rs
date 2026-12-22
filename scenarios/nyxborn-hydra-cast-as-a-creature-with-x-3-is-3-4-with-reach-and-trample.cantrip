@@ -1,0 +1,28 @@
+# Nyxborn Hydra cast for X = 3 ({3}{G}, CR 107.3) on turn 1 with Black Lotus (three Green) and a Forest (one Green): it enters with three
+# +1/+1 counters (CR 614.1c, 122.1), so it is a 3/4 (base 0/1) with reach and trample from its own printed keywords. The pool is empty after it.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Nyxborn Hydra
+Forest x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nyxborn Hydra.Cast(X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nyxborn Hydra.Power = 3
+Bot1.Battlefield.Nyxborn Hydra.Toughness = 4
+Bot1.Battlefield.Nyxborn Hydra.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Nyxborn Hydra.Keywords = Reach; Trample

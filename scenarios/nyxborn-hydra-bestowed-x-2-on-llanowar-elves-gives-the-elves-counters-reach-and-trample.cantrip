@@ -1,0 +1,40 @@
+# Nyxborn Hydra bestowed for X = 2 ({2}{G}{G}, CR 702.103) on Bot1's Llanowar Elves on turn 3: the Aura enters with two +1/+1 counters, which
+# are on the Aura, not the Elves (CR 614.1c, 122.1). The Elves, 1/1, get +2/+2 from those counters (CR 613.4c) and have reach and trample
+# (CR 702.17, 702.19): 3/3. Black Lotus (three Green) and a Forest (one Green) pay the four mana exactly.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Nyxborn Hydra
+Forest x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nyxborn Hydra.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nyxborn Hydra.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Nyxborn Hydra.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Keywords = Reach; Trample
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
