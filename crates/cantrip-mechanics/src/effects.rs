@@ -3569,6 +3569,19 @@ pub fn damage_target_and_gain_life(g: &mut dyn Game, item: &StackItem, damage: u
     Ok(())
 }
 
+/// "This deals `N` damage to target creature. You gain life equal to the excess damage dealt this way" (Razor Rings, Cramped
+/// Vents): the excess the damage itself reports, after damage already marked, replacement and prevention (CR 120.10). No damage
+/// dealt to that creature, or no excess, gains nothing (CR 119.3).
+pub fn damage_target_and_gain_the_excess<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let target = item.target(0);
+    if let Some(result) = g.damage_result(item.object, target, N)
+        && result.target == target
+    {
+        g.gain_life(item.controller, result.excess as i32);
+    }
+    Ok(())
+}
+
 /// "Change the target of target spell or ability with a single target" (CR 115.7a): the first target of the resolving spell or
 /// ability is a spell or ability on the stack whose target its controller changes to another legal one as this resolves, and
 /// the target is not changed if there is no other legal choice. A target no longer legal is not changed (CR 608.2b): a mode of a
