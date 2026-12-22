@@ -1,0 +1,41 @@
+# Recruit the Worthy with buyback on turn 1: four Moxen make exactly four mana, {W} plus the {3} of buyback (CR 702.27a).
+# The pool is empty after the cast, a 1/1 white Soldier token is made, and the card goes to Bot1's hand as it resolves,
+# not to the graveyard. The two Ornithopters in hand are not mana sources, so nothing else could pay.
+
+[Bot1 Deck]
+Recruit the Worthy
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Recruit the Worthy.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter; Recruit the Worthy
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Sapphire; Mox Emerald; Soldier Token
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Colors = White
