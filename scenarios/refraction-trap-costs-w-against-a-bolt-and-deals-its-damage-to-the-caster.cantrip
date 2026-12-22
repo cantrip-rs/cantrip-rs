@@ -1,0 +1,33 @@
+# Refraction Trap: "If an opponent cast a red instant or sorcery spell this turn, you may pay {W}". Bot2's Lightning Bolt
+# aimed at Bot1 is that spell, though it has not resolved. Bot1 responds with the Trap aimed at Bot2 and, as it resolves,
+# chooses the Bolt as the source: its 3 damage is prevented, and the Trap, not the Bolt, deals 3 to Bot2 (CR 615.5).
+
+[Bot1 Deck]
+Mox Pearl
+Refraction Trap
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Refraction Trap.Cast(Bot2; Ability: Pay {W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Prevented = 3 Lightning Bolt > Bot1 by Refraction Trap

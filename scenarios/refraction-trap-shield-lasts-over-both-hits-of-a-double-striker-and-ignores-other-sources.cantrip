@@ -1,0 +1,43 @@
+# Refraction Trap's shield of 3 is used up over several events (CR 615.7). Bot2 attacks with Hearthfire Hobgoblin (2/2
+# double strike), the chosen source, and a Memnite. The Hobgoblin's first 2 are prevented, then 1 of its second 2; the
+# Memnite's 1 is not from the chosen source. The Trap deals Bot2 2 and then 1. Bot1: 20 - 2 (Shock) - 1 - 1 = 16; Bot2: 17.
+
+[Bot1 Deck]
+Mox Pearl
+Refraction Trap
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Hearthfire Hobgoblin
+Memnite
+Mox Ruby
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hearthfire Hobgoblin.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Hearthfire Hobgoblin > Bot1; Memnite > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Refraction Trap.Cast(Bot2; Ability: Pay {W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hearthfire Hobgoblin)
+[T4 Bot2.Damage]
+? Bot2.Life = 18
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 17

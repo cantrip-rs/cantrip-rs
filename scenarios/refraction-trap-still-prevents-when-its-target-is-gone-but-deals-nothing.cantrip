@@ -1,0 +1,55 @@
+# Refraction Trap: the target is not checked again as damage is prevented, but only what is still a creature can be dealt
+# damage (CR 120.1). Bot1 aims the Trap at Bot2's Memnite and chooses the attacking Colossal Dreadmaw; after the Trap has
+# resolved Bot1 Shocks the Memnite. The 3 are still prevented, and no damage is dealt in return: Bot1 at 20 - 2 - 3 = 15,
+# Bot2 at 20, the Dreadmaw unhurt.
+
+[Bot1 Deck]
+Mox Pearl
+Refraction Trap
+Mox Ruby
+Shock
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Colossal Dreadmaw
+Mox Ruby
+Shock
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Colossal Dreadmaw > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Refraction Trap.Cast(Bot2.Battlefield.Memnite; Ability: Pay {W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Colossal Dreadmaw)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Colossal Dreadmaw.Damage = 0
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 20
+Bot2.Battlefield.Colossal Dreadmaw.Damage = 0
