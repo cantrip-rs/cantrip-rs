@@ -1,0 +1,11 @@
+{
+  "name": "Skywinder Drake",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
