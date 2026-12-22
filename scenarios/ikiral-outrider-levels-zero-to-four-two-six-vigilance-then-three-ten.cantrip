@@ -1,0 +1,125 @@
+# Ikiral Outrider (CR 711.2a, CR 702.87): 1/2 with no vigilance at level 0 (one below the first band), 2/6 with vigilance at level 1 and at
+# level 3 (first and last of the band), and 3/10 with vigilance at level 4 (first of the next band). It attacks as a 2/6 at level 2 and
+# as a 3/10 at level 4, and vigilance leaves it untapped after each attack. Level up {4} is paid from Plains and moxen.
+
+[Bot1 Deck]
+Plains x2
+Ikiral Outrider
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Mountain x7
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ikiral Outrider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ikiral Outrider.Power = 1
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 2
+? Bot1.Battlefield.Ikiral Outrider.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ikiral Outrider.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ikiral Outrider.Counters.Level = 1
+? Bot1.Battlefield.Ikiral Outrider.Power = 2
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 6
+? Bot1.Battlefield.Ikiral Outrider.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ikiral Outrider.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ikiral Outrider.Counters.Level = 2
+? Bot1.Battlefield.Ikiral Outrider.Power = 2
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 6
+? Bot1.Battlefield.Ikiral Outrider.Keywords = Vigilance
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ikiral Outrider > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Ikiral Outrider.Tapped = false
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ikiral Outrider.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ikiral Outrider.Counters.Level = 3
+? Bot1.Battlefield.Ikiral Outrider.Power = 2
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 6
+? Bot1.Battlefield.Ikiral Outrider.Keywords = Vigilance
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ikiral Outrider.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ikiral Outrider.Counters.Level = 4
+? Bot1.Battlefield.Ikiral Outrider.Power = 3
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 10
+? Bot1.Battlefield.Ikiral Outrider.Keywords = Vigilance
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ikiral Outrider > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Ikiral Outrider.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Ikiral Outrider.Counters.Level = 4
+Bot1.Battlefield.Ikiral Outrider.Power = 3
+Bot1.Battlefield.Ikiral Outrider.Toughness = 10
+Bot2.Life = 15

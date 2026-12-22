@@ -1,0 +1,65 @@
+# Ikiral Outrider (CR 702.87, level up is sorcery speed): on Bot2's turn 4 Bot1 has four untapped mana (two Plains, Mox Pearl, Mox Ruby, Mox Jet
+# untapped, enough for {4}), yet level up is refused because it is not Bot1's main phase with an empty stack. On Bot1's turn 5 the same
+# ability is offered and the card reaches level 1 (2/6 with vigilance).
+
+[Bot1 Deck]
+Plains x2
+Ikiral Outrider
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Mountain x7
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ikiral Outrider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ikiral Outrider.Power = 1
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Ikiral Outrider.Activate(Ability: Level up)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ikiral Outrider.Power = 1
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ikiral Outrider.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ikiral Outrider.Counters.Level = 1
+? Bot1.Battlefield.Ikiral Outrider.Power = 2
+? Bot1.Battlefield.Ikiral Outrider.Toughness = 6
+? Bot1.Battlefield.Ikiral Outrider.Keywords = Vigilance
+
+[Expect]
+Bot1.Battlefield.Ikiral Outrider.Counters.Level = 1
+Bot1.Battlefield.Ikiral Outrider.Toughness = 6
