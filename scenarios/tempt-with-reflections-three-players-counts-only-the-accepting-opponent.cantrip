@@ -1,0 +1,34 @@
+# Tempt with Reflections with two opponents: Bot2 accepts and Bot3 declines. Bot1 gets its copy, then one more for Bot2's acceptance:
+# two copies, not three. Bot2 gets one copy and Bot3 none.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Tempt with Reflections
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x17
+
+[Bot3 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tempt with Reflections.Cast(Bot1.Battlefield.Memnite)
+Bot2.Accept
+Bot3.Decline
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite; Memnite; Island
+Bot2.Battlefield = Memnite
+Bot3.Battlefield =

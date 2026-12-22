@@ -1,0 +1,6 @@
+{
+  "name": "Tempt with Reflections",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Tempting offer — Choose target creature you control. Create a token that's a copy of that creature. Each opponent may create a token that's a copy of that creature. For each opponent who does, create a token that's a copy of that creature."
+}
