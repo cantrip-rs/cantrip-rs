@@ -1,0 +1,62 @@
+# Hanna's Custody: "All artifacts have shroud" (CR 702.18a). Shock cannot target the Memnite of either player, whoever casts it: Bot2
+# is refused both on turn 2 and Bot1, who controls the Custody, is refused both on turn 3. Savannah Lions is no artifact, so Bot2's
+# Shock kills it.
+
+[Bot1 Deck]
+Black Lotus
+Hanna's Custody
+Memnite
+Plains
+Savannah Lions
+Mountain
+Shock
+Island x10
+
+[Bot2 Deck]
+Mountain
+Memnite
+Shock
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hanna's Custody.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Shroud
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+! Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Savannah Lions = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Keywords = Shroud
+Bot2.Battlefield.Memnite.Keywords = Shroud
+Bot1.Battlefield.Hanna's Custody.Keywords = (absent)
