@@ -1,0 +1,42 @@
+# Gruesome Discovery: no creature died this turn, so the target player discards two cards of their own choice. Bot2 picks the
+# Forest and the Ornithopter; choosing none is refused, and Bot2's hand is not revealed (CR 701.9b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Swamp
+Lightning Bolt
+Gruesome Discovery
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Swamp
+Forest
+Plains
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gruesome Discovery.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose()
+Bot2.Choose(Forest; Ornithopter)
+? Bot2.Revealed = (absent)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand = Island; Island; Memnite; Plains; Swamp
+Bot2.Graveyard.Count = 2

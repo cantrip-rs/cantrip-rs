@@ -1,0 +1,51 @@
+# Gruesome Discovery, morbid: Lightning Bolt killed Bot2's Memnite this turn, so instead Bot2 reveals their hand, Bot1 chooses two
+# cards from it and Bot2 discards those. Bot1 cannot choose none (CR 608.2c, 700.4, 701.20a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Swamp
+Lightning Bolt
+Gruesome Discovery
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Swamp
+Forest
+Plains
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gruesome Discovery.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Revealed = Forest; Island; Island; Island; Ornithopter; Plains; Swamp
+! Bot1.Choose()
+Bot1.Choose(Plains; Swamp)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand = Forest; Island; Island; Island; Ornithopter
+Bot2.Graveyard.Count = 3
+Bot1.Hand.Count = 1
