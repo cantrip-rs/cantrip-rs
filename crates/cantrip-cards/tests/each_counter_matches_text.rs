@@ -66,6 +66,7 @@ fn begins(words: &[&str], pattern: &str) -> bool {
 /// - a counter that only describes an object or a state ("a creature with a +1/+1 counter on it dies", "there are four or
 ///   more tide counters on this creature", "the number of charge counters") with no counter put or removed - no counter
 ///   event at all;
+/// - "counters" as the verb of a spell that is countered ("a spell or ability you control counters a spell") - none;
 /// - no counter in the condition, or no "when"/"whenever" (an "at" condition, a chapter, a keyword's cost) - none either.
 fn single_counter(condition: &str) -> Option<bool> {
     let words: Vec<&str> = condition.split(' ').collect();
@@ -82,6 +83,10 @@ fn single_counter(condition: &str) -> Option<bool> {
         || begins(&words, "when|whenever the ORDINAL KIND counter is put|removed")
         || begins(&words, "when|whenever you remove the ORDINAL KIND counter from")
     {
+        return Some(false);
+    }
+    // A spell that is countered is no counter ("whenever a spell or ability you control counters a spell").
+    if condition.ends_with(" counters a spell") {
         return Some(false);
     }
     let counter_event = ["counter is", "counters are", "counter put", "counters put", "put a", "put an", "put one", "put the", "remove a", "remove one", "remove the", "placed"]
@@ -121,6 +126,8 @@ fn the_reader_reads_the_printed_forms() {
         ("When Dark Depths has no ice counters on it, sacrifice it.", Some(false)),
         ("Whenever a player casts a spell with mana value equal to the number of charge counters on this artifact, counter that spell.", Some(false)),
         ("When there are four or more page counters on this artifact, exile it.", Some(false)),
+        // The verb, not the thing: a spell is countered (Lullmage Mentor).
+        ("Whenever a spell or ability you control counters a spell, you may create a 1/1 blue Merfolk creature token.", Some(false)),
         // No counter trigger at all: the effect's counters are not read.
         ("When this creature enters, put a +1/+1 counter on target creature.", Some(false)),
         ("Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)", Some(false)),

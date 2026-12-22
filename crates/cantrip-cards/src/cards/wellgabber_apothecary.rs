@@ -19,6 +19,7 @@ pub static CARD: CardDef = CardDef {
         "{1}{W}: Prevent all damage that would be dealt to target tapped Merfolk or Kithkin creature this turn.",
     )
     .targets(&[target(tapped_merfolk_or_kithkin_creature)])],
-    granted_preventions: &[prevention::ANY_DAMAGE.text("Prevent all damage that would be dealt to it this turn.")],
+    granted_preventions: &[prevention::ANY_DAMAGE
+        .text("Prevent all damage that would be dealt to target tapped Merfolk or Kithkin creature this turn.")],
     ..oracle::WELLGABBER_APOTHECARY
 };
