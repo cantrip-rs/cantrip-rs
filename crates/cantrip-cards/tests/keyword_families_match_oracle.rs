@@ -17,3 +17,25 @@ fn printed_triggered_keyword_families_are_tagged() {
     }
     assert!(checked>0);assert!(wrong.is_empty(),"{}",wrong.join("\n"));
 }
+
+/// Every printed "Bushido N" (CR 702.45a) is an ability of the card with that number of points, which is what counts "each
+/// point of bushido it has" (Takeno, Samurai General); a counted X ("Bushido X, where X is ...") has some number.
+#[test]
+fn printed_bushido_abilities_have_their_number() {
+    let table = CardTable::new(cantrip_cards::all());
+    let state = GameState::new(2, 0);
+    let mut wrong = Vec::new();
+    let mut checked = 0;
+    for card in &table.cards {
+        // A reminder text names no ability, and what a card gives or a quoted ability has is not its own.
+        let printed: Vec<Option<u32>> = card.text.lines().filter_map(|l| l.trim_start().strip_prefix("Bushido ")).map(|n| n.split(|c: char| !c.is_ascii_digit()).next().and_then(|n| n.parse().ok())).collect();
+        let points: Vec<Option<fn(&GameState, ObjectId) -> u32>> = card.abilities.iter().filter_map(|a| if let AbilityDef::Triggered(t) = a { Some(t.bushido) } else { None }).filter(Option::is_some).collect();
+        checked += printed.len();
+        let agree = printed.len() == points.len() && printed.iter().zip(&points).all(|(n, f)| n.is_none_or(|n| f.is_some_and(|f| f(&state, ObjectId(0)) == n)));
+        if !agree {
+            wrong.push(format!("{}: prints {printed:?}, has {} bushido abilities", card.name, points.len()));
+        }
+    }
+    assert!(checked > 0);
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
