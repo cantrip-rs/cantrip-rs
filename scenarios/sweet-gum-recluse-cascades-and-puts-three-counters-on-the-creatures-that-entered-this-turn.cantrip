@@ -1,0 +1,52 @@
+# Sweet-Gum Recluse, cast on turn 1 with five Moxen and a Forest (6 mana). Its cascade reveals an Island (a land: skipped) and
+# Hexplate Golem (mana value 7, not less than 6: skipped), then casts Llanowar Elves, which enters this turn. The Recluse's enters
+# trigger targets itself and the Elves, both of which entered this turn: each gets three +1/+1 counters.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Sweet-Gum Recluse
+Island
+Hexplate Golem
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sweet-Gum Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Sweet-Gum Recluse; Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Sweet-Gum Recluse.Power = 3
+Bot1.Battlefield.Sweet-Gum Recluse.Toughness = 6
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Battlefield.Llanowar Elves.Toughness = 4
+Bot1.Library.Count = 17

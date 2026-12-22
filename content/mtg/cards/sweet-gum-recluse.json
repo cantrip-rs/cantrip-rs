@@ -1,0 +1,12 @@
+{
+  "name": "Sweet-Gum Recluse",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Spider",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Flash\nCascade\nReach\nWhen this creature enters, put three +1/+1 counters on each of any number of target creatures that entered this turn.",
+  "keywords": [
+    "Flash",
+    "Reach"
+  ]
+}
