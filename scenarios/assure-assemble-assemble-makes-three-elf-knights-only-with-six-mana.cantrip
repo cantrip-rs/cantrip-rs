@@ -1,0 +1,68 @@
+# Assemble ({4}{G}{W}, instant): "Create three 2/2 green and white Elf Knight creature tokens with vigilance." On turn 5 Bot1 has two
+# lands and two Moxen, five mana, so Assemble is refused for lack of mana. On turn 7 four lands and the two Moxen pay the six mana,
+# and three 2/2 Elf Knight tokens with vigilance arrive.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Assure // Assemble
+Plains
+Forest
+Plains
+Forest
+Plains x10
+Forest x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+! Bot1.Hand.Assure // Assemble.Cast(Ability: Assemble; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Assure // Assemble.Cast(Ability: Assemble)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Plains; Forest; Plains; Forest; Mox Pearl; Mox Emerald; Elf Knight Token; Elf Knight Token; Elf Knight Token
+Bot1.Battlefield.Elf Knight Token#1.Keywords = Vigilance
+Bot1.Battlefield.Elf Knight Token#1.Colors = Green; White
+Bot1.Battlefield.Elf Knight Token#1.Types = Creature
+Bot1.Battlefield.Elf Knight Token#1.Power = 2
+Bot1.Battlefield.Elf Knight Token#1.Toughness = 2
+Bot1.Graveyard = Assure // Assemble

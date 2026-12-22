@@ -1,0 +1,36 @@
+# Assure ({G/W}{G/W}, instant): "Put a +1/+1 counter on target creature. That creature gains indestructible until end of turn." Assure
+# takes any creature, not only one its caster controls. Bot2's Savannah Lions (2/1, cast on turn 2) gets the counter from Bot1 on turn 3:
+# it is 3/2 with indestructible until the end of that turn. The hybrid cost is paid with two Plains (white).
+
+[Bot1 Deck]
+Assure // Assemble
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Assure // Assemble.Cast(Ability: Assure; Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 3
+? Bot2.Battlefield.Savannah Lions.Toughness = 2
+? Bot2.Battlefield.Savannah Lions.Keywords = Indestructible
+
+[Expect]
+Bot2.Battlefield = Plains; Savannah Lions
+Bot1.Graveyard = Assure // Assemble
+Bot1.Life = 20
+Bot2.Life = 20
