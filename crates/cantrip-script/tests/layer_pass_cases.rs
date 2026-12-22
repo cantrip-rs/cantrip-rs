@@ -448,6 +448,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the land cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; a scenario of the card shows the +1/+1 for each",
     ),
     (
+        "Ravager's Mace",
+        "its effect counts the creatures in its controller's party, and the synthetic boards hold no Cleric, Rogue, Warrior or Wizard; its scenarios show +1/+0 for each creature in the party",
+    ),
+    (
         "Samut, the Driving Force",
         "its effect adds its controller's speed to the power, and the synthetic players have none (speed starts when a player's engine starts); its scenarios show the +X/+0 at speed 1 and 2 for its controller and for the opponent when Samut is theirs",
     ),
