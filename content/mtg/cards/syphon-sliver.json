@@ -1,0 +1,8 @@
+{
+  "name": "Syphon Sliver",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sliver creatures you control have lifelink. (Damage dealt by a Sliver creature you control also causes you to gain that much life.)"
+}
