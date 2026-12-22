@@ -1,0 +1,52 @@
+# Eagle Vision costs {4}{U} and draws three: Bot1 casts it on turn 1 off five Moxen, with Mox Sapphire for the U. Before the
+# cast, freerunning {1}{U} is refused: no Assassin or commander has dealt combat damage this turn, though the Moxen could pay it.
+# The normal cost takes all five Moxen (pool empty after the cast), and Swamp, Mountain, Lightning Bolt come off the top of the library.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Eagle Vision
+Island
+Swamp
+Mountain
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Eagle Vision.Cast(Ability: Freerunning)
+Bot1.Hand.Eagle Vision.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Island; Swamp; Mountain; Lightning Bolt
+Bot1.Library.Count = 15
+Bot1.Graveyard = Eagle Vision
