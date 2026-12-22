@@ -1,0 +1,90 @@
+# Heroes Remembered's Suspend 10 (CR 702.62a): Bot1 pays {W} on turn one; ten counters come off at Bot1's upkeeps from turn three
+# to turn twenty-one, and the last removal casts it for free, gaining Bot1 20 life (20 to 40). Each turn both players play a land
+# to stay at seven cards in hand. Heroes Remembered has no exile line, so the cast card goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Heroes Remembered
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Heroes Remembered.Suspend
+? Bot1.Exile.Heroes Remembered.Counters.Time = 10
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T18 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T20 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T21 Bot1.Upkeep]
+Bot1.Accept
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 40
+Bot1.Graveyard = Heroes Remembered
