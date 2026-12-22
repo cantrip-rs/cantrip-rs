@@ -1,0 +1,55 @@
+# Nihilith: Dragon Fodder is a card put into Bot2's graveyard, so Bot1 may remove a time counter; a Goblin token killed by
+# Bot1's Lightning Bolt is no card (CR 111.7), and the Bolt goes to Bot1's own graveyard, so nothing is asked for either.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Nihilith
+Mountain
+Lightning Bolt
+Mountain x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Nihilith.Suspend(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nihilith.Suspend
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Exile.Nihilith.Counters.Time = 6
+[T3 Bot1.Main1]
+? Bot1.Exile.Nihilith.Counters.Time = 5
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Exile.Nihilith.Counters.Time = 5
+Bot2.Graveyard = Dragon Fodder
+Bot1.Graveyard = Lightning Bolt
