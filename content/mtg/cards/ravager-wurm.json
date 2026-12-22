@@ -1,0 +1,11 @@
+{
+  "name": "Ravager Wurm",
+  "manaCost": "{3}{R}{G}{G}",
+  "type": "Creature — Wurm",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nWhen this creature enters, choose up to one —\n• This creature fights target creature you don't control.\n• Destroy target land with an activated ability that isn't a mana ability.",
+  "keywords": [
+    "Riot"
+  ]
+}

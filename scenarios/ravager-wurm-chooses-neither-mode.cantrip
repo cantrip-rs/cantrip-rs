@@ -1,0 +1,40 @@
+# "Choose up to one" (CR 700.2d): Bot1 chooses no mode as the trigger goes on the stack, though Bot2 has both a creature to fight and
+# a Strip Mine to destroy. Both stay, and the Wurm has no damage.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Ravager Wurm
+Forest x20
+
+[Bot2 Deck]
+Strip Mine
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ravager Wurm.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+! Bot1.Modes(1; 2)
+Bot1.Modes()
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ravager Wurm.Power = 5
+Bot1.Battlefield.Ravager Wurm.Damage = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Strip Mine.Tapped = false
