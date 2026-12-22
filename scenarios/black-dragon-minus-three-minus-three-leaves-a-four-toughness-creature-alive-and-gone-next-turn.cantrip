@@ -1,0 +1,91 @@
+# Black Dragon's -3/-3 on a 6/4 Craw Wurm: the Craw is not killed (toughness 4 minus 3 is 1), and it is 3/1 only until end of turn.
+# On turn 4, Bot2's own turn, it is back to 6/4 (CR 611.2a, 514.2). Bot1 casts the Dragon on turn 3 off Black Lotus and four mana
+# sources; Ornithopter (a 0-cost 0/2 flyer on Bot2's side) is the second legal opponent's creature, so the target question is asked and the Craw is chosen.
+# Bot2's six mana sources exactly pay Craw Wurm's {4}{G}{G} on turn 2, so the Ornithopter is cast with no mana.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Black Dragon
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Craw Wurm
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Target(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 3
+? Bot2.Battlefield.Craw Wurm.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Craw Wurm.Power = 6
+? Bot2.Battlefield.Craw Wurm.Toughness = 4
+
+[Expect]
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Toughness = 4
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
