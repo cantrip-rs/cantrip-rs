@@ -1,0 +1,12 @@
+{
+  "name": "Ice-Fang Coatl",
+  "manaCost": "{G}{U}",
+  "type": "Snow Creature — Snake",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, draw a card.\nThis creature has deathtouch as long as you control at least three other snow permanents.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
