@@ -1,0 +1,33 @@
+# Flood Plain: "This land enters tapped. {T}, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield,
+# then shuffle." On turn 3 the Flood Plain is sacrificed as a cost and the Plains found enters untapped. Forests and a Swamp are in the
+# library and are refused.
+
+[Bot1 Deck]
+Flood Plain
+Forest x3
+Mountain x3
+Forest x2
+Swamp
+Plains
+Island
+Mountain x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Flood Plain.Play
+? Bot1.Battlefield.Flood Plain.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Flood Plain.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+! Bot1.Search(Swamp)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Graveyard = Flood Plain
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Shuffles = 1
