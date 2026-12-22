@@ -1,0 +1,27 @@
+# Rally for the Throne: two white mana (a Plains and a Mox Pearl) and a red are one white fewer than adamant asks: two Humans and no life.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Rally for the Throne
+Plains x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rally for the Throne.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Plains; Mox Pearl; Mox Ruby; Human Token; Human Token
