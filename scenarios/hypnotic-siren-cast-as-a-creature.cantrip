@@ -1,0 +1,39 @@
+# Hypnotic Siren cast for its mana cost (CR 702.103a), not bestowed: an Enchantment Creature, 1/1, not attached to anything, with its
+# own Flying, and it controls nothing but itself. Its "You control enchanted creature" is an Aura's, so it does not apply here.
+
+[Bot1 Deck]
+Island
+Hypnotic Siren
+Plains
+Swamp
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Hypnotic Siren.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hypnotic Siren.Types = Enchantment; Creature
+Bot1.Battlefield.Hypnotic Siren.Power = 1
+Bot1.Battlefield.Hypnotic Siren.Toughness = 1
+Bot1.Battlefield.Hypnotic Siren.AttachedTo = (absent)
+Bot1.Battlefield.Hypnotic Siren.Keywords = Flying

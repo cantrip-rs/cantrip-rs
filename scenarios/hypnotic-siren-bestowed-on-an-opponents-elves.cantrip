@@ -1,0 +1,58 @@
+# Hypnotic Siren bestowed for its bestow cost on Bot2's Llanowar Elves (CR 702.103): the Aura gives the Elves +1/+1 and flying, and
+# "You control enchanted creature." (CR 613.1b) so Bot1 controls the Elves, which leave Bot2's battlefield. The Aura is not a creature.
+# Four Islands and Black Lotus (Blue) make the seven mana of the bestow cost (CR 702.103a).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Hypnotic Siren
+Plains
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hypnotic Siren.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Hypnotic Siren; Llanowar Elves
+Bot2.Battlefield = Forest
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+Bot1.Battlefield.Hypnotic Siren.Types = Enchantment
+Bot1.Battlefield.Hypnotic Siren.AttachedTo = Llanowar Elves
