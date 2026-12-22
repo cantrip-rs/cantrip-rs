@@ -1,0 +1,56 @@
+# Harvest Fear ({3}{B}) can't target its own controller. Bot2 chooses the two cards to discard. The card is then in exile, and on
+# turn 5 Reaper of Night is cast from there for {5}{B}{B}.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Reaper of Night
+Swamp x30
+
+[Bot2 Deck]
+Shock
+Grizzly Bears
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Reaper of Night.Cast(Bot1; Ability: Harvest Fear)
+Bot1.Hand.Reaper of Night.Cast(Bot2; Ability: Harvest Fear)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Memnite)
+? Bot2.Graveyard = Memnite; Shock
+? Exile = Reaper of Night
+
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Exile.Reaper of Night.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Exile.Count = 0
+Bot1.Battlefield.Reaper of Night.Power = 4

@@ -1,0 +1,63 @@
+# Whenever Reaper of Night attacks, if defending player has two or fewer cards in hand, it gains flying until end of turn. Bot2 has
+# exactly two cards when the Reaper attacks on turn 5, so it flies, and on turn 6 it no longer does.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Reaper of Night
+Swamp x30
+
+[Bot2 Deck]
+Island
+Mox Sapphire x5
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Reaper of Night.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Reaper of Night.Power = 4
+? Bot1.Battlefield.Reaper of Night.Toughness = 5
+
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Hand.Count = 2
+
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Reaper of Night)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reaper of Night.Keywords = Flying
+
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Reaper of Night.Keywords = (absent)
+Bot2.Life = 16
