@@ -1,0 +1,55 @@
+# "A legendary creature you control" (CR 205.4a): Bot1 casts Faramir on turn 1. On turn 2 Bot2 casts Yuriko, Blade of the Mighty (legendary,
+# mana value 4) with four Moxen. It is not under Bot1's control, so Bot1 does not become the monarch and Bot2 does not either.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Faramir, Steward of Gondor
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Yuriko, Blade of the Mighty
+Island
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faramir, Steward of Gondor.Cast
+Bot1.Pass
+Bot2.Pass
+? Monarch = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Yuriko, Blade of the Mighty.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Monarch = (absent)
+Bot1.Battlefield = Faramir, Steward of Gondor; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Mox Pearl; Mox Pearl; Mox Pearl; Mox Pearl; Yuriko, Blade of the Mighty

@@ -1,0 +1,44 @@
+# "Mana value 4 or greater" (CR 603.6a) is a floor: Bot1 casts Faramir on turn 1 and Adeline, Resplendent Cathar (legendary, mana value 3)
+# on turn 3, one short of the floor, so Bot1 does not become the monarch. Its end step then makes no Human Soldier tokens.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Faramir, Steward of Gondor
+Mox Pearl
+Adeline, Resplendent Cathar
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faramir, Steward of Gondor.Cast
+Bot1.Pass
+Bot2.Pass
+? Monarch = (absent)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Adeline, Resplendent Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+? Monarch = (absent)
+Bot1.Pass
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = (absent)
+Bot1.Battlefield = Adeline, Resplendent Cathar; Faramir, Steward of Gondor; Mox Pearl; Mox Pearl; Mox Ruby; Mox Sapphire

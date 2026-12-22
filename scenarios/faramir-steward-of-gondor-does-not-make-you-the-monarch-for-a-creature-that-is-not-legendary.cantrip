@@ -1,0 +1,46 @@
+# "A legendary creature you control" (CR 205.4a): Bot1 casts Faramir on turn 1, then Ravenous Giant on turn 3, a creature with mana value 4
+# that is not legendary. It enters under Bot1's control but does not make Bot1 the monarch, and the end step makes no Human Soldier tokens.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Faramir, Steward of Gondor
+Mox Ruby
+Ravenous Giant
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faramir, Steward of Gondor.Cast
+Bot1.Pass
+Bot2.Pass
+? Monarch = (absent)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ravenous Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Monarch = (absent)
+Bot1.Pass
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = (absent)
+Bot1.Battlefield = Faramir, Steward of Gondor; Mox Pearl; Mox Pearl; Mox Ruby; Mox Ruby; Mox Sapphire; Ravenous Giant
