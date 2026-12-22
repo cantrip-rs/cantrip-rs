@@ -1,0 +1,8 @@
+{
+  "name": "Forcemage Advocate",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Centaur Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Return target card from an opponent's graveyard to their hand. Put a +1/+1 counter on target creature."
+}
