@@ -1,0 +1,19 @@
+# Timberland Ruins: "{T}, Sacrifice this land: Add one mana of any color." is a mana ability (CR 605.1a) whose cost is the tap and the sacrifice.
+# On turn 3 Bot1 activates it once, choosing Blue: that one mana is in the pool straight after, and the land is in the graveyard.
+[Bot1 Deck]
+Timberland Ruins
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Timberland Ruins.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Timberland Ruins.Activate(Ability: #2; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Timberland Ruins = (absent)
+Bot1.Graveyard = Timberland Ruins
