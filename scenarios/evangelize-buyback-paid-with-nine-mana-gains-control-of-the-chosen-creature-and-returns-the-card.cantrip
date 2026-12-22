@@ -1,0 +1,59 @@
+# Evangelize with buyback paid: {4}{W} plus buyback {2}{W}{W} is nine mana: two Black Lotuses (three of one color each, sacrificed
+# when activated), Mox Pearl, Mox Ruby and Mox Jet. Bot2, the opponent, chooses the target: Memnite, a creature Bot2 controls.
+# Bot2 can't choose Mox Emerald (not a creature) or Bot1's Ornithopter (not controlled by the opponent). Bot1 gains control of
+# Memnite with no duration (CR 611.2a). The card returns to Bot1's hand (CR 702.27a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Evangelize
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evangelize.Cast(Kicked: 1)
+! Bot2.Target(Bot2.Battlefield.Mox Emerald)
+! Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Hand = Evangelize; Ornithopter; Ornithopter
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)

@@ -1,0 +1,45 @@
+# Evangelize cast for {4}{W} alone, without buyback: one Black Lotus (three white), Mox Ruby and Mox Jet make exactly five mana.
+# Bot2 chooses Memnite, the creature it controls, as the target (CR 601.2c); Bot2 can't choose Mox Emerald (not a creature)
+# or Bot1's Ornithopter. Memnite changes control to Bot1 with no duration, and the card goes to the graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Evangelize
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evangelize.Cast
+! Bot2.Target(Bot2.Battlefield.Mox Emerald)
+! Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Evangelize; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)
