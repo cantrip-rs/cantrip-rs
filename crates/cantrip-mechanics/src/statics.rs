@@ -881,6 +881,27 @@ pub fn power_is_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, char
     chars.power = Some(crate::lands::count_you_control(q, source, &|c| c.is(CardType::Creature)));
 }
 
+/// "This creature's power is equal to the greatest mana value among [artifacts or creatures] you control" (CR 604.3, 202.3, layer 7a):
+/// a characteristic-defining ability over the permanents of card type `TYPE` (`CardType as u8`), 0 with none. It works in every zone:
+/// off the battlefield "you" is the card's owner (CR 109.5). The source is counted while it is such a permanent itself; {X} in a cost
+/// counts as 0 on the battlefield (CR 107.3), and each permanent's controller is read through the view (CR 613.1b). Daretti,
+/// Rocketeer Engineer (artifacts) and Dodgy Jalopy (creatures) print it.
+pub fn power_is_greatest_mana_value_among_type_you_control<const TYPE: u8>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let controller = q.controller(source);
+    let greatest = q
+        .state()
+        .battlefield()
+        .iter()
+        .filter(|&&id| q.controller(id) == controller)
+        .filter_map(|&id| {
+            let c = q.chars(id);
+            (c.types.0 & (1 << TYPE) != 0).then(|| q.mana_value(id, &c))
+        })
+        .max()
+        .unwrap_or(0);
+    chars.power = Some(greatest as i32);
+}
+
 /// "[This creature]'s power is equal to the number of artifacts you control" (CR 604.3, layer 7a): a characteristic-defining
 /// ability, counted as the earlier layers left every permanent, the creature itself among them if it is an artifact.
 /// Mendicant Core, Guidelight, Filigree Attendant, Cephalopod Sentry and Bronze Guardian print it.
