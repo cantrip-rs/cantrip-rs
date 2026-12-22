@@ -1,0 +1,31 @@
+# Buyback is an additional {3}: with only one Mox's W in the pool, Recruit the Worthy can be announced with buyback, but its
+# payment ({W} plus {3}) cannot be finished, so the cast is taken back (Bot1.Cancel, CR 734.1) and the card is still in hand.
+# Cast without buyback, the same W pays it and the card goes to the graveyard. The Ornithopters in hand make no mana.
+
+[Bot1 Deck]
+Recruit the Worthy
+Mox Pearl
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Recruit the Worthy.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Recruit the Worthy.Cast
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Recruit the Worthy
+Bot1.Battlefield = Mox Pearl; Soldier Token
