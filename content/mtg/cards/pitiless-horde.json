@@ -1,0 +1,8 @@
+{
+  "name": "Pitiless Horde",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Orc Berserker",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "At the beginning of your upkeep, you lose 2 life.\nDash {2}{B}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+}
