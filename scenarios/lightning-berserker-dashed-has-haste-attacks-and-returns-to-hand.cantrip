@@ -1,0 +1,25 @@
+# Lightning Berserker cast for its dash cost {R} on turn 1: it has haste, so it attacks the turn it enters for its 1 power, Bot2
+# goes from 20 to 19, and at the beginning of the end step it is returned from the battlefield to Bot1's hand (CR 702.109a).
+
+[Bot1 Deck]
+Lightning Berserker
+Mountain x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Berserker.Cast(Ability: Dash)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Lightning Berserker)
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Lightning Berserker = (absent)
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Lightning Berserker
