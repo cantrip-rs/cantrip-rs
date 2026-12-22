@@ -1,0 +1,54 @@
+# Rhet-Crop Spearmaster exerts as it attacks: it gets +1/+0 and first strike, so it is a 4/1 first striker. Grizzly Bears blocks it,
+# the Bears die to first-strike damage before they can strike back, and the Spearmaster survives on 1 toughness.
+# Bot2 stays on 20 (the block stops the damage). The exerted Spearmaster is still tapped in Bot1's next untap step.
+
+[Bot1 Deck]
+Plains
+Rhet-Crop Spearmaster
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rhet-Crop Spearmaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Attack(Rhet-Crop Spearmaster > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rhet-Crop Spearmaster.Power = 4
+? Bot1.Battlefield.Rhet-Crop Spearmaster.Keywords = FirstStrike
+? Bot1.Battlefield.Rhet-Crop Spearmaster.Toughness = 1
+Bot2.Block(Grizzly Bears > Rhet-Crop Spearmaster)
+[T7 Bot1.Main2]
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Rhet-Crop Spearmaster.Tapped = true
+
+[Expect]
+Turn = 7
+Bot2.Life = 20

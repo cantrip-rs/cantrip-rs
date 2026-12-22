@@ -1,0 +1,8 @@
+{
+  "name": "Rhet-Crop Spearmaster",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "You may exert this creature as it attacks. When you do, it gets +1/+0 and gains first strike until end of turn. (An exerted creature won't untap during your next untap step.)"
+}
