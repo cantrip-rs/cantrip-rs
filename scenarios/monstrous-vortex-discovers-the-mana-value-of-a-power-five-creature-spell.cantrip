@@ -1,0 +1,58 @@
+# Monstrous Vortex: "Whenever you cast a creature spell with power 5 or greater, discover X, where X is that spell's mana value."
+# Bot1 casts Adaptive Snapjaw (power 6, mana value 5) on turn 3. Discover 5 skips Ancient Greenwarden (mana value 6) and casts Hill Giant
+# (mana value 4) without paying its mana cost (CR 701.57a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Monstrous Vortex
+Adaptive Snapjaw
+Island
+Island
+Ancient Greenwarden
+Hill Giant
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Monstrous Vortex.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Adaptive Snapjaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Adaptive Snapjaw.Power = 6
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Ancient Greenwarden = (absent)
