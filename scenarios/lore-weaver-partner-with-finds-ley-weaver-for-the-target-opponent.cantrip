@@ -1,0 +1,49 @@
+# Lore Weaver's partner with Ley Weaver (CR 702.124j): Bot1 targets Bot2 with the enters trigger, so Bot2 is asked, finds
+# Ley Weaver in its own library, reveals it and shuffles. Lore Weaver is cast on turn 1 for {3}{U}: Mox Sapphire (blue) and
+# the three other Moxen. Bot2's library holds Ley Weaver at position 8, below its opening seven Islands.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Lore Weaver
+Mountain
+Island
+Island x14
+
+[Bot2 Deck]
+Island x7
+Ley Weaver
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lore Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Ley Weaver)
+? Bot2.Revealed = Ley Weaver
+
+[Expect]
+Bot1.Battlefield.Lore Weaver.Power = 2
+Bot1.Battlefield.Lore Weaver.Toughness = 2
+Bot1.Library.Count = 15
+Bot2.Library.Count = 12
