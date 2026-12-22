@@ -1099,6 +1099,14 @@ pub fn draw(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// "Draw a card for each creature that died under your control this turn" (CR 700.4): counted as the instruction is followed, so
+/// creatures that died in response, or by an earlier instruction of the same spell (CR 608.2c), are among them; tokens too. Body
+/// Count and Season of Loss print it.
+pub fn draw_for_each_of_your_creatures_that_died(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let died = crate::history::creatures_died_this_turn(g, Some(item.controller)) as u32;
+    draw(g, item, died)
+}
+
 const PAY_TO_DRAW: Question = Question::new("DrawCard", "pay {cost} to draw a card?", "", "Pay {cost}", "Don't pay");
 
 /// "You may pay [cost]. If you do, draw a card." (CR 608.2d, 118.12, 121.1) as the ability resolves: its controller is asked
