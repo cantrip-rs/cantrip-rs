@@ -1,0 +1,39 @@
+# Needlebite Trap's {B} way needs an OPPONENT to have gained life this turn (CR 118.9). Bot2 gains 3 from Lightning Helix on
+# turn 2, which Bot1 answered with nothing; then Bot1 pays {B} from Mox Jet for the Trap aimed at Bot2: Bot2 loses 5, Bot1 gains 5.
+# Bot1 is at 17 after the Helix (Bot2 aimed it at Bot1) and ends at 22; Bot2 is at 23 and ends at 18. The pool is empty after the {B}.
+
+[Bot1 Deck]
+Mox Jet
+Needlebite Trap
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 23
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Needlebite Trap.Cast(Bot2; Ability: Pay {B})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Graveyard = Needlebite Trap
+Bot2.Graveyard = Lightning Helix
+Stack.Count = 0
