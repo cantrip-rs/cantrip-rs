@@ -1,0 +1,40 @@
+# The trigger is for a Sliver only (CR 603.2): Bot1's Ornithopter (0/2, not a Sliver) attacks on turn 3 and Bot2's
+# Ornithopter blocks it. Spined Sliver's trigger does not fire, so Bot1's Ornithopter stays 0/2 (no +1/+1 from the
+# blocker).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Spined Sliver
+Ornithopter
+Forest x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spined Sliver.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Ornithopter > Ornithopter)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Spined Sliver.Power = 2

@@ -1,0 +1,42 @@
+# "for each creature blocking it" (CR 509.1h, 608.2h): Bot1's Spined Sliver (2/2) is blocked by two Ornithopters (0/2) on
+# turn 3, so the trigger counts both blockers and gives +2/+2 once: 4/4. The count is at resolution, the trigger is one per
+# attacker.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Spined Sliver
+Forest x20
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spined Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Spined Sliver > Bot2)
+Bot2.Block(Ornithopter#1 > Spined Sliver; Ornithopter#2 > Spined Sliver)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Spined Sliver.Power = 4
+? Bot1.Battlefield.Spined Sliver.Toughness = 4
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Spined Sliver.Power = 4
+Bot1.Battlefield.Spined Sliver.Toughness = 4

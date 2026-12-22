@@ -1,0 +1,40 @@
+# "Whenever a Sliver becomes blocked, that Sliver gets +1/+1 until end of turn for each creature blocking it" (CR 509.1h,
+# 611.2a): Bot1's Spined Sliver (2/2) attacks on turn 3 and Bot2's Ornithopter (0/2) blocks it, so the trigger gives +1/+1
+# for one blocker: 3/3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Spined Sliver
+Forest x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spined Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Spined Sliver > Bot2)
+Bot2.Block(Ornithopter > Spined Sliver)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Spined Sliver.Power = 3
+? Bot1.Battlefield.Spined Sliver.Toughness = 3
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Spined Sliver.Power = 3
+Bot1.Battlefield.Spined Sliver.Toughness = 3
