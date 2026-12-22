@@ -1,0 +1,11 @@
+{
+  "name": "Atris, Oracle of Half-Truths",
+  "manaCost": "{2}{U}{B}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Menace\nWhen Atris enters, target opponent looks at the top three cards of your library and separates them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard.",
+  "keywords": [
+    "Menace"
+  ]
+}
