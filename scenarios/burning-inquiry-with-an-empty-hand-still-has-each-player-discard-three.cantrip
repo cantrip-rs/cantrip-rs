@@ -1,0 +1,34 @@
+# Burning Inquiry cast with an empty hand: Bot1 draws three Islands and discards all three at random, ending with nothing. The
+# opponent still draws three and discards three from its seven-card hand, as the card says "each player discards three cards".
+# Every other Bot1 card was cast before it as a Mox or Black Lotus.
+
+[Bot1 Deck]
+Burning Inquiry
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.Burning Inquiry.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 4
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 3

@@ -1,0 +1,30 @@
+# Burning Inquiry {R}: "Each player draws three cards, then discards three cards at random." Bot1 holds five cards after Mox Ruby pays
+# for the spell, draws three to eight and discards three at random to five. Bot2 holds seven, draws three to ten and discards
+# three to seven. Only the counts are asserted: which three cards go is random, so no count depends on the pick.
+
+[Bot1 Deck]
+Burning Inquiry
+Mox Ruby
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burning Inquiry.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 4
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 3

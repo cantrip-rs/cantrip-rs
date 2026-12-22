@@ -1,0 +1,45 @@
+# Burning Inquiry in a game of three: each of the three players draws three, then discards three at random. Bot1 also
+# draws on turn 1, because CR 103.8a skips the starting player's first draw only in a two-player game. The random
+# discards are not named: only counts are asserted.
+
+[Bot1 Deck]
+Burning Inquiry
+Mox Ruby
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Burning Inquiry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 8
+Bot1.Battlefield = Mox Ruby
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 10
+Bot3.Hand.Count = 7
+Bot3.Graveyard.Count = 3
+Bot3.Library.Count = 10
