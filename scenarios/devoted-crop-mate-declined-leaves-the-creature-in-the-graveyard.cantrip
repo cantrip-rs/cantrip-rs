@@ -1,0 +1,56 @@
+# Declining Devoted Crop-Mate's exert on turn 9 returns nothing: Gust Walker stays in Bot1's graveyard, and the 3/2 Crop-Mate deals 3 (20 -> 17).
+
+[Bot1 Deck]
+Plains
+Gust Walker
+Devoted Crop-Mate
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gust Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Gust Walker > Bot2)
+Bot1.Decline
+Bot2.Block(Grizzly Bears > Gust Walker)
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Devoted Crop-Mate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Attack(Devoted Crop-Mate > Bot2)
+Bot1.Decline
+? Bot1.Graveyard.Gust Walker.Power = 2
+? Bot1.Exertions.Count = 0
+[T9 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Turn = 9
+Bot2.Life = 17

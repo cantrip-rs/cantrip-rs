@@ -1,0 +1,8 @@
+{
+  "name": "Devoted Crop-Mate",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "You may exert this creature as it attacks. When you do, return target creature card with mana value 2 or less from your graveyard to the battlefield. (An exerted creature won't untap during your next untap step.)"
+}
