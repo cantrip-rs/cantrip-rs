@@ -656,6 +656,15 @@ pub fn does_not_untap(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::DoesNotUntap);
 }
 
+/// "[This creature]'s power and toughness are each equal to the number of cards in your hand" as the `StaticDef::apply` of the ability
+/// (CR 604.3, 613.4a): characteristic-defining. "Your" hand is its controller's (CR 109.5). Psychosis Crawler and Aeon Chronicler
+/// print it.
+pub fn power_and_toughness_are_cards_in_your_hand(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let cards = q.state().zone(Zone::hand(q.controller(source))).len() as i32;
+    chars.power = Some(cards);
+    chars.toughness = Some(cards);
+}
+
 /// "... has flying" (CR 702.9, layer 6) as a static ability's `StaticDef::apply`. Dragon's Rage Channeler's delirium and Iron
 /// Man Armor's equipped creature print it.
 pub fn have_flying(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
