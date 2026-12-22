@@ -1,0 +1,44 @@
+# With {3} available T'Chaka's graveyard ability can't be activated until Bot1 controls its commander, Kytheon. Then
+# T'Chaka is exiled to pay for it and Bot1 becomes the monarch.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Pearl
+Plains x3
+Island
+T'Chaka, Venerable King
+Plains x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(T'Chaka, Venerable King)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Graveyard.T'Chaka, Venerable King.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.T'Chaka, Venerable King.Activate
+? Bot1.Mana =
+? Exile = T'Chaka, Venerable King
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T1 Bot1.Main2]
