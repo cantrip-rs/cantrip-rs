@@ -1,0 +1,48 @@
+# Intervention ({2}{R}{W}) deals 3 damage to Bot2 (any target, a player here) and Bot1 gains 3 life: Bot2 20 -> 17, Bot1 20 -> 23.
+# Mox Ruby (R), Mox Emerald (G), Swamp and Mountain give four mana with no white, and the cast is refused; Mox Pearl (W) is cast
+# and tapped after that, and then the same four mana plus white pays it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Mountain
+Integrity // Intervention
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Integrity // Intervention.Cast(Bot2; Ability: Intervention; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Integrity // Intervention.Cast(Bot2; Ability: Intervention)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 23
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23

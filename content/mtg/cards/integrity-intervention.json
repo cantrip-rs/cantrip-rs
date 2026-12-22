@@ -1,0 +1,3 @@
+{"name": "Integrity // Intervention", "oracleText": "", "halves": [
+{"name": "Integrity", "manaCost": "{R/W}", "type": "Instant", "oracleText": "Target creature gets +2/+2 until end of turn."},
+{"name": "Intervention", "manaCost": "{2}{R}{W}", "type": "Instant", "oracleText": "Intervention deals 3 damage to any target and you gain 3 life."}]}
