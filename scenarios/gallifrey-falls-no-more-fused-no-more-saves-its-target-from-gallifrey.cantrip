@@ -1,0 +1,76 @@
+# Gallifrey Falls // No More fused (CR 702.102a): both costs, {4}{R}{R} and {2}{W}, nine mana from four Moxen and five lands on turn 9.
+# Gallifrey is the left half and is followed first (CR 702.102d): 4 damage to each creature. Creatures with lethal damage die only once the
+# whole spell has resolved (CR 704.3), and by then No More has phased out Bot1's Ornithopter (CR 702.26b), so only Bot2's is exiled. Bot1's
+# phases in on turn 11, its damage gone since the cleanup step of turn 9 (CR 514.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Ornithopter
+Mountain
+Gallifrey Falls // No More
+Swamp
+Plains
+Island
+Mountain
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gallifrey Falls // No More.Cast(Ability: Fuse)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Stack.Gallifrey Falls // No More.ManaValue = 9
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.PhasedOut.Count = 1
+? Bot2.Battlefield.Ornithopter = (absent)
+? Exile = Ornithopter
+? Bot1.Graveyard = Gallifrey Falls // No More
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.PhasedOut.Count = 0
+Exile = Ornithopter
