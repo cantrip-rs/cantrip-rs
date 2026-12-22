@@ -1,0 +1,33 @@
+# Lethargy Trap: "If three or more creatures are attacking, you may pay {U} rather than pay this spell's mana cost." Bot2 attacks
+# with three Memnites on turn 4. Bot1 pays {U} with Mox Sapphire, and the attackers get -3/-0, so they deal no combat damage:
+# Bot1 stays at 20 and all three Memnites survive.
+
+[Bot1 Deck]
+Mox Sapphire
+Lethargy Trap
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lethargy Trap.Cast(Ability: Pay {U})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Count = 3

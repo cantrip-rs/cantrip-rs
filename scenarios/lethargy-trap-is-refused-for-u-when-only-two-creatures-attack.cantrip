@@ -1,0 +1,30 @@
+# Lethargy Trap: with only two creatures attacking on turn 4 the {U} alternative is not available. Bot1 has one mana (Mox Sapphire)
+# and the full {3}{U} is short, so the cast is refused and both Memnites deal their 1 damage each: Bot1 goes to 18.
+
+[Bot1 Deck]
+Mox Sapphire
+Lethargy Trap
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Lethargy Trap.Cast(Ability: Pay {U})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Count = 2

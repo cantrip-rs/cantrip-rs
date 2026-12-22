@@ -1,0 +1,6 @@
+{
+  "name": "Lethargy Trap",
+  "manaCost": "{3}{U}",
+  "type": "Instant — Trap",
+  "oracleText": "If three or more creatures are attacking, you may pay {U} rather than pay this spell's mana cost.\nAttacking creatures get -3/-0 until end of turn."
+}
