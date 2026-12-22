@@ -1,0 +1,54 @@
+# Firewake Sliver {1}{R}{G}, 1/1: "All Sliver creatures have haste." and "All Slivers have "{1}, Sacrifice this permanent:
+# Target Sliver creature gets +2/+2 until end of turn."" Bot1 casts Firewake on turn 1 (Ruby R, Forest G, Pearl for {1}), so it
+# has haste. Bot2's Plated Sliver is cast on turn 2 and has haste too (all Sliver creatures, not just Bot1's). On turn 3 Bot1
+# pays {1} with Mox Sapphire and sacrifices Firewake to give Bot2's Plated Sliver +2/+2: Plated is 1/2 with its own +0/+1, so it
+# ends 3/4.
+
+[Bot1 Deck]
+Firewake Sliver
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Forest x21
+
+[Bot2 Deck]
+Plated Sliver
+Mox Pearl
+Plains x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Firewake Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firewake Sliver.Keywords = Haste
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plated Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Plated Sliver.Keywords = Haste
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Firewake Sliver.Activate(Bot2.Battlefield.Plated Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Plated Sliver.Power = 3
+Bot2.Battlefield.Plated Sliver.Toughness = 4
