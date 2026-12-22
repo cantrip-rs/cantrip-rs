@@ -1,0 +1,8 @@
+{
+  "name": "Yavimaya Scion",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Treefolk",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Protection from artifacts"
+}
