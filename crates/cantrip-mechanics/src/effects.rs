@@ -1102,6 +1102,13 @@ pub fn this_gets_and_gains_vigilance<const P: i32, const T: i32>(g: &mut dyn Gam
     this_gets_and_gains(g, item, P, T, Keyword::Vigilance)
 }
 
+/// "[This creature] gets +`P`/+`T` and gains deathtouch until end of turn" (CR 611.2a, 613.4c, 702.2): one instruction of two
+/// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
+/// Bitterblade Warrior (+1/+0, when it is exerted) prints it.
+pub fn this_gets_and_gains_deathtouch<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gets_and_gains(g, item, P, T, Keyword::Deathtouch)
+}
+
 /// Every creature on the battlefield right now, whoever controls it, in battlefield order: what "all creatures" means as a
 /// spell resolves (CR 608.2c). Day of Judgment, Wrath of God and Starfall Invocation destroy them.
 pub fn creatures_on_the_battlefield(g: &dyn Game) -> Vec<ObjectId> {
