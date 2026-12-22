@@ -1,0 +1,42 @@
+# Terminal Agony costs {2}{B}{R} (CR 202.1): four mana with no red in it (Mox Jet, Mox Pearl, Mox Sapphire, Swamp) cannot pay the
+# {R}, so the cast is refused and Bot2's Ornithopter is still there.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Terminal Agony
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Bog Rats
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Terminal Agony.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+
+[Expect]
+Bot2.Battlefield = Bog Rats; Mox Jet; Ornithopter
