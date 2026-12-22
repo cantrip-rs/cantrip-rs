@@ -1,0 +1,56 @@
+# Demon Bolt cast from hand for its printed {2}{R} on turn 5 deals 4 damage to Bot2's Chandra, Acolyte of Flame (loyalty 4, a planeswalker:
+# CR 120.3c, 306.8). Four damage reduces loyalty to 0, so the planeswalker is put into Bot2's graveyard (CR 704.5i).
+
+[Bot1 Deck]
+Demon Bolt
+Mountain x20
+
+[Bot2 Deck]
+Chandra, Acolyte of Flame
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Chandra, Acolyte of Flame.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Demon Bolt.Cast(Bot2.Battlefield.Chandra, Acolyte of Flame)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot2.Battlefield.Chandra, Acolyte of Flame = (absent)
+Bot2.Graveyard = Chandra, Acolyte of Flame
+Bot1.Graveyard = Demon Bolt
+Exile =
