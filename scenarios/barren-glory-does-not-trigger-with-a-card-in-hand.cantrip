@@ -1,0 +1,41 @@
+# "And have no cards in hand" is asked as the upkeep begins (CR 603.4): Bot1 controls nothing but Barren Glory but still holds an Island,
+# so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Barren Glory
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Plains x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Barren Glory.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Battlefield = Barren Glory
+? Bot1.Hand.Count = 1
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Barren Glory.Types = Enchantment
