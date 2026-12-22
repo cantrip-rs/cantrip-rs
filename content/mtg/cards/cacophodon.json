@@ -1,0 +1,8 @@
+{
+  "name": "Cacophodon",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Enrage — Whenever this creature is dealt damage, untap target permanent."
+}
