@@ -1,0 +1,42 @@
+# Golgari Decoy's requirement is for creatures attacking Golgari Decoy itself: Bot1 attacks with Memnite alone and keeps the
+# Decoy home. Bot2's Llanowar Elves and Ornithopter, both able to block a Decoy, are under no requirement to block Memnite, so
+# declaring no blockers is legal (CR 509.1c), and Memnite's 1 damage goes through: Bot2 ends at 19.
+
+[Bot1 Deck]
+Mox Emerald
+Mana Crypt
+Mox Jet
+Golgari Decoy
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Golgari Decoy.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Count: 0)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Battlefield = Mox Emerald; Llanowar Elves; Ornithopter
+Bot1.Battlefield = Mox Emerald; Mana Crypt; Mox Jet; Golgari Decoy; Memnite

@@ -1,0 +1,47 @@
+# Golgari Decoy's scavenge {3}{G}{G} (CR 702.97a): Faithless Looting makes Bot1 discard Golgari Decoy (power 2). Its scavenge
+# is paid exactly on turn 3 with Forest and Mox Emerald for the two green, Mana Crypt's {C}{C} and Mox Jet's {B} for the other
+# three - the pool is empty right after - and puts 2 +1/+1 counters, the Decoy's power, on Memnite (1/1, so now 3/3). The
+# card is exiled, not left in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Faithless Looting
+Golgari Decoy
+Memnite
+Mana Crypt
+Mox Jet
+Forest
+Island
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Golgari Decoy; Island)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Golgari Decoy.Activate(Ability: Scavenge; Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Golgari Decoy
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
