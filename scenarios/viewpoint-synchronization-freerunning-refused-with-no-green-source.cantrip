@@ -1,0 +1,44 @@
+# Viewpoint Synchronization's freerunning {2}{G} (CR 702.173a) after Hired Poisoner (an Assassin) hits Bot2 on turn 3: the condition is met,
+# but no Forest is in play, and the three mana in the pool are Mox Pearl W, Mox Ruby R and Mox Jet B. No green can pay the {G}, so the
+# freerunning cast is refused and Viewpoint Synchronization stays in hand. No search happens.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Hired Poisoner
+Viewpoint Synchronization
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Viewpoint Synchronization.Cast(Ability: Freerunning; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard.Count = 0

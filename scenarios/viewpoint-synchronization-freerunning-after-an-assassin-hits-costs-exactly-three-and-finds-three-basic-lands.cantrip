@@ -1,0 +1,73 @@
+# Hired Poisoner (cast with Mox Jet on turn 1) hits Bot2 on turn 4. Before that hit, freerunning {2}{G} is refused, and the
+# normal cost is still payable. After the hit, freerunning is paid with exactly {2}{G}: Forest, Forest and Mox Pearl. Mox Jet and
+# Mox Ruby stay untapped. The search finds Forest, Island and Mountain; the player chooses Forest and Mountain to enter tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Viewpoint Synchronization
+Hired Poisoner
+Island
+Plains
+Forest
+Island
+Mountain
+Plains
+Swamp
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Viewpoint Synchronization.Cast(Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Viewpoint Synchronization.Cast(Ability: Freerunning)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Forest; Island; Mountain)
+Bot1.Choose(Forest; Mountain)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 5
+Bot2.Life = 19
