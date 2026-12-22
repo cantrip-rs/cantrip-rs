@@ -1,0 +1,8 @@
+{
+  "name": "Aeon Chronicler",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Avatar",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Aeon Chronicler's power and toughness are each equal to the number of cards in your hand.\nSuspend X—{X}{3}{U}. X can't be 0.\nWhenever a time counter is removed from this card while it's exiled, draw a card."
+}

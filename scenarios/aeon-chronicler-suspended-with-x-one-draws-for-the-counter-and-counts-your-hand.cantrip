@@ -1,0 +1,51 @@
+# Aeon Chronicler (Suspend X-{X}{3}{U}, X can't be 0): four mana pay only for X as 0, which is refused; five suspend it with
+# one time counter. In the upkeep of turn 3 that counter is removed, which draws a card, and it is cast. Its power and
+# toughness follow Bot1's hand: five cards, then four once a land is played.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Aeon Chronicler
+Island x16
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Aeon Chronicler.Suspend(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aeon Chronicler.Suspend(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Bot1.Exile.Aeon Chronicler.Counters.Time = 1
+? Bot1.Hand.Count = 3
+[T3 Bot1.Upkeep]
+Bot1.Triggers(you may cast; Whenever a time counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Aeon Chronicler.Power = 5
+? Bot1.Battlefield.Aeon Chronicler.Toughness = 5
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Aeon Chronicler.Toughness = 4
+Bot1.Attack(Aeon Chronicler > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
