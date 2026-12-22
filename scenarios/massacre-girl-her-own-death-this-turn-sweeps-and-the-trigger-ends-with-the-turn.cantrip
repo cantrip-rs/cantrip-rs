@@ -1,0 +1,86 @@
+# Massacre Girl: the entering sweep kills nothing (Dour Port-Mage, 1/3, is 0/2). Bot1 then destroys her with Murder: she is a creature
+# dying this turn, and the delayed trigger, made by the resolved ability and not by her (ruling: created even if she has left), gives the
+# Port-Mage another -1/-1, so it is -1/1. On Bot2's turn 4 the Port-Mage is 1/3 again (CR 514.2), and Memnite dying to Bot2's own
+# Lightning Bolt starts no sweep: the trigger was for "this turn" only (CR 603.7b), so the Port-Mage stays 1/3.
+
+[Bot1 Deck]
+Massacre Girl
+Murder
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Jet
+Swamp
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Dour Port-Mage
+Mountain
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dour Port-Mage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Massacre Girl.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Dour Port-Mage.Power = 0
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 2
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Murder.Cast(Massacre Girl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Massacre Girl = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Dour Port-Mage.Power = -1
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 3
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Dour Port-Mage.Power = 1
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Dour Port-Mage.Power = 1
+Bot2.Battlefield.Dour Port-Mage.Toughness = 3
