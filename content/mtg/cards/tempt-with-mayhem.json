@@ -1,0 +1,6 @@
+{
+  "name": "Tempt with Mayhem",
+  "manaCost": "{1}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Tempting offer — Choose target instant or sorcery spell. Each opponent may copy that spell and may choose new targets for the copy they control. You copy that spell once plus an additional time for each opponent who copied the spell this way. You may choose new targets for the copies you control."
+}

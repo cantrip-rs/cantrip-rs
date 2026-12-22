@@ -1,0 +1,61 @@
+# Three players: Bot2 declines and Bot3 accepts. Bot3 copies Quick Study and draws two; Bot1 copies it twice (once, plus once for
+# the one opponent who accepted). Bot2 draws nothing; Bot1's library starts one card lower than in a two-player game.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Quick Study
+Tempt with Mayhem
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Bot3 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quick Study.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Mayhem.Cast(Quick Study)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+Bot3.Accept
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Mox Jet
+Bot1.Library.Count = 13
+Bot2.Battlefield =
+Bot3.Library.Count = 18
+Bot1.Graveyard.Count = 3

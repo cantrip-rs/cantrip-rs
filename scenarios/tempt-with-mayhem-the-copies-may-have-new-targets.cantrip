@@ -1,0 +1,36 @@
+# Tempt with Mayhem on Bot1's Lightning Bolt, which targets Bot2: "Each opponent may copy that spell and may choose new targets for the
+# copy they control ... You may choose new targets for the copies you control." Bot2 accepts and turns its copy on Bot1; Bot3 declines. Of
+# Bot1's two copies one goes to Bot3 and one stays on Bot2, as the Bolt itself does: Bot1 and Bot3 take 3 damage and Bot2 6.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Tempt with Mayhem
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Mayhem.Cast(Lightning Bolt)
+Bot2.Accept
+Bot3.Decline
+Bot2.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Target(Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 14
+Bot3.Life = 17
+Bot1.Graveyard.Count = 3
