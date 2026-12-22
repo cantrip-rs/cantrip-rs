@@ -1,0 +1,59 @@
+# Clot Sliver: "All Slivers have "{2}: Regenerate this permanent."" (CR 613.1f). Bot2's Metallic Sliver, a Sliver Bot1 does not control,
+# has the ability: on turn 4 Bot2 pays {2} from its two Mountains, and Bot1's Shock then leaves the Metallic Sliver on the battlefield,
+# tapped, its damage removed (CR 701.19a). Bot2's Memnite, not a Sliver, has no such ability (the refusal, with the {2} open).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Clot Sliver
+Mox Ruby
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Metallic Sliver
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Clot Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Battlefield.Memnite.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Metallic Sliver.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Metallic Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Shock; Black Lotus
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Metallic Sliver.Tapped = true
+Bot2.Battlefield.Metallic Sliver.Damage = 0
+Bot2.Battlefield.Memnite.Tapped = false
