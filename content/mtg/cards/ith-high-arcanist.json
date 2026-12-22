@@ -1,0 +1,11 @@
+{
+  "name": "Ith, High Arcanist",
+  "manaCost": "{5}{W}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Vigilance\n{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.\nSuspend 4—{W}{U}",
+  "keywords": [
+    "Vigilance"
+  ]
+}

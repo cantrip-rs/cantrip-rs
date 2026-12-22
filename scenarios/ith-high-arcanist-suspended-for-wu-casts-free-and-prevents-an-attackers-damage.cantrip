@@ -1,0 +1,87 @@
+# Ith, High Arcanist is suspended for {W}{U} on turn three, its four time counters come off at the upkeeps of turns five, seven,
+# nine and eleven, and it is cast free at the upkeep of turn eleven. On turn fourteen Bot2's Memnite attacks; Ith's ability taps
+# Ith and untaps the Memnite, and the combat damage the Memnite would deal to Bot1 is prevented (CR 615.1), so Bot1 stays at 20.
+# Ith came under Bot1's control on turn eleven, so its tap ability is usable from Bot1's turn thirteen on. On turn thirteen
+# Bot1 cannot target the Memnite with it before combat (it is not attacking), then Ith attacks and stays untapped (vigilance).
+
+[Bot1 Deck]
+Ith, High Arcanist
+Plains
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ith, High Arcanist.Suspend
+? Bot1.Exile.Ith, High Arcanist.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+! Bot1.Battlefield.Ith, High Arcanist.Activate(Bot2.Battlefield.Memnite)
+? Stack.Count = 0
+Bot1.Attack(Ith, High Arcanist > Bot2)
+[T13 Bot1.Main2]
+? Bot1.Battlefield.Ith, High Arcanist.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T14 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Ith, High Arcanist.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.End]
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Ith, High Arcanist.Tapped = true
