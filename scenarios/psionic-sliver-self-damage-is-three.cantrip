@@ -1,0 +1,59 @@
+# Psionic Sliver: "{T}: This creature deals 2 damage to any target and 3 damage to itself." Bot1's Psionic Sliver (cast turn 1) uses the
+# ability it gives itself on turn 3 after Giant Growth makes it 5/5 (so it survives). Self-damage must be exactly 3: Damage = 3 (a 2 or 4
+# amount leaves a different count). The 2 damage goes to Bot2 (20 -> 18).
+
+[Bot1 Deck]
+Psionic Sliver
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Giant Growth
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Psionic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Psionic Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Psionic Sliver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Psionic Sliver.Toughness = 5
+Bot1.Battlefield.Psionic Sliver.Damage = 3
+Bot2.Life = 18

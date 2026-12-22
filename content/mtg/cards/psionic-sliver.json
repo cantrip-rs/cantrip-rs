@@ -1,0 +1,8 @@
+{
+  "name": "Psionic Sliver",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Sliver creatures have \"{T}: This creature deals 2 damage to any target and 3 damage to itself.\""
+}
