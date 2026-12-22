@@ -1,0 +1,75 @@
+# Rathi Assassin's "{3}, {T}" search (CR 701.23b) finds nothing here: the library holds Rathi Fiend (a Mercenary of mana value 4, one
+# over the limit) and Thermal Glider (a Rebel of mana value 3, not a Mercenary), and no other Mercenary. Nothing enters the
+# battlefield, Rathi is still tapped as the cost requires, and the library is still shuffled.
+
+[Bot1 Deck]
+Swamp
+Plains
+Swamp
+Plains
+Rathi Assassin
+Island
+Island
+Island x7
+Rathi Fiend
+Thermal Glider
+Plains x3
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Rathi Assassin.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Rathi Assassin.Activate(Ability: Search)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Rathi Fiend)
+! Bot1.Search(Thermal Glider)
+Bot1.Search()
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Rathi Assassin.Tapped = true
+Bot1.Battlefield.Rathi Fiend = (absent)
+Bot1.Battlefield.Thermal Glider = (absent)
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1

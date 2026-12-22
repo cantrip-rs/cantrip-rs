@@ -1,0 +1,79 @@
+# Rathi Assassin ({2}{B}{B}, 2/2 Phyrexian Zombie Mercenary Assassin): "{3}, {T}: Search your library for a Mercenary permanent card with
+# mana value 3 or less, put it onto the battlefield, then shuffle" (CR 107.3, 701.23, 701.24). Cast on turn 7 with four lands; its
+# search is first activated on turn 9 with three of five lands. Cateran Brute (a Mercenary of mana value 3, exactly at the limit) is
+# found and enters untapped as printed. Rathi Fiend (a Mercenary of mana value 4) and Thermal Glider (a Rebel of mana value 3, not a
+# Mercenary) are not on offer.
+
+[Bot1 Deck]
+Swamp
+Plains
+Swamp
+Plains
+Rathi Assassin
+Island
+Island
+Island x6
+Cateran Brute
+Rathi Fiend
+Thermal Glider
+Plains x3
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Rathi Assassin.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Rathi Assassin.Activate(Ability: Search)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Rathi Fiend)
+! Bot1.Search(Thermal Glider)
+Bot1.Search(Cateran Brute)
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Rathi Assassin.Tapped = true
+Bot1.Battlefield.Cateran Brute.Tapped = false
+Bot1.Battlefield.Cateran Brute.Power = 2
+Bot1.Battlefield.Rathi Fiend = (absent)
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
