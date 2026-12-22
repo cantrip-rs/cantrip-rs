@@ -1,0 +1,56 @@
+# Blood on the Snow's other mode, "Destroy all planeswalkers" (CR 700.2a), is followed by the same return (the 2021-02-05 ruling). Bot1
+# spends {S}{S}{S} from three Snow-Covered Swamps, so X is 3: its Liliana of the Veil (mana value 3), just destroyed, comes back with
+# three loyalty counters. Bot2's Jace, the Mind Sculptor stays in the graveyard, and Bot2's Memnite, a creature, is not destroyed.
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Snow-Covered Swamp
+Snow-Covered Swamp
+Black Lotus
+Black Lotus
+Liliana of the Veil
+Blood on the Snow
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Jace, the Mind Sculptor; Memnite; Mox Sapphire
+Bot1.Hand.Snow-Covered Swamp.Play
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Snow-Covered Swamp#1.Activate
+Bot1.Battlefield.Snow-Covered Swamp#2.Activate
+Bot1.Battlefield.Snow-Covered Swamp#3.Activate
+Bot1.Hand.Blood on the Snow.Cast
+Bot1.Modes(Destroy all planeswalkers)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Liliana of the Veil; Snow-Covered Swamp; Snow-Covered Swamp; Snow-Covered Swamp
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Bot2.Battlefield = Memnite; Mox Sapphire
+Bot2.Graveyard = Jace, the Mind Sculptor; Black Lotus

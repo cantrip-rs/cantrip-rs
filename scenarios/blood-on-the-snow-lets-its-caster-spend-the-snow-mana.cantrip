@@ -1,0 +1,41 @@
+# X counts snow mana spent, so Blood on the Snow's payer chooses between {B} from a snow source and {B} from another (CR 107.4h, 601.2h).
+# Bot1 holds {B} from Snow-Covered Swamp, {B}{B}{B} from Black Lotus and {C}{C}{C} from Mana Vault, one more than {4}{B}{B}, and spends
+# the snow {B}: X is 1, so Savannah Lions (mana value 1), just destroyed, is returned.
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Mox Pearl
+Black Lotus
+Mox Ruby
+Mana Vault
+Savannah Lions
+Blood on the Snow
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Hand.Blood on the Snow.Cast(Spend: B Snow, B NonSnow)
+Bot1.Modes(Destroy all creatures)
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot2.Pass
+
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mana Vault; Mox Pearl; Mox Ruby; Savannah Lions; Snow-Covered Swamp
