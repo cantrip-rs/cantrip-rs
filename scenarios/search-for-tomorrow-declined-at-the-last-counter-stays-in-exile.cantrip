@@ -1,0 +1,30 @@
+# Search for Tomorrow: declined when its last time counter comes off on turn 7 (CR 702.62a), it is not cast and stays in exile; no
+# land is fetched and the library is not searched.
+
+[Bot1 Deck]
+Forest
+Search for Tomorrow
+Forest x10
+Plains
+Forest x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Search for Tomorrow.Suspend
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 2
+Bot1.Shuffles = 0
