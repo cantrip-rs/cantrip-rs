@@ -1,0 +1,48 @@
+# Careful Consideration {2}{U}{U} cast by Bot1 in its own main phase (turn 1) targeting Bot2: the main-phase text applies, so Bot2
+# draws four (7 + 4 = 11 in hand) then discards two: 9 in hand, 2 in graveyard, 21 in library.
+# Bot1 is not the target: its hand (Island, Mountain, Forest, Swamp) is unchanged. Mana: Black Lotus (Blue) and Mox Pearl.
+
+[Bot1 Deck]
+Careful Consideration
+Black Lotus
+Mox Pearl
+Island
+Mountain
+Forest
+Swamp
+Plains
+Plains
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Forest
+Swamp
+Plains
+Island
+Ornithopter
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Careful Consideration.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mountain; Forest)
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain; Swamp
+Bot2.Hand.Count = 9
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 21
