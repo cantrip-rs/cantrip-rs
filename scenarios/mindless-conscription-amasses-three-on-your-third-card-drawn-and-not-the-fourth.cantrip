@@ -1,0 +1,52 @@
+# Mindless Conscription {2}{B}: "whenever you draw your third card each turn, amass Zombies 3." On turn 3 Bot1 draws for the turn
+# and then three more with Ancestral Recall: cards two, three and four. One trigger, for the third: the Army has six counters. On
+# turn 4 Bot2 draws four and nothing triggers.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mindless Conscription
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindless Conscription.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 6
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Ancestral Recall
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 6

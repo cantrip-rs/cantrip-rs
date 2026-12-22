@@ -1,0 +1,27 @@
+# Mindless Conscription: "your third card each turn" needs three draws in one turn. Bot1 only draws its normal draw step each turn, so the
+# first and second cards do not trigger it: after turn 3 and turn 5 the Zombie Army is still the 3/3 from the enter trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mindless Conscription
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindless Conscription.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Zombie Army Token.Power = 3
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 3
