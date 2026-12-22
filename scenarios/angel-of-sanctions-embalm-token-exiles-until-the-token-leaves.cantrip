@@ -1,0 +1,98 @@
+# Angel of Sanctions: embalm {5}{W} (CR 702.128a) makes a token copy that is a white Zombie Angel, and the token has the same enters
+# trigger. Bot2's Murder destroys the Angel card on turn 4. On turn 5 Bot1 embalms it with six moxes; the token's trigger may not target
+# Bot2's Swamp (a land) or Bot1's own Mox Jet, and exiles the Ornithopter. On turn 6 a second Murder destroys the token, and the
+# Ornithopter returns (CR 610.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Angel of Sanctions
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Swamp
+Swamp
+Murder
+Murder
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Angel of Sanctions.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Angel of Sanctions)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Angel of Sanctions.Activate(Ability: Embalm)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Swamp#1)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Exile = Angel of Sanctions; Ornithopter
+? Bot1.Battlefield.Angel of Sanctions.Power = 3
+? Bot1.Battlefield.Angel of Sanctions.Toughness = 4
+? Bot1.Battlefield.Angel of Sanctions.Colors = White
+? Bot1.Battlefield.Angel of Sanctions.Subtypes = Angel; Zombie
+? Bot1.Battlefield.Angel of Sanctions.Keywords = Flying
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Angel of Sanctions)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Exile = Angel of Sanctions
+Bot1.Battlefield.Angel of Sanctions = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0

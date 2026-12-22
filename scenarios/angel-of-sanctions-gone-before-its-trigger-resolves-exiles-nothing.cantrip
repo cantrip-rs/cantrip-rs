@@ -1,0 +1,58 @@
+# Angel of Sanctions: if it leaves the battlefield before its enters trigger resolves, "until this creature leaves" has already ended and
+# the target is not exiled (CR 610.3b). On turn 3 the trigger targets Bot2's Ornithopter and Bot2 answers with Murder on the Angel. Bot1
+# accepts as the trigger resolves, and the Ornithopter stays where it is, not a new object.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Angel of Sanctions
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Mox Jet
+Mox Ruby
+Murder
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Angel of Sanctions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Angel of Sanctions)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Angel of Sanctions
+Bot2.Battlefield.Ornithopter.Power = 0
