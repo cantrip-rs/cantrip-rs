@@ -1,0 +1,39 @@
+# Servant of the Scale enters with one +1/+1 counter; Bot2's Flame Slash kills it. X is the +1/+1 counters it had (one), so Bot1's
+# Ornithopter, its only creature, gets one +1/+1 counter.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Servant of the Scale
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Servant of the Scale)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Servant of the Scale
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
