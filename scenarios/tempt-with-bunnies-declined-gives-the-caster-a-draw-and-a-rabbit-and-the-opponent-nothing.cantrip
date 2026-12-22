@@ -1,0 +1,27 @@
+# Tempt with Bunnies ({2}{W}): Bot1 draws a card and creates a 1/1 Rabbit. Bot2, the only opponent, declines the offer, so it draws
+# nothing and gets no Rabbit, and Bot1 gets no second card or Rabbit.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Tempt with Bunnies
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Tempt with Bunnies.Cast
+Bot2.Decline
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Plains; Rabbit Token
+Bot2.Battlefield =
+Bot1.Library.Count = 19
+Bot2.Library.Count = 10
