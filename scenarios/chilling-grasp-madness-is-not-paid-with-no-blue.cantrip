@@ -1,0 +1,39 @@
+# Chilling Grasp's madness cost is {3}{U} (CR 702.35a): discarded to Faithless Looting (paid with a Mox Ruby) with Mana
+# Crypt, Mox Pearl and Mox Jet's {C}{C}{W}{B} in the pool, as much mana as the cost but no blue, it can't be paid for:
+# the cast is cancelled and the card goes to its owner's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Chilling Grasp
+Mana Crypt
+Mox Pearl
+Mox Jet
+Forest x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Chilling Grasp; Forest)
+Bot1.Accept
+Bot1.Cancel
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Chilling Grasp; Faithless Looting; Forest
+Exile.Count = 0
