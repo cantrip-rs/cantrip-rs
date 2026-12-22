@@ -1,0 +1,51 @@
+# "Elemental" is a creature type word of Cyclone Sire's ability (CR 612.2): Artificial Evolution changes it to Goblin, and
+# the land its dies ability animates is a 0/0 Goblin creature with haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Cyclone Sire
+Artificial Evolution
+Island
+Ashnod's Altar
+Plains x14
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Cyclone Sire.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Cyclone Sire)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cyclone Sire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Island.Subtypes = Goblin; Island
+Bot1.Battlefield.Island.Power = 3
+Bot1.Battlefield.Island.Keywords = Haste

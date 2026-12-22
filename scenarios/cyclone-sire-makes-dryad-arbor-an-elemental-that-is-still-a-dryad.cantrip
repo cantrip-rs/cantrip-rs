@@ -1,0 +1,46 @@
+# Cyclone Sire's trigger targets Dryad Arbor, a land that is already a creature. "It's still a land" keeps all its other types
+# (CR 205.1b), so it is an Elemental as well as a Dryad, still a Forest and still green, and a 0/0 with three +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Cyclone Sire
+Ashnod's Altar
+Dryad Arbor
+Plains x14
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Cyclone Sire.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cyclone Sire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Elemental; Forest
+Bot1.Battlefield.Dryad Arbor.Colors = Green
+Bot1.Battlefield.Dryad Arbor.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Dryad Arbor.Power = 3
+Bot1.Battlefield.Dryad Arbor.Toughness = 3
+Bot1.Battlefield.Dryad Arbor.Keywords = Haste
