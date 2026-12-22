@@ -1,0 +1,37 @@
+# Sea-Dasher Octopus (2/2, mutate {1}{U}) is cast over Memnite on turn 3 with two Islands. "Whenever this creature deals combat
+# damage to a player, draw a card" (CR 510.3a): the merged creature, which has been under Bot1's control since turn 1, attacks
+# Bot2 with no blocker, deals 2 damage (Bot2 to 18), and Bot1 draws: the hand goes from 3 Islands to 4.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Sea-Dasher Octopus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot1.Attack(Sea-Dasher Octopus > Bot2)
+[T3 Bot1.Blockers]
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Count = 4

@@ -1,0 +1,41 @@
+# Sea-Dasher Octopus (2/2 flash, mutate {1}{U}) is cast over Memnite in Bot2's main phase on turn 4, with two Islands Bot1 left untapped:
+# flash (CR 702.8a) allows it. On turn 5 the merged creature attacks an empty Bot2 board: 2 damage, Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Sea-Dasher Octopus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.BeginCombat]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sea-Dasher Octopus > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Sea-Dasher Octopus.Power = 2

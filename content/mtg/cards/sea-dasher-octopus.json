@@ -1,0 +1,11 @@
+{
+  "name": "Sea-Dasher Octopus",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Octopus",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Mutate {1}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nFlash\nWhenever this creature deals combat damage to a player, draw a card.",
+  "keywords": [
+    "Flash"
+  ]
+}
