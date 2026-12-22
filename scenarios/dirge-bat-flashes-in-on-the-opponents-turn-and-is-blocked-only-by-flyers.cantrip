@@ -1,0 +1,48 @@
+# Dirge Bat (3/3 flash, flying) is hard-cast for {2}{B}{B} with four Swamps on turn 8, in Bot2's main phase: flash (CR 702.8a) allows it.
+# On turn 9 it attacks; Bot2's Memnite cannot block it (flying, CR 702.9b), so 3 damage goes through: Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Dirge Bat
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Dirge Bat.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+[T9 Bot1.BeginCombat]
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Dirge Bat > Bot2)
+[T9 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Dirge Bat)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
