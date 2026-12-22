@@ -1,0 +1,66 @@
+# Desecrate Reality: "up to one target": Bot1 chooses none though Bot2's Ornithopter could be. The spell has no targets, so it resolves,
+# exiles nothing, and with three colorless mana spent still returns "a" permanent card: Savannah Lions or Elvish Mystic, not both.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sol Ring
+Mana Vault
+Entomb
+Entomb
+Desecrate Reality
+Savannah Lions
+Elvish Mystic
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Elvish Mystic
+Forest x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Savannah Lions)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elvish Mystic)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Desecrate Reality.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Savannah Lions; Elvish Mystic)
+Bot1.Choose(Savannah Lions)
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Battlefield = Forest; Ornithopter; Elvish Mystic
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Graveyard = Desecrate Reality; Entomb; Elvish Mystic; Entomb; Black Lotus
