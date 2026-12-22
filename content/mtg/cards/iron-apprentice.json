@@ -1,0 +1,8 @@
+{
+  "name": "Iron Apprentice",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Construct",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with a +1/+1 counter on it.\nWhen this creature dies, if it had counters on it, put those counters on target creature you control."
+}
