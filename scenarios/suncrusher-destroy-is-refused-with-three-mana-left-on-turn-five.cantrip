@@ -1,0 +1,60 @@
+# Suncrusher, {9} with five colors spent: Black Lotus (blue), an Island (blue) and five Moxen (W U B R G) pay exactly nine, so Suncrusher
+# enters with five +1/+1 counters. On turn 5 four Moxen are tapped for mana that empties at the end of the main phase, so only three mana
+# is left: the {4} destroy ability is not offered.
+
+[Bot1 Deck]
+Suncrusher
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Suncrusher.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Suncrusher.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Suncrusher.Counters.PlusOnePlusOne = 5
+Bot2.Battlefield.Ornithopter.Toughness = 2
