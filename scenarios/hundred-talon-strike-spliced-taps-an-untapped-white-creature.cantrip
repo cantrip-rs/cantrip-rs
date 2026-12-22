@@ -1,0 +1,49 @@
+# Splice onto Arcane, Tap an untapped white creature you control: Bot1 casts Kodama's Might ({G}) on Bot2's Yoked Ox and
+# splices Hundred-Talon Strike, at Memnite. The Savannah Lions, cast this turn, may be tapped for the cost (CR 302.6
+# stops only {T} costs); the colorless Memnite and Bot2's white Ox stay untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Savannah Lions
+Memnite
+Kodama's Might
+Hundred-Talon Strike
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Yoked Ox)
+Bot1.Choose(Hundred-Talon Strike)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot2.Battlefield.Yoked Ox.Tapped = false
+Bot2.Battlefield.Yoked Ox.Toughness = 6
+Bot1.Hand = Hundred-Talon Strike; Island; Island
