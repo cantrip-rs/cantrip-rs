@@ -1,0 +1,112 @@
+# Soul of Innistrad: "{3}{B}{B}: Return up to three target creature cards from your graveyard to your hand." Breaking //
+# Entering fills each player's graveyard. Shock and Bot2's Serra Angel are refused, as are Grizzly Bears twice (CR 115.3) and
+# four creature cards; three of the four creature cards come back. On turn 7 it is activated with no target. On turn 3 the 6/6
+# attacks and is blocked by Caelorna, Coral Tyrant (0/8): six damage would not be lethal without deathtouch (CR 702.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus x2
+Soul of Innistrad
+Swamp
+Grizzly Bears
+Hill Giant
+Ornithopter
+Memnite
+Shock
+Duress
+Sol Ring
+Glorious Anthem
+Sol Ring
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus
+Caelorna, Coral Tyrant
+Mountain x3
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soul of Innistrad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soul of Innistrad > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Caelorna, Coral Tyrant > Soul of Innistrad)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Caelorna, Coral Tyrant = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Soul of Innistrad.Activate
+! Bot1.Target(Bot1.Graveyard.Shock)
+! Bot1.Target(Bot2.Graveyard.Serra Angel)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Ornithopter; Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Soul of Innistrad.Activate
+Bot1.Target()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Hill Giant; Ornithopter; Plains; Plains
+Bot1.Graveyard.Memnite.Colors.Count = 0
