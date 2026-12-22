@@ -1,6 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::attached_object;
 use cantrip_mechanics::reconfigure;
+use cantrip_mechanics::statics::plus_one_for_each_plus_one_counter_on_this;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
@@ -15,13 +16,6 @@ fn exile_from_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
-/// "Equipped creature gets +1/+1 for each +1/+1 counter on this Equipment."
-fn per_counter(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let n = q.state().obj(source).counters(CounterKind::PlusOne).max(0);
-    chars.power = chars.power.map(|v| v + n);
-    chars.toughness = chars.toughness.map(|v| v + n);
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(cost("{W}"), exile_from_graveyard, "{W}: Exile target card from a graveyard. If it was a permanent card, put a +1/+1 counter on this permanent.")
@@ -30,7 +24,7 @@ pub static CARD: CardDef = CardDef {
         reconfigure::unattach(mana("{2}"), "Reconfigure {2} ({2}: Unattach this permanent. Reconfigure only if it is attached to a creature and only as a sorcery.)"),
     ],
     statics: &[
-        static_ability(Layer::PtModify, attached_object, per_counter, "Equipped creature gets +1/+1 for each +1/+1 counter on this Equipment."),
+        static_ability(Layer::PtModify, attached_object, plus_one_for_each_plus_one_counter_on_this, "Equipped creature gets +1/+1 for each +1/+1 counter on this Equipment."),
         reconfigure::NOT_A_CREATURE_WHILE_ATTACHED,
     ],
     reconfigure: true,
