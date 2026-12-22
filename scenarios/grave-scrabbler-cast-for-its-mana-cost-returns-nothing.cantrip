@@ -1,0 +1,37 @@
+# Grave Scrabbler's trigger asks whether its madness cost was paid (CR 603.4): cast from hand for {3}{B} with a creature card in a
+# graveyard, it does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Lightning Bolt
+Grave Scrabbler
+Forest x16
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Memnite.Colors = 
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grave Scrabbler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grave Scrabbler.Power = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Memnite.Colors = 

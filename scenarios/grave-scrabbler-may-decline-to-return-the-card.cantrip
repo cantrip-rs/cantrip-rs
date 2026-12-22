@@ -1,0 +1,36 @@
+# Grave Scrabbler's "you may" (CR 603.5): cast for its madness cost, its trigger targets Bot1's own Memnite in the graveyard, and
+# Bot1 declines as it resolves, so the card stays there.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Memnite
+Faithless Looting
+Grave Scrabbler
+Forest x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Grave Scrabbler; Memnite)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Grave Scrabbler.Power = 2
+Bot1.Graveyard = Faithless Looting; Memnite

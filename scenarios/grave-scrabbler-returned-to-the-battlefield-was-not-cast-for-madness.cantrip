@@ -1,0 +1,52 @@
+# Grave Scrabbler cast for its madness cost, killed, and put back with Reanimate is a new object that was never cast (CR 400.7,
+# 603.4): it enters with a creature card in Bot1's graveyard and does not trigger again.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Memnite
+Faithless Looting
+Grave Scrabbler
+Swamp
+Swamp
+Terminate
+Reanimate
+Forest x15
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Grave Scrabbler; Memnite)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Terminate.Cast(Bot1.Battlefield.Grave Scrabbler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Grave Scrabbler.Colors = Black
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Grave Scrabbler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grave Scrabbler.Power = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Memnite.Colors = 
