@@ -1,0 +1,47 @@
+# Arc Blade ({3}{R}{R}) from hand: "deals 2 damage to any target" (CR 120.3), then "Exile Arc Blade with three time counters on
+# it." Bot1 casts it at turn nine at Bot2 (20 to 18) and it exiles itself with three counters; the first comes off at turn
+# eleven's upkeep, leaving two (CR 702.62a).
+
+[Bot1 Deck]
+Arc Blade
+Mountain x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Arc Blade.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Arc Blade.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+? Bot1.Exile.Arc Blade.Counters.Time = 2
+
+[Expect]
+Bot2.Life = 18
+Exile.Count = 1
+Bot1.Exile.Arc Blade.Counters.Time = 2
