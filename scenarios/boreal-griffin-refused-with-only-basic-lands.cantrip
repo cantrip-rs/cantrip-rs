@@ -1,0 +1,48 @@
+# {S} needs a snow mana: with two Plains and three Moxes pooled (five mana, WW included), Boreal Griffin's first-strike activation is
+# refused and the Griffin keeps only its flying (CR 107.4h). The deck has no snow source, so the refusal is about the cost's
+# {S} alone and is not a colour shortage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Boreal Griffin
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boreal Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Boreal Griffin.Activate(Cost: short)
+? Bot1.Battlefield.Boreal Griffin.Keywords = Flying
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Boreal Griffin.Keywords = Flying
+Bot1.Battlefield.Boreal Griffin.Power = 3
