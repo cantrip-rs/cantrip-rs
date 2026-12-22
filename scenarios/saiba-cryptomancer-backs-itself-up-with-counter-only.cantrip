@@ -1,0 +1,41 @@
+# Backup 1 (CR 702.165a) targeting itself: Saiba Cryptomancer gets the counter (0/1 -> 1/2) and nothing else is granted: its
+# hexproof is granted only to another creature, so Saiba's own status is unchanged. Mother of Runes (1/1) is unblocked and hits for one.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mother of Runes
+Saiba Cryptomancer
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saiba Cryptomancer.Cast
+Bot1.Target(Saiba Cryptomancer)
+Bot1.Attack(Mother of Runes > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Saiba Cryptomancer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Saiba Cryptomancer.Power = 1
+Bot1.Battlefield.Saiba Cryptomancer.Toughness = 2

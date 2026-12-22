@@ -1,0 +1,39 @@
+# Flash (printed above backup, CR 702.8a) and hexproof (printed below it, CR 702.11a) on Saiba itself. On Bot2's end step (CR 117.1a)
+# Bot1 casts Saiba with Mox Pearl and Mox Sapphire, and its backup counter goes on itself. On turn four Bot2's Lightning Bolt
+# cannot target Saiba (CR 702.11b), so the cast is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Saiba Cryptomancer
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T2 Bot2.End]
+Bot1.Hand.Saiba Cryptomancer.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Turn = 2
+? Step = End
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Saiba Cryptomancer.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Saiba Cryptomancer)
+
+[Expect]
+Bot1.Battlefield.Saiba Cryptomancer.Counters.PlusOnePlusOne = 1

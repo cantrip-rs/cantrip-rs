@@ -1,0 +1,12 @@
+{
+  "name": "Saiba Cryptomancer",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Moonfolk Ninja",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flash\nBackup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nHexproof",
+  "keywords": [
+    "Flash",
+    "Hexproof"
+  ]
+}
