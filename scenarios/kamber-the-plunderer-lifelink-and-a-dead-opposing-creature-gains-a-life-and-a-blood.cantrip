@@ -1,0 +1,55 @@
+# Kamber, the Plunderer: lifelink (CR 702.15b): Kamber deals 3 to Bot2's Grizzly Bears, so Bot1 gains 3. "Whenever a
+# creature an opponent controls dies" (CR 603.2): the Bears die, so Bot1 gains 1 more and creates a Blood token (CR
+# 111.10g). Kamber survives the 2 the Bears deal (4 toughness). Bot1 goes 20 -> 24; Bot2 stays at 20 because the Bears
+# blocked.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Kamber, the Plunderer
+Island x15
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kamber, the Plunderer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Kamber, the Plunderer > Bot2)
+Bot2.Block(Grizzly Bears > Kamber, the Plunderer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Blood Token.Token = true
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Kamber, the Plunderer.Power = 3
