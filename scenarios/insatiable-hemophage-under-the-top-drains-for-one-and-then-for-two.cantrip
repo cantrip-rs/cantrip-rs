@@ -1,0 +1,50 @@
+# Insatiable Hemophage goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Insatiable Hemophage's abilities each time (CR 702.140e), and "whenever this
+# creature mutates" triggers for each of the two (CR 702.140d). X is the number of times the creature has mutated: 1, and then
+# 2, the mutation under the top counted. Bot2 goes from 20 to 19 to 17, Bot1 from 20 to 21 to 23.
+
+[Bot1 Deck]
+Ornithopter
+Insatiable Hemophage
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Insatiable Hemophage.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Deathtouch; Flash; Flying; Mutate

@@ -1,0 +1,58 @@
+# Insatiable Hemophage (3/3, mutate {2}{B}) is cast over Memnite on turn 7 with three Swamps. "each opponent loses X life and
+# you gain X life, where X is the number of times this creature has mutated" (CR 119.3, 119.4): X is 1; each opponent drops from
+# 20 to 19, and Bot1 gains 1 once (not once per opponent) to 21.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Insatiable Hemophage
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Insatiable Hemophage.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+
+Bot1.Life = 21
+Bot2.Life = 19
+Bot3.Life = 19
