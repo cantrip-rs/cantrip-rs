@@ -1,0 +1,57 @@
+# Bot2 becomes the monarch in response to the upkeep ability. Bot1 may still cast Grizzly Bears from exile, on that turn
+# or a later one, but has to pay {1}{G}: with no mana it can't, and on turn 5, with
+# Court of Locthwain destroyed, two black mana pay for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Court of Locthwain
+Swamp x4
+Swamp x30
+
+[Bot2 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Nature's Claim
+Forest x4
+Grizzly Bears
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Court of Locthwain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+[T3 Bot1.Main1]
+? Exile = Grizzly Bears
+! Bot1.Exile.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Nature's Claim.Cast(Bot1.Battlefield.Court of Locthwain)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Court of Locthwain = (absent)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Exile.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main2]
