@@ -1,0 +1,8 @@
+{
+  "name": "Council Guardian",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Giant Soldier",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Will of the council — When this creature enters, starting with you, each player votes for blue, black, red, or green. This creature gains protection from each color with the most votes or tied for most votes."
+}

@@ -1,0 +1,53 @@
+# Council Guardian ({5}{W}) 5/5: "starting with you, each player votes for blue, black, red, or green. This creature gains protection from
+# each color with the most votes or tied for most votes." Bot1 votes blue, which Bot2 is told before it votes red: a tie, so
+# the Guardian gains protection from both. Bot2's Lightning Bolt (red) and Unsummon (blue) can't target it, though Bot2 has {U} and {R}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Council Guardian
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mountain
+Lightning Bolt
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Council Guardian.Cast
+Bot1.Modes(blue)
+? Bot1.Chose = blue
+Bot2.Modes(red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Council Guardian)
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Council Guardian)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Council Guardian.ProtectionFrom = Blue; Red
+Bot1.Life = 17
