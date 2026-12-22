@@ -1,0 +1,30 @@
+# Slaying Fire: two red mana (a Mountain and a Mox Ruby) and a black one are two of red, one fewer than adamant asks: 3 damage, to a player.
+# It can't be cast at a land, which is not "any target" (CR 115.4).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Slaying Fire
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Slaying Fire.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Slaying Fire.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Graveyard = Slaying Fire
