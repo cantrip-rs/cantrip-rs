@@ -1,0 +1,59 @@
+# Lonesome Unicorn // Rider in Need. Turn 1: Bot1 casts Rider in Need ({2}{W}, a sorcery) with Mox Pearl, Plains and Mox Jet: a 2/2
+# white Knight token with vigilance is made, and the Unicorn is exiled (CR 716.3d). Turn 3: the Unicorn is cast from exile for
+# {4}{W} with five sources (every one tapped, the pool empty after); it is a 3/3 with vigilance and there is still exactly one Knight.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Lonesome Unicorn
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lonesome Unicorn.Cast(Ability: Rider in Need)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lonesome Unicorn
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Knight Token.Toughness = 2
+? Bot1.Battlefield.Knight Token.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Exile.Lonesome Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+? Bot1.Battlefield.Lonesome Unicorn.Power = 3
+? Bot1.Battlefield.Lonesome Unicorn.Keywords = Vigilance
+? Bot1.Battlefield.Knight Token#2 = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lonesome Unicorn.Toughness = 3
+Bot1.Battlefield.Knight Token.Power = 2
+Exile.Count = 0

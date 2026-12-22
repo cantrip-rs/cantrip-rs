@@ -1,0 +1,17 @@
+{
+  "name": "Lonesome Unicorn",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Unicorn",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance",
+  "keywords": [
+    "Vigilance"
+  ],
+  "adventure": {
+    "name": "Rider in Need",
+    "manaCost": "{2}{W}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Create a 2/2 white Knight creature token with vigilance. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
