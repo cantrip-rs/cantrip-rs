@@ -1,0 +1,8 @@
+{
+  "name": "Rootwater Diver",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice this creature: Return target artifact card from your graveyard to your hand."
+}
