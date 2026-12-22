@@ -1,0 +1,6 @@
+{
+  "name": "Retaliation",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have \"Whenever this creature becomes blocked by a creature, this creature gets +1/+1 until end of turn.\""
+}
