@@ -1,0 +1,32 @@
+# Selvala's Enforcer: each player reveals an Island, so it gets no counter and stays 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Selvala's Enforcer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selvala's Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Mox Jet; Selvala's Enforcer
+Bot1.Battlefield.Selvala's Enforcer.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Selvala's Enforcer.Power = 2
+Bot1.Battlefield.Selvala's Enforcer.Toughness = 2
