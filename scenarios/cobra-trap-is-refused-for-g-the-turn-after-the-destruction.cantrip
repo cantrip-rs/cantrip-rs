@@ -1,0 +1,40 @@
+# Cobra Trap: "destroyed this turn". Bot2's Shatter destroyed Bot1's Mox Pearl on turn 2; on Bot1's turn 3 the {G} way is
+# refused with {G}{G}{G} floating (CR 118.9). The full {4}{G}{G} creates the four Snakes.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Cobra Trap
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+! Bot1.Hand.Cobra Trap.Cast(Ability: Pay {G})
+? Bot1.Mana = {G}{G}{G}
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cobra Trap.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Snake Token#4.Power = 1
