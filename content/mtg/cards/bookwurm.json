@@ -1,0 +1,11 @@
+{
+  "name": "Bookwurm",
+  "manaCost": "{7}{G}",
+  "type": "Creature — Wurm",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nWhen this creature enters, you gain 3 life and draw a card.\n{2}{G}: Put this card from your graveyard into your library third from the top.",
+  "keywords": [
+    "Trample"
+  ]
+}
