@@ -1,0 +1,79 @@
+# Its own cascade finds Ornithopter, which Bot1 doesn't cast. "Sliver spells you cast have cascade": Metallic Sliver (mana
+# value 1) passes the second Metallic Sliver, not less, and casts Memnite, no Sliver and so without cascade. Firdoch Core, a
+# Sliver spell but no creature, passes Sliver Construct (3) and casts Sol Ring. Bot1's Memnite from hand and Bot2's Metallic
+# Sliver have no cascade.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+The First Sliver
+Metallic Sliver
+Firdoch Core
+Memnite
+Ornithopter
+Metallic Sliver
+Memnite
+Sliver Construct
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.The First Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack = Memnite; Metallic Sliver
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Metallic Sliver.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Firdoch Core; Memnite; Memnite; Metallic Sliver; Omniscience; Sol Ring; The First Sliver
+Bot2.Battlefield.Metallic Sliver.Power = 1

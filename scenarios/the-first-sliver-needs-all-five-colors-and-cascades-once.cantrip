@@ -1,0 +1,84 @@
+# The First Sliver costs {W}{U}{B}{R}{G}: on turns 1 to 7 it is refused with enough mana but, in turn, no green, no white, no
+# blue, no black, no red (a Mox tapped in the first main phase is out for the second). On turn 9 five Moxen pay it exactly. It
+# is not on the battlefield while it is cast, so its own cascade (CR 702.85) is the only one: it passes an Island, casts
+# Metallic Sliver, and that Sliver spell does not cascade: Memnite stays in the library.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Sol Ring
+The First Sliver
+Mox Emerald
+Island x5
+Metallic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+! Bot1.Hand.The First Sliver.Cast(Mana: short)
+[T3 Bot1.Main1]
+! Bot1.Hand.The First Sliver.Cast(Mana: short)
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.The First Sliver.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main2]
+! Bot1.Hand.The First Sliver.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+[T7 Bot1.Main2]
+! Bot1.Hand.The First Sliver.Cast(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+[T9 Bot1.Main2]
+! Bot1.Hand.The First Sliver.Cast(Mana: short)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The First Sliver.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield = Metallic Sliver; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sol Ring; The First Sliver
+Bot1.Battlefield.The First Sliver.Power = 7
+Bot1.Battlefield.The First Sliver.Toughness = 7
