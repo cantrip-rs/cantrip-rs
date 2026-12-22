@@ -1,0 +1,59 @@
+# Eidolon of Countless Battles bestowed for {2}{W}{W} (CR 702.103) on Bot1's Memnite. It is an Aura and not a creature, so Bot1
+# has two creatures and one Aura: the Memnite is 1/1 with +3/+3, 4/4. On turn 3 a Lightning Bolt and a Shock kill the Memnite,
+# and the Eidolon, an enchantment creature again (CR 702.103f), counts itself and the Ornithopter: 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Eidolon of Countless Battles
+Memnite
+Ornithopter
+Lightning Bolt
+Shock
+Mountain x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eidolon of Countless Battles.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Eidolon of Countless Battles.Types = Enchantment
+? Bot1.Battlefield.Eidolon of Countless Battles.Power = (absent)
+? Bot1.Battlefield.Eidolon of Countless Battles.AttachedTo = Memnite
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eidolon of Countless Battles.Types = Enchantment; Creature
+Bot1.Battlefield.Eidolon of Countless Battles.Power = 2
+Bot1.Battlefield.Eidolon of Countless Battles.Toughness = 2
+Bot1.Battlefield.Eidolon of Countless Battles.AttachedTo = (absent)
