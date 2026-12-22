@@ -1,0 +1,30 @@
+# Nightmare Void's "Dredge 2" (CR 702.52b): with one card in Bot1's library at turn 3 there are fewer than two to mill, so
+# the dredge is not offered (the refused Accept below). The draw happens as usual and Nightmare Void stays in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Nightmare Void
+Plains x4
+Forest
+Island
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Nightmare Void; Plains)
+? Bot1.Library.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Forest; Island; Swamp
+Bot1.Graveyard = Faithless Looting; Plains; Nightmare Void
+Bot1.Library.Count = 0
