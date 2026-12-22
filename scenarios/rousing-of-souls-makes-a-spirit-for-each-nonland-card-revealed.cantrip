@@ -1,0 +1,36 @@
+# Rousing of Souls ({2}{W}): "Each player reveals the top card of their library. For each nonland card revealed this way, you create a 1/1
+# white Spirit creature token with flying. Then each player draws a card." Bot1 reveals Savannah Lions and Bot2 an Island: Bot1 creates one
+# Spirit, and each player draws the card they revealed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Rousing of Souls
+Savannah Lions x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rousing of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Spirit Token
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Graveyard.Count = 1
+Bot1.Hand = Savannah Lions; Savannah Lions; Savannah Lions; Savannah Lions
+Bot2.Library.Count = 12
+Bot2.Battlefield =

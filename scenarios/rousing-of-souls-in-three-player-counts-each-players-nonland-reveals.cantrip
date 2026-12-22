@@ -1,0 +1,36 @@
+# Rousing of Souls with three players: Bot1 and Bot2 reveal Savannah Lions and Bot3 an Island, so Bot1 creates two Spirits, and each of
+# the three draws a card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Rousing of Souls
+Savannah Lions x20
+
+[Bot2 Deck]
+Savannah Lions x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rousing of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Spirit Token; Spirit Token
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Graveyard.Count = 1
+Bot1.Hand = Savannah Lions; Savannah Lions; Savannah Lions; Savannah Lions; Savannah Lions
+Bot3.Library.Count = 12
