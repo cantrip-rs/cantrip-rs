@@ -1,0 +1,56 @@
+# Ukkima can't be blocked: Bot2's Memnite may block Bot1's Memnite but not Ukkima. "When Ukkima leaves the battlefield, it
+# deals X damage to target player and you gain X life, where X is its power": after combat Giant Growth makes it 5/5 and
+# Unsummon returns it to Bot1's hand; X is the power it last had (CR 608.2h): Bot2 takes 5, Bot1 gains 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Ukkima, Stalking Shadow
+Memnite
+Giant Growth
+Unsummon
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ukkima, Stalking Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ukkima, Stalking Shadow > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Ukkima, Stalking Shadow)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Hand.Giant Growth.Cast(Ukkima, Stalking Shadow)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Unsummon.Cast(Ukkima, Stalking Shadow)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 25
+Bot1.Hand.Ukkima, Stalking Shadow.Power = 2

@@ -1,0 +1,11 @@
+{
+  "name": "Ukkima, Stalking Shadow",
+  "manaCost": "{1}{U}{B}",
+  "type": "Legendary Creature — Whale Wolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Partner with Cazur, Ruthless Stalker (When this creature enters, target player may put Cazur into their hand from their library, then shuffle.)\nUkkima can't be blocked.\nWhen Ukkima leaves the battlefield, it deals X damage to target player and you gain X life, where X is its power.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
