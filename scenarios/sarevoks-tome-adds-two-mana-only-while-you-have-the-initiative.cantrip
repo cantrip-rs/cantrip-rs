@@ -1,0 +1,40 @@
+# Bot1 takes the initiative as Sarevok's Tome enters and ventures into the Undercity. The Tome adds {C}{C}. Bot2's
+# Memnite takes the initiative on turn 4, and then the Tome adds {C}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sarevok's Tome
+Swamp x4
+Island x30
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sarevok's Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+? Initiative = Bot1
+? Bot1.Dungeon = Undercity: Secret Entrance
+Bot1.Battlefield.Sarevok's Tome.Activate
+? Bot1.Mana = {C}{C}
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T5 Bot1.Main1]
+? Initiative = Bot2
+Bot1.Battlefield.Sarevok's Tome.Activate
+? Bot1.Mana = {C}
