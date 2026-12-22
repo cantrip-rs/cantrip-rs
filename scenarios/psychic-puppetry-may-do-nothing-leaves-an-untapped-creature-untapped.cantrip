@@ -1,0 +1,33 @@
+# Psychic Puppetry cast alone: "You may" (CR 608.2d) means Bot1 may decline. Bot1 chooses Do nothing, so Bot2's untapped
+# Ornithopter stays untapped, and Bot2 takes no damage. Paid exactly with Mox Sapphire and Mox Ruby.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Psychic Puppetry
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Psychic Puppetry.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard = Psychic Puppetry
