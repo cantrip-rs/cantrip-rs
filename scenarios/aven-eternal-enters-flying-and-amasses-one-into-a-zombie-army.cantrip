@@ -1,0 +1,36 @@
+# Aven Eternal: "Flying. When this creature enters, amass Zombies 1." Bot1 casts it on turn 1 with three Moxes (blue, red, black
+# for {2}{U}); the enters trigger amasses one into a new 0/0 black Zombie Army with one counter (a 1/1 that is a Zombie). The Aven
+# itself is a 2/2 with flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Aven Eternal
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aven Eternal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Aven Eternal; Mox Jet; Mox Ruby; Mox Sapphire; Zombie Army Token
+Bot1.Battlefield.Aven Eternal.Power = 2
+Bot1.Battlefield.Aven Eternal.Toughness = 2
+Bot1.Battlefield.Aven Eternal.Keywords = Flying
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Toughness = 1
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1
