@@ -4,16 +4,12 @@ use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::{lands, tokens};
 use cantrip_oracle as oracle;
 
-/// "When this creature enters, create a 3/3 green Dinosaur creature token with trample." (CR 603.6a, 701.7, 111.1.)
-fn create_a_dinosaur(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::GREEN_DINOSAUR_TRAMPLE, 1)?;
-    Ok(())
-}
-
+/// "When this creature enters, create a 3/3 green Dinosaur creature token with trample." (CR 603.6a, 701.7, 111.1.) The token
+/// maker is shared with Raptor Hatchling: `tokens::create_a_green_dinosaur_trample`.
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         THIS_ENTERS,
-        create_a_dinosaur,
+        tokens::create_a_green_dinosaur_trample,
         "When this creature enters, create a 3/3 green Dinosaur creature token with trample.",
     )],
     statics: &[static_ability(
