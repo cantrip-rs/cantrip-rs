@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Ironfoot",
+  "manaCost": "{3}",
+  "type": "Snow Artifact Creature — Phyrexian Construct",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "This creature doesn't untap during your untap step.\n{1}{S}: Untap this creature. ({S} can be paid with one mana from a snow source.)"
+}

@@ -1,0 +1,38 @@
+# "{1}{S}: Untap this creature" (CR 107.4h): the {S} symbol needs one mana from a snow source, so with only Mox Pearls and a
+# Plains (four mana, none from a snow source) Bot1 cannot activate it (the refusal), and the Ironfoot it attacked with on turn 3
+# stays tapped.
+
+[Bot1 Deck]
+Mox Pearl x3
+Phyrexian Ironfoot
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Phyrexian Ironfoot.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Phyrexian Ironfoot > Bot2)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Phyrexian Ironfoot.Activate(Cost: short)
+? Bot1.Battlefield.Phyrexian Ironfoot.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Phyrexian Ironfoot.Tapped = true
+Bot2.Life = 17
