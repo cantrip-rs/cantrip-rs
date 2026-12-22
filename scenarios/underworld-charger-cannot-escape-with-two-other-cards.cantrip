@@ -1,0 +1,44 @@
+# Underworld Charger's escape exiles three *other* cards (CR 702.138a). Turn 1 pays one Faithless Looting, which discards
+# the Charger and an Island: two others. On turn 5 the escape is refused though Swamp, two Mountains and Sol Ring pay
+# {4}{B}. Nothing is exiled.
+
+[Bot1 Deck]
+Underworld Charger
+Faithless Looting
+Faithless Looting
+Mountain
+Mountain
+Sol Ring
+Swamp
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Underworld Charger; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Graveyard.Underworld Charger.Cast(Ability: Escape; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Exile.Count = 0
+Bot2.Life = 20

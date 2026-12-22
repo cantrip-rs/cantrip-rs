@@ -1,0 +1,56 @@
+# Underworld Charger escapes for {4}{B} and exiles three *other* cards (CR 702.138a), then "escapes with two +1/+1 counters"
+# (CR 702.138c). Two Faithless Lootings and the three Islands they discard are the five other cards in the graveyard. On turn
+# 7 two Islands, Sol Ring and a Swamp, the only black mana, pay for it; three others are exiled, and the Charger returns as a
+# 5/5 with two counters.
+
+[Bot1 Deck]
+Underworld Charger
+Faithless Looting
+Faithless Looting
+Mountain
+Island
+Sol Ring
+Swamp
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Underworld Charger; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Underworld Charger.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting#1; Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Underworld Charger.Power = 5
+Bot1.Battlefield.Underworld Charger.Toughness = 5
+Bot1.Battlefield.Underworld Charger.Counters.PlusOnePlusOne = 2
+Bot1.Graveyard.Count = 2
+Exile.Count = 3
+Bot2.Life = 20

@@ -1,0 +1,34 @@
+# Underworld Charger cast from hand for {2}{B} is a 3/3 with no counters (CR 702.138c applies only to an escape). Swamp pays
+# the black on turn 3 with Sol Ring's two colorless mana.
+
+[Bot1 Deck]
+Underworld Charger
+Swamp
+Mountain
+Mountain
+Island
+Island
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Underworld Charger.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Underworld Charger.Power = 3
+Bot1.Battlefield.Underworld Charger.Toughness = 3
+Bot1.Battlefield.Underworld Charger.Counters.PlusOnePlusOne = (absent)
