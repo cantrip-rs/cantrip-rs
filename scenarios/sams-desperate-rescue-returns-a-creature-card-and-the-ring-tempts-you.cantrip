@@ -1,0 +1,42 @@
+# Sam's Desperate Rescue ({B}, CR 400.3, 701.54): Bot2's Lightning Bolt kills Bot1's Memnite; Sam's returns the Memnite card from Bot1's
+# graveyard to Bot1's hand, then the Ring tempts Bot1. Bot1 has no creature on the battlefield, so nothing is asked.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Sam's Desperate Rescue
+Island x4
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sam's Desperate Rescue.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Memnite.Power = 1
