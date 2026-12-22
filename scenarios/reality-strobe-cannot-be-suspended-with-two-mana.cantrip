@@ -1,0 +1,29 @@
+# Reality Strobe cannot be suspended for less than {2}{U}: with two Islands Bot1 has two mana, so the Suspend action is refused and
+# the card stays in hand with no counters (CR 601.2f, 702.62a).
+
+[Bot1 Deck]
+Reality Strobe
+Island x19
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Reality Strobe.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 2
