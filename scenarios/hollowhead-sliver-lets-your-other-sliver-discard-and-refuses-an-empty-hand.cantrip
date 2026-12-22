@@ -1,0 +1,65 @@
+# Hollowhead Sliver: "Sliver creatures you control have "{T}, Discard a card: Draw a card."" On turn 3 Bot1's Memnite, not a Sliver, has no such
+# ability, while Metallic Sliver taps and discards the only card in Bot1's hand, a Swamp. With that ability still on the stack the hand is
+# empty, so Hollowhead, untapped and not summoning sick, can't pay "Discard a card" (CR 118.3, 602.2b: the refusal). Once Metallic's ability has
+# drawn a card it can.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hollowhead Sliver
+Metallic Sliver
+Memnite
+Island
+Swamp
+Mountain
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Hollowhead Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Hand = Swamp
+! Bot1.Battlefield.Memnite.Activate
+Bot1.Battlefield.Metallic Sliver.Activate
+Bot1.Choose(Swamp)
+? Bot1.Hand.Count = 0
+? Stack.Count = 1
+! Bot1.Battlefield.Hollowhead Sliver.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mountain
+Bot1.Battlefield.Hollowhead Sliver.Activate
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Forest
+Bot1.Graveyard = Mountain; Swamp; Show and Tell; Black Lotus
+Bot1.Battlefield.Metallic Sliver.Tapped = true
+Bot1.Battlefield.Hollowhead Sliver.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
