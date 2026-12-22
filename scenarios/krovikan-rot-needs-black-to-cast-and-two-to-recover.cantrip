@@ -1,0 +1,52 @@
+# Blue, red and white mana don't cast Krovikan Rot {2}{B}, and with a single black among four its recover {1}{B}{B} can't be
+# paid. Krovikan Rot is exiled.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Krovikan Rot
+Black Lotus
+Mox Jet
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Krovikan Rot.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Krovikan Rot.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+
+[Expect]
+Exile = Krovikan Rot
+Bot1.Graveyard = Ornithopter; Memnite; Black Lotus
