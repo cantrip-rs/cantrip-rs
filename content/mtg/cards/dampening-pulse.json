@@ -1,0 +1,6 @@
+{
+  "name": "Dampening Pulse",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "Creatures your opponents control get -1/-0."
+}
