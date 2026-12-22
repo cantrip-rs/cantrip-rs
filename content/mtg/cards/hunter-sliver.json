@@ -1,0 +1,8 @@
+{
+  "name": "Hunter Sliver",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Sliver creatures have provoke. (Whenever a Sliver attacks, its controller may have target creature defending player controls untap and block it if able.)"
+}

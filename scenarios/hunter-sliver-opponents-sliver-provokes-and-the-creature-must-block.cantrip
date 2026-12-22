@@ -1,0 +1,86 @@
+# Provoke granted by Bot1's Hunter Sliver (all Sliver creatures have provoke, CR 613.1f, 702.39a): Bot2's Horned Sliver,
+# not Hunter's controller's, attacks on turn 4. Bot2 may target only a creature Bot1 controls: its own Grizzly Bears and
+# its own Horned Sliver are refused. Bot2 targets Bot1's Grizzly Bears and accepts, so the Bears must block the Horned (2/2
+# each, both die). Bot1's Bears was untapped; the block is forced, so declining to block is refused.
+
+[Bot1 Deck]
+Hunter Sliver
+Grizzly Bears
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mountain x20
+[Bot2 Deck]
+Horned Sliver
+Grizzly Bears
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hunter Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Horned Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Horned Sliver > Bot1)
+! Bot2.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot2.Target(Bot2.Battlefield.Horned Sliver)
+Bot2.Target(Bot1.Battlefield.Grizzly Bears)
+Bot2.Accept
+! Bot1.Block(Count: 0)
+Bot1.Block(Grizzly Bears > Horned Sliver)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Horned Sliver
+Bot1.Graveyard = Grizzly Bears

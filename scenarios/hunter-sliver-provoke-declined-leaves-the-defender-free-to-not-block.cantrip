@@ -1,0 +1,83 @@
+# Provoke (CR 702.39a) granted by Hunter Sliver: the "you may" is a choice. Bot2's Horned Sliver attacks on turn 4 with
+# provoke on Bot1's Grizzly Bears, and Bot2 declines. The Bears is not forced to block, so Bot1 declines to block too, and
+# the Horned's trample (granted by Horned Sliver to itself, the Horned being a Sliver creature) puts 2 damage on Bot1: life
+# 20 to 18.
+
+[Bot1 Deck]
+Hunter Sliver
+Grizzly Bears
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mountain x20
+[Bot2 Deck]
+Horned Sliver
+Grizzly Bears
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hunter Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Horned Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Horned Sliver > Bot1)
+Bot2.Target(Bot1.Battlefield.Grizzly Bears)
+Bot2.Decline
+Bot1.Block(Count: 0)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Grizzly Bears.Damage = 0
