@@ -1,0 +1,54 @@
+# "Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature." Turn 3: Cazur is
+# blocked by Ornithopter and gets none; Memnite gets one; Fencing Ace (double strike) hits for 1, gets one, hits for 2 and
+# gets another (CR 510.4): Bot2 is at 16. Turn 4: Bot2's Memnite hits Bot1 and gets none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cazur, Ruthless Stalker
+Memnite
+Mox Pearl
+Mox Ruby
+Fencing Ace
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cazur, Ruthless Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Fencing Ace.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Cazur, Ruthless Stalker > Bot2; Memnite > Bot2; Fencing Ace > Bot2)
+Bot2.Block(Ornithopter > Cazur, Ruthless Stalker)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Fencing Ace.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Cazur, Ruthless Stalker.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
