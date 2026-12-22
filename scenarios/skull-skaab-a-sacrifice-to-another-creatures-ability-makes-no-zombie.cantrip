@@ -1,0 +1,46 @@
+# Only a sacrifice made as an exploit ability resolves exploits (CR 702.110b). Fleshbag Marauder, a creature Bot1 controls, has
+# each player sacrifice a creature as its own enters ability resolves. Bot1 sacrifices Memnite, a nontoken creature, and no
+# Zombie is made.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Black Lotus
+Memnite
+Skull Skaab
+Fleshbag Marauder
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skull Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fleshbag Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+? Stack.Count = 0
+[T1 Bot1.BeginCombat]
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield = Fleshbag Marauder; Mox Jet; Mox Sapphire; Skull Skaab
