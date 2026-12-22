@@ -1,0 +1,35 @@
+# Ronom Serpent's "When you control no snow lands, sacrifice this creature" (CR 603.8): a state trigger, so it fires as soon as the
+# Serpent is on the battlefield with its controller controlling no snow land. Bot1 has five Moxen and an Island, no snow land, and casts
+# the Serpent on turn 1: it is sacrificed. Only the Serpent is in the graveyard (CR 701.21a).
+
+[Bot1 Deck]
+Island
+Mox Pearl x3
+Mox Sapphire x2
+Ronom Serpent
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ronom Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Graveyard = Ronom Serpent
+Bot1.Battlefield = Island; Mox Pearl; Mox Pearl; Mox Pearl; Mox Sapphire; Mox Sapphire

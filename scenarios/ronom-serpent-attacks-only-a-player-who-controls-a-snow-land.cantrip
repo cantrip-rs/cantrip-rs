@@ -1,0 +1,64 @@
+# Ronom Serpent's "This creature can't attack unless defending player controls a snow land" (CR 508.1c): on turn 5 Bot2 controls only
+# nonsnow Islands, so Bot1's Ronom Serpent may not attack Bot2 while Bot1's Ornithopter (drawn on turn 3, so it may attack on turn 5) does.
+# Bot2 plays its Snow-Covered Island on turn 6, and on turn 7 the Serpent's attack is allowed and deals 5 damage (CR 510.2).
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Pearl x3
+Mox Sapphire x2
+Ronom Serpent
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x6
+Snow-Covered Island
+Island x14
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Ronom Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Ronom Serpent > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ronom Serpent > Bot2)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Ronom Serpent.Tapped = true
