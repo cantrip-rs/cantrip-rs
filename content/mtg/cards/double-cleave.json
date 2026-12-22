@@ -1,0 +1,6 @@
+{
+  "name": "Double Cleave",
+  "manaCost": "{1}{R/W}",
+  "type": "Instant",
+  "oracleText": "Target creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)"
+}

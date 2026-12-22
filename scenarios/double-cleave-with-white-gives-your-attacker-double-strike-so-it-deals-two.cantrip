@@ -1,0 +1,37 @@
+# Double Cleave, instant {1}{R/W}: the hybrid symbol is paid here with W, from a Plains, and {1} with an Island (the pool is
+# empty after). Memnite, a 1/1, gets double strike and attacks unblocked: 1 first-strike and 1 regular damage, Bot2 to 18.
+# The double strike is gone on the next turn.
+
+[Bot1 Deck]
+Plains
+Memnite
+Double Cleave
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Double Cleave.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Double Cleave
