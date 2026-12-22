@@ -1,0 +1,43 @@
+# Zulaport Duelist (Flash): "When this creature enters, up to one target creature gets -2/-0 until end of turn. Its controller mills two
+# cards." Bot1 casts it in its own main phase on turn 3 and targets Bot2's Grizzly Bears (2/2): the Bears are 0/2, and Bot2, the Bears'
+# controller, mills exactly the two cards on top of its library, Mox Pearl and Mox Ruby (CR 701.17a). Bot1 mills nothing.
+
+[Bot1 Deck]
+Zulaport Duelist
+Island x6
+Swamp x11
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest x2
+Island x3
+Island
+Mox Pearl
+Mox Ruby
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zulaport Duelist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Ruby; Mox Pearl
+Bot2.Battlefield.Grizzly Bears.Power = 0
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

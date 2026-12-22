@@ -1,0 +1,36 @@
+# Zulaport Duelist: "Its controller mills two cards" means the target creature's controller. Bot1 targets its own
+# Ornithopter, which is -2/2 until end of turn, and it is Bot1 who mills two; Bot2 mills nothing.
+
+[Bot1 Deck]
+Zulaport Duelist
+Mox Sapphire
+Ornithopter
+Swamp x4
+Mox Pearl
+Mox Ruby
+Swamp x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zulaport Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Mox Ruby; Mox Pearl
+Bot2.Graveyard.Count = 0

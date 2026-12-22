@@ -1,0 +1,11 @@
+{
+  "name": "Zulaport Duelist",
+  "manaCost": "{U}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nWhen this creature enters, up to one target creature gets -2/-0 until end of turn. Its controller mills two cards. (They put the top two cards of their library into their graveyard.)",
+  "keywords": [
+    "Flash"
+  ]
+}
