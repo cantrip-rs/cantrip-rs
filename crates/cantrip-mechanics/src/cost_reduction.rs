@@ -11,6 +11,14 @@ pub fn for_each_instant_and_sorcery_in_your_graveyard(q: &dyn Query, _: ObjectId
     CostDelta::less(cards as u32)
 }
 
+/// "This spell costs {1} less to cast for each creature in your party" (CR 601.2f, 118.7a, 700.8a): the party counted as the cost is
+/// determined, among the creatures its caster controls on the battlefield, so a creature spell being cast is not in it. Coveted
+/// Prize, Deadly Alliance, Journey to Oblivion, Sea Gate Colossus, Shatterskull Minotaur, Spoils of Adventure and Zagras, Thief
+/// of Heartbeats print it.
+pub fn for_each_creature_in_your_party(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(crate::party::size(q, player))
+}
+
 /// "This spell costs {1} less to cast for each creature that attacked this turn" (CR 601.2f, 118.7a, 508.1): the creatures declared as
 /// attackers this turn, whoever controls them now (only the active player declares attackers, CR 506.2). A creature that attacked in
 /// two combats counts once, one put onto the battlefield attacking was never declared (CR 508.4), and one that has since left the
