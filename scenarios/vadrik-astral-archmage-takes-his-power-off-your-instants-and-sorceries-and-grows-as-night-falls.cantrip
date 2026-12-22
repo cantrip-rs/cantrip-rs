@@ -1,0 +1,65 @@
+# Vadrik, Astral Archmage makes it day as he enters. With power 1, Lightning Strike ({1}{R}) costs Bot1 {R}. Night falls
+# on turn 3 and he gets a +1/+1 counter: with power 2, Flashfires ({3}{R}) costs {1}{R}, not payable with {R} alone,
+# while Gray Ogre ({2}{R}), a creature spell, costs what it did. On turn 4 Bot2's Lightning Strike, not one Vadrik's
+# controller casts, isn't payable with {R}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Vadrik, Astral Archmage
+Lightning Strike
+Flashfires
+Gray Ogre
+Mountain
+Mountain x18
+
+[Bot2 Deck]
+Lightning Strike
+Mountain
+Plains
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vadrik, Astral Archmage.Cast
+? Bot1.Mana = {R}
+? DayNight = (absent)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Upkeep]
+? DayNight = Night
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vadrik, Astral Archmage.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Flashfires.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Gray Ogre.Cast(Mana: short)
+Bot1.Hand.Flashfires.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Strike.Cast(Mana: short)
+
+[Expect]
+Bot1.Graveyard = Flashfires; Lightning Strike; Black Lotus
+Bot1.Battlefield.Vadrik, Astral Archmage.Power = 2
+Bot1.Battlefield.Vadrik, Astral Archmage.Toughness = 3
+Bot1.Battlefield.Vadrik, Astral Archmage.Supertypes = Legendary

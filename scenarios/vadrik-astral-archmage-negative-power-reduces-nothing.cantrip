@@ -1,0 +1,42 @@
+# Vadrik enchanted with Weakness (-2/-1) is a -1/1: X is 0, a negative number counting as 0 (CR 107.1b), so Lightning
+# Strike costs {1}{R}, no more and no less: {R} alone doesn't pay for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Vadrik, Astral Archmage
+Lightning Strike
+Mox Jet
+Weakness
+Mountain
+Mountain x18
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vadrik, Astral Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Vadrik, Astral Archmage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vadrik, Astral Archmage.Power = -1
+? Bot1.Mana = {R}
+! Bot1.Hand.Lightning Strike.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Vadrik, Astral Archmage.Toughness = 1
