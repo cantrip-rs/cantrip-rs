@@ -1,0 +1,63 @@
+# Archfiend of Spite, 6/6 flying (CR 603.2, 118.12a): Bot2's Lightning Bolt deals it 3 damage, and Bot2 - the source's controller, not
+# Bot1 - chooses to lose 3 life. A second Bolt, and Bot2 sacrifices three permanents of its choice and loses no life.
+
+[Bot1 Deck]
+Mana Crypt
+Black Lotus
+Mox Jet
+Mox Pearl
+Archfiend of Spite
+Forest
+Forest x16
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Memnite
+Ornithopter
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archfiend of Spite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archfiend of Spite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Lose that much life)
+? Bot2.Life = 17
+? Bot2.Battlefield.Count = 4
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archfiend of Spite)
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Sacrifice that many permanents)
+Bot2.Choose(Mox Ruby; Memnite; Mountain)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Archfiend of Spite.Damage = 3

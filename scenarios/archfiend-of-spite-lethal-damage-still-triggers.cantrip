@@ -1,0 +1,51 @@
+# Archfiend of Spite dealt lethal damage triggers all the same (CR 603.10a, 603.2): Bot2's Flame Slash and Lightning Bolt deal it 4 and 3 in
+# one turn. Each is its own trigger, Bot2 with fewer permanents than either: it loses 7 life, 3 of it after the Archfiend has died.
+
+[Bot1 Deck]
+Mana Crypt
+Black Lotus
+Mox Jet
+Mox Pearl
+Archfiend of Spite
+Forest
+Forest x16
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Flame Slash
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archfiend of Spite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Archfiend of Spite)
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archfiend of Spite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Archfiend of Spite.Colors = Black
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot2.Battlefield = Mountain; Mox Ruby
