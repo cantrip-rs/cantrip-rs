@@ -1,0 +1,47 @@
+# Ranging Raptors (2/3) cast with Black Lotus on turn 1. On turn 2 Bot2 Shocks it for 2: it survives with 2 damage, and enrage
+# (CR 207.2c, 603.2c) lets its controller search for a basic land, the nonbasic Tundra on top of the library refused (a basic
+# land card only), and a Forest put onto the battlefield tapped (CR 701.23). One trigger is on the stack, and it is the only one.
+
+[Bot1 Deck]
+Black Lotus
+Ranging Raptors
+Island x5
+Tundra
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ranging Raptors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ranging Raptors.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ranging Raptors)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Tundra)
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Ranging Raptors.Damage = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ranging Raptors.Damage = 2
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Graveyard = Shock
+Bot1.Shuffles = 1
