@@ -1,0 +1,56 @@
+# Catch // Release fused, {1}{U}{R} and {4}{R}{W}: nine mana. Catch resolves first (CR 702.102d), so Kalonian Tusker is Bot1's only creature when Release
+# makes each player sacrifice, and it goes to Bot2's graveyard. Bot1 also gives Mox Ruby and its Mountain. Bot2's Memnite is its artifact or its
+# creature, not both, and its Forest is its land.
+
+[Bot1 Deck]
+Sol Ring
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain
+Catch // Release
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Kalonian Tusker
+Memnite
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kalonian Tusker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Catch // Release.Cast(Bot2.Battlefield.Kalonian Tusker; Ability: Fuse)
+? Stack.Catch // Release.ManaValue = 9
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Ruby)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Sol Ring
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 4
+Bot2.Graveyard.Kalonian Tusker.Power = 3

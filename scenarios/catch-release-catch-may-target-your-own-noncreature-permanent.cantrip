@@ -1,0 +1,33 @@
+# "Target permanent": Catch takes Bot1's own Mox Ruby, tapped to pay for it (the ruling). It untaps, and stays Bot1's after the turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mountain
+Catch // Release
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Catch // Release.Cast(Bot1.Battlefield.Mox Ruby; Ability: Catch)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Keywords = Haste
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Sapphire; Mox Ruby
