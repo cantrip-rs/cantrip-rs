@@ -1,0 +1,51 @@
+# Four Moxes make four mana but only Mox Jet is black, so Pitiless Horde's dash {2}{B}{B} (CR 702.109a) is refused: the second
+# {B} has no source. Its normal cost {2}{B} is still paid, by Mox Jet, Mox Ruby and Mox Pearl; Mox Emerald is left unused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Pitiless Horde
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Pitiless Horde.Cast(Ability: Dash; Mana: short)
+Bot1.Hand.Pitiless Horde.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 9
+Bot1.Battlefield.Count = 5

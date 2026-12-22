@@ -1,0 +1,52 @@
+# Pitiless Horde's dash {2}{B}{B} (CR 702.109a) paid exactly by Swamp and Mox Jet for the two black pips and Mox Ruby and Mox Pearl
+# for the generic: the pool ends empty. It has haste and attacks the turn it arrives for 5, then is returned to its owner's
+# hand at the beginning of the end step. Its upkeep trigger never applies, since it never stays on the battlefield.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Pitiless Horde
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Pitiless Horde.Cast(Ability: Dash)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Attack(Pitiless Horde > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 9
+Bot1.Battlefield.Count = 4
