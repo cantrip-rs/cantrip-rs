@@ -1,0 +1,53 @@
+# Murderous Compulsion's madness cost is {1}{B} (CR 702.35a): discarded to Faithless Looting on turn 5, paid with Mox Ruby, with
+# Mox Jet's {B} and Swamp's {B} in the pool, exactly the madness cost. Bot1 casts it at Bot2's tapped Bog Rats and the pool is empty
+# afterwards.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Faithless Looting
+Murderous Compulsion
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Bog Rats
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Bog Rats > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Murderous Compulsion; Island)
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Bog Rats)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Ornithopter
+Bot2.Graveyard = Bog Rats
+Bot1.Graveyard = Murderous Compulsion; Faithless Looting; Island
+Exile.Count = 0
