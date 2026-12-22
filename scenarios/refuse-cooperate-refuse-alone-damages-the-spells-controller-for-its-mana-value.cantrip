@@ -1,0 +1,53 @@
+# Refuse (Instant, {3}{R}, CR 120.3, 202.3): "Refuse deals damage to target spell's controller equal to that spell's mana value." Bot2 casts
+# Lightning Bolt (mana value 1) at Bot1 in its turn-2 window. Bot1 answers with Refuse, paid by four Moxen, targeting the Bolt on the stack:
+# Bot2 takes 1 (its Bolt's mana value), and the Bolt still resolves, so Bot1 takes 3. Cooperate, the aftermath half, is refused from hand.
+# The split card then goes to Bot1's graveyard, not exile, since Refuse was cast from hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Refuse // Cooperate
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Sapphire
+Counterspell
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Hand.Refuse // Cooperate.Cast(Stack.Lightning Bolt; Ability: Cooperate)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Refuse // Cooperate.Cast(Stack.Lightning Bolt; Ability: Refuse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 17
+Bot1.Graveyard = Refuse // Cooperate
