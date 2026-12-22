@@ -1,0 +1,86 @@
+# Echo Mage (CR 711.2a, CR 702.87a): 2/3 at level 1 (one below the band), 2/4 at level 2 (first of band), 2/4 at level 3 (last of
+# band), 2/5 at level 4 (first of next). Level up {1}{U} is refused on Bot2's turn: only as a sorcery. Islands pay the blue.
+
+[Bot1 Deck]
+Island x4
+Echo Mage
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Echo Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Power = 2
+? Bot1.Battlefield.Echo Mage.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 1
+? Bot1.Battlefield.Echo Mage.Toughness = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 2
+? Bot1.Battlefield.Echo Mage.Power = 2
+? Bot1.Battlefield.Echo Mage.Toughness = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 3
+? Bot1.Battlefield.Echo Mage.Toughness = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Echo Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echo Mage.Counters.Level = 4
+? Bot1.Battlefield.Echo Mage.Power = 2
+? Bot1.Battlefield.Echo Mage.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Echo Mage.Counters.Level = 4
+Bot1.Battlefield.Echo Mage.Toughness = 5
