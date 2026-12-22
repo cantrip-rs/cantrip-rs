@@ -1,0 +1,65 @@
+# Spawn of Mayhem cast for its mana cost {2}{B}{B}, paid by Swamp and Mox Jet for the black pips and Mox Pearl and Mox Ruby for the
+# generic: the pool ends empty. Bot1 starts at 11 life. On Bot1's next upkeep the trigger deals 1 damage to each player (Bot1 to 10,
+# Bot2 and Bot3 to 19); Bot1 then has 10 or less life, so a +1/+1 counter goes on the Spawn, making it 5/5 flying trample. It
+# attacks Bot2 for 5 (14), which only a 5/5 does.
+
+[Life]
+Bot1: 11
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Spawn of Mayhem
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Spawn of Mayhem.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T1 Bot1.Main2]
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 10
+? Bot2.Life = 19
+[T4 Bot1.Main1]
+Bot1.Attack(Spawn of Mayhem > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 14
+Bot3.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 8
+Bot1.Battlefield.Count = 5
