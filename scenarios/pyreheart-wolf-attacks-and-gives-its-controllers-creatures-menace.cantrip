@@ -1,0 +1,67 @@
+# Pyreheart Wolf: whenever it attacks, creatures you control gain menace until end of turn (CR 603.1, 611.2a, 702.111). On turn 3 the 1/1
+# Wolf and a Memnite attack. Both have menace, so Bot2's lone Grizzly Bears, which gains nothing, can block neither, and Bot2 takes 2. On
+# turn 5 neither has menace any more.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mountain
+Pyreheart Wolf
+Memnite
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Grizzly Bears
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyreheart Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Pyreheart Wolf > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyreheart Wolf.Keywords = Menace
+? Bot1.Battlefield.Memnite.Keywords = Menace
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+! Bot2.Block(Grizzly Bears > Pyreheart Wolf)
+! Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Pyreheart Wolf.Keywords = (absent)
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)

@@ -1,0 +1,61 @@
+# Pyreheart Wolf (undying, CR 702.93): Bot2's Grizzly Bears (2/2) attacks on turn 4 and Bot1 blocks with the 1/1 Wolf. The Wolf dies with
+# no +1/+1 counter, so undying returns it under Bot1's control with a +1/+1 counter: a 2/2 with one counter. The Bears take 1 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mountain
+Pyreheart Wolf
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Grizzly Bears
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyreheart Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Pyreheart Wolf > Grizzly Bears)
+[T4 Bot2.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyreheart Wolf.Power = 2
+[T4 Bot2.End]
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Pyreheart Wolf.Power = 2
+Bot1.Battlefield.Pyreheart Wolf.Toughness = 2
+Bot1.Battlefield.Pyreheart Wolf.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
