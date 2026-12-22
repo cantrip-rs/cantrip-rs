@@ -1,0 +1,52 @@
+# Take (CR 122.1, 121.1): "Remove all +1/+1 counters from target creature you control. Draw that many cards." Bot1 first casts Give
+# (copy one) on its own Ornithopter for three counters, then casts Take (copy two) with {2}{U} from Mox Sapphire, Mox Emerald and
+# Forest: the three counters come off and Bot1 draws three. The Ornithopter is back to 0/2.
+
+[Bot1 Deck]
+Mox Emerald
+Ornithopter
+Forest
+Mox Sapphire
+Island
+Give // Take
+Give // Take
+Forest
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Give // Take.Cast(Bot1.Battlefield.Ornithopter; Ability: Give)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Give // Take.Cast(Bot1.Battlefield.Ornithopter; Ability: Take)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Give // Take; Give // Take
