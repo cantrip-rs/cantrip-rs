@@ -1,0 +1,66 @@
+# Blessed Reincarnation (CR 701.13a, 702.88a): "Exile target creature an opponent controls. That player reveals cards from the top of their
+# library until a creature card is revealed. The player puts that card onto the battlefield, then shuffles the rest into their library.
+# Rebound." Turn 3: Bot2's Elvish Mystic is exiled; Bot2 reveals an Island (not a creature, shuffled back) and then its second Elvish
+# Mystic, which enters Bot2's battlefield untapped. Turn 5's upkeep: the free cast exiles that Mystic; Bot2's library has no creature, so every
+# card is revealed, shuffled back, and nothing enters. The library is
+# shuffled each time, with or without a creature found. Bot1's own Ornithopter, which no opponent controls, is refused as the target.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Island
+Island
+Island
+Ornithopter
+Blessed Reincarnation
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x5
+Island
+Island
+Elvish Mystic
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Blessed Reincarnation.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Blessed Reincarnation.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 2
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+? Bot2.Library.Count = 17
+? Bot2.Shuffles = 1
+? Exile.Count = 2
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 1
+? Bot2.Shuffles = 2
+? Exile.Count = 2
+? Bot1.Graveyard = Blessed Reincarnation
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard = Blessed Reincarnation
+Exile.Count = 2
