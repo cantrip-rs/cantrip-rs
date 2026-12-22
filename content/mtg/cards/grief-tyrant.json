@@ -1,0 +1,8 @@
+{
+  "name": "Grief Tyrant",
+  "manaCost": "{5}{B/R}",
+  "type": "Creature — Horror",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "This creature enters with four -1/-1 counters on it.\nWhen this creature dies, put a -1/-1 counter on target creature for each -1/-1 counter on this creature."
+}

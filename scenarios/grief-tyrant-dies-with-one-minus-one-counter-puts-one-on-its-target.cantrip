@@ -1,0 +1,132 @@
+# Grief Tyrant enters with four -1/-1 counters (8/8 becomes 4/4). Quirion Beastcaller gets a +1/+1 counter for each creature
+# spell Bot1 casts after it (Ornithopter, Iron Apprentice, Festering Mummy: three), then dies to two Flame Slashes. Its death
+# trigger divides three +1/+1 counters onto Grief Tyrant, which cancel three of the four -1/-1 counters (CR 704.5q): Grief
+# keeps exactly one (a 7/7). Two Flame Slashes kill Grief, and its death trigger puts one -1/-1 counter on Bot2's Ornithopter
+# (0/2 becomes 0/1).
+
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Black Lotus
+Grief Tyrant
+Quirion Beastcaller
+Ornithopter
+Iron Apprentice
+Plains
+Forest
+Festering Mummy
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Flame Slash
+Flame Slash
+Flame Slash
+Flame Slash
+Mountain
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Grief Tyrant.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Quirion Beastcaller.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quirion Beastcaller.Counters.PlusOnePlusOne = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Festering Mummy.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quirion Beastcaller.Counters.PlusOnePlusOne = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Quirion Beastcaller)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Quirion Beastcaller)
+Bot2.Pass
+Bot1.Pass
+Bot1.Divide(Bot1.Battlefield.Grief Tyrant: 3)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grief Tyrant.Counters.MinusOneMinusOne = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Grief Tyrant)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Grief Tyrant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
