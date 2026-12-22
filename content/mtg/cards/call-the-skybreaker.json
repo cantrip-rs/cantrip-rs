@@ -1,0 +1,6 @@
+{
+  "name": "Call the Skybreaker",
+  "manaCost": "{5}{U/R}{U/R}",
+  "type": "Sorcery",
+  "oracleText": "Create a 5/5 blue and red Elemental creature token with flying.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)"
+}
