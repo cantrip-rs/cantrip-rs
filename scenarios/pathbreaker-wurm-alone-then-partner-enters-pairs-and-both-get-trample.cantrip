@@ -1,0 +1,45 @@
+# Pathbreaker Wurm is cast on turn 1, alone: unpaired, no trample (CR 702.95a). Memnite enters on turn 3 and pairs with it, and
+# both then have trample (CR 702.19b, 702.95b).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Pathbreaker Wurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pathbreaker Wurm.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pathbreaker Wurm.PairedWith = (absent)
+? Bot1.Battlefield.Pathbreaker Wurm.Keywords = (absent)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Pathbreaker Wurm.PairedWith = Memnite
+? Bot1.Battlefield.Pathbreaker Wurm.Keywords = Trample
+? Bot1.Battlefield.Memnite.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Pathbreaker Wurm.Keywords = Trample
+Bot1.Battlefield.Memnite.Keywords = Trample
