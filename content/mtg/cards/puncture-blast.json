@@ -1,0 +1,9 @@
+{
+  "name": "Puncture Blast",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nPuncture Blast deals 3 damage to any target.",
+  "keywords": [
+    "Wither"
+  ]
+}
