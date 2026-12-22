@@ -1,0 +1,53 @@
+# The color and the creature type are words of Balduvian Frostwaker's text (CR 612.2). In turn 3 it makes the Snow-Covered Island
+# a blue Elemental. In turn 5, with Elemental changed to Goblin by Artificial Evolution and blue to red by Sleight of Mind, it
+# animates the same land again: the land is red, and since "it's still a land" it keeps every subtype it had, Elemental included
+# (CR 205.1b).
+
+[Bot1 Deck]
+Snow-Covered Island
+Balduvian Frostwaker
+Mox Sapphire
+Black Lotus
+Black Lotus
+Artificial Evolution
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Balduvian Frostwaker.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Balduvian Frostwaker.Activate(Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snow-Covered Island.Colors = Blue
+
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Balduvian Frostwaker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Balduvian Frostwaker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Balduvian Frostwaker.Activate(Snow-Covered Island)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Island.Colors = Red
+Bot1.Battlefield.Snow-Covered Island.Subtypes = Elemental; Goblin; Island
