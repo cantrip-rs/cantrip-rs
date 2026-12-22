@@ -1,0 +1,57 @@
+# Roilmage's Trick, converge with one color: Mox Sapphire (U), an Island (U), and Sol Ring ({C}{C}) pay {3}{U}. Only blue is spent, so X is 1
+# and opponents' creatures get -1/-0: Bot2's Hired Blade (3/2) becomes 2/2 until end of turn. Bot1 still draws a card.
+
+[Bot1 Deck]
+Roilmage's Trick
+Mox Sapphire
+Sol Ring
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Ballyrush Banneret
+Hired Blade
+Ornithopter x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ballyrush Banneret.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hired Blade.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Roilmage's Trick.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Hired Blade.Power = 2
+Bot2.Battlefield.Hired Blade.Toughness = 2
+Bot1.Graveyard = Roilmage's Trick
+Bot1.Hand.Count = 5
