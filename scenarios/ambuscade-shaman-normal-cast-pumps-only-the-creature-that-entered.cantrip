@@ -1,0 +1,41 @@
+# Ambuscade Shaman's normal cost {2}{B}, paid exactly by a Swamp's {B} plus Mox Jet and Mox Pearl (pool empty). Its trigger is for
+# "this creature or another creature you control" entering: the Shaman enters and gets +2/+2 (4/4), while the Ornithopter already on the
+# battlefield is not pumped (0/2). The Shaman stays on the battlefield (not dashed).
+
+[Bot1 Deck]
+Ambuscade Shaman
+Swamp
+Mox Jet
+Mox Pearl
+Ornithopter
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ambuscade Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ambuscade Shaman.Power = 4
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl; Ornithopter; Ambuscade Shaman
+Bot1.Life = 20
