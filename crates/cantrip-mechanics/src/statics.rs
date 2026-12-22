@@ -87,16 +87,6 @@ pub fn other_permanents_you_control(q: &dyn LayerQuery, source: ObjectId, affect
     affected != source && q.controller(affected) == q.controller(source)
 }
 
-/// "Attacking creatures you control" (CR 506.4, 613.1f): re-asked on every pass, so a creature put onto the battlefield
-/// attacking has what it gives and one removed from combat, or combat ending, loses it. Bow of Nylea and Raphael, the
-/// Nightwatcher use it as `StaticDef::affects`.
-pub fn attacking_creatures_you_control(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    let state = view.state();
-    so_far.is(CardType::Creature)
-        && state.obj(affected).controller == state.obj(source).controller
-        && state.attackers.iter().any(|a| a.id == affected)
-}
-
 /// "This creature ... as long as it's attacking" (CR 506.4, 604.1, 613.1f) as `StaticDef::affects`: the source itself while it is
 /// among the attackers, re-asked on every pass, so it gains what the ability gives from the declaration of attackers and loses it
 /// when removed from combat or when combat ends. Kitesail Corsair (flying) and Soltari Lancer (first strike) print it.
@@ -108,6 +98,16 @@ pub fn itself_while_attacking(q: &dyn LayerQuery, source: ObjectId, affected: Ob
 /// `your_creatures_with_plus_one_counters` except the source. Exava, Rakdos Blood Witch and Gallia, the Merrymaker print it, for haste.
 pub fn your_other_creatures_with_plus_one_counters(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     affected != source && your_creatures_with_plus_one_counters(q, source, affected, so_far)
+}
+
+/// "Attacking creatures you control" (CR 506.4, 613.1f): re-asked on every pass, so a creature put onto the battlefield
+/// attacking has what it gives and one removed from combat, or combat ending, loses it. Bow of Nylea and Raphael, the
+/// Nightwatcher use it as `StaticDef::affects`.
+pub fn attacking_creatures_you_control(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    let state = view.state();
+    so_far.is(CardType::Creature)
+        && state.obj(affected).controller == state.obj(source).controller
+        && state.attackers.iter().any(|a| a.id == affected)
 }
 
 /// "Creatures you control" while "you control a [land type]" (CR 613.1f) as `StaticDef::affects`, `SUBTYPE` a `Subtype` as `u16`
