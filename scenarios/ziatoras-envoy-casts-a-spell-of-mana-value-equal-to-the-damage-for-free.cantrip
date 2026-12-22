@@ -1,0 +1,43 @@
+# Ziatora's Envoy deals 5 combat damage, so the Serra Angel on top, mana value 5, may be cast without paying its mana cost
+# (CR 118.9). The blitz cost is refused while its mana holds no red.
+
+[Bot1 Deck]
+Ziatora's Envoy
+Gleemox x6
+Serra Angel
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Ziatora's Envoy.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Ziatora's Envoy.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ziatora's Envoy > Bot2)
+Bot1.Accept
+? Stack = Serra Angel
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Hand.Count = 0

@@ -1,0 +1,45 @@
+# Ziatora's Envoy blitzed for {2}{B}{R}{G}: refused while five of the six mana hold no black, and {U} is left with it. It
+# deals 5 combat damage to Bot2, and Bot1 plays the Swamp on top of the library as the trigger resolves (CR 305.1, 608.2g).
+# At the end step the Envoy is sacrificed and Bot1 draws the next card.
+
+[Bot1 Deck]
+Ziatora's Envoy
+Gleemox x6
+Swamp
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Ziatora's Envoy.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ziatora's Envoy.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ziatora's Envoy.Keywords = Haste; Trample
+Bot1.Attack(Ziatora's Envoy > Bot2)
+Bot1.Accept
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Swamp.Tapped = false
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand = Craw Wurm
+Bot1.Graveyard = Ziatora's Envoy

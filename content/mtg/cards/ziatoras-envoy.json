@@ -1,0 +1,11 @@
+{
+  "name": "Ziatora's Envoy",
+  "manaCost": "{1}{B}{R}{G}",
+  "type": "Creature — Lizard Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nWhenever this creature deals combat damage to a player, look at the top card of your library. You may play a land from the top of your library or cast a spell with mana value less than or equal to the damage dealt from the top of your library without paying its mana cost. If you don't, put that card into your hand.\nBlitz {2}{B}{R}{G}",
+  "keywords": [
+    "Trample"
+  ]
+}
