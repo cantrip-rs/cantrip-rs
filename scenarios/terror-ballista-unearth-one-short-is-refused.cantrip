@@ -1,0 +1,35 @@
+# Terror Ballista: unearth {3}{B}{B} (CR 702.84a, 601.2h) is one short on turn 3 before any land is played: Black Lotus (three mana) and
+# Mox Ruby make four. The Ballista, discarded to Faithless Looting on turn 1, stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Terror Ballista
+Black Lotus
+Island x24
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Terror Ballista; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{R}
+! Bot1.Graveyard.Terror Ballista.Activate(Ability: Unearth; Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Black Lotus; Faithless Looting; Island; Terror Ballista
