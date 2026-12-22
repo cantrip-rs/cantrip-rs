@@ -1,0 +1,84 @@
+# Persistent Constrictor: at each opponent's upkeep, that player loses 1 life and the Constrictor's controller puts a -1/-1 counter on
+# up to one target creature that player controls (CR 603.2, 119.3, 122.1, 115.1). Bot2 casts Noxious Hatchling on its turn 2 (after
+# the upkeep trigger, so with no target then). On Bot2's turn-4 upkeep the Hatchling is the only creature Bot2 controls, so it is
+# the target: it takes a fifth -1/-1 counter (4 -> 5, a 1/1) and Bot2 loses 1 life (19 -> 18). The Constrictor itself,
+# Bot1's creature, is refused as the target, and Bot1's own turn-3 upkeep costs nobody anything.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Persistent Constrictor
+Island x15
+
+[Bot2 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Noxious Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Persistent Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Noxious Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Persistent Constrictor)
+Bot1.Target(Bot2.Battlefield.Noxious Hatchling)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 20
+Bot2.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 5
+Bot2.Battlefield.Noxious Hatchling.Power = 1
+Bot1.Battlefield.Persistent Constrictor.Power = 5

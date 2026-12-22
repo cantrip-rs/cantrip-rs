@@ -1,0 +1,86 @@
+# Persistent Constrictor's upkeep trigger on turn 2 has no creature to target, so Bot2 loses 1 life (19) and no counter is put.
+# On turn 4 the trigger has one chosen target, the Noxious Hatchling. Bot2 answers with Lightning Bolt from its opening hand
+# (cast with the Mox Ruby that untaps at turn 4), so the Hatchling dies before the trigger resolves. A chosen target that is no
+# longer legal stops the whole ability (ruling 2024-09-20), so Bot2 stays at 19 life. A version that treats the target as "none
+# chosen" would take the life anyway (18).
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Persistent Constrictor
+Island x15
+
+[Bot2 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Noxious Hatchling
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Persistent Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Noxious Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Noxious Hatchling)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Noxious Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Life = 20
+Bot2.Graveyard = Noxious Hatchling; Lightning Bolt
