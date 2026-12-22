@@ -1,0 +1,38 @@
+# Plea for Power ({3}{U}): "each player votes for time or knowledge. If time gets more votes, take an extra turn after this one."
+# Of three players Bot1 and Bot3 vote time and Bot2 knowledge, so Bot1 takes turn 2 as well and draws no cards for the spell.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plea for Power
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plea for Power.Cast
+Bot1.Modes(time)
+? Bot1.Chose = time
+Bot2.Modes(knowledge)
+? Bot2.Chose = knowledge
+Bot3.Modes(time)
+? Bot1.Library.Count = 17
+[T2 Bot1.Main1]
+[T3 Bot2.Main1]
+
+[Expect]
+Bot1.Library.Count = 16
