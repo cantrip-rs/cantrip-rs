@@ -1,0 +1,61 @@
+# Reckless Bushwhacker (CR 702.117a surge {1}{R}): turn 7 Bot1 has cast no other spell this turn (Ornithopter was cast on turn 1), so
+# the surge cost is refused although three Mountains could pay it. The normal cost {2}{R} is paid exactly by three Mountains, with the
+# pool empty after paying. The creature's trigger does not apply: Ornithopter stays 0/2 and does not attack for 1. The Bushwhacker has
+# its own haste and attacks for 2. Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Reckless Bushwhacker
+Mountain
+Mountain
+Mountain x11
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Reckless Bushwhacker.Cast(Ability: Surge)
+Bot1.Hand.Reckless Bushwhacker.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Ornithopter > Bot2; Reckless Bushwhacker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Count = 5
