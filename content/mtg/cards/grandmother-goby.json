@@ -1,0 +1,8 @@
+{
+  "name": "Grandmother Goby",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a noncreature spell, counter that spell. Create a number of 1/1 blue Merfolk creature tokens equal to the amount of mana spent to cast that spell."
+}
