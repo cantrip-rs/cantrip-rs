@@ -1,0 +1,55 @@
+# Avalanche Caller's {2} makes a target snow land you control a 4/4 Elemental creature with hexproof and haste until end of turn (CR 611.2a,
+# 205.1b). Bot1 pays {2} with Mox Jet and Mox Pearl and animates its own Snow-Covered Island, which was played on turn 1, so it attacks on
+# turn 5 for 4 unblocked damage: Bot2 goes from 20 to 16. The pool is empty after paying.
+
+[Bot1 Deck]
+Snow-Covered Island
+Avalanche Caller
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avalanche Caller.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Avalanche Caller.Activate(Bot1.Battlefield.Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Snow-Covered Island.Power = 4
+? Bot1.Battlefield.Snow-Covered Island.Toughness = 4
+? Bot1.Battlefield.Snow-Covered Island.Keywords = Haste; Hexproof
+? Bot1.Battlefield.Snow-Covered Island.Types = Land; Creature
+? Bot1.Battlefield.Snow-Covered Island.Subtypes = Elemental; Island
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Snow-Covered Island > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Battlefield.Snow-Covered Island.Power = 4

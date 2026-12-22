@@ -1,0 +1,51 @@
+# The creature type is a word of Avalanche Caller's text (CR 612.2): activated a second time, after Artificial Evolution has
+# changed Elemental to Goblin, it makes the land a Goblin too. "It's still a land", so the land keeps every subtype it had,
+# Elemental included (CR 205.1b), until the turn ends (CR 611.2a).
+
+[Bot1 Deck]
+Snow-Covered Island
+Avalanche Caller
+Mox Sapphire
+Mana Vault
+Black Lotus
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Avalanche Caller.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Avalanche Caller.Activate(Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snow-Covered Island.Subtypes = Elemental; Island
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Avalanche Caller)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Avalanche Caller.Activate(Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snow-Covered Island.Subtypes = Elemental; Goblin; Island
+? Bot1.Battlefield.Snow-Covered Island.Keywords = Haste; Hexproof
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Island.Subtypes = Island
+Bot1.Battlefield.Snow-Covered Island.Types = Land

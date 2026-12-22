@@ -1,0 +1,8 @@
+{
+  "name": "Avalanche Caller",
+  "manaCost": "{1}{U}",
+  "type": "Snow Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}: Target snow land you control becomes a 4/4 Elemental creature with hexproof and haste until end of turn. It's still a land. (A creature with hexproof can't be the target of spells or abilities your opponents control.)"
+}
