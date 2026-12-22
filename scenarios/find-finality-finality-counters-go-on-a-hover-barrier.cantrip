@@ -1,0 +1,54 @@
+# Finality, {4}{B}{G}, paid on turn 3 by five moxen and an Island. Turn 1: Hover Barrier ({2}{U}, a non-artifact 0/6 creature)
+# is cast with Island (U), Mox Pearl and Mox Ruby. Bot1 puts its two +1/+1 counters on the Barrier: it becomes 2/8, then gets
+# -4/-4 and is -2/4, so it survives (CR 608.2c, 611.2c, 704.5f). The counters must be +1/+1, not -1/-1: with -1/-1 counters it
+# would be -6/0 and die. Only a non-artifact creature can be chosen, so Mox artifacts are not the only candidates.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Hover Barrier
+Island
+Find // Finality
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hover Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Find // Finality.Cast(Ability: Finality)
+Bot1.Choose(Hover Barrier)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Hover Barrier.Power = -2
+Bot1.Battlefield.Hover Barrier.Toughness = 4
+Bot1.Graveyard.Count = 1

@@ -1,0 +1,74 @@
+# Find, {B/G}{B/G}: "up to two target creature cards from your graveyard", so three targets are refused (CR 115.1, 601.2c).
+# Three Memnites are cast on turn 1 and killed by Lightning Bolts on turns 1, 3 and 5 (the turn 3 and 5 Bolts use a Mountain).
+# Find is paid with Swamp (B) and Forest (G) on turn 9. Library: 20 -> 13 (opening hand) -> 9 (turns 3, 5, 7, 9 draws).
+
+[Bot1 Deck]
+Memnite
+Memnite
+Memnite
+Mountain
+Lightning Bolt
+Lightning Bolt
+Find // Finality
+Mountain
+Lightning Bolt
+Swamp
+Forest
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Find // Finality.Cast(Ability: Find)
+! Bot1.Target(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Target(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 9
+Bot1.Graveyard.Count = 5

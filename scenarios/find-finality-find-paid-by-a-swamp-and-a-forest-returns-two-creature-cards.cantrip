@@ -1,0 +1,68 @@
+# Find, {B/G}{B/G} (hybrid: black or green pays each): "Return up to two target creature cards from your graveyard to your hand"
+# (CR 115.1, 601.2c, 608.2b). Turn 1 Lightning Bolt kills Bot1's Memnite; turn 3 Goblin Piker is cast (Mountain, Swamp) and on turn 5 a
+# second Bolt kills it. Find is then paid by the Swamp and the Forest (CR 107.4e) and returns both creature cards; the two Bolts stay in
+# the graveyard. Bot2's Ornithopter, killed by its own Shock, is in Bot2's graveyard and is refused. Library: 20 -> 13 (opening hand) -> 12 (turn 3 draw) -> 11 (turn 5 draw). Hand: 3 at the end.
+
+[Bot1 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Goblin Piker
+Swamp
+Lightning Bolt
+Forest
+Find // Finality
+Island
+Island x11
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Find // Finality.Cast(Ability: Find)
+! Bot1.Target(Bot2.Graveyard.Ornithopter)
+Bot1.Target(Memnite; Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 3
