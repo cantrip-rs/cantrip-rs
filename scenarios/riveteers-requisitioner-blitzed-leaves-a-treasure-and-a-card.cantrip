@@ -1,0 +1,37 @@
+# Riveteers Requisitioner blitzed for {2}{R}: refused with three blue mana, and {U} is left once the red is there. It
+# attacks for 3; at the end step its death makes a Treasure and draws a card.
+
+[Bot1 Deck]
+Riveteers Requisitioner
+Gleemox x4
+Island x2
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Riveteers Requisitioner.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Riveteers Requisitioner.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riveteers Requisitioner.Keywords = Haste
+Bot1.Attack(Riveteers Requisitioner > Bot2)
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Graveyard = Riveteers Requisitioner
+Bot1.Hand = Craw Wurm; Island; Island
