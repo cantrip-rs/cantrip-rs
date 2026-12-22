@@ -1,0 +1,41 @@
+# Bot2 takes the initiative on turn 2 with its own Vicious Battlerager and completes the Undercity on turn 10: "Whenever
+# you complete a dungeon" is about Bot1, whose Loot Dispute makes no Dragon.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Loot Dispute
+Mountain x5
+Mountain x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Vicious Battlerager
+Island x5
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Loot Dispute.Cast
+Bot1.Search(Mountain)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vicious Battlerager.Cast
+Bot2.Search(Island)
+[T4 Bot2.Upkeep]
+Bot2.Modes(Lost Well)
+[T6 Bot2.Upkeep]
+Bot2.Modes(Stash)
+[T10 Bot2.Main1]
+? Bot2.DungeonsCompleted = 1
+
+[Expect]
+Bot1.Battlefield.Dragon Token = (absent)
+Bot2.Battlefield.Dragon Token = (absent)
