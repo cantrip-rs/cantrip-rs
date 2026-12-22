@@ -1,0 +1,55 @@
+# A copy of a spell copies the choices made as it was cast, its X and its kicks with it (CR 707.10): Bot2 Forks a Comet Storm
+# kicked once with X 2, and the copy deals 2 damage to each of its two targets as well. Bot2 keeps the targets, so Bot2 and
+# the Ornithopter are each dealt 2 damage twice; the Ornithopter dies to the first.
+
+[Bot1 Deck]
+Comet Storm
+Black Lotus
+Mox Ruby
+Mox Emerald
+Ornithopter
+Mountain x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Fork
+Wall of Ice
+Mountain x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+[T2 Bot2.Main2]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Comet Storm.Cast(Kicked: 1; X: 2)
+Bot1.Target(Bot2; Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fork.Cast(Stack.Comet Storm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2)
+Bot2.Target(Ornithopter)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+? Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Stack.Count = 0
