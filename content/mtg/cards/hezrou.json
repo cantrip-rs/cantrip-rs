@@ -1,0 +1,14 @@
+{
+  "name": "Hezrou",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Frog Demon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever one or more creatures you control become blocked, each blocking creature gets -1/-1 until end of turn.",
+  "adventure": {
+    "name": "Demonic Stench",
+    "manaCost": "{B}",
+    "type": "Instant — Adventure",
+    "oracleText": "Each creature that blocked this turn gets -1/-1 until end of turn. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
