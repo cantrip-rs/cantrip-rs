@@ -1,0 +1,63 @@
+# Slinking Giant (Wither, CR 702.80): when it blocks, it gets -3/-0 until end of turn (CR 603.1, 611.2a). Bot2's Grizzly Bears (2/2)
+# attacks on turn 4 into the 4/4 Giant. The Giant now has 1 power, so its wither damage is one -1/-1 counter: the Bears are a 1/1
+# with one counter and survive. The Bears deal their 2 to the Giant (Damage 2). On turn 5 the Giant is 4/4 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Slinking Giant
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Grizzly Bears
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Slinking Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Slinking Giant > Grizzly Bears)
+[T4 Bot2.CombatDamage]
+? Bot1.Battlefield.Slinking Giant.Power = 1
+? Bot1.Battlefield.Slinking Giant.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Battlefield.Slinking Giant.Damage = 0
+Bot1.Battlefield.Slinking Giant.Power = 4
+Bot1.Battlefield.Slinking Giant.Toughness = 4
