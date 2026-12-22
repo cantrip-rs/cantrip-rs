@@ -1,0 +1,29 @@
+# Gaea's Will: declined at its last time counter on turn 11, it stays in exile and is not cast.
+
+[Bot1 Deck]
+Forest
+Gaea's Will
+Forest
+Forest x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Gaea's Will.Suspend
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Decline
+
+
+? Exile.Count = 1
+
+[Expect]
+Exile.Count = 1
