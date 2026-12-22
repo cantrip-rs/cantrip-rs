@@ -1,0 +1,39 @@
+# Moldervine Cloak (CR 303.4): Enchant creature; the enchanted creature gets +3/+3. Bot1 casts it on turn 3 onto its own
+# Elvish Mystic (1/1, checked as 4/4). Its turn 3 mana is Forest, Forest and the Mystic itself (G, {2}). A Forest is first
+# refused as the target, because it is not a creature.
+
+[Bot1 Deck]
+Forest
+Elvish Mystic
+Moldervine Cloak
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Elvish Mystic.Activate
+! Bot1.Hand.Moldervine Cloak.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Hand.Moldervine Cloak.Cast(Bot1.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 4
+? Bot1.Battlefield.Elvish Mystic.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Power = 4
+Bot1.Battlefield.Elvish Mystic.Toughness = 4
