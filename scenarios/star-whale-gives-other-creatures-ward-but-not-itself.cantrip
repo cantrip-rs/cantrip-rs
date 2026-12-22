@@ -1,0 +1,105 @@
+# Star Whale (Suspend 6-{1}{U}): "Other creatures you control have ward {2}." The Whale itself has no ward (CR 702.21a).
+# Star Whale is cast free on turn 15 with a suspended Knight of Old Benalia (5 counters, also cast free that upkeep). On turn 16
+# Bot2's Bolt at the Whale resolves with no ward prompt, so the Whale takes 3 damage. Bot2's Bolt at the Knight is declined,
+# so the Knight's granted ward counters it and the Knight takes no damage.
+
+[Bot1 Deck]
+Star Whale
+Knight of Old Benalia
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Star Whale.Suspend
+? Bot1.Exile.Star Whale.Counters.Time = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Knight of Old Benalia.Suspend
+? Bot1.Exile.Knight of Old Benalia.Counters.Time = 5
+? Bot1.Exile.Star Whale.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T12 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T14 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Accept
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Star Whale.Keywords = Flying; Haste; Suspend; Vigilance
+[T16 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Star Whale)
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Knight of Old Benalia)
+Bot2.Decline
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Knight of Old Benalia.Damage = 0
+Bot1.Battlefield.Star Whale.Damage = 3
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Life = 20
