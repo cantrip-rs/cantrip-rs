@@ -1,0 +1,46 @@
+# Frenetic Sliver costs {1}{U}{R}. With enough mana and no red it can't be cast; nor, with the blue Mox tapped and its mana
+# gone, with red and no blue. On turn 3 exactly {1}{U}{R} pays for it and the pool is empty.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Frenetic Sliver
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Frenetic Sliver.Cast(Mana: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Hand.Frenetic Sliver.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenetic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Frenetic Sliver.Power = 2
+Bot1.Battlefield.Frenetic Sliver.Toughness = 2
