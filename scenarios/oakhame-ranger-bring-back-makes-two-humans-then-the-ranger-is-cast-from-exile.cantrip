@@ -1,0 +1,96 @@
+# Oakhame Ranger // Bring Back (CR 716): Bring Back, "Create two 1/1 white Human creature tokens.", is a sorcery Adventure costing
+# {G/W}{G/W}{G/W}{G/W}. On turn 1 Bot1 has three green-or-white sources and three of other colours (Mox Jet, Mox Ruby, Mox Sapphire),
+# six mana in all: neither the Adventure nor the creature is offered for four green-or-white. On turn 3 a Plains makes four
+# green-or-white: Bring Back is cast for exactly those four (the pool is empty after it), makes two Humans, and the card is exiled
+# as it resolves (CR 716.3d). On turn 5 the Ranger is cast from exile for four more green-or-white mana. On turn 7 its {T} ability
+# gives +1/+1 to the Ranger and both Humans, and not to Bot2's Ornithopter; on turn 9 the bonus is gone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Forest
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Oakhame Ranger
+Plains
+Island x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Oakhame Ranger.Cast(Ability: Bring Back; Mana: short)
+! Bot1.Hand.Oakhame Ranger.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Oakhame Ranger.Cast(Ability: Bring Back)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Oakhame Ranger
+? Bot1.Battlefield.Human Token#1.Power = 1
+? Bot1.Battlefield.Human Token#2.Toughness = 1
+? Bot1.Battlefield.Human Token#2.Colors = White
+? Bot1.Battlefield.Human Token#3 = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Exile.Oakhame Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+? Bot1.Battlefield.Oakhame Ranger.Power = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Oakhame Ranger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oakhame Ranger.Power = 3
+? Bot1.Battlefield.Human Token#1.Power = 2
+? Bot1.Battlefield.Human Token#2.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Oakhame Ranger.Power = 2
+Bot1.Battlefield.Oakhame Ranger.Toughness = 2
+Bot1.Battlefield.Oakhame Ranger.Tapped = False
+Bot1.Battlefield.Human Token#1.Power = 1
+Bot1.Battlefield.Human Token#2.Toughness = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Exile.Count = 0
