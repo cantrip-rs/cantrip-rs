@@ -1,0 +1,65 @@
+# Voldaren Pariah // Abolisher of Bloodlines, three players. Hard-cast for {3}{B}{B}; with two other creatures its ability can't be
+# paid for (CR 118.3), and Bot2's creatures and the Pariah itself don't count. With three others they are sacrificed, it transforms (CR 701.27a) into a
+# 6/5 flier, and target opponent - Bot2, not Bot1 - sacrifices three creatures of Bot2's choice (CR 701.21a), Bot3 none.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Voldaren Pariah
+Memnite
+Ornithopter
+Forest
+Forest
+Forest
+Phyrexian Walker
+Forest x16
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x18
+
+[Bot3 Deck]
+Memnite
+Island x21
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Voldaren Pariah.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Battlefield.Voldaren Pariah.Activate(Cost: short)
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Battlefield.Voldaren Pariah.Activate
+Bot1.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+? Bot1.Battlefield = Abolisher of Bloodlines; Mana Crypt
+Bot1.Pass
+Bot2.Choose(Memnite#1; Ornithopter; Phyrexian Walker)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Abolisher of Bloodlines.Power = 6
+Bot1.Battlefield.Abolisher of Bloodlines.Toughness = 5
+Bot1.Battlefield.Abolisher of Bloodlines.Keywords = Flying
+Bot2.Battlefield = Memnite
+Bot3.Battlefield = Memnite
