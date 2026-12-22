@@ -1,0 +1,45 @@
+# Slip On the Ring ({1}{W} instant): "Exile target creature you own, then return it to the battlefield under your control. The Ring tempts you." On
+# turn 2 Bot2's Claim the Firstborn takes Bot1's Memnite. Bot2's own Ornithopter is refused as the target; Memnite, which Bot1 owns, is
+# exiled and returns under Bot1's control, a new object without the haste (CR 400.7), and is chosen as the Ring-bearer.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Memnite
+Slip On the Ring
+Island x12
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Claim the Firstborn
+Island x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Claim the Firstborn.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Slip On the Ring.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Slip On the Ring.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot2.Battlefield = Mountain; Ornithopter
+Exile.Count = 0

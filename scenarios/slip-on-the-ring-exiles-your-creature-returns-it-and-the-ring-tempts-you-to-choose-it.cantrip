@@ -1,0 +1,39 @@
+# Slip On the Ring ({1}{W}, CR 400.7, 701.54): Bot1 exiles its own Memnite and returns it under its control as a new object, then the
+# Ring tempts Bot1 and Memnite is the only creature, so it becomes the Ring-bearer. Bot1 pays {1}{W} with Mox Pearl (W) and an Island.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Memnite
+Slip On the Ring
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Slip On the Ring.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Emblems = The Ring
+Bot1.Graveyard = Slip On the Ring
