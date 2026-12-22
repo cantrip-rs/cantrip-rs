@@ -1,0 +1,8 @@
+{
+  "name": "Took Reaper",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Halfling Peasant",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, the Ring tempts you."
+}
