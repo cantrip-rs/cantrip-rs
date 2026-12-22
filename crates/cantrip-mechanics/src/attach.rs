@@ -133,6 +133,22 @@ pub fn equipment_controlled(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).has_subtype(Subtype::Equipment)).collect()
 }
 
+/// "You may attach an Equipment you control to `creature`" (CR 701.3a): made as the effect resolves, one or none of the Equipment
+/// `player` controls then. Nothing is asked when the creature is no longer the object it was on the battlefield (CR 400.7) or
+/// there is no Equipment, and one that cannot be attached to it stays where it is (CR 701.3b). Winter Soldier, Icy Assassin and
+/// Yuffie, Materia Hunter print it.
+pub fn may_attach_an_equipment_you_control_to(g: &mut dyn Game, player: PlayerId, source: ObjectId, creature: ObjectId) -> Result<(), Suspend> {
+    if !targets::permanent(g, creature) {
+        return Ok(());
+    }
+    let equipment = equipment_controlled(g, player);
+    let chosen = choose::select(g, player, source, Purpose::Attach, equipment, select::cards(select::up_to(1)).called("Equipment"))?;
+    if let Some(&equipment) = chosen.first() {
+        g.attach(equipment, creature);
+    }
+    Ok(())
+}
+
 /// "You may attach any number of Equipment you control to `creature`." "Any number" is a choice of Equipment, none included
 /// (CR 701.3a): made as the effect resolves, from the Equipment `player` controls then, and attached one after another. One
 /// that cannot be attached to the creature stays where it is (CR 701.3b). Battlefield Improvisation and Beatrix, Loyal General
