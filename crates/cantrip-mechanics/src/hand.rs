@@ -396,3 +396,23 @@ pub fn card_types_among_discarded(q: &dyn Query, cards: &[ObjectId]) -> usize {
 pub fn discarded_nonland_card(q: &dyn Query, card: ObjectId) -> bool {
     discarded_chars(q, card).is_some_and(|chars| !chars.is(CardType::Land))
 }
+
+/// "Reveal any number of [`color`] cards in your hand" (CR 701.20a), and how many were revealed: none, some or all, chosen as the
+/// spell resolves (CR 608.2d). The color is read through the words of the spell's text (CR 612.2). The choice is over the whole
+/// hand, so being asked tells the other players nothing of what is in it (CR 400.2). Scent of Ivy and Scent of Nightshade print
+/// it, as do Scent of Brine, Scent of Cinder and Scent of Jasmine.
+pub fn reveal_any_number_of_color(g: &mut dyn Game, item: &StackItem, color: Color) -> Result<i32, Suspend> {
+    let color = g.words(item.object).color(color);
+    let called = match color {
+        Color::White => "white",
+        Color::Blue => "blue",
+        Color::Black => "black",
+        Color::Red => "red",
+        Color::Green => "green",
+    };
+    let hand = g.state().zone(Zone::hand(item.controller)).to_vec();
+    let rule = crate::select::cards(crate::select::ANY_NUMBER).with(crate::select::of_color(color)).called(called);
+    let revealed = choose::select(g, item.controller, item.object, Purpose::Reveal, hand, rule)?;
+    g.reveal(item.controller, &revealed);
+    Ok(revealed.len() as i32)
+}
