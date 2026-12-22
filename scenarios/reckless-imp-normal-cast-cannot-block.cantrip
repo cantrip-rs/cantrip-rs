@@ -1,0 +1,44 @@
+# Reckless Imp "can't block" (CR 509.1a): cast for its normal {2}{B}, paid exactly by a Swamp, Mox Pearl and an Island, it stays on the
+# battlefield (no dash, no return). Bot2's Ornithopter attacks on turn 4 and the Imp may not block it: the block is refused.
+
+[Bot1 Deck]
+Reckless Imp
+Swamp
+Mox Pearl
+Island x4
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reckless Imp.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+! Bot1.Block(Reckless Imp > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Swamp; Mox Pearl; Island; Reckless Imp

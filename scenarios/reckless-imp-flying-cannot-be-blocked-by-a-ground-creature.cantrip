@@ -1,0 +1,43 @@
+# Reckless Imp's flying (CR 702.9b): dashed on turn 3 for {1}{B}, paid exactly by a Swamp's {B} and Mox Pearl's generic (the pool ends
+# empty), it attacks Bot2. Bot2's Memnite is a creature with no flying or reach and is untapped, so it could block anything else: the
+# block of the Imp is refused. The Imp deals its 2 damage and returns to its owner's hand at the end step.
+
+[Bot1 Deck]
+Reckless Imp
+Swamp
+Mox Pearl
+Island x4
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reckless Imp.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Reckless Imp > Bot2)
+! Bot2.Block(Memnite > Reckless Imp)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Swamp; Mox Pearl; Island
