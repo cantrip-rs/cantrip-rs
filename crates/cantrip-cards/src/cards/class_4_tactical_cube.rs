@@ -4,10 +4,12 @@ use cantrip_oracle as oracle;
 
 const SEVEN_PLUS: &str = "7+ | Flying";
 
-/// "Artifact creatures you control" while the Cube has seven or more charge counters: its "+1/+1" is printed in the 7+
-/// striation, so it applies only then (CR 722.2a).
-fn your_artifact_creatures_while_seven_charged(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    station::charge(q, source) >= 7 && statics::your_artifact_creatures(q, source, affected, so_far)
+/// The 7+ striation's layer 6 part: flying and the static ability "Artifact creatures you control get +1/+1", together, so that
+/// both continue the one effect that began in layer 4 (CR 613.6, 722.2a-b) and the Cube has them under an earlier "loses all
+/// abilities"; a later one takes them both (CR 613.7).
+fn flying_and_the_pump_grant(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    statics::have_flying(q, source, chars);
+    station::has::<0>(q, source, chars);
 }
 
 pub static CARD: CardDef = CardDef {
@@ -19,19 +21,19 @@ pub static CARD: CardDef = CardDef {
     ],
     statics: &[
         // "{7+}[abilities][P/T]" (CR 722.2a-b): while it has seven or more charge counters it is an artifact creature with base
-        // power and toughness 4/4 in addition to its other types, and has the striation's static ability.
+        // power and toughness 4/4 in addition to its other types, and has the striation's abilities.
         static_ability(Layer::Type, station::charged::<7>, station::is_a_creature, SEVEN_PLUS),
-        static_ability(Layer::Ability, statics::itself, statics::have_flying, SEVEN_PLUS).continues(),
-        static_ability(Layer::PtSet, statics::itself, statics::base_pt::<4, 4>, SEVEN_PLUS).continues(),
-        // "Artifact creatures you control get +1/+1" (CR 604.1, 611.2c), the 7+ striation's static ability: it pumps the Cube
-        // itself, which the same striation makes an artifact creature (CR 613.1f, 613.4c).
-        static_ability(
-            Layer::PtModify,
-            your_artifact_creatures_while_seven_charged,
-            statics::plus_pt::<1, 1>,
-            "Artifact creatures you control get +1/+1.",
-        ),
+        static_ability(Layer::Ability, station::charged::<7>, flying_and_the_pump_grant, SEVEN_PLUS).continues(),
+        static_ability(Layer::PtSet, station::charged::<7>, statics::base_pt::<4, 4>, SEVEN_PLUS).continues(),
     ],
+    // The 7+ striation's static ability (CR 722.2a), which the Cube has while it has seven or more charge counters. It pumps the
+    // Cube itself, which the same striation makes an artifact creature (CR 613.1f, 613.4c).
+    delayed: &[granted_static_ability(
+        Layer::PtModify,
+        statics::your_artifact_creatures,
+        statics::plus_pt::<1, 1>,
+        "Artifact creatures you control get +1/+1.",
+    )],
     ..oracle::CLASS_4_TACTICAL_CUBE
 };
 
