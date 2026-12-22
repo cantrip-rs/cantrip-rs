@@ -1,0 +1,53 @@
+# Broken Concentration counters target spell (CR 701.6a): on turn 6 Bot2 casts Mox Pearl, and Bot1 answers it with Broken
+# Concentration ({1}{U}{U}), paid from its three Islands, so Mox Pearl goes to Bot2's graveyard and never reaches the battlefield.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Broken Concentration
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Broken Concentration.Cast(Stack.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island
+Bot2.Battlefield = Island; Island
+Bot1.Graveyard = Broken Concentration
+Bot2.Graveyard = Mox Pearl
+Exile.Count = 0
