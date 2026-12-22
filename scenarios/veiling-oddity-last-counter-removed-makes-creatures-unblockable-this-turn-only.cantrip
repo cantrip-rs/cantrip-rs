@@ -1,0 +1,65 @@
+# Veiling Oddity (Suspend 4-{1}{U}): one blue mana doesn't suspend it, two mana do, with four time counters. The last comes
+# off on turn 9: it is cast, and creatures can't be blocked this turn - neither the Oddity nor the Memnite cast after the
+# ability resolved (the ruling). The next turn Bot1's Memnite blocks again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Veiling Oddity
+Memnite
+Raging Goblin
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Veiling Oddity.Suspend(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Veiling Oddity.Suspend
+? Bot1.Mana =
+? Bot1.Exile.Veiling Oddity.Counters.Time = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Veiling Oddity > Bot2; Raging Goblin > Bot2)
+! Bot2.Block(Ornithopter > Veiling Oddity)
+! Bot2.Block(Ornithopter > Raging Goblin)
+[T10 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Memnite > Memnite)
+[T10 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot2.Battlefield = Ornithopter

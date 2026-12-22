@@ -1,0 +1,36 @@
+# Veiling Oddity: on turn 3 its first time counter is removed, not its last, so Bot2's Ornithopter may block Bot1's Memnite.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Veiling Oddity
+Memnite
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Veiling Oddity.Suspend
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Exile.Veiling Oddity.Counters.Time = 3
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
