@@ -1,0 +1,43 @@
+# Acquisition Octopus: "Whenever this creature or equipped creature deals combat damage to a player, draw a card." Bot1 casts
+# the Octopus on turn 1 with its three Moxes. Bot2 has no creatures, so on turn 3 the Octopus attacks unblocked: Bot2 goes
+# 20 -> 18 and Bot1 draws one card (CR 510.2, CR 603.2). Bot1's library is 17 after the opening hand, since the starting
+# player does not draw on turn 1 (CR 103.8a); the turn-3 draw step takes it to 16, and the combat draw to 15.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Acquisition Octopus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acquisition Octopus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 16
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Acquisition Octopus > Bot2)
+Bot1.Pass
+[T4 Bot2.Upkeep]
+? Bot2.Life = 18
+? Bot1.Library.Count = 15
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Library.Count = 15
+Bot1.Battlefield.Acquisition Octopus.Types = Artifact; Creature

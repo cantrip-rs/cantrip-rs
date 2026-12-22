@@ -1,0 +1,63 @@
+# Acquisition Octopus, Reconfigure {2}: it attaches to another target creature you control (CR 702.151a). On turn 3 Bot1 tries to attach the Octopus to
+# Bot2's Ornithopter, which is refused (not a creature you control); it then attaches to its own Memnite with Mox Pearl and Mox
+# Jet, exactly {2}, so the pool is empty after paying. With only Mox Sapphire untapped, unattaching in the second main phase is
+# refused for want of mana. On turn 5 Bot1 unattaches it for {2} from Mox Pearl and Mox Sapphire, and the Octopus is a creature
+# again (CR 702.151b). Bot2's Ornithopter has a different name from Bot1's Memnite, so the AttachedTo check is unambiguous.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Acquisition Octopus
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acquisition Octopus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Acquisition Octopus.Activate(Bot2.Battlefield.Ornithopter; Ability: Attach)
+Bot1.Battlefield.Acquisition Octopus.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Acquisition Octopus.Activate(Ability: Unattach; Mana: short)
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Acquisition Octopus.AttachedTo = Memnite
+? Bot1.Battlefield.Acquisition Octopus.Types = Artifact
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Acquisition Octopus.Activate(Ability: Unattach)
+? Bot1.Mana =
+Bot1.Pass
+[T6 Bot2.Upkeep]
+? Bot1.Battlefield.Acquisition Octopus.Types = Artifact; Creature
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Acquisition Octopus.Types = Artifact; Creature
+Bot1.Battlefield.Acquisition Octopus.Power = 2
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
