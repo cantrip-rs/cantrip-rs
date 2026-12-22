@@ -1,0 +1,47 @@
+# "If you control a Forest" (CR 608.2c): Bot1 casts Roar of Jukai with an Island, only Bot2 controlling a Forest. Bot1's
+# blocked Memnite stays 1/1 and deals 1 to the Ornithopter that blocks it.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Jet
+Mox Ruby
+Memnite
+Ornithopter
+Roar of Jukai
+Island x20
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Hand.Roar of Jukai.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Roar of Jukai

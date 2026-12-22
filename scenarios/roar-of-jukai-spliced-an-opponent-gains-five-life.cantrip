@@ -1,0 +1,45 @@
+# Splice onto Arcane, An opponent gains 5 life: Bot1 casts Kodama's Might ({G}) after blocks on its unblocked
+# Ornithopter and splices Roar of Jukai. Bot2, the only opponent, is at 25 as the spell is cast. Kodama's Might makes
+# the Ornithopter 2/4 and it deals 2; the blocked Memnite gets +2/+2 from the Roar and kills its blocker. Bot1 controls
+# a Forest.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Memnite
+Ornithopter
+Kodama's Might
+Roar of Jukai
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Roar of Jukai)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+? Bot2.Life = 25
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 23
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Hand = Island; Island; Roar of Jukai
