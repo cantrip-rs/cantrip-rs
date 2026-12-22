@@ -1,0 +1,61 @@
+# Disturbed Burial with buyback costs {1}{B} plus {3}: five mana, all from Moxen. Bot2's Lightning Bolt kills Bot1's Ornithopter on
+# turn 2, so it is in Bot1's graveyard. The Burial returns "target creature card from your graveyard" to hand (CR 115.1). Bot2's
+# Lightning Bolt in Bot2's graveyard is refused (not a creature card) and Bot1 the player is refused. Buyback is paid, so the
+# Burial returns to hand as it resolves (CR 702.27a).
+
+[Bot1 Deck]
+Disturbed Burial
+Ornithopter
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Disturbed Burial.Cast(Bot2.Graveyard.Lightning Bolt; Kicked: 1)
+! Bot1.Hand.Disturbed Burial.Cast(Bot1; Kicked: 1)
+Bot1.Hand.Disturbed Burial.Cast(Bot1.Graveyard.Ornithopter; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Disturbed Burial; Island; Ornithopter
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Lightning Bolt
