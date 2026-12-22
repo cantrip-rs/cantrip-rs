@@ -1,0 +1,44 @@
+# Triumph of Saint Katherine dies to Terror on turn 2 with only five cards in Bot1's library. The 2024-01-12 ruling: with fewer than
+# six cards in the library no cards are exiled and the ability does nothing. Triumph stays in the graveyard and the five cards
+# stay as they were.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Triumph of Saint Katherine
+Plains x3
+Island
+Swamp
+Mountain
+Forest
+Ornithopter
+[Bot2 Deck]
+Swamp
+Mox Jet
+Terror
+Swamp x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Triumph of Saint Katherine.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Triumph of Saint Katherine)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Triumph of Saint Katherine; Black Lotus
+Bot1.Library = Island; Swamp; Mountain; Forest; Ornithopter
+Exile =

@@ -1,0 +1,36 @@
+# Triumph of Saint Katherine is the first card Bot1 draws on turn 3, so Bot1 may reveal it and cast it for its miracle cost {1}{W}
+# (CR 702.94a). With the {G}{G} of two Mox Emeralds in the pool the cast still owes {W}, which Plains pays; one {G}
+# is left. On turn 5 Triumph attacks: 5 combat damage to Bot2, and lifelink gains Bot1 5 life (CR 702.15b).
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Emerald
+Plains x4
+Triumph of Saint Katherine
+Plains x12
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Triumph of Saint Katherine
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Accept
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+? Bot1.Mana = {G}
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Triumph of Saint Katherine)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 15

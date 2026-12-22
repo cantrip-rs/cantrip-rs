@@ -1,0 +1,53 @@
+# Triumph of Saint Katherine dies to Terror on turn 2, and with Praesidium Protectiva on the stack Bot2 exiles Bot1's graveyard with
+# Tormod's Crypt. Triumph is no longer in the graveyard as the ability resolves, so no cards are exiled by it (the 2024-01-12
+# ruling): the eight cards of Bot1's library stay in order, and only what the Crypt took is in exile.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Triumph of Saint Katherine
+Plains x3
+Island
+Swamp
+Mountain
+Forest
+Ornithopter
+Shock
+Memnite
+Sol Ring
+[Bot2 Deck]
+Swamp
+Mox Jet
+Terror
+Tormod's Crypt
+Swamp x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Triumph of Saint Katherine.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Triumph of Saint Katherine)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Triumph of Saint Katherine; Black Lotus
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Island; Swamp; Mountain; Forest; Ornithopter; Shock; Memnite; Sol Ring
+Bot1.Graveyard =
+Exile = Black Lotus; Triumph of Saint Katherine

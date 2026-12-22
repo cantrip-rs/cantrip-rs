@@ -1,0 +1,54 @@
+# Triumph of Saint Katherine dies to Terror on turn 2 with exactly six cards in Bot1's library: enough for Praesidium Protectiva,
+# so all seven go back on top. [Dice] keeps the pile in order, Triumph first. Bot1 draws it as the first card of turn 3 and casts
+# it for its miracle cost {1}{W} from Plains and Mox Pearl (CR 702.94a), before Bot1 has played a second land.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Triumph of Saint Katherine
+Plains x3
+Island
+Swamp
+Mountain
+Forest
+Ornithopter
+Shock
+[Bot2 Deck]
+Swamp
+Mox Jet
+Terror
+Swamp x17
+
+[Dice]
+1; 1; 1; 1; 1; 1
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Triumph of Saint Katherine.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Triumph of Saint Katherine)
+[T2 Bot2.Main2]
+? Bot1.Library = Triumph of Saint Katherine; Island; Swamp; Mountain; Forest; Ornithopter; Shock
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Triumph of Saint Katherine
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Accept
+? Bot1.Mana =
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Triumph of Saint Katherine
+Bot1.Library = Island; Swamp; Mountain; Forest; Ornithopter; Shock
+Bot1.Graveyard = Black Lotus
