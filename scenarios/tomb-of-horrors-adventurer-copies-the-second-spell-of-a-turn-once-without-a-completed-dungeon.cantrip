@@ -1,0 +1,59 @@
+# The Adventurer takes the initiative, and Bot1 has completed no dungeon. On turn 3 Mox Ruby is the first spell and
+# isn't copied; Lightning Bolt is the second and is copied once, the copy sent at Memnite while the original hits Bot2.
+# On turn 5 the second spell is a Memnite, whose copy becomes a token (CR 707.10f).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tomb of Horrors Adventurer
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Memnite
+Island
+Island x30
+
+[Bot2 Deck]
+Memnite
+Swamp x6
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tomb of Horrors Adventurer.Cast
+Bot1.Search(Island)
+? Initiative = Bot1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot2.Graveyard = Memnite
+[T5 Bot1.Upkeep]
+Bot1.Modes(Stash)
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Token = true
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Memnite#3 = (absent)
+Bot1.Battlefield.Ornithopter#2 = (absent)
