@@ -1,0 +1,48 @@
+# Intervention Pact's payment is {1}{W}{W}: three mana, two of them white. At Bot1's turn-5 upkeep Bot1 makes only {W}{W} (Plains and Mox
+# Pearl): the payment is refused, as it is two mana, not three. Adding Mox Jet's {B} for the generic mana pays it and Bot1 stays in the game.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Swamp
+Intervention Pact
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Intervention Pact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Pass
+[T4 Bot2.Main2]
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+
+[Expect]
+Bot1.Life = 20

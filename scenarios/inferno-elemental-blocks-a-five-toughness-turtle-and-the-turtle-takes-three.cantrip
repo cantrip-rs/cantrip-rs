@@ -1,0 +1,65 @@
+# Inferno Elemental {4}{R}{R}, 4/4: its trigger also fires when it blocks. Bot2 attacks on turn 4 with Aegis Turtle (0/5); Bot1's Elemental blocks it.
+# The trigger resolves before combat damage: the Turtle has Damage 3 and is alive. Turtle's 0 power leaves the Elemental untouched.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Inferno Elemental
+Mountain x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Inferno Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Aegis Turtle > Bot1)
+Bot1.Block(Inferno Elemental > Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Aegis Turtle.Damage = 3
+? Bot1.Battlefield.Inferno Elemental.Damage = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Aegis Turtle
+Bot1.Battlefield.Inferno Elemental.Damage = 0

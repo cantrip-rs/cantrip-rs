@@ -1,0 +1,54 @@
+# Duergar Cave-Guard's {R/W}: +1/+0 until end of turn, paid here with the red Mountain on turn 3. The pump is gone on turn 4 (its
+# power is back to 1 at Bot2's turn 4 check). Unblocked, it attacks for 2 (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Duergar Cave-Guard
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Duergar Cave-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Duergar Cave-Guard.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Duergar Cave-Guard.Power = 2
+? Bot1.Battlefield.Duergar Cave-Guard.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Duergar Cave-Guard > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Duergar Cave-Guard.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Duergar Cave-Guard.Power = 1

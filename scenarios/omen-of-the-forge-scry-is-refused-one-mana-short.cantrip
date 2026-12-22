@@ -1,0 +1,33 @@
+# Omen of the Forge ({1}{R}): "{2}{R}, Sacrifice this enchantment: Scry 2." Black Lotus's three red mana cast the Omen and leave one red
+# floating; Mox Jet adds a second mana. {R}{B} is one short of {2}{R}, so the sacrifice is refused and the Omen stays on the battlefield
+# (CR 602.2, 118.3). Mox Pearl stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Omen of the Forge
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Omen of the Forge.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+! Bot1.Battlefield.Omen of the Forge.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Omen of the Forge.Types = Enchantment

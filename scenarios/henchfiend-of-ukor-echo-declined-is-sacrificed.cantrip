@@ -1,0 +1,39 @@
+# Henchfiend of Ukor: "Echo {1}{B}". Cast on turn 1 for {3}{R} (Black Lotus's red and an Island). At turn 3 upkeep the echo is
+# declined, so Henchfiend of Ukor is sacrificed. The graveyard holds the spent Black Lotus and Henchfiend of Ukor.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Henchfiend of Ukor
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Henchfiend of Ukor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2

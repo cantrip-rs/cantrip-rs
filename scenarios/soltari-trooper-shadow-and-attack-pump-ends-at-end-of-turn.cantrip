@@ -1,0 +1,47 @@
+# Soltari Trooper: shadow (CR 702.28b): it can be blocked only by shadow creatures, and it blocks only shadow creatures. On turn 3 Bot2's Memnite (no shadow) is refused as a blocker.
+# Its attack trigger gives it +1/+1 until end of turn: 2 damage, Bot2 20 -> 18; at the end of turn it is a 1/1 again.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Soltari Trooper
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Soltari Trooper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soltari Trooper > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+[T3 Bot1.Blockers]
+! Bot2.Block(Memnite > Soltari Trooper)
+? Bot1.Battlefield.Soltari Trooper.Power = 2
+? Bot1.Battlefield.Soltari Trooper.Toughness = 2
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Soltari Trooper.Power = 1
+Bot1.Battlefield.Soltari Trooper.Toughness = 1

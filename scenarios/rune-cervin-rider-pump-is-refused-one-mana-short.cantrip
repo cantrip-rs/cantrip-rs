@@ -1,0 +1,36 @@
+# Rune-Cervin Rider ({3}{W}): its ability "{G/W}{G/W}" is refused one mana short (1 untapped sources). Mox Pearl, Mox Sapphire,
+# Mox Jet, Mox Ruby pay for the Rune-Cervin Rider itself; Mox Emerald stay untapped for the ability.
+
+[Bot1 Deck]
+Rune-Cervin Rider
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rune-Cervin Rider.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Rune-Cervin Rider.Activate(Ability: gets +1/+1; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

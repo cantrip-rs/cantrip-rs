@@ -1,0 +1,40 @@
+# Battlefly Swarm has flying (CR 702.9): Bot2's Memnite has no flying or reach, so it cannot block; the block is refused and 1 damage gets through.
+
+[Bot1 Deck]
+Mox Jet
+Battlefly Swarm
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Battlefly Swarm.Cast
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battlefly Swarm > Bot2)
+[T3 Bot1.Blockers]
+! Bot2.Block(Memnite > Battlefly Swarm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Battlefly Swarm.Power = 1

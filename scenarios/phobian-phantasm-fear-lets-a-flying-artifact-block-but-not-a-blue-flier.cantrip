@@ -1,0 +1,51 @@
+# Phobian Phantasm (3/3 flying, fear): Bot2 has two fliers on turn 3. Wind Drake is neither black nor an artifact, so fear refuses its block
+# (CR 702.36b); Ornithopter is an artifact creature, so it can block, and dies to the 3 damage. Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Phobian Phantasm
+Plains x17
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Wind Drake
+Ornithopter
+Plains x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phobian Phantasm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Phobian Phantasm > Bot2)
+! Bot2.Block(Wind Drake > Phobian Phantasm)
+Bot2.Block(Ornithopter > Phobian Phantasm)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Phobian Phantasm.Counters.Age = 1

@@ -1,0 +1,62 @@
+# Masked Blackguard (2/1, {2}{B}: +1/+1) is cast on turn 1 with Black Lotus (black). On turn 3 two Swamps and Mox Jet pay {2}{B} for one
+# pump: it attacks as a 3/2 and Bot2 goes to 17. On turn 5 the pump has worn off: the Blackguard is a 2/1 and Bot2 goes to 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Masked Blackguard
+Swamp
+Swamp
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Masked Blackguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Masked Blackguard.Activate(Ability: gets +1/+1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Masked Blackguard.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Masked Blackguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Masked Blackguard.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Masked Blackguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20

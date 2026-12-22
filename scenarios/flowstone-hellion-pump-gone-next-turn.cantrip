@@ -1,0 +1,54 @@
+# Flowstone Hellion ({4}{R}, 3/3 haste, "{0}: This creature gets +1/-1 until end of turn") is cast on turn 1 with five Moxen. Two free
+# activations make it 5/1 until end of turn and it attacks for 5 (Bot2 20 -> 15, no mana spent on the pumps). The pump wears off at
+# end of turn, so by Bot2's turn 4 the Hellion is back to its printed 3/3 with no damage on it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Flowstone Hellion
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flowstone Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Battlefield.Flowstone Hellion.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flowstone Hellion.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Hellion.Power = 5
+? Bot1.Battlefield.Flowstone Hellion.Toughness = 1
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Flowstone Hellion > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[T4 Bot2.Main1]
+[Expect]
+Bot1.Battlefield.Flowstone Hellion.Power = 3
+Bot1.Battlefield.Flowstone Hellion.Toughness = 3

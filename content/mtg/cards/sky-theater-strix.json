@@ -1,0 +1,11 @@
+{
+  "name": "Sky Theater Strix",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, this creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

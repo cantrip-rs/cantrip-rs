@@ -1,0 +1,51 @@
+# Wind Dancer (1/1 flying; {T}: target creature gains flying until end of turn): cast on turn 1 with Black Lotus (blue).
+# On turn 3 a player is not a legal target (the activation aimed at Bot2 is refused), so Wind Dancer taps to give Bot1's Memnite (1/1) flying, before combat. It stays tapped. Bot2 has a ground Memnite
+# (1/1) that cannot block a flyer, so the Memnite's attack deals its 1 damage: Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Black Lotus
+Wind Dancer
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wind Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Wind Dancer.Activate(Bot2)
+Bot1.Battlefield.Wind Dancer.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wind Dancer.Tapped = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot2.Life = 20
+! Bot2.Block(Memnite > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

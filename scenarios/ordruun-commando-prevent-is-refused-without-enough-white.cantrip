@@ -1,0 +1,36 @@
+# Ordruun Commando ({3}{R}): its ability "{W}" is refused with enough mana but too little white (1 untapped sources). Mox Ruby,
+# Mox Pearl, Mox Sapphire, Mox Jet pay for the Ordruun Commando itself; Mox Emerald stay untapped for the ability.
+
+[Bot1 Deck]
+Ordruun Commando
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ordruun Commando.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ordruun Commando.Activate(Ability: Prevent; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

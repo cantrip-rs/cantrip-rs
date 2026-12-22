@@ -1,0 +1,82 @@
+# Siegebreaker Giant's {3}{R}: target creature can't block this turn. Naming Bot2 (a player) is refused first. Turn 5 pays it on Phyrexian Walker (lands: Mountain, Plains, Forest,
+# and Mox Sapphire): the Walker's block is refused, and the Giant hits for 6 (Bot2 20 -> 14). The effect ends: on turn 7 the Walker blocks
+# again, the Giant's trample sends 3 through (Bot2 14 -> 11), and the Walker dies. Bot2 never plays its Islands, so its cleanup
+# discards two of them to hand size (CR 514.1); they sit under the Walker in its graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Siegebreaker Giant
+Mountain
+Plains
+Forest
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Siegebreaker Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Siegebreaker Giant.Activate(Bot2)
+Bot1.Battlefield.Siegebreaker Giant.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Siegebreaker Giant > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Phyrexian Walker > Siegebreaker Giant)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Siegebreaker Giant > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Siegebreaker Giant)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 11
+
+[Expect]
+Bot2.Life = 11
+Bot2.Graveyard = Phyrexian Walker; Island; Island

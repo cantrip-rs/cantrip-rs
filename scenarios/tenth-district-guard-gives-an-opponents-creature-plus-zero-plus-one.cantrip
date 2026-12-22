@@ -1,0 +1,62 @@
+# Tenth District Guard {1}{W}, 2/2: "When this creature enters, target creature gets +0/+1 until end of turn." Bot1 casts it on turn 3 with
+# Mox Pearl (W) and Mox Ruby. The target is Bot2's Ornithopter (0/2): 0/3 on turn 3 (its power is unchanged), 0/2 again on turn 4.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Tenth District Guard
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tenth District Guard.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter#1.Power = 0
+? Bot2.Battlefield.Ornithopter#1.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter#1.Power = 0
+Bot2.Battlefield.Ornithopter#1.Toughness = 2
+Bot1.Battlefield.Tenth District Guard.Power = 2
+Bot1.Battlefield.Tenth District Guard.Toughness = 2

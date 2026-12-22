@@ -1,0 +1,59 @@
+# Storm God's Oracle ({1}{U}{R}, 1/3; {1}: +1/-1; dies: 3 damage to any target). On turn 3, three {1} pumps make it 4/0: it dies, and the
+# dies trigger (any target) is aimed at Bot2. Bot2 goes 20 to 17. Bot2 has no creatures, so the targets are the two players.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Storm God's Oracle
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Storm God's Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Storm God's Oracle.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Storm God's Oracle.Toughness = 2
+? Bot1.Battlefield.Storm God's Oracle.Power = 2
+Bot1.Battlefield.Storm God's Oracle.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Storm God's Oracle.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Storm God's Oracle

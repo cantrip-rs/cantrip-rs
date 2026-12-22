@@ -1,0 +1,8 @@
+{
+  "name": "Ember Hauler",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}, Sacrifice this creature: It deals 2 damage to any target."
+}

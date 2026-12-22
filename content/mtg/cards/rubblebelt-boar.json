@@ -1,0 +1,8 @@
+{
+  "name": "Rubblebelt Boar",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Boar",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, target creature gets +2/+0 until end of turn."
+}

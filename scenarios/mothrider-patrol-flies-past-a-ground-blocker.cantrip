@@ -1,0 +1,35 @@
+# Mothrider Patrol has flying (CR 702.9). Bot2's Memnite has no flying or reach, so it cannot block the attacking Mothrider; the blocking declaration is refused and the attack deals 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mothrider Patrol
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mothrider Patrol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mothrider Patrol > Bot2)
+[T3 Bot1.Blockers]
+! Bot2.Block(Memnite > Mothrider Patrol)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Mothrider Patrol.Power = 1

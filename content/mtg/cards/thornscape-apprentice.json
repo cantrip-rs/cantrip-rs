@@ -1,0 +1,8 @@
+{
+  "name": "Thornscape Apprentice",
+  "manaCost": "{G}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}, {T}: Target creature gains first strike until end of turn.\n{W}, {T}: Tap target creature."
+}

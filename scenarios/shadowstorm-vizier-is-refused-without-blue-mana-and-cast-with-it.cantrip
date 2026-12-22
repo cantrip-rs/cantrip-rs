@@ -1,0 +1,23 @@
+# Shadowstorm Vizier ({U}{B}): the sources tapped (Mox Jet, Mox Pearl) make 2 mana, the cost's worth, but none of it is blue, so the cast is refused
+# (Mana: short); after Mox Sapphire is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Shadowstorm Vizier
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Shadowstorm Vizier.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shadowstorm Vizier.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Shadowstorm Vizier = (absent)

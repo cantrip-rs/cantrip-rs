@@ -1,0 +1,11 @@
+{
+  "name": "Fetid Imp",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Imp",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\n{B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "keywords": [
+    "Flying"
+  ]
+}

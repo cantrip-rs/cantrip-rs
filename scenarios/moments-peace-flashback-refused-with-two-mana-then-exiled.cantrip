@@ -1,0 +1,74 @@
+# Moment's Peace: "Flashback {2}{G}". Cast from hand on turn 3 (Forest's green and Mountain's red) in combat, after Bot2's Grizzly Bears
+# blocks: no combat damage. It goes to the graveyard. On turn 5 the flashback is refused in the main phase with two mana (Forest and
+# Mountain; Mana: short). With the second Forest played it costs {2}{G} (three mana, green present): it prevents combat damage again
+# and is exiled afterwards, not put in the graveyard. Bot2 stays at 20.
+# Expect Bot1.Graveyard.Count = 1 is the spent Black Lotus (sacrificed for mana on turn 1); Moment's Peace itself is exiled by the flashback, not in the graveyard.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Moment's Peace
+Mountain
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Grizzly Bears > Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moment's Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Moment's Peace.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Moment's Peace.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Exile = Moment's Peace
+Bot1.Graveyard.Count = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Fireforger's Puzzleknot",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, it deals 1 damage to any target.\n{2}{R}, Sacrifice this artifact: It deals 1 damage to any target."
+}

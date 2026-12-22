@@ -1,0 +1,60 @@
+# Crackling Triton {2}{U} 2/3; {2}{R}, sacrifice: 2 damage to any target. Bot1 plays a land each turn (Forest, Island, Island) and casts Triton on turn 5,
+# tapping all three. On turn 7 Bot1 has four untapped non-red lands (Forest, Island x3): the {2}{R} ability is refused, Triton is not sacrificed, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Crackling Triton
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crackling Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Crackling Triton.Activate(Target: Bot2; Mana: short)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Crackling Triton.Power = 2

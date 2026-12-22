@@ -1,0 +1,25 @@
+# Narnam Cobra ({2}) is refused one mana short: 1 untapped sources (Mox Pearl) cover everything but one generic mana, so the
+# cast is unpayable.
+
+[Bot1 Deck]
+Narnam Cobra
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Narnam Cobra.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

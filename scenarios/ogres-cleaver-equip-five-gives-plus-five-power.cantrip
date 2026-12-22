@@ -1,0 +1,51 @@
+# Ogre's Cleaver (artifact, {2}): "Equipped creature gets +5/+0." Equip {5}. Grizzly Bears (2/2) is equipped on turn 3 for five mana:
+# Black Lotus's three, Mox Pearl's and Mox Jet's one each. Before Black Lotus is activated, four mana (Pearl, Jet, Emerald, Island)
+# are refused: Mana: short (Black Lotus is cast only after that refusal). Bears become 7/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Ogre's Cleaver
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ogre's Cleaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ogre's Cleaver.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ogre's Cleaver.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 7
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 7
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,35 @@
+# Necra Disciple (1/1, cost {B}): "{G}, {T}: Add one mana of any color." Turn 3 Forest pays the {G} and the Disciple taps for one red mana
+# (the colour chosen on activation). The pool holds exactly {R}, and the Disciple is tapped.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Necra Disciple
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necra Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Necra Disciple.Activate(Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Necra Disciple.Tapped = true
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Necra Disciple.Tapped = true

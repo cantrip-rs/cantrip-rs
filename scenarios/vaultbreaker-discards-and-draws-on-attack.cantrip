@@ -1,0 +1,45 @@
+# Vaultbreaker (4/2, attack trigger: may discard a card, if you do draw a card): cast on turn 1 with Black Lotus (3 red) and Mox Ruby.
+# On turn 3 Bot1 takes the trigger and discards an Island, then draws. The library count (18: the turn-3 draw and the card the trigger draws) is checked after the trigger resolves; Vaultbreaker hits for 4.
+# (Dash {2}{R} is not used.)
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Vaultbreaker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vaultbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vaultbreaker > Bot2)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Life = 20
+Bot1.Library.Count = 18

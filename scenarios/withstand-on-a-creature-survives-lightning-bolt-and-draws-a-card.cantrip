@@ -1,0 +1,72 @@
+# Withstand ({2}{W}, instant: prevent the next 3 damage that would be dealt to any target this turn; draw a card), on a CREATURE. Bot1 casts Ana
+# Disciple (1/1) on turn 3, paid with Forest only, and keeps Mox Pearl, Mox Jet and Mox Ruby untapped. On turn 4 Bot2 casts Lightning Bolt (3 damage)
+# at Ana. Bot1 answers with Withstand (paid by Pearl, Jet and Ruby): the 3 damage is prevented, Ana survives, and Bot1 draws the Island from its library.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ana Disciple
+Withstand
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ana Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Target: Ana Disciple)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Withstand.Cast(Target: Ana Disciple)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ana Disciple.Toughness = 1
+? Bot1.Hand.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ana Disciple.Toughness = 1
+Bot1.Graveyard.Count = 1
+Bot2.Life = 20

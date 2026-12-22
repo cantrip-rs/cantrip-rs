@@ -1,0 +1,30 @@
+# Skittering Heartstopper ({B}): its ability "{B}" is refused with enough mana but too little black (1 untapped sources). Mox
+# Jet pay for the Skittering Heartstopper itself; Mox Pearl stay untapped for the ability.
+
+[Bot1 Deck]
+Skittering Heartstopper
+Mox Jet
+Mox Pearl
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skittering Heartstopper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Skittering Heartstopper.Activate(Ability: gains deathtouch; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

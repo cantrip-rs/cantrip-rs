@@ -1,0 +1,41 @@
+# Rune of Protection: Artifacts ({W}: the next time an artifact source of your choice would deal damage to you this turn, prevent that damage; CR 615.1, 609.7a). Bot1 chooses one Memnite (artifact 1/1). On turn 4 both Memnites attack: the chosen one is prevented, but the second artifact Memnite is not the chosen source, so its 1 damage goes through (20 -> 19). A mutant that prevents any artifact source would leave Bot1 at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Artifacts
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Artifacts.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Artifacts.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Memnite > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Life = 19

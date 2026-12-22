@@ -1,0 +1,40 @@
+# Skittering Heartstopper's {B} deathtouch ability is refused on turn 3 when the only untapped source is Mox Pearl (white): Mox Jet paid for
+# the Heartstopper on turn 1 and is tapped again on turn 3. The Walker blocks and takes 1 damage, survives, and the Heartstopper gains no deathtouch.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Skittering Heartstopper
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skittering Heartstopper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skittering Heartstopper > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Skittering Heartstopper)
+! Bot1.Battlefield.Skittering Heartstopper.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skittering Heartstopper.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Battlefield.Skittering Heartstopper.Toughness = 2
+Bot2.Life = 20

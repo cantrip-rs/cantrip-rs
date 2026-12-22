@@ -1,0 +1,57 @@
+# Sun-Collared Raptor (1/2, trample, {2}{R}: +3/+0) is cast on turn 1 with Black Lotus (red). On turn 3 its pump is refused
+# with only Mountain and Mox Ruby (two mana). Mox Jet is cast, and the pump resolves: 4 damage, Bot2 from 20 to 16.
+# The +3/+0 is gone on turn 5.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Sun-Collared Raptor
+Island
+Island
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sun-Collared Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Sun-Collared Raptor.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sun-Collared Raptor.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sun-Collared Raptor.Power = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sun-Collared Raptor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Sun-Collared Raptor.Power = 1
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Sun-Collared Raptor.Power = 1

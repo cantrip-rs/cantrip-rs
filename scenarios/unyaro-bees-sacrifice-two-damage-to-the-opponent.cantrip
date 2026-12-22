@@ -1,0 +1,59 @@
+# Unyaro Bees: the same sacrifice aimed at the opponent (Target: Bot2) deals exactly 2 damage (20 to 18).
+# The refused attempt with three mana is the same as the Mystic scenario; the fourth mana (Plains) pays it. Bees goes to the graveyard.
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Unyaro Bees
+Plains
+Plains
+Forest
+Plains x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Unyaro Bees.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Unyaro Bees.Activate(Ability: {3}{G}; Target: Bot2; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Unyaro Bees.Activate(Ability: {3}{G}; Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Unyaro Bees

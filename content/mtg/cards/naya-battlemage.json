@@ -1,0 +1,8 @@
+{
+  "name": "Naya Battlemage",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}, {T}: Target creature gets +2/+0 until end of turn.\n{W}, {T}: Tap target creature."
+}

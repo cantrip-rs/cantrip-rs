@@ -1,0 +1,40 @@
+# Hellkite Overlord ({4}{B}{R}{R}{G}) is refused with enough mana but too little red: 8 untapped sources (Mox Jet, Mox Emerald,
+# Mox Ruby, Mox Pearl, Mox Sapphire, Plains, Island, Swamp) and one too few red among them.
+
+[Bot1 Deck]
+Hellkite Overlord
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Plains
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Hellkite Overlord.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

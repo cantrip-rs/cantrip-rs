@@ -1,0 +1,56 @@
+# Briarhorn: "Flash" (CR 702.8a) and "When this creature enters, target creature gets +3/+3 until end of turn." Cast for its full cost {3}{G} at Bot2's end step on turn 2 (Mox Emerald, Mox Jet, Mox Pearl and Forest). It stays on the battlefield (no evoke, so no sacrifice). Its enter trigger targets Memnite: 1/1 -> 4/4 until end of turn, back to 1/1 on turn 3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Memnite
+Briarhorn
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Briarhorn.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Briarhorn.Power = 3
+Bot1.Battlefield.Briarhorn.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

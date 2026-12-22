@@ -1,0 +1,45 @@
+# Phobian Phantasm (3/3 flying, fear): Bot2's Walking Corpse is black, so fear alone would let it block (CR 702.36b), but it has no
+# flying or reach (CR 702.9b), so its block is refused. On turn 3, with the first {B} of the cumulative upkeep paid, the Phantasm's 3 damage
+# takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Phobian Phantasm
+Plains x17
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Walking Corpse
+Plains x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phobian Phantasm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Phobian Phantasm > Bot2)
+! Bot2.Block(Walking Corpse > Phobian Phantasm)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Phobian Phantasm.Counters.Age = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Agent of Horizons",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{2}{U}: This creature can't be blocked this turn."
+}

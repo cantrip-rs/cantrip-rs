@@ -1,0 +1,47 @@
+# Searchlight Geist's {3}{B} deathtouch ability (CR 702.2b) on turn 3: Bot1 pays it with four untapped Moxen (Mox Jet for the black). The Geist
+# gains deathtouch until end of turn while still flying. Bot2 has no flying blocker, so the attack goes through (20 -> 18) and the ability
+# is shown on the attacking Geist.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Searchlight Geist
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Searchlight Geist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Searchlight Geist > Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Searchlight Geist.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Searchlight Geist.Keywords = Deathtouch; Flying
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Searchlight Geist.Power = 2
+Bot1.Battlefield.Searchlight Geist.Toughness = 1

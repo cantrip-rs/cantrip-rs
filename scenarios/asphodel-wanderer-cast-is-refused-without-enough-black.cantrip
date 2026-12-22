@@ -1,0 +1,25 @@
+# Asphodel Wanderer ({B}) is refused with enough mana but too little black: 1 untapped sources (Mox Pearl) and no black among
+# them.
+
+[Bot1 Deck]
+Asphodel Wanderer
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Asphodel Wanderer.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

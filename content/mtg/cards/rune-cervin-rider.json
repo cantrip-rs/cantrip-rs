@@ -1,0 +1,11 @@
+{
+  "name": "Rune-Cervin Rider",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Elf Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{G/W}{G/W}: This creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

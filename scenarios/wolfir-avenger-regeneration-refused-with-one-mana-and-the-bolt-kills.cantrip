@@ -1,0 +1,64 @@
+# Wolfir Avenger: "{1}{G}: Regenerate this creature." (CR 701.19a, 118.3). Bot1 casts Wolfir on turn 3 with Mox Emerald, Forest and Mox Pearl, leaving Mox Jet and Mox Sapphire untapped (two mana, black and blue). On turn 4 Bot2's Lightning Bolt deals 3 to the 3/3. Regeneration costs {1}{G}: the two mana are enough but there is no green, so it is refused and the Avenger dies. (The sibling scenario leaves one green mana, one short.) Bot2 discards a Mountain at its turn-2 cleanup (eight cards in hand), so its graveyard holds that Mountain and the Bolt.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Mox Jet
+Wolfir Avenger
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wolfir Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wolfir Avenger)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}
+! Bot1.Battlefield.Wolfir Avenger.Activate(Ability: Regenerate; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Graveyard = Lightning Bolt; Mountain
+
+[Expect]
+Bot1.Battlefield.Wolfir Avenger = (absent)
+Bot2.Graveyard = Lightning Bolt; Mountain

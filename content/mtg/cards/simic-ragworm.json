@@ -1,0 +1,8 @@
+{
+  "name": "Simic Ragworm",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Worm",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{U}: Untap this creature."
+}

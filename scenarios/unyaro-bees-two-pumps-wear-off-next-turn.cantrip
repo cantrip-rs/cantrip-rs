@@ -1,0 +1,71 @@
+# Unyaro Bees: two {G} pumps on turn 5 make it 2/3; it attacks, is unblockable by Bot2's Elvish Mystic (flying), and deals 2 (20 to 18).
+# The pumps end at end of turn: on turn 7 Power reads 0 before the attack, so Bot2 takes 0 from a 0-power Bees.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Unyaro Bees
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Unyaro Bees.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Unyaro Bees.Activate(Ability: {G})
+Bot1.Battlefield.Unyaro Bees.Activate(Ability: {G})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Unyaro Bees.Toughness = 3
+Bot1.Attack(Unyaro Bees > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Unyaro Bees.Power = 0
+Bot1.Attack(Unyaro Bees > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Unyaro Bees.Power = 0

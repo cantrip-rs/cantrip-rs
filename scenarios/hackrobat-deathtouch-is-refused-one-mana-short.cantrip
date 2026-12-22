@@ -1,0 +1,33 @@
+# Hackrobat ({1}{B}{R}): its ability "{B}" is refused one mana short (0 untapped sources). Mox Jet, Mox Ruby, Mox Pearl pay for
+# the Hackrobat itself; nothing stay untapped for the ability.
+
+[Bot1 Deck]
+Hackrobat
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hackrobat.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hackrobat.Activate(Ability: gains deathtouch; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

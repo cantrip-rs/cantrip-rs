@@ -1,0 +1,60 @@
+# Ordruun Commando (4/1, cost {3}{R}): {W}: prevent the next 1 damage that would be dealt to it this turn. Turn 4 Bot2's Memnite (1/1) attacks
+# Bot1, Bot1 blocks with the Commando and pays {W} with Plains. The 1 damage is prevented, the Commando survives with 0 damage, and its
+# 4 damage kills the Memnite. Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Ordruun Commando
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ordruun Commando.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Ordruun Commando > Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ordruun Commando.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ordruun Commando.Damage = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ordruun Commando.Power = 4
+Bot1.Battlefield.Ordruun Commando.Toughness = 1
+Bot1.Battlefield.Ordruun Commando.Damage = 0
+Bot2.Graveyard = Memnite
+Bot1.Life = 20
+Prevented = 1 Memnite > Ordruun Commando by Ordruun Commando

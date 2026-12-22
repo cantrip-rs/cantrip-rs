@@ -1,0 +1,13 @@
+{
+  "name": "Horizon Chimera",
+  "manaCost": "{2}{G}{U}",
+  "type": "Creature — Chimera",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying, trample\nWhenever you draw a card, you gain 1 life.",
+  "keywords": [
+    "Flash",
+    "Flying",
+    "Trample"
+  ]
+}

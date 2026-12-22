@@ -1,0 +1,11 @@
+{
+  "name": "Living Airship",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Metathran",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{G}: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

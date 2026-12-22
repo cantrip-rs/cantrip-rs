@@ -1,0 +1,55 @@
+# Trueheart Duelist ({1}{W} 1/2; Embalm {2}{W}). Turn 1: Mox Pearl's white and a blue from Black Lotus pay the Duelist, Mox Ruby pays a
+# Lightning Bolt on it and it dies. Left: two blue floating from the Lotus, Mox Jet and Mox Emerald = four mana, none of it white, so the
+# embalm is refused (Mana: short): an embalm costing {2}{1} would be paid. The Duelist is still in the graveyard.
+
+[Bot1 Deck]
+Trueheart Duelist
+Lightning Bolt
+Mox Pearl
+Mox Ruby
+Black Lotus
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trueheart Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Trueheart Duelist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Trueheart Duelist; Lightning Bolt; Black Lotus
+? Bot1.Mana = {U}{U}
+! Bot1.Graveyard.Trueheart Duelist.Activate(Ability: Embalm; Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Trueheart Duelist.Activate(Ability: Embalm; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Life = 20

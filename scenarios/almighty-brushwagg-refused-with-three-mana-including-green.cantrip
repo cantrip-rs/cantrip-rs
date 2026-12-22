@@ -1,0 +1,50 @@
+# Almighty Brushwagg: the {3}{G} pump needs four mana. On T3 Bot1 has exactly three: Forest, a second Forest (played T3) and Mox Emerald (G).
+# ! Activate(Mana: short) refuses it. The Brushwagg stays 1/1 and deals 1 (Bot2 20 to 19).
+
+[Bot1 Deck]
+Forest
+Almighty Brushwagg
+Mox Emerald
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Almighty Brushwagg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Almighty Brushwagg.Activate(Mana: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Almighty Brushwagg > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Almighty Brushwagg.Power = 1

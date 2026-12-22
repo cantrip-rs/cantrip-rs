@@ -1,0 +1,50 @@
+# Burlfist Oak: "Whenever you draw a card, this creature gets +2/+2 until end of turn" (2/3 for {2}{G}{G}). Cast on turn 3 with Mox Emerald ({G}), Forest ({G}), Mox Pearl and Mox Jet. On turn 5 Bot1's draw step draws one card, so the Oak is 2/3 -> 4/5 until the end of turn, and it is back to 2/3 on Bot2's turn 6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Burlfist Oak
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burlfist Oak.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Burlfist Oak.Power = 4
+? Bot1.Battlefield.Burlfist Oak.Toughness = 5
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Burlfist Oak.Power = 2
+Bot1.Battlefield.Burlfist Oak.Toughness = 3

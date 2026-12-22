@@ -1,0 +1,8 @@
+{
+  "name": "Bulwark Giant",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Giant Soldier",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "When this creature enters, you gain 5 life."
+}

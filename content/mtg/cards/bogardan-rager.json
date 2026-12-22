@@ -1,0 +1,11 @@
+{
+  "name": "Bogardan Rager",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nWhen this creature enters, target creature gets +4/+0 until end of turn.",
+  "keywords": [
+    "Flash"
+  ]
+}

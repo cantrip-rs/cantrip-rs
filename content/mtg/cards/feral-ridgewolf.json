@@ -1,0 +1,11 @@
+{
+  "name": "Feral Ridgewolf",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Wolf",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Trample\n{1}{R}: This creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

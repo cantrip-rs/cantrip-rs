@@ -1,0 +1,49 @@
+# Riveteers Initiate ({1}{R} 2/2; {1}{B/G}: deathtouch until end of turn). Turn 1: Mox Ruby and Mox Sapphire pay {1}{R}; only Mox Jet's black
+# is untapped, which is one mana, one short of {1}{B/G}: the ability is refused (Mana: short); a cost of {B/G} would be paid.
+# Turn 3: Mox Jet and Mox Ruby pay it and the Initiate has deathtouch.
+
+[Bot1 Deck]
+Riveteers Initiate
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Ornithopter
+Ornithopter
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Riveteers Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Riveteers Initiate.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Riveteers Initiate.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Riveteers Initiate.Keywords = Deathtouch

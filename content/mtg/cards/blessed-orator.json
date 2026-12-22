@@ -1,0 +1,8 @@
+{
+  "name": "Blessed Orator",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Other creatures you control get +0/+1."
+}

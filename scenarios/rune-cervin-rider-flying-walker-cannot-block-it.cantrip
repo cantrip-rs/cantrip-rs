@@ -1,0 +1,54 @@
+# Rune-Cervin Rider (2/2 flying, cost {3}{W}): cast on turn 1 with Forest + Mox Ruby + Mox Jet + Mox Pearl (Pearl supplies the {W}). Bot2's
+# Phyrexian Walker (0/3, no reach) cannot block it; the refusal is shown on turn 3, and the Rider deals 2 (Bot2 20 -> 18).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Rune-Cervin Rider
+Plains
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rune-Cervin Rider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rune-Cervin Rider > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Phyrexian Walker > Rune-Cervin Rider)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Rune-Cervin Rider.Keywords = Flying
+Bot1.Battlefield.Rune-Cervin Rider.Power = 2

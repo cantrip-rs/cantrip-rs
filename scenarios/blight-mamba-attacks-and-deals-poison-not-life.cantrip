@@ -1,0 +1,38 @@
+# Blight Mamba ({1}{G}, 1/1 infect): cast on turn 1 with Mox Emerald (G) and an Island. Unblocked on turn 3, its damage to Bot2 is
+# poison counters, not life loss: Bot2 goes to 1 poison and stays at 20 life.
+
+[Bot1 Deck]
+Mox Emerald
+Blight Mamba
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blight Mamba.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blight Mamba > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 20

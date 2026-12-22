@@ -1,0 +1,26 @@
+# Wolfir Avenger ({1}{G}{G}): the sources tapped (Mox Emerald, Mox Pearl, Mox Sapphire) make 3 mana, the cost's worth, but only 1 of it is green (2
+# needed), so the cast is refused (Mana: short); after Forest is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Forest
+Wolfir Avenger
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wolfir Avenger.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wolfir Avenger.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Wolfir Avenger = (absent)

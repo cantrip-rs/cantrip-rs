@@ -1,0 +1,27 @@
+# Ordruun Commando ({3}{R}) is refused one mana short: 3 untapped sources (Mox Ruby, Mox Pearl, Mox Sapphire) cover everything
+# but one generic mana, so the cast is unpayable.
+
+[Bot1 Deck]
+Ordruun Commando
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ordruun Commando.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

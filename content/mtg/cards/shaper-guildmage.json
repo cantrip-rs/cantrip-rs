@@ -1,0 +1,8 @@
+{
+  "name": "Shaper Guildmage",
+  "manaCost": "{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Target creature gains first strike until end of turn.\n{B}, {T}: Target creature gets +1/+0 until end of turn."
+}

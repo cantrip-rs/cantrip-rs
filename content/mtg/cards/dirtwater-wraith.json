@@ -1,0 +1,11 @@
+{
+  "name": "Dirtwater Wraith",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Wraith",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\n{B}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Swampwalk"
+  ]
+}

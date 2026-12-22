@@ -1,0 +1,45 @@
+# Flowstone Overseer ({R}{R} ability): cast on turn 1 with Mox Pearl, Mox Sapphire, Black Lotus (3 red) and activated on turn 3. The sources tapped
+# for the ability (Mox Pearl, Mox Sapphire, Mox Ruby) make 3 mana, the cost's worth, but only 1 of it is red (2 needed), so the activation is refused
+# (Mana: short); after Mountain is added and tapped it is activated (CR 602.2b, 118.3).
+# Bot2 (a player) is refused as the target of this creature-targeting ability; a creature is accepted.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Mountain
+Flowstone Overseer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flowstone Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Flowstone Overseer.Activate(Target: Flowstone Overseer; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Flowstone Overseer.Activate(Target: Bot2)
+Bot1.Battlefield.Flowstone Overseer.Activate(Target: Flowstone Overseer)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Flowstone Overseer.Power = 5
+Bot1.Battlefield.Flowstone Overseer.Toughness = 3

@@ -1,0 +1,45 @@
+# Blood Cultist {1}{B}{R}, 1/1: "{T}: This creature deals 1 damage to target creature." On turn 3 it pings Bot2's Memnite to death; the Memnite was dealt
+# damage by the Cultist this turn, so the Cultist gets a +1/+1 counter and is 2/2. A ping at Bot2 (a player) is refused.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Blood Cultist
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Blood Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Blood Cultist.Activate(Ability: {T}; Bot2)
+Bot1.Battlefield.Blood Cultist.Activate(Ability: {T}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Blood Cultist.Power = 2
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Blood Cultist.Power = 2

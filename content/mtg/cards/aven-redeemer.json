@@ -1,0 +1,11 @@
+{
+  "name": "Aven Redeemer",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Bird Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}: Prevent the next 2 damage that would be dealt to any target this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

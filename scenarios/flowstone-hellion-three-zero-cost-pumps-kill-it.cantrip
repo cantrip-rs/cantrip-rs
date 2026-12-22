@@ -1,0 +1,49 @@
+# Flowstone Hellion's {0}: +1/-1 repeated: three activations on turn 1 take it from 3/3 to 6/0, so it dies to state-based actions before it can
+# attack. It goes to Bot1's graveyard and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Flowstone Hellion
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flowstone Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Battlefield.Flowstone Hellion.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flowstone Hellion.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flowstone Hellion.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Hellion = (absent)
+
+[Expect]
+Bot1.Graveyard = Flowstone Hellion
+Bot2.Life = 20

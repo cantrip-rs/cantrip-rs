@@ -1,0 +1,32 @@
+# Rakshasa Deathdealer ({B}{G}): its ability "{B}{G}" is refused one mana short (1 untapped sources). Mox Jet, Mox Emerald pay
+# for the Rakshasa Deathdealer itself; Swamp stay untapped for the ability.
+
+[Bot1 Deck]
+Rakshasa Deathdealer
+Mox Jet
+Mox Emerald
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rakshasa Deathdealer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Rakshasa Deathdealer.Activate(Ability: gets +2/+2; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

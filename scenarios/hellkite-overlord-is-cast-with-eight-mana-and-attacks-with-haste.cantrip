@@ -1,0 +1,86 @@
+# Hellkite Overlord ({4}{B}{R}{R}{G}, 8/8 flying, trample, haste) is cast on turn 1 with eight mana: Black Lotus (RRR), Mox Jet (B),
+# Mox Ruby (R), Mox Emerald (G), Mox Sapphire (U) and Mox Pearl (W). It attacks the same turn for 8 (Bot2 to 12) with haste.
+# On turn 3 Mox Ruby pays {R} for +1/+0; Memnite cannot block the flier, Ornithopter (flying) blocks and 7 tramples over (Bot2 to 5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Hellkite Overlord
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mountain
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hellkite Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellkite Overlord.Power = 8
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Hellkite Overlord > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hellkite Overlord.Activate(Ability: gets +1/+0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellkite Overlord.Power = 9
+? Bot1.Battlefield.Hellkite Overlord.Toughness = 8
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hellkite Overlord > Bot2)
+! Bot2.Block(Memnite > Hellkite Overlord)
+Bot2.Block(Ornithopter > Hellkite Overlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hellkite Overlord.Power = 9
+Bot2.Life = 5
+Bot1.Life = 20

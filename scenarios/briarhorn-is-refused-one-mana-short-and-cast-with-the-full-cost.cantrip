@@ -1,0 +1,26 @@
+# Briarhorn ({3}{G}): Mox Emerald alone makes 1 mana; the cast is refused (Mana: short) because even the evoke cost {1}{G} (2 mana) is out of reach (with 3 mana the evoke
+# cost would be payable, so the refusal cannot be made at one mana short). After Mox Pearl, Mox Sapphire and Mox Jet are added and tapped it is cast for its full cost (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Briarhorn
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Briarhorn.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Briarhorn.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Briarhorn = (absent)

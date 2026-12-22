@@ -1,0 +1,67 @@
+# Siegebreaker Giant's {3}{R} "target creature can't block this turn" is refused on turn 3 with three mana and no red: Bot1 taps Mountain, Mox Ruby and
+# Mox Pearl in its main phase (the mana empties), so Mox Jet, Mox Emerald and Mox Sapphire remain untapped during declare attackers: three mana,
+# one short, no red. Giant (6/3) is cast turn 1 with Mountain, Mox Ruby, Mox Pearl, Mox Jet and Mox Emerald (five mana). Bot2 casts
+# Phyrexian Walker (0/3) on turn 2. The ability is refused on Bot2's Walker.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Siegebreaker Giant
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Siegebreaker Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Siegebreaker Giant > Bot2)
+! Bot1.Battlefield.Siegebreaker Giant.Activate(Bot2.Battlefield.Phyrexian Walker; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Siegebreaker Giant.Power = 6
+Bot2.Pass
+? Bot1.Battlefield.Siegebreaker Giant.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Siegebreaker Giant.Power = 6
+Bot1.Battlefield.Siegebreaker Giant.Tapped = true

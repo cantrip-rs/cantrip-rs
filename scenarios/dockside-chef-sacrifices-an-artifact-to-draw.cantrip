@@ -1,0 +1,47 @@
+# Dockside Chef ({B}, 1/2): "{1}{B}, Sacrifice an artifact or creature: Draw a card." A Plains cannot be sacrificed (refused). On turn 3 the
+# Chef sacrifices Mox Ruby (an artifact) and draws: Mox Ruby is in the graveyard; Bot1's library goes 12 to 10 (turn-3 draw, then Chef draw).
+
+[Bot1 Deck]
+Mox Jet
+Dockside Chef
+Mox Ruby
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dockside Chef.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Dockside Chef.Activate
+! Bot1.Choose(Plains)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 10
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Mox Ruby
+Bot1.Library.Count = 10
+Bot1.Battlefield.Dockside Chef.Tapped = false

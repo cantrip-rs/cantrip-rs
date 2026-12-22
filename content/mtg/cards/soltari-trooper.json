@@ -1,0 +1,11 @@
+{
+  "name": "Soltari Trooper",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Soltari Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature attacks, it gets +1/+1 until end of turn.",
+  "keywords": [
+    "Shadow"
+  ]
+}

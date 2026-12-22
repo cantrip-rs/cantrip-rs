@@ -1,0 +1,11 @@
+{
+  "name": "Prognostic Sphinx",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying\nDiscard a card: This creature gains hexproof until end of turn. Tap it.\nWhenever this creature attacks, scry 3.",
+  "keywords": [
+    "Flying"
+  ]
+}

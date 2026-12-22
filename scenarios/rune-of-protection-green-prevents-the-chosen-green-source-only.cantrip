@@ -1,0 +1,46 @@
+# Rune of Protection: Green ({1}{W}; {W}: the next time a green source of your choice would deal damage to you this turn, prevent that damage; CR 615.1, 609.7a).
+# Turn 4 beginning of combat: Bot1 chooses Llanowar Elves (green, 1/1). Raging Goblin (red) cannot be chosen. Both attack: the Elves' damage is prevented, Raging Goblin deals 1: Bot1 20 -> 19.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Green
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Raging Goblin
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Green.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Green.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Raging Goblin)
+Bot1.Choose(Llanowar Elves)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves; Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

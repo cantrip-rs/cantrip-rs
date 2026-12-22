@@ -1,0 +1,32 @@
+# Benalish Veteran ({2}{W}): with Mox Sapphire, Mox Jet, Mox Ruby (3 mana, but no white mana) the cast is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Benalish Veteran
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Benalish Veteran.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Benalish Veteran = (absent)

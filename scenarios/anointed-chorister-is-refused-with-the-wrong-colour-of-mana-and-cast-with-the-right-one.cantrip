@@ -1,0 +1,24 @@
+# Anointed Chorister ({W}): with only black mana (a Mox: the cost's amount but not its colour) the cast is refused (Mana: short,
+# CR 601.2f, 106.1); after a Black Lotus is tapped for white it is cast and goes on the stack.
+
+[Bot1 Deck]
+Mox Jet
+Anointed Chorister
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Anointed Chorister.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Anointed Chorister.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Anointed Chorister = (absent)

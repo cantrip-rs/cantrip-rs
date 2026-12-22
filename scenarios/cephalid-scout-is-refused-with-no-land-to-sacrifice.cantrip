@@ -1,0 +1,45 @@
+# Cephalid Scout's ability needs a land to sacrifice. On turn 3 Bot1 has mana to spare (Mox Sapphire, Mox Pearl and Mox Jet, untapped: three mana for {2}{U}) but no
+# land on the battlefield, so the ability is refused and nothing is drawn or sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Cephalid Scout
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Scout.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cephalid Scout.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cephalid Scout.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Life = 20

@@ -1,0 +1,46 @@
+# Goblin Picker: the {R}, {T} and discard cost needs a card in hand. T1 empties the hand (Mountain played, Black Lotus and Goblin Picker cast,
+# four 0-cost Moxen cast). On T3 the only card drawn is a Mountain, played as the land drop, so the hand is empty while Mountain and
+# Mox Ruby (both untapped) make {R} available. The activation is refused; the Picker stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Picker
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Picker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Goblin Picker.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Picker.Tapped = false
+Bot1.Hand.Count = 0

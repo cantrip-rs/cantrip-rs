@@ -1,0 +1,11 @@
+{
+  "name": "Electrostatic Field",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\nWhenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent.",
+  "keywords": [
+    "Defender"
+  ]
+}

@@ -1,0 +1,59 @@
+# Moment's Peace ({1}{G}; Flashback {2}{G}). Turn 1: Mox Emerald and Mox Sapphire pay {1}{G} and it resolves into the graveyard.
+# Mox Pearl, Mox Jet and Mox Ruby are untapped: three mana but none of it green, so the flashback is refused (Mana: short);
+# a flashback costing {2}{1} would be paid. Turn 3: the Emerald is untapped again, and Emerald, Pearl and Jet pay the flashback:
+# Moment's Peace is exiled, not in the graveyard.
+
+[Bot1 Deck]
+Moment's Peace
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Moment's Peace.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+! Bot1.Graveyard.Moment's Peace.Cast(Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Moment's Peace.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Moment's Peace
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,36 @@
+# Ceta Disciple {U}, 1/1: "{G}, {T}: Add one mana of any color." On turn 3 Forest's G pays the {G}, Ceta taps for one red, and Lightning Bolt
+# hits Bot2 (20 -> 17). Ceta is tapped and Island only makes blue, so a second Bolt is refused (Mana: short).
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Forest
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ceta Disciple.Activate(Ability: {G}; Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ceta Disciple.Tapped = true

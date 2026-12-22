@@ -1,0 +1,8 @@
+{
+  "name": "Pitchburn Devils",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Devil",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, it deals 3 damage to any target."
+}

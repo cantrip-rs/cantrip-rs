@@ -1,0 +1,61 @@
+# Henchfiend of Ukor: "Echo {1}{B}" (not its {3}{R} cost). Cast on turn 1 for {3}{R} (Black Lotus's red and an Island). Bot1 keeps
+# its second Black Lotus for the echo. At turn 3 upkeep the echo is paid with {1}{B}: Black Lotus's black and the Island's blue.
+# Henchfiend of Ukor stays. On turn 3 its {B/R} pump is refused with no mana (Mana: short), then paid with the red of a Mountain
+# (4/2). On turn 5 the pump has worn off (3/2), and the echo is not asked again.
+# Expect Bot1.Graveyard = Black Lotus; Black Lotus: both Black Lotuses (spent for mana) are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Henchfiend of Ukor
+Island
+Mountain
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Henchfiend of Ukor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.PayCost(Spend: B, U)
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Henchfiend of Ukor.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Henchfiend of Ukor.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Henchfiend of Ukor.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Henchfiend of Ukor.Power = 3
+
+[Expect]
+Bot1.Battlefield.Henchfiend of Ukor.Toughness = 2
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = Black Lotus; Black Lotus

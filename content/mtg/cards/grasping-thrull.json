@@ -1,0 +1,11 @@
+{
+  "name": "Grasping Thrull",
+  "manaCost": "{3}{W}{B}",
+  "type": "Creature — Thrull",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, it deals 2 damage to each opponent and you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

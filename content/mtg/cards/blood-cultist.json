@@ -1,0 +1,8 @@
+{
+  "name": "Blood Cultist",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: This creature deals 1 damage to target creature.\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature."
+}

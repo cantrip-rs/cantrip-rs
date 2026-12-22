@@ -1,0 +1,33 @@
+# Masked Blackguard ({1}{B}): its ability "{2}{B}" is refused one mana short (2 untapped sources). Mox Jet, Mox Pearl pay for
+# the Masked Blackguard itself; Swamp, Mox Sapphire stay untapped for the ability.
+
+[Bot1 Deck]
+Masked Blackguard
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Masked Blackguard.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Masked Blackguard.Activate(Ability: gets +1/+1; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

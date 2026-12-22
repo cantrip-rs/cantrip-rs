@@ -1,0 +1,57 @@
+# Revered Elder (1/2, cost {2}{W}): {1}: prevent the next 1 damage that would be dealt to it this turn. Turn 4 Bot2's Memnite (1/1)
+# attacks, the Elder blocks, and Bot1 pays the {1} with Mox Emerald. The Memnite's 1 damage is prevented (Elder Damage 0), and the
+# Elder's 1 power kills the Memnite. Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Emerald
+Revered Elder
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Revered Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Revered Elder > Memnite)
+
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Revered Elder.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Revered Elder.Damage = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Revered Elder.Power = 1
+Bot1.Battlefield.Revered Elder.Toughness = 2
+Bot1.Battlefield.Revered Elder.Damage = 0
+Bot2.Graveyard = Memnite
+Bot1.Life = 20
+Prevented = 1 Memnite > Revered Elder by Revered Elder

@@ -1,0 +1,46 @@
+# Moonglove Changeling ({2}{B}, 2/2 Changeling; "{B}: This creature gains deathtouch until end of turn."): on turn 1 Bot1 casts it with
+# all three Moxen (Jet, Pearl, Emerald), so every source is tapped and the {B} deathtouch is refused as Mana: short. On turn 3 Mox Jet
+# pays {B} and the Changeling gains deathtouch.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Moonglove Changeling
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Moonglove Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Moonglove Changeling.Activate(Ability: This creature gains deathtouch until end of turn; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Moonglove Changeling.Activate(Ability: This creature gains deathtouch until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moonglove Changeling.Keywords = Changeling; Deathtouch
+
+[Expect]
+Bot1.Battlefield.Moonglove Changeling.Keywords = Changeling; Deathtouch

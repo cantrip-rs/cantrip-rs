@@ -1,0 +1,8 @@
+{
+  "name": "Research Assistant",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{3}{U}, {T}: Draw a card, then discard a card."
+}

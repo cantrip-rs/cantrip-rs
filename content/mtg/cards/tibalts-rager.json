@@ -1,0 +1,8 @@
+{
+  "name": "Tibalt's Rager",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature dies, it deals 1 damage to any target.\n{1}{R}: This creature gets +2/+0 until end of turn."
+}

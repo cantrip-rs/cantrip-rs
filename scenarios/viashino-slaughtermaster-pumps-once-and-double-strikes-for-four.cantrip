@@ -1,0 +1,73 @@
+# Viashino Slaughtermaster {1}{R}, 1/1, double strike. {B}{G}: +1/+1 until end of turn, once each turn. On turn 5 Bot1 pumps once with
+# Mox Jet (B) and Mox Emerald (G): 2/2. The second activation is refused though a Swamp (B) and a Forest (G) are untapped. The attack
+# deals 2 first-strike and 2 regular damage: Bot2 goes from 20 to 16. The pump ends at the end of turn 5 (power 1 on turn 6).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Viashino Slaughtermaster
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Viashino Slaughtermaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Viashino Slaughtermaster.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Slaughtermaster.Power = 2
+? Bot1.Battlefield.Viashino Slaughtermaster.Toughness = 2
+! Bot1.Battlefield.Viashino Slaughtermaster.Activate
+Bot1.Attack(Viashino Slaughtermaster > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Viashino Slaughtermaster.Power = 1
+Bot1.Battlefield.Viashino Slaughtermaster.Toughness = 1
+Bot1.Battlefield.Viashino Slaughtermaster.Keywords = DoubleStrike

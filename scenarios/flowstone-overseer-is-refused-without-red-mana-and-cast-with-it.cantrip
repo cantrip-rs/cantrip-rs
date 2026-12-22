@@ -1,0 +1,26 @@
+# Flowstone Overseer ({2}{R}{R}{R}): the sources tapped (Black Lotus (3 white), Mox Pearl, Mox Sapphire) make 5 mana, the cost's worth, but none of it
+# is red, so the cast is refused (Mana: short); after Black Lotus (3 red) is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Flowstone Overseer
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Flowstone Overseer.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flowstone Overseer.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Flowstone Overseer = (absent)

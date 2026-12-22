@@ -1,0 +1,60 @@
+# Stromgald Crusader: on turn 3 Swamp pays {B} for flying. Memnite cannot block it (no flying), and the white Votary cannot
+# block it (protection from white, and no flying). Both blocks are refused, so Bot2 goes to 18.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Stromgald Crusader
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Votary of the Conclave
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stromgald Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Votary of the Conclave.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stromgald Crusader.Activate(Ability: gains flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stromgald Crusader.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Crusader > Bot2)
+! Bot2.Block(Memnite > Stromgald Crusader)
+! Bot2.Block(Votary of the Conclave > Stromgald Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

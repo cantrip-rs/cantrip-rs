@@ -1,0 +1,52 @@
+# Dreamstone Hedron ({6} artifact): "{T}: Add {C}{C}{C}." Turn 1 is cast with Black Lotus and three moxen; Mox Sapphire stays untapped.
+# Turn 3: Bot1 draws Juggernaut ({4}, 5/3). The Hedron's {C}{C}{C} and Mox Sapphire's blue pay its four mana, so the three colourless
+# mana are spent on the spell: the pool is empty afterwards and the Hedron is tapped. Juggernaut is on the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Dreamstone Hedron
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dreamstone Hedron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dreamstone Hedron.Activate(Ability: Add {C}{C}{C})
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Juggernaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Juggernaut.Power = 5
+Bot1.Battlefield.Dreamstone Hedron.Tapped = true
+Bot1.Hand.Count = 0

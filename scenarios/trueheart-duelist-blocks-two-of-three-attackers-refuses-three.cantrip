@@ -1,0 +1,64 @@
+# Trueheart Duelist can block an additional creature (two blockers total, not three). T4 Bot2 attacks with Memnite, Memnite#2 and
+# Grizzly Bears. Blocking all three is refused (`!`). Blocking two Memnites works. Grizzly Bears is unblocked: Bot1 goes 20 to 18.
+# The mutant block_allowance(2) (three blockers) would accept the `!` line, so this scenario kills it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Trueheart Duelist
+Island
+Island
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Memnite
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Trueheart Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1; Memnite#2; Grizzly Bears > Bot1)
+[T4 Bot2.DeclareBlockers]
+! Bot1.Block(Trueheart Duelist > Memnite#1; Trueheart Duelist > Memnite#2; Trueheart Duelist > Grizzly Bears)
+Bot1.Block(Trueheart Duelist > Memnite#1; Trueheart Duelist > Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

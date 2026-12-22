@@ -1,0 +1,26 @@
+# Deathbellow Raider ({1}{R}) is refused with enough mana but too little red: 2 untapped sources (Mox Pearl, Mox Sapphire) and
+# no red among them.
+
+[Bot1 Deck]
+Deathbellow Raider
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Deathbellow Raider.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

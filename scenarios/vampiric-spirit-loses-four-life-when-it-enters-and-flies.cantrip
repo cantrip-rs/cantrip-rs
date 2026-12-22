@@ -1,0 +1,31 @@
+# Vampiric Spirit {2}{B}{B} 4/3 Flying: "When this creature enters, you lose 4 life." (CR 603.2, CR 119.3). Black Lotus gives three {B}
+# and Mox Jet one more, so the Spirit is cast on turn 1 with four black mana. The enters trigger goes on the stack and resolves: Bot1
+# goes from 20 to 16 and the Spirit is a 4/3 with flying (labels from the card, CR 702.9).
+
+[Bot1 Deck]
+Vampiric Spirit
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampiric Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Vampiric Spirit.Power = 4
+Bot1.Battlefield.Vampiric Spirit.Toughness = 3
+Bot1.Battlefield.Vampiric Spirit.Keywords = Flying

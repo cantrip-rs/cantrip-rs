@@ -1,0 +1,62 @@
+# Viashivan Dragon ({2}{R}{R}{G}{G} 4/4 Flying). T2 Bot2 casts Memnite (no flying, 1/1). T3 Bot1 attacks with the Dragon: Memnite cannot block it
+# (! Bot2.Block, flying). Unblocked, it deals 4 (Bot2 20 to 16) and still has flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Forest
+Viashivan Dragon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viashivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Viashivan Dragon > Bot2)
+! Bot2.Block(Memnite > Viashivan Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Viashivan Dragon.Keywords = Flying

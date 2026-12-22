@@ -1,0 +1,52 @@
+# Shadowstorm Vizier: "Flying" and "Whenever you cycle or discard a card, this creature gets +1/+1 until end of turn." On turn 3 Bot1 cycles Wreck Remover ({2}, Moxen): the cycle discards the card, so the Vizier is 1/3 -> 2/4 until end of turn. It attacks with Bot2's Memnite unable to block it (flying), and it deals 2 to Bot2 (20 -> 18).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Shadowstorm Vizier
+Wreck Remover
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowstorm Vizier.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wreck Remover.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shadowstorm Vizier.Power = 2
+? Bot1.Battlefield.Shadowstorm Vizier.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shadowstorm Vizier > Bot2)
+[T3 Bot1.Blockers]
+! Bot2.Block(Memnite > Shadowstorm Vizier)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Shadowstorm Vizier.Power = 2
+Bot1.Graveyard = Wreck Remover

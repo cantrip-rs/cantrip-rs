@@ -1,0 +1,69 @@
+# Flowstone Mauler {4}{R}{R}, 4/5 trample: "{R}: +1/-1 until end of turn." Bot2 casts Memnite on turn 2. On turn 3 Mountain pays {R}: Mauler is 5/4 and
+# Bot2 blocks with Memnite (1/1); 4 tramples over (20 -> 16) and Memnite dies. Mauler is 4/5 again afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Flowstone Mauler
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flowstone Mauler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Flowstone Mauler.Activate(Ability: {R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Mauler.Power = 5
+? Bot1.Battlefield.Flowstone Mauler.Toughness = 4
+Bot1.Attack(Flowstone Mauler > Bot2)
+Bot2.Block(Memnite > Flowstone Mauler)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T3 Bot1.End]
+Bot1.Pass
+
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Flowstone Mauler.Power = 4
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Flowstone Mauler.Power = 4
+Bot1.Battlefield.Flowstone Mauler.Toughness = 5

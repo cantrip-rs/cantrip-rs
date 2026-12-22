@@ -1,0 +1,8 @@
+{
+  "name": "Blightsoil Druid",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}, Pay 1 life: Add {G}."
+}

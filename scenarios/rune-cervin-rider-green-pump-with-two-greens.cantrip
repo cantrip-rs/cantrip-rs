@@ -1,0 +1,59 @@
+# Rune-Cervin Rider: both hybrid symbols of {G/W}{G/W} can be paid with green. Same turn 1 cast. On turn 3 Bot1 pays the pump with Forest
+# ({G}) and Mox Emerald ({G}): the Rider is 3/3 and attacks for 3 (Bot2 20 -> 17). The Plains in hand is not needed. On turn 4 it is 2/2.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Rune-Cervin Rider
+Plains
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rune-Cervin Rider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Rune-Cervin Rider.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rune-Cervin Rider.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rune-Cervin Rider > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Rune-Cervin Rider.Power = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Rune-Cervin Rider.Power = 2
+Bot1.Battlefield.Rune-Cervin Rider.Toughness = 2

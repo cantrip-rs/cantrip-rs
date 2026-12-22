@@ -1,0 +1,55 @@
+# Keldon Champion: "Echo {2}{R}{R}." Cast on turn 1 for {2}{R}{R} (Island's blue, Black Lotus's three red). Bot1 keeps its second Black
+# Lotus for the echo. At Bot1's turn 3 upkeep the echo trigger asks, and the payment is {2}{R}{R}: Black Lotus's red and the Island's blue.
+# Keldon Champion stays. At turn 5 upkeep it came under control before the last upkeep, so the echo is not asked again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Keldon Champion
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.PayCost(Spend: R, R, R, U)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Keldon Champion.Power = 3
+Bot1.Battlefield.Keldon Champion.Toughness = 2
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = Black Lotus; Black Lotus

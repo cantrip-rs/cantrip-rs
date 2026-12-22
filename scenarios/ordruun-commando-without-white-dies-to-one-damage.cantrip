@@ -1,0 +1,54 @@
+# Ordruun Commando (4/1, cost {3}{R}; {W}: prevent the next 1 damage to it this turn). This deck has no white source at all: no Plains
+# and no Mox Pearl (Mox Ruby, Mox Jet, Mox Emerald and Mountains only). The Commando is cast with three Moxen and a Mountain. Turn 4 Bot2's
+# Memnite attacks, the Commando blocks, and its {W} activation is refused (mana short, no white to pay it; a {1} cost would be payable
+# from the untapped Mountains). The Memnite's 1 damage is not prevented: the Commando dies, and its 4 damage kills the Memnite too.
+# Bot1 takes nothing, the attack was blocked.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Ordruun Commando
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ordruun Commando.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Ordruun Commando > Memnite)
+! Bot1.Battlefield.Ordruun Commando.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Ordruun Commando
+Bot2.Graveyard = Memnite
+Bot1.Life = 20
+Prevented = (absent)

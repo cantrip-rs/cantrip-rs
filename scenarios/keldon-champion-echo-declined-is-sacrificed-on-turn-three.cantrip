@@ -1,0 +1,40 @@
+# Keldon Champion: "Echo {2}{R}{R}." Cast on turn 1 (Black Lotus's red and an Island). Its ETB deals 3 to Bot2 (20 to 17). At Bot1's turn 3
+# upkeep the echo trigger is declined, so Keldon Champion is sacrificed: the graveyard holds Black Lotus and Keldon Champion.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Keldon Champion
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Keldon Champion.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2

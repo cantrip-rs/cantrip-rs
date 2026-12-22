@@ -1,0 +1,32 @@
+# Briarhorn's evoke {1}{G} (CR 702.74a): cast for it on turn 3 with two Moxen, its enters trigger gives Memnite +3/+3 until end of turn, and
+# its evoke trigger sacrifices it. Memnite attacks for 1 + 3 = 4: Bot2 20 -> 16.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Memnite
+Briarhorn
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Briarhorn.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Triggers(sacrifice; target creature gets)
+Bot1.Target(Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Briarhorn
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Jet

@@ -1,0 +1,27 @@
+# Vaultbreaker (Dash {2}{R}) is refused with enough mana but too little red: 3 untapped sources (Mox Pearl, Mox Sapphire, Mox
+# Jet) and no red among them.
+
+[Bot1 Deck]
+Vaultbreaker
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Vaultbreaker.Cast(Ability: Dash; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

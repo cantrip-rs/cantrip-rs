@@ -1,0 +1,45 @@
+# Hackrobat {1}{B}{R}, 2/3: "{R}: This creature gets +2/-2." On turn 3 Mox Ruby's red pump makes it 4/1 and it attacks for 4 (20 -> 16). After combat,
+# with only Forest (green) untapped, the {B} deathtouch is refused for colour. On turn 1 it is refused for mana (short) right after it is cast.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Hackrobat
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hackrobat.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hackrobat.Activate(Ability: {B}; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hackrobat.Activate(Ability: {R})
+Bot1.Attack(Hackrobat > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Hackrobat.Activate(Ability: {B}; Mana: short)
+? Bot2.Life = 16
+? Bot1.Battlefield.Hackrobat.Toughness = 1
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16

@@ -1,0 +1,36 @@
+# Gavony Trapper: "{2}, {T}: Tap target creature." On turn 3 Bot1 has one untapped Island, one mana short of {2}, so the ability
+# is refused and neither creature is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gavony Trapper
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gavony Trapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Gavony Trapper.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Gavony Trapper.Tapped = false

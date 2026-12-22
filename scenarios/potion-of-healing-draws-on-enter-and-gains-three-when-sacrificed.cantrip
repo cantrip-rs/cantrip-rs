@@ -1,0 +1,64 @@
+# Potion of Healing {1}{W} artifact: "When this artifact enters, draw a card." and "{W}, {T}, Sacrifice this artifact: You gain 3 life." On turn 3
+# Bot1 casts it (Mox Pearl W, Mox Ruby) and draws: hand is two cards. On turn 5 it pays {W} (Mox Pearl), taps and sacrifices the Potion:
+# Bot1 goes from 20 to 23 life and the Potion is in the graveyard.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Potion of Healing
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Potion of Healing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Potion of Healing.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Potion of Healing
+Bot1.Battlefield.Potion of Healing = (absent)

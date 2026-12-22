@@ -1,0 +1,35 @@
+# Barbarian Lunatic ({2}{R}): its ability "{2}{R}" is refused one mana short (2 untapped sources). Mox Ruby, Mox Pearl, Mox
+# Sapphire pay for the Barbarian Lunatic itself; Mountain, Mox Jet stay untapped for the ability.
+
+[Bot1 Deck]
+Barbarian Lunatic
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Barbarian Lunatic.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Barbarian Lunatic.Activate(Ability: Sacrifice; Bot1.Battlefield.Barbarian Lunatic; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

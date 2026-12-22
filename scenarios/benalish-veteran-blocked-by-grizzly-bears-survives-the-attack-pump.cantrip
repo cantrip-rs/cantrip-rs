@@ -1,0 +1,59 @@
+# Benalish Veteran attacks on turn 3 as a 3/3 and is blocked by Bot2's Grizzly Bears (2/2, cast turn 2 with Mox Emerald and Forest).
+# The Bears deal 2: the 3/3 survives (an unpumped 2/2 would die). The Veteran deals 3 and the Bears die.
+
+[Bot1 Deck]
+Black Lotus
+Benalish Veteran
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benalish Veteran.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Benalish Veteran > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Grizzly Bears > Benalish Veteran)
+? Bot1.Battlefield.Benalish Veteran.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Benalish Veteran.Power = 2
+Bot1.Battlefield.Benalish Veteran.Toughness = 2
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20

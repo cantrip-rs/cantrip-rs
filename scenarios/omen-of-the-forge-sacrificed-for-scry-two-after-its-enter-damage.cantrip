@@ -1,0 +1,46 @@
+# Omen of the Forge: "{2}{R}, Sacrifice this enchantment: Scry 2." Cast on turn 1 (Black Lotus's red) and its ETB deals 2 to Bot2 (20 to 18).
+# On turn 3 Bot1 draws Mountain (the top card), then the second Black Lotus pays {2}{R}, the Omen is sacrificed, and its scry 2 looks at
+# Lightning Bolt and Plains. Bot1 keeps Lightning Bolt on top and puts Plains on the bottom (a scry 1 or scry 3 would not match that arrange).
+# The graveyard then holds both Black Lotuses and the Omen: three cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Omen of the Forge
+Island
+Island
+Island
+Island
+Mountain
+Lightning Bolt
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Omen of the Forge.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Omen of the Forge.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Count = 3

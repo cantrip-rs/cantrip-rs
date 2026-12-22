@@ -1,0 +1,48 @@
+# Naya Battlemage {2}{G}, 2/2: "{W}, {T}: Tap target creature." Cast on turn 3, on turn 5 Mox Pearl's white taps Bot2's Memnite; aimed at Bot2 (a player)
+# the tap is refused. Bot2 stays at 20 and the Memnite reads as tapped.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Naya Battlemage
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Naya Battlemage.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Naya Battlemage.Activate(Ability: {W}, {T}; Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Naya Battlemage.Activate(Ability: {W}, {T}; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Tapped = true

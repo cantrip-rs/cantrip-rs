@@ -1,0 +1,8 @@
+{
+  "name": "Esper Battlemage",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: Prevent the next 2 damage that would be dealt to you this turn.\n{B}, {T}: Target creature gets -1/-1 until end of turn."
+}

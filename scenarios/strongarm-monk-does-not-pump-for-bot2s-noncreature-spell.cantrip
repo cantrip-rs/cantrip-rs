@@ -1,0 +1,43 @@
+# Strongarm Monk: "you cast" only. On Turn 2 Bot2 casts Black Lotus (a noncreature spell): the Monk stays 3/3 on Bot1's turn.
+
+[Bot1 Deck]
+Black Lotus
+Strongarm Monk
+Plains
+Mox Sapphire
+Ornithopter
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Strongarm Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Strongarm Monk.Power = 3
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Strongarm Monk.Power = 3
+Bot1.Battlefield.Strongarm Monk.Toughness = 3

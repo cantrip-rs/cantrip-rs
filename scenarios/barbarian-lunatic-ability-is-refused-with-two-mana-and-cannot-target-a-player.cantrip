@@ -1,0 +1,46 @@
+# Barbarian Lunatic's ability costs {2}{R}. On turn 3 only Mountain and Mox Ruby are available (two mana, no third source), so the
+# activation is refused. Mox Jet is then cast, making the cost payable, but a player is not a legal target: the activation aimed at
+# Bot2 is refused, so Bot1 targets the Ornithopter (0/2), which dies to 2 damage. Bot2's life stays at 20.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Barbarian Lunatic
+Mox Ruby
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbarian Lunatic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Barbarian Lunatic.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Barbarian Lunatic.Activate(Bot2)
+Bot1.Battlefield.Barbarian Lunatic.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Barbarian Lunatic = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 20

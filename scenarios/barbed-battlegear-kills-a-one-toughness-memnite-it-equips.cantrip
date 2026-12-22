@@ -1,0 +1,32 @@
+# Barbed Battlegear: "Equipped creature gets +4/-1." Equip {2}. A Memnite (1/1) equipped with it would be 5/0, so state-based actions put it into
+# the graveyard (CR 704.5f) and the Battlegear stays on the battlefield unattached. Two Black Lotuses pay the {3} cast and the {2} equip.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Barbed Battlegear
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Barbed Battlegear.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Barbed Battlegear.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Barbed Battlegear.Types = Artifact

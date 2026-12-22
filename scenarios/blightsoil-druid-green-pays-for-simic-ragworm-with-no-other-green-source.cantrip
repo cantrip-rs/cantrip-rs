@@ -1,0 +1,51 @@
+# Blightsoil Druid {1}{B}, 1/2: "{T}, Pay 1 life: Add {G}." With no Forest in play, its {G} is the only green for Simic Ragworm ({3}{G}) on turn 3,
+# paid with three Moxen. Bot1 pays 1 life (20 -> 19) to make the green.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Blightsoil Druid
+Simic Ragworm
+Mox Pearl
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blightsoil Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Blightsoil Druid.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Simic Ragworm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot1.Battlefield.Blightsoil Druid.Tapped = true
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Simic Ragworm.Power = 3

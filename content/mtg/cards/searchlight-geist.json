@@ -1,0 +1,11 @@
+{
+  "name": "Searchlight Geist",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\n{3}{B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+  "keywords": [
+    "Flying"
+  ]
+}

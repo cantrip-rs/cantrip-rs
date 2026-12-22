@@ -1,0 +1,8 @@
+{
+  "name": "Fan Bearer",
+  "manaCost": "{W}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{2}, {T}: Tap target creature."
+}

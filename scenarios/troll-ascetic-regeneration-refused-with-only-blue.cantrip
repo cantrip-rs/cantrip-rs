@@ -1,0 +1,62 @@
+# Troll Ascetic (3/2 hexproof; {1}{G} regenerate). Bot1 has only Islands by T4, so the regeneration is refused (`!`, Mana: short, wrong colour).
+# Bears (2/2) deal 2 to the Troll (toughness 2): it dies. The Troll (3 power) kills the Bears too. Bot2 Life stays 20 (Bears blocked). Graveyards: Bot1 Black Lotus and Troll Ascetic; Bot2 Black Lotus and Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Troll Ascetic
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Troll Ascetic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Troll Ascetic > Grizzly Bears)
+! Bot1.Battlefield.Troll Ascetic.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard.Troll Ascetic.Power = 3
+Bot2.Graveyard.Count = 2
+Bot2.Graveyard.Grizzly Bears.Power = 2

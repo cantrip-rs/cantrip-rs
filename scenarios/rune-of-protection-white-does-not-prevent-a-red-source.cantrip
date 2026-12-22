@@ -1,0 +1,46 @@
+# Rune of Protection: White does not prevent a red source: the chosen white Savannah Lions is prevented, and Raging Goblin (red, not chosen) hits for 1 (CR 609.7a).
+# Turn 4: Savannah Lions and Raging Goblin attack together: Bot1 20 -> 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: White
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Raging Goblin
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: White.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: White.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions; Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

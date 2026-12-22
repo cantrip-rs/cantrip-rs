@@ -1,0 +1,39 @@
+# Mardu Shadowspear's attack trigger ("each opponent loses 1 life") happens on attack, even when the attacker is blocked: Bot2's 0/3 Phyrexian
+# Walker blocks the 1/1 Shadowspear, so no combat damage reaches Bot2, but the trigger still takes Bot2 from 20 to 19. The Shadowspear survives
+# (it takes 0 from the Walker).
+
+[Bot1 Deck]
+Mox Jet
+Mardu Shadowspear
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mardu Shadowspear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mardu Shadowspear > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Mardu Shadowspear)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Mardu Shadowspear.Toughness = 1
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

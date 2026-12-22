@@ -1,0 +1,51 @@
+# Wolfir Avenger: "{1}{G}: Regenerate this creature." (CR 701.19a). Bot2 discards a Mountain at its turn-2 cleanup (eight cards in hand), so its graveyard holds that Mountain as well as the Bolt. Cast at Bot2's end step on turn 2 (as in the flash scenario), Bot1 keeps Mox Emerald, Forest and Mox Pearl untapped through turn 3. On turn 4 Bot2's Lightning Bolt deals 3 to the 3/3; Bot1 regenerates in response by paying {1}{G} with Mox Pearl and Forest, so the Avenger survives the damage, tapped and with its damage removed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Wolfir Avenger
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wolfir Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wolfir Avenger)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Wolfir Avenger.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wolfir Avenger.Power = 3
+Bot1.Battlefield.Wolfir Avenger.Tapped = true
+Bot2.Graveyard = Lightning Bolt; Mountain

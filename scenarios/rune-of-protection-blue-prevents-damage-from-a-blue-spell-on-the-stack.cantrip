@@ -1,0 +1,42 @@
+# Rune of Protection: Blue: the chosen source can be a spell (CR 609.7a: "a source of your choice" is any object). Bot2 casts Psionic Blast (blue) at Bot1 on turn 2; Bot1 taps Mox Pearl,
+# activates the Rune with the Blast on the stack and chooses it, so the 4 damage to Bot1 is prevented (Bot1 stays on 20); the Blast's 2 damage to its own controller is unaffected (Bot2 18).
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Rune of Protection: Blue
+Island x20
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Psionic Blast
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Blue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Psionic Blast.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Blue.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Psionic Blast)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18

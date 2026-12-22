@@ -1,0 +1,11 @@
+{
+  "name": "Flowstone Hellion",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Hellion Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\n{0}: This creature gets +1/-1 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

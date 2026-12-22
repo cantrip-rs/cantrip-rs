@@ -1,0 +1,48 @@
+# Mothrider Patrol: "{3}{W}, {T}: Tap target creature." (CR 602.2). Four mana is paid from Mox Pearl (for white) and three other lands, the Patrol taps as part of the cost, and Bot2's Memnite is tapped on resolution. With the Patrol already tapped, the ability is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mothrider Patrol
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mothrider Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Mothrider Patrol.Activate(Bot2)
+Bot1.Battlefield.Mothrider Patrol.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Mothrider Patrol.Tapped = true
+! Bot1.Battlefield.Mothrider Patrol.Activate(Bot2.Battlefield.Memnite; Cost: short)
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mothrider Patrol.Tapped = true

@@ -1,0 +1,35 @@
+# Searchlight Geist (2/1 flying, cost {2}{B}): cast on turn 1 with Mox Jet's black plus two other Moxen. On turn 3 the Geist attacks; Bot2's
+# Phyrexian Walker (no flying, no reach) cannot block it, so the 2 damage goes through (20 -> 18). Its {3}{B} deathtouch ability is not used here.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Searchlight Geist
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Searchlight Geist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Searchlight Geist > Bot2)
+! Bot2.Block(Phyrexian Walker > Searchlight Geist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Searchlight Geist.Keywords = Flying

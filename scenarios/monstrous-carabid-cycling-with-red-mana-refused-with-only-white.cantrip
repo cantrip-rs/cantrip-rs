@@ -1,0 +1,33 @@
+# Monstrous Carabid's cycling {B/R}: with only Mox Pearl (white) untapped on turn 1 the cycling is refused (no black or red source). Then Mox Ruby's
+# red pays it and the Carabid is cycled for a card. The Carabid goes to the graveyard and the Bot1 draw is the top card, a Mountain.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Monstrous Carabid
+Plains
+Plains
+Plains
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Monstrous Carabid.Activate(Ability: Cycling; Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monstrous Carabid.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Monstrous Carabid
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Hand = Plains; Plains; Plains; Plains; Mountain

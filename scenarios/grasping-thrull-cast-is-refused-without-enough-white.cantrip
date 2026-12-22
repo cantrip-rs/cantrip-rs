@@ -1,0 +1,29 @@
+# Grasping Thrull ({3}{W}{B}) is refused with enough mana but too little white: 5 untapped sources (Mox Jet, Mox Sapphire, Mox
+# Ruby, Mox Emerald, Island) and no white among them.
+
+[Bot1 Deck]
+Grasping Thrull
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grasping Thrull.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

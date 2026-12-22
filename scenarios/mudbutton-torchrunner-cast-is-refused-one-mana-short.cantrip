@@ -1,0 +1,26 @@
+# Mudbutton Torchrunner ({2}{R}) is refused one mana short: 2 untapped sources (Mox Ruby, Mox Pearl) cover everything but one
+# generic mana, so the cast is unpayable.
+
+[Bot1 Deck]
+Mudbutton Torchrunner
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mudbutton Torchrunner.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

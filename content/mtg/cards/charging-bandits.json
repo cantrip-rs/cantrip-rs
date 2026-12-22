@@ -1,0 +1,8 @@
+{
+  "name": "Charging Bandits",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, it gets +2/+0 until end of turn."
+}

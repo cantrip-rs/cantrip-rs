@@ -1,0 +1,71 @@
+# Stromgald Crusader (2/1, protection from white): on turn 3 Mox Jet and two Swamps pay {B}{B} for +1/+0 and {B} for flying, so it
+# is a 3/1 flyer. Bot2's Memnite cannot block it (no flying): the block is refused, and Bot2 goes from 20 to 17. On turn 4
+# (Bot2's turn) the flying and the +1/+0 have worn off. On turn 5 the Crusader is 2/1 without flying, so Memnite may block it:
+# the block is allowed, and the two 1-toughness creatures trade.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Stromgald Crusader
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stromgald Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stromgald Crusader.Activate(Ability: gets +1/+0)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stromgald Crusader.Activate(Ability: gains flying)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Stromgald Crusader.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Crusader > Bot2)
+! Bot2.Block(Memnite > Stromgald Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Stromgald Crusader.Power = 2
+? Bot1.Battlefield.Stromgald Crusader.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Stromgald Crusader > Bot2)
+Bot2.Block(Memnite > Stromgald Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Stromgald Crusader

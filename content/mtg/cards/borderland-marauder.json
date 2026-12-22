@@ -1,0 +1,8 @@
+{
+  "name": "Borderland Marauder",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, it gets +2/+0 until end of turn."
+}

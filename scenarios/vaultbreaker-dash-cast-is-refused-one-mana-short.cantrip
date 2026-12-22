@@ -1,0 +1,26 @@
+# Vaultbreaker (Dash {2}{R}) is refused one mana short: 2 untapped sources (Mox Ruby, Mox Pearl) cover everything but one
+# generic mana, so the cast is unpayable.
+
+[Bot1 Deck]
+Vaultbreaker
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Vaultbreaker.Cast(Ability: Dash; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

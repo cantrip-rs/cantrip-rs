@@ -1,0 +1,8 @@
+{
+  "name": "Ana Disciple",
+  "manaCost": "{G}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}, {T}: Target creature gains flying until end of turn.\n{B}, {T}: Target creature gets -2/-0 until end of turn."
+}

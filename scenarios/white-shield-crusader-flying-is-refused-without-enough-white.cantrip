@@ -1,0 +1,32 @@
+# White Shield Crusader ({W}{W}): its ability "{W}" is refused with enough mana but too little white (1 untapped sources). Mox
+# Pearl, Plains pay for the White Shield Crusader itself; Mox Sapphire stay untapped for the ability.
+
+[Bot1 Deck]
+White Shield Crusader
+Mox Pearl
+Mox Sapphire
+Plains
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Shield Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.White Shield Crusader.Activate(Ability: gains flying; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

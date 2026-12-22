@@ -1,0 +1,11 @@
+{
+  "name": "Gibbering Barricade",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Nightmare Wall",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Defender\n{2}{B}, Sacrifice a creature: You gain 1 life and draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

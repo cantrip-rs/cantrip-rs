@@ -1,0 +1,36 @@
+# Stromgald Crusader ({B}{B}): its ability "{B}{B}" is refused with enough mana but too little black (2 untapped sources). Mox
+# Jet, Swamp pay for the Stromgald Crusader itself; Swamp, Mox Pearl stay untapped for the ability.
+
+[Bot1 Deck]
+Stromgald Crusader
+Mox Jet
+Mox Pearl
+Swamp
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stromgald Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Stromgald Crusader.Activate(Ability: gets +1/+0; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

@@ -1,0 +1,51 @@
+# Votary of the Conclave's {2}{G} regeneration is refused on turn 4: Mox Emerald (the only green source) was tapped on turn 3. Mox Pearl
+# and an Island are untapped: two mana, one short. Bot2's Lightning Bolt destroys the Votary.
+
+[Bot1 Deck]
+Mox Pearl
+Votary of the Conclave
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Votary of the Conclave.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Votary of the Conclave)
+! Bot1.Battlefield.Votary of the Conclave.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Votary of the Conclave = (absent)
+Bot1.Life = 20
+Bot2.Life = 20

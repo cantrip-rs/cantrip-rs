@@ -1,0 +1,8 @@
+{
+  "name": "White Shield Crusader",
+  "manaCost": "{W}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from black\n{W}: This creature gains flying until end of turn.\n{W}{W}: This creature gets +1/+0 until end of turn."
+}

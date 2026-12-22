@@ -1,0 +1,57 @@
+# Gorilla Chieftain is cast on turn 1 with Black Lotus (green) and Forest. On turn 4 two Shocks total 4 damage; the
+# {1}{G} regeneration needs two sources and only the one untapped Forest is there (one short), so it is refused and dies.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Gorilla Chieftain
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Shock
+Shock
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gorilla Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gorilla Chieftain)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gorilla Chieftain)
+? Stack.Count = 1
+! Bot1.Battlefield.Gorilla Chieftain.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Gorilla Chieftain; Black Lotus
+Bot2.Graveyard = Shock; Shock
+Bot1.Life = 20

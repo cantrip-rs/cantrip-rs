@@ -1,0 +1,27 @@
+# Rune of Protection: Red costs {1}{W} (CR 202.1, 118.5): Mox Jet (B) and Mox Ruby (R) make two mana but no white, so the Rune cannot be
+# cast on turn 1 and stays in hand with the four Islands: five cards in hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Rune of Protection: Red
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Rune of Protection: Red.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Rune of Protection: Red = (absent)

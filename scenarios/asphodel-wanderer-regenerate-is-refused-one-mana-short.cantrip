@@ -1,0 +1,31 @@
+# Asphodel Wanderer ({B}): its ability "{2}{B}" is refused one mana short (2 untapped sources). Mox Jet pay for the Asphodel
+# Wanderer itself; Swamp, Mox Pearl stay untapped for the ability.
+
+[Bot1 Deck]
+Asphodel Wanderer
+Mox Jet
+Mox Pearl
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Asphodel Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Asphodel Wanderer.Activate(Ability: Regenerate; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

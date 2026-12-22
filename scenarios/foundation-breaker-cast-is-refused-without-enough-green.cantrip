@@ -1,0 +1,28 @@
+# Foundation Breaker ({3}{G}, Evoke {1}{G}) is refused with enough mana but no green: 4 untapped sources (Mox Pearl, Mox Sapphire, Mox Jet, Mox Ruby)
+# and no green among them. Four is the whole of the printed cost {3}{G} but for the green, so a cost with the green pip dropped would be payable.
+
+[Bot1 Deck]
+Foundation Breaker
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Foundation Breaker.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

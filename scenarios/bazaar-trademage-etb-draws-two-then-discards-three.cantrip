@@ -1,0 +1,41 @@
+# Bazaar Trademage ({2}{U}, 3/4 Flying; ETB: draw two cards, then discard three). Cast on turn 1 with three moxen. The ETB draws two Islands
+# (hand 3 to 5), then three cards are discarded: Plains, Plains and Island. Hand is 2 cards, library 12 to 10, graveyard holds the three discards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bazaar Trademage
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bazaar Trademage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Plains; Island)
+? Bot1.Hand.Count = 2
+? Bot1.Library.Count = 10
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 10
+Bot1.Graveyard = Island; Plains; Plains

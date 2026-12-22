@@ -1,0 +1,49 @@
+# Rune of Protection: Artifacts ({1}{W}; {W}: the next time an artifact source of your choice would deal damage to you this turn, prevent that damage; CR 615.1).
+# Turn 4: Bot1 chooses Memnite (artifact creature, 1/1). Muck Rats (black, not an artifact) cannot be chosen. Memnite and Muck Rats attack: the Memnite's 1 is prevented, Muck Rats deals 1: 20 -> 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Artifacts
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Memnite
+Muck Rats
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Artifacts.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Muck Rats.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Artifacts.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Muck Rats)
+Bot1.Choose(Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Muck Rats > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

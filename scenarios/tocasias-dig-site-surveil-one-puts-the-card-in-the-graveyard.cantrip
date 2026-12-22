@@ -1,0 +1,50 @@
+# Tocasia's Dig Site, "{3}, {T}: Surveil 1." Bot1 has four mana sources (Dig Site plus Moxen) on turn 3: three Moxen pay {3} and Dig Site taps.
+# The surveil looks at the top card (Forest, after the turn-3 draw of Mountain) and Bot1 puts it into the graveyard: Arrange with nothing kept on top.
+# Dig Site is tapped, and the library shrinks by two (draw and surveil). Arrange( | Forest) puts the surveiled Forest in the graveyard.
+
+[Bot1 Deck]
+Tocasia's Dig Site
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Mountain
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tocasia's Dig Site.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tocasia's Dig Site.Activate(Ability: {3}, {T})
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+? Bot1.Battlefield.Tocasia's Dig Site.Tapped = true
+
+[Expect]
+Bot1.Graveyard = Forest
+Bot1.Battlefield.Tocasia's Dig Site.Tapped = true
+Bot1.Library.Count = 20

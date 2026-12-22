@@ -1,0 +1,11 @@
+{
+  "name": "Sarpadian Simulacrum",
+  "manaCost": "{R}",
+  "type": "Artifact Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\n{3}{R}, Sacrifice this creature: It deals 4 damage to target creature.",
+  "keywords": [
+    "Haste"
+  ]
+}

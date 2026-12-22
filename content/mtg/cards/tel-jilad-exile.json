@@ -1,0 +1,8 @@
+{
+  "name": "Tel-Jilad Exile",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Troll Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}{G}: Regenerate this creature."
+}

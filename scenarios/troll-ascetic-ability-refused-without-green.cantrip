@@ -1,0 +1,58 @@
+# Troll Ascetic (ability {1}{G}): refused for lack of green. On turn 3 only Mox Pearl, Mox Pearl untapped in main: 2 sources but 0 green for the 1 the cost needs, so the ability is refused (Mana: short). The drawn Mox Emerald supplies it and the ability is paid.
+
+[Bot1 Deck]
+Troll Ascetic
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Ornithopter
+Ornithopter
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Troll Ascetic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Troll Ascetic.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Troll Ascetic.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Troll Ascetic.Power = 3

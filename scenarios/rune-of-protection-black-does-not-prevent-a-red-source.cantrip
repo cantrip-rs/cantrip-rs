@@ -1,0 +1,51 @@
+# Rune of Protection: Black: the chosen black Muck Rats#1 is prevented, and Raging Goblin (red, not chosen) is not: it hits for 1 (CR 609.7a, 615.1).
+# Bot2 attacks with Muck Rats#1 and Raging Goblin at turn 4: Bot1 20 -> 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Black
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Muck Rats
+Muck Rats
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Black.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Black.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Muck Rats#1)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Muck Rats#1; Raging Goblin > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

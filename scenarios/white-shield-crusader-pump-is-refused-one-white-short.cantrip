@@ -1,0 +1,39 @@
+# White Shield Crusader's {W}{W} pump is refused on turn 3: Mox Pearl and the first Plains pay for the Crusader's cast, leaving only
+# the newly played Plains (one white). The pump is one mana short, so the Crusader stays 2/1.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+White Shield Crusader
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Shield Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.White Shield Crusader.Activate(Ability: gets +1/+0; Mana: short)
+? Bot1.Battlefield.White Shield Crusader.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.White Shield Crusader.Power = 2
+Bot2.Life = 20

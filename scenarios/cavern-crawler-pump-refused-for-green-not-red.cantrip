@@ -1,0 +1,40 @@
+# Cavern Crawler ({R}: +1/-1): T1 Forest played, Black Lotus red pays the Crawler. T3 a second Forest (only green): the {R} pump is refused
+# (Mana: short, a wrong-colour source). The Crawler stays 0/3.
+
+[Bot1 Deck]
+Black Lotus
+Cavern Crawler
+Forest
+Forest
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cavern Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Cavern Crawler.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cavern Crawler.Power = 0
+Bot1.Battlefield.Cavern Crawler.Toughness = 3

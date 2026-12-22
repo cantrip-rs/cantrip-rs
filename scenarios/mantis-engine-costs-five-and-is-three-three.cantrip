@@ -1,0 +1,44 @@
+# Mantis Engine ({5}, 3/3): on turn 7 Bot1 has Black Lotus (3, Blue) and Plains on the battlefield and no other mana source (the Island and Forest
+# are still in hand). Four mana is short, so the cast is refused. Then Bot1 plays Forest, taps it, and the five mana pay for a 3/3 on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mantis Engine
+Plains
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Mantis Engine.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mantis Engine.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mantis Engine.Power = 3
+Bot1.Battlefield.Mantis Engine.Toughness = 3

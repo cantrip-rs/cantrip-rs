@@ -1,0 +1,47 @@
+# Devotee of Strength ({4}{G} ability): cast on turn 1 with Black Lotus (3 green) and activated on turn 3. The sources tapped for the ability (Mox
+# Pearl, Mox Sapphire, Mox Jet, Mox Ruby, Plains) make 5 mana, the cost's worth, but none of it is green, so the activation is refused (Mana: short);
+# after Mox Emerald is added and tapped it is activated (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Devotee of Strength
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Devotee of Strength.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Devotee of Strength.Activate(Target: Devotee of Strength; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Devotee of Strength.Activate(Target: Devotee of Strength)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Devotee of Strength.Power = 5
+Bot1.Battlefield.Devotee of Strength.Toughness = 4

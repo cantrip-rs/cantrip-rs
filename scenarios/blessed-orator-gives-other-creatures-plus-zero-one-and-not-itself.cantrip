@@ -1,0 +1,32 @@
+# Blessed Orator: "Other creatures you control get +0/+1." Cast on turn 1 for {3}{W} (Black Lotus's white, two of its mana plus an Island),
+# then Grizzly Bears (cast with the second Black Lotus) is 2/3 while the Orator itself stays 1/4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blessed Orator
+Grizzly Bears
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blessed Orator.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Blessed Orator.Toughness = 4

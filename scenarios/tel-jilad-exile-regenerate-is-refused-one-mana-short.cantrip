@@ -1,0 +1,36 @@
+# Tel-Jilad Exile ({3}{G}): its ability "{1}{G}" is refused one mana short (1 untapped sources). Mox Emerald, Mox Pearl, Mox
+# Sapphire, Mox Jet pay for the Tel-Jilad Exile itself; Forest stay untapped for the ability.
+
+[Bot1 Deck]
+Tel-Jilad Exile
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tel-Jilad Exile.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tel-Jilad Exile.Activate(Ability: Regenerate; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

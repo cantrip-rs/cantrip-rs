@@ -1,0 +1,80 @@
+# Vectis Silencers ({2}{U} 1/2 artifact creature; {2}{B}: gains deathtouch until end of turn). T1 Lotus (blue) casts it. T3 Jet (B),
+# Ruby and Pearl pay {2}{B}: deathtouch. The 1/2 attacks; Bot2's Wall of Water (0/5, cast T2 off Bot2's Black Lotus) blocks. One damage
+# would not kill a 0/5, so the Wall dying shows deathtouch. Keyword Deathtouch on T3, (absent) on T5.
+
+[Bot1 Deck]
+Black Lotus
+Vectis Silencers
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Water
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Vectis Silencers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wall of Water.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Vectis Silencers.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vectis Silencers.Keywords = Deathtouch
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vectis Silencers > Bot2)
+Bot2.Block(Wall of Water > Vectis Silencers)
+[T3 Bot1.Main2]
+? Bot2.Graveyard.Wall of Water.Toughness = 5
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Mox Jet.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Vectis Silencers.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Vectis Silencers.Power = 1
+Bot1.Battlefield.Vectis Silencers.Keywords = (absent)
+Bot2.Graveyard.Count = 2
+Bot2.Graveyard.Wall of Water.Toughness = 5
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,26 @@
+# Foundation Breaker's evoke {1}{G} (CR 702.74a): cast for it on turn 1 with two Moxen, its enters trigger destroys Mox Jet and its evoke
+# trigger sacrifices it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Foundation Breaker
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Foundation Breaker.Cast(Ability: Evoke)
+Bot1.Triggers(sacrifice; destroy)
+Bot1.Target(Mox Jet)
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Foundation Breaker; Mox Jet
+Bot1.Battlefield = Mox Emerald

@@ -1,0 +1,11 @@
+{
+  "name": "Cephalid Scout",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Octopus Wizard Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{2}{U}, Sacrifice a land: Draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Thran War Machine",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nThis creature attacks each combat if able."
+}

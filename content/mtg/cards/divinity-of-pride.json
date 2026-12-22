@@ -1,0 +1,12 @@
+{
+  "name": "Divinity of Pride",
+  "manaCost": "{W/B}{W/B}{W/B}{W/B}{W/B}",
+  "type": "Creature — Spirit Avatar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, lifelink\nThis creature gets +4/+4 as long as you have 25 or more life.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Yeva's Forcemage",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, target creature gets +2/+2 until end of turn."
+}

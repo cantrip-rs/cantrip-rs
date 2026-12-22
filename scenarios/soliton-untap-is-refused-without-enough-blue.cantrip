@@ -1,0 +1,38 @@
+# Soliton ({5}): its ability "{U}" is refused with enough mana but too little blue (1 untapped sources). Mox Pearl, Mox
+# Sapphire, Mox Jet, Mox Ruby, Mox Emerald pay for the Soliton itself; Plains stay untapped for the ability.
+
+[Bot1 Deck]
+Soliton
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soliton.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Soliton.Activate(Ability: Untap; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

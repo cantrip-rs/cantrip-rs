@@ -1,0 +1,42 @@
+# Thornscape Apprentice ({G}, 1/1): "{W}, {T}: Tap target creature." On turn 5 Bot1 has only Mox Ruby (red) on the battlefield, with
+# Mox Pearl and Plains still in hand (no white source is out). The white ability is refused as Mana: short, so the Apprentice stays
+# untapped even though it could target itself.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Thornscape Apprentice
+Mox Pearl
+Savannah Lions
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thornscape Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Thornscape Apprentice.Activate(Ability: Tap target creature.; Bot1.Battlefield.Thornscape Apprentice; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thornscape Apprentice.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Thornscape Apprentice.Tapped = false
+Bot1.Battlefield.Thornscape Apprentice.Power = 1

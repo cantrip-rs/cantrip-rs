@@ -1,0 +1,39 @@
+# Skittering Heartstopper {B}: gains deathtouch for {B} (CR 702.2b). Cast with Mox Jet on turn 1. Blocked by a 0/3 Phyrexian Walker on turn 3,
+# Bot1 pays {B} with Mox Jet in the declare blockers step: the 1 damage the Heartstopper deals is lethal to the Walker. The Heartstopper,
+# 1/2, takes 0 damage and survives.
+
+[Bot1 Deck]
+Mox Jet
+Skittering Heartstopper
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skittering Heartstopper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skittering Heartstopper > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Skittering Heartstopper)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Skittering Heartstopper.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Skittering Heartstopper.Keywords = Deathtouch
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Skittering Heartstopper.Toughness = 2
+Bot2.Life = 20

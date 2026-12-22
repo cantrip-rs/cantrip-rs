@@ -1,0 +1,48 @@
+# Duergar Cave-Guard's {R/W} pump is refused on turn 3: Mountain, Mox Jet, Mox Emerald and Mox Sapphire paid the {3}{R} cost on turn 1, and on
+# turn 3 Mountain is tapped during the attack, leaving only Mox Jet, Mox Emerald and Mox Sapphire (no red or white). The Walker (0/3) blocks; the
+# Cave-Guard's wither puts a -1/-1 counter on the Walker (toughness 2) and the Cave-Guard keeps 1 power.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Duergar Cave-Guard
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Duergar Cave-Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Duergar Cave-Guard > Bot2)
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Duergar Cave-Guard)
+! Bot1.Battlefield.Duergar Cave-Guard.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Duergar Cave-Guard.Power = 1
+Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+Bot1.Life = 20

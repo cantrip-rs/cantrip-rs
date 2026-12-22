@@ -1,0 +1,64 @@
+# Hellkite Overlord ({4}{B}{R}{R}{G}): its ability "{B}{G}" is refused with enough mana but too little green (2 untapped
+# sources). Mox Jet, Mox Ruby, Mountain, Mox Emerald, Mox Pearl, Mox Sapphire, Plains, Island pay for the Hellkite Overlord
+# itself; Swamp, Plains stay untapped for the ability.
+
+[Bot1 Deck]
+Hellkite Overlord
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mountain
+Swamp
+Plains
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hellkite Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Hellkite Overlord.Activate(Ability: Regenerate; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Eyeblight Assassin",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Elf Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, target creature an opponent controls gets -1/-1 until end of turn."
+}

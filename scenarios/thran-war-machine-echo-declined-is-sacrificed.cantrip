@@ -1,0 +1,41 @@
+# Thran War Machine's echo {4} (CR 702.30a): the Machine came under Bot1's control on turn 1, so at turn 3 upkeep the echo asks. Declining it
+# sacrifices the Machine to the graveyard before its forced attack.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Thran War Machine
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thran War Machine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Thran War Machine
+Bot1.Battlefield.Thran War Machine = (absent)
+Bot2.Life = 20

@@ -1,0 +1,73 @@
+# Sky Theater Strix gets +1/+0 when Bot1 casts a noncreature spell (Mox Jet on turn 3): it attacks as a 2/2 flyer and Bot2 goes to 18.
+# On turn 4 Bot2 casts its own noncreature spell (Mox Sapphire), which does not trigger the Strix. On turn 5 the Strix is back to
+# 1 power and hits for 1 (Bot2 18 -> 17). Bot2's Memnite cannot block the flyer at either attack.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Sky Theater Strix
+Mox Jet
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sky Theater Strix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Theater Strix.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sky Theater Strix > Bot2)
+! Bot2.Block(Memnite > Sky Theater Strix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sky Theater Strix.Power = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Sky Theater Strix.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sky Theater Strix > Bot2)
+! Bot2.Block(Memnite > Sky Theater Strix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

@@ -1,0 +1,46 @@
+# Blistergrub {2}{B}, 2/2 swampwalk: swampwalk only applies if the defending player controls a Swamp. Bot2 has none (Memnite and Islands), so Bot2's
+# Memnite blocks Blistergrub on turn 3: the Memnite dies, Blistergrub takes 1 and survives (2 toughness), and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Blistergrub
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blistergrub.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Blistergrub > Bot2)
+Bot2.Block(Memnite > Blistergrub)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Blistergrub.Damage = 1
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Blistergrub.Toughness = 2
+Bot2.Life = 20

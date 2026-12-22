@@ -1,0 +1,20 @@
+# Shieldmate's Blessing ({W}): the sources tapped (Mox Sapphire) make 1 mana, the cost's worth, but none of it is white, so the cast is refused (Mana:
+# short); after Mox Pearl is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Shieldmate's Blessing
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Shieldmate's Blessing.Cast(Bot1; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shieldmate's Blessing.Cast(Bot1)
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Shieldmate's Blessing = (absent)

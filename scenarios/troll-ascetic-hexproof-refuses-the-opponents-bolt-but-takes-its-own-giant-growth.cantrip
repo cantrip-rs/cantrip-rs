@@ -1,0 +1,54 @@
+# Troll Ascetic has hexproof: Bot2 cannot target it (`!` Lightning Bolt refused on T2 with a Mountain; Bot2 could still target the player).
+# Bot1's own Giant Growth ({G}, +3/+3) can target it on T3: Troll goes 3/2 to 6/5. Bolt stays in Bot2's hand.
+
+[Bot1 Deck]
+Black Lotus
+Troll Ascetic
+Giant Growth
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Troll Ascetic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Troll Ascetic)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Troll Ascetic.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Troll Ascetic)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Troll Ascetic.Power = 6
+
+[Expect]
+Bot1.Battlefield.Troll Ascetic.Power = 6
+Bot1.Battlefield.Troll Ascetic.Toughness = 5
+Bot1.Battlefield.Troll Ascetic.Keywords = Hexproof
+Bot2.Hand.Count = 7
+Bot2.Life = 20

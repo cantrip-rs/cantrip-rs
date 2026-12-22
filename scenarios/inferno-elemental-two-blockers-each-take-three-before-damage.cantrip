@@ -1,0 +1,73 @@
+# Inferno Elemental {4}{R}{R}, 4/4: "Whenever this creature blocks or becomes blocked by a creature, it deals 3 damage to that creature." Bot2 casts
+# two Aegis Turtles (0/5), on turns 2 and 4. On turn 5 the Elemental attacks and both Turtles block it: it becomes blocked by two creatures, so its
+# trigger fires once per blocker. After both triggers resolve, each Turtle has Damage 3 and is alive (toughness 5). Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Inferno Elemental
+Mountain x20
+
+[Bot2 Deck]
+Aegis Turtle
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Inferno Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Inferno Elemental > Bot2)
+Bot2.Block(Aegis Turtle#1 > Inferno Elemental; Aegis Turtle#2 > Inferno Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Aegis Turtle#1.Damage = 3
+? Bot2.Battlefield.Aegis Turtle#2.Damage = 3
+? Bot1.Battlefield.Inferno Elemental.Toughness = 4
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Inferno Elemental.Toughness = 4

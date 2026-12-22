@@ -1,0 +1,42 @@
+# Whisper Squad's {1}{B} ability: cast on turn 1 with Black Lotus. On turn 3 Mox Ruby and Mox Pearl make two mana, the cost's worth, but none of it
+# is black, so the ability is refused (Mana: short). Once Mox Jet is added it is paid and a second Whisper Squad enters tapped.
+
+[Bot1 Deck]
+Black Lotus
+Whisper Squad
+Mox Ruby
+Mox Pearl
+Mox Jet
+Plains
+Plains
+Plains x12
+Whisper Squad
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whisper Squad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Whisper Squad.Activate(Mana: short)
+? Bot1.Battlefield.Count = 3
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Whisper Squad.Activate
+Bot1.Search(Whisper Squad)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Whisper Squad#2.Tapped = true

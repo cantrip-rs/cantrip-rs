@@ -1,0 +1,55 @@
+# Shadowstorm Vizier: "Whenever you cycle or discard a card, this creature gets +1/+1 until end of turn." Bot1 casts it on turn 1 with Mox Sapphire and Mox Jet ({U}{B}). On Bot2's turn 2 Bot2 casts Duress on Bot1, and Bot2 chooses Lightning Bolt for Bot1 to discard: that discard is Bot1's, so the Vizier is 1/3 -> 2/4 until end of turn, and it is 1/3 again on Bot1's turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Shadowstorm Vizier
+Lightning Bolt
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Swamp
+Duress
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowstorm Vizier.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shadowstorm Vizier.Power = 1
+? Bot1.Battlefield.Shadowstorm Vizier.Toughness = 3
+? Bot1.Battlefield.Shadowstorm Vizier.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Lightning Bolt)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shadowstorm Vizier.Power = 2
+? Bot1.Battlefield.Shadowstorm Vizier.Toughness = 4
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Shadowstorm Vizier.Power = 1
+Bot1.Battlefield.Shadowstorm Vizier.Toughness = 3
+Bot1.Graveyard = Lightning Bolt

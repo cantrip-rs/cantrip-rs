@@ -1,0 +1,11 @@
+{
+  "name": "Crenellated Wall",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\n{T}: Target creature gets +0/+4 until end of turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

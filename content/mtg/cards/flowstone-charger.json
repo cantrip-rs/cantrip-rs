@@ -1,0 +1,8 @@
+{
+  "name": "Flowstone Charger",
+  "manaCost": "{2}{R}{W}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Whenever this creature attacks, it gets +3/-3 until end of turn."
+}

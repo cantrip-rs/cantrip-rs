@@ -1,0 +1,69 @@
+# Flesh-Eater Imp: "Sacrifice a creature: +1/+1 until end of turn." On turn 3 Bot1 casts Savannah Lions and sacrifices it to the Imp (no mana):
+# the Imp is 3/3 and attacks. Infect makes 3 poison on Bot2 (life stays 20). The pump is gone next turn: the Imp is 2/2 again.
+# A Mox (an artifact) is refused as the sacrifice.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Flesh-Eater Imp
+Savannah Lions
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flesh-Eater Imp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flesh-Eater Imp.Activate
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flesh-Eater Imp.Power = 3
+? Bot1.Battlefield.Flesh-Eater Imp.Toughness = 3
+Bot1.Attack(Flesh-Eater Imp > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Flesh-Eater Imp.Power = 2
+
+[Expect]
+Bot2.Life = 20
+Bot2.Poison = 3
+Bot1.Graveyard = Savannah Lions
+Bot1.Battlefield.Flesh-Eater Imp.Power = 2

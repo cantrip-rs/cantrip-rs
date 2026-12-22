@@ -1,0 +1,8 @@
+{
+  "name": "Oread of Mountain's Blaze",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment Creature — Nymph",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{R}, Discard a card: Draw a card."
+}

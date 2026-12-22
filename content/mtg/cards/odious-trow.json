@@ -1,0 +1,8 @@
+{
+  "name": "Odious Trow",
+  "manaCost": "{B/G}",
+  "type": "Creature — Troll",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{B/G}: Regenerate this creature."
+}

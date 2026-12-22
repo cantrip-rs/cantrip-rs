@@ -1,0 +1,8 @@
+{
+  "name": "Storm God's Oracle",
+  "manaCost": "{1}{U}{R}",
+  "type": "Enchantment Creature — Human Shaman",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{1}: This creature gets +1/-1 until end of turn.\nWhen this creature dies, it deals 3 damage to any target."
+}

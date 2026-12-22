@@ -1,0 +1,46 @@
+# Wandering Mind: "Flying" and "When this creature enters, look at the top six cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order." (CR 603.2). Bot1 casts it on turn 3 with Mox Sapphire, Mox Ruby and Mox Pearl. After the turn-3 draw the top six are Lightning Bolt, Memnite, Mountain, Island x3. The engine asks which card to reveal: Memnite and Mountain are refused as the revealed card, and Lightning Bolt is taken into hand (4 -> 5). Rest-to-bottom order is not shown.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Wandering Mind
+Island
+Island
+Island
+Island
+Lightning Bolt
+Memnite
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wandering Mind.Cast
+! Bot1.Arrange(Memnite | Lightning Bolt; Mountain; Island; Island; Island)
+! Bot1.Arrange(Mountain | Lightning Bolt; Memnite; Island; Island; Island)
+Bot1.Arrange(Lightning Bolt | Memnite; Mountain; Island; Island; Island)
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Battlefield.Wandering Mind.Power = 2
+Bot1.Battlefield.Wandering Mind.Toughness = 1
+Bot1.Hand.Count = 5

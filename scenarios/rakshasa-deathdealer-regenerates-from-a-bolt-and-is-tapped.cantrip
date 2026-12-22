@@ -1,0 +1,59 @@
+# Rakshasa Deathdealer ({B}{G}, 2/2) is cast on turn 1 with Mox Jet (B) and Forest (G). Those are untapped again on turn 4 (they were
+# not used on turn 3), so on Bot2's turn 4 Lightning Bolt (3 damage) is lethal, and {B}{G} regeneration is paid in response: the
+# Deathdealer survives, tapped, and Bot2's Bolt is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Rakshasa Deathdealer
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rakshasa Deathdealer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rakshasa Deathdealer)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Rakshasa Deathdealer.Activate(Ability: Regenerate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Rakshasa Deathdealer.Tapped = true
+Bot2.Graveyard = Lightning Bolt
+Bot1.Life = 20
+Bot2.Life = 20

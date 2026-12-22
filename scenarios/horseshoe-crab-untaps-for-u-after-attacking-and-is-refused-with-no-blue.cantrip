@@ -1,0 +1,47 @@
+# Horseshoe Crab {2}{U}, 1/3: "{U}: Untap this creature." On turn 3 the Crab attacks for 1 (20 -> 19) and is tapped. In the second main phase
+# Island's blue untaps it, its Tapped flag clears, and a second activation is refused for mana (short: no blue source is left untapped).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Horseshoe Crab
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Horseshoe Crab.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Horseshoe Crab > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Horseshoe Crab.Tapped = true
+? Bot2.Life = 19
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Horseshoe Crab.Activate(Ability: {U})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horseshoe Crab.Tapped = false
+! Bot1.Battlefield.Horseshoe Crab.Activate(Ability: {U}; Mana: short)
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Horseshoe Crab.Tapped = false

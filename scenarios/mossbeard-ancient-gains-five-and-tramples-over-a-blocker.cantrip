@@ -1,0 +1,64 @@
+# Mossbeard Ancient: gains you 5 life when it enters (CR 603.2): Bot1 20 -> 25 on turn 3. Trample (CR 702.19b): on turn 5 it is blocked by Memnite (1 toughness), and 6 of its 7 damage goes to Bot2 (20 -> 14).
+# Cast with five Moxes and two Forests (seven mana) on turn 3.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Forest
+Mossbeard Ancient
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Mossbeard Ancient.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mossbeard Ancient > Bot2)
+[T5 Bot1.Blockers]
+Bot2.Block(Memnite > Mossbeard Ancient)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 14

@@ -1,0 +1,54 @@
+# Votary of the Conclave ({W}, 1/1; {2}{G}: regenerate): cast on turn 1 with Mox Pearl (W). On turn 4 Bot2's Lightning Bolt is answered
+# by regeneration paid with Mox Emerald (G), an Island and Mox Pearl, all untapped. The Votary ends tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Votary of the Conclave
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Votary of the Conclave.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Votary of the Conclave)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Votary of the Conclave.Activate
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Votary of the Conclave.Tapped = true
+Bot1.Life = 20
+Bot2.Life = 20

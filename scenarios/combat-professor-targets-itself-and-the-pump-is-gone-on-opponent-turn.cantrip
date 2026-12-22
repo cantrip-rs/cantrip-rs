@@ -1,0 +1,48 @@
+# Combat Professor: its beginning-of-combat trigger targets Combat Professor itself on turn 1: it becomes 3/3 and gains vigilance (it has
+# flying from the card). On turn 2 Bot2's combat does not trigger it (the trigger is "on your turn"), and the bonus has ended: Power stays 2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Combat Professor
+Plains
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Combat Professor.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Combat Professor.Power = 3
+? Bot1.Battlefield.Combat Professor.Toughness = 3
+? Bot1.Battlefield.Combat Professor.Keywords = Flying; Vigilance
+[T2 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Combat Professor.Power = 2
+? Bot1.Battlefield.Combat Professor.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Combat Professor.Power = 2
+Bot1.Battlefield.Combat Professor.Toughness = 3
+Bot1.Battlefield.Combat Professor.Keywords = Flying

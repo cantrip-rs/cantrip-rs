@@ -1,0 +1,49 @@
+# Searchlight Geist's {3}{B} deathtouch ability is refused on turn 4 (Bot2's attack): Mox Jet and both Plains were tapped to cast the Geist on turn 3,
+# so Mox Pearl (white) is the only untapped source and no black mana is available. The Geist blocks the 0-power Walker and takes no damage;
+# the Walker takes 2 damage from the Geist and survives. The Geist keeps its innate Flying and gains no deathtouch.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Searchlight Geist
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Searchlight Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Searchlight Geist > Phyrexian Walker)
+! Bot1.Battlefield.Searchlight Geist.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Searchlight Geist.Keywords = Flying
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Searchlight Geist.Keywords = Flying
+Bot1.Battlefield.Searchlight Geist.Toughness = 1
+Bot1.Life = 20

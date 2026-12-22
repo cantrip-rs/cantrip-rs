@@ -1,0 +1,26 @@
+# Jenara, Asura of War ({G}{W}{U}): the sources tapped (Mox Emerald, Mox Sapphire, Mox Jet) make 3 mana, the cost's worth, but none of it is white, so
+# the cast is refused (Mana: short); after Mox Pearl is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Jenara, Asura of War
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Jenara, Asura of War.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jenara, Asura of War.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Jenara, Asura of War = (absent)

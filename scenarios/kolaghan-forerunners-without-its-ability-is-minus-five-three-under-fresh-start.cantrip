@@ -1,0 +1,48 @@
+# Kolaghan Forerunners (power */toughness 3): its power is defined by its own ability. Alone, it counts 1 creature (itself). Fresh Start
+# (-5/-0, loses all abilities) takes the ability away: the star is worth 0 (CR 208.5, 613.1f), so power is 0 - 5 = -5 (not 1 - 5 = -4),
+# and the printed toughness 3 stays. Bot1 casts four Moxen on turn 1, hard-casts the Forerunners with Mountain, Pearl and Jet, then
+# Fresh Start ({1}{U}) with Sapphire and Ruby.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Kolaghan Forerunners
+Fresh Start
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kolaghan Forerunners.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kolaghan Forerunners.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fresh Start.Cast(Kolaghan Forerunners)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kolaghan Forerunners.Power = -5
+Bot1.Battlefield.Kolaghan Forerunners.Toughness = 3

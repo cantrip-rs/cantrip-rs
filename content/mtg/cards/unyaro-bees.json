@@ -1,0 +1,11 @@
+{
+  "name": "Unyaro Bees",
+  "manaCost": "{G}{G}{G}",
+  "type": "Creature — Insect",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\n{G}: This creature gets +1/+1 until end of turn.\n{3}{G}, Sacrifice this creature: It deals 2 damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Asphodel Wanderer",
+  "manaCost": "{B}",
+  "type": "Creature — Skeleton Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{B}: Regenerate this creature."
+}

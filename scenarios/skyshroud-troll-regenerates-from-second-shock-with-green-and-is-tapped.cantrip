@@ -1,0 +1,63 @@
+# Skyshroud Troll (3/3, {1}{G}: Regenerate this creature) is cast on turn 1 with Black Lotus (green) and Forest, which is 4 mana.
+# On turn 4 Bot2's first Shock (2 damage) is not lethal; the second Shock makes 4 damage, lethal to a 3/3. Forest (turn 1)
+# and a second Forest (turn 3) pay {1}{G}: the regeneration shield saves it and it is tapped.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Skyshroud Troll
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Shock
+Shock
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Skyshroud Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skyshroud Troll)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Skyshroud Troll.Toughness = 3
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skyshroud Troll)
+? Stack.Count = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Skyshroud Troll.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skyshroud Troll.Tapped = true
+Bot2.Graveyard = Shock; Shock
+Bot1.Life = 20

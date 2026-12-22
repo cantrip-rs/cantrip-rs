@@ -1,0 +1,34 @@
+# Hellkite Overlord ({4}{B}{R}{R}{G}) is refused one mana short: 7 untapped sources (Mox Jet, Mox Ruby, Mountain, Mox Emerald,
+# Mox Pearl, Mox Sapphire, Plains) cover everything but one generic mana, so the cast is unpayable.
+
+[Bot1 Deck]
+Hellkite Overlord
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Hellkite Overlord.Cast(Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

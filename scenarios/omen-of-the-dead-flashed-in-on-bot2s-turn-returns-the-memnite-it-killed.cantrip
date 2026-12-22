@@ -1,0 +1,44 @@
+# Omen of the Dead {B}, flash enchantment: "When this enchantment enters, return target creature card from your graveyard to your hand." Bot2 Bolts
+# Bot1's Memnite on turn 2. In response-free priority during Bot2's turn Bot1 taps Mox Jet ({B}) and flashes Omen in; the ETB returns the dead
+# Memnite to hand. Bot1 recasts it on turn 3 and it is a 1/1 again.
+
+[Bot1 Deck]
+Mox Jet
+Memnite
+Omen of the Dead
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Omen of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 20

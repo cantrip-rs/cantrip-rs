@@ -1,0 +1,42 @@
+# Sky Theater Strix's trigger is for noncreature spells only: on turn 3 Bot1 casts Memnite (a creature spell), so the Strix stays
+# at power 1 and its 1 damage goes through (20 -> 19).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Sky Theater Strix
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sky Theater Strix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Theater Strix.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sky Theater Strix > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20

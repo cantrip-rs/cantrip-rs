@@ -1,0 +1,8 @@
+{
+  "name": "Twilight Panther",
+  "manaCost": "{W}",
+  "type": "Creature — Cat Spirit",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{B}: This creature gains deathtouch until end of turn."
+}

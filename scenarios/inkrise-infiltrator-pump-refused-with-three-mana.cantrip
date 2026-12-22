@@ -1,0 +1,63 @@
+# Inkrise Infiltrator: with only three lands on turn 3 the {3}{B} pump is refused (Mana: short), so it attacks as a 1/2 flyer and Bot2 goes
+# 20 to 19. On turn 5 four mana pumps it to 3/4 and the attack deals 3 (19 to 16); on turn 7 it is 1/2 again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Inkrise Infiltrator
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inkrise Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Inkrise Infiltrator.Activate(Mana: short)
+Bot1.Attack(Inkrise Infiltrator > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Inkrise Infiltrator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Inkrise Infiltrator > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Inkrise Infiltrator.Toughness = 4

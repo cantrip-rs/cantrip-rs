@@ -1,0 +1,65 @@
+# Tangle Hulk is cast on turn 1 with Black Lotus (3 green), Mox Jet and Mox Ruby. On turn 4 two Shocks are lethal. The {2}{G}
+# regeneration is refused: Mox Jet (black), Mox Ruby (red) and the turn-3 Island (blue) are untapped, three mana but no green, so it dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Tangle Hulk
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Shock
+Shock
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tangle Hulk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Tangle Hulk)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Tangle Hulk)
+? Stack.Count = 1
+! Bot1.Battlefield.Tangle Hulk.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Tangle Hulk; Black Lotus
+Bot2.Graveyard = Shock; Shock
+Bot1.Life = 20

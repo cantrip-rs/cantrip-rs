@@ -1,0 +1,43 @@
+# Viashivan Dragon ({2}{R}{R}{G}{G} 4/4 Flying). Black Lotus red (RRR) pays RR and one generic; Mox Emerald (G), Forest (G) pay GG;
+# Mox Pearl (W) pays the last generic. All activated in the same main phase, then the Dragon is cast and is 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Forest
+Viashivan Dragon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viashivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Viashivan Dragon.Power = 4
+Bot1.Battlefield.Viashivan Dragon.Toughness = 4

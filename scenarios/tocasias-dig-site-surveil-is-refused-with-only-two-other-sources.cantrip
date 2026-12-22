@@ -1,0 +1,31 @@
+# Tocasia's Dig Site: "{3}, {T}: Surveil 1." The Dig Site taps itself for the {T}, so it needs {3} from two other sources (Mox Jet and Mox Ruby): only two,
+# so the ability is refused for mana (short) and no surveil happens. Bot1 stays at 20.
+
+[Bot1 Deck]
+Tocasia's Dig Site
+Mox Jet
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tocasia's Dig Site.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Tocasia's Dig Site.Activate(Ability: {3}; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20

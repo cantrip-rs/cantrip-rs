@@ -1,0 +1,35 @@
+# Shaper Guildmage ({B} ability): cast on turn 1 with Black Lotus (3 blue) and activated on turn 3. The sources tapped for the ability (Mox Pearl)
+# make 1 mana, the cost's worth, but none of it is black, so the activation is refused (Mana: short); after Mox Jet is added and tapped it is
+# activated (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Shaper Guildmage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shaper Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Shaper Guildmage.Activate(Ability: #2; Target: Shaper Guildmage; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Shaper Guildmage.Activate(Ability: #2; Target: Shaper Guildmage)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Shaper Guildmage.Tapped = true
+Bot1.Battlefield.Shaper Guildmage.Power = 2

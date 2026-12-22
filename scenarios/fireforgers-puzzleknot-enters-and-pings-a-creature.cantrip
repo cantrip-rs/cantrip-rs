@@ -1,0 +1,57 @@
+# Fireforger's Puzzleknot ({2} artifact): its enters trigger deals 1 damage to any target, here Bot2's Elvish Mystic (1/1), which dies.
+# Its sacrifice ability ({2}{R}, sacrifice this) then deals 1 damage to Bot2 the player (20 to 19), turn 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Fireforger's Puzzleknot
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fireforger's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Fireforger's Puzzleknot.Activate(Ability: {2}{R}, Sacrifice this artifact: It deals 1 damage to any target.; Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Elvish Mystic
+Bot2.Life = 19
+Bot1.Graveyard = Fireforger's Puzzleknot

@@ -1,0 +1,8 @@
+{
+  "name": "Deathbellow Raider",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Minotaur Berserker",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "This creature attacks each combat if able.\n{2}{B}: Regenerate this creature."
+}

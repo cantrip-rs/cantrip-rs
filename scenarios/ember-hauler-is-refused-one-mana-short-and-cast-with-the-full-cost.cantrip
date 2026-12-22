@@ -1,0 +1,20 @@
+# Ember Hauler ({R}{R}): the sources tapped (Mox Ruby) make 1 mana, one fewer than the cost, so the cast is refused (Mana: short); after Mountain is
+# added and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Ember Hauler
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ember Hauler.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ember Hauler.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Ember Hauler = (absent)

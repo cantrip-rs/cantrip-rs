@@ -1,0 +1,32 @@
+# Hackrobat {1}{B}{R}, 2/3, spectacle {B}{R}: "Spectacle" is only offered if an opponent lost life this turn. On turn 3 Bot2 is still at 20 with {B}{R}
+# available (Mox Jet and Mox Ruby untapped), so the spectacle cast is refused; Bot1 does not cast Hackrobat for the full cost either.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Hackrobat
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 20
+! Bot1.Hand.Hackrobat.Cast(Ability: Spectacle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

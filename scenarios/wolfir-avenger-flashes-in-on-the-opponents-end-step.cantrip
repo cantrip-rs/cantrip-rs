@@ -1,0 +1,37 @@
+# Wolfir Avenger: "Flash" (CR 702.8a). Bot1 casts it at Bot2's end step on turn 2 with Mox Emerald ({G}), a Forest ({G}) and Mox Pearl (the generic {1}): a 3/3 on Bot1's side of the board by Bot1's turn 3. The Moxen and Forest untapped on turn 2 because Bot1 spent nothing on turn 1 other than the Moxen.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Wolfir Avenger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wolfir Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wolfir Avenger.Power = 3
+Bot1.Battlefield.Wolfir Avenger.Toughness = 3

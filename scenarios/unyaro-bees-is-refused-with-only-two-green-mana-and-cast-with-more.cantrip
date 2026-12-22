@@ -1,0 +1,26 @@
+# Unyaro Bees ({G}{G}{G}): the sources tapped (Mox Emerald, Forest, Mox Pearl) make 3 mana, the cost's worth, but only 2 of it is green (3 needed), so
+# the cast is refused (Mana: short); after Black Lotus (3 green) is added and tapped it is cast (CR 601.2f, 106.1).
+[Bot1 Deck]
+Mox Emerald
+Forest
+Mox Pearl
+Black Lotus
+Unyaro Bees
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Unyaro Bees.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Unyaro Bees.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Unyaro Bees = (absent)

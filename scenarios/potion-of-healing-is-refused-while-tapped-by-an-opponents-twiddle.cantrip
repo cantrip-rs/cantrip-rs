@@ -1,0 +1,68 @@
+# Potion of Healing {1}{W}: "{W}, {T}, Sacrifice this artifact: You gain 3 life." Bot1 casts it on turn 3 (Mox Pearl W, Mox Ruby). In Bot1's turn-5
+# upkeep Bot2's Twiddle, paid with Mox Sapphire, taps it. With Mox Pearl's {W} available the sacrifice is still refused because the {T} cost cannot
+# be paid (CR 602.2b, 118.3, 701.21): Bot1 stays at 20 life and the Potion stays on the battlefield, tapped.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Potion of Healing
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Twiddle
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Potion of Healing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Potion of Healing)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Potion of Healing.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Potion of Healing.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Potion of Healing.Tapped = true
+Bot1.Graveyard.Count = 0

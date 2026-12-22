@@ -1,0 +1,41 @@
+# Whisper Squad ({1}{B}: Search your library for a card named Whisper Squad, put it onto the battlefield tapped): Bot1's library holds no
+# copy (all Plains). Turn 3 draws a Plains (library 13 to 12); the ability is paid with Mox Jet and a Swamp, the search finds nothing, and
+# nothing enters the battlefield. No error. The library keeps all 12 cards. (Whether the library is shuffled cannot be observed here.)
+
+[Bot1 Deck]
+Mox Jet
+Whisper Squad
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whisper Squad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Whisper Squad.Activate
+Bot1.Search()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Battlefield.Whisper Squad.Power = 1

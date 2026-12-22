@@ -1,0 +1,50 @@
+# Naya Battlemage {2}{G}, 2/2: "{R}, {T}: Target creature gets +2/+0 until end of turn." Cast on turn 3 with Forest, Mox Pearl and Mox Jet, it is ready on
+# turn 5: with Forest, Pearl and Jet untapped (no red) the red pump is refused for colour; after Mox Ruby is cast the pump (refused aimed at Bot2, a player) makes it 4/2 and it taps.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Naya Battlemage
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Naya Battlemage.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Naya Battlemage.Activate(Ability: {R}, {T}; Bot1.Battlefield.Naya Battlemage; Cost: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Naya Battlemage.Activate(Ability: {R}, {T}; Bot2)
+Bot1.Battlefield.Naya Battlemage.Activate(Ability: {R}, {T}; Bot1.Battlefield.Naya Battlemage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Naya Battlemage.Power = 4
+? Bot1.Battlefield.Naya Battlemage.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Naya Battlemage.Power = 4

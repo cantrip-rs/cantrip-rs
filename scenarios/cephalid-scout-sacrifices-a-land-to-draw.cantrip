@@ -1,0 +1,51 @@
+# Cephalid Scout ({1}{U}, 1/1 flying; {2}{U}, sacrifice a land: draw a card): cast on turn 1 with Black Lotus (blue). On turn 3 an
+# Island (played that turn) is tapped with Mox Sapphire (U) and Mox Pearl (W) for {2}{U}; the Scout's ability sacrifices the Island
+# (Choose) and draws. The Island goes to the graveyard, and the Scout stays untapped on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Cephalid Scout
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cephalid Scout.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Cephalid Scout.Activate
+Bot1.Choose(Island)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Island = (absent)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cephalid Scout.Tapped = false
+Bot1.Life = 20

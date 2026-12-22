@@ -1,0 +1,8 @@
+{
+  "name": "Hekma Sentinels",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cycle or discard a card, this creature gets +1/+1 until end of turn."
+}

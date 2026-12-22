@@ -1,0 +1,39 @@
+# Sunscorched Desert: "When this land enters, it deals 1 damage to target player or planeswalker." T2 Bot2 casts Liliana of the Veil (3 loyalty)
+# with Black Lotus (BBB). T3 Bot1 plays the Desert and targets Liliana: she goes 3 to 2 loyalty, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Sunscorched Desert
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Sunscorched Desert.Play
+Bot1.Target(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot2.Life = 20

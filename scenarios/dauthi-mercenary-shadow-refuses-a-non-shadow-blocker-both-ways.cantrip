@@ -1,0 +1,69 @@
+# Dauthi Mercenary (2/1 Shadow): on turn 5 Grizzly Bears (cast turn 4) cannot block it, so "! Bot2.Block(Grizzly Bears > Dauthi Mercenary)" is
+# refused and it deals 2 (20 to 18). On turn 8 Bot2's Bears attack and "! Bot1.Block(Dauthi Mercenary > Grizzly Bears)" is refused (shadow both ways).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Swamp
+Dauthi Mercenary
+Swamp
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dauthi Mercenary.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Dauthi Mercenary > Bot2)
+! Bot2.Block(Grizzly Bears > Dauthi Mercenary)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Block(Dauthi Mercenary > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 18

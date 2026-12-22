@@ -1,0 +1,60 @@
+# Ana Disciple {G} 1/1: "{B}, {T}: Target creature gets -2/-0 until end of turn." On turn 5 Bot1 pays {B} (Mox Jet) and taps to give Ana itself
+# -2/-0: it is -1/1 until end of turn, and 1/1 on turn 6. Ana's {U} ability is not used here.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ana Disciple
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ana Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ana Disciple.Activate(Ability: {B}; Target: Ana Disciple)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ana Disciple.Power = -1
+? Bot1.Battlefield.Ana Disciple.Toughness = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ana Disciple.Power = 1
+Bot1.Battlefield.Ana Disciple.Toughness = 1
+Bot1.Battlefield.Ana Disciple.Tapped = true

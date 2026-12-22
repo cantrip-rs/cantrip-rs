@@ -1,0 +1,11 @@
+{
+  "name": "Wolfir Avenger",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Wolf Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\n{1}{G}: Regenerate this creature.",
+  "keywords": [
+    "Flash"
+  ]
+}

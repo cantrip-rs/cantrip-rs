@@ -1,0 +1,32 @@
+# Blight Mamba ({1}{G}): its ability "{1}{G}" is refused one mana short (1 untapped sources). Mox Emerald, Mox Pearl pay for
+# the Blight Mamba itself; Forest stay untapped for the ability.
+
+[Bot1 Deck]
+Blight Mamba
+Mox Emerald
+Mox Pearl
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blight Mamba.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Blight Mamba.Activate(Ability: Regenerate; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

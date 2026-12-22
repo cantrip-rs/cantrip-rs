@@ -1,0 +1,41 @@
+# Anointed Chorister's {4}{W}: Black Lotus (three black), Jet and Sapphire make five mana, the cost's worth, but none of it white, so the pump
+# is refused (Mana: short, CR 601.2f, 106.1); after a Plains is played and tapped for white it is paid and the Chorister is 4/4 until end of turn.
+[Bot1 Deck]
+Mox Pearl
+Anointed Chorister
+Black Lotus
+Mox Jet
+Mox Sapphire
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Anointed Chorister.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Anointed Chorister.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Anointed Chorister.Power = 4
+Bot1.Battlefield.Anointed Chorister.Toughness = 4

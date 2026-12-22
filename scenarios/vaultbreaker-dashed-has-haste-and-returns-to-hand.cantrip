@@ -1,0 +1,32 @@
+# Vaultbreaker's dash {2}{R} (CR 702.109a): cast for it on turn 1 with three Moxen, it has haste and attacks the turn it arrives for 4, 20 -> 16.
+# Bot1 declines the attack trigger's discard. At the next end step Vaultbreaker is returned to its owner's hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Vaultbreaker
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vaultbreaker.Cast(Ability: Dash)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Vaultbreaker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Mountain; Mountain; Mountain; Vaultbreaker
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby

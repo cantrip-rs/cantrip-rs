@@ -1,0 +1,8 @@
+{
+  "name": "Bant Battlemage",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, {T}: Target creature gains trample until end of turn.\n{U}, {T}: Target creature gains flying until end of turn."
+}

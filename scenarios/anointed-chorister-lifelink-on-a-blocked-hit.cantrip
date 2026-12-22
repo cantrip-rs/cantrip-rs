@@ -1,0 +1,35 @@
+# Lifelink gains exactly the damage dealt (CR 702.15b). An unpumped 1/1 Anointed Chorister blocked by Ornithopter (0/2) deals 1 to it,
+# so Bot1 goes from 20 to 21 while Bot2 stays at 20 and the Ornithopter takes 1 damage.
+[Bot1 Deck]
+Mox Pearl
+Anointed Chorister
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Anointed Chorister > Bot2)
+Bot2.Block(Ornithopter > Anointed Chorister)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1

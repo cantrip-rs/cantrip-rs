@@ -1,0 +1,8 @@
+{
+  "name": "Storm Caller",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Ogre Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals 2 damage to each opponent."
+}

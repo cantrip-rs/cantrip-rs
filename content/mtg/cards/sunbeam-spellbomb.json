@@ -1,0 +1,6 @@
+{
+  "name": "Sunbeam Spellbomb",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{W}, Sacrifice this artifact: You gain 5 life.\n{1}, Sacrifice this artifact: Draw a card."
+}

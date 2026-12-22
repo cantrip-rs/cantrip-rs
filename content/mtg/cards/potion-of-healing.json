@@ -1,0 +1,6 @@
+{
+  "name": "Potion of Healing",
+  "manaCost": "{1}{W}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, draw a card.\n{W}, {T}, Sacrifice this artifact: You gain 3 life."
+}

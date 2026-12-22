@@ -1,0 +1,8 @@
+{
+  "name": "Homarid Explorer",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Homarid Scout",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, target player mills four cards."
+}

@@ -1,0 +1,30 @@
+# Sarpadian Simulacrum: Haste (CR 702.10b): cast with Mox Ruby on turn 1 and attacks at once; the 1 damage gets through (Bot2 20 -> 19).
+
+[Bot1 Deck]
+Mox Ruby
+Sarpadian Simulacrum
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sarpadian Simulacrum.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Attack(Sarpadian Simulacrum > Bot2)
+[T1 Bot1.Blockers]
+Bot2.Pass
+Bot1.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

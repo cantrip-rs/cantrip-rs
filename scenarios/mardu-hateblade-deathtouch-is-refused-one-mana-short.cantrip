@@ -1,0 +1,29 @@
+# Mardu Hateblade ({W}): its ability "{B}" is refused one mana short (0 untapped sources). Mox Pearl pay for the Mardu
+# Hateblade itself; nothing stay untapped for the ability.
+
+[Bot1 Deck]
+Mardu Hateblade
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mardu Hateblade.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mardu Hateblade.Activate(Ability: gains deathtouch; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

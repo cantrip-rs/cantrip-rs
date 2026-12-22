@@ -1,0 +1,34 @@
+# Shaper Guildmage ({W} ability): cast on turn 1 with Black Lotus (3 blue) and activated on turn 3. The sources tapped for the ability (Mox Sapphire)
+# make 1 mana, the cost's worth, but none of it is white, so the activation is refused (Mana: short); after Mox Pearl is added and tapped it is
+# activated (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Shaper Guildmage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shaper Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Shaper Guildmage.Activate(Ability: #1; Target: Shaper Guildmage; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shaper Guildmage.Activate(Ability: #1; Target: Shaper Guildmage)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Shaper Guildmage.Tapped = true

@@ -1,0 +1,11 @@
+{
+  "name": "Foul Imp",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Imp",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, you lose 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

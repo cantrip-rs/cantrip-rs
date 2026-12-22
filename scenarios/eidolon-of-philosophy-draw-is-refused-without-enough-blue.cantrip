@@ -1,0 +1,45 @@
+# Eidolon of Philosophy ("{6}{U}, Sacrifice this creature: Draw three cards") is refused with SEVEN untapped sources and no blue among them. On turn 5
+# Mox Sapphire pays for the Eidolon ({U}); that leaves four non-blue Moxen (Pearl, Jet, Ruby, Emerald) and three non-blue lands
+# (Plains, Swamp, Mountain): seven mana, enough for {6}{U} except for the blue.
+
+[Bot1 Deck]
+Eidolon of Philosophy
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eidolon of Philosophy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Eidolon of Philosophy.Activate(Ability: Draw three; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

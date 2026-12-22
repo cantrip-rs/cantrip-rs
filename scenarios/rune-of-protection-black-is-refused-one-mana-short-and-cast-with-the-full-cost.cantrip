@@ -1,0 +1,20 @@
+# Rune of Protection: Black ({1}{W}): the sources tapped (Mox Pearl) make 1 mana, one fewer than the cost, so the cast is refused (Mana: short); after
+# Mox Sapphire is added and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Rune of Protection: Black
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Rune of Protection: Black.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rune of Protection: Black.Cast
+? Stack.Count = 1
+[Expect]
+Bot1.Hand.Rune of Protection: Black = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Mudbutton Torchrunner",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, it deals 3 damage to any target."
+}

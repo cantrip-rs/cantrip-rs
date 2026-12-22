@@ -1,0 +1,38 @@
+# Welder Automaton ({3}{R} ability): cast on turn 1 with Mox Pearl, Mox Sapphire; its ability then. The sources tapped for the ability (Mox Jet, Black
+# Lotus (3 white)) make 4 mana, the cost's worth, but none of it is red, so the activation is refused (Mana: short); after Mox Ruby is added and
+# tapped it is activated (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Mox Ruby
+Welder Automaton
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Welder Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Welder Automaton.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Welder Automaton.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19

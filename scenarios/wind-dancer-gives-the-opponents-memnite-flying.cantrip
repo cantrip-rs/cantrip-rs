@@ -1,0 +1,39 @@
+# Wind Dancer's "{T}: Target creature gains flying until end of turn" is not limited to Bot1's creatures: on turn 3 it taps to give
+# Bot2's Memnite flying. Bot1 has no other creature, so the Memnite is the only creature the activation can name apart from
+# Wind Dancer itself.
+
+[Bot1 Deck]
+Black Lotus
+Wind Dancer
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wind Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wind Dancer.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wind Dancer.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Wind Dancer.Tapped = true
+Bot2.Life = 20

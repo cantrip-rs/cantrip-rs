@@ -1,0 +1,49 @@
+# Asphodel Wanderer is cast on turn 1 with Mox Jet. On turn 2 Bot2's Shock hits it; only the Swamp is untapped, so
+# the {2}{B} regeneration is refused (one source is short of three). The Wanderer dies and goes to the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Asphodel Wanderer
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Asphodel Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Asphodel Wanderer)
+? Stack.Count = 1
+! Bot1.Battlefield.Asphodel Wanderer.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Asphodel Wanderer
+Bot2.Graveyard = Shock
+Bot1.Life = 20

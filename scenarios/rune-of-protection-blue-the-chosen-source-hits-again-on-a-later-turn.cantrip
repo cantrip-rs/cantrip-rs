@@ -1,0 +1,49 @@
+# Rune of Protection: Blue: the chosen Fugitive Wizard's first damage is prevented on turn 4 (it attacks alone: Bot1 stays 20), and its second hit on turn 6 gets through: 19 (CR 615.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Rune of Protection: Blue
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Fugitive Wizard
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rune of Protection: Blue.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rune of Protection: Blue.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fugitive Wizard)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fugitive Wizard > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Fugitive Wizard > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

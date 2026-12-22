@@ -1,0 +1,55 @@
+# Albino Troll's echo ({1}{G}): Bot2's Grizzly Bears attacks on turn 4 and the Troll (cast on turn 3 with Black Lotus's green and a Forest)
+# blocks and kills it, surviving with 2 damage. At Bot1's turn 5 upkeep the echo trigger is paid from the two Forests, so the Troll stays (power 3).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Albino Troll
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Albino Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Albino Troll > Grizzly Bears)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost(Spend: G, G)
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Albino Troll.Power = 3

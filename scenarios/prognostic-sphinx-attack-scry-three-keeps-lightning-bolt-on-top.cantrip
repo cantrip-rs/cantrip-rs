@@ -1,0 +1,59 @@
+# Prognostic Sphinx: "Whenever this creature attacks, scry 3." Sphinx cast on turn 1 with five sources (Island, Mox Sapphire, Mox Pearl, Mox Jet,
+# Mox Emerald). Library draws: Plains on turn 3, then the top three are Lightning Bolt, Mountain, Island. On the turn 3 attack the scry 3
+# keeps Lightning Bolt on top and puts Mountain and Island on the bottom. The turn 5 draw is Lightning Bolt. Bot2 takes 3 (20 -> 17).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Prognostic Sphinx
+Plains
+Lightning Bolt
+Mountain
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prognostic Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Prognostic Sphinx > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Mountain; Island)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+? Bot1.Hand = Mox Ruby; Plains; Lightning Bolt
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Mox Ruby; Plains; Lightning Bolt

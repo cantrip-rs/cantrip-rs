@@ -1,0 +1,54 @@
+# Wandering Mind: "When this creature enters, look at the top six cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand." Library order from the top: Island (turn-3 draw), then Island x6, then Lightning Bolt as the seventh card, outside the top six. The top six hold no noncreature nonland card, so no reveal is offered and the Bolt stays in the library: hand 4 (3 Islands + turn-3 draw), Bolt not taken.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Wandering Mind
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wandering Mind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Wandering Mind.Power = 2
+Bot1.Battlefield.Wandering Mind.Toughness = 1
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0

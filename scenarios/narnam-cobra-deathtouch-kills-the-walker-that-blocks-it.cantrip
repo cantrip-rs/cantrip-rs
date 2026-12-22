@@ -1,0 +1,43 @@
+# Narnam Cobra (artifact creature 2/1, cost {2}) with {G}: deathtouch until end of turn (CR 702.2b). Cast on turn 1 with Mox Emerald and
+# Mox Pearl. Blocked by a 0/3 Phyrexian Walker on turn 3, Bot1 pays {G} with Mox Emerald during the declare blockers step, so the Cobra's
+# 2 damage is lethal to the Walker. The Walker deals 0 damage, so the Cobra survives.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Narnam Cobra
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Narnam Cobra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Narnam Cobra > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Phyrexian Walker > Narnam Cobra)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Narnam Cobra.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Narnam Cobra.Keywords = Deathtouch
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Narnam Cobra.Power = 2
+Bot1.Battlefield.Narnam Cobra.Toughness = 1
+Bot2.Life = 20

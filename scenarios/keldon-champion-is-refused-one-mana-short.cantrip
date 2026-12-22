@@ -1,0 +1,24 @@
+# Keldon Champion ({2}{R}{R}): with Black Lotus (red, three) (3 mana, one short of the 4) the cast is refused.
+
+[Bot1 Deck]
+Black Lotus
+Keldon Champion
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Keldon Champion.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Keldon Champion = (absent)

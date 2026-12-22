@@ -1,0 +1,48 @@
+# White Shield Crusader ({W}{W}: gets +1/+0; base 2/1): cast on turn 1 with Mox Pearl and Plains. On turn 3 Mox Pearl and Plains (both
+# untapped again) pay {W}{W}; the Crusader is 3/1 for the turn and its attack deals 3 (20 -> 17).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+White Shield Crusader
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Shield Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.White Shield Crusader.Activate(Ability: gets +1/+0)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.White Shield Crusader.Power = 3
+? Bot1.Battlefield.White Shield Crusader.Toughness = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(White Shield Crusader > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20

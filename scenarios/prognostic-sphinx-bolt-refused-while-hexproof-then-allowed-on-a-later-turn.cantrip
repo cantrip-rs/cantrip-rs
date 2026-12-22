@@ -1,0 +1,70 @@
+# Prognostic Sphinx: discarding a card (Mox Jet) gives hexproof until end of turn and taps it. Bot1 does this on turn 3 with its own priority;
+# Bot2's Lightning Bolt at the Sphinx is refused in the same turn (hexproof). On turn 4 the hexproof is gone, the Sphinx is still tapped from the
+# discard, and Bot2's Lightning Bolt is allowed: 3 damage on the Sphinx. Bot2 has Mountain and two Bolts; Mountain is untapped from turn 2.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Prognostic Sphinx
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Prognostic Sphinx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prognostic Sphinx.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prognostic Sphinx.Keywords = Flying; Hexproof
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Prognostic Sphinx)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Prognostic Sphinx.Keywords = Flying
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Prognostic Sphinx)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prognostic Sphinx.Damage = 3
+
+[Expect]
+Bot1.Graveyard = Mox Jet
+Bot1.Battlefield.Prognostic Sphinx.Keywords = Flying

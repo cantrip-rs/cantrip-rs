@@ -1,0 +1,66 @@
+# Arborback Stomper (5/4 trample, cast on turn 7 with Black Lotus's green and two Forests). On turn 9 it attacks Bot2 and Bot2's Grizzly Bears
+# (cast on turn 2 from Black Lotus) blocks. Lethal damage to the 2-toughness Bears is 2; the other 3 trample over, so Bot2 goes 20 to 17.
+# The Bears dies; the Island in Bot2's graveyard is its turn-8 discard to hand size.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Arborback Stomper
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arborback Stomper.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Arborback Stomper > Bot2)
+Bot2.Block(Grizzly Bears > Arborback Stomper)
+Bot1.AssignDamage(Arborback Stomper > Grizzly Bears: 2; Arborback Stomper > Bot2: 3)
+
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 25
+Bot2.Graveyard = Grizzly Bears; Island; Black Lotus

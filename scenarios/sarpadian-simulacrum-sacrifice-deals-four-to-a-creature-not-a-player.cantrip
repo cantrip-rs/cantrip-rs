@@ -1,0 +1,48 @@
+# Sarpadian Simulacrum: {3}{R}, sacrifice this creature: it deals 4 damage to target creature (CR 602.2). Only creatures are legal targets: the player is refused. Turn 3, the 4 mana is shown; the Savannah Lions (2/1) dies and Sarpadian is gone.
+# Bot2 keeps 20 life.
+[Bot1 Deck]
+Mox Ruby
+Sarpadian Simulacrum
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sarpadian Simulacrum.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Sarpadian Simulacrum.Activate(Bot2)
+Bot1.Battlefield.Sarpadian Simulacrum.Activate(Bot2.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Sarpadian Simulacrum = (absent)
+Bot2.Life = 20

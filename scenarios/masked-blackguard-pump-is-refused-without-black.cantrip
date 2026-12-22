@@ -1,0 +1,47 @@
+# Masked Blackguard's {2}{B} pump is refused on turn 3: Bot1 has three untapped mana (Mox Sapphire, Island, Island) but no black source,
+# so the pump cannot be paid. The Blackguard attacks as a 2/1 and Bot2 goes to 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Masked Blackguard
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Masked Blackguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Masked Blackguard.Activate(Ability: gets +1/+1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Masked Blackguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

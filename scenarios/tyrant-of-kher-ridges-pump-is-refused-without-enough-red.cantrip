@@ -1,0 +1,44 @@
+# Tyrant of Kher Ridges ({4}{R}{R}): its ability "{R}" is refused with enough mana but too little red (1 untapped sources). Mox
+# Ruby, Mountain, Mox Pearl, Mox Sapphire, Mox Jet, Mox Emerald pay for the Tyrant of Kher Ridges itself; Plains stay untapped
+# for the ability.
+
+[Bot1 Deck]
+Tyrant of Kher Ridges
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tyrant of Kher Ridges.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tyrant of Kher Ridges.Activate(Ability: gets +1/+0; Mana: short)
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20

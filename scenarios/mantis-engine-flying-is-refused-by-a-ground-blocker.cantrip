@@ -1,0 +1,62 @@
+# Mantis Engine's {2}: gains flying. On turn 9 Bot1 pays it with Plains and Forest and attacks; Bot2's Grizzly Bears (cast on turn 2 with
+# Black Lotus's green) is refused as a blocker, so the 3 damage goes through (Bot2 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Mantis Engine
+Plains
+Forest
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mantis Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mantis Engine.Activate(Ability: Flying)
+Bot1.Attack(Mantis Engine > Bot2)
+! Bot2.Block(Grizzly Bears > Mantis Engine)
+[T10 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 17

@@ -1,0 +1,40 @@
+# Vaultbreaker ({3}{R}, Dash {2}{R}): cast without naming a way it costs its mana cost, four mana, not the three of its dash. Bot1 taps four Moxen
+# for {R}, {W}, {B} and {G}, hard-casts it and nothing is left in the mana pool (a three-mana cost would leave one mana behind).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Vaultbreaker
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vaultbreaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vaultbreaker.Power = 4
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Count = 5

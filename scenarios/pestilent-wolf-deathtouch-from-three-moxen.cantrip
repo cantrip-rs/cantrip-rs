@@ -1,0 +1,83 @@
+# Pestilent Wolf ({1}{G} 2/2; {2}{G}: gains deathtouch until end of turn). T1 Lotus (green) casts it; Moxen cast T1.
+# T3 Emerald (G) + Jet + Ruby pay {2}{G}: deathtouch. The Wolf (power 2) attacks and Bot2's Wall of Water (0/5, cast T2 off Bot2's
+# Black Lotus, {1}{U}{U}) blocks. Two damage would not kill a 0/5, so the Wall dying shows deathtouch. Bot2 graveyard: Black Lotus
+# (sacrificed T2) and Wall of Water. Deathtouch is shown by .Keywords = Deathtouch on T3 and (absent) on T5 (until end of turn).
+
+[Bot1 Deck]
+Black Lotus
+Pestilent Wolf
+Mox Emerald
+Mox Jet
+Mox Ruby
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Water
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pestilent Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wall of Water.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pestilent Wolf.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pestilent Wolf.Keywords = Deathtouch
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pestilent Wolf > Bot2)
+Bot2.Block(Wall of Water > Pestilent Wolf)
+[T3 Bot1.Main2]
+? Bot2.Graveyard.Wall of Water.Toughness = 5
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Pestilent Wolf.Power = 2
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Pestilent Wolf.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Pestilent Wolf.Power = 2
+Bot1.Battlefield.Pestilent Wolf.Keywords = (absent)
+Bot2.Graveyard.Count = 2
+Bot2.Graveyard.Wall of Water.Toughness = 5
+Bot2.Life = 20
+Bot1.Life = 20

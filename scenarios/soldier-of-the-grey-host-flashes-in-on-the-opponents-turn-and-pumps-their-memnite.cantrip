@@ -1,0 +1,53 @@
+# Soldier of the Grey Host: "Flash." and "When this creature enters, target creature gets +2/+0 until end of turn." Bot2 casts Memnite on
+# turn 2; Bot1 flashes Soldier in with four Moxen ({3}{W}) during that turn and its ETB targets Bot2's Memnite: 1/1 -> 3/1 until end of turn.
+# On turn 3, the pump has worn off: Memnite is a 1/1 again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Soldier of the Grey Host
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soldier of the Grey Host.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Soldier of the Grey Host.Power = 2
+Bot1.Battlefield.Soldier of the Grey Host.Toughness = 2

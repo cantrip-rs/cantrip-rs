@@ -1,0 +1,55 @@
+# Necra Disciple's {W},{T} shield on a creature (CR 615.7): on turn 4 (Bot2's turn) Bot1 pays {W} with Plains and gives the shield to its own
+# Disciple (1/1). Nothing damages it that turn, so the shield is not used: the Disciple shows tapped and has 0 damage.
+# On turn 6 Bot2's Memnite attacks, the untapped Disciple blocks with no shield left and takes 1 and dies (it trades with the 1/1 Memnite).
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Necra Disciple
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necra Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Necra Disciple.Activate(Bot1.Battlefield.Necra Disciple)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Necra Disciple.Tapped = true
+? Bot1.Battlefield.Necra Disciple.Damage = 0
+[T4 Bot2.Main2]
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Necra Disciple > Memnite)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Necra Disciple
+Bot1.Life = 20
+Bot2.Graveyard = Memnite

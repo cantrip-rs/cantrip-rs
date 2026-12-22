@@ -1,0 +1,8 @@
+{
+  "name": "Graceful Cat",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, it gets +1/+1 until end of turn."
+}

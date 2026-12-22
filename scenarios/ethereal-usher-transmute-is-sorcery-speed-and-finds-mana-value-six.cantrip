@@ -1,0 +1,40 @@
+# Ethereal Usher's transmute {1}{U}{U} is not offered on turn 2 (Bot2's turn, "! Bot1.Hand.Ethereal Usher.Activate(Ability: Transmute)"), while
+# Mox Sapphire, Mox Jet and an Island are untapped. On turn 3 it is paid with Sapphire (U), Island (U) and Jet, discards the Usher, and
+# finds the second Ethereal Usher (mana value 6) from the library.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Ethereal Usher
+Island
+Island
+Island x13
+Ethereal Usher
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Hand.Ethereal Usher.Activate(Ability: Transmute)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ethereal Usher.Activate(Ability: Transmute)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Ethereal Usher)
+
+[Expect]
+Bot1.Graveyard = Ethereal Usher

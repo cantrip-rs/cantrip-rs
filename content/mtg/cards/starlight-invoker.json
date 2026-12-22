@@ -1,0 +1,8 @@
+{
+  "name": "Starlight Invoker",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric Mutant",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{7}{W}: You gain 5 life."
+}

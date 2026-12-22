@@ -1,0 +1,56 @@
+# Ethereal Usher ({5}{U}, 2/3): "{U}, {T}: Target creature can't be blocked this turn." Cast on turn 3 with six mana (Moxen Pearl, Jet,
+# Ruby, Emerald, Island and Plains), leaving Mox Sapphire untapped for {U}. The {U}, {T} ability is refused on turn 3 with Cost: short
+# (summoning sickness): the blue is there, the Usher has not been under Bot1's control since the start of the turn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Ethereal Usher
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ethereal Usher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Ethereal Usher.Activate(Ability: Target creature can't be blocked this turn.; Bot1.Battlefield.Ethereal Usher; Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ethereal Usher.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Ethereal Usher.Tapped = false

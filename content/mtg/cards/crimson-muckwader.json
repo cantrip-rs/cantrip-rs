@@ -1,0 +1,8 @@
+{
+  "name": "Crimson Muckwader",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Lizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature gets +1/+1 as long as you control a Swamp.\n{2}{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)"
+}

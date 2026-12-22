@@ -1,0 +1,11 @@
+{
+  "name": "Dauthi Mercenary",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Dauthi Knight Mercenary",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\n{1}{B}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Shadow"
+  ]
+}

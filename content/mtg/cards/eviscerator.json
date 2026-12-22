@@ -1,0 +1,8 @@
+{
+  "name": "Eviscerator",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Protection from white\nWhen this creature enters, you lose 5 life."
+}

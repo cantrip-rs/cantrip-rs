@@ -1,0 +1,33 @@
+# Raka Disciple's blue ability ({U},{T}: target creature gains flying) is refused on turn 3: Bot1 has only Plains (white) on the battlefield, so there
+# is no blue mana for {U}. Raka does not gain flying and stays without keywords.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Raka Disciple
+Plains
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raka Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Raka Disciple.Activate(Ability: {U}; Bot1.Battlefield.Raka Disciple; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raka Disciple.Keywords = (absent)

@@ -1,0 +1,9 @@
+{
+  "name": "Omen of the Dead",
+  "manaCost": "{B}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nWhen this enchantment enters, return target creature card from your graveyard to your hand.\n{2}{B}, Sacrifice this enchantment: Scry 2.",
+  "keywords": [
+    "Flash"
+  ]
+}

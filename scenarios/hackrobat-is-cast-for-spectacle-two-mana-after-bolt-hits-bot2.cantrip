@@ -1,0 +1,41 @@
+# Hackrobat {1}{B}{R}, 2/3, spectacle {B}{R}: after Lightning Bolt takes Bot2 from 20 to 17 on turn 3, Hackrobat is cast for the spectacle cost with
+# only Mox Jet (B) and Mox Ruby (R). Without the spectacle option the full {1}{B}{R} needs a third source and the cast fails, so Hackrobat stays in hand.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Hackrobat
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hackrobat.Cast(Ability: Spectacle)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hackrobat.Power = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Hackrobat.Power = 2

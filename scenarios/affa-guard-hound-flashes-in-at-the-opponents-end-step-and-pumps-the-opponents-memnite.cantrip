@@ -1,0 +1,48 @@
+# Affa Guard Hound ("target creature gets +0/+3 until end of turn") is not limited to Bot1's own creatures: flashed in during Bot2's
+# end step with Plains, Mox Pearl and Mox Jet ({2}{W}), its enters trigger targets Bot2's Memnite, which is 1/4 until end of turn
+# (power stays 1) and a plain 1/1 again on turn 3. Bot1 controls no other creature.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Affa Guard Hound
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Affa Guard Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Toughness = 4
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Affa Guard Hound.Power = 2
+Bot1.Battlefield.Affa Guard Hound.Toughness = 2
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 20

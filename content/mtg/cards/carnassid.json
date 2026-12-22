@@ -1,0 +1,11 @@
+{
+  "name": "Carnassid",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\n{1}{G}: Regenerate this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
