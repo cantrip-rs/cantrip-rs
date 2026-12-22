@@ -1,0 +1,32 @@
+# Tajuru Stalwart, converge: "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it." Paid with
+# one green, one red and one white mana (Mox Emerald, Mox Ruby, Mox Pearl) it enters with three counters: a 3/4 with three counters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Tajuru Stalwart
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tajuru Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tajuru Stalwart.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Tajuru Stalwart.Power = 3
+Bot1.Battlefield.Tajuru Stalwart.Toughness = 4
+Bot1.Mana =
