@@ -1,0 +1,58 @@
+# Riftwing Cloudskate suspended on turn three for {1}{U}: the counters come off at the upkeeps of turns five, seven and nine, and the
+# last casts it free on turn nine. Its enters trigger returns Bot2's Memnite, and the free cast has haste, so the Cloudskate attacks
+# for 2 in the same turn (CR 702.62a).
+
+[Bot1 Deck]
+Riftwing Cloudskate
+Island x19
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Riftwing Cloudskate.Suspend
+? Bot1.Exile.Riftwing Cloudskate.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Riftwing Cloudskate > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 8
+Exile.Count = 0
