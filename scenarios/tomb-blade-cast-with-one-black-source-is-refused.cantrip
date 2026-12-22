@@ -1,0 +1,38 @@
+# Tomb Blade: {4}{B}{B} (CR 601.2h) needs two black mana. On turn 3, six untapped sources (Mox Jet, Mox Ruby, Mox Sapphire, Mox Emerald
+# and two Islands) make six mana, but only one of them is black, so the cast is refused and Tomb Blade stays in hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island
+Island
+Tomb Blade
+Island x17
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Tomb Blade.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
