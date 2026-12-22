@@ -1,0 +1,81 @@
+# Marit Lage's Slumber (CR 603.4, 603.6a, 608.2c): Bot1 plays a Snow-Covered Island on turn 1, a Mountain and the Slumber on turn
+# 3, and a Snow-Covered Island every turn from turn 5, each making it scry 1. At turn 19's upkeep it has nine snow permanents,
+# eight Islands and the Slumber, and keeps the Slumber. At turn 21's it has ten: it sacrifices the Slumber and makes Marit Lage,
+# a legendary 20/20 black token with flying and indestructible.
+
+[Bot1 Deck]
+Snow-Covered Island
+Snow-Covered Island
+Marit Lage's Slumber
+Mountain
+Snow-Covered Island
+Snow-Covered Island
+Snow-Covered Island
+Snow-Covered Island x10
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Marit Lage's Slumber.Cast
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T9 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T11 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T13 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T15 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T17 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T19 Bot1.Upkeep]
+? Bot1.Battlefield.Count = 10
+[T19 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot1.Arrange(Snow-Covered Island)
+[T21 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.Main1]
+? Bot1.Battlefield.Marit Lage.Power = 20
+? Bot1.Battlefield.Count = 11
+? Bot1.Battlefield.Marit Lage.Keywords = Flying; Indestructible
+? Bot1.Battlefield.Marit Lage.Colors = Black
+
+[Expect]
+Bot1.Battlefield.Count = 11
+Bot1.Battlefield.Marit Lage.Power = 20
+Bot1.Battlefield.Marit Lage.Toughness = 20
+Bot1.Graveyard = Marit Lage's Slumber
+Bot1.Battlefield.Marit Lage.Keywords = Flying; Indestructible
+Bot1.Battlefield.Marit Lage.Colors = Black
+Bot1.Battlefield.Marit Lage.Supertypes = Legendary
