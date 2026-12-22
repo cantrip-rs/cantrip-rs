@@ -1,0 +1,57 @@
+# Grishnákh, Brash Instigator's second ability compares with the amassed Army's power, and if the Army has left the battlefield,
+# with its power as it last was there (CR 608.2h). Bot2 kills the 2/2 Army with Shock in response to the ability targeting Grizzly
+# Bears (2/2): the Bears are still no bigger than the Army was, and Bot1 gains control of them.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Grishnákh, Brash Instigator
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Grizzly Bears
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Grishnákh, Brash Instigator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Orc Army Token)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Orc Army Token = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot2.Battlefield.Grizzly Bears = (absent)
