@@ -1,0 +1,56 @@
+# Mana-Charged Dragon ({4}{R}{R}) 5/5: "Whenever this creature attacks or blocks, each player starting with you may pay any amount of
+# mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way." Attacking Bot3, it gets +3/+0:
+# two mana from Bot1, one from Bot2, none from Bot3, which has a Mox to pay with. On the next turn it is 5/5 again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Mana-Charged Dragon
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana-Charged Dragon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Mana-Charged Dragon > Bot3)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost(Times: 2)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost(Times: 1)
+Bot3.Decline
+? Bot1.Battlefield.Mana-Charged Dragon.Power = 8
+? Bot1.Battlefield.Mana-Charged Dragon.Toughness = 5
+[T5 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mana-Charged Dragon.Power = 5
+Bot3.Life = 12
+Bot1.Battlefield.Mana-Charged Dragon.Keywords = Flying; Trample
