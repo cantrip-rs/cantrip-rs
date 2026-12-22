@@ -1,0 +1,55 @@
+# "Armies you control have trample" on Great Goblin, Foul-Hearted names the creature type Army (CR 612.2). Artificial Evolution
+# changes it to Elf on turn 3: Bot1's Llanowar Elves have trample and the Goblin Army no longer does. "Goblins" in "amass Goblins
+# 3" is another word and stays: the attack puts three more counters on the Goblin Army.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Swamp
+Great Goblin, Foul-Hearted
+Artificial Evolution
+Llanowar Elves
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Great Goblin, Foul-Hearted.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Army Token.Keywords = Trample
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Great Goblin, Foul-Hearted)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Army)
+Bot1.Modes(Elf)
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Great Goblin, Foul-Hearted > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+Bot1.Battlefield.Goblin Army Token.Keywords = (absent)
+Bot1.Battlefield.Goblin Army Token.Counters.PlusOnePlusOne = 6
