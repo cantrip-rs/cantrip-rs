@@ -1,0 +1,65 @@
+# Survive (Sorcery, aftermath, {1}{G}, CR 702.127a, 701.24): "Each player shuffles their graveyard into their library." Turn 7 Struggle kills
+# Bot2's Angelic Wall (0/4) with four lands. Turn 9 Bot1 casts Survive from its graveyard, paid by Mox Emerald (green) and Mox Jet, shuffling both
+# graveyards (Bot2's holds the Wall, Bot1's the split card, still on the stack). Both graveyards end empty, and the split card is exiled, green and
+# red, both halves together.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mountain
+Swamp
+Forest
+Plains
+Struggle // Survive
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Angelic Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Struggle // Survive.Cast(Ability: Survive)
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Angelic Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Struggle // Survive.Cast(Bot2.Battlefield.Angelic Wall; Ability: Struggle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Struggle // Survive.Cast(Ability: Survive)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Exile.Struggle // Survive.Colors = Green; Red

@@ -1,0 +1,53 @@
+# Struggle (Instant, {2}{R}, CR 120.3): "Struggle deals damage to target creature equal to the number of lands you control." Bot1 has four
+# lands by turn 7 (Mountain, Swamp, Forest, Plains; Moxen are not lands) and casts Struggle with three of them at Bot2's Aegis Turtle (0/5),
+# which has 4 damage. Survive is refused from hand, since it is aftermath.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mountain
+Swamp
+Forest
+Plains
+Struggle // Survive
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Struggle // Survive.Cast(Ability: Survive)
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Struggle // Survive.Cast(Bot2.Battlefield.Aegis Turtle; Ability: Struggle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Damage = 4
+Bot1.Graveyard = Struggle // Survive
