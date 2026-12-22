@@ -1,0 +1,8 @@
+{
+  "name": "Fervent Paincaster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "{T}: This creature deals 1 damage to target player or planeswalker.\n{T}, Exert this creature: It deals 1 damage to target creature. (An exerted creature won't untap during your next untap step.)"
+}
