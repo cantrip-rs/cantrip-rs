@@ -1,0 +1,12 @@
+{
+  "name": "Scriv, the Obligator",
+  "manaCost": "{2}{W}{B}",
+  "type": "Legendary Creature — Inkling Bird",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying, deathtouch\nWhenever Scriv enters or attacks, create a white Aura enchantment token named Contract attached to target creature an opponent controls. The token has enchant creature and \"Whenever enchanted creature attacks, it gets +2/+0 until end of turn if it's attacking one of your opponents. Otherwise, its controller loses 2 life.\"",
+  "keywords": [
+    "Flying",
+    "Deathtouch"
+  ]
+}

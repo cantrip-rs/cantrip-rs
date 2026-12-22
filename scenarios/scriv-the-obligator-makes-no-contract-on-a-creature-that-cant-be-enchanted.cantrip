@@ -1,0 +1,38 @@
+# Scriv, the Obligator: Bot2's Memnite wears Anti-Magic Aura ("can't be enchanted by other Auras"). Scriv's ability may
+# target it, but Contract could not enchant it, so the token is not created (CR 303.4i).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scriv, the Obligator
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Anti-Magic Aura
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Anti-Magic Aura.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scriv, the Obligator.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Anti-Magic Aura.AttachedTo = Memnite
+Bot1.Battlefield.Contract = (absent)
+Bot1.Battlefield.Scriv, the Obligator.Power = 2

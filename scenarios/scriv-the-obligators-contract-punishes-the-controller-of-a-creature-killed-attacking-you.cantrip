@@ -1,0 +1,53 @@
+# Scriv, the Obligator: Bot2's Memnite attacks Bot1 with Contract on it, and Bot1 kills it with Lightning Bolt while
+# Contract's ability is on the stack. The ability still resolves (CR 113.7a): it was attacking Bot1 as it last was on the
+# battlefield (CR 608.2h), so Bot2, who last controlled it, loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scriv, the Obligator
+Mox Ruby
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scriv, the Obligator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Contract.AttachedTo = Memnite
+Bot1.Hand.Mox Ruby.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Memnite
+? Stack.Count = 1
+[T5 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot3.Life = 20

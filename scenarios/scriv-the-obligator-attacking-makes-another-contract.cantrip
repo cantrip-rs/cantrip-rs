@@ -1,0 +1,44 @@
+# Scriv, the Obligator: "Whenever Scriv enters or attacks" (CR 508.1m). It enters on turn 3 and puts a Contract on Memnite;
+# on turn 5 it attacks and puts a second one on Phyrexian Walker. The Walker, without flying, may not block it (CR 702.9b),
+# so it deals 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scriv, the Obligator
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scriv, the Obligator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Contract.AttachedTo = Memnite
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Scriv, the Obligator > Bot2)
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Contract#1.AttachedTo = Memnite
+? Bot1.Battlefield.Contract#2.AttachedTo = Phyrexian Walker
+! Bot2.Block(Phyrexian Walker > Scriv, the Obligator)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
