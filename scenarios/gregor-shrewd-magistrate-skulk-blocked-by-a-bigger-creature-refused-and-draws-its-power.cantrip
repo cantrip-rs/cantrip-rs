@@ -1,0 +1,38 @@
+# Gregor, Shrewd Magistrate {1}{W}{U} 1/3 skulk: Bot2's Grizzly Bears has power 2, greater than Gregor's 1, so it cannot block (CR 702.118b).
+# Gregor's combat damage to Bot2 (19) draws cards equal to its power, one (CR 510.2, 121.1): hand 5 on turn 3, 6 after the draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Gregor, Shrewd Magistrate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gregor, Shrewd Magistrate.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Gregor, Shrewd Magistrate > Bot2)
+! Bot2.Block(Grizzly Bears > Gregor, Shrewd Magistrate)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 6
