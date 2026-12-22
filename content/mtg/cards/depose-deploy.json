@@ -1,0 +1,18 @@
+{
+  "name": "Depose // Deploy",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Depose",
+      "manaCost": "{1}{W/U}",
+      "type": "Instant",
+      "oracleText": "Tap target creature.\nDraw a card."
+    },
+    {
+      "name": "Deploy",
+      "manaCost": "{2}{W}{U}",
+      "type": "Instant",
+      "oracleText": "Create two 1/1 colorless Thopter artifact creature tokens with flying, then you gain 1 life for each creature you control."
+    }
+  ]
+}
