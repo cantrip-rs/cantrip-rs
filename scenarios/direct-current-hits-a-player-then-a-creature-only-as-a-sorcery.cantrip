@@ -1,0 +1,53 @@
+# Direct Current deals 2 damage to any target: Bot2 (18). Jump-start keeps the card's own timing, so on the opponent's turn
+# the sorcery can't be cast from the graveyard, the mana and a card to discard ready. On Bot1's next turn it can: Phyrexian
+# Walker (0/3) is dealt 2 and survives. A noncreature artifact is no target.
+
+[Bot1 Deck]
+Black Lotus
+Direct Current
+Mox Ruby
+Mox Ruby
+Mox Jet
+Forest
+Plains
+Island x13
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Pearl
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Direct Current.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Direct Current.Cast(Bot2)
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Direct Current.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Direct Current.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Life = 18
+Bot1.Graveyard = Forest; Black Lotus
+Exile = Direct Current
