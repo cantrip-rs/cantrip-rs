@@ -1,0 +1,49 @@
+# A spell that targets one creature several times over targets only a single creature, and Muck Drubb changes every one
+# of those targets (the ruling, 2021-03-19). Bot2's Twisted Fealty has Memnite as both its targets (CR 115.3). Both
+# become Muck Drubb: Bot2 gains control of it and puts the Wicked Role on it, so it is a 4/4, and Memnite stays with
+# Bot1 as a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Muck Drubb
+Memnite
+Forest x18
+
+[Bot2 Deck]
+Mana Crypt
+Mox Ruby
+Twisted Fealty
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mana Crypt.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Twisted Fealty.Cast
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Muck Drubb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield = Mana Crypt; Mox Ruby; Muck Drubb; Wicked
+Bot2.Battlefield.Muck Drubb.Power = 4
+Bot2.Battlefield.Muck Drubb.Toughness = 4
+Bot2.Battlefield.Wicked.AttachedTo = Muck Drubb

@@ -1,0 +1,50 @@
+# A target is changed only to another legal target (CR 115.7a). Bot2's Strength of Will targets "creature you control",
+# which Bot1's Muck Drubb is not: the trigger can target the spell, but its target stays Bot2's Memnite, which the
+# Lightning Bolt cast next doesn't destroy.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Muck Drubb
+Lightning Bolt
+Mox Ruby
+Forest x18
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Memnite
+Strength of Will
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Strength of Will.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Muck Drubb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Mox Ruby; Muck Drubb
+Bot2.Battlefield = Forest; Memnite; Mox Sapphire
+Bot2.Battlefield.Memnite.Power = 4
