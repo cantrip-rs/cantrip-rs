@@ -30,6 +30,6 @@ pub static CARD: CardDef = CardDef {
     )
     .targets(&[targets::CREATURE])],
     granted_preventions: &[prevention::COMBAT_DAMAGE_DEALT_BY
-        .text("Prevent all combat damage that this creature would deal this turn.")],
+        .text("Prevent all combat damage this creature would deal this turn.")],
     ..oracle::ZEALOT_IL_VEC
 };
