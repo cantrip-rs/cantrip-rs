@@ -1,0 +1,6 @@
+{
+  "name": "Deathreap Ritual",
+  "manaCost": "{2}{B}{G}",
+  "type": "Enchantment",
+  "oracleText": "Morbid — At the beginning of each end step, if a creature died this turn, you may draw a card."
+}
