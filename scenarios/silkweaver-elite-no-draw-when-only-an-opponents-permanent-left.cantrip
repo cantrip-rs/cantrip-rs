@@ -1,0 +1,57 @@
+# Silkweaver Elite: Bot2 sacrifices its Black Lotus during Bot1's turn 3 upkeep; Bot1 pays {2}{G} with Forest, Mox Jet and Mox
+# Pearl and the revolt trigger does nothing. The card on top of the library (the Mox Sapphire) stays in the library: Bot1 has 6
+# permanents, not 7 (CR 207.2c, 603.4).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Silkweaver Elite
+Island
+Island
+Mox Sapphire
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silkweaver Elite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 12
+Bot1.Battlefield.Silkweaver Elite.Keywords = Reach
