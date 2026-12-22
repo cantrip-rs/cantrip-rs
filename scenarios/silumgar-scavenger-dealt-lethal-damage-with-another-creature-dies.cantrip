@@ -1,0 +1,52 @@
+# The ruling: dealt lethal damage at the same time as another creature you control, the Scavenger gets no counter in time to save
+# it (CR 704.3). Slagstorm deals 3 damage to each creature: it and Memnite die together, though a counter on it would have left
+# it at toughness 4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Black Lotus
+Memnite
+Mox Ruby
+Silumgar Scavenger
+Slagstorm
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Silumgar Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slagstorm.Cast
+Bot1.Modes(each creature)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard.Count = 4
+Bot1.Life = 20
