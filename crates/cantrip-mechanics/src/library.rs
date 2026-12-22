@@ -1255,6 +1255,15 @@ pub fn two_milled_cards_share(milled: &[ObjectId], share: impl Fn(ObjectId, Obje
     milled.iter().enumerate().any(|(i, &card)| milled[i + 1..].iter().any(|&other| share(card, other)))
 }
 
+/// "Any number of target players each mill `cards` cards" (CR 701.17, 101.4): every target still legal mills `cards` at once, one
+/// simultaneous mill (`Game::mill_together`). Riverchurn Monument's "{1}, {T}" ability mills two; Court of Cunning's upkeep ability
+/// mills two, or ten while its controller is the monarch, the count read as it resolves.
+pub fn each_target_player_mills(g: &mut dyn Game, item: &StackItem, cards: u32) -> Result<(), Suspend> {
+    let mills: Vec<(PlayerId, u32)> = crate::targets::legal_players(g, item).into_iter().map(|p| (p, cards)).collect();
+    g.mill_together(&mills);
+    Ok(())
+}
+
 /// "Mill `count` cards. You may put a [`kind`] card from among them into your hand" (CR 701.17, 701.17c): the cards milled
 /// are the ones it may take from, as they are where they went (a graveyard, or exile by a replacement effect); `wanted`
 /// says which of them qualify, `kind` is how the question words it. Nobody is asked when none qualifies, and choosing none

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{library, targets};
 use cantrip_oracle as oracle;
 
 /// "Any number of target players" (CR 115.1d, 601.2c): none, or each player once (CR 115.3), with what the slot is for.
@@ -9,9 +9,7 @@ const fn any_number_of_players(label: &'static str) -> TargetSpec {
 
 /// "{1}, {T}: Any number of target players each mill two cards." One simultaneous mill (CR 701.17, 101.4).
 fn mill_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let mills: Vec<(PlayerId, u32)> = targets::legal_players(g, item).into_iter().map(|p| (p, 2)).collect();
-    g.mill_together(&mills);
-    Ok(())
+    library::each_target_player_mills(g, item, 2)
 }
 
 /// "Exhaust — {2}{U}{U}, {T}: Any number of target players each mill cards equal to the number of cards in their
