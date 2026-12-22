@@ -132,6 +132,14 @@ pub(crate) struct CastBy {
     pub(crate) flash_alternative: Option<Grant>,
 }
 
+impl CastBy {
+    /// Whether the alternative cost another object gives is an {X} its text defines (CR 107.3c, `InsteadOfManaCost::XIsManaValue`,
+    /// Kentaro, the Smiling Cat's): paid as the generic mana it comes to, by a cost that contains {X} (CR 106.6).
+    pub(crate) fn defines_x(&self) -> bool {
+        self.alternative.is_some_and(|c| c.mana.x_defined)
+    }
+}
+
 impl Default for CastBy {
     fn default() -> CastBy {
         CastBy { by: None, acquired: Acquired::OWN, way: None, additional: Cost::NONE, additional_choice: &[], life_for_mana_value: false, alternative: None, paid_by: None, flash_alternative: None }
@@ -188,8 +196,9 @@ pub(crate) fn cast(
 ) -> R<()> {
     let CastTerms { instead, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
-    // value") is announced by no one: the cast pays the generic mana it comes to, and the total contains {X} (below).
-    let instead_x = instead.is_some_and(|c| c.x_defined);
+    // value"), or the alternative cost another object gives does (Kentaro, the Smiling Cat's), is announced by no one: the cast
+    // pays the generic mana it comes to, and the total contains {X} (below).
+    let instead_x = instead.is_some_and(|c| c.x_defined) || by.defines_x();
     let instead = instead.map(ManaCost::comes_to);
     let any = AnyMana::of(any_type, any_color);
     // CR 406.3a: a card exiled face down is turned face up just before it is announced.
