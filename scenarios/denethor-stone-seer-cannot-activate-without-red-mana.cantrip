@@ -1,0 +1,49 @@
+# Denethor's ability costs {3}{R}: with four lands of other colours (Mox Pearl, Mox Sapphire, Mox Emerald, Mox Jet) and no red source,
+# Bot1 cannot pay it, so the activation is refused and Denethor stays on the battlefield (CR 117.1, 605.3b).
+
+[Bot1 Deck]
+Denethor, Stone Seer
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Island
+Island
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Denethor, Stone Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Lightning Bolt; Black Lotus)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Denethor, Stone Seer.Activate(Cost: short)
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Denethor, Stone Seer.Power = 1
+Monarch = (absent)

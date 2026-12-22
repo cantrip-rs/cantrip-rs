@@ -1,0 +1,43 @@
+# Denethor, Stone Seer's enters trigger scries two (CR 701.22a): Bot1 looks at Lightning Bolt and Black Lotus, puts both on the bottom,
+# and the library reads Counterspell, Mountain, Plains, Forest, then the two bottomed cards. Bot1 casts Denethor on turn 1 with
+# Mox Sapphire (U) and Mox Pearl (generic); the other two moxen are left for the turn 3 ability in the next scenarios.
+
+[Bot1 Deck]
+Denethor, Stone Seer
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island
+Island
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Denethor, Stone Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Lightning Bolt; Black Lotus)
+
+[Expect]
+Stack.Count = 0
+Bot1.Library = Counterspell; Mountain; Plains; Forest; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Denethor, Stone Seer.Power = 1

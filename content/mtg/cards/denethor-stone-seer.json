@@ -1,0 +1,8 @@
+{
+  "name": "Denethor, Stone Seer",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When Denethor enters, scry 2.\n{3}{R}, {T}, Sacrifice Denethor: Target player becomes the monarch. Denethor deals 3 damage to any target."
+}
