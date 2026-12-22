@@ -1,0 +1,61 @@
+# {2}{R}, {Q}: This creature deals damage equal to its power to any target. Untapped, Hateflayer is refused (CR 118.3). After attacking for 5,
+# its 5 damage to Bot2's 0/8 Wall of Stone is five -1/-1 counters, wither's (CR 702.80a), and no marked damage. Turn 5: attacking again
+# and targeting Bot2 deals 5 and 5, plain damage to a player.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain
+Mox Sapphire
+Hateflayer
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hateflayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Hateflayer.Activate(Wall of Stone; Cost: short)
+Bot1.Attack(Hateflayer)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hateflayer.Activate(Wall of Stone)
+? Bot1.Mana =
+? Bot1.Battlefield.Hateflayer.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Counters.MinusOneMinusOne = 5
+? Bot2.Battlefield.Wall of Stone.Toughness = 3
+? Bot2.Battlefield.Wall of Stone.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Hateflayer)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hateflayer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 5
+Bot2.Battlefield.Wall of Stone.Counters.MinusOneMinusOne = 5
