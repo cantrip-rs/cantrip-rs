@@ -1129,6 +1129,14 @@ pub fn reveal_top_take_one_rest_to_graveyard(
     top_take_one_rest_to_graveyard(g, player, source, count, true, (0, 1), wanted)
 }
 
+/// "Reveal the top `count` cards of your library. You may put any number of `wanted` cards from among them into your hand. Put the
+/// rest into your graveyard" (CR 701.20a, 404.3): `reveal_top_take_one_rest_to_graveyard` for any number of the cards, none to all of
+/// them (CR 609.3 for a short library, which shows what it has). Nothing wanted asks nobody. Glacial Revelation (six, snow
+/// permanent cards) and Dihada, Binder of Wills (four, legendary cards) print it.
+pub fn reveal_top_take_any_rest_to_graveyard(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize, wanted: fn(&Chars) -> bool) -> Result<(), Suspend> {
+    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, u32::MAX), wanted)
+}
+
 /// "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library"
 /// (CR 401.2, 401.4): `look_at_top` for exactly one card, taken whatever it is, the other placed on the bottom; a library of
 /// one card puts it into the hand and one of none does nothing (CR 609.3). Sleight of Hand and Stress Dream print it.
