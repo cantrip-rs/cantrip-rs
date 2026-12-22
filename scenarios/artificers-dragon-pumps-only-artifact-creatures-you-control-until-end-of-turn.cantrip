@@ -1,0 +1,58 @@
+# Artificer's Dragon: "{R}: Artifact creatures you control get +1/+0 until end of turn". Cast for {6} by Black Lotus and three
+# Moxen on turn 1. On turn 3 Mox Ruby pays the {R}: Bot1's Memnite is 2/1 and the Dragon 5/4, while Bot1's Dryad Arbor (a
+# creature, no artifact) and Bot2's Memnite stay at 1 power. Mox Jet's {B} does not pay for a second activation. On turn 4 the
+# bonus is gone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Memnite
+Dryad Arbor
+Artificer's Dragon
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificer's Dragon.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Artificer's Dragon.Activate(Ability: {R}: Artifact creatures you control get +1/+0 until end of turn.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Artificer's Dragon.Activate(Ability: {R}: Artifact creatures you control get +1/+0 until end of turn.; Mana: short)
+? Bot1.Battlefield.Artificer's Dragon.Power = 5
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Dryad Arbor.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Artificer's Dragon.Power = 4
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,56 @@
+# Artificer's Dragon: unearth {3}{R}{R} (CR 702.84a) on turn 5 with four sources only (Mox Ruby R, Mountain R, Mox Jet B, Mox Emerald G;
+# no land played on turns 3 or 5). The pool holds {B}{R}{R}{G}, one mana short of the cost, so the unearth is refused: the Dragon stays
+# in the graveyard and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Artificer's Dragon
+Mox Jet
+Mountain
+Mox Emerald
+Memnite
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Artificer's Dragon; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{R}{R}{G}
+! Bot1.Graveyard.Artificer's Dragon.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {B}{R}{R}{G}
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Faithless Looting; Island; Artificer's Dragon
+Bot1.Battlefield = Memnite; Mountain; Mox Emerald; Mox Jet; Mox Ruby
+Bot2.Battlefield = Memnite
