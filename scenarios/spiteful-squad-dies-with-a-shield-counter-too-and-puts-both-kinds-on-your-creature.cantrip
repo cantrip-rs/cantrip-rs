@@ -1,0 +1,58 @@
+# "Put its counters" is every kind (CR 122.6): Spiteful Squad has its two +1/+1 counters and Brokers Veteran's shield counter
+# as it is sacrificed to Ashnod's Altar, and all three go on Bot1's Ornithopter. Bot2's Ornithopter is refused as a target.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Altar
+Mox Pearl
+Mox Jet
+Sol Ring
+Spiteful Squad
+Brokers Veteran
+Ornithopter
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Spiteful Squad.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Brokers Veteran.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Brokers Veteran)
+Bot1.Target(Bot1.Battlefield.Spiteful Squad)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Spiteful Squad)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.Shield = 1
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
