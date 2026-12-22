@@ -1,0 +1,40 @@
+# Harvestguard Alseids: "or another enchantment you control". On turn 3 Exploration enters and the Alseids protect themselves:
+# Lightning Bolt deals no damage to the 2/3 (CR 615.6).
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Memnite
+Harvestguard Alseids
+Exploration
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Harvestguard Alseids.Cast
+Bot1.Target(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Harvestguard Alseids)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Harvestguard Alseids)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Exploration; Harvestguard Alseids; Memnite
+Bot1.Battlefield.Harvestguard Alseids.Damage = 0
