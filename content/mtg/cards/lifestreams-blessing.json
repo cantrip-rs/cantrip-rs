@@ -1,0 +1,6 @@
+{
+  "name": "Lifestream's Blessing",
+  "manaCost": "{4}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Draw X cards, where X is the greatest power among creatures you controlled as you cast this spell. If this spell was cast from exile, you gain twice X life.\nForetell {4}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}
