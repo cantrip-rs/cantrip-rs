@@ -1,0 +1,51 @@
+# Crooked Scales: lost, {3} paid, and lost again. The process asks for {3} once more, which Bot1 no longer has: Bot1's creature is destroyed.
+
+[Bot1 Deck]
+Crooked Scales
+Memnite
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Dice]
+2; 2; 1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crooked Scales.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Crooked Scales.Activate
+Bot1.Target(Ornithopter)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.PayCost
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Crooked Scales; Mountain; Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Battlefield = Ornithopter
