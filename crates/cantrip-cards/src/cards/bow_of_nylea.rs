@@ -5,11 +5,7 @@ use cantrip_oracle as oracle;
 
 /// One of "up to four target cards from your graveyard" (CR 115.1): a mode's target slots are one target each, so the
 /// four are four optional slots, and a card an earlier one chose is not a target again (CR 115.3).
-fn card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::card_in_your_graveyard(q, asker, t, &[]) && !q.chosen_targets().contains(&t)
-}
-
-const UP_TO_ONE_CARD: TargetSpec = up_to_one(card_in_your_graveyard);
+const UP_TO_ONE_CARD: TargetSpec = targets::UP_TO_ONE_CARD_IN_YOUR_GRAVEYARD_OTHER_THAN_THOSE_CHOSEN;
 
 /// Put a +1/+1 counter on target creature.
 fn counter_on_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

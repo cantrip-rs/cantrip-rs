@@ -1556,6 +1556,15 @@ pub fn any_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bo
 /// "Target card from your graveyard": see `any_card_in_your_graveyard`.
 pub const CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(any_card_in_your_graveyard);
 
+fn card_in_your_graveyard_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    any_card_in_your_graveyard(q, asker, t) && !q.chosen_targets().contains(&t)
+}
+
+/// "Up to one other target card from your graveyard" after an earlier target of the same spell or ability (CR 115.1, 115.3), and one
+/// of the slots of "up to four target cards from your graveyard", where no card is chosen twice. Once and Future and Bow of Nylea
+/// print it.
+pub const UP_TO_ONE_CARD_IN_YOUR_GRAVEYARD_OTHER_THAN_THOSE_CHOSEN: TargetSpec = up_to_one(card_in_your_graveyard_other_than_those_chosen_filter);
+
 fn creature_or_land_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_your_graveyard(q, asker, t, &[CardType::Creature, CardType::Land])
 }
