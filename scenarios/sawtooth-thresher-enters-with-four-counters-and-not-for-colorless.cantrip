@@ -1,0 +1,42 @@
+# Sawtooth Thresher, sunburst: "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it." Paid for {6} with
+# four Moxen (green, red, white, black) and Sol Ring's two colorless, it enters with four counters, not five: colorless is not a color.
+# It is a 5/5 on its 1/1 base.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Sol Ring
+Sawtooth Thresher
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sawtooth Thresher.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sawtooth Thresher.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Sawtooth Thresher.Power = 5
+Bot1.Battlefield.Sawtooth Thresher.Toughness = 5
