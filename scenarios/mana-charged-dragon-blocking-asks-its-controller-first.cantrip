@@ -1,0 +1,49 @@
+# Mana-Charged Dragon: "attacks or blocks, each player starting with you may pay any amount of mana". It blocks Bot2's Memnite on Bot2's
+# turn; Bot1, its controller, is asked before Bot2, whose turn it is. Bot1 pays one mana and Bot2 one, so the Dragon is 7/5.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Mana-Charged Dragon
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana-Charged Dragon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Mana-Charged Dragon > Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost(Times: 1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost(Times: 1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Mana-Charged Dragon.Power = 7
+Bot1.Battlefield.Mana-Charged Dragon.Toughness = 5
+Bot1.Life = 20
+Bot2.Graveyard = Memnite

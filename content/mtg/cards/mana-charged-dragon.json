@@ -1,0 +1,12 @@
+{
+  "name": "Mana-Charged Dragon",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, trample\nJoin forces — Whenever this creature attacks or blocks, each player starting with you may pay any amount of mana. This creature gets +X/+0 until end of turn, where X is the total amount of mana paid this way.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
