@@ -1,0 +1,97 @@
+# Cateran Slaver has swampwalk (5/5, cast on turn 11 for {4}{B}{B} with six Swamps). On turn 13 Bot2 controls a Swamp (played on turn 4)
+# and a Balduvian Bears, which would block were it not for swampwalk. The refusal shows the Bears cannot block the Slaver, so it deals 5
+# (Bot2 at 15). Without swampwalk the Bears could block, so the refusal fails and the break is caught.
+
+[Bot1 Deck]
+Cateran Slaver
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island x13
+
+[Bot2 Deck]
+Forest
+Swamp
+Balduvian Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Slaver.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Cateran Slaver > Bot2)
+! Bot2.Block(Balduvian Bears > Cateran Slaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = EndCombat
+? Stack.Count = 0
+[T13 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Cateran Slaver.Tapped = true

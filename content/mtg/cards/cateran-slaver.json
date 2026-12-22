@@ -1,0 +1,11 @@
+{
+  "name": "Cateran Slaver",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Horror Mercenary",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\n{5}, {T}: Search your library for a Mercenary permanent card with mana value 5 or less, put it onto the battlefield, then shuffle.",
+  "keywords": [
+    "Swampwalk"
+  ]
+}
