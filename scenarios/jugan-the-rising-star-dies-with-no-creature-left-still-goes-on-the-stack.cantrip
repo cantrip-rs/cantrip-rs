@@ -1,0 +1,59 @@
+# Jugan the Rising Star (5/5) dies to two Flame Slashes in one turn, with no other creature on the battlefield. "Distribute
+# five +1/+1 counters among any number of target creatures" allows no targets, so its death trigger still goes on the stack
+# (Stack.Count = 1). It resolves and nothing is put anywhere (the optional distribution is not asked).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Plains
+Jugan, the Rising Star
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Flame Slash
+Mountain
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Jugan, the Rising Star.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Jugan, the Rising Star)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Jugan, the Rising Star)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2

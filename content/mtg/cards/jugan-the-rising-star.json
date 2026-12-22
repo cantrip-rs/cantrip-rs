@@ -1,0 +1,11 @@
+{
+  "name": "Jugan, the Rising Star",
+  "manaCost": "{3}{G}{G}{G}",
+  "type": "Legendary Creature — Dragon Spirit",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen Jugan dies, you may distribute five +1/+1 counters among any number of target creatures.",
+  "keywords": [
+    "Flying"
+  ]
+}
