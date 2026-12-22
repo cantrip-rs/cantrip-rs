@@ -1,0 +1,57 @@
+# Wizardcycling {3} (CR 702.29e): two mana are short, three pay it exactly, and Vedalken Aethermage is discarded for it. The
+# search refuses Metallic Sliver, no Wizard card, and puts Snapcaster Mage into Bot1's hand; the library is shuffled. On turn 3
+# a second Vedalken Aethermage is cycled and Bot1 may find nothing though Dark Confidant is there (CR 701.23b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Vedalken Aethermage
+Vedalken Aethermage
+Island x2
+Island
+Metallic Sliver
+Snapcaster Mage
+Dark Confidant
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Vedalken Aethermage.Activate(Ability: Wizardcycling; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vedalken Aethermage.Activate(Ability: Wizardcycling)
+? Bot1.Mana =
+? Bot1.Graveyard = Vedalken Aethermage
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Metallic Sliver)
+Bot1.Search(Snapcaster Mage)
+? Bot1.Shuffles = 1
+? Bot1.Hand.Snapcaster Mage.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vedalken Aethermage.Activate(Ability: Wizardcycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Bot1.Shuffles = 2
+Bot1.Graveyard = Vedalken Aethermage; Vedalken Aethermage

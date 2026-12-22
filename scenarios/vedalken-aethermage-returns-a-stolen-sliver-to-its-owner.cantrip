@@ -1,0 +1,41 @@
+# "To its owner's hand": Bot1 controls Bot2's Metallic Sliver through Control Magic, and it goes back to Bot2's hand.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Control Magic
+Vedalken Aethermage
+Island x2
+Island x20
+
+[Bot2 Deck]
+Metallic Sliver
+Forest x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Metallic Sliver)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Metallic Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Metallic Sliver.Power = 1
+Bot1.Hand.Vedalken Aethermage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island
+Bot2.Hand = Forest; Forest; Forest; Forest; Forest; Forest; Metallic Sliver
+Bot1.Battlefield = Omniscience; Vedalken Aethermage
