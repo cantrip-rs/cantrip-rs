@@ -1,0 +1,11 @@
+{
+  "name": "Thalakos Deceiver",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Thalakos Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature attacks and isn't blocked, you may sacrifice it. If you do, gain control of target creature. (This effect lasts indefinitely.)",
+  "keywords": [
+    "Shadow"
+  ]
+}
