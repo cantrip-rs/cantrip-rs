@@ -1,0 +1,29 @@
+# Overeager Apprentice: "Discard a card, Sacrifice this creature: Add {B}{B}{B}." Bot1 casts it off three Moxen, then the discard (an Island from its hand, chosen
+# by Bot1) and the sacrifice are both paid: the pool holds exactly three black mana and the Apprentice and the Island are in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Overeager Apprentice
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Overeager Apprentice.Cast
+Bot1.Battlefield.Overeager Apprentice.Activate
+Bot1.Choose(Island)
+? Bot1.Mana = {B}{B}{B}
+
+[Expect]
+Bot1.Graveyard = Overeager Apprentice; Island
+Bot1.Hand.Count = 2

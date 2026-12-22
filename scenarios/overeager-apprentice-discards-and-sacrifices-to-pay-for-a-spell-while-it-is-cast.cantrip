@@ -1,0 +1,26 @@
+# Overeager Apprentice's ability is a mana ability (CR 605.1a), activated while Bot1 pays for Dark Ritual with no other mana (CR 605.3a):
+# the Island is discarded and the Apprentice sacrificed, one of the three black pays for the Ritual and two are left as it is on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Overeager Apprentice
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Overeager Apprentice.Cast
+[T1 Bot1.Main2]
+? Bot1.Mana =
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Battlefield.Overeager Apprentice.Activate
+Bot1.Choose(Island)
+? Bot1.Mana = {B}{B}
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Count = 0
