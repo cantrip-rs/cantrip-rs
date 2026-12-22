@@ -1,0 +1,8 @@
+{
+  "name": "Captivating Unicorn",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Unicorn",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Constellation — Whenever an enchantment you control enters, tap target creature an opponent controls."
+}
