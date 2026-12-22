@@ -1,0 +1,43 @@
+# Volatile Arsonist by day, only some slots chosen (CR 120.3, 603.2, 608.2b): the Arsonist attacks on turn 1 with Bot2 still empty of
+# creatures and planeswalkers. The creature slot is left unchosen (Bot1's own Arsonist is the only creature it could take), and the player
+# slot takes 1 from the trigger (20 to 19). The unblocked 4/4 Arsonist then deals 4 combat damage (19 to 15). The planeswalker slot has no candidates.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Volatile Arsonist
+Llanowar Elves
+Forest
+Forest
+Mountain x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volatile Arsonist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Volatile Arsonist > Bot2)
+Bot1.Target()
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+DayNight = Day
+Bot2.Life = 15
+Bot1.Battlefield.Volatile Arsonist.Power = 4
+Bot1.Battlefield.Volatile Arsonist.Toughness = 4
