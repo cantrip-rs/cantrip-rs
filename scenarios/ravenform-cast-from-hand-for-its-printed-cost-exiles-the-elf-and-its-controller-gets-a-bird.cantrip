@@ -1,0 +1,45 @@
+# Ravenform cast from hand for its printed cost {2}{U} (CR 601.2f) on turn 3, paid by Mox Sapphire, Island and Island. It exiles Bot2's
+# Llanowar Elves (CR 701.13a), and its controller, Bot2, creates a 1/1 blue Bird creature token with flying (CR 111.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Ravenform
+Island x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Ravenform.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Llanowar Elves
+Bot1.Graveyard = Ravenform
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Bird Token = (absent)
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Bird Token.Power = 1
+Bot2.Battlefield.Bird Token.Toughness = 1
+Bot2.Battlefield.Bird Token.Colors = Blue
