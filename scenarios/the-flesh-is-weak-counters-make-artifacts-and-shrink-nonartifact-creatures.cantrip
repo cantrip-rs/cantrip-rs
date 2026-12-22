@@ -1,0 +1,81 @@
+# The Flesh Is Weak: "When this enchantment enters, put a +1/+1 counter on each creature you control" (CR 603.6a, 122.1).
+# "Creatures you control with +1/+1 counters on them are artifacts in addition to their other types" (CR 613.1d).
+# "Nonartifact creatures get -1/-1" (CR 613.4c) applies as soon as the enchantment enters, before its trigger resolves (CR 704.3).
+# Bot1's Battlefield Raptor (1/2, nonartifact) is 0/1 for an instant, then the counter makes it an artifact: the -1/-1 stops applying,
+# so it is 2/3 (without the artifact grant it would be 1/2). Bot1's Memnite is an artifact and gets the counter to 2/2. Bot2's Savannah
+# Lions (cast turn 2, nonartifact 2/1) becomes 1/0 and dies. On turn 5 Bot1 casts Savannah Lions while the enchantment is out: a
+# nonartifact creature entering later is 1/0 and dies at once.
+
+[Bot1 Deck]
+Plains
+Battlefield Raptor
+Memnite
+Black Lotus
+The Flesh Is Weak
+Plains
+Plains
+Island
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlefield Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Flesh Is Weak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlefield Raptor.Power = 2
+? Bot1.Battlefield.Battlefield Raptor.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Savannah Lions = (absent)
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions = (absent)
+? Bot1.Battlefield.Battlefield Raptor.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.The Flesh Is Weak.Types = Enchantment
+Bot1.Battlefield.Battlefield Raptor.Power = 2
+Bot1.Battlefield.Battlefield Raptor.Toughness = 3
+Bot1.Battlefield.Battlefield Raptor.Types = Creature; Artifact
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot2.Graveyard = Savannah Lions

@@ -1,0 +1,70 @@
+# The Flesh Is Weak: its -1/-1 on nonartifact creatures and its artifact grant (CR 613.4c, 613.1d) end when it leaves (CR 400.7).
+# Bot1 casts The Flesh Is Weak on turn 3 and Bot2's Savannah Lions (cast turn 2) dies to it. Bot2's Disenchant destroys the enchantment
+# on turn 4. On turn 5 Bot1 casts its own Savannah Lions, which has no counter: it is a nonartifact 2/1, not shrunk to 1/0.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+The Flesh Is Weak
+Plains
+Plains
+Plains
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Flesh Is Weak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions = (absent)
+? Bot1.Battlefield.The Flesh Is Weak.Types = Enchantment
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.The Flesh Is Weak)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Flesh Is Weak = (absent)
+
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.The Flesh Is Weak = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Types = Creature

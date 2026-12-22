@@ -1,0 +1,6 @@
+{
+  "name": "The Flesh Is Weak",
+  "manaCost": "{2}{W}{U}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, put a +1/+1 counter on each creature you control.\nCreatures you control with +1/+1 counters on them are artifacts in addition to their other types.\nNonartifact creatures get -1/-1."
+}
