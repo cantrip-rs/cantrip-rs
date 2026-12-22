@@ -1,0 +1,31 @@
+# Reaping the Rewards costs {W}. Bot1's only source of W is Plains, which is tapped for that mana and then sacrificed as the buyback cost
+# (CR 118.8, CR 702.27a). A tapped land can still be sacrificed, so the buyback is paid and the card returns to hand (CR 608.2n); life 22.
+
+[Bot1 Deck]
+Reaping the Rewards
+Plains
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reaping the Rewards.Cast
+Bot1.Modes(Buyback—Sacrifice a land)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Island; Reaping the Rewards
+Bot1.Battlefield.Plains = (absent)
+Bot1.Life = 22

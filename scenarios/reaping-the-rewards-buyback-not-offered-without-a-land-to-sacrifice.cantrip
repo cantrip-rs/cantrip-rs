@@ -1,0 +1,30 @@
+# Reaping the Rewards costs {W}, paid by Mox Pearl. Bot1 has no land on the battlefield (its Islands stay in hand), so the buyback cost
+# "Sacrifice a land" cannot be paid and the option is not offered (CR 118.8). The card goes to the graveyard (CR 608.2n); life is 22.
+
+[Bot1 Deck]
+Reaping the Rewards
+Mox Pearl
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reaping the Rewards.Cast
+! Bot1.Modes(Buyback—Sacrifice a land)
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Reaping the Rewards
+Bot1.Life = 22
