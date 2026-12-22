@@ -1,0 +1,44 @@
+# Felix Five-Boots, "ward {2}" (CR 702.21a): Bot2's first Lightning Bolt spends its only mana, so ward counters it. For the second it
+# has Black Lotus's {R}{R}{R}: one casts the Bolt and exactly {2} pays for ward, so Felix (5/4) is dealt 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Felix Five-Boots
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Lightning Bolt x2
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Felix Five-Boots.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Felix Five-Boots)
+! Bot2.PayCost
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 0
+? Bot2.Graveyard = Black Lotus; Lightning Bolt
+? Bot1.Battlefield.Felix Five-Boots.Damage = 0
+Bot2.Hand.Lightning Bolt.Cast(Felix Five-Boots)
+Bot2.PayCost
+? Bot2.Mana =
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Black Lotus; Lightning Bolt
+Bot1.Battlefield.Felix Five-Boots.Damage = 3
+Bot1.Battlefield.Felix Five-Boots.Toughness = 4

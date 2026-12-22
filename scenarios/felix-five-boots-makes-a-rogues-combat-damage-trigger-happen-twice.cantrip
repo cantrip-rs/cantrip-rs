@@ -1,0 +1,51 @@
+# Felix Five-Boots ({2}{B}{G}{U}, 5/4, menace, ward {2}): if a creature you control dealing combat damage to a player causes a
+# triggered ability of a permanent you control to trigger, that ability triggers an additional time (CR 603.2d). Felix is an Ooze
+# Rogue, so its combat damage to Bot2 triggers Prosperous Thief's Treasure ability, which then triggers twice: two Treasures.
+# Bot2 has no creatures, so Felix is unblocked for 5.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Felix Five-Boots
+Prosperous Thief
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Felix Five-Boots.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prosperous Thief.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Felix Five-Boots > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Battlefield.Felix Five-Boots.Power = 5
+Bot1.Battlefield.Treasure Token#2.Types = Artifact
+Bot1.Battlefield.Treasure Token#3 = (absent)
