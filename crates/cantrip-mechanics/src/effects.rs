@@ -1029,6 +1029,13 @@ fn this_gets_and_gains(g: &mut dyn Game, item: &StackItem, power: i32, toughness
     })
 }
 
+/// "[This creature] gets +`P`/+`T` and gains first strike until end of turn" (CR 611.2a, 613.4c, 702.7): one instruction of two
+/// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
+/// Fangblade Brigand, its other face Fangblade Eviscerator and Veteran Guardmouse (+1/+0) print it.
+pub fn this_gets_and_gains_first_strike<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gets_and_gains(g, item, P, T, Keyword::FirstStrike)
+}
+
 /// "[This creature] gets +`P`/+`T` and gains lifelink until end of turn" (CR 611.2a, 613.4c, 702.15): one instruction of two
 /// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
 /// Dashing Bloodsucker (+2/+0), Inkshape Demonstrator and Yellowjacket, Heartless Marauder (+1/+0) print it.

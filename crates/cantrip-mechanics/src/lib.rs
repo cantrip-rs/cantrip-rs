@@ -125,6 +125,7 @@ pub mod extort;
 pub mod evolve;
 pub mod mobilize;
 pub mod next_creature_counter;
+pub mod night;
 pub mod ninjutsu;
 pub mod offspring;
 pub mod outlaw;
