@@ -1,0 +1,11 @@
+{
+  "name": "Long-Finned Skywhale",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Whale",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
