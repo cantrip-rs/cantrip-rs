@@ -1,0 +1,35 @@
+# Skirge Familiar: "Discard a card: Add {B}." Bot1 casts the five-mana Familiar off five Moxen, then discards the Lightning Bolt Bot1 chooses to add one black mana.
+# The mana is exactly one black, and the Bolt is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Skirge Familiar
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skirge Familiar.Cast
+Bot1.Battlefield.Skirge Familiar.Activate
+Bot1.Choose(Lightning Bolt)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Skirge Familiar.Power = 3
