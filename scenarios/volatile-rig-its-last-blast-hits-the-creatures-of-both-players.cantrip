@@ -1,0 +1,50 @@
+# Volatile Rig: dealt damage, flip lost, sacrificed; it died, flip lost: 4 damage to each creature and each player. Both 0/4 Kraken
+# Hatchlings die.
+
+[Bot1 Deck]
+Volatile Rig
+Black Lotus
+Mountain
+Kraken Hatchling
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Kraken Hatchling
+Mox Sapphire
+Mountain x20
+
+[Dice]
+2; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volatile Rig.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Volatile Rig)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Kraken Hatchling; Mountain; Mox Sapphire
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Sapphire
+Bot2.Battlefield = Mountain; Mox Sapphire
+Bot1.Life = 16
+Bot2.Life = 16

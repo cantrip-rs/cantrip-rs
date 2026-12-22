@@ -1,0 +1,44 @@
+# Volatile Rig is dealt damage and the flip is lost (dice 2): it is sacrificed (CR 701.21a). Its own dies flip is then won (dice 1),
+# so it deals no damage (CR 705.1). Bot1 ends with the Rig in the graveyard and both players at 20.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Volatile Rig
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Dice]
+2
+1
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Volatile Rig.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Volatile Rig)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Volatile Rig
+Bot1.Battlefield.Count = 4
+Bot1.Life = 20
+Bot2.Life = 20

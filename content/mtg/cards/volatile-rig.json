@@ -1,0 +1,11 @@
+{
+  "name": "Volatile Rig",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nThis creature attacks each combat if able.\nWhenever this creature is dealt damage, flip a coin. If you lose the flip, sacrifice this creature.\nWhen this creature dies, flip a coin. If you lose the flip, it deals 4 damage to each creature and each player.",
+  "keywords": [
+    "Trample"
+  ]
+}
