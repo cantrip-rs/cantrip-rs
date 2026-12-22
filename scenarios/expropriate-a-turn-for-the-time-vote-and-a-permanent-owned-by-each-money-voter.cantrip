@@ -1,0 +1,73 @@
+# Expropriate ({7}{U}{U}): "For each time vote, take an extra turn after this one. For each money vote, choose a permanent owned by the
+# voter and gain control of it. Exile Expropriate." Bot1 votes time and takes turn 5. Bot2 and Bot3 vote money. Bot2 gave its Memnite to
+# Bot3 with Harmless Offering, so Memnite can be chosen for Bot2's vote and not for Bot3's, and Bot3's own Ornithopter the other way.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Expropriate
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Memnite
+Harmless Offering
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Harmless Offering.Cast
+Bot2.Target(Bot3)
+Bot2.Target(Memnite)
+[T3 Bot3.Main1]
+? Bot3.Battlefield = Memnite
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Expropriate.Cast
+Bot1.Modes(time)
+? Bot1.Chose = time
+Bot2.Modes(money)
+Bot3.Modes(money)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+[T5 Bot1.Main1]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Island; Memnite; Ornithopter
+Bot2.Battlefield = Mountain; Mox Ruby; Mox Pearl
+Bot3.Battlefield =
+Exile = Expropriate
