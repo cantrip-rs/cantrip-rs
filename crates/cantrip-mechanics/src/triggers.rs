@@ -3712,6 +3712,12 @@ fn day_becomes_night_or_night_becomes_day(_: &dyn Query, _: ObjectId, event: &Ev
 pub const TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE: Trigger =
     when(EventMask::COUNTERS, time_counters_removed_from_this).functions_in(ZoneKinds::of(&[ZoneKind::Exile])).each_counter();
 
+/// "When the last time counter is removed from this card while it's exiled" (CR 122.1, 113.6): suspend's own condition
+/// (`intrinsic::last_time_counter_removed`), once however many came off together, for an ability of the card's own that functions
+/// in exile beside suspend's. Veiling Oddity and Riftmarked Knight print it.
+pub const LAST_TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE: Trigger =
+    when(EventMask::COUNTERS, intrinsic::last_time_counter_removed).functions_in(ZoneKinds::of(&[ZoneKind::Exile]));
+
 /// Time counters came off the source (`TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE`).
 fn time_counters_removed_from_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {

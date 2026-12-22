@@ -42,7 +42,8 @@ fn starts_with_recover(text: &str) -> bool {
 /// - in a graveyard, if it is the card's own move into a graveyard other than from the battlefield ("when this card is put
 ///   into a graveyard from anywhere", "... into your graveyard from your library": CR 113.6k);
 /// - in the zone the ability names for its own card, "this card from your graveyard", "if this card is in your graveyard"
-///   and the like for a hand and exile (CR 113.6b, 113.6m) - unless the condition itself puts the card into that zone
+///   and the like for a hand and exile, a suspended card being an exiled one (CR 113.6b, 113.6m, 702.62b) - unless the condition itself puts the
+///   card into that zone
 ///   ("when this creature dies, return this card from your graveyard": CR 113.6m's exception, a leaves-the-battlefield
 ///   ability that functions on the battlefield);
 /// - otherwise on the battlefield (CR 113.6).
@@ -139,7 +140,8 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
     for (words, zone) in [("your graveyard", ZoneKind::Graveyard), ("your hand", ZoneKind::Hand), ("exile", ZoneKind::Exile)] {
         if !put_into.contains(zone)
             && (text.contains(&format!("this card from {words}")) || text.contains(&format!("this card is in {words}"))
-                || zone == ZoneKind::Exile && text.contains("if this card is exiled"))
+                || zone == ZoneKind::Exile
+                    && ["if this card is exiled", "if this card is suspended", "from this card while it's exiled"].iter().any(|w| text.contains(w)))
         {
             zones = zones.with(zone);
         }
@@ -195,6 +197,9 @@ fn the_reader_reads_the_printed_forms() {
         // Recover functions in a graveyard by CR 702.59a, its cost in mana or not.
         ("Recover {2}{U}", "Controvert", IN_A_GRAVEYARD),
         ("Recover\u{2014}Pay half your life, rounded up.", "Garza's Assassin", IN_A_GRAVEYARD),
+        // What a card with suspend prints beside it: a suspended card is in exile (CR 702.62b).
+        ("Whenever an opponent casts a spell, if this card is suspended, remove a time counter from it.", "Deep-Sea Kraken", ZoneKinds::of(&[ZoneKind::Exile])),
+        ("Whenever a time counter is removed from this card while it's exiled, draw a card.", "Aeon Chronicler", ZoneKinds::of(&[ZoneKind::Exile])),
         // Without the keyword's name, the same words are read as any ability's: "if it's exiled" names no zone of its own.
         ("When the last time counter is removed from this card, if it's exiled, you may cast it without paying its mana cost.", "Test", ON_THE_BATTLEFIELD),
         // The quoted ability is the exiled card's, not the trigger's: only it is at home in exile.

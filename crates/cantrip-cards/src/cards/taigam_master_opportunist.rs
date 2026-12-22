@@ -13,9 +13,8 @@ fn copy_then_suspend(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     if g.obj(spell).became.is_some() {
         return Ok(());
     }
-    let exiled = suspend::exile_with_time_counters(g, spell, 4).filter(|&card| !g.chars(card).keywords.has(Keyword::Suspend));
-    if let Some(card) = exiled {
-        g.add_effect(item.object, card, EffectKind::AddKeywords(Keywords::of(&[Keyword::Suspend])), Duration::Indefinite);
+    if let Some(card) = suspend::exile_with_time_counters(g, spell, 4) {
+        suspend::gains_suspend_if_it_lacks_it(g, item.object, card);
     }
     Ok(())
 }

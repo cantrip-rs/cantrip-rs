@@ -33,14 +33,6 @@ fn remove_a_time_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
-/// "When the last time counter is removed from this permanent": time counters came off it and none is left (CR 603.2).
-fn last_time_counter_removed(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match *event {
-        Event::CountersRemoved { object, kind: CounterKind::Time, amount, total: 0, .. } if object == source && amount > 0 => Fired::PLAIN,
-        _ => None,
-    }
-}
-
 /// "Sacrifice it": the ability's controller sacrifices the permanent, if they still control it and it is still the same
 /// object (CR 701.21a, 400.7 - the verb's).
 fn sacrifice_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -56,7 +48,7 @@ pub const UPKEEP: AbilityDef = triggered(
 .condition(has_a_time_counter);
 
 pub const LAST_REMOVED: AbilityDef = triggered(
-    when(EventMask::COUNTERS, last_time_counter_removed),
+    when(EventMask::COUNTERS, intrinsic::last_time_counter_removed),
     sacrifice_it,
     "Vanishing: when the last time counter is removed from this permanent, sacrifice it.",
 );

@@ -3,14 +3,18 @@
 //! without paying its mana cost." Lotus Bloom and Rift Bolt print it.
 //!
 //! A card with suspend sets `suspend: Some(SuspendDef { count, cost })` and lists `ability(cost, text)`: the special
-//! action (CR 116.2) of exiling it from the hand whenever it could be cast. Printing suspend gives the card the keyword
-//! (`Keyword::Suspend`, `CardDef::printed_keywords`); a card that gains suspend (Delay, Epochrasite) is given it by an effect
-//! (`EffectKind::AddKeywords`). Either way the layers give an object with the keyword suspend's two triggered abilities,
+//! action (CR 116.2) of exiling it from the hand whenever it could be cast. A card that prints "Suspend X" lists
+//! `x_ability(cost, text)`, whose X is announced as the action is taken, and gives `count: 0`. Printing suspend gives the
+//! card the keyword (`Keyword::Suspend`, `CardDef::printed_keywords`); a card that gains suspend (Delay, Epochrasite) is given it
+//! by an effect (`EffectKind::AddKeywords`). Either way the layers give an object with the keyword suspend's two triggered abilities,
 //! which function in exile (`cantrip_api::intrinsic::SUSPEND_UPKEEP`, `SUSPEND_CAST`), and so is the haste a creature spell
 //! cast by the second gains until its caster loses control of it (`intrinsic::SUSPEND_HASTE`, carried to the permanent it
 //! becomes, CR 400.7a).
 
 use cantrip_api::*;
+
+/// "If this card is suspended" and "a suspended card" (CR 702.62b): in exile, with suspend, and with a time counter on it.
+pub use cantrip_api::intrinsic::{is_suspended, suspended};
 
 /// "Exile [this card] with N time counters on it" (CR 702.62a, 122.1): the card is exiled and, only if it really is in exile
 /// afterwards (a replacement effect may have sent it elsewhere), the counters go on the object it became there. The special
@@ -18,12 +22,27 @@ use cantrip_api::*;
 /// Evolution - exile their own card this way, and so does Taigam's flurry for the spell it is about. The object in exile, or
 /// nothing if the card did not end up there.
 pub fn exile_with_time_counters(g: &mut dyn Game, card: ObjectId, count: u8) -> Option<ObjectId> {
+    exile_with_that_many_time_counters(g, card, i32::from(count))
+}
+
+/// `exile_with_time_counters` for a number the game gives: the X of "Suspend X", "a number of time counters on it equal to its
+/// mana value" (The Wedding of River Song). With none to put on it, the card is exiled all the same.
+pub fn exile_with_that_many_time_counters(g: &mut dyn Game, card: ObjectId, count: i32) -> Option<ObjectId> {
     let exiled = g.exile(card);
     if !g.obj(exiled).zone.is(ZoneKind::Exile) {
         return None;
     }
-    g.add_counters(exiled, CounterKind::Time, i32::from(count));
+    g.add_counters(exiled, CounterKind::Time, count);
     Some(exiled)
+}
+
+/// "If it doesn't have suspend, it gains suspend" (CR 702.62a, 611.2a), of a card in exile: for as long as it stays there; a card
+/// that has suspend already keeps its own. `source` is what gives it. Taigam's spell, the cards The Tenth Doctor, The Parting of
+/// the Ways and The Wedding of River Song exile.
+pub fn gains_suspend_if_it_lacks_it(g: &mut dyn Game, source: ObjectId, card: ObjectId) {
+    if !g.chars(card).keywords.has(Keyword::Suspend) {
+        g.add_effect(source, card, EffectKind::AddKeywords(Keywords::of(&[Keyword::Suspend])), Duration::Indefinite);
+    }
 }
 
 fn suspend(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -37,4 +56,26 @@ pub const fn ability(cost: ManaCost, text: &'static str) -> AbilityDef {
         .timing(Timing::AsCast)
         .from(ZoneKind::Hand)
         .special_action()
+}
+
+/// The X announced for the action is kept on the card (`GameState`'s `Obj::x`), read before the card changes zones.
+fn suspend_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = g.obj(item.object).x as i32;
+    exile_with_that_many_time_counters(g, item.object, x);
+    Ok(())
+}
+
+/// "Suspend X-[cost with {X}]. X can't be 0." (CR 702.62a, 107.3a): `ability`, exiling the card with as many time counters as the X
+/// announced for its cost, from 1. Aeon Chronicler, Detritivore, Fungal Behemoth and Roiling Horror print it.
+pub const fn x_ability(cost: ManaCost, text: &'static str) -> AbilityDef {
+    cantrip_api::ability(Cost::mana(cost), suspend_x, text)
+        .timing(Timing::AsCast)
+        .from(ZoneKind::Hand)
+        .special_action()
+        .x_cant_be_zero()
+}
+
+/// "Target suspended card" (CR 115.1, 702.62b), whoever owns it, as the filter of a target.
+pub fn suspended_card(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if is_suspended(q, id))
 }
