@@ -1,0 +1,74 @@
+# Atraxi Warden suspended for {1}{W} on turn three: the counters come off at the upkeeps of turns five, seven, nine, eleven and
+# thirteen, and the last casts it free at the upkeep of turn thirteen. Bot2's Memnite attacks on turn twelve and stays tapped
+# through Bot1's turn, so the enters trigger exiles it (CR 608.2b). Memnite is exiled, not put into the graveyard.
+
+[Bot1 Deck]
+Atraxi Warden
+Island
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Atraxi Warden.Suspend
+? Bot1.Exile.Atraxi Warden.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T12 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T13 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Atraxi Warden.Tapped = false
