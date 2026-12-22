@@ -1,0 +1,12 @@
+{
+  "name": "Vashta Nerada",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Alien Horror",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Indestructible\nShadow (This creature can block or be blocked by only creatures with shadow.)\nMorbid — At the beginning of each end step, if a creature died this turn, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Indestructible",
+    "Shadow"
+  ]
+}
