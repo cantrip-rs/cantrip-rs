@@ -1,0 +1,45 @@
+# Nightmarish End, {2}{B} instant (CR 608.2h): Bot1 holds 3 cards as it casts the spell, so 2 are left as it resolves (Bot2 holds 6). Bot2's
+# Leatherback Baloth (4/5) is a 2/3 until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Swamp
+Memnite
+Nightmarish End
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nightmarish End.Cast(Bot2.Battlefield.Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 2
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5
