@@ -1,0 +1,40 @@
+# Surrounded by Orcs has one target, the player. Bot2 answers with Lazotep Plating and has hexproof, so the target is illegal and
+# the spell doesn't resolve (CR 608.2b): nobody mills and Bot1 has no Army. Bot2's Plating has made Bot2 a Zombie Army.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Surrounded by Orcs
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Lazotep Plating
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Surrounded by Orcs.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Lazotep Plating.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Lazotep Plating
+Bot1.Battlefield = Mox Sapphire
+Bot2.Battlefield.Zombie Army Token.Power = 1

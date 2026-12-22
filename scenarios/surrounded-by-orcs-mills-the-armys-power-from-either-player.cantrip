@@ -1,0 +1,48 @@
+# Surrounded by Orcs {3}{U}: "Amass Orcs 3, then target player mills X cards, where X is the amassed Army's power." The first cast
+# makes a 3/3 Orc Army and Bot2 mills three. The second puts three more counters on that Army, and Bot1, a player too, mills six:
+# with the two sorceries and Black Lotus nine cards are in Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Surrounded by Orcs
+Surrounded by Orcs
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Surrounded by Orcs.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+? Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Surrounded by Orcs.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 9
+Bot1.Battlefield.Orc Army Token.Power = 6
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 6

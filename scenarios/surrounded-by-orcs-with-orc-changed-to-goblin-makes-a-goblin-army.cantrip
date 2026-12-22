@@ -1,0 +1,37 @@
+# Amass's creature type is a word of the card (CR 612.2, 701.47a): with Orc changed to Goblin on the stack by Artificial
+# Evolution, Surrounded by Orcs makes a 3/3 Goblin Army, and Bot2 still mills three for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Surrounded by Orcs
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Surrounded by Orcs.Cast(Bot2)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Surrounded by Orcs)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Orc)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Goblin Army Token.Subtypes = Army; Goblin
+Bot1.Battlefield.Goblin Army Token.Power = 3
+Bot1.Battlefield.Orc Army Token = (absent)
