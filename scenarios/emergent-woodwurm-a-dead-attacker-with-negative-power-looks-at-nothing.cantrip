@@ -1,0 +1,73 @@
+# X is the creature's power as the trigger resolves, or as it last was on the battlefield if it has left (CR 608.2h, the ruling), and a
+# negative X counts as 0 (CR 107.1b). Mother of Runes, 4/4 with the granted attack trigger, attacks; in response Bot2 casts Depressurize
+# on her twice (-3/-0 each time). The second leaves her at -2 power and destroys her. The trigger then looks at no cards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mother of Runes
+Emergent Woodwurm
+Forest
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Ruby
+Depressurize
+Depressurize
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Emergent Woodwurm.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Depressurize.Cast(Mother of Runes)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mother of Runes.Power = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Depressurize.Cast(Mother of Runes)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Mother of Runes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Looked = (absent)
+
+[Expect]
+Bot1.Battlefield.Plains#3 = (absent)
+Bot2.Life = 20
