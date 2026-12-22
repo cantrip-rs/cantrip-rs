@@ -1,0 +1,55 @@
+# Widespread Brutality's damage is the amassed Army's power, not the 2 of "amass Zombies 2": the second cast puts its counters on
+# the Army already there, now 4/4, which deals 4 to Bot2's Canyon Crab (0/5) where the first cast's 2/2 Army dealt 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Widespread Brutality
+Widespread Brutality
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Canyon Crab
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Canyon Crab.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Widespread Brutality.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Canyon Crab.Damage = 2
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Canyon Crab.Damage = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Widespread Brutality.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Canyon Crab.Damage = 4
+Bot1.Battlefield.Zombie Army Token.Power = 4
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 4
