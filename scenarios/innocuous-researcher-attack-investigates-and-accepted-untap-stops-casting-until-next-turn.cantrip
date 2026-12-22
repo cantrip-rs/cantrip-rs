@@ -1,0 +1,53 @@
+# Innocuous Researcher ({3}{G}) 3/4: "For each nonland card revealed this way, you investigate. Then each player draws a card. At the beginning
+# of your end step, you may untap all lands you control. If you do, you can't cast spells until your next turn." On turn 3 both players
+# reveal Savannah Lions: two Clues. Bot1 untaps its Mountain at the end step, so on Bot2's turn it can't cast Lightning Bolt, though
+# Mox Ruby could pay for it. In its own upkeep of turn 5 it can.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mountain
+Innocuous Researcher
+Lightning Bolt
+Savannah Lions x20
+
+[Bot2 Deck]
+Island x8
+Savannah Lions
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Innocuous Researcher.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Attack(Innocuous Researcher > Bot2)
+[T3 Bot1.End]
+Bot1.Accept
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mountain.Tapped = false
+Bot2.Pass
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Mox Ruby; Mountain; Innocuous Researcher; Clue Token; Clue Token
+Bot1.Battlefield.Mountain.Tapped = false
+Bot2.Life = 14
+Bot1.Hand = Savannah Lions; Savannah Lions
