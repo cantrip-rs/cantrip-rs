@@ -1,0 +1,8 @@
+{
+  "name": "Etched Oracle",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Wizard",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)\n{1}, Remove four +1/+1 counters from this creature: Target player draws three cards."
+}
