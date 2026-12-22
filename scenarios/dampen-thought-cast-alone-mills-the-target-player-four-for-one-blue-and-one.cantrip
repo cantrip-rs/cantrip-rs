@@ -1,0 +1,35 @@
+# Dampen Thought cast alone (CR 701.17a): {1}{U}, paid exactly by Mox Sapphire and the Forest, targets Bot2 and mills four. The four
+# top cards of Bot2's library (all Islands) go to its graveyard. Bot1's Forest is not a player, so it is refused as the target.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Dampen Thought
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Hand.Dampen Thought.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Dampen Thought.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island; Island; Island; Island
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+# Bot2 has seven cards in hand after the opening draw, draws one on turn 2 and discards one at cleanup (CR 514.1), so its graveyard
+# holds five Islands by turn 3: the four milled above and the discard. The exact four is checked before Bot2 draws.
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard.Count = 5
+Bot1.Graveyard = Dampen Thought

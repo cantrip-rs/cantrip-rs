@@ -1,0 +1,60 @@
+# Splice onto Arcane (CR 702.47a, 702.47c): Bot1 casts We Say Thee Nay! against Bot2's Lightning Bolt and splices Dampen Thought, whose
+# target is Bot2. The total {1}{U}{1}{U} is paid exactly by two Mox Sapphires, the Forest and Mox Ruby; Mox Jet stays untapped. Bot2
+# cannot pay {2}, so the Bolt is countered and Bot2 mills four Islands on top of it. Dampen Thought stays in hand: on turn 3 it is
+# cast alone on Bot1 for {1}{U} from the Island drawn that turn and the untapped Mox Jet, and Bot1 mills four.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+We Say Thee Nay!
+Dampen Thought
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Dampen Thought)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island; Island; Island; Island; Lightning Bolt
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dampen Thought.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Dampen Thought; Island; Island; Island; Island; We Say Thee Nay!
