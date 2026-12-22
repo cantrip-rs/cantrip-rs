@@ -1,0 +1,55 @@
+# {1}{W/U}, {Q}: Tap target creature. Turn 3: untapped, Silkbind Faerie is refused (CR 118.3); after attacking, unblockable by a
+# Memnite without flying (CR 702.9b), white mana pays {W/U} (CR 107.4e), the Faerie untaps and Bot2's Memnite is tapped, not
+# Bot1's. Turn 5: blue mana pays, and the Faerie, a creature like any other, is its own target: untapped by the cost, tapped
+# again as the ability resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Silkbind Faerie
+Memnite
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Silkbind Faerie.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Silkbind Faerie.Activate(Bot2.Battlefield.Memnite; Cost: short)
+Bot1.Attack(Silkbind Faerie)
+! Bot2.Block(Bot2.Battlefield.Memnite > Silkbind Faerie)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Silkbind Faerie.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Silkbind Faerie.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Attack(Silkbind Faerie)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Silkbind Faerie.Activate(Silkbind Faerie)
+? Bot1.Battlefield.Silkbind Faerie.Tapped = false
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Silkbind Faerie.Tapped = true

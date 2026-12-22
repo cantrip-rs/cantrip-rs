@@ -1,0 +1,11 @@
+{
+  "name": "Silkbind Faerie",
+  "manaCost": "{2}{W/U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\n{1}{W/U}, {Q}: Tap target creature. ({Q} is the untap symbol.)",
+  "keywords": [
+    "Flying"
+  ]
+}
