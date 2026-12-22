@@ -1,0 +1,23 @@
+# Vengeful Devil: "Activate only if a creature died this turn." No creature dies this turn, so the {T} ability is refused and Bot2 stays at 20 (CR 602.5b).
+
+[Bot1 Deck]
+Black Lotus
+Vengeful Devil
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vengeful Devil.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vengeful Devil.Activate(Bot2)
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20

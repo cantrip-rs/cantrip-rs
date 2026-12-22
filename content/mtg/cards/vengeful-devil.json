@@ -1,0 +1,11 @@
+{
+  "name": "Vengeful Devil",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\nMorbid — {T}: This creature deals 1 damage to any target. Activate only if a creature died this turn.",
+  "keywords": [
+    "Haste"
+  ]
+}
