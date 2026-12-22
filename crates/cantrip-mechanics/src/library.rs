@@ -1485,6 +1485,14 @@ pub fn exile_top_card_play_until_end_of_next_turn(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "Exile the top two cards of your library. Until the end of your next turn, you may play those cards" as a resolving spell's
+/// or ability's whole effect: `exile_top_play_until_end_of_next_turn` for its controller, two cards, or as many as the library
+/// has (CR 609.3). Reckless Impulse, Wrenn's Resolve and Muerra, Trash Tactician print it.
+pub fn exile_top_two_cards_play_until_end_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_top_play_until_end_of_next_turn(g, item.controller, 2);
+    Ok(())
+}
+
 /// "Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card" as a
 /// resolving spell's or ability's whole effect (CR 406, 514.2): both cards are exiled together and only the chosen one may be played,
 /// a land under the ordinary land-play rules (CR 305.1), until the cleanup step of the controller's next turn. Heroes' Hangout,
