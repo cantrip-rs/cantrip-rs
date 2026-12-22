@@ -1,0 +1,8 @@
+{
+  "name": "Nightshade Peddler",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as this creature is paired with another creature, both creatures have deathtouch."
+}
