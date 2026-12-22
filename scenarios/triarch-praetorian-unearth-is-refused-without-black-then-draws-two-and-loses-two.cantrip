@@ -1,0 +1,52 @@
+# Triarch Praetorian's unearth {4}{B} (CR 702.84a) and Dynastic Codes, "When this creature enters from a graveyard, you draw two
+# cards and you lose 2 life" (CR 603.6a). Entomb, paid with Mox Jet, puts it into the graveyard. Black Lotus for {G}{G}{G}, Mox Ruby
+# and Mox Pearl make five mana, none of it black, so the unearth is refused; with a Swamp for the {B} it is paid with exactly five
+# mana and Mox Pearl stays untapped. It has haste and attacks for 2, and it is exiled at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Ruby
+Mox Pearl
+Swamp
+Island
+Triarch Praetorian
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Triarch Praetorian)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Triarch Praetorian.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Triarch Praetorian.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Hand = Island; Island; Island
+? Bot1.Life = 18
+Bot1.Attack(Triarch Praetorian > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Exile = Triarch Praetorian
+Bot1.Library.Count = 18

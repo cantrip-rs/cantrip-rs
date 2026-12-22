@@ -1,0 +1,36 @@
+# Triarch Praetorian's "Dynastic Codes" triggers only when it enters from a graveyard (CR 603.6a). Cast from hand on turn 1 for
+# {1}{B} (Mox Jet and Mox Ruby), it enters from the hand, so the trigger does not fire: Bot1 draws nothing (library still 18) and
+# stays at 20 life. It is a 2/1 flier.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Triarch Praetorian
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Triarch Praetorian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Count = 18
+Bot1.Battlefield.Triarch Praetorian.Power = 2
+Bot1.Battlefield.Triarch Praetorian.Toughness = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Triarch Praetorian",
+  "manaCost": "{1}{B}",
+  "type": "Artifact Creature — Necron",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nDynastic Codes — When this creature enters from a graveyard, you draw two cards and you lose 2 life.\nUnearth {4}{B} ({4}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Flying"
+  ]
+}

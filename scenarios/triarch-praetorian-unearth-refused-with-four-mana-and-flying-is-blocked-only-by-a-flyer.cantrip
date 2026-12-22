@@ -1,0 +1,72 @@
+# Triarch Praetorian's unearth costs {4}{B} (CR 702.84a): five mana, one of it black. Bot1 casts the 2/1 flyer on turn 1 with Mox
+# Jet and Mox Ruby ({1}{B}). Bot2's Lightning Bolt kills it on turn 2, and Bot2 also casts Memnite and Ornithopter. On turn 3 Bot1
+# has four sources (Jet, Ruby and two Mountains), so the unearth is refused; Mox Pearl is still in hand. Pearl makes five, and the
+# unearth is paid with black from Jet. The Praetorian returns with haste and its enters trigger draws two and loses two. Memnite is
+# a ground creature and can't block a flyer, so that block is refused; Ornithopter blocks, and Bot2 stays at 20. The unearth exile
+# removes it at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Triarch Praetorian
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Triarch Praetorian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Triarch Praetorian)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Triarch Praetorian
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Triarch Praetorian.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Triarch Praetorian.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Triarch Praetorian > Bot2)
+! Bot2.Block(Memnite > Triarch Praetorian)
+Bot2.Block(Ornithopter > Triarch Praetorian)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Library.Count = 17
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter; Lightning Bolt
+Exile = Triarch Praetorian
+Bot1.Graveyard.Count = 0
