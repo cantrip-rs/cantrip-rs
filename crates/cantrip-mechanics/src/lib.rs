@@ -40,6 +40,7 @@ pub mod chosen_type;
 pub mod hand;
 pub mod players;
 pub mod poison;
+pub mod snow;
 pub mod history;
 pub mod library;
 pub mod impending;
