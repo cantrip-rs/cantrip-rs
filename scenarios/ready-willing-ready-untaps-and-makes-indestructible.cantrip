@@ -1,0 +1,48 @@
+# Ready alone (CR 611.2c, 702.12, 701.26a): Bot1's Grizzly Bears attacks unblocked and is tapped. In its second main phase Ready is cast
+# for {1}{G}{W} from Forest, Plains and Mox Pearl. The Bears untaps and gains indestructible until end of turn. Bot2 took 2 in combat.
+
+[Bot1 Deck]
+Forest
+Plains
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Ready // Willing
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ready // Willing.Cast(Ability: Ready)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+Bot1.Graveyard = Ready // Willing
