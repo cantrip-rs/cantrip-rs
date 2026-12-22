@@ -1,0 +1,44 @@
+# Gothmog, Morgul Lieutenant {3}{B}: "Creature tokens you control have deathtouch." Bot1's Orc Army token has it; Bot1's Memnite,
+# no token, Gothmog himself and Bot2's Soldier token don't.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Gothmog, Morgul Lieutenant
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Resolute Reinforcements
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gothmog, Morgul Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Resolute Reinforcements.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Orc Army Token.Keywords = Deathtouch
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Gothmog, Morgul Lieutenant.Keywords = (absent)
+Bot2.Battlefield.Soldier Token.Keywords = (absent)
