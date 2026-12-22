@@ -1,0 +1,57 @@
+# Lambholt Raconteur by day (CR 603.1, 702.145c): Bot1's Raconteur (2/4) enters on turn 1, so it is day. On turn 2 Bot2 casts Black Lotus
+# (a spell), so turn 3 stays day. Bot1's own Black Lotus is a noncreature spell: its cast trigger deals 1 damage to each opponent (Bot2 20 to 19).
+# Llanowar Elves is a creature spell and triggers nothing, so Bot2 stays at 19. Bot2's Black Lotus on turn 2 did not trigger it: it is "you cast".
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lambholt Raconteur
+Mountain
+Mountain
+Mountain
+Llanowar Elves
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lambholt Raconteur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Lambholt Raconteur.Power = 2
+? Bot1.Battlefield.Lambholt Raconteur.Toughness = 4
+? Bot1.Battlefield.Lambholt Raconteur.Keywords = Daybound
+? Bot1.Battlefield.Lambholt Raconteur.Transformed = (absent)
+? Bot2.Life = 20
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Life = 19
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Lambholt Raconteur.Power = 2
+Bot1.Battlefield.Lambholt Raconteur.Toughness = 4
+Bot2.Life = 19

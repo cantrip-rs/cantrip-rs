@@ -1,0 +1,46 @@
+# Lambholt Raconteur in a three-player game, "deals 1 damage to each opponent": by day Mox Ruby takes Bot2 and Bot3 to 19 and Bot1 stays at 20.
+# Bot2 casts nothing on turn 2, so it is night from turn 3, and on turn 4 Mox Pearl makes Lambholt Ravager deal 2 to each: 17.
+
+[Bot1 Deck]
+Black Lotus
+Lambholt Raconteur
+Mox Ruby
+Mox Pearl
+Mountain x24
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lambholt Raconteur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? DayNight = Day
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+? Bot2.Life = 19
+? Bot3.Life = 19
+[T4 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+DayNight = Night
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
