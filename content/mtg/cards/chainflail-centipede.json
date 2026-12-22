@@ -1,0 +1,8 @@
+{
+  "name": "Chainflail Centipede",
+  "manaCost": "{2}{B}",
+  "type": "Artifact Creature — Equipment Insect",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature or equipped creature attacks, it gets +2/+0 until end of turn.\nReconfigure {2} ({2}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)"
+}
