@@ -1,0 +1,11 @@
+{
+  "name": "Festerhide Boar",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Boar",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nMorbid — This creature enters with two +1/+1 counters on it if a creature died this turn.",
+  "keywords": [
+    "Trample"
+  ]
+}
