@@ -1,0 +1,73 @@
+# Cateran Enforcer's ability costs 4 generic mana beyond its tap. On turn 11, 6 lands are in play; all but 3 are tapped
+# for mana in the main phase, so the pool empties before combat and the ability is refused with "Mana: short" (CR 605.3, 117.6).
+# Mercenaries, which the ability would otherwise find, stays in the library.
+
+[Bot1 Deck]
+Cateran Enforcer
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Mercenaries
+Overzealous Muscle
+Thermal Glider
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Enforcer.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cateran Enforcer.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Cateran Enforcer.Tapped = false
+Bot1.Battlefield.Mercenaries = (absent)
+Bot1.Library.Count = 8
+Bot1.Shuffles = 0
