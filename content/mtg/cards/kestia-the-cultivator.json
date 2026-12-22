@@ -1,0 +1,8 @@
+{
+  "name": "Kestia, the Cultivator",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Enchantment Creature — Nymph",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Bestow {3}{G}{W}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nEnchanted creature gets +4/+4.\nWhenever an enchanted creature or enchantment creature you control attacks, draw a card."
+}
