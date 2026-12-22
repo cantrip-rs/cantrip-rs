@@ -1,0 +1,52 @@
+# The same board, but Ward Sliver chooses Blue as it enters: the chosen color is what the protection reads, so the red Lightning Bolt
+# is no longer stopped and kills Bot2's Lancer Sliver. Shows the color is chosen on entry, not fixed to red.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Black Lotus
+Ward Sliver
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Lancer Sliver
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ward Sliver.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Hand.Lancer Sliver.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Lancer Sliver)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Lancer Sliver
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Ward Sliver.Tapped = false
