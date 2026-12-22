@@ -1,0 +1,19 @@
+# Seafloor Debris: "{T}, Sacrifice this land: Add one mana of any color." is a mana ability (CR 605.1a) whose cost is the tap and the sacrifice.
+# On turn 3 Bot1 activates it once, choosing White: that one mana is in the pool straight after, and the land is in the graveyard.
+[Bot1 Deck]
+Seafloor Debris
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Seafloor Debris.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Seafloor Debris.Activate(Ability: #2; Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Seafloor Debris = (absent)
+Bot1.Graveyard = Seafloor Debris
