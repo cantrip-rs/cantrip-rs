@@ -1,0 +1,79 @@
+# Namor, Scourge of the Seas gives flying only to "each other Merfolk you control with a +1/+1 counter on it." Turn 1 Bot1 casts Grizzly
+# Bears; turn 2 Bot2 casts Coral Merfolk. Turn 3 Bot1 casts White Widow, whose mode puts a +1/+1 counter on each of up to two target
+# creatures: Bot1's Grizzly Bears (not a Merfolk) and Bot2's Coral Merfolk (a Merfolk, but not one Bot1 controls). Turn 5 Bot1 casts Namor.
+# Neither creature gets flying (CR 613.1f). Namor is cast last, so no beginning-of-combat connive happens.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Island
+Grizzly Bears
+White Widow, Free Agent
+Namor, Scourge of the Seas
+Island
+Island x3
+
+[Bot2 Deck]
+Mox Ruby
+Coral Merfolk
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.White Widow, Free Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot2.Battlefield.Coral Merfolk)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Namor, Scourge of the Seas.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Battlefield.Coral Merfolk.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Coral Merfolk.Keywords = (absent)
+Bot1.Battlefield.Namor, Scourge of the Seas.Keywords = Flying
