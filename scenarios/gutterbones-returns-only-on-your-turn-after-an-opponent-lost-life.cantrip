@@ -1,0 +1,72 @@
+# Gutterbones: "{1}{B}: Return this card from your graveyard to your hand. Activate only during your turn and only if an
+# opponent lost life this turn." Swamp and Mox Pearl could pay each time. Refused on turn 1 (no life lost), on turn 2 (Bot2
+# lost life, but it is Bot2's turn) and on turn 3 until Lightning Bolt hits Bot2 again. Cast afterwards, it enters tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Swamp
+Gutterbones
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Gutterbones.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot2.Pass
+! Bot1.Graveyard.Gutterbones.Activate
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Gutterbones.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Gutterbones.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Gutterbones
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gutterbones.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gutterbones.Tapped = true
+Bot2.Life = 14

@@ -1,0 +1,8 @@
+{
+  "name": "Gutterbones",
+  "manaCost": "{B}",
+  "type": "Creature — Skeleton Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature enters tapped.\n{1}{B}: Return this card from your graveyard to your hand. Activate only during your turn and only if an opponent lost life this turn."
+}
