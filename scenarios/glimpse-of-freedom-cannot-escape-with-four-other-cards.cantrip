@@ -1,0 +1,58 @@
+# Glimpse of Freedom cannot escape with four *other* cards (CR 702.138a). Turn 1: Island, then Sol Ring. Turn 3: Mountain; a
+# Faithless Looting (Mountain) discards two Islands, then Glimpse of Freedom is cast from hand: the graveyard holds the
+# Looting, two Islands and Glimpse, so three others. Turn 5: Sweet Oblivion is cast from hand targeting the opponent; it
+# goes to the graveyard as the fourth other card. Turn 7: with six mana, the escape ({2}{U}) is payable but needs five
+# others, so it is refused. Nothing is exiled.
+
+[Bot1 Deck]
+Glimpse of Freedom
+Sweet Oblivion
+Faithless Looting
+Island
+Island
+Mountain
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Glimpse of Freedom.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 4
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sweet Oblivion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 5
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Graveyard.Glimpse of Freedom.Cast(Ability: Escape; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 5
+Exile.Count = 0

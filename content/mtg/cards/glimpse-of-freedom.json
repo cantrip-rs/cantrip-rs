@@ -1,0 +1,6 @@
+{
+  "name": "Glimpse of Freedom",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Draw a card.\nEscape—{2}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+}

@@ -1,0 +1,48 @@
+# Glimpse of Freedom escapes for {2}{U} and exiles five *other* cards (CR 702.138a). Turn 1: Island, then Sol Ring. Turn 3:
+# Mountain, then Sweet Oblivion is cast from hand targeting its own controller, milling four Islands: Sweet Oblivion and the
+# four Islands are five other cards. Turn 5: a second Island; Glimpse of Freedom is cast from hand ({1}{U}, drawing a card)
+# and then escapes for {2}{U}, exiling those five. Five mana in all, exactly what the two costs need.
+
+[Bot1 Deck]
+Glimpse of Freedom
+Sweet Oblivion
+Island
+Island
+Island
+Mountain
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sweet Oblivion.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 5
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Glimpse of Freedom.Cast
+Bot1.Graveyard.Glimpse of Freedom.Cast(Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 5
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 5
