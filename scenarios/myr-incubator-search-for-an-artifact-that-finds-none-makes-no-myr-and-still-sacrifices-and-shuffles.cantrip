@@ -1,0 +1,63 @@
+# Myr Incubator: the search "for any number of artifact cards" may find none (CR 701.23b). The library holds no artifact card at all
+# (Lightning Bolt and Islands), so Bot1 searches for none: the Incubator is sacrificed (its {6} paid by the four moxen and Sol Ring on
+# turns 1 and 3, pool checked empty), no Myr token is made, and the library is still shuffled with all its cards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sol Ring
+Myr Incubator
+Island
+Lightning Bolt
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Myr Incubator.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Myr Incubator.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Search()
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Myr Incubator
+Bot1.Library.Count = 12
+Bot1.Battlefield.Myr Token#1 = (absent)
+Bot1.Shuffles = 1

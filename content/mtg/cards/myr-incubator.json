@@ -1,0 +1,6 @@
+{
+  "name": "Myr Incubator",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "{6}, {T}, Sacrifice this artifact: Search your library for any number of artifact cards, exile them, then create that many 1/1 colorless Myr artifact creature tokens. Then shuffle."
+}
