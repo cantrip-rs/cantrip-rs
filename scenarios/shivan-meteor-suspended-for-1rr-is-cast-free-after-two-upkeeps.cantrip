@@ -1,0 +1,42 @@
+# Shivan Meteor's Suspend 2 (CR 702.62a): Bot1 pays {1}{R}{R} on turn five and exiles it with two time counters. One comes off
+# at each of Bot1's next two upkeeps; when the last goes at turn nine the Meteor is cast for free, and it kills Bot2's Ornithopter.
+
+[Bot1 Deck]
+Shivan Meteor
+Mountain x19
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Shivan Meteor.Suspend
+? Bot1.Exile.Shivan Meteor.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Exile.Shivan Meteor.Counters.Time = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Shivan Meteor

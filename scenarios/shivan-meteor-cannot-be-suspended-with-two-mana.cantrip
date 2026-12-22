@@ -1,0 +1,32 @@
+# Suspend costs {1}{R}{R} (CR 702.62a), three mana: with two Mountains on turn three the suspend is refused, so the card stays in
+# hand and nothing is exiled. Bot1 plays a third Mountain on turn five and suspends it then.
+
+[Bot1 Deck]
+Shivan Meteor
+Mountain x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Shivan Meteor.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Shivan Meteor.Suspend
+? Bot1.Exile.Shivan Meteor.Counters.Time = 2
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 3
