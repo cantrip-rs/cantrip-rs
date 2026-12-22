@@ -1,0 +1,38 @@
+# Impulsive Maneuvers and Fencing Ace, a 1/1 with double strike (CR 702.4b): won on turn 3, the first 1 is 2 and the second still 1, for 3; lost on turn 5, the first is prevented and the second is not, for 1.
+
+[Bot1 Deck]
+Impulsive Maneuvers
+Black Lotus
+Mountain
+Fencing Ace
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Impulsive Maneuvers.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fencing Ace.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fencing Ace > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Fencing Ace > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
