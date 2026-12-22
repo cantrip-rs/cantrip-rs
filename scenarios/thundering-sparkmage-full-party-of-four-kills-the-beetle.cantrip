@@ -1,0 +1,86 @@
+# Thundering Sparkmage with a full party (CR 700.8c): Samut, Hazoret's Champion (Warrior Cleric) the Cleric, Swashbuckler Extraordinaire
+# (Dragon Rogue Warrior) the Rogue, Defiant Khenra (Jackal Warrior) the Warrior, and the Sparkmage the Wizard: four. Four damage kills
+# Bot2's Dune Beetle (1/4). Three would leave it alive, so the kill is the four.
+
+[Bot1 Deck]
+Mountain
+Island
+Mox Jet
+Mox Pearl
+Samut, Hazoret's Champion
+Swashbuckler Extraordinaire
+Defiant Khenra
+Thundering Sparkmage
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Dune Beetle
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Samut, Hazoret's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swashbuckler Extraordinaire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defiant Khenra.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thundering Sparkmage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Dune Beetle)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Dune Beetle
+Bot1.Life = 20
