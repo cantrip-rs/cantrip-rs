@@ -1,0 +1,45 @@
+# Hypergenesis (Suspend 3-{1}{G}{G}): suspended on turn 5 with three Forests; cast free at turn 11's upkeep. Bot1 holds two creature
+# cards, Arboreal Grazer and Wild Ceratok. It may not choose both in one round (up to one card per round), so it puts Grazer in
+# round one and Ceratok in round two; the round after that ends the loop. Both enter untapped.
+
+[Bot1 Deck]
+Forest
+Hypergenesis
+Forest
+Forest
+Arboreal Grazer
+Wild Ceratok
+Lightning Bolt x15
+
+[Bot2 Deck]
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+? Bot1.Battlefield.Count = 3
+Bot1.Hand.Hypergenesis.Suspend
+? Bot1.Exile.Hypergenesis.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+! Bot1.Choose(Arboreal Grazer; Wild Ceratok)
+Bot1.Choose(Arboreal Grazer)
+Bot1.Choose(Wild Ceratok)
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Arboreal Grazer.Power = 0
+Bot1.Battlefield.Arboreal Grazer.Tapped = false
+Bot1.Battlefield.Wild Ceratok.Tapped = false

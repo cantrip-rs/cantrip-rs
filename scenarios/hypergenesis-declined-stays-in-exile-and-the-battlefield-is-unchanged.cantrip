@@ -1,0 +1,40 @@
+# Hypergenesis (Suspend 3-{1}{G}{G}): declined at its last time counter on turn 11's upkeep, so it stays in exile, is not cast, and
+# no creature enters from hand. The three Forests are the only permanents Bot1 has.
+
+[Bot1 Deck]
+Forest
+Hypergenesis
+Forest
+Forest
+Arboreal Grazer
+Lightning Bolt x15
+
+[Bot2 Deck]
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Hypergenesis.Suspend
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Decline
+
+
+? Exile.Count = 1
+? Bot1.Battlefield = Forest; Forest; Forest
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 3
