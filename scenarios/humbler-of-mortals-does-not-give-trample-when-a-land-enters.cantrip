@@ -1,0 +1,61 @@
+# Humbler of Mortals: its constellation trigger is for enchantments only, so a land entering does not trigger it. Turns 1 to 5 are as in
+# humbler-of-mortals-trample-ends-at-the-end-of-turn: Humbler is cast on turn 5 and its trigger grants trample until end of turn 5. On
+# turn 7 Bot1 plays Island; no trigger goes on the stack, and Ornithopter still has only its printed Flying.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Forest
+Ornithopter
+Humbler of Mortals
+Forest
+Island
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Humbler of Mortals.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Humbler of Mortals.Keywords = (absent)
