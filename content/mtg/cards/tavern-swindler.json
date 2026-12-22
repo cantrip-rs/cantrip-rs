@@ -1,0 +1,8 @@
+{
+  "name": "Tavern Swindler",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life."
+}
