@@ -1,0 +1,33 @@
+# Daughter of the Deep: the trigger counts only "you draw your second card", so Bot2's second draw of its turn 2 (its draw step
+# card, then Opt) makes no token under Bot1's control. Bot1's Daughter is on the battlefield the whole time (CR 603.2, 121.1).
+
+[Bot1 Deck]
+Black Lotus
+Daughter of the Deep
+Island
+Opt
+Island x3
+Plains x14
+
+[Bot2 Deck]
+Island
+Opt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Daughter of the Deep.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Arrange(Island |)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Hand.Opt = (absent)
+Bot1.Battlefield.Merfolk Token = (absent)
+Bot1.Battlefield.Daughter of the Deep.Power = 2
