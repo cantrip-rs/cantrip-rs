@@ -1,0 +1,50 @@
+# Killer: Ensoul Artifact makes Bot2's Mox Pearl a 5/5 creature with no creature type. It is the target, so it is dealt 3
+# damage; the Memnite shares no type with it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ensoul Artifact
+Black Lotus
+Coward // Killer
+Mountain
+Mox Jet
+Mountain x13
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Mountain x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ensoul Artifact.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl.Toughness = 5
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Coward // Killer.Cast(Bot2.Battlefield.Mox Pearl; Ability: Killer)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Mox Pearl.Damage = 3
+Bot2.Battlefield.Memnite.Damage = 0
