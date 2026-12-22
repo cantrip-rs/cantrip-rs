@@ -1,0 +1,61 @@
+# Gone from the battlefield, the Instrument is counted as it last was there (CR 608.2h): one harmony counter, so
+# Memnite (0) is not findable and the legendary Isamaru (1) is, with its Treasure.
+
+[Bot1 Deck]
+Forest
+Instrument of the Bards
+Forest
+Mox Emerald
+Mox Ruby
+Plains
+Plains
+Plains
+Plains
+Isamaru, Hound of Konda
+Memnite x25
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Instrument of the Bards.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Instrument of the Bards.Activate
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Instrument of the Bards)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Instrument of the Bards
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+Bot1.Search(Isamaru, Hound of Konda)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Mox Ruby; Treasure Token
+Bot1.Revealed = Isamaru, Hound of Konda
+Bot1.Shuffles = 1
