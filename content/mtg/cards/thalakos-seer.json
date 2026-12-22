@@ -1,0 +1,11 @@
+{
+  "name": "Thalakos Seer",
+  "manaCost": "{U}{U}",
+  "type": "Creature — Thalakos Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhen this creature leaves the battlefield, draw a card.",
+  "keywords": [
+    "Shadow"
+  ]
+}
