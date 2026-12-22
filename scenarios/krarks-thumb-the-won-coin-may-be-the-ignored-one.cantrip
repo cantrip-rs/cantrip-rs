@@ -1,0 +1,36 @@
+# Krark's Thumb: which coin is ignored is its controller's choice (CR 614.1a), so the lost one may be kept, and Squee's Revenge draws nothing.
+
+[Bot1 Deck]
+Krark's Thumb
+Squee's Revenge
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Krark's Thumb.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Squee's Revenge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Modes(Lose the flip)
+
+[Expect]
+Bot1.Hand = Mountain
