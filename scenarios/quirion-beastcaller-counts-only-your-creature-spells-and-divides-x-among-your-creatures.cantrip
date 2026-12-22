@@ -1,0 +1,48 @@
+# Two creature spells of Bot1's put two +1/+1 counters on Quirion Beastcaller; Bot1's Mox Jet and Bot2's Ornithopter put
+# none. Sacrificed to Ashnod's Altar, it distributes X = 2 among creatures Bot1 controls: a share for Bot2's Ornithopter is
+# refused, and Bot1's Ornithopter and Memnite get one each.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Altar
+Mox Pearl
+Mox Emerald
+Quirion Beastcaller
+Ornithopter
+Memnite
+Mox Jet
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Quirion Beastcaller.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quirion Beastcaller.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Quirion Beastcaller)
+! Bot1.Divide(Bot1.Battlefield.Ornithopter: 1; Bot2.Battlefield.Ornithopter: 1)
+Bot1.Divide(Bot1.Battlefield.Ornithopter: 1; Bot1.Battlefield.Memnite: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
