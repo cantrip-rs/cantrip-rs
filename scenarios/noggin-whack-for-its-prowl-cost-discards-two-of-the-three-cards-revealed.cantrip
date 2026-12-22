@@ -1,0 +1,49 @@
+# Noggin Whack's prowl {1}{B} after a Rogue's combat damage: refused with two blue mana, and {U} is left once the black is
+# there. Bot2 must reveal three cards of its choice from a hand of seven; Bot1 must choose two of those three, and not a
+# card kept hidden; Bot2 discards them.
+
+[Bot1 Deck]
+Mountain Bandit
+Noggin Whack
+Gleemox x4
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Time Walk
+Shock
+Forest x3
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Noggin Whack.Cast(Bot2; Ability: Prowl)
+Bot1.Attack(Mountain Bandit > Bot2)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Noggin Whack.Cast(Bot2; Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Noggin Whack.Cast(Bot2; Ability: Prowl)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite; Lightning Bolt)
+Bot2.Choose(Memnite; Lightning Bolt; Time Walk)
+! Bot1.Choose(Shock)
+Bot1.Choose(Lightning Bolt; Time Walk)
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Revealed = Memnite; Lightning Bolt; Time Walk
+Bot2.Hand = Forest; Forest; Forest; Memnite; Shock
+Bot2.Graveyard.Count = 2

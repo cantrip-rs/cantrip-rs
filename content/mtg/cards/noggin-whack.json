@@ -1,0 +1,6 @@
+{
+  "name": "Noggin Whack",
+  "manaCost": "{2}{B}{B}",
+  "type": "Kindred Sorcery — Rogue",
+  "oracleText": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nTarget player reveals three cards from their hand. You choose two of them. That player discards those cards."
+}
