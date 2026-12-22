@@ -1,0 +1,54 @@
+# Backup 1 (CR 702.165a) on another creature: Doomskar Warrior puts its counter on Mother of Runes (2/2), which gains trample and
+# "Whenever this creature deals combat damage to a player or battle, look at that many cards..." until end of turn. Mother attacks
+# unblocked and deals two to Bot2 (18), so Bot1 looks at the top two cards, two Plains.
+# "You may": Bot1 takes neither, and its hand stays as it was.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Doomskar Warrior
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Doomskar Warrior.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Arrange( | Plains; Plains)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Mother of Runes.Keywords = Trample
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Doomskar Warrior.Keywords = Trample
