@@ -1,0 +1,9 @@
+{
+  "name": "Dictate of Heliod",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nCreatures you control get +2/+2.",
+  "keywords": [
+    "Flash"
+  ]
+}

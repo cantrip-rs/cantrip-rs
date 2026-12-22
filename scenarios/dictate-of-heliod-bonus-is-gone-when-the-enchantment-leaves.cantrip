@@ -1,0 +1,64 @@
+# Dictate of Heliod: "Creatures you control get +2/+2." The bonus lasts while the Dictate is on the battlefield (CR 611.3b). Turn 1: Bot1 pays {3}{W}{W} with Black Lotus
+# (WWW), Mox Pearl and Mox Jet, then casts Savannah Lions, a 4/3 after the Dictate resolves. Turn 3: the Lions attacks as a 4/3 and Bot2, with no creature, takes 4
+# (Bot2 at 16). Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and destroys the Dictate with Disenchant: the Lions is a 2/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Plains
+Dictate of Heliod
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dictate of Heliod.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Dictate of Heliod)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Dictate of Heliod = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Life = 16
