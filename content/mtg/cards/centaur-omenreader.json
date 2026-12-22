@@ -1,0 +1,8 @@
+{
+  "name": "Centaur Omenreader",
+  "manaCost": "{3}{G}",
+  "type": "Snow Creature — Centaur Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "As long as this creature is tapped, creature spells you cast cost {2} less to cast."
+}
