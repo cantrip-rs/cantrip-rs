@@ -1,0 +1,48 @@
+# Leeching Sliver: "Whenever a Sliver you control attacks" triggers once for each attacking Sliver. On turn 3 Bot1 attacks
+# with Leeching Sliver (1/1), Quick Sliver (1/1) and Ornithopter (0/2, no Sliver): Bot2 loses 1 for each of the two Slivers
+# and takes 2 combat damage, 20 -> 16. No one gains life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Leeching Sliver
+Quick Sliver
+Ornithopter
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Leeching Sliver)
+Bot2.Choose(Forest)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Leeching Sliver > Bot2; Quick Sliver > Bot2; Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Life = 20

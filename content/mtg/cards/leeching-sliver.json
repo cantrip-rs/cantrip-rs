@@ -1,0 +1,8 @@
+{
+  "name": "Leeching Sliver",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a Sliver you control attacks, defending player loses 1 life."
+}
