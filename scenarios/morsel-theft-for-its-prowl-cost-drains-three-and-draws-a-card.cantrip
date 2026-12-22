@@ -1,0 +1,40 @@
+# Morsel Theft's prowl {1}{B} after a Rogue's combat damage: refused with two blue mana, and {U} is left once the black is
+# there. Bot2 loses 3 life, Bot1 gains 3 and draws a card.
+
+[Bot1 Deck]
+Mountain Bandit
+Morsel Theft
+Gleemox x4
+Island
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Morsel Theft.Cast(Bot2; Ability: Prowl)
+Bot1.Attack(Mountain Bandit > Bot2)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Morsel Theft.Cast(Bot2; Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Morsel Theft.Cast(Bot2; Ability: Prowl)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 23
+Bot1.Hand = Hill Giant; Island
