@@ -1,0 +1,43 @@
+# Two of Bot2's creatures block Vicious Battlerager: it "becomes blocked by a creature" twice (CR 509.3d), and Bot2
+# loses 10 life. Bot1's Memnite, blocked by the third, costs nobody anything.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Vicious Battlerager
+Memnite
+Swamp x4
+Swamp x30
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vicious Battlerager.Cast
+Bot1.Search(Swamp)
+? Initiative = Bot1
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vicious Battlerager; Memnite)
+Bot2.Block(Ornithopter#1 > Vicious Battlerager; Ornithopter#2 > Vicious Battlerager; Ornithopter#3 > Memnite)
+Bot1.Pass
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 20
