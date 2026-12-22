@@ -1,0 +1,51 @@
+# Zealot il-Vec's trigger deals 1 damage to target creature (CR 120.3). Bot2's Grizzly Bears (2/2) is the target on turn 7 and survives
+# with 1 damage. Zealot's own combat damage is prevented, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Zealot il-Vec
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Zealot il-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Attackers]
+Bot1.Attack(Zealot il-Vec > Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot2.Battlefield.Grizzly Bears.Power = 2
