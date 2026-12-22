@@ -1,0 +1,62 @@
+# Strength of Solidarity ({G}, sorcery): "Choose target creature you control. Put a +1/+1 counter on it for each creature in your party."
+# Cabal Evangel (Cleric) and Fugitive Wizard (Wizard) make a party of two. Bot1 chooses Evangel: 2/2 becomes 4/4 with two counters.
+# Fugitive stays 1/1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Cabal Evangel
+Island
+Fugitive Wizard
+Forest
+Strength of Solidarity
+Island x10
+
+[Bot2 Deck]
+Island
+Triton Shorethief
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Strength of Solidarity.Cast(Bot2.Battlefield.Triton Shorethief)
+Bot1.Hand.Strength of Solidarity.Cast(Bot1.Battlefield.Cabal Evangel)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cabal Evangel.Power = 4
+Bot1.Battlefield.Fugitive Wizard.Power = 1
