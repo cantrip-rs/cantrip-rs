@@ -1,0 +1,46 @@
+# Mutalith Vortex Beast: both flips are lost: no card, and 3 damage to each opponent. On turn 4 it attacks Bot2, and tramples over the Memnite that blocks: 5 of its 6 are dealt to Bot2.
+
+[Bot1 Deck]
+Mutalith Vortex Beast
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+2; 2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mutalith Vortex Beast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 5
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Mutalith Vortex Beast > Bot2)
+[T4 Bot1.Blockers]
+Bot2.Block(Memnite > Mutalith Vortex Beast)
+[T4 Bot1.CombatDamage]
+Bot1.AssignDamage(Mutalith Vortex Beast > Memnite: 1; Mutalith Vortex Beast > Bot2: 5)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield =

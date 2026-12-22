@@ -1,0 +1,34 @@
+# Mutalith Vortex Beast: the other way round, Bot2's coin is lost and Bot3's won: Bot2 takes the 3 and one card is drawn.
+
+[Bot1 Deck]
+Mutalith Vortex Beast
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mutalith Vortex Beast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Life = 17
+Bot3.Life = 20
