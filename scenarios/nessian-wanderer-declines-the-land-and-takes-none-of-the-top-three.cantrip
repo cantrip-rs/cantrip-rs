@@ -1,0 +1,52 @@
+# Nessian Wanderer: "You may reveal a land card from among them and put that card into your hand." Turn 3: Flood (an enchantment)
+# enters under Bot1's control and the top three are Grizzly Bears, Forest, Ornithopter. A non-land is refused as the card to
+# take (the only card the look offers is a land), then nothing is taken: all three go to the bottom and the hand gets no Forest.
+# The library keeps its 13 cards, and the Island on top is what Bot1 would draw next.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Nessian Wanderer
+Flood
+Island
+Island
+Island
+Island
+Grizzly Bears
+Forest
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nessian Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Grizzly Bears | Forest; Ornithopter)
+Bot1.Arrange( | Grizzly Bears; Forest; Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 13
+Bot1.Library.Top = Island
