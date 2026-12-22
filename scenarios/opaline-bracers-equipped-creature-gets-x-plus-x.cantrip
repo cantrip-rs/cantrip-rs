@@ -1,0 +1,45 @@
+# Opaline Bracers: "Equipped creature gets +X/+X, where X is the number of charge counters on this Equipment." Cast with four counters on
+# turn 1, it is equipped to Phyrexian Walker (0/3) on turn 3 with equip {2} paid from Black Lotus: the Walker is a 4/7.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Opaline Bracers
+Phyrexian Walker
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Opaline Bracers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Opaline Bracers.Activate(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Opaline Bracers.Counters.Charge = 4
+Bot1.Battlefield.Phyrexian Walker.Power = 4
+Bot1.Battlefield.Phyrexian Walker.Toughness = 7
