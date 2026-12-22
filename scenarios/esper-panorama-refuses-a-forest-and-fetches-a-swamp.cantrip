@@ -1,0 +1,36 @@
+# Esper Panorama: "{1}, {T}, Sacrifice this land: Search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield
+# tapped, then shuffle." A Forest is on top of the library and refused (basic, but not a Plains, Island or Swamp), as is a Tundra (a Plains
+# Island, but nonbasic); the Swamp is found tapped. Bot1 pays {1} with an Island played on turn 3.
+
+[Bot1 Deck]
+Esper Panorama
+Island
+Forest x2
+Mountain x2
+Plains
+Island
+Forest
+Swamp
+Island x7
+Tundra
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Esper Panorama.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Esper Panorama.Activate(Ability: {1}, {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+! Bot1.Search(Tundra)
+Bot1.Search(Swamp)
+
+[Expect]
+Bot1.Graveyard = Esper Panorama
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Life = 20
+Bot1.Shuffles = 1

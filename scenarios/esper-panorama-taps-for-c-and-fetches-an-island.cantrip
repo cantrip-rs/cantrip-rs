@@ -1,0 +1,36 @@
+# Esper Panorama: "{T}: Add {C}." is read in the same step on turn 1. On turn 3 a Plains pays the {1} of the sacrifice ability; a Mountain
+# (basic, off the list) and a Forest are refused, and the Island found enters tapped.
+
+[Bot1 Deck]
+Esper Panorama
+Plains
+Mountain x2
+Forest x3
+Mountain
+Island
+Swamp
+Mountain x2
+Forest x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Esper Panorama.Play
+Bot1.Battlefield.Esper Panorama.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Esper Panorama.Activate(Ability: {1}, {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+! Bot1.Search(Mountain)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Esper Panorama
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Life = 20
+Bot1.Shuffles = 1
