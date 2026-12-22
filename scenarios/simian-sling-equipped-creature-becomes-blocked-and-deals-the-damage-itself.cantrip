@@ -1,0 +1,49 @@
+# Simian Sling attached to Vampire of the Dire Moon (1/1 lifelink -> 2/2). The Vampire and an unequipped Memnite attack
+# and both are blocked: only the equipped one triggers, and it deals the 1 damage itself, so Bot1 gains 1 by its
+# lifelink (20 -> 21, Bot2 20 -> 19) before combat damage. Its 2 combat damage to the Walker gains 2 more (23).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Simian Sling
+Vampire of the Dire Moon
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Simian Sling.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Simian Sling.Activate(Vampire of the Dire Moon; Ability: Attach)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Vampire of the Dire Moon > Bot2; Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Vampire of the Dire Moon; Ornithopter > Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 23
+Bot1.Battlefield.Vampire of the Dire Moon.Power = 2
+Bot1.Battlefield.Vampire of the Dire Moon.Toughness = 2
