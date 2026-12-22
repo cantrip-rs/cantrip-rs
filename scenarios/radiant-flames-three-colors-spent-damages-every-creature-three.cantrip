@@ -1,0 +1,43 @@
+# Radiant Flames, converge: Mox Ruby (R), Mox Pearl (W) and Mox Jet (B) pay {2}{R}: three colors, so X = 3 damage to each creature.
+# Both Phyrexian Walkers (0/3) die; Radiant Flames goes to the graveyard.
+
+[Bot1 Deck]
+Phyrexian Walker
+Mox Ruby
+Mox Pearl
+Mox Jet
+Radiant Flames
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Radiant Flames.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Phyrexian Walker; Radiant Flames
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Life = 20
+Bot2.Life = 20
