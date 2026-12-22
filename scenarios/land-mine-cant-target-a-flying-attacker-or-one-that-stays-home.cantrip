@@ -1,0 +1,50 @@
+# Goblin Kaboomist's Land Mine: of Bot2's three creatures Memnite and Storm Crow attack. Storm Crow flies and Raging Goblin isn't
+# attacking, so only Memnite can be the target.
+
+[Bot1 Deck]
+Goblin Kaboomist
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Storm Crow
+Memnite
+Raging Goblin
+Mox Sapphire
+Mox Ruby
+Island
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Kaboomist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Storm Crow.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Storm Crow > Bot1; Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Land Mine.Activate(Storm Crow)
+! Bot1.Battlefield.Land Mine.Activate(Raging Goblin)
+Bot1.Battlefield.Land Mine.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Goblin Kaboomist; Mountain; Mox Ruby

@@ -1,0 +1,53 @@
+# The Kaboomist's flip is won and it survives; on Bot2's turn Bot2 attacks with Goblin Piker (2/1, no flying), and Bot1 sacrifices
+# the Land Mine for {R} to deal 2 damage to it. The Piker dies; the Land Mine is gone.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Kaboomist
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Kaboomist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Land Mine.Activate(Bot2.Battlefield.Goblin Piker)
+Bot1.Hand.Mountain.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Land Mine.Activate(Bot2.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard = Goblin Piker; Black Lotus
