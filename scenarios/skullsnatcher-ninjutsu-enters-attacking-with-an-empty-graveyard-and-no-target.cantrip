@@ -1,0 +1,42 @@
+# Skullsnatcher's ninjutsu {B} (CR 702.49a) on turn 3: Bot1's Memnite is unblocked, and a Swamp pays {B}, returning it to hand. The
+# Skullsnatcher enters tapped and attacking and deals 2 combat damage to Bot2 (20 to 18). Bot2's graveyard is empty, so its "up to two"
+# trigger has no legal target. "Up to two" allows zero targets, so the trigger still goes on the stack (CR 115.1, 603.3d) and resolves.
+
+[Bot1 Deck]
+Memnite
+Skullsnatcher
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Skullsnatcher.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0

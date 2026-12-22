@@ -1,0 +1,59 @@
+# Skullsnatcher's ninjutsu {B} (CR 702.49a): on turn 5 Bot1's Memnite is unblocked, and one Swamp pays {B} exactly, returning the
+# Memnite to hand. The Skullsnatcher enters tapped and attacking and deals 2 combat damage to Bot2 (20 to 18). Bot2's graveyard holds
+# two cards ("up to two"): the Memnite Bot1 burned on turn 3 with Shock, and an Island Bot2 discarded at its cleanup on turn 4. The
+# trigger refuses Bot1's own Shock in Bot1's graveyard ("that player's graveyard" only), then exiles both of Bot2's cards.
+
+[Bot1 Deck]
+Memnite
+Skullsnatcher
+Shock
+Mountain
+Swamp x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Skullsnatcher.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Target(Bot1.Graveyard.Shock)
+Bot1.Target(Bot2.Graveyard.Island; Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0
+Exile.Count = 2
+Bot1.Graveyard = Shock
+Bot1.Battlefield.Count = 4
