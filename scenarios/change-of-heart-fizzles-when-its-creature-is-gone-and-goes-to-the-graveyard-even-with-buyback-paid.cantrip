@@ -1,0 +1,61 @@
+# Change of Heart with buyback paid (four mana from Mox Pearl, Plains, Mox Jet and Mox Sapphire) targets Bot2's Ornithopter. Bot1
+# answers with Lightning Bolt (Mox Ruby) on that same Ornithopter. The Ornithopter is gone before Change of Heart resolves, so its only
+# target is illegal and the spell does not resolve (CR 608.2b): it goes to the graveyard even though buyback was paid, and the
+# card is not returned to hand. Lightning Bolt goes to the graveyard as usual.
+
+[Bot1 Deck]
+Change of Heart
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Change of Heart.Cast(Bot2.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Ornithopter = (absent)
