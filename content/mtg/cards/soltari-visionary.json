@@ -1,0 +1,11 @@
+{
+  "name": "Soltari Visionary",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Soltari Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature deals damage to a player, destroy target enchantment that player controls.",
+  "keywords": [
+    "Shadow"
+  ]
+}
