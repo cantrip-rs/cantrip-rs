@@ -1,0 +1,11 @@
+{
+  "name": "Vaporkin",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
