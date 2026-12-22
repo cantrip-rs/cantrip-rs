@@ -1,0 +1,46 @@
+# Hybrid {R/G} (CR 107.4e): each of Giant Solifuge's two {R/G} symbols is paid with green here, from Mox Emerald and Forest,
+# and its {2} from two Plains. Nothing is left in the pool, so the whole cost is paid.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Plains
+Plains
+Giant Solifuge
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Giant Solifuge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Giant Solifuge.Power = 4
+Bot1.Battlefield.Giant Solifuge.Toughness = 1
+Bot1.Battlefield.Giant Solifuge.Keywords = Haste; Shroud; Trample

@@ -1,0 +1,51 @@
+# Haste (CR 702.10b) and trample (CR 702.19b): Giant Solifuge is cast on turn 3 for four mana (its {R/G} symbols paid with Mox
+# Ruby's red and Mox Emerald's green, the {2} with Mox Pearl and Mox Jet) and attacks the same turn. Bot2's Memnite (1/1) blocks;
+# 1 damage is lethal for the Memnite, so the other 3 trample over and Bot2 goes from 20 to 17. The Memnite's 1 damage also kills
+# the 4/1 Solifuge, so both die. The keywords are checked before combat, while the Solifuge is still on the battlefield.
+
+[Bot1 Deck]
+Giant Solifuge
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Giant Solifuge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Giant Solifuge.Keywords = Haste; Shroud; Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Giant Solifuge > Bot2)
+Bot2.Block(Memnite > Giant Solifuge)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Giant Solifuge

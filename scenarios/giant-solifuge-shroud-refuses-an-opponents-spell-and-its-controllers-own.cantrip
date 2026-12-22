@@ -1,0 +1,52 @@
+# Shroud (CR 702.18a): Giant Solifuge can't be the target of Bot2's Shock. The refused Shock then targets Bot1 the player and
+# deals its 2 damage, so Bot1 goes from 20 to 18. Unlike hexproof, shroud stops its controller too: Bot1's own Giant Growth is
+# refused for the Solifuge, which stays 4/1, and then targets Bot1's Memnite.
+
+[Bot1 Deck]
+Giant Solifuge
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Giant Growth
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Giant Solifuge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Giant Solifuge)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Giant Growth.Cast(Giant Solifuge)
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Shock
+Bot1.Battlefield.Giant Solifuge.Power = 4
