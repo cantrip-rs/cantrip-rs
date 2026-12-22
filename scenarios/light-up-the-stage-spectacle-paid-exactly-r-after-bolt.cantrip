@@ -1,0 +1,41 @@
+# Lightning Bolt makes Bot2 lose 3 life on turn 1, so an opponent lost life this turn and Light Up the Stage can be cast for
+# spectacle {R} (CR 702.137a). Mox Ruby pays for the Bolt; the Mountain pays exactly one {R} for the spectacle cost, so the
+# pool is empty afterwards and the two Swamps on top of the library are exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Light Up the Stage
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Swamp
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Mana =
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Light Up the Stage.Cast(Ability: Spectacle)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Swamp; Swamp
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Graveyard = Light Up the Stage; Lightning Bolt
+Exile = Swamp; Swamp

@@ -1,0 +1,51 @@
+# Light Up the Stage: "Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+# Bot1 casts it on turn 1 for its mana cost {2}{R} off three Moxen: Lightning Bolt and Swamp are exiled, and the Islands
+# stay in the library. The Bolt is cast on turn 3, Bot1's next turn, which is the last turn the cards can be played.
+# On turn 5 the Swamp is refused from exile (CR 611.2a), while a land from hand is played as the positive control.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Light Up the Stage
+Island
+Island
+Island
+Lightning Bolt
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Light Up the Stage.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Exile = Lightning Bolt; Swamp
+? Bot1.Library.Count = 15
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+! Bot1.Exile.Swamp.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 5
+Exile = Swamp
+Bot1.Graveyard = Lightning Bolt; Light Up the Stage
+Bot2.Life = 17

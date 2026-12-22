@@ -1,0 +1,6 @@
+{
+  "name": "Light Up the Stage",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nExile the top two cards of your library. Until the end of your next turn, you may play those cards."
+}
