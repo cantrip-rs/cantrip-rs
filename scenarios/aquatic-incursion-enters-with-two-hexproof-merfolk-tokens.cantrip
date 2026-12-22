@@ -1,0 +1,61 @@
+# Aquatic Incursion enters and its ETB trigger (CR 603.6a, 111.1) creates two 1/1 blue Merfolk creature tokens with hexproof
+# (CR 702.11): two separate tokens, each with the keyword. Bot1 pays {3}{U} with three Moxes and an Island on turn 1.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Aquatic Incursion
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Plains
+Mindspring Merfolk
+Swords to Plowshares
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aquatic Incursion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Merfolk Token#1.Power = 1
+Bot1.Battlefield.Merfolk Token#1.Toughness = 1
+Bot1.Battlefield.Merfolk Token#1.Keywords = Hexproof
+Bot1.Battlefield.Merfolk Token#2.Power = 1
+Bot1.Battlefield.Merfolk Token#2.Toughness = 1
+Bot1.Battlefield.Merfolk Token#2.Keywords = Hexproof
+Bot1.Battlefield.Merfolk Token#3 = (absent)
