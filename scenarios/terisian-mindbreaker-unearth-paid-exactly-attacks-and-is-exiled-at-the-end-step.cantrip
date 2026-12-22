@@ -1,0 +1,67 @@
+# Terisian Mindbreaker: Faithless Looting on turn 1 discards the Mindbreaker. Unearth {1}{U}{U}{U} (CR 702.84a) is paid exactly on turn 7
+# by Mox Ruby and three Islands. The returned 6/4 has haste; it attacks Bot2, whose 13-card library loses 7 (half rounded up), and Bot2
+# takes 6 (14). It is exiled at the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Terisian Mindbreaker
+Island x24
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Terisian Mindbreaker; Island)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+? Bot1.Mana = {U}{U}{U}{R}
+Bot1.Graveyard.Terisian Mindbreaker.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Terisian Mindbreaker > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 10
+? Bot2.Life = 14
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot2.Graveyard.Count = 10
+Exile = Terisian Mindbreaker

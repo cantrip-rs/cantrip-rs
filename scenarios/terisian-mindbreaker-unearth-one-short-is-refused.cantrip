@@ -1,0 +1,39 @@
+# Terisian Mindbreaker: unearth {1}{U}{U}{U} (CR 702.84a, 601.2h) is one short of four on turn 5: Mox Ruby and two Islands make three
+# mana. The Mindbreaker, discarded to Faithless Looting on turn 1, stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Terisian Mindbreaker
+Island x24
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Terisian Mindbreaker; Island)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana = {U}{U}{R}
+! Bot1.Graveyard.Terisian Mindbreaker.Activate(Ability: Unearth; Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
