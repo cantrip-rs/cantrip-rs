@@ -1,0 +1,36 @@
+# Clockwork Servant's trigger is on the stack when Bot2 kills the Servant (2/3) with Lightning Bolt. The ability does not need its source
+# (CR 113.7a), and "if at least three mana of the same color was spent to cast it" is still true of the creature that was cast: Bot1 draws.
+
+[Bot1 Deck]
+Black Lotus
+Clockwork Servant
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Clockwork Servant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clockwork Servant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Clockwork Servant; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 7
