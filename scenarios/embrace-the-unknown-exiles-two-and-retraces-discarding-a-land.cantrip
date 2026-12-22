@@ -1,0 +1,48 @@
+# Embrace the Unknown (CR 406.3) exiles the top two cards of Bot1's library on turn 5, cast from hand with three Mountains.
+# It goes to the graveyard, and on turn 7 it is retraced (CR 702.81a): {2}{R} from the same three Mountains, an Island from
+# hand discarded as the retrace cost, and two more cards are exiled. Four cards are in exile; Embrace the Unknown returns to
+# the graveyard above the Island.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Embrace the Unknown
+Island
+Island
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Embrace the Unknown.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Graveyard.Embrace the Unknown.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 4
+Bot1.Graveyard = Embrace the Unknown; Island
