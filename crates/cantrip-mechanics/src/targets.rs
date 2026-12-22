@@ -601,6 +601,15 @@ pub fn activated_ability_from_an_artifact_source(q: &dyn Query, _: &Asker, t: Ta
     q.state().stack.iter().any(|i| i.serial == serial && i.kind == StackKind::Activated && q.chars(i.object).is(CardType::Artifact))
 }
 
+/// "Target noncreature artifact you control" (CR 115.1, 110.4): an artifact on the battlefield that is not also a creature, as the
+/// layers have it, controlled by the ability's controller. Animating Faerie and Tough Cookie print it.
+pub fn noncreature_artifact_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.is_on_battlefield(id) && q.controller(id) == asker.controller && {
+        let chars = q.chars(id);
+        chars.is(CardType::Artifact) && !chars.is(CardType::Creature)
+    })
+}
+
 pub const ACTIVATED_OR_TRIGGERED_ABILITY: TargetSpec = target(activated_or_triggered_ability_filter);
 
 /// "Target activated or triggered ability you control" (CR 115.1): an ability on the stack (a mana ability never is, CR
