@@ -1,0 +1,32 @@
+# Path of the Pyromancer: with no other card in hand nothing is discarded, no mana is added, and "that many cards plus one" is one card.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Path of the Pyromancer
+Memnite x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Path of the Pyromancer.Cast
+Bot1.Modes(chaos)
+Bot2.Modes(chaos)
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 2

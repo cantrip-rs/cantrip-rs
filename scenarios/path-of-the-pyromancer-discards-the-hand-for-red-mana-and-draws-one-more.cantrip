@@ -1,0 +1,34 @@
+# Path of the Pyromancer ({4}{R}): "Discard all the cards in your hand. Add {R} for each card discarded this way, then draw that many cards
+# plus one." Bot1 discards three cards, gets {R}{R}{R} and draws four. Then "each player votes for planeswalk or chaos", which outside a
+# Planechase game does nothing more.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Path of the Pyromancer
+Island x3
+Memnite x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Path of the Pyromancer.Cast
+Bot1.Modes(chaos)
+Bot2.Modes(chaos)
+? Bot2.Chose = chaos
+? Bot1.Mana = {R}{R}{R}
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Memnite; Memnite; Memnite; Memnite
+Bot1.Graveyard.Count = 5
+Bot2.Hand.Count = 7
