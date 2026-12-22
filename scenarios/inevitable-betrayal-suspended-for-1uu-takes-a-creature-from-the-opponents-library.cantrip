@@ -1,0 +1,43 @@
+# Inevitable Betrayal (Suspend 3-{1}{U}{U}): with no mana cost it can't be cast from the hand (CR 202.1b), and {U}{G} doesn't
+# suspend it; {U}{U}{G} does, with three time counters. The last comes off on turn 7, and Bot1 searches Bot2's library: a
+# Mountain is not a creature card, the Hill Giant enters under Bot1's control.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Inevitable Betrayal
+Island x17
+
+[Bot2 Deck]
+Mountain x12
+Hill Giant
+Mountain x7
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Inevitable Betrayal.Suspend(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Inevitable Betrayal.Cast
+Bot1.Hand.Inevitable Betrayal.Suspend
+? Bot1.Mana =
+? Bot1.Exile.Inevitable Betrayal.Counters.Time = 3
+[T3 Bot1.Main1]
+? Bot1.Exile.Inevitable Betrayal.Counters.Time = 2
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mountain)
+Bot1.Search(Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Count = 0
+Bot2.Library.Count = 9
+Bot1.Graveyard = Inevitable Betrayal

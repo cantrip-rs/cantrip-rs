@@ -1,0 +1,34 @@
+# Inevitable Betrayal (CR 701.23b): searching a hidden library for a creature card, Bot1 may find none although a Hill Giant
+# is there.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Inevitable Betrayal
+Island x17
+
+[Bot2 Deck]
+Mountain x12
+Hill Giant
+Mountain x7
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Inevitable Betrayal.Suspend
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot2.Library.Count = 10
+Bot1.Graveyard = Inevitable Betrayal
