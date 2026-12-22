@@ -1,0 +1,42 @@
+# Captured Sunlight's cascade (CR 702.85a) finds Lightning Bolt, but Bot1 declines to cast it, so the Island and the Bolt go to
+# the bottom of the library. The spell's own sentence still resolves: Bot1 gains 4 life (20 to 24), and Bot2 takes no damage.
+
+[Bot1 Deck]
+Captured Sunlight
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Forest
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captured Sunlight.Cast
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Graveyard = Captured Sunlight
+Bot1.Library.Count = 12
