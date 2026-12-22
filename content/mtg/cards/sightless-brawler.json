@@ -1,0 +1,8 @@
+{
+  "name": "Sightless Brawler",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Bestow {4}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature can't attack alone.\nEnchanted creature gets +3/+2 and can't attack alone."
+}
