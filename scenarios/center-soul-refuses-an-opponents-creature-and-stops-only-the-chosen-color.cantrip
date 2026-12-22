@@ -1,0 +1,55 @@
+# Center Soul (CR 702.88a, 702.16b): "Target creature you control gains protection from the color of your choice until end of turn."
+# Turn 3: Bot1 pays {1}{W} with Mox Pearl and a Plains. Bot2's Elvish Mystic is refused, a creature Bot1 does not control; Bot1's own
+# Ornithopter is accepted and red is chosen. Bot2's red Lightning Bolt then can't target the Ornithopter, but its blue Unsummon can
+# and returns it to Bot1's hand.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Center Soul
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Center Soul.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Hand.Center Soul.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Red
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Pearl; Plains
+Bot2.Graveyard = Unsummon
+Exile = Center Soul
