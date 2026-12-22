@@ -451,6 +451,10 @@ mod day_night_event_tests;
 #[cfg(test)]
 mod discover_event_tests;
 #[cfg(test)]
+mod clash_tests;
+#[cfg(test)]
+mod kinship_tests;
+#[cfg(test)]
 mod explore_event_tests;
 #[cfg(test)]
 mod counters_putter_tests;
