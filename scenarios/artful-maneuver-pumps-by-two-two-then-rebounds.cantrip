@@ -1,0 +1,53 @@
+# Artful Maneuver (CR 702.88a, 611.2a): "Target creature gets +2/+2 until end of turn." Cast from the hand it is exiled as it
+# resolves; at Bot1's next upkeep it may be cast from exile for nothing, targeting Ornithopter again.
+# Turn 3: Bot1 pays {1}{W} with Mox Pearl and a Plains; the Ornithopter (0/2) becomes 2/4 until the end of turn 3 (back to 0/2
+# on turn 4). Turn 5's rebound makes it 2/4 again and the spell goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Artful Maneuver
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Artful Maneuver.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Exile.Count = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Exile.Count = 0
+? Bot1.Graveyard = Artful Maneuver
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Artful Maneuver
+Bot1.Battlefield.Ornithopter.Toughness = 4
