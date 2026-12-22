@@ -2132,6 +2132,10 @@ pub enum WayKind {
     Dash,
     /// Impending (CR 702.176a): "if this permanent's impending cost was paid" asks it.
     Impending,
+    /// Spectacle (CR 702.137a): "if its spectacle cost was paid" asks it of the permanent the spell became.
+    Spectacle,
+    /// Emerge (CR 702.119a): "if this creature's emerge cost was paid" asks it of the permanent the spell became.
+    Emerge,
 }
 
 impl WayKind {
