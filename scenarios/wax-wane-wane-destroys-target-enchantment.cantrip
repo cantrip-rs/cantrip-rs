@@ -1,0 +1,45 @@
+# Wane: "Destroy target enchantment" ({W}). Bot2 casts Pacifism on Bot1's Grizzly Bears on turn 4 (two Plains). On turn 5
+# Bot1's Wane destroys it: Wane is refused on the Grizzly Bears, a creature and not an enchantment, before the destroy.
+
+[Bot1 Deck]
+Forest x5
+Grizzly Bears
+Wax // Wane
+Plains x6
+
+[Bot2 Deck]
+Pacifism
+Plains x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Wax // Wane.Cast(Ability: Wane; Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wax // Wane.Cast(Ability: Wane; Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Graveyard = Pacifism
