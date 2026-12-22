@@ -1,0 +1,34 @@
+# Locthwain Paladin: two black mana (a Swamp and a Mox Jet), with a Mox Ruby and a Mox Pearl, is one short of adamant's three: a 3/2
+# with menace and no counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Locthwain Paladin
+Swamp x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Locthwain Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Locthwain Paladin.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Locthwain Paladin.Power = 3
+Bot1.Battlefield.Locthwain Paladin.Toughness = 2
+Bot1.Battlefield.Locthwain Paladin.Keywords = Menace
+Bot1.Mana =

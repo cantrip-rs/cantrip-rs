@@ -1,0 +1,28 @@
+# Locthwain Paladin, adamant: three black mana spent (Black Lotus, three of black, and a Mox Ruby) gives a +1/+1 counter: a 4/3 with menace.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Locthwain Paladin
+Swamp x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Locthwain Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Locthwain Paladin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Locthwain Paladin.Power = 4
+Bot1.Battlefield.Locthwain Paladin.Toughness = 3
+Bot1.Battlefield.Locthwain Paladin.Keywords = Menace
+Bot1.Mana =
