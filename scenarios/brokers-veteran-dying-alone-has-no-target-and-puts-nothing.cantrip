@@ -1,0 +1,39 @@
+# Brokers Veteran dying with no other creature of Bot1's: its "target creature you control" has no legal target (CR 603.3d), so the
+# trigger is removed and nothing gets a shield counter.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Brokers Veteran
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brokers Veteran.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Brokers Veteran)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Brokers Veteran
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
