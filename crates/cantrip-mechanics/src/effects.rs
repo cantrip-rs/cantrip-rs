@@ -879,8 +879,8 @@ pub fn plus_one_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result<()
 }
 
 /// "Draw cards equal to its power" (CR 121.1, 608.2h): the power of the ability's source as the ability resolves, or as it last was on the
-/// battlefield if it has left (CR 113.7a); none for a power of 0 or less (CR 107.1b). Prime Speaker Zegana and Gregor, Shrewd
-/// Magistrate print it.
+/// battlefield if it has left (CR 113.7a); none for a power of 0 or less (CR 107.1b). Prime Speaker Zegana, Gregor, Shrewd
+/// Magistrate and the creatures Doom Weaver pairs print it.
 pub fn draw_cards_equal_to_this_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cards = crate::targets::power_or_last_known(g, item.object).max(0) as u32;
     draw(g, item, cards)
