@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "Target player draws two cards, then discards two cards" (CR 121.1, 701.9): the target player does both.
 fn target_player_loots_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::target_player_draws_then_discards(g, item, 0, 2)
+    effects::target_player_draws_then_discards(g, item, 0, 2, 2)
 }
 
 /// "Choose two" (CR 700.2): each mode has its own target (CR 700.2c), done in printed order (CR 608.2c); a mode whose
