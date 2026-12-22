@@ -1,0 +1,45 @@
+# Herald of the Dreadhorde: "When this creature dies, amass Zombies 2." Bot1 casts it on turn 1 with three Moxes and a Mountain
+# (four mana). On turn 3 Shock kills it; with no Army, the death trigger creates a 0/0 black Zombie Army that takes two counters,
+# a 2/2 that is also a Zombie.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mountain
+Herald of the Dreadhorde
+Shock
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Herald of the Dreadhorde.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Herald of the Dreadhorde)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Herald of the Dreadhorde; Shock
+Bot1.Battlefield.Zombie Army Token.Token = true
+Bot1.Battlefield.Zombie Army Token.Power = 2
+Bot1.Battlefield.Zombie Army Token.Toughness = 2
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2
