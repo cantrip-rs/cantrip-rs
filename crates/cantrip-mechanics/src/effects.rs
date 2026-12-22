@@ -1024,15 +1024,16 @@ pub fn this_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem)
 
 /// "[This creature] gets +`P`/+`T` and gains menace until end of turn" (CR 611.2a, 613.4c, 702.111): one instruction ("gets +1/+0 and
 /// gains menace") of two continuous effects from the ability's source, both of which do nothing once it has left the battlefield
-/// (CR 400.7). Flame-Chain Mauler and Inner Demons Gangsters (+1/+0) print it.
+/// (CR 400.7). Flame-Chain Mauler and Inner Demons Gangsters (+1/+0) and Immolation Shaman (+3/+3) print it.
 pub fn this_gets_and_gains_menace<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gets_and_gains(g, item, P, T, Keyword::Menace)
 }
 
 /// "[This creature] gets +`P`/+`T` and gains `keyword` until end of turn" (CR 611.2a, 613.4c): one instruction of two continuous
 /// effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7). The body of the
-/// `this_gets_and_gains_*` abilities.
-fn this_gets_and_gains(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
+/// `this_gets_and_gains_*` abilities, and called directly for a keyword only one card prints this way: Chandra's Pyreling
+/// (+1/+0 and double strike).
+pub fn this_gets_and_gains(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
     g.one_instruction(&mut |g| {
         crate::pump(g, item.object, item.object, power, toughness);
         if g.is_on_battlefield(item.object) {
@@ -1058,7 +1059,7 @@ pub fn this_gets_and_gains_lifelink<const P: i32, const T: i32>(g: &mut dyn Game
 
 /// "[This creature] gets +`P`/+`T` and gains flying until end of turn" (CR 611.2a, 613.4c, 702.9a): one instruction of two
 /// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
-/// Brightfield Glider (+1/+2, when it attacks while saddled) and Kithkeeper (+3/+0) print it.
+/// Brightfield Glider (+1/+2, when it attacks while saddled), Kithkeeper (+3/+0) and Hyalopterous Lemure (-1/-0) print it.
 pub fn this_gets_and_gains_flying<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gets_and_gains(g, item, P, T, Keyword::Flying)
 }

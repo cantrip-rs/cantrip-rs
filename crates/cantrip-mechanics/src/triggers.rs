@@ -796,11 +796,24 @@ fn to_you(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
     dealt.target == Target::Player(me.controller)
 }
 
+/// "Whenever an opponent is dealt noncombat damage" (CR 120.2, 603.2c): damage that is not combat damage, from any source,
+/// whoever controls it, to an opponent of the ability's controller as a player, who is the trigger's subject. What several sources
+/// deal one opponent at once is one trigger; two opponents dealt damage at once are two (`when_dealt_damage`), unless the text says
+/// "one or more opponents" and the ability is `once_per_batch`. "A source you control deals" it is another event, one for each source
+/// (`source_you_control_deals_noncombat_damage_to_an_opponent`). Chandra's Spitfire and Massacre Girl, Most Wanted print it, and
+/// Master of Barbs with "one or more opponents".
+pub const AN_OPPONENT_IS_DEALT_NONCOMBAT_DAMAGE: Trigger = when_dealt_damage(noncombat_to_an_opponent);
+
+fn noncombat_to_an_opponent(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    !dealt.combat && matches!(dealt.target, Target::Player(player) if q.state().opponents(me.controller).any(|o| o == player))
+}
+
 /// "Whenever a source you control deals noncombat damage to an opponent" (CR 120.3, 603.2): any source its controller controls as it
 /// dealt the damage (a spell, an ability's source or a permanent, even one that has since left; `Event::Damage::controller`), to an
 /// opponent as a player and not a permanent they control, and of more than zero (damage prevented to nothing is not dealt). Each
 /// source's damage is its own trigger (CR 603.2c), and `damage_amount` keeps that source's amount for "that many". The opponent is the
-/// trigger's subject ("that player"). Niv-Mizzet, Visionary, Virtue of Courage and Fear of Burning Alive print it. The `listens` mask is `EventMask::DAMAGE`.
+/// trigger's subject ("that player"). Niv-Mizzet, Visionary, Virtue of Courage, Fear of Burning Alive and Chandra's
+/// Pyreling print it. The `listens` mask is `EventMask::DAMAGE`.
 pub fn source_you_control_deals_noncombat_damage_to_an_opponent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { target: Target::Player(p), amount, kind, controller, .. }
