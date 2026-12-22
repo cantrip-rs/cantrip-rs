@@ -1,0 +1,28 @@
+# Pull from Tomorrow with X = 0: it draws nothing, then one card is discarded (Island). {U}{U} is paid by Black Lotus (Blue). The hand
+# of four (Mountain, Swamp, Plains, Forest) is unchanged apart from the discard, so it holds four cards. The graveyard holds Black Lotus,
+# Pull from Tomorrow, and the Island.
+
+[Bot1 Deck]
+Pull from Tomorrow
+Black Lotus
+Island
+Mountain
+Swamp
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Pull from Tomorrow.Cast(X: 0)
+Bot1.Choose(Island)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Forest; Mountain; Plains; Swamp
+Bot1.Graveyard.Count = 3

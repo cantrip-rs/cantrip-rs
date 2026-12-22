@@ -1,0 +1,32 @@
+# Pull from Tomorrow {X}{U}{U} with X = 2: "Draw X cards, then discard a card." Two cards are drawn (Island, Island), then one card is
+# chosen to discard (Island). Black Lotus (Blue) and Mox Sapphire pay {2}{U}{U}; the Lotus goes to the graveyard with Pull from Tomorrow
+# and the discard.
+
+[Bot1 Deck]
+Pull from Tomorrow
+Black Lotus
+Mox Sapphire
+Mountain
+Swamp
+Plains
+Forest
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pull from Tomorrow.Cast(X: 2)
+Bot1.Choose(Island)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Hand = Forest; Island; Mountain; Plains; Swamp
+Bot1.Graveyard.Count = 3
