@@ -1,0 +1,62 @@
+# Practiced Tactics ({W}, instant): "Choose target attacking or blocking creature. Practiced Tactics deals damage to that creature equal
+# to twice the number of creatures in your party." Two Universal Automatons, changelings that fill one role each (CR 700.8b), are a
+# party of two: 4 damage. On turn 4 Bot2's Dune Beetle (1/4) attacks and dies to it, while Triton Shorethief, at home, is refused as a
+# target. On turn 5 Bot2's Aegis Turtle (0/5) blocks an Automaton and survives the second one with 4 damage marked; Shorethief, which
+# does not block, is refused again.
+
+[Bot1 Deck]
+Black Lotus
+Universal Automaton
+Universal Automaton
+Practiced Tactics
+Practiced Tactics
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Dune Beetle
+Triton Shorethief
+Aegis Turtle
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Dune Beetle > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Practiced Tactics.Cast(Bot2.Battlefield.Triton Shorethief)
+Bot1.Hand.Practiced Tactics.Cast(Bot2.Battlefield.Dune Beetle)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Dune Beetle; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Attack(Universal Automaton#1 > Bot2)
+Bot2.Block(Aegis Turtle > Universal Automaton#1)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Practiced Tactics.Cast(Bot2.Battlefield.Triton Shorethief)
+Bot1.Hand.Practiced Tactics.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Damage = 4
+Bot1.Life = 20
