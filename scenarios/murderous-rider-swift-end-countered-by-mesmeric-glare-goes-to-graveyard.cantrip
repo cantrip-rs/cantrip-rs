@@ -1,0 +1,80 @@
+# Swift End (CR 608.2b, 701.8, 716): Bot2 counters Swift End with Mesmeric Glare (mana value 3, at most 3) on turn 7, so the Adventure
+# goes to the graveyard, not exile. Bot1 has nothing to cast from there and loses no life (20).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Murderous Rider
+Forest
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Hypnotic Sprite
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Murderous Rider.Cast(Ability: Swift End; Bot2.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hypnotic Sprite.Cast(Stack.Swift End; Ability: Mesmeric Glare)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Murderous Rider
+! Bot1.Graveyard.Murderous Rider.Cast
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot1.Graveyard = Murderous Rider
+Exile = Hypnotic Sprite
+Bot2.Battlefield.Grizzly Bears.Power = 2

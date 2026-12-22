@@ -1,0 +1,17 @@
+{
+  "name": "Murderous Rider",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Zombie Knight",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\nWhen this creature dies, put it on the bottom of its owner's library.",
+  "keywords": [
+    "Lifelink"
+  ],
+  "adventure": {
+    "name": "Swift End",
+    "manaCost": "{1}{B}{B}",
+    "type": "Instant — Adventure",
+    "oracleText": "Destroy target creature or planeswalker. You lose 2 life. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
