@@ -1,0 +1,79 @@
+# Beastbreaker of Bala Ged (CR 711.2a, CR 702.87): 2/2 at level 0, 4/4 at levels 1-3 (first and last of the band), 6/6 trample at
+# level 4 (first of the next band). Level up {2}{G} is paid from Forests and moxen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Beastbreaker of Bala Ged
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Beastbreaker of Bala Ged.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Power = 2
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Toughness = 2
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Beastbreaker of Bala Ged.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Counters.Level = 1
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Power = 4
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Toughness = 4
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Beastbreaker of Bala Ged.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Counters.Level = 2
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Power = 4
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Beastbreaker of Bala Ged.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Counters.Level = 3
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Power = 4
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Toughness = 4
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Keywords = (absent)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Beastbreaker of Bala Ged.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Counters.Level = 4
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Power = 6
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Toughness = 6
+? Bot1.Battlefield.Beastbreaker of Bala Ged.Keywords = Trample
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Beastbreaker of Bala Ged.Counters.Level = 4
+Bot1.Battlefield.Beastbreaker of Bala Ged.Power = 6
+Bot1.Battlefield.Beastbreaker of Bala Ged.Keywords = Trample
