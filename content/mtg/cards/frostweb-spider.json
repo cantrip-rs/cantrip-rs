@@ -1,0 +1,11 @@
+{
+  "name": "Frostweb Spider",
+  "manaCost": "{2}{G}",
+  "type": "Snow Creature — Spider",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nWhenever this creature blocks a creature with flying, put a +1/+1 counter on this creature at end of combat.",
+  "keywords": [
+    "Reach"
+  ]
+}
