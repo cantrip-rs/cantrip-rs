@@ -1,0 +1,23 @@
+# Suspend 1 (CR 702.62a): the one time counter comes off at turn three's upkeep, and Bot1 declines the free cast. The bolt is
+# not cast, so it stays in exile with no time counters and never reaches the graveyard or the battlefield.
+
+[Bot1 Deck]
+Rift Bolt
+Mountain x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Rift Bolt.Suspend
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard.Count = 0
+Bot2.Life = 20
