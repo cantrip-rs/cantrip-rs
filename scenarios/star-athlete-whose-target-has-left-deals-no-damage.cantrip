@@ -1,0 +1,39 @@
+# If Star Athlete's target is illegal as the trigger resolves, it does nothing (the ruling, CR 608.2b): Bot1 returns the
+# targeted Memnite to Bot2's hand in response, Bot2 is asked nothing, and only the 3 combat damage is dealt.
+
+[Bot1 Deck]
+Star Athlete
+Gleemox x4
+Unsummon
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Star Athlete.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Star Athlete > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,36 @@
+# Star Athlete's "up to one" target may be none: nothing is sacrificed and no 5 damage is dealt. Two creatures together may
+# block it.
+
+[Bot1 Deck]
+Star Athlete
+Gleemox x3
+Island x3
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Star Athlete.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Star Athlete > Bot2)
+Bot1.Target()
+Bot2.Block(Memnite > Star Athlete; Ornithopter > Star Athlete)
+Bot1.AssignDamage(Star Athlete > Memnite: 1; Star Athlete > Ornithopter: 2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Star Athlete.Damage = 1

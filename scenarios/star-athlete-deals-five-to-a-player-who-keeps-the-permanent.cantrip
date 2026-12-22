@@ -1,0 +1,50 @@
+# Star Athlete cast for {1}{R}{R} has no haste and stays. On turn 3 it attacks: the target is a nonland permanent, so Bot2's
+# Forest is refused, and at most one, so Memnite and Ornithopter together are refused. Bot2 keeps the targeted Memnite and
+# is dealt 5. With menace the Athlete cannot be blocked by the Memnite alone, so 3 more damage follow.
+
+[Bot1 Deck]
+Star Athlete
+Gleemox x3
+Island x3
+Island x12
+
+[Bot2 Deck]
+Forest
+Memnite
+Ornithopter
+Forest x4
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Star Athlete.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Star Athlete.Keywords = Menace
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Star Athlete > Bot2)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot2.Life = 15
+! Bot2.Block(Memnite > Star Athlete)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Star Athlete.Power = 3
+Bot1.Battlefield.Star Athlete.Toughness = 2
