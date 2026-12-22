@@ -1,0 +1,36 @@
+# Wistful Thinking {2}{U} targeting Bot1 itself with an empty hand but for the spell: the Moxen and Black Lotus are cast first (no
+# mana), Island is played, so Wistful Thinking is the only card in hand. Bot1 draws Forest and Swamp: two cards, fewer than the four
+# to discard, so the whole hand goes to the graveyard. Graveyard: Black Lotus, Wistful Thinking itself, Forest, Swamp.
+
+[Bot1 Deck]
+Wistful Thinking
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wistful Thinking.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 10

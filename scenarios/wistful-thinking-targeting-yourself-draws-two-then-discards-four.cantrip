@@ -1,0 +1,32 @@
+# Wistful Thinking {2}{U} targeting Bot1 itself: Bot1 draws Mountain and Island (7 cards), then chooses Mountain, Forest, Swamp and
+# Plains to discard. Island, Mountain and Island remain. Black Lotus (Blue) pays the three mana and is sacrificed; the graveyard then holds Black Lotus, Wistful Thinking and the four discards (6).
+
+[Bot1 Deck]
+Wistful Thinking
+Black Lotus
+Island
+Mountain
+Forest
+Swamp
+Plains
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wistful Thinking.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain; Forest; Swamp; Plains)
+[Bot1.End]
+
+[Expect]
+Bot1.Hand = Island; Island; Mountain
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 6
+Bot1.Library.Count = 10
