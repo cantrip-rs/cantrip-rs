@@ -1,0 +1,11 @@
+{
+  "name": "Skymarch Bloodletter",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, target opponent loses 1 life and you gain 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
