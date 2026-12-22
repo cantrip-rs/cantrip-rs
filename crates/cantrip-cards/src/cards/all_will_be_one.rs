@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "Whenever you put one or more counters on a permanent or player" (CR 122.6, 122.6a, 603.2c): counters of any kind put by this
@@ -24,16 +24,10 @@ fn opponent_or_their_creature_or_planeswalker(q: &dyn Query, asker: &Asker, t: T
     (targets::OPPONENT.filter)(q, asker, t) || (targets::CREATURE_OR_PLANESWALKER_AN_OPPONENT_CONTROLS.filter)(q, asker, t)
 }
 
-/// "This enchantment deals that much damage to target ..." (CR 120.3): the number of counters the trigger carries.
-fn deal_that_much_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    cantrip_mechanics::damage_target(g, item, 0, item.data[0]);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask(EventMask::COUNTERS.0 | EventMask::PLAYER_COUNTERS.0), you_put_counters_on_a_permanent_or_player),
-        deal_that_much_damage,
+        effects::damage_first_target_that_much,
         "Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.",
     )
     .sums_per_subject()

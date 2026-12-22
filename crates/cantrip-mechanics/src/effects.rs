@@ -243,6 +243,17 @@ pub fn target_creature_gets_and_gains_dies_trigger<const P: i32, const T: i32, c
     })
 }
 
+/// "Target creature gets -1/-1 until end of turn. That creature gets -13/-13 until end of turn instead if a creature died this turn" (CR
+/// 608.2c, 611.2a, 700.4): `P`/`T`, or `MP`/`MT` if any creature died this turn, a token's or an opponent's death included. The death is
+/// looked at as the spell or ability resolves, and the first target gets the one modifier or the other, never both; nothing if it is no
+/// longer a legal target (CR 608.2b). Tragic Banshee and Tragic Slip print it.
+pub fn target_creature_gets_instead_if_a_creature_died<const P: i32, const T: i32, const MP: i32, const MT: i32>(
+    g: &mut dyn Game,
+    item: &StackItem,
+) -> Result<(), Suspend> {
+    if crate::history::creatures_died_this_turn(g, None) > 0 { target_creature_gets::<MP, MT>(g, item) } else { target_creature_gets::<P, T>(g, item) }
+}
+
 /// "Target creature blocks this turn if able" (CR 509.1c, 611.2a): the creature, the ability's first target, must block if it can until the
 /// turn ends; nothing if it is no longer a legal target as the spell or ability resolves (CR 608.2b). Academic Dispute (before its other
 /// sentences) and Culvert Ambusher print it.
@@ -2330,6 +2341,21 @@ pub fn each_opponent_discards_a_card_and_those_who_cant(g: &mut dyn Game, item: 
 pub fn damage_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::damage_target(g, item, 0, N);
     Ok(())
+}
+
+/// "Whenever [some number of things happen], [source] deals that much damage to [target]" (CR 120.3, 603.2c): the number the trigger
+/// carries, dealt to the ability's first target. All Will Be One (counters put) and Aether Revolt ({E} gained) print it.
+pub fn damage_first_target_that_much(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::damage_target(g, item, 0, item.data[0]);
+    Ok(())
+}
+
+/// "[Source] deals `N` damage to target [thing]. It deals `MORBID` damage instead if a creature died this turn" (CR 120.3, 608.2c, 700.4):
+/// whether any creature died this turn, a token or an opponent's included, is looked at as the spell or ability resolves, and the first
+/// target is dealt the one amount or the other. Which targets are allowed is the card's own. Brimstone Volley (any target, 3 or 5) and
+/// Planetary Bombardment (creature, 2 or 4) print it.
+pub fn damage_first_target_instead_if_a_creature_died<const N: u32, const MORBID: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::history::creatures_died_this_turn(g, None) > 0 { damage_first_target::<MORBID>(g, item) } else { damage_first_target::<N>(g, item) }
 }
 
 /// "[Source] deals `N` damage to target creature. If that creature would die this turn, exile it instead" (CR 120.3, 614.1a, 611.2c,
