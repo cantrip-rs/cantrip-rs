@@ -1,0 +1,8 @@
+{
+  "name": "Ninja of the Deep Hours",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Ninja",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may draw a card."
+}

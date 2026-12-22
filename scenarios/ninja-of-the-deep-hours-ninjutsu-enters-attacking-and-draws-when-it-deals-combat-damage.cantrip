@@ -1,0 +1,43 @@
+# Ninja of the Deep Hours' ninjutsu {1}{U} (CR 702.49a): on turn 3 Bot1's Memnite is unblocked; ninjutsu is paid exactly with two
+# Islands (the pool ends empty), returning the Memnite to hand. The Ninja enters tapped and attacking and deals 2 combat damage to
+# Bot2 (20 to 18), and its trigger asks Bot1 whether to draw: Bot1 accepts and draws the next Island.
+
+[Bot1 Deck]
+Memnite
+Ninja of the Deep Hours
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Ninja of the Deep Hours.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand = Island; Island; Island; Island; Island; Memnite
+Bot1.Battlefield = Island; Island; Ninja of the Deep Hours
