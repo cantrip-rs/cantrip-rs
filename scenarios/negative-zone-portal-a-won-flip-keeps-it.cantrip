@@ -1,0 +1,82 @@
+# Negative Zone Portal: four creature cards exiled and the flip won: the Portal stays, and so do the four cards. In the next upkeep the flip is lost with the Portal destroyed in response:
+# a card exiled with it still goes back (CR 113.7a, 608.2h).
+
+[Bot1 Deck]
+Negative Zone Portal
+Mountain
+Mountain
+Pyroclasm
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Disenchant
+Mox Pearl
+Mox Ruby
+Mountain x20
+
+[Dice]
+1; 2; 3
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Negative Zone Portal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Negative Zone Portal
+? Exile = Memnite; Memnite; Memnite; Memnite
+[T15 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Negative Zone Portal)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mountain; Mountain; Mox Ruby
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite; Memnite; Memnite

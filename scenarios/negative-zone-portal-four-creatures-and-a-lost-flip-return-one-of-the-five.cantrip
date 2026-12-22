@@ -1,0 +1,73 @@
+# Negative Zone Portal: three creature cards and a Black Lotus exiled with it are too few for the turn 13 upkeep (CR 603.4). With a fourth creature the turn 15 upkeep flips a coin: lost, the Portal
+# is sacrificed, and one of the five at random, the Black Lotus here, goes back to its owner's hand.
+
+[Bot1 Deck]
+Negative Zone Portal
+Mountain
+Mountain
+Pyroclasm
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Black Lotus
+Mountain x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Negative Zone Portal.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Black Lotus)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+[T13 Bot1.Upkeep]
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Negative Zone Portal.Activate(Bot2.Graveyard.Memnite)
+[T15 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mox Ruby
+Bot1.Graveyard = Negative Zone Portal; Mountain; Mountain; Mountain; Mountain; Mountain; Pyroclasm
+Exile = Memnite; Memnite; Memnite; Memnite
