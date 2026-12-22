@@ -1,0 +1,97 @@
+# Keeper of the Cadence: "{3}: Put target artifact, instant, or sorcery card from a graveyard on the bottom of its owner's
+# library." Grizzly Bears, Glorious Anthem and Forest (none of the three kinds) are refused. Duress and Sol Ring go to the
+# bottom of Bot1's library in that order, and on turn 5 Opt from Bot2's graveyard to the bottom of Bot2's, its owner's.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus x2
+Keeper of the Cadence
+Mox Pearl
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Forest
+Shock
+Duress
+Black Lotus
+Plains x2
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x3
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Keeper of the Cadence.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Keeper of the Cadence.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Keeper of the Cadence.Activate(Bot1.Graveyard.Glorious Anthem)
+! Bot1.Battlefield.Keeper of the Cadence.Activate(Bot1.Graveyard.Forest)
+Bot1.Battlefield.Keeper of the Cadence.Activate(Bot1.Graveyard.Duress)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Keeper of the Cadence.Activate(Bot1.Graveyard.Sol Ring)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library = Plains; Plains; Duress; Sol Ring
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Keeper of the Cadence.Activate(Bot2.Graveyard.Opt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library = Island; Island; Opt
+Bot1.Library = Plains; Duress; Sol Ring
