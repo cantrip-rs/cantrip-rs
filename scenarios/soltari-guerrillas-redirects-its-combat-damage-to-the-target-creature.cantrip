@@ -1,0 +1,43 @@
+# Soltari Guerrillas ("{0}: The next time this creature would deal combat damage to an opponent this turn, it deals that damage
+# to target creature instead."; CR 614.9): on turn 3 Bot1 attacks unblocked and, after the attack, pays {0} targeting Bot2's
+# Dauthi Horror. The Guerrillas' 3 combat damage is dealt to the Horror (2/1), not to Bot2, so Bot2 stays at 20 and the Horror dies.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Soltari Guerrillas
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Island
+Dauthi Horror
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Soltari Guerrillas.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Horror.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Soltari Guerrillas > Bot2)
+Bot1.Battlefield.Soltari Guerrillas.Activate(Bot2.Battlefield.Dauthi Horror)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield.Dauthi Horror = (absent)
+Bot1.Battlefield.Soltari Guerrillas.Power = 3
