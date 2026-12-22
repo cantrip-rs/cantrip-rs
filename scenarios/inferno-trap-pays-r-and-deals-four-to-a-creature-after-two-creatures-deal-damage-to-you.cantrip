@@ -1,0 +1,40 @@
+# Inferno Trap: "If you've been dealt damage by two or more creatures this turn, you may pay {R} rather than pay this spell's mana
+# cost. Inferno Trap deals 4 damage to target creature." Bot2 casts two Memnites on turn 2 and attacks Bot1 with both on turn 4:
+# two creatures dealt Bot1 damage (Bot1 at 18). After combat Bot1 pays {R} and Inferno Trap deals 4 to one Memnite, which dies.
+# The other Memnite survives.
+
+[Bot1 Deck]
+Inferno Trap
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Inferno Trap.Cast(Bot2.Battlefield.Memnite#1; Ability: Pay {R})
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard = Memnite

@@ -1,0 +1,38 @@
+# Inferno Trap: "this turn". Two Memnites hit Bot1 on Bot2's turn 4; on Bot1's own turn 5 that is over, so the {R} way is
+# refused with {R} floating. The full {3}{R} still casts it, on a Memnite.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Inferno Trap
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Inferno Trap.Cast(Bot2.Battlefield.Memnite#1; Ability: Pay {R})
+? Bot1.Mana = {R}
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Inferno Trap.Cast(Bot2.Battlefield.Memnite#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 1
