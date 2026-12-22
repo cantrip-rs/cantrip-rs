@@ -1,0 +1,8 @@
+{
+  "name": "Iceberg Cancrix",
+  "manaCost": "{1}{U}",
+  "type": "Snow Creature — Crab",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Whenever another snow permanent you control enters, you may have target player mill two cards."
+}
