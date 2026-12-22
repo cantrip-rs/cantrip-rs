@@ -1,0 +1,8 @@
+{
+  "name": "Dromar's Attendant",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}, Sacrifice this creature: Add {W}{U}{B}."
+}
