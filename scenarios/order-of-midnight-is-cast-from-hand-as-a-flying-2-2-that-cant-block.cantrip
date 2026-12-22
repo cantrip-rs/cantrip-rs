@@ -1,0 +1,55 @@
+# Order of Midnight cast from hand for {1}{B}: a 2/2 with flying, the creature face, so Alter Fate is not cast and nothing goes to
+# exile. Bot2's Grizzly Bears attacks on turn 4 and Order of Midnight cannot block it: the block is refused.
+
+[Bot1 Deck]
+Swamp
+Island
+Order of Midnight
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Order of Midnight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Order of Midnight.Power = 2
+? Bot1.Battlefield.Order of Midnight.Keywords = CantBlock; Flying
+? Exile.Count = 0
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Block(Order of Midnight > Grizzly Bears)
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Order of Midnight.Keywords = CantBlock; Flying
