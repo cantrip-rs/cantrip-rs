@@ -1,0 +1,33 @@
+# Wall of Roots has defender (CR 702.3b): it can't attack. Cast on turn 1 off Mox Emerald and Mox Jet, it is no longer summoning sick on
+# turn 3. Memnite, cast on turn 1 for no mana, can attack on turn 3 and does, so the attack step is open: the Wall's attack is refused in it,
+# the Wall stays untapped, and only the Memnite's 1 damage reaches Bot2 (Bot2 has no creature to block).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Wall of Roots
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Roots.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Roots > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Wall of Roots.Tapped = false
