@@ -1,0 +1,48 @@
+# Messenger Jays ({4}{U}) 2/1: "Put a +1/+1 counter on this creature for each feather vote and draw a card for each quill vote. For each
+# card drawn this way, discard a card." One feather vote and two quill votes: one counter, two cards drawn, and then two cards of
+# Bot1's choice discarded, here Memnite and an Island.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Messenger Jays
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Messenger Jays.Cast
+Bot1.Modes(quill)
+? Bot1.Chose = quill
+Bot2.Modes(feather)
+Bot3.Modes(quill)
+? Bot1.Library.Count = 17
+Bot1.Choose(Memnite; Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Messenger Jays.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Messenger Jays.Power = 3
+Bot1.Battlefield.Messenger Jays.Keywords = Flying
+Bot1.Hand = Island; Island
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 17
+Bot2.Hand.Count = 7
