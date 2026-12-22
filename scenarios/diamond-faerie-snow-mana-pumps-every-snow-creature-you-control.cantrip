@@ -1,0 +1,72 @@
+# Diamond Faerie's "{1}{S}: Snow creatures you control get +1/+1 until end of turn" (CR 611.2c, 205.4g). On turn 5 Bot1 pays
+# {1}{S} with its Snow-Covered Island and Snow-Covered Forest: the Faerie, a snow creature, becomes 4/4. Bot1's Memnite isn't
+# snow and Bot2's snow Icehide Golem isn't Bot1's, so neither grows. On turn 6 the Faerie is 3/3 again and still has flying.
+
+[Bot1 Deck]
+Snow-Covered Island
+Snow-Covered Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Diamond Faerie
+Memnite
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Plains
+Icehide Golem
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Plains.Play
+Bot2.Battlefield.Snow-Covered Plains.Activate
+Bot2.Hand.Icehide Golem.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Diamond Faerie.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Diamond Faerie.Power = 3
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Diamond Faerie.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Diamond Faerie.Power = 4
+? Bot1.Battlefield.Diamond Faerie.Toughness = 4
+? Bot2.Battlefield.Icehide Golem.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Diamond Faerie.Keywords = Flying
+Bot1.Battlefield.Diamond Faerie.Power = 3
+Bot1.Battlefield.Diamond Faerie.Toughness = 3
