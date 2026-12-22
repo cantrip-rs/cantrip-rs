@@ -1,0 +1,37 @@
+# Bot1 exerts Arena of Glory for its mana on turn 3. The Arena is a land and no creature, so Resolute Survivors does not trigger (CR 701.43a: any
+# permanent can be exerted): the stack is empty and the life totals stay 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Resolute Survivors
+Mountain
+Arena of Glory
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Resolute Survivors.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Arena of Glory.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Arena of Glory.Activate(Ability: Exert)
+? Bot1.Battlefield.Arena of Glory.Exerted = true
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Exertions.Count = 1
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
