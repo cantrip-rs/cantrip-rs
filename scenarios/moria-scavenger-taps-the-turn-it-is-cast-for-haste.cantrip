@@ -1,0 +1,38 @@
+# Moria Scavenger has haste (CR 702.10): cast on turn 1, it may use its {T} ability in that same turn. Bot1 casts it, passes to resolve it,
+# and activates it in turn 1, discarding the second Scavenger. The turn is still 1 at the activation, so the ability needs haste.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Moria Scavenger
+Mountain
+Moria Scavenger
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moria Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+Bot1.Battlefield.Moria Scavenger.Activate
+Bot1.Choose(Moria Scavenger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Moria Scavenger.Tapped = true
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1

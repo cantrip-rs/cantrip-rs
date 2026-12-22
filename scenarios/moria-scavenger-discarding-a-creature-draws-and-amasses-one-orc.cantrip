@@ -1,0 +1,42 @@
+# Moria Scavenger: "{T}, Discard a card: Draw a card. If the discarded card was a creature card, amass Orcs 1." Bot1 casts one on
+# turn 1 with two Moxes and a Mountain, then taps it (haste) discarding the second Scavenger: a card is drawn first, then the
+# discarded creature card amasses one Orc, a 0/0 Orc Army token arriving with one counter. The Scavenger is tapped afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Moria Scavenger
+Mountain
+Moria Scavenger
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moria Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Moria Scavenger.Activate
+Bot1.Choose(Moria Scavenger)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Moria Scavenger.Activate(Cost: short)
+
+[Expect]
+Bot1.Graveyard = Moria Scavenger
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Moria Scavenger.Tapped = true
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Toughness = 1
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
