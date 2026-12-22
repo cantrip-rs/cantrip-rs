@@ -1,0 +1,52 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Kodama's Might ({G}) is aimed at Memnite and Blessed Breath ({W}) spliced onto
+# it at Ornithopter, {G}{W} in all. Bot2's own Ornithopter is refused as the Breath's target: "creature you control" asks
+# about the spell's controller. Bot1 chooses red, so Bot2's Shock at Bot1's Ornithopter (0/2) has no legal target left (CR
+# 702.16b, 608.2b) and it lives; Memnite is 3/3 and has no protection.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Memnite
+Ornithopter
+Kodama's Might
+Blessed Breath
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Blessed Breath)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Battlefield.Memnite.Power = 3
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Shock
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Kodama's Might
+Bot1.Hand = Blessed Breath; Island
