@@ -1,0 +1,40 @@
+# Etched Oracle, sunburst (CR 702.44a): Electroduplicate makes a token that is a copy of the Oracle. No mana was spent to cast the token, so
+# it enters with no +1/+1 counters, and as a 0/0 it is put into the graveyard at once and is gone; the Oracle keeps its four.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Etched Oracle
+Electroduplicate
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Etched Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Electroduplicate.Cast(Bot1.Battlefield.Etched Oracle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Mox Pearl; Mox Jet; Etched Oracle
+Bot1.Battlefield.Etched Oracle.Counters.PlusOnePlusOne = 4
+Bot1.Graveyard = Electroduplicate

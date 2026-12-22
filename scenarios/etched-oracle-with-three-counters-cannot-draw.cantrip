@@ -1,0 +1,34 @@
+# Etched Oracle: four mana in three colors (two Mox Rubies) gives three counters, one fewer than the ability's cost removes. With the
+# Island's mana for the {1} in the pool, the ability is refused for its counters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Etched Oracle
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Etched Oracle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Etched Oracle.Activate(Bot1; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Etched Oracle.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Etched Oracle.Power = 3
