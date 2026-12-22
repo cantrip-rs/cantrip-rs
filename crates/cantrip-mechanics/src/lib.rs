@@ -114,6 +114,7 @@ pub mod cloak;
 pub mod disguise;
 pub mod megamorph;
 pub mod morph;
+pub mod madness;
 pub mod mayhem;
 pub mod max_speed;
 pub mod miracle;
