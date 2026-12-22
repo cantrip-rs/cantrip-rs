@@ -1,0 +1,31 @@
+# Blessings of Nature is the second card Bot1 draws on turn 3: the draw step takes a Plains, then Ancestral Recall draws three,
+# and Blessings of Nature is the first of those. Miracle is offered only for the first card drawn in a turn (CR 702.94a), so no
+# reveal is asked and Blessings of Nature stays in hand; no counters are placed.
+
+[Bot1 Deck]
+Island
+Ancestral Recall
+Forest
+Ornithopter
+Plains x3
+Plains
+Blessings of Nature
+Plains x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Graveyard = Ancestral Recall
+Bot1.Hand.Count = 8
