@@ -1,0 +1,42 @@
+# With no monarch at Bot1's end step Bot2 becomes the monarch. M'Baku attacks it as a 5/4 with trample, so 3 damage gets
+# past Ornithopter and Bot1 is the monarch. On turn 5 Bot2 isn't the monarch any more and M'Baku deals 4.
+
+[Bot1 Deck]
+Black Lotus
+M'Baku, Jabari Chieftain
+Forest x5
+Forest x30
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.M'Baku, Jabari Chieftain.Cast
+[T2 Bot2.Main1]
+? Monarch = Bot2
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(M'Baku, Jabari Chieftain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.M'Baku, Jabari Chieftain.Power = 5
+? Bot1.Battlefield.M'Baku, Jabari Chieftain.Toughness = 4
+Bot2.Block(Ornithopter > M'Baku, Jabari Chieftain)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Monarch = Bot1
+[T4 Bot2.Main1]
+? Monarch = Bot1
+? Bot1.Battlefield.M'Baku, Jabari Chieftain.Power = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(M'Baku, Jabari Chieftain)
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
