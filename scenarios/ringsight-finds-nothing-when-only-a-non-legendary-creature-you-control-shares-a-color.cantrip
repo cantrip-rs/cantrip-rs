@@ -1,0 +1,54 @@
+# Ringsight {1}{U}{B} sorcery: "The Ring tempts you. Search your library for a card that shares a color with a legendary creature you
+# control, reveal it, put it into your hand, then shuffle." Bot1 controls Basri, Tomorrow's Champion (white legendary) and Rohirrim Lancer
+# ({R}, not legendary). The Ring tempts first and Bot1 chooses Basri as Ring-bearer, so the Ring-bearer is legendary and white, and the
+# Lancer stays a non-legendary red creature. Lightning Bolt is red, so it shares the Lancer's color, but the Lancer is not legendary:
+# only Basri's white counts, Lightning Bolt cannot be chosen, and choosing nothing is the answer.
+# Opening hand: Plains, Mox Ruby, Mox Pearl, Mox Sapphire, Mox Jet, Rohirrim Lancer, Ringsight. Turn 3's draw is Basri.
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Rohirrim Lancer
+Ringsight
+Basri, Tomorrow's Champion
+Plains
+Lightning Bolt
+Plains x5
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rohirrim Lancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Basri, Tomorrow's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ringsight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Basri, Tomorrow's Champion)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Basri, Tomorrow's Champion.RingBearer = true
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 7
+Bot1.Graveyard = Ringsight
+Bot1.Battlefield = Plains; Mox Ruby; Mox Pearl; Mox Sapphire; Mox Jet; Rohirrim Lancer; Basri, Tomorrow's Champion
