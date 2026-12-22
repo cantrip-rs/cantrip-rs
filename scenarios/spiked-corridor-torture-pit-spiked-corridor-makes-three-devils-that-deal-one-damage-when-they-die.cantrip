@@ -1,0 +1,55 @@
+# Spiked Corridor is {3}{R}; four mana without red don't cast it. Its door is unlocked as it enters, so three 1/1 red
+# Devil tokens are created. Bot1 kills one with Shock: it deals 1 damage to Bot2, and only 1, as the Torture Pit door is
+# locked and has no abilities.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Spiked Corridor // Torture Pit
+Mox Ruby
+Shock
+Island x15
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Spiked Corridor // Torture Pit.Cast(Ability: Spiked Corridor; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spiked Corridor // Torture Pit.Cast(Ability: Spiked Corridor)
+? Bot1.Mana =
+? Stack.Spiked Corridor.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spiked Corridor.Doors = Spiked Corridor
+? Bot1.Battlefield.Count = 9
+? Bot1.Battlefield.Devil Token#3.Power = 1
+? Bot1.Battlefield.Devil Token#3.Toughness = 1
+? Bot1.Battlefield.Devil Token#3.Colors = Red
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Devil Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Count = 8
