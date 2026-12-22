@@ -1,0 +1,59 @@
+# Boompile's {T} ability: a won flip (face 1) destroys all nonland permanents (CR 705.1, 701.8a). Bot1's four Moxen and Boompile
+# go, and so does Bot2's Mox and Ornithopter; the Mountain and Island are lands and stay.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Boompile
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Emerald
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boompile.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Boompile.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 1
+? Bot2.Battlefield.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mountain
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 2
