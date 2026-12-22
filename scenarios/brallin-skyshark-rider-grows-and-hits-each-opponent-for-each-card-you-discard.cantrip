@@ -1,0 +1,62 @@
+# "Whenever you discard a card, put a +1/+1 counter on Brallin and it deals 1 damage to each opponent." With three players:
+# Bot1's Faithless Looting discards two cards, so there are two triggers: Brallin is a 5/5 and Bot2 and Bot3 lose 2 life
+# each. Bot2's own Looting on turn 3 triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Brallin, Skyshark Rider
+Mountain
+Faithless Looting
+Island x15
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Island x18
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brallin, Skyshark Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Island#1; Island#2)
+Bot1.Pass
+? Stack.Count = 2
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Battlefield.Brallin, Skyshark Rider.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Choose(Island#1; Island#2)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Brallin, Skyshark Rider.Power = 5
+Bot1.Battlefield.Brallin, Skyshark Rider.Toughness = 5

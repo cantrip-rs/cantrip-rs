@@ -1,0 +1,35 @@
+# Partner with Shabraz, the Skyshark (CR 702.124j): Brallin enters, Bot1 targets itself, cannot take the Memnite, reveals
+# Shabraz and puts it into its hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Brallin, Skyshark Rider
+Island x4
+Memnite
+Shabraz, the Skyshark
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brallin, Skyshark Rider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Shabraz, the Skyshark)
+? Bot1.Revealed = Shabraz, the Skyshark
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Shabraz, the Skyshark
+Bot1.Shuffles = 1
