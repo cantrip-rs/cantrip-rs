@@ -1,0 +1,39 @@
+# Deadeye Navigator is cast with no other creature, so it is unpaired and has no "{1}{U}: Exile this creature" ability (CR 702.95b,
+# 613.1f). Bot1 has the mana to spare on turn 5 (two Islands, Mox Sapphire and Mox Pearl untapped), so the ability is refused only for
+# want of the grant, not of mana (CR 602.2, 113.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Deadeye Navigator
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deadeye Navigator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadeye Navigator.PairedWith = (absent)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Deadeye Navigator.Activate
+
+[Expect]
+Bot1.Battlefield.Deadeye Navigator.PairedWith = (absent)
