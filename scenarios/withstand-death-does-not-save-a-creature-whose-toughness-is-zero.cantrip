@@ -1,0 +1,45 @@
+# Withstand Death gives Bot2's Hill Giant (3/3) indestructible, which does not save a creature whose toughness is 0 or less (CR 704.5f).
+# After Bot1's Candy Grapple gives it -3/-3, its toughness is 0 and it is put into the graveyard even though it is indestructible.
+# Bot1 pays {G} with Mox Emerald for Withstand Death, and {1}{B} with Forest and Mox Jet for Candy Grapple, not bargained.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Withstand Death
+Candy Grapple
+Forest x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Withstand Death.Cast(Bot1.Battlefield.Forest#1)
+Bot1.Hand.Withstand Death.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Keywords = Indestructible
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Candy Grapple.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Graveyard = Candy Grapple; Withstand Death
