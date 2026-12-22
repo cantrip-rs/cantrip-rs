@@ -25,6 +25,12 @@ fn starts_with_cast_keyword(text: &str) -> bool {
     })
 }
 
+/// Recover with its cost, "recover {2}{W}" or "recover-pay half your life" (the text lowercased, its em dash made "-"), rather
+/// than a card name or sentence that begins "Recover".
+fn starts_with_recover(text: &str) -> bool {
+    text.starts_with("recover {") || text.starts_with("recover-")
+}
+
 /// The zones the words of a triggered ability say it functions in (CR 113.6), for a card named `name`: the union over its
 /// trigger conditions (CR 113.6k: "when you cast this spell and whenever this creature attacks" has two, functioning in
 /// different zones), each of which functions
@@ -50,6 +56,11 @@ fn said_zones(text: &str, name: &str) -> ZoneKinds {
     // keyword's own rule (CR 702.62a), not by their words.
     if text.starts_with("suspend: ") {
         return ZoneKinds::of(&[ZoneKind::Exile]);
+    }
+    // Recover, a triggered ability that "functions only while the card with recover is in a player's graveyard" by the
+    // keyword's own rule (CR 702.59a); its text is the keyword and its cost.
+    if starts_with_recover(&text) {
+        return IN_A_GRAVEYARD;
     }
     let condition = text.split(", ").next().unwrap_or_default();
     let condition = condition.split(" - ").last().unwrap_or_default();
@@ -181,6 +192,9 @@ fn the_reader_reads_the_printed_forms() {
         // Suspend's two triggered abilities function in exile by CR 702.62a, not by their words.
         ("Suspend: at the beginning of your upkeep, if this card is suspended, remove a time counter from it.", "Lotus Bloom", ZoneKinds::of(&[ZoneKind::Exile])),
         ("Suspend: when the last time counter is removed from this card, if it's exiled, you may cast it without paying its mana cost.", "Lotus Bloom", ZoneKinds::of(&[ZoneKind::Exile])),
+        // Recover functions in a graveyard by CR 702.59a, its cost in mana or not.
+        ("Recover {2}{U}", "Controvert", IN_A_GRAVEYARD),
+        ("Recover\u{2014}Pay half your life, rounded up.", "Garza's Assassin", IN_A_GRAVEYARD),
         // Without the keyword's name, the same words are read as any ability's: "if it's exiled" names no zone of its own.
         ("When the last time counter is removed from this card, if it's exiled, you may cast it without paying its mana cost.", "Test", ON_THE_BATTLEFIELD),
         // The quoted ability is the exiled card's, not the trigger's: only it is at home in exile.
@@ -355,6 +369,10 @@ fn functioning_zones_are_what_the_words_say() {
         let mut oracle = oracle_abilities(card.text).iter().fold(ZoneKinds::NONE, |z, a| z.union(off_the_battlefield(said_zones(a, card.name))));
         if cast_keyword(card.text) {
             oracle = oracle.union(ON_THE_STACK);
+        }
+        // Recover's trigger is in reminder text only, which is no ability: the keyword says it (CR 702.59a).
+        if card.text.to_ascii_lowercase().replace('\u{2014}', "-").lines().any(starts_with_recover) {
+            oracle = oracle.union(IN_A_GRAVEYARD);
         }
         stack += usize::from(oracle.contains(ZoneKind::Stack));
         graveyard += usize::from(oracle.contains(ZoneKind::Graveyard));
