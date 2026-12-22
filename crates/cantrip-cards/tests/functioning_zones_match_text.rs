@@ -25,6 +25,11 @@ fn starts_with_cast_keyword(text: &str) -> bool {
     })
 }
 
+/// Recover with its cost, "recover {2}{b}" or "recover-pay half your life" (CR 702.59a), not a name or a sentence that begins so.
+fn starts_with_recover(text: &str) -> bool {
+    ["recover {", "recover-", "recover\u{2014}"].iter().any(|keyword| text.starts_with(keyword))
+}
+
 /// The zones the words of a triggered ability say it functions in (CR 113.6), for a card named `name`: the union over its
 /// trigger conditions (CR 113.6k: "when you cast this spell and whenever this creature attacks" has two, functioning in
 /// different zones), each of which functions
@@ -50,6 +55,10 @@ fn said_zones(text: &str, name: &str) -> ZoneKinds {
     // keyword's own rule (CR 702.62a), not by their words.
     if text.starts_with("suspend: ") {
         return ZoneKinds::of(&[ZoneKind::Exile]);
+    }
+    // Recover "functions only while the card with recover is in a player's graveyard" (CR 702.59a); its words are reminder text.
+    if starts_with_recover(&text) {
+        return IN_A_GRAVEYARD;
     }
     let condition = text.split(", ").next().unwrap_or_default();
     let condition = condition.split(" - ").last().unwrap_or_default();
@@ -176,6 +185,9 @@ fn the_reader_reads_the_printed_forms() {
         ("Eminence \u{2014} Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.", "Edgar Markov", ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])),
         ("Eminence \u{2014} At the beginning of your upkeep, Sahir deals 1 damage to you. This ability triggers only if Sahir is in the command zone or on the battlefield.", "Sahir, Visitor in Darkness", ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])),
         ("At the beginning of your upkeep, if Oloro is in the command zone, you gain 2 life.", "Oloro, Ageless Ascetic", ZoneKinds::of(&[ZoneKind::Command])),
+        // Recover functions in a graveyard by CR 702.59a, not by its words.
+        ("Recover {2}{B} (When a creature is put into your graveyard from the battlefield, you may pay {2}{B}. If you do, return this card from your graveyard to your hand. Otherwise, exile this card.)", "Grim Harvest", IN_A_GRAVEYARD),
+        ("Recover\u{2014}Pay half your life, rounded up.", "Garza's Assassin", IN_A_GRAVEYARD),
         // Another object's whereabouts are no zone of this one's.
         ("Whenever you cast a spell, if your commander is in the command zone, draw a card.", "Test", ON_THE_BATTLEFIELD),
         // Suspend's two triggered abilities function in exile by CR 702.62a, not by their words.
@@ -355,6 +367,9 @@ fn functioning_zones_are_what_the_words_say() {
         let mut oracle = oracle_abilities(card.text).iter().fold(ZoneKinds::NONE, |z, a| z.union(off_the_battlefield(said_zones(a, card.name))));
         if cast_keyword(card.text) {
             oracle = oracle.union(ON_THE_STACK);
+        }
+        if card.text.to_ascii_lowercase().lines().any(starts_with_recover) {
+            oracle = oracle.union(IN_A_GRAVEYARD);
         }
         stack += usize::from(oracle.contains(ZoneKind::Stack));
         graveyard += usize::from(oracle.contains(ZoneKind::Graveyard));
