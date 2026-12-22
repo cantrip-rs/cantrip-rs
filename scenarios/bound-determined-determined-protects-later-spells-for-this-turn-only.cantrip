@@ -1,0 +1,60 @@
+# Determined is {G}{U}: "Other spells you control can't be countered this turn. Draw a card." It draws Bot1's Forest.
+# Memnite, cast after it, can be targeted by Bot2's Counterspell but isn't countered. The effect ends with the turn: on
+# turn 5 Bot1's Ornithopter is countered.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Bound // Determined
+Memnite
+Ornithopter
+Plains x3
+Forest
+Island
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Counterspell
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bound // Determined.Cast(Ability: Determined)
+? Bot1.Mana =
+? Stack.Determined.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Memnite; Ornithopter; Plains; Plains; Plains
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Counterspell
+? Bot1.Battlefield = Memnite; Mox Emerald; Mox Sapphire
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Sapphire
+Bot1.Graveyard = Ornithopter; Bound // Determined

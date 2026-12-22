@@ -1,0 +1,36 @@
+# Bot1 controls no creature, so nothing is sacrificed, X is 0 and Black Lotus stays in the graveyard; Bot2's Eager Cadet
+# is not Bot1's to sacrifice. Bound // Determined is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Island
+Bound // Determined
+Island x15
+
+[Bot2 Deck]
+Plains
+Eager Cadet
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Eager Cadet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bound // Determined.Cast(Ability: Bound)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Exile = Bound // Determined
+Bot2.Battlefield = Eager Cadet; Plains

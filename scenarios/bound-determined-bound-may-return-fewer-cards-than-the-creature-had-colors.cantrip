@@ -1,0 +1,48 @@
+# "Up to X": Bot1 sacrifices the green and white Watchwolf and could take two cards back, but takes only Black Lotus.
+# It has a Memnite too: only one creature is sacrificed, so naming both is refused and Memnite stays.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Sol Ring
+Watchwolf
+Bound // Determined
+Black Lotus
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bound // Determined.Cast(Ability: Bound)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Watchwolf; Memnite)
+Bot1.Choose(Watchwolf)
+Bot1.Choose(Black Lotus)
+
+[Expect]
+Bot1.Hand = Black Lotus
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Jet; Mox Pearl; Sol Ring
+Bot1.Graveyard = Watchwolf
+Exile = Bound // Determined

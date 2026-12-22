@@ -1,0 +1,35 @@
+# "Other spells": Determined is no more than a spell while it is on the stack, and Bot2's Counterspell counters it: Bot1
+# draws nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Bound // Determined
+Plains x17
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bound // Determined.Cast(Ability: Determined)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Determined)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Graveyard = Bound // Determined
