@@ -1,0 +1,61 @@
+# Ox of Agonas escapes for {R}{R} and exiles eight *other* cards (CR 702.138a), then "escapes with a +1/+1 counter on it"
+# (CR 702.138c). Turn 1: Black Lotus (RRR) and Mox Ruby (R) make four red, spent on two Faithless Lootings and two Lightning
+# Bolts. Looting one discards the Ox and an Island; Looting two discards two Islands; the graveyard then holds Ox and
+# exactly eight others. Turn 3: Mox Ruby and the Mountain pay {R}{R}, the escape exiles all eight, and the Ox returns as a
+# 5/3 with one counter. Its ETB discards the Island drawn on turn 3 (it is the one card left in the graveyard) and draws
+# three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Faithless Looting
+Faithless Looting
+Lightning Bolt
+Lightning Bolt
+Ox of Agonas
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Ox of Agonas; Island)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 9
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Ox of Agonas.Cast(Ability: Escape)
+Bot1.Choose(Black Lotus; Faithless Looting#1; Faithless Looting#2; Lightning Bolt#1; Lightning Bolt#2; Island#1; Island#2; Island#3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ox of Agonas.Power = 5
+? Bot1.Battlefield.Ox of Agonas.Toughness = 3
+? Bot1.Battlefield.Ox of Agonas.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Ox of Agonas.Power = 5
+Bot1.Battlefield.Ox of Agonas.Toughness = 3
+Bot1.Battlefield.Ox of Agonas.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 3
+Exile.Count = 8
+Bot2.Life = 14
