@@ -1,0 +1,48 @@
+# Sightless Ghoul (2/2, "This creature can't block.", undying): Bot1 casts it on turn 1 with Black Lotus (black) and a Swamp
+# for {3}{B}. On turn 4 Bot2's Alpine Grizzly (4/2) attacks and the Ghoul may not block it (refusal), so 4 damage goes through.
+# The Ghoul is untapped and able to block otherwise: the refusal is about "can't block", not about anything else.
+
+[Bot1 Deck]
+Black Lotus
+Sightless Ghoul
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Alpine Grizzly
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sightless Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Alpine Grizzly)
+! Bot1.Block(Sightless Ghoul > Alpine Grizzly)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Sightless Ghoul.Power = 2
