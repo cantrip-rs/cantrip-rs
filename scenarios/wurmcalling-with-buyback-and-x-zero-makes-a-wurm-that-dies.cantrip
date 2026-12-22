@@ -1,0 +1,27 @@
+# Wurmcalling with buyback and X 0 ({G} and {2}{G}): the buyback is not X (CR 107.3a), so the Wurm is 0/0 and dies at once (CR
+# 704.5f), and the card returns to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Wurmcalling
+Forest x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wurmcalling.Cast(Kicked: 1; X: 0)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Mox Emerald
+Bot1.Hand = Forest; Forest; Forest; Wurmcalling

@@ -1,0 +1,27 @@
+# Wurmcalling without its buyback: X 2 ({2}{G}) makes a 2/2 Wurm, and the card goes to the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Wurmcalling
+Forest x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Wurmcalling.Cast(Kicked: 0; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Mox Emerald; Wurm Token
+Bot1.Battlefield.Wurm Token.Power = 2
+Bot1.Battlefield.Wurm Token.Toughness = 2
+Bot1.Graveyard = Wurmcalling; Black Lotus
