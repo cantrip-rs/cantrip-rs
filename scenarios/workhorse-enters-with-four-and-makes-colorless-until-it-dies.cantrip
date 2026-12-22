@@ -1,0 +1,35 @@
+# Workhorse: "This creature enters with four +1/+1 counters on it. Remove a +1/+1 counter from this creature: Add {C}." Turn 1 Bot1 casts it off two Black
+# Lotuses (six mana). It enters with four counters, and each activation removes one and adds {C} with no limit; the fourth leaves it 0/0, so it dies
+# (CR 704.5f) and the pool holds four {C}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Workhorse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Workhorse.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Workhorse.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Workhorse.Power = 4
+Bot1.Battlefield.Workhorse.Activate
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Workhorse.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Workhorse.Activate
+Bot1.Battlefield.Workhorse.Activate
+? Bot1.Mana = {C}{C}{C}
+? Bot1.Battlefield.Workhorse.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Workhorse.Activate
+? Bot1.Mana = {C}{C}{C}{C}
+
+[Expect]
+Bot1.Battlefield.Count = 0
