@@ -1,0 +1,48 @@
+# Levitation: "Creatures you control have flying." Turn 1: Bot1 casts Savannah Lions with Plains and Black Lotus. Turn 2: Bot2 casts its own Lions.
+# Turn 3: Bot1 pays {2}{U}{U} with Black Lotus (UUU) and Island for the Levitation. Bot1's Lions has flying (CR 702.9); Bot2's Lions does not (CR 109.5).
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Levitation
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x5
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Levitation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Levitation.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Keywords = Flying
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Battlefield.Savannah Lions.Power = 2

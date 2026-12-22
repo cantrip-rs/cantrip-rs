@@ -1,0 +1,61 @@
+# Levitation: "Creatures you control have flying." Turn 1: Bot1 casts Savannah Lions and Black Lotus. Turn 3: Bot1 pays {2}{U}{U} with Black Lotus (UUU) and Island
+# for the Levitation, and the Lions flies over for 2 (Bot2, with no creature, is at 18). Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and destroys the
+# Levitation with Disenchant: the Lions loses flying and the Levitation is in Bot1's graveyard, next to the Lotus that was sacrificed.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Levitation
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Levitation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Levitation)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Levitation = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Life = 18
