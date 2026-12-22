@@ -1,0 +1,6 @@
+{
+  "name": "Gravitic Punch",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Target creature you control deals damage equal to its power to target player.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+}
