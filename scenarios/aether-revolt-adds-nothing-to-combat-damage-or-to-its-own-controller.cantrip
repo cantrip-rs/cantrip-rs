@@ -1,0 +1,56 @@
+# Aether Revolt adds 2 only to noncombat damage, and only to an opponent and their permanents. Bot1 sacrifices Black Lotus on turn
+# 3, so revolt holds. Bot1's Lightning Bolt to itself deals 3 (20 to 17), and Bot1's Memnite deals 1 combat damage to Bot2 (20 to
+# 19). Bot2's own Lightning Bolt to Bot1 comes from a source Bot1 does not control and deals 3 (17 to 14) (CR 614.1a, 120.2a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Aether Revolt
+Black Lotus
+Memnite
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Aether Revolt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 14
+Bot2.Life = 19
