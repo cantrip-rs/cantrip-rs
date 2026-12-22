@@ -1,0 +1,8 @@
+{
+  "name": "Chomping Kavu",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Kavu",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nThis creature can't be blocked by creatures with power 2 or less."
+}
