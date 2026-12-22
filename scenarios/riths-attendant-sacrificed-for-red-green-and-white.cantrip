@@ -1,0 +1,36 @@
+# Rith's Attendant: "{1}, Sacrifice this creature: Add {R}{G}{W}." Bot1 plays an Island and casts the five-mana Attendant off five Moxen, then pays {1} with the Island and sacrifices
+# it: the pool holds exactly {R}{G}{W}, and the Attendant is in the graveyard with the Island still on the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Rith's Attendant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rith's Attendant.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Rith's Attendant.Activate
+? Bot1.Mana = {W}{R}{G}
+
+[Expect]
+Bot1.Graveyard = Rith's Attendant
+Bot1.Battlefield = Island; Mox Jet; Mox Ruby; Mox Sapphire; Mox Pearl; Mox Emerald
