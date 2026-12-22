@@ -1,0 +1,37 @@
+# Pegasus Stampede costs {1}{W}; buyback's cost is to sacrifice a land, and Bot1 has no land on the battlefield (Plains is still in
+# hand). The buyback option is not offered (CR 118.8), so the only cast is without buyback and the card goes to the graveyard.
+
+[Bot1 Deck]
+Pegasus Stampede
+Mox Pearl
+Mox Jet
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pegasus Stampede.Cast
+! Bot1.Modes(Buyback—Sacrifice a land)
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Pegasus Stampede
+Bot1.Battlefield.Pegasus Token.Power = 1

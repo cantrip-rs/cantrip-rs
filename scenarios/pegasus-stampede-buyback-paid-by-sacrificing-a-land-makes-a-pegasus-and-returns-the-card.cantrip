@@ -1,0 +1,43 @@
+# Pegasus Stampede costs {1}{W}; buyback is a non-mana cost, "Sacrifice a land". Mox Pearl (W) and Mox Jet pay the mana and Plains is
+# sacrificed as the buyback cost (CR 118.8, CR 702.27a). Creates a 1/1 white Pegasus creature token with flying (CR 111.1), and the
+# card returns to Bot1's hand as it resolves because the buyback cost was paid (so it is not in the graveyard). The sacrificed Plains is gone.
+
+[Bot1 Deck]
+Pegasus Stampede
+Plains
+Mox Pearl
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pegasus Stampede.Cast
+Bot1.Modes(Buyback—Sacrifice a land)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Pegasus Stampede
+Bot1.Battlefield.Plains = (absent)
+Bot1.Battlefield.Pegasus Token.Power = 1
+Bot1.Battlefield.Pegasus Token.Toughness = 1
+Bot1.Battlefield.Pegasus Token.Colors = White
+Bot1.Battlefield.Pegasus Token.Keywords = Flying
