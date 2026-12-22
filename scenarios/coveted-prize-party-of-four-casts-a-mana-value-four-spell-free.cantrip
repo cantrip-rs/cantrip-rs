@@ -1,0 +1,76 @@
+# Coveted Prize ({4}{B} sorcery) with a full party of four: Cabal Evangel (Cleric), Triton Shorethief (Rogue), Boggart Prankster (Warrior)
+# and Balduvian Conjurer (Wizard) make it cost {B}, paid by Mox Jet on turn 5. Bot1 searches for Archmage Emeritus (mana value 4) and may
+# cast it free from hand because the party is full; mana value 4 is within "4 or less".
+# Library after the draws: Archmage Emeritus and ten Swamp.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Swamp
+Triton Shorethief
+Cabal Evangel
+Boggart Prankster
+Balduvian Conjurer
+Island
+Coveted Prize
+Archmage Emeritus
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Boggart Prankster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Balduvian Conjurer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coveted Prize.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Archmage Emeritus)
+Bot1.Choose(Archmage Emeritus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Coveted Prize
+Bot1.Battlefield.Archmage Emeritus.Power = 2
+Bot1.Battlefield.Archmage Emeritus.Toughness = 2

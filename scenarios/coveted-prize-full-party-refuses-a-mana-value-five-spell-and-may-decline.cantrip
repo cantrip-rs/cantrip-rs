@@ -1,0 +1,41 @@
+# Coveted Prize with four Universal Automatons, changelings that fill the four roles between them (CR 700.8b): a full party, and a cost
+# of {B}. Bot1 finds Serra Angel. The Angel's mana value is 5, over "mana value 4 or less", so she is refused; Savannah Lions could be
+# cast free, but "you may": Bot1 declines, and both stay in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Coveted Prize
+Savannah Lions
+Island x11
+Serra Angel
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coveted Prize.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serra Angel)
+! Bot1.Choose(Serra Angel)
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand = Savannah Lions; Serra Angel
+Bot1.Graveyard = Coveted Prize; Black Lotus
