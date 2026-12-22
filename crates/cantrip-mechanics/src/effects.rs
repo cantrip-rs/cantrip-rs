@@ -3839,6 +3839,29 @@ pub fn this_gets_and_cant_be_blocked_this_turn<const P: i32, const T: i32>(g: &m
     })
 }
 
+/// "You and permanents you control gain hexproof until end of turn" (CR 702.11b, 702.11c, 611.2c): the player's hexproof, and
+/// hexproof for each permanent its controller controls as it resolves, one instruction. Dawn's Truce,
+/// Lazotep Plating and Surge of Salvation print it.
+pub fn you_and_permanents_gain_hexproof_until_end_of_turn(g: &mut dyn Game, item: &StackItem) {
+    let permanents = g.permanents_of(item.controller);
+    instruction(g, |g| {
+        g.add_effect(item.object, item.object, EffectKind::PlayerHexproof, Duration::EndOfTurn);
+        for permanent in permanents {
+            gain_until_end_of_turn(g, item.object, permanent, Keyword::Hexproof);
+        }
+    });
+}
+
+/// "the number of instant and sorcery cards in [a player's] graveyard" (CR 608.2h): counted as the ability resolves, so a
+/// spell still on the stack is not among them. Invade the City and The Mouth of Sauron count it.
+pub fn instant_and_sorcery_cards_in_graveyard(g: &dyn Game, player: PlayerId) -> i32 {
+    g.state()
+        .zone(Zone::graveyard(player))
+        .iter()
+        .filter(|&&card| crate::library::instant_or_sorcery_card(g, card))
+        .count() as i32
+}
+
 /// "`target` gains hexproof until end of turn" (CR 702.11b, 611.2a): a layer 6 keyword for the rest of the turn, from the
 /// effect's source. Liliana the Faultless, Octopus Form, Shore Up and Snakeskin Veil print it.
 pub fn gain_hexproof_until_end_of_turn(g: &mut dyn Game, source: ObjectId, target: ObjectId) {

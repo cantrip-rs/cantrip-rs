@@ -2413,6 +2413,15 @@ pub fn you_draw_your_second_card(q: &dyn Query, me: &Asker, event: &Event) -> Op
     }
 }
 
+/// "Whenever you draw your third card each turn" (CR 121.2, 603.2c): as `you_draw_your_second_card`, with two cards drawn by the
+/// controller earlier this turn. Mindless Conscription and Tamiyo, Inquisitive Student print it.
+pub fn you_draw_your_third_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Drew { player, .. } if *player == me.controller && crate::history::drawn_this_turn(q, *player) == 2 => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever an opponent draws their second card each turn" (CR 121.1, 603.2): the draw of a card by an opponent of the
 /// source's controller when exactly one card was drawn by them earlier this turn (the history holds the draws before the one
 /// being matched), in any step: once for each opponent, since each has a second card of their own. Faerie Mastermind and
@@ -3879,6 +3888,7 @@ pub const YOU_LOSE_CONTROL_OF_THIS: Trigger =
     when_asked(EventMask(EventMask::CONTROL_CHANGED.0 | EventMask::ZONE_CHANGE.0), you_lose_control_of_this);
 pub const AN_OPPONENT_DRAWS_THEIR_SECOND_CARD: Trigger = when_asked(EventMask::DREW, an_opponent_draws_their_second_card);
 pub const YOU_DRAW_YOUR_SECOND_CARD: Trigger = when_asked(EventMask::DREW, you_draw_your_second_card);
+pub const YOU_DRAW_YOUR_THIRD_CARD: Trigger = when_asked(EventMask::DREW, you_draw_your_third_card);
 pub const CHOSEN_PLAYERS_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, chosen_players_upkeep);
 pub const YOUR_UPKEEP: Trigger = when_asked(EventMask::STEP_BEGAN, your_upkeep);
 pub const THIS_ENTERS_OR_YOUR_UPKEEP: Trigger = when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::STEP_BEGAN.0), this_enters_or_your_upkeep);
