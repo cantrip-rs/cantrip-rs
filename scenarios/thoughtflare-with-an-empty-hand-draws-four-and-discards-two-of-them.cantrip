@@ -1,0 +1,38 @@
+# Thoughtflare cast with an empty hand: the four drawn cards are the whole hand, so Bot1 discards two of those four, Mountain and
+# Forest, keeping Island and Plains. Every other card was cast before it; the pool from Lotus, Sapphire and Ruby pays {3}{U}{R}.
+
+[Bot1 Deck]
+Thoughtflare
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Mountain
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.Thoughtflare.Cast
+Bot1.Choose(Forest; Mountain)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Plains
+Bot1.Graveyard.Count = 4

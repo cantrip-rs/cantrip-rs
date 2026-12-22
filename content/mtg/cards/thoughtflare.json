@@ -1,0 +1,6 @@
+{
+  "name": "Thoughtflare",
+  "manaCost": "{3}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Draw four cards, then discard two cards."
+}
