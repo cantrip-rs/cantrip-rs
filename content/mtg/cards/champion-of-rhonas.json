@@ -1,0 +1,8 @@
+{
+  "name": "Champion of Rhonas",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Jackal Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "You may exert this creature as it attacks. When you do, you may put a creature card from your hand onto the battlefield. (An exerted creature won't untap during your next untap step.)"
+}
