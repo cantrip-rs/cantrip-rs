@@ -1,0 +1,57 @@
+# Petty Larceny's freerunning {1}{B} (CR 702.173a) is refused on turn 4 before Hired Poisoner (an Assassin) has dealt combat
+# damage to a player, though Mox Jet and Mox Pearl could pay it. The normal {3}{B} is refused with only those two sources.
+# After the Poisoner hits Bot2, Mox Jet (B) and Mox Pearl (W) pay exactly {1}{B} (pool empty), and the top two cards of
+# Bot2's library, Island and Island, are exiled face down, so Bot2's library drops by two. The Treasure is made.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Hired Poisoner
+Petty Larceny
+Swamp
+Swamp
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Petty Larceny.Cast(Bot2; Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Petty Larceny.Cast(Bot2; Ability: Freerunning)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Library.Count = 10
+Exile.Count = 2
+Bot1.Graveyard = Petty Larceny
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Hired Poisoner.Tapped = true
