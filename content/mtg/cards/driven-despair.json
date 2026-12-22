@@ -1,0 +1,19 @@
+{
+  "name": "Driven // Despair",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Driven",
+      "manaCost": "{1}{G}",
+      "type": "Sorcery",
+      "oracleText": "Until end of turn, creatures you control gain trample and \"Whenever this creature deals combat damage to a player, draw a card.\""
+    },
+    {
+      "name": "Despair",
+      "manaCost": "{1}{B}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nUntil end of turn, creatures you control gain menace and \"Whenever this creature deals combat damage to a player, that player discards a card.\"",
+      "aftermath": true
+    }
+  ]
+}

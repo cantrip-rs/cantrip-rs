@@ -1,0 +1,60 @@
+# Despair (aftermath, CR 702.127): Driven resolves on T3 and goes to Bot1's graveyard. On T5 Despair is cast from the graveyard for {1}{B}
+# (Mox Jet and Forest). It gives Bot1's Grizzly Bears menace until end of turn, so Bot2's lone Llanowar Elves cannot block it (the
+# refusal line), and Bot2 declines. The unblocked 2 damage makes Bot2 discard a card (a Forest), and then Despair is exiled.
+# Bot2's hand is 6 after its T2 land and Elves, plus T4 draw: 7 at T5 start, then 6 after the discard.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Driven // Despair
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Driven // Despair.Cast(Ability: Driven)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Graveyard.Driven // Despair.Cast(Ability: Despair)
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Forest
+Exile = Driven // Despair
