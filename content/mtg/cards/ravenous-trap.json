@@ -1,0 +1,6 @@
+{
+  "name": "Ravenous Trap",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent had three or more cards put into their graveyard from anywhere this turn, you may pay {0} rather than pay this spell's mana cost.\nExile target player's graveyard."
+}

@@ -1,0 +1,48 @@
+# Ravenous Trap: "three or more cards put into their graveyard from anywhere". Bot1 first puts three cards into its own
+# graveyard (Thought Scour and the two it mills): it is no opponent, so {0} is refused. Then Bot1's Ruin Crab mills three of
+# Bot2's, which count though they come from the library. The Trap is cast for {0} at Bot1 itself ("target player's
+# graveyard"): Bot1's three cards are exiled and Bot2's stay.
+
+[Bot1 Deck]
+Island
+Ruin Crab
+Mox Sapphire
+Thought Scour
+Ravenous Trap
+Island
+Island
+Forest
+Plains
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ruin Crab.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+! Bot1.Hand.Ravenous Trap.Cast(Bot2; Ability: Pay {0})
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+Bot1.Hand.Ravenous Trap.Cast(Bot1; Ability: Pay {0})
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ravenous Trap
+Exile.Count = 3
+Bot2.Graveyard.Count = 3
