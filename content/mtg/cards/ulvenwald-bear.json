@@ -1,0 +1,8 @@
+{
+  "name": "Ulvenwald Bear",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Bear",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Morbid — When this creature enters, if a creature died this turn, put two +1/+1 counters on target creature."
+}
