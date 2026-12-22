@@ -1,0 +1,54 @@
+# "At the beginning of your end step, if you're the monarch, each opponent loses 1 life and you gain 1 life" (CR 603.4, 726.1):
+# Bot1 casts Garrulous Sycophant on turn 1 with no monarch, so its first end step drains nothing. On turn 3 Bot1 casts Court of Grace
+# and becomes the monarch, so its end step drains once: Bot1 goes to 21, Bot2 to 19.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Garrulous Sycophant
+Court of Grace
+Island x13
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Garrulous Sycophant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Court of Grace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+Bot1.Pass
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = Bot1
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Garrulous Sycophant.Power = 1
+Bot1.Battlefield.Garrulous Sycophant.Toughness = 4
