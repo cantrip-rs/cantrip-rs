@@ -1,0 +1,38 @@
+# Fickle Efreet: attacking, it deals its 5; the coin is flipped at end of combat, not before. The flip is lost and Bot2 gains control of it for good (CR 611.2a): on turn 4 it attacks Bot1, and Bot2 wins that flip and keeps it.
+
+[Bot1 Deck]
+Fickle Efreet
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fickle Efreet.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fickle Efreet > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Fickle Efreet; Mountain
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Bot2.Battlefield = Fickle Efreet
+[T4 Bot2.DeclareAttackers]
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Fickle Efreet > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Battlefield = Fickle Efreet

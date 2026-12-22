@@ -1,0 +1,41 @@
+# Fickle Efreet: it blocks and the flip at end of combat is won, so it stays; it blocks again and the flip is lost, so it is Bot2's.
+
+[Bot1 Deck]
+Fickle Efreet
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fickle Efreet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Blockers]
+Bot1.Block(Fickle Efreet > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Battlefield = Fickle Efreet; Mountain
+? Bot2.Graveyard = Memnite
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Blockers]
+Bot1.Block(Fickle Efreet > Memnite)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain
+Bot2.Battlefield = Fickle Efreet

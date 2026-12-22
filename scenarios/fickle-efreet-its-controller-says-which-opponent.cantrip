@@ -1,0 +1,33 @@
+# Fickle Efreet with two opponents: Bot1, who lost the flip, chooses the one to gain control of it (CR 608.2d), here Bot3, who was not attacked.
+
+[Bot1 Deck]
+Fickle Efreet
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fickle Efreet.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Fickle Efreet > Bot2)
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield = Mountain
+Bot3.Battlefield = Fickle Efreet
