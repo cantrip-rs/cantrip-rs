@@ -1,0 +1,49 @@
+# Earwig Squad's prowl {2}{B} is open once a Goblin, Raging Goblin, has dealt combat damage to a player: refused with three
+# blue mana, and {U} is left once the black is there. As it enters Bot1 must find three cards in Bot2's library (CR
+# 701.23d), two being refused; they are exiled face up and Bot2 shuffles.
+
+[Bot1 Deck]
+Raging Goblin
+Earwig Squad
+Gleemox x5
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Time Walk
+Lightning Bolt
+Memnite
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Earwig Squad.Cast(Ability: Prowl)
+Bot1.Attack(Raging Goblin > Bot2)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Earwig Squad.Cast(Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Earwig Squad.Cast(Ability: Prowl)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Time Walk; Lightning Bolt)
+Bot1.Search(Time Walk; Lightning Bolt; Memnite)
+[T1 Bot1.End]
+
+[Expect]
+Exile = Lightning Bolt; Memnite; Time Walk
+Bot2.Shuffles = 1
+Bot2.Library.Count = 12
