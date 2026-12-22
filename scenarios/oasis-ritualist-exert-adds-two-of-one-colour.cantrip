@@ -1,0 +1,42 @@
+# Oasis Ritualist's exert ability on turn 9 adds two mana of one colour: the pool holds exactly {R}{R} (checked straight after), and the
+# Ritualist stays tapped and exerted through turn 9's untap, so it is still tapped on turn 11.
+
+[Bot1 Deck]
+Forest
+Oasis Ritualist
+Forest x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Oasis Ritualist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Battlefield.Oasis Ritualist.Activate(Ability: Exert; Color: Red)
+? Bot1.Mana = {R}{R}
+? Bot1.Exertions.Count = 1
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Oasis Ritualist.Tapped = true
+
+[Expect]
+Turn = 11

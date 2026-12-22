@@ -1,0 +1,42 @@
+# Oasis Ritualist's {T} ability adds one mana of any colour: on turn 9 it makes {R} (the pool holds exactly one red, checked straight after).
+# It untaps on turn 11.
+
+[Bot1 Deck]
+Forest
+Oasis Ritualist
+Forest x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Oasis Ritualist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Battlefield.Oasis Ritualist.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Oasis Ritualist.Activate(Ability: any color)
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Oasis Ritualist.Tapped = false
+
+[Expect]
+Turn = 11
