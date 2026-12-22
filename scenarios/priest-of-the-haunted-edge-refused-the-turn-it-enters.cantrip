@@ -1,0 +1,37 @@
+# Priest of the Haunted Edge's ability has {T} and a sacrifice in its cost, so a creature that came under its controller's control this turn
+# cannot pay it (CR 302.6). On turn 3, straight after the Priest is cast, the activation against Bot2's Ornithopter is refused; the
+# Ornithopter stays a 0/2 and the Priest stays on the battlefield.
+
+[Bot1 Deck]
+Snow-Covered Island
+Snow-Covered Swamp
+Priest of the Haunted Edge
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Priest of the Haunted Edge.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Priest of the Haunted Edge.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Priest of the Haunted Edge.Tapped = false
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Priest of the Haunted Edge.Tapped = false

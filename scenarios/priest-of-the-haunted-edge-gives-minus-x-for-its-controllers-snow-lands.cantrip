@@ -1,0 +1,53 @@
+# Priest of the Haunted Edge's "{T}, Sacrifice this creature: Target creature gets -X/-X until end of turn, where X is the number
+# of snow lands you control. Activate only as a sorcery." (CR 602.5d, 608.2h). It is refused in Bot2's turn 4. On turn 5 Bot1 has
+# two snow lands; its Mountain isn't snow, its Icehide Golem is snow but no land, and Bot2's Snow-Covered Island isn't Bot1's, so
+# Bot2's 0/3 Phyrexian Walker is -2/1. On turn 6 it is 0/3 again.
+
+[Bot1 Deck]
+Snow-Covered Island
+Snow-Covered Swamp
+Mountain
+Priest of the Haunted Edge
+Icehide Golem
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Snow-Covered Island
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Priest of the Haunted Edge.Cast
+
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Priest of the Haunted Edge.Activate(Bot2.Battlefield.Phyrexian Walker)
+
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Priest of the Haunted Edge.Activate(Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Graveyard = Priest of the Haunted Edge
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = -2
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
