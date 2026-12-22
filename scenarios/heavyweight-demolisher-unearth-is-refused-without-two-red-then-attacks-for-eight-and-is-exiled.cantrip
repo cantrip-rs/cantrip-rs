@@ -1,0 +1,49 @@
+# Heavyweight Demolisher's unearth {6}{R}{R} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. Two Black Lotuses
+# ({G}{G}{G} and {U}{U}{U}), Mox Ruby and Mox Pearl make eight mana but only one red, so the unearth is refused; with a Mountain it is
+# paid with exactly eight mana and Mox Pearl stays untapped. It has haste and attacks for 8, and it is exiled at the beginning of the
+# end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus x2
+Mox Ruby
+Mox Pearl
+Mountain
+Heavyweight Demolisher
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Heavyweight Demolisher)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Heavyweight Demolisher.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Heavyweight Demolisher.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Attack(Heavyweight Demolisher > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 12
+Exile = Heavyweight Demolisher
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby
