@@ -1,0 +1,50 @@
+# Bot1 is the monarch when the upkeep ability triggers, but Bot2 becomes the monarch in response with Throne of the High
+# City. Nothing happens, and Ornithopter can block Keeper of Keys.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Keeper of Keys
+Island x3
+Island x30
+
+[Bot2 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Ornithopter
+Island x3
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Keeper of Keys.Cast
+[T2 Bot2.Main1]
+? Monarch = Bot1
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Keeper of Keys > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Keeper of Keys)
+[T3 Bot1.Main2]
+? Bot2.Life = 20

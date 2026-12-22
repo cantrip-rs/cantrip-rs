@@ -1,0 +1,66 @@
+# Bot2 becomes the monarch on turn 2 (Court of Grace), so at Bot1's turn 3 upkeep "if you're the monarch" is false: the Keeper's
+# creatures are not made unblockable, and Bot2's Ornithopter blocks the Keeper (the block is legal, and the Ornithopter dies to 4 damage).
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Keeper of Keys
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Court of Grace
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Keeper of Keys.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Court of Grace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+[T3 Bot1.Upkeep]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Keeper of Keys > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Keeper of Keys)
+[T3 Bot1.Main2]
+
+[Expect]
+Monarch = Bot2
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)

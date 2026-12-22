@@ -1,0 +1,49 @@
+# "At the beginning of your upkeep, if you're the monarch, creatures you control can't be blocked this turn" (CR 603.4): Bot1 is the monarch
+# from the Keeper's ETB, so at turn 3's upkeep the Keeper can't be blocked. Bot2's Ornithopter could block it, so the refusal line checks
+# that it can't. The Keeper's 4 damage gets through: Bot2 20 -> 16.
+
+[Bot1 Deck]
+Keeper of Keys
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Keeper of Keys.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Keeper of Keys > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Keeper of Keys)
+[T3 Bot1.Main2]
+
+[Expect]
+Monarch = Bot1
+Bot2.Life = 16
+Bot2.Battlefield.Ornithopter.Power = 0
