@@ -1,0 +1,57 @@
+# Artificial Evolution changes Assassin to Elf in Jacob's text (CR 612.2), so he, now a Human Elf, still triggers his own
+# ability, and Hired Poisoner, an Assassin and no Elf, is no longer a target. Brotherhood Ambushers, no Elf either, is one
+# because it has freerunning (CR 702.173a). It is exiled; the copy is declined and ceases to exist, and the card stays in
+# exile.
+
+[Bot1 Deck]
+Black Lotus
+Jacob Frye
+Mox Sapphire
+Mox Ruby
+Faithless Looting
+Brotherhood Ambushers
+Hired Poisoner
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jacob Frye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Brotherhood Ambushers; Hired Poisoner)
+Bot1.Hand.Artificial Evolution.Cast(Jacob Frye)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Jacob Frye.Subtypes = Elf; Human
+[T3 Bot1.Main1]
+Bot1.Attack(Jacob Frye > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Graveyard.Hired Poisoner)
+Bot1.Target(Bot1.Graveyard.Brotherhood Ambushers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Brotherhood Ambushers
+Bot1.Graveyard.Hired Poisoner.Power = 1
+Bot1.Battlefield = Jacob Frye; Mox Ruby; Mox Sapphire
+Stack.Count = 0

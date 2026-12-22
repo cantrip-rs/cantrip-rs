@@ -1,0 +1,82 @@
+# "Whenever one or more Assassins you control deal combat damage to a player, exile up to one target Assassin card or card
+# with freerunning from your graveyard. If you do, copy it. You may cast the copy." Turn 3: Jacob and Hired Poisoner hit
+# Bot2 together: one trigger. Memnite in the graveyard is no target, nor is the Assassin in Bot2's. The Hired Poisoner card
+# is exiled and its copy cast for {B} (CR 707.12), becoming a token (CR 707.10f); the card stays in exile. Turn 5: choosing
+# no target exiles nothing.
+
+[Bot1 Deck]
+Black Lotus
+Jacob Frye
+Hired Poisoner
+Mox Jet
+Mountain
+Faithless Looting
+Hired Poisoner
+Memnite
+Hired Poisoner
+Island x12
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Hired Poisoner
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jacob Frye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hired Poisoner; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Hired Poisoner; Island)
+[T3 Bot1.Main1]
+Bot1.Attack(Jacob Frye > Bot2; Hired Poisoner > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot2.Graveyard.Hired Poisoner)
+Bot1.Target(Bot1.Graveyard.Hired Poisoner)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+? Exile = Hired Poisoner
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield = Hired Poisoner; Hired Poisoner; Jacob Frye; Mountain; Mox Jet
+[T5 Bot1.Main1]
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Jacob Frye > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Hired Poisoner
+Bot1.Graveyard = Faithless Looting; Memnite; Black Lotus
+Bot2.Graveyard.Hired Poisoner.Power = 1
+Bot2.Life = 13

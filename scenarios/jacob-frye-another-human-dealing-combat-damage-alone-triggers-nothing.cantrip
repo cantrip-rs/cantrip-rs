@@ -1,0 +1,50 @@
+# Jacob's trigger needs an Assassin: on turn 3 Elite Vanguard, a Human Soldier, deals combat damage to Bot2 while Jacob, a
+# Human Assassin, stays home. The Hired Poisoner card in Bot1's graveyard is not asked for as a target:
+# Bot1 can pass at once, with the stack empty, and the card stays there.
+
+[Bot1 Deck]
+Black Lotus
+Jacob Frye
+Mox Pearl
+Elite Vanguard
+Mox Ruby
+Faithless Looting
+Hired Poisoner
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jacob Frye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hired Poisoner; Memnite)
+[T3 Bot1.Main1]
+Bot1.Attack(Elite Vanguard > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 18
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile =
+Bot1.Graveyard.Hired Poisoner.Power = 1
