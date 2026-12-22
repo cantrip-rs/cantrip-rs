@@ -1,0 +1,8 @@
+{
+  "name": "Needletooth Raptor",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Enrage — Whenever this creature is dealt damage, it deals 5 damage to target creature an opponent controls."
+}

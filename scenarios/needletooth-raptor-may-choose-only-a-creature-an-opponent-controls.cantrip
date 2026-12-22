@@ -1,0 +1,42 @@
+# Needletooth Raptor (2/2) dies to Shock and still deals its damage (CR 113.7a). "Target creature an opponent controls" (CR 115.1): Bot1 may
+# not choose its own Ornithopter, and of Bot2's two creatures only the chosen one takes the 5 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Needletooth Raptor
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Needletooth Raptor.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Needletooth Raptor)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Needletooth Raptor; Black Lotus
+Bot1.Battlefield = Mox Ruby; Ornithopter
+Bot2.Battlefield = Mountain; Memnite
+Bot2.Graveyard = Ornithopter; Shock

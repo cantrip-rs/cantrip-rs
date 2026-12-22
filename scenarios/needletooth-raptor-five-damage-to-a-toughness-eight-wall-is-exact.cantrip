@@ -1,0 +1,50 @@
+# Needletooth Raptor (2/2) takes Shock on turn 2 and dies. Its enrage (CR 207.2c) still triggers, and its one target is Bot2's
+# Wall of Stone (0/8), the only creature an opponent controls. The Wall takes exactly 5 damage and survives: Damage = 5 (CR 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Needletooth Raptor
+Island x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Wall of Stone
+Shock
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Needletooth Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Needletooth Raptor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Needletooth Raptor; Black Lotus
+Bot2.Battlefield.Wall of Stone.Damage = 5
