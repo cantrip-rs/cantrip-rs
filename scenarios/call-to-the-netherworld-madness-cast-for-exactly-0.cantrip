@@ -1,0 +1,43 @@
+# Call to the Netherworld: "Madness {0}". On turn 3 Bot1 pays {R} for Faithless Looting from the Mountain and discards
+# Call to the Netherworld together with Banehound. Its madness cost is {0}, so Bot1 casts it from exile for no mana
+# while the Swamp stays untapped: it returns Banehound, the only black creature card in the graveyard, and Call to the
+# Netherworld goes to the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Faithless Looting
+Banehound
+Call to the Netherworld
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot1.Choose(Call to the Netherworld; Banehound)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Banehound.Power = 1
+Bot1.Battlefield = Mountain; Swamp
+Bot1.Graveyard = Call to the Netherworld; Faithless Looting
+Bot1.Hand.Count = 6
+Exile.Count = 0
