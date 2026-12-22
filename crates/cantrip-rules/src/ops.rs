@@ -4996,6 +4996,19 @@ pub fn discard_revealed(cx: &mut Cx, cards: &[ObjectId]) -> Vec<ObjectId> {
     discard_moving(cx, cards, &[], true)
 }
 
+/// `discard_together` for cards an instruction or a cost has discarded at random (CR 701.9b), which each card's event says;
+/// `revealed` when the instruction revealed them first, as `discard_revealed`.
+pub fn discard_at_random(cx: &mut Cx, cards: &[ObjectId], revealed: bool) -> Vec<ObjectId> {
+    let (new, mut events) = discard_events(cx, cards, &[], revealed);
+    for event in &mut events {
+        if let Event::Discarded { at_random, .. } = event {
+            *at_random = true;
+        }
+    }
+    cx.emit_batch(&events, None);
+    new
+}
+
 /// `player` cycles `card` (CR 702.29c): discards it to pay the cost of a cycling ability (`ActivatedDef::cycling`). The
 /// discard's batch announces both, each naming the card where it went (CR 400.7) - in its graveyard, or wherever a
 /// replacement put it - so "when you cycle this card" triggers from that zone (CR 702.29c), "whenever you cycle or discard
@@ -5054,7 +5067,7 @@ fn discarded_events(cx: &Cx, moves: &[Moving], seen: &[ObjectId]) -> Vec<Event> 
             continue;
         }
         let undefined = !seen.contains(&m.id) && matches!(cx.s().obj(card).zone.kind(), ZoneKind::Hand | ZoneKind::Library);
-        events.push(Event::Discarded { player: cx.s().obj(card).owner, card, undefined });
+        events.push(Event::Discarded { player: cx.s().obj(card).owner, card, undefined, at_random: false });
     }
     events
 }

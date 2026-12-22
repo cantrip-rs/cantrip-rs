@@ -398,7 +398,7 @@ pub fn discard_two_unless_discarding(
 pub fn discard_at_random(g: &mut dyn Game, player: PlayerId, count: usize) {
     let cards = cards_at_random_from_hand(g, player, count);
     if !cards.is_empty() {
-        g.discard_together(&cards);
+        g.discard_at_random(&cards, false);
     }
 }
 

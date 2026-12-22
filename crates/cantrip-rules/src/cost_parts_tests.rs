@@ -3816,7 +3816,7 @@ fn game_with_empty_hand() -> Game {
 /// The card `card` became by the discard `YOU` made of it (CR 701.9a, 400.7), its characteristics defined (CR 701.9c).
 fn discarded_as(g: &Game, card: ObjectId) -> ObjectId {
     let new = g.state.obj(card).became.expect("the card left the hand");
-    assert!(g.log.iter().any(|r| matches!(r.event, Event::Discarded { player: YOU, card: c, undefined: false } if c == new)), "it was discarded");
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::Discarded { player: YOU, card: c, undefined: false, .. } if c == new)), "it was discarded");
     assert!(g.state.obj(new).zone.is(ZoneKind::Graveyard), "into the graveyard");
     new
 }

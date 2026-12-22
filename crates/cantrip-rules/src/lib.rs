@@ -3794,6 +3794,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::discard_revealed(self, cards)
     }
 
+    fn discard_at_random(&mut self, cards: &[ObjectId], revealed: bool) -> Vec<ObjectId> {
+        ops::discard_at_random(self, cards, revealed)
+    }
+
     fn create_tokens_together(&mut self, tokens: &[(CardId, PlayerId)]) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_tokens_batch(self, tokens, false, None, &[]).map_err(|_| Suspend)
     }

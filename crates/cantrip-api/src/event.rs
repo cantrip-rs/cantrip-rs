@@ -264,8 +264,9 @@ pub enum Event {
     /// into a hidden zone instead of its owner's graveyard without its being revealed (Library of Leng): every value of its
     /// characteristics is undefined (CR 701.9c), its abilities among them (CR 109.3), for its own triggers and for anything
     /// that asks what was discarded (`cantrip_mechanics::hand::discarded_card`) - though the card itself, in that zone, is
-    /// what it is to a later search or draw.
-    Discarded { player: PlayerId, card: ObjectId, undefined: bool },
+    /// what it is to a later search or draw. `at_random` when the instruction or cost had the card discarded at random (CR
+    /// 701.9b; `Game::discard_at_random`), a hand too small to choose from among them.
+    Discarded { player: PlayerId, card: ObjectId, undefined: bool, at_random: bool },
     /// Cards were revealed to every player (CR 701.20a).
     Revealed { player: PlayerId, card: ObjectId },
     /// An effect keeps a revealed object visible while its instruction is in progress (CR 701.20a).

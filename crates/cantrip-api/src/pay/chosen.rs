@@ -217,7 +217,12 @@ pub static DISCARD_ONE_OR_MORE: PayRule = PayRule {
 pub static DISCARD_AT_RANDOM: PayRule = PayRule {
     does: Does::new(Act::Remove, Zones::HAND, Zones::GRAVEYARD).counting().adding().at_random(),
     takes: of_hand,
-    pay: discard_them,
+    pay: |g, _, chosen| {
+        if !chosen.is_empty() {
+            g.discard_at_random(chosen, false);
+        }
+        Ok(Some(chosen.to_vec()))
+    },
     words: |_, p| format!("Discard {} at random", cards_words(p.n)),
     ..PayRule::NOTHING
 };
