@@ -1,0 +1,8 @@
+{
+  "name": "Chandra's Pyreling",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Elemental Lizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever a source you control deals noncombat damage to an opponent, this creature gets +1/+0 and gains double strike until end of turn. (It deals both first-strike and regular combat damage.)"
+}

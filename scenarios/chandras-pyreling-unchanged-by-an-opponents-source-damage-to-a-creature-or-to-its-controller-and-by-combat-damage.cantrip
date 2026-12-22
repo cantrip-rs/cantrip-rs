@@ -1,0 +1,71 @@
+# Chandra's Pyreling (1/3) triggers only when a source its controller controls deals noncombat damage to an opponent. Four that are not
+# that, each wrong in one way: on turn 2 Bot2 Bolts itself (an opponent is dealt the damage, but the source is Bot2's); on turn 3
+# Bot1 Bolts Bot2's Phyrexian Walker (a creature, no player) and then its own face (no opponent), and attacks (combat damage, 1).
+# The Pyreling stays 1/3 with no double strike. Bot2 is at 20 - 3 - 1 = 16 and Bot1 at 17.
+
+[Bot1 Deck]
+Black Lotus
+Chandra's Pyreling
+Lightning Bolt
+Lightning Bolt
+Mountain x3
+Mountain x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Mountain x4
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra's Pyreling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Stack.Count = 0
+? Bot1.Battlefield.Chandra's Pyreling.Power = 1
+? Bot1.Battlefield.Chandra's Pyreling.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker = (absent)
+? Stack.Count = 0
+? Bot1.Battlefield.Chandra's Pyreling.Power = 1
+? Bot1.Battlefield.Chandra's Pyreling.Keywords = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Stack.Count = 0
+? Bot1.Battlefield.Chandra's Pyreling.Power = 1
+? Bot1.Battlefield.Chandra's Pyreling.Keywords = (absent)
+Bot1.Attack(Chandra's Pyreling > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Chandra's Pyreling.Power = 1
+? Bot1.Battlefield.Chandra's Pyreling.Keywords = (absent)
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 16
+Bot1.Battlefield.Chandra's Pyreling.Power = 1
+Bot1.Battlefield.Chandra's Pyreling.Toughness = 3
