@@ -1,0 +1,8 @@
+{
+  "name": "Vicious Battlerager",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Dwarf Barbarian",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you take the initiative.\nSpiked Retribution — Whenever this creature becomes blocked by a creature, that creature's controller loses 5 life."
+}
