@@ -1,0 +1,72 @@
+# Beanstalk Giant's power and toughness come from its own ability (CR 604.3). On turn 8 it is 4/4, and Giant Growth, cast in
+# response to Dress Down, makes it 7/7. Dress Down resolves ("Creatures lose all abilities"): with no ability to set them, its power
+# and toughness are 0 (CR 208.2a), so with Giant Growth it is 3/3.
+
+[Bot1 Deck]
+Beanstalk Giant
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Forest
+Giant Growth
+Forest x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Dress Down
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beanstalk Giant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Beanstalk Giant.Power = 4
+
+[T8 Bot2.Main1]
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Dress Down.Cast
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Giant Growth.Cast(Beanstalk Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beanstalk Giant.Power = 7
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Beanstalk Giant.Power = 3
+Bot1.Battlefield.Beanstalk Giant.Toughness = 3
