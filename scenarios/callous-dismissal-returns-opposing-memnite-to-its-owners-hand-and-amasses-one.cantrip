@@ -1,0 +1,34 @@
+# Callous Dismissal {1}{U}, sorcery: "Return target nonland permanent to its owner's hand. Amass Zombies 1." Bot2's turn-2 Memnite is
+# bounced to Bot2's hand (Bot2 hand 8 after its turn-2 draw, Memnite cast, then bounced), and with no Army a 1/1 Zombie Army is made.
+
+[Bot1 Deck]
+Island
+Island
+Callous Dismissal
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Callous Dismissal.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Callous Dismissal
+Bot2.Hand.Count = 8
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1
