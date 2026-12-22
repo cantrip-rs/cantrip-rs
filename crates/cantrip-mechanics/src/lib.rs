@@ -281,6 +281,12 @@ pub fn you_have_delirium(q: &dyn Query, asker: &Asker) -> bool {
     delirium(q, asker.controller)
 }
 
+/// "This creature has a +1/+1 counter on it" (CR 122.1, 602.5b, 603.4) as an ability's condition, whatever put the counter there.
+/// Skarrgan Hellkite may activate only then, and Ingenious Prodigy's upkeep trigger asks it.
+pub fn this_has_a_plus_one_counter(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).counters(CounterKind::PlusOne) > 0
+}
+
 /// "Activate only during your upkeep" (CR 602.5b): the ability's controller is the active player and the step is the
 /// upkeep. Life Chisel and Life Matrix print it.
 pub fn your_upkeep(q: &dyn Query, asker: &Asker) -> bool {

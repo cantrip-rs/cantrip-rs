@@ -233,6 +233,13 @@ pub fn creature_with_power_at_most<const N: i32>(q: &dyn Query, asker: &Asker, t
 }
 /// "Target creature with power 2 or less". Escape Tunnel and Silverquill Charm print it.
 pub const CREATURE_WITH_POWER_2_OR_LESS: TargetSpec = target(creature_with_power_at_most::<2>);
+/// "A creature with shadow" (CR 702.28) as the layers give it now, or as it last was on the battlefield: a creature that has shadow.
+/// Dauthi Cutthroat and Faceless Devourer target one, Dauthi Ghoul watches one die.
+pub fn has_shadow_creature(q: &dyn Query, id: ObjectId) -> bool {
+    let c = q.chars(id);
+    c.is(CardType::Creature) && c.has(Keyword::Shadow)
+}
+
 /// "Target creature you control with power 2 or less" (CR 115.1, 109.5, 208.1): a creature on the battlefield under the
 /// activating player's control whose power, as the layers make it, is at most 2, judged as it is chosen and again as the ability
 /// resolves (CR 608.2b). Underfoot Underdogs and Apocalypse Runner print it.
@@ -1016,7 +1023,7 @@ fn creature_an_opponent_controls_filter(q: &dyn Query, asker: &Asker, t: Target)
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
 }
 
-fn land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+pub fn land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).is(CardType::Land))
 }
 
@@ -1736,6 +1743,13 @@ fn creature_card_in_your_graveyard_with_mana_value_x_filter(q: &dyn Query, asker
 /// its cost, `.targets_after_x()` (CR 601.2b-c), judged again on resolution with its own announced X (`mana_value_is_x`). Likeness
 /// Looter and Lazav, the Multifarious print it.
 pub const CREATURE_CARD_IN_YOUR_GRAVEYARD_WITH_MANA_VALUE_X: TargetSpec = target(creature_card_in_your_graveyard_with_mana_value_x_filter);
+
+/// "Target black card from your graveyard" (CR 115.1, 105.2): `card_in_your_graveyard` of any type that is black, alone or among other
+/// colors, the color word read through the source's text (CR 612.2). Kaervek, the Punisher and Xiahou Dun, the One-Eyed print it.
+pub fn black_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[])
+        && matches!(t, Target::Object(id) if q.chars(id).colors.has(q.words(asker.source).color(Color::Black)))
+}
 
 /// `card_in_your_graveyard` with "mana value N or less" (CR 202.3, `Query::mana_value`; X is 0 in a graveyard,
 /// CR 202.3e). Unearth, Carnage, Crimson Chaos, Sevinne's Reclamation and Helping Hand print it.

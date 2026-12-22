@@ -495,9 +495,21 @@ pub fn cards_left_graveyard_this_turn(q: &dyn Query, player: PlayerId) -> usize 
         .count()
 }
 
+/// The cards put into `owner`'s graveyard from their library this turn that are still there: the graveyard objects those moves made,
+/// in the order they arrived, milled or put there by any other instruction (a discarded card came from a hand). The Weaver King
+/// prints it.
+pub fn put_into_graveyard_from_library_this_turn(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
+    put_into_graveyard_from_this_turn(q, owner, Zone::library(owner))
+}
+
 /// The cards put into `owner`'s graveyard from the battlefield this turn that are still there (Faith's Reward, Second
 /// Sunrise, No Rest for the Wicked): the graveyard objects those moves made, in the order they arrived.
 pub fn put_into_graveyard_from_battlefield_this_turn(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
+    put_into_graveyard_from_this_turn(q, owner, Zone::BATTLEFIELD)
+}
+
+/// The cards moved from `zone` to `owner`'s graveyard this turn that are still there, for the two functions above.
+fn put_into_graveyard_from_this_turn(q: &dyn Query, owner: PlayerId, zone: Zone) -> Vec<ObjectId> {
     q.history()
         .select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Graveyard).this_turn())
         .filter_map(|r| match r.event {
@@ -505,7 +517,7 @@ pub fn put_into_graveyard_from_battlefield_this_turn(q: &dyn Query, owner: Playe
             // arrived: a merged permanent's card components are cards though its topmost is a token, and each came from the
             // battlefield with it (CR 731.3, `Event::moved_from`).
             Event::ZoneChange { new, to, .. }
-                if r.event.moved_from() == Some(Zone::BATTLEFIELD) && to == Zone::graveyard(owner) && q.obj(new).became.is_none() && !q.obj(new).token =>
+                if r.event.moved_from() == Some(zone) && to == Zone::graveyard(owner) && q.obj(new).became.is_none() && !q.obj(new).token =>
             {
                 Some(new)
             }
