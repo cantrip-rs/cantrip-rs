@@ -1,0 +1,48 @@
+# Phantasmal Image enters as a copy of a Latchkey Faerie whose prowl cost was paid. No prowl cost was paid for the Image
+# itself, so it draws nothing: Bot1 has only the original's card.
+
+[Bot1 Deck]
+Mountain Bandit
+Latchkey Faerie
+Phantasmal Image
+Black Lotus
+Gleemox x3
+Hill Giant
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mountain Bandit > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Latchkey Faerie.Cast(Ability: Prowl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Hill Giant; Phantasmal Image
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Latchkey Faerie)
+? Stack.Count = 0
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Latchkey Faerie#2.Power = 3
+Bot1.Hand = Hill Giant
