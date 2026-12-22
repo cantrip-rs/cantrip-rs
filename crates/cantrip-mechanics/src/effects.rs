@@ -2232,9 +2232,16 @@ pub fn discard_any_number_then_draw_that_many_plus_one(g: &mut dyn Game, item: &
 /// "Each opponent mills N cards" (CR 701.17a, 101.4): every opponent of the controller mills together, as one instruction.
 /// Aether Syphon and Psychic Corrosion print it (two).
 pub fn each_opponent_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let mills: Vec<(PlayerId, u32)> = g.state().opponents(item.controller).map(|p| (p, N)).collect();
-    g.mill_together(&mills);
+    each_opponent_of_mills(g, item.controller, N);
     Ok(())
+}
+
+/// "Each opponent mills [a number of] cards" (CR 701.17a, 101.4): every opponent of `player` mills `n` together, one event for
+/// all of them, the number read once by the caller. Hope Estheim (the life you gained this turn) and Imperious Mindbreaker's
+/// granted ability (its toughness) print it; `each_opponent_mills` is the printed number.
+pub fn each_opponent_of_mills(g: &mut dyn Game, player: PlayerId, n: u32) {
+    let mills: Vec<(PlayerId, u32)> = g.state().opponents(player).map(|p| (p, n)).collect();
+    g.mill_together(&mills);
 }
 
 /// "You draw two cards and each player loses 2 life." (CR 121.1, 119.3, 101.4): the controller draws, then every player in
