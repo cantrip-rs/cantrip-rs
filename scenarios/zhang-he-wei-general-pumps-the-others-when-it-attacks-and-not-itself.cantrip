@@ -1,0 +1,38 @@
+# Zhang He, Wei General {3}{B}{B} 4/2 horsemanship: "Whenever Zhang He attacks, each other creature you control gets +1/+0 until end of
+# turn" (CR 603.2, 611.2c). The Ornithopter, on the battlefield since turn 1, gets +1/+0 (0 to 1) and Zhang He stays at 4. Both attack;
+# Bot2 takes 5 (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Zhang He, Wei General
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zhang He, Wei General.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Zhang He, Wei General > Bot2; Ornithopter > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Zhang He, Wei General.Power = 4
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
