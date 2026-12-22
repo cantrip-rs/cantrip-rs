@@ -1,0 +1,67 @@
+# Cateran Kidnappers: its search finds nothing (CR 701.23b), but the library is still shuffled (CR 701.24a). Only Mercenaries and Thermal Glider are in
+# the library, and neither is on offer: Mercenaries has mana value 4 and Thermal Glider is not a Mercenary.
+
+[Bot1 Deck]
+Cateran Kidnappers
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Mercenaries
+Thermal Glider
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Kidnappers.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Cateran Kidnappers.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Cateran Kidnappers.Tapped = true
+Bot1.Battlefield.Bog Smugglers = (absent)
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1
