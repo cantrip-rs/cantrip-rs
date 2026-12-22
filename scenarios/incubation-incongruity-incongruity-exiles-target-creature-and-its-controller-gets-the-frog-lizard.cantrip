@@ -1,0 +1,51 @@
+# Incongruity, {1}{G}{U}, instant, cast on turn 3 at Bot2's Memnite: Memnite is exiled (not destroyed, so it is not in Bot2's graveyard),
+# and the 3/3 green Frog Lizard goes to Memnite's controller, Bot2 (CR 701.13, 111.2). Mana: Forest (G), Mox Emerald (G for the generic
+# {1}), Island (U). Before the Island is played, Incongruity is refused: Forest and Mox give two mana, one short.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Island
+Incubation // Incongruity
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Incubation // Incongruity.Cast(Bot2.Battlefield.Memnite; Ability: Incongruity; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Incubation // Incongruity.Cast(Bot2.Battlefield.Memnite; Ability: Incongruity)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield = Frog Lizard Token; Island
+Bot2.Battlefield.Frog Lizard Token.Power = 3
+Bot2.Battlefield.Frog Lizard Token.Toughness = 3
+Bot2.Battlefield.Frog Lizard Token.Colors = Green
+Bot2.Battlefield.Frog Lizard Token.Token = true
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Forest; Mox Emerald; Island

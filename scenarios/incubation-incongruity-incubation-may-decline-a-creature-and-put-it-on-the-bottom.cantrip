@@ -1,0 +1,37 @@
+# Incubation's "You may reveal a creature card" is optional (CR 701.20a): with Grizzly Bears among the top five, Bot1 may take none of
+# them. Bot1 declines, and all five go to the bottom, so the hand stays at five and the library at 15 (22 cards, 15 after the opening
+# hand, five looked at and all put back).
+
+[Bot1 Deck]
+Forest
+Incubation // Incongruity
+Plains
+Plains
+Plains
+Plains
+Plains
+Grizzly Bears
+Lightning Bolt
+Giant Growth
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Incubation // Incongruity.Cast(Ability: Incubation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Grizzly Bears; Lightning Bolt; Giant Growth; Plains; Mountain)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 15
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Forest

@@ -1,0 +1,38 @@
+# Incubation with no creature card among the top five (Lightning Bolt, Giant Growth, Plains, Mountain, Island): the five are looked
+# at, Bot1 may take none (CR 701.20a), and a Plains is refused as the one card taken. All five go to the bottom, so the library
+# stays at 15 (22 cards in the deck, 15 after the opening hand; the five looked at go back, so it is still 15).
+
+[Bot1 Deck]
+Forest
+Incubation // Incongruity
+Plains
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Giant Growth
+Plains
+Mountain
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Incubation // Incongruity.Cast(Ability: Incubation)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Plains | Lightning Bolt; Giant Growth; Mountain; Island)
+Bot1.Arrange( | Lightning Bolt; Giant Growth; Plains; Mountain; Island)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 15
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Forest

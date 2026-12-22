@@ -1,0 +1,41 @@
+# Incubation, {G/U} sorcery, cast on turn 1 with the Forest: the top five are Lightning Bolt, Grizzly Bears, Ornithopter, Giant Growth
+# and Mountain. Bot1 may take only a creature card (CR 701.20a): Lightning Bolt and Giant Growth are refused, and Grizzly Bears is
+# taken, revealed. Ornithopter is a creature too, but only one card may be taken, so it goes to the bottom with the rest. The
+# library goes 15 -> 14: five looked at, four put back on the bottom, one to the hand.
+
+[Bot1 Deck]
+Forest
+Incubation // Incongruity
+Plains
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Giant Growth
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Incubation // Incongruity.Cast(Ability: Incubation)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Lightning Bolt | Grizzly Bears; Ornithopter; Giant Growth; Mountain)
+! Bot1.Arrange(Grizzly Bears; Ornithopter | Lightning Bolt; Giant Growth; Mountain)
+Bot1.Arrange(Grizzly Bears | Lightning Bolt; Ornithopter; Giant Growth; Mountain)
+? Bot1.Revealed = Grizzly Bears
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 14
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Forest
