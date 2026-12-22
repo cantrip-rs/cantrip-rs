@@ -1,0 +1,81 @@
+# Cateran Slaver: "{5}, {T}: Search your library for a Mercenary permanent card with mana value 5 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24). It is cast on turn 11 for its 6 mana, and its ability is activated on turn 13
+# paid by 5 of the 6 lands in play, all untapped. Overzealous Muscle (mana value 5, a Mercenary) is found and enters untapped as printed.
+# Cateran Slaver (mana value 6) and Thermal Glider (not a Mercenary) are not on offer.
+
+[Bot1 Deck]
+Cateran Slaver
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Overzealous Muscle
+Cateran Slaver
+Thermal Glider
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Slaver.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Cateran Slaver.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Cateran Slaver)
+! Bot1.Search(Thermal Glider)
+Bot1.Search(Overzealous Muscle)
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Cateran Slaver.Tapped = true
+Bot1.Battlefield.Overzealous Muscle.Tapped = false
+Bot1.Library.Count = 6
+Bot1.Shuffles = 1
