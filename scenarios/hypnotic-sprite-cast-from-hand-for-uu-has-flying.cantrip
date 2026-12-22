@@ -1,0 +1,40 @@
+# Hypnotic Sprite cast straight from hand for {U}{U} (CR 202.2): Mox Sapphire and an Island pay the two blue on turn 3. The 2/1 has flying
+# (CR 702.9), it is on the battlefield, and it is not in exile.
+
+[Bot1 Deck]
+Hypnotic Sprite
+Mox Sapphire
+Island x24
+
+[Bot2 Deck]
+Walking Ballista
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Hypnotic Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Hypnotic Sprite.Keywords = Flying
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hypnotic Sprite.Power = 2
+Bot1.Battlefield.Hypnotic Sprite.Toughness = 1
+Exile.Count = 0
