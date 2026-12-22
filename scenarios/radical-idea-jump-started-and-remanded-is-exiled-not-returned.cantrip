@@ -1,0 +1,42 @@
+# Remand would return the jump-started Radical Idea to its owner's hand; it is exiled instead of being put anywhere else (CR
+# 702.133a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Radical Idea
+Forest
+Island x16
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Remand
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Radical Idea.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Radical Idea.Cast
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Remand.Cast(Radical Idea)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Radical Idea
+Bot1.Graveyard = Forest
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot2.Graveyard = Remand

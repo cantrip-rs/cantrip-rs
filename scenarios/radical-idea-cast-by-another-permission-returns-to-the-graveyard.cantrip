@@ -1,0 +1,54 @@
+# Only a spell cast using jump-start is exiled as it leaves the stack (CR 702.133a). Underworld Breach gives Radical Idea
+# escape: cast that way, with three other cards exiled and none discarded, it resolves into the graveyard. Then it is
+# jump-started, Plains discarded, and exiled.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Underworld Breach
+Faithless Looting
+Radical Idea
+Forest
+Plains
+Mox Sapphire
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Radical Idea; Forest)
+Bot1.Hand.Underworld Breach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Radical Idea.Cast(Ability: Escape)
+Bot1.Choose(Black Lotus; Faithless Looting; Forest)
+? Bot1.Hand = Plains
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Radical Idea
+? Bot1.Hand = Mox Sapphire; Plains
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Radical Idea.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp
+Exile.Count = 4
+Bot1.Graveyard = Plains

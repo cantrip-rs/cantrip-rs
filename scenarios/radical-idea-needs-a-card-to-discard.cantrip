@@ -1,0 +1,47 @@
+# With no card in hand the discard that jump-start asks for can't be paid (CR 702.133a), so Radical Idea can't be cast from
+# the graveyard, two mana ready or not. On its next turn the card drawn pays it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Radical Idea
+Island
+Mox Ruby
+Mox Pearl
+Black Lotus
+Memnite
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Radical Idea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+! Bot1.Graveyard.Radical Idea.Cast(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Radical Idea.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Radical Idea
+Bot1.Graveyard = Forest
+Bot1.Hand = Swamp
