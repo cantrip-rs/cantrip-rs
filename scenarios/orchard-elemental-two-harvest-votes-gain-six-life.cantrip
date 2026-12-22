@@ -1,0 +1,37 @@
+# Orchard Elemental: both players vote harvest, so Bot1 gains 3 life twice, and the Elemental, with no counters, is 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Orchard Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Orchard Elemental.Cast
+Bot1.Modes(harvest)
+Bot2.Modes(harvest)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Orchard Elemental.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Orchard Elemental.Power = 2
+Bot1.Life = 26
