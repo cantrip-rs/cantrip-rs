@@ -1,11 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{delayed, library, select, targets};
+use cantrip_mechanics::{library, select, targets};
 use cantrip_oracle as oracle;
 
 /// "Search target opponent's library for a card and exile it. Then that player shuffles. Until the beginning of your next upkeep,
 /// you may play that card" (CR 701.23, 701.13, 701.24, 611.2a, 603.7): the card is any card, a land included, and it is the
 /// target opponent's library that is searched, the controller being the one who may play what comes out.
-/// The delayed ability `graveyard_unplayed` is set up for the card exiled, to act at the next upkeep (CR 603.7).
+/// The delayed ability `graveyard_unplayed` is set up for the card exiled, to trigger at the next upkeep of yours to begin (CR 603.7):
+/// this turn's too, where an effect gives you another one (Obeka, Splitter of Seconds).
 fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
     let you = item.controller;
@@ -16,7 +17,13 @@ fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         for &card in &exiled {
             g.allow_play(card, you, PlayGrant { lands: true, expiry: Expiry::UntilYourNextStep(Step::Upkeep), ..PlayGrant::CAST });
         }
-        delayed::at_step_on_your_next_turn_about(g, item, Step::Upkeep, 0, &exiled);
+        g.delayed_trigger_about(
+            DelayedWhen::Step { step: Step::Upkeep, on_turn_of: Some(you) },
+            item.object,
+            you,
+            AbilityRef::delayed(item.ability.card, 0),
+            &exiled,
+        );
     }
     Ok(())
 }
