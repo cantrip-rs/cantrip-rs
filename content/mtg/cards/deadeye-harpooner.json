@@ -1,0 +1,8 @@
+{
+  "name": "Deadeye Harpooner",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Dwarf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, destroy target tapped creature an opponent controls."
+}
