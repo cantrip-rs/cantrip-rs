@@ -1,0 +1,6 @@
+{
+  "name": "Dangerous Wager",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Discard your hand, then draw two cards."
+}

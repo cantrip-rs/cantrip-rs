@@ -1,0 +1,32 @@
+# Dangerous Wager cast with an empty hand: nothing is discarded, and it draws the two Islands that follow in the library.
+# Every other card was cast as a Mox or Black Lotus beforehand; Mox Ruby and Mox Jet pay {1}{R}.
+
+[Bot1 Deck]
+Dangerous Wager
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.Dangerous Wager.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Graveyard.Count = 1

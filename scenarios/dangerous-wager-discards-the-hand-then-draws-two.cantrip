@@ -1,0 +1,29 @@
+# Dangerous Wager {1}{R}: four cards are in hand after it is cast (Island, Mountain, Forest, Plains), so all four are discarded
+# and two are drawn (Swamp, Mountain).
+
+[Bot1 Deck]
+Dangerous Wager
+Mox Ruby
+Mox Jet
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dangerous Wager.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Mountain; Swamp
+Bot1.Graveyard.Count = 5
