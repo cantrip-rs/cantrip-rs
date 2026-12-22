@@ -1,0 +1,41 @@
+# Anointer Priest: "Whenever a creature token you control enters, you gain 1 life" (CR 603.6a) only for a token. Bot1 casts the Priest on
+# turn 1 and it stays on the battlefield; on turn 3 Bot1 casts Memnite, a creature card that is not a token and enters under Bot1's
+# control. The trigger does not fire, so Bot1 stays at 20 life and the Memnite is on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Anointer Priest
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anointer Priest.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Anointer Priest.Power = 1

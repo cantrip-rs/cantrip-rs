@@ -1,0 +1,54 @@
+# Anointer Priest: "Whenever a creature token you control enters, you gain 1 life" (CR 603.6a) and "Embalm {3}{W}" (CR 702.128a). Bot1 casts
+# the Priest on turn 1 with Mox Pearl and Mox Ruby; Bot2's Last Gasp kills it on turn 2. On turn 3 Bot1 embalms it with four moxes: the
+# white Zombie Human Cleric token is a creature token that enters under Bot1's control, so the Priest's own ability triggers and Bot1
+# gains 1 life (20 to 21). The card is exiled from the graveyard as the embalm cost.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Anointer Priest
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Last Gasp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anointer Priest.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Anointer Priest)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Anointer Priest.Activate(Ability: Embalm)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Anointer Priest
+Bot1.Life = 21
+Bot2.Life = 20
