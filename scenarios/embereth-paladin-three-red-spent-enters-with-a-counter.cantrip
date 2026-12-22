@@ -1,0 +1,28 @@
+# Embereth Paladin, adamant: three red mana (Black Lotus's, and a Mox Emerald for the generic) gives a +1/+1 counter: a 5/2 with haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Embereth Paladin
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Embereth Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Embereth Paladin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Embereth Paladin.Power = 5
+Bot1.Battlefield.Embereth Paladin.Toughness = 2
+Bot1.Battlefield.Embereth Paladin.Keywords = Haste
+Bot1.Mana =

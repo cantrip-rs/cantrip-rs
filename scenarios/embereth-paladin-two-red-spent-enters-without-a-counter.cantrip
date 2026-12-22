@@ -1,0 +1,33 @@
+# Embereth Paladin: two red mana (a Mountain and a Mox Ruby) with a Mox Emerald and a Mox Pearl is two of red: a 4/1 with haste, no counter.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Embereth Paladin
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Embereth Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Embereth Paladin.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Embereth Paladin.Power = 4
+Bot1.Battlefield.Embereth Paladin.Toughness = 1
+Bot1.Battlefield.Embereth Paladin.Keywords = Haste
+Bot1.Mana =
