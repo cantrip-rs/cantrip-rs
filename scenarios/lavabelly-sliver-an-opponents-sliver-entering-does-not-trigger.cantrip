@@ -1,0 +1,60 @@
+# Lavabelly Sliver: negative control. Bot2's Quick Sliver enters on turn 2 and does not get Lavabelly's granted trigger (only Sliver
+# creatures Bot1 controls have it). Bot2 stays at 19 from Lavabelly's own entry trigger; Bot1 is at 21.
+
+[Bot1 Deck]
+Lavabelly Sliver
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Quick Sliver
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lavabelly Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Life = 21
+Bot2.Battlefield.Quick Sliver.Power = 1
