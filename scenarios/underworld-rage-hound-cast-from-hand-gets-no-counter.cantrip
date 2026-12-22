@@ -1,0 +1,34 @@
+# Underworld Rage-Hound cast from hand for {1}{R} is a 3/1 with no counter (CR 702.138c applies only to an escape). Two
+# Mountains pay on turn 3, after Sol Ring is cast on turn 1.
+
+[Bot1 Deck]
+Underworld Rage-Hound
+Mountain
+Mountain
+Island
+Island
+Sol Ring
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Underworld Rage-Hound.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Underworld Rage-Hound.Power = 3
+Bot1.Battlefield.Underworld Rage-Hound.Toughness = 1
+Bot1.Battlefield.Underworld Rage-Hound.Counters.PlusOnePlusOne = (absent)
