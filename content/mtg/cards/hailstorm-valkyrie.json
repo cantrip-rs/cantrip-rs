@@ -1,0 +1,12 @@
+{
+  "name": "Hailstorm Valkyrie",
+  "manaCost": "{3}{B}",
+  "type": "Snow Creature — Angel Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying, trample\n{S}{S}: This creature gets +2/+2 until end of turn. ({S} can be paid with one mana from a snow source.)",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
