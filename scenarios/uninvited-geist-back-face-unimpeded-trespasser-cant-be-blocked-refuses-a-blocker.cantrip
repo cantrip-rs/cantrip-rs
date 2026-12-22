@@ -1,0 +1,45 @@
+# Uninvited Geist, back face Unimpeded Trespasser (3/3, "This creature can't be blocked."): the Geist is transformed on turn 3 by
+# its combat damage to Bot2 (as in the skulk scenario). On turn 5 the Trespasser attacks Bot2, whose Hill Giant (3/3) could block
+# a 3/3 in any other case, and the block is refused. The unblocked 3 damage takes Bot2 from 18 to 15.
+
+[Bot1 Deck]
+Black Lotus
+Uninvited Geist
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Uninvited Geist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Uninvited Geist > Bot2)
+! Bot2.Block(Hill Giant > Uninvited Geist)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Unimpeded Trespasser > Bot2)
+! Bot2.Block(Hill Giant > Unimpeded Trespasser)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Unimpeded Trespasser.Power = 3
+Bot1.Battlefield.Unimpeded Trespasser.Tapped = true
