@@ -1,17 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, pump, triggers::VALIANT};
+use cantrip_mechanics::{effects, triggers::VALIANT};
 use cantrip_oracle as oracle;
 
 /// "It gets +1/+0 and gains first strike until end of turn. Scry 1." Two instructions (CR 608.2c): the pump and the keyword
 /// together, then the scry, which happens whether or not the creature is still on the battlefield (CR 400.7).
 fn pump_then_scry(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.one_instruction(&mut |g| {
-        pump(g, item.object, item.object, 1, 0);
-        if g.is_on_battlefield(item.object) {
-            effects::gain_until_end_of_turn(g, item.object, item.object, Keyword::FirstStrike);
-        }
-        Ok(())
-    })?;
+    effects::this_gets_and_gains_first_strike::<1, 0>(g, item)?;
     effects::scry(g, item, 1)
 }
 

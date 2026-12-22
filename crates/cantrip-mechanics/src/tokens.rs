@@ -1280,7 +1280,8 @@ pub fn create_a_mutant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
-/// The 1/1 green Insect creature token. Ant-Man, Colony Commander, The Astonishing Ant-Man and Springheart Nantuko make it.
+/// The 1/1 green Insect creature token. Aatchik, Emerald Radian, Ant-Man, Colony Commander, The Astonishing Ant-Man, Infestation
+/// Expert, Scute Swarm and Springheart Nantuko make it.
 pub static INSECT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -1288,6 +1289,13 @@ pub static INSECT: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Insect)
 };
+
+/// "Create [COUNT] 1/1 green Insect creature tokens" (CR 111.1, 111.2): all made at once, under the ability's controller.
+/// Ant-Man, Colony Commander (one) and Infestation Expert (one, its other face two) print it.
+pub fn create_insects<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &INSECT, COUNT)?;
+    Ok(())
+}
 
 /// The 1/1 black and green Insect creature token with flying (CR 111.4, 205.3m). The Swarmweaver and Infestation Sage make it.
 pub static INSECT_BLACK_GREEN_FLYING: CardDef = CardDef {
@@ -1536,7 +1544,7 @@ pub static SERVO: CardDef = CardDef {
     ..token!(Servo)
 };
 
-/// The 2/2 green Wolf creature token (CR 111.4). Chief Warg's Company and Head of the Hunt make it.
+/// The 2/2 green Wolf creature token (CR 111.4). Chief Warg's Company, Child of the Pack and Head of the Hunt make it.
 pub static WOLF: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -1544,6 +1552,13 @@ pub static WOLF: CardDef = CardDef {
     toughness: Some(2),
     ..token!(Wolf)
 };
+
+/// "Create a 2/2 green Wolf creature token" (CR 111.1, 111.2): one `WOLF` under the ability's controller. Chief Warg's Company,
+/// Child of the Pack and Head of the Hunt print it.
+pub fn create_a_wolf(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WOLF, 1)?;
+    Ok(())
+}
 
 /// The 1/1 green Squirrel creature token (CR 111.4). Comet, Stellar Pup and The Unbeatable Squirrel Girl make it.
 pub static SQUIRREL: CardDef = CardDef {
