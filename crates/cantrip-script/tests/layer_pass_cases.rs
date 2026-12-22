@@ -440,6 +440,10 @@ const INERT: &[(&str, &str)] = &[
         "the ability it grants is a rule of the declaration of attackers (`CardDef::attack_limits`, CR 508.1c) that the core asks of Tomik; the granted ability's effect changes no characteristic",
     ),
     (
+        "Molten Disaster",
+        "its effect gives split second only while the spell is kicked (`Obj::kicked`), and no synthetic object is; its scenarios show that the kicked spell can't be answered and that the other can",
+    ),
+    (
         "Wretched Bonemass",
         "its effect gives the keywords of the cards used to craft it, read through the view (`LayerQuery::chars`), a link no synthetic state makes",
     ),
