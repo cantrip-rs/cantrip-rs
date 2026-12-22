@@ -166,20 +166,25 @@ fn owners_upkeep(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired
     }
 }
 
-/// "If this card is suspended" (CR 702.62b): in exile, with suspend, and with a time counter on it - the intervening "if"
-/// (CR 603.4), asked as it triggers and again as it resolves.
-fn suspended(q: &dyn Query, asker: &Asker) -> bool {
-    let obj = q.obj(asker.source);
-    crate::game::is_live(q, asker.source)
-        && obj.zone.is(ZoneKind::Exile)
-        && obj.counters(CounterKind::Time) > 0
-        && q.chars(asker.source).has(Keyword::Suspend)
+/// A suspended card (CR 702.62b): one in exile, with suspend, and with a time counter on it. What time travel and "target suspended
+/// card" ask of a card; `suspended` asks it of the source of an ability.
+pub fn is_suspended(q: &dyn Query, id: ObjectId) -> bool {
+    let obj = q.obj(id);
+    crate::game::is_live(q, id) && obj.zone.is(ZoneKind::Exile) && obj.counters(CounterKind::Time) > 0 && q.chars(id).has(Keyword::Suspend)
+}
+
+/// "If this card is suspended" (CR 702.62b): the intervening "if" (CR 603.4), asked as it triggers and again as it resolves -
+/// of suspend's own upkeep ability, and of the abilities a card prints beside it (Nihilith, Deep-Sea Kraken, Curse of the Cabal) -
+/// and "activate only if this card is suspended" (Greater Gargadon).
+pub fn suspended(q: &dyn Query, asker: &Asker) -> bool {
+    is_suspended(q, asker.source)
 }
 
 /// "When the last time counter is removed from this card" (CR 702.62a): time counters came off it and none is left, however
 /// they came off - suspend's upkeep ability, or any effect (Timecrafting, Clockspinning, Rift Elemental) - once however many
-/// came off together (CR 603.2c).
-fn last_time_counter_removed(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+/// came off together (CR 603.2c). Vanishing's last ability (CR 702.63a) and the cards that print the words (Veiling Oddity,
+/// Riftmarked Knight) ask it too.
+pub fn last_time_counter_removed(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match *event {
         Event::CountersRemoved { object, kind: CounterKind::Time, amount, total: 0, .. } if object == source && amount > 0 => Fired::PLAIN,
         _ => None,
