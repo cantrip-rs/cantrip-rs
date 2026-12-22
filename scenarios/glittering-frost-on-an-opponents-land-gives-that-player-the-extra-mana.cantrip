@@ -1,0 +1,45 @@
+# Glittering Frost on Bot2's Forest: "its controller adds an additional one mana of any color", and its controller is the enchanted
+# land's, whoever controls the Aura (the Buried in the Garden ruling). Turn 3: Bot1 pays {2}{G} with Mox Emerald (G), Mox Pearl
+# and Island and enchants Bot2's Forest. Turn 4: Bot2 taps the Forest and chooses red itself: Bot2's pool holds {R} and {G}, and
+# Bot1, the Aura's controller, has no mana at all.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Glittering Frost
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glittering Frost.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glittering Frost.AttachedTo = Forest
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Colors(Red)
+? Bot2.Mana = {R}{G}
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Count = 4

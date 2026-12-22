@@ -1,0 +1,45 @@
+# Glittering Frost on Bot1's own Forest: "Whenever enchanted land is tapped for mana, its controller adds an additional one mana
+# of any color" (CR 605.1b, 605.4a): a triggered mana ability that resolves at once, the color chosen as it resolves. Turn 3: Bot1
+# pays {2}{G} with Mox Emerald (G), Mox Pearl and Island, then casts the Aura on the Forest, which is untapped. Turn 5: Bot1
+# taps the Forest and chooses white, so the pool holds {G} and {W}. Tapping the Island, not enchanted, adds only {U}.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Emerald
+Glittering Frost
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glittering Frost.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glittering Frost.AttachedTo = Forest
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Colors(White)
+? Bot1.Mana = {W}{G}
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {W}{U}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 5
