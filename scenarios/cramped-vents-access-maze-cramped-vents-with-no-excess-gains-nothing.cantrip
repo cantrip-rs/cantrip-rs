@@ -1,0 +1,42 @@
+# Bot2's Caelorna, Coral Tyrant has toughness 8: the 6 damage is marked on it, none of it is excess, and Bot1 stays at
+# 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Mox Jet
+Cramped Vents // Access Maze
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Caelorna, Coral Tyrant
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cramped Vents // Access Maze.Cast(Ability: Cramped Vents)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 6

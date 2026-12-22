@@ -1,0 +1,62 @@
+# Access Maze is {5}{B}{B}. "Once during each of your turns, you may cast a spell from your hand by paying life equal to
+# its mana value rather than paying its mana cost." Turn 1: Watchwolf for 2 life (18), then no second spell, not even
+# Memnite for 0. Bot2 cannot use it, nor can Bot1 in Bot2's turn. Turn 3: Lightning Bolt for 1 (17). Turn 5: Battery, the
+# {3}{G} half of a split card whose combined mana value is 5, for 4 (13); a sorcery, it is refused in the draw step.
+
+[Bot1 Deck]
+Cramped Vents // Access Maze
+Black Lotus
+Mox Jet
+Mox Ruby
+Sol Ring
+Swamp
+Watchwolf
+Lightning Bolt
+Assault // Battery
+Island x15
+
+[Bot2 Deck]
+Savannah Lions
+Swamp x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cramped Vents // Access Maze.Cast(Ability: Access Maze)
+? Bot1.Mana =
+? Stack.Access Maze.ManaValue = 7
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Watchwolf.Cast(Ability: Once during each of your turns)
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watchwolf.Power = 3
+[T2 Bot2.Main1]
+! Bot2.Hand.Savannah Lions.Cast(Ability: Once during each of your turns)
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot2.Life = 17
+[T5 Bot1.Draw]
+! Bot1.Hand.Assault // Battery.Cast(Ability: Battery: Once during each of your turns)
+[T5 Bot1.Main1]
+Bot1.Hand.Assault // Battery.Cast(Ability: Battery: Once during each of your turns)
+? Bot1.Life = 13
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elephant Token.Power = 3
+Bot1.Life = 13
+Bot1.Battlefield.Count = 7
