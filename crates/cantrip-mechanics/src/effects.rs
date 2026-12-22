@@ -185,6 +185,30 @@ pub fn target_creature_gets_minus_x_x_for_permanent_cards_in_your_graveyard(g: &
     Ok(())
 }
 
+/// "Target creature gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard" (CR 608.2h, 611.2a): X
+/// is counted once, as the spell resolves, in its controller's graveyard (CR 109.5: "your"); the spell itself is still on the stack.
+/// With the target illegal the core does not resolve the spell (CR 608.2b). Ghoul's Feast and Soulshriek (before its other sentence)
+/// print it.
+pub fn target_creature_gets_x_power_for_creature_cards_in_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = crate::creature_cards_in_graveyard(g, item.controller) as i32;
+    crate::pump(g, item.object, creature, x, 0);
+    Ok(())
+}
+
+/// "Target creature you control gets +X/+0 and gains first strike and trample until end of turn" (CR 611.2a, 702.7a, 702.19a): one
+/// instruction, X being the value announced for the {X} of the spell's cost (CR 107.3a). With the target illegal the core does not
+/// resolve the spell (CR 608.2b). Frantic Confrontation and Lunar Frenzy print it.
+pub fn target_creature_gets_x_power_first_strike_and_trample(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    instruction(g, |g| {
+        crate::pump(g, item.object, creature, item.x as i32, 0);
+        gain_until_end_of_turn(g, item.object, creature, Keyword::FirstStrike);
+        crate::trample_until_end_of_turn(g, item.object, creature);
+    });
+    Ok(())
+}
+
 /// "[Target creature] gets +X/+X until end of turn, where X is this creature's power" (CR 611.2a, 608.2h): X is worked out once, as the
 /// ability resolves, from the source's power then, or as it last was on the battlefield if it has left (CR 113.7a); a negative power
 /// gives zero (CR 107.1b). With the target illegal the core does not resolve the ability (CR 608.2b). Hemosymbic Mite, Picard, Leading by
