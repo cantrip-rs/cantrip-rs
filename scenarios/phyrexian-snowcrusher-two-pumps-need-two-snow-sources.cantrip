@@ -1,0 +1,73 @@
+# Each of Phyrexian Snowcrusher's "{1}{S}: This creature gets +1/+0 until end of turn" activations needs its own snow mana (CR
+# 107.4h, 611.2a). On turn 5 each of two Snow-Covered Islands pays one with a Mox: 8 power, and Bot2 goes from 20 to 12. With
+# only nonsnow mana left, a third is refused. On turn 6 its power is 6.
+
+[Bot1 Deck]
+Snow-Covered Island
+Snow-Covered Island
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Phyrexian Snowcrusher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Snowcrusher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Phyrexian Snowcrusher.Activate(Ability: This creature gets +1/+0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Phyrexian Snowcrusher.Activate(Ability: This creature gets +1/+0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Snowcrusher.Power = 8
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Phyrexian Snowcrusher.Activate(Cost: short)
+
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Snowcrusher > Bot2)
+
+[T5 Bot1.Main2]
+? Bot2.Life = 12
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Life = 12
+Bot1.Battlefield.Phyrexian Snowcrusher.Power = 6

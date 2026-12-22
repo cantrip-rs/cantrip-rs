@@ -1,0 +1,66 @@
+# Phyrexian Snowcrusher (6/5, "attacks each combat if able", "{1}{S}: gets +1/+0") is cast on turn 3 with six mana (five Moxen and
+# a Snow-Covered Island). On turn 5 Bot1 pays {1}{S} with the Island and one Mox, so it attacks as a 7/5 (CR 611.2a), and an empty
+# attack is refused (CR 508.1d). Bot2 has no creature to block, so it goes from 20 to 13 life, and the Snowcrusher is tapped.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Phyrexian Snowcrusher
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Snowcrusher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Phyrexian Snowcrusher.Power = 6
+? Bot1.Battlefield.Phyrexian Snowcrusher.Toughness = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Phyrexian Snowcrusher.Activate(Ability: This creature gets +1/+0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Snowcrusher.Power = 7
+? Bot1.Battlefield.Phyrexian Snowcrusher.Toughness = 5
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Phyrexian Snowcrusher > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+
+[Expect]
+Turn = 5
+Bot2.Life = 13
+Bot1.Battlefield.Phyrexian Snowcrusher.Tapped = true
+Bot1.Battlefield.Phyrexian Snowcrusher.Power = 7
