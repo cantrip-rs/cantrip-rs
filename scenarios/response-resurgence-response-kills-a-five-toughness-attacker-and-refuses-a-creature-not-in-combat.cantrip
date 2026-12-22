@@ -1,0 +1,40 @@
+# Response ({R/W}{R/W}) paid with Mountain (R) and Plains (W) deals 5 damage to Bot2's Aegis Turtle (0/5), attacking Bot1 on turn 4:
+# the Turtle dies. Bot1's own Memnite is not attacking or blocking, so Response may not target it: refused. Response is an instant,
+# cast in the declare attackers step, with Bot2's attack already declared.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Plains
+Response // Resurgence
+Mountain x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aegis Turtle > Bot1)
+! Bot1.Hand.Response // Resurgence.Cast(Bot1.Battlefield.Memnite; Ability: Response)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Response // Resurgence.Cast(Bot2.Battlefield.Aegis Turtle; Ability: Response)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Aegis Turtle
+Bot1.Battlefield.Memnite.Power = 1

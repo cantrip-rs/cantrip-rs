@@ -1,0 +1,37 @@
+# Response's {R/W}{R/W} is paid by two red sources: Mountain and Mountain (each hybrid symbol takes R or W). Bot2's Aegis Turtle (0/5)
+# attacks Bot1 on turn 4, and Response deals its 5 damage: the Turtle dies. No Plains is in play.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Mountain
+Response // Resurgence
+Mountain x20
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aegis Turtle > Bot1)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Response // Resurgence.Cast(Bot2.Battlefield.Aegis Turtle; Ability: Response)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Aegis Turtle

@@ -1,0 +1,52 @@
+# Response deals 5 damage to Bot2's Hover Barrier (0/6, flying, defender), which is blocking Bot1's Ornithopter on turn 5: "attacking
+# or blocking" includes a blocker. Five damage does not kill a 6-toughness creature, so the Barrier stays on the battlefield.
+# Bot2 casts the Barrier on turn 4 with Island, Island and Mox Sapphire.
+
+[Bot1 Deck]
+Mountain
+Ornithopter
+Plains
+Response // Resurgence
+Mountain x20
+
+[Bot2 Deck]
+Island
+Hover Barrier
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Hover Barrier.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Hover Barrier > Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Response // Resurgence.Cast(Bot2.Battlefield.Hover Barrier; Ability: Response)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hover Barrier.Damage = 5
+
+[Expect]
+Bot2.Battlefield.Hover Barrier.Toughness = 6
+Bot2.Life = 20
