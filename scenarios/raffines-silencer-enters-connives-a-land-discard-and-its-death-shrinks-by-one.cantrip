@@ -1,0 +1,58 @@
+# Raffine's Silencer: the connive draw is an Island and the discard is that Island, a land, so no counter: the Silencer stays a 1/1.
+# On turn 2 Bot2 Bolts it, and its death trigger's X is its last known power, 1: Bot2's Ornithopter (0/2) becomes 0/1 and survives, until end of turn: on
+# turn 3 it is a 0/2 again. {1}{W}{B} is paid exactly.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Raffine's Silencer
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raffine's Silencer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Raffine's Silencer)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Raffine's Silencer; Island
+Bot2.Battlefield = Mountain; Ornithopter
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,55 @@
+# Raffine's Silencer: "When this creature enters, it connives" (CR 701.50a), and "When this creature dies, target creature an opponent
+# controls gets -X/-X until end of turn, where X is this creature's power" (CR 608.2h, 113.7a). On turn 1 the connive draws Lightning Bolt and
+# discards it, a nonland card, so the Silencer is a 2/2. On turn 2 Bot2 Bolts it: it dies with power 2, and its trigger gives Bot2's
+# Ornithopter (0/2) -2/-2, which kills it (X is the last known power, 2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Raffine's Silencer
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raffine's Silencer.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Raffine's Silencer)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Raffine's Silencer; Lightning Bolt
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Ornithopter; Lightning Bolt
