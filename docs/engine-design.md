@@ -231,7 +231,9 @@ neither a later change of control or color nor the source leaving can alter.
   features. It is also what "with this [object]" asks: a resolving ability's records name its source
   (`Cause::Ability`), gone or not, so Cyclopean Tomb's "a land that a mire counter was put onto with this artifact but
   that a mire counter has not been removed from with this artifact" reads the `CountersPut` and `CountersRemoved`
-  records whose cause is an ability of that Tomb - its activated one, and its delayed one after it has died. Every
+  records whose cause is an ability of that Tomb - its activated one, and its delayed one after it has died. The
+  cause of an ability also names the player who controlled it, which its source may not tell afterwards
+  (`Cause::controller`: "by a spell or ability an opponent controlled", Cobra Trap and Summoning Trap). Every
   counter that comes off an object is a `CountersRemoved` event, filed with those put on (`EventMask::COUNTERS`), with
   how many of the kind are left (`total`). Triggers are looked for as it is emitted (`counters::remove`), which is how
   the rules' "when the last [kind] counter is removed" abilities trigger however the counter came off: suspend's cast
