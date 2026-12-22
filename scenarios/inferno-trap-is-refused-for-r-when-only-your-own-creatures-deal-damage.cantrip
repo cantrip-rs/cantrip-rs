@@ -1,0 +1,39 @@
+# Inferno Trap: "If you've been dealt damage by two or more creatures this turn" counts damage to the caster. On turn 3 Bot1's two
+# Memnites attack Bot2 (Bot2 at 18): two creatures dealt damage, but to Bot2, not to Bot1. Bot1 was dealt none, so the {R}
+# alternative is refused. Bot1 stays at 20.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Inferno Trap
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.Hand.Inferno Trap.Cast(Bot1.Battlefield.Memnite#1; Ability: Pay {R})
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Count = 4

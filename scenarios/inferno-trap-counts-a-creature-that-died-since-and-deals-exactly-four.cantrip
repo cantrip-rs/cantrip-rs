@@ -1,0 +1,49 @@
+# Inferno Trap: "If you've been dealt damage by two or more creatures this turn" looks back: Bot2's Memnite and Indomitable
+# Ancients (2/10) both hit Bot1 on turn 4, then Bot1 kills the Memnite with Shock. It was a creature as it dealt the damage
+# (CR 608.2h), so Bot1 pays {R}. The Trap deals 4 to the Ancients, which survive with 4 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Inferno Trap
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Indomitable Ancients
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Indomitable Ancients.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Indomitable Ancients > Bot1)
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Inferno Trap.Cast(Bot2.Battlefield.Indomitable Ancients; Ability: Pay {R})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Indomitable Ancients.Damage = 4
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Indomitable Ancients.Damage = 4
