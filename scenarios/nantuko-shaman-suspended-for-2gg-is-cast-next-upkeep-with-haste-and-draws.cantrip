@@ -1,0 +1,43 @@
+# Nantuko Shaman (Suspend 1-{2}{G}{G}, CR 702.62a): three green mana don't pay for it, a fourth mana does, and it is exiled
+# with one time counter. That comes off in Bot1's next upkeep, so it is cast there; Bot1 controls no land at all, so it draws
+# a card (the tapped Mox is no land), and it attacks with haste.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nantuko Shaman
+Forest x17
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Nantuko Shaman.Suspend(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nantuko Shaman.Suspend
+? Bot1.Mana =
+? Bot1.Exile.Nantuko Shaman.Counters.Time = 1
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Accept
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T3 Bot1.Main1]
+Bot1.Attack(Nantuko Shaman > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile =
