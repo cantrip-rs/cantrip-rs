@@ -1,0 +1,66 @@
+# Mindleecher ({4}{B}{B}, 5/5 flying, Nightmare): "Mutate {4}{B}" cast over Ornithopter, a non-Human creature Bot1 owns. Black Lotus
+# pays two of Ornithopter's {2} on turn 1 (the rest of its black floats away). Five Swamps by turn 9 pay {4}{B} exactly (CR 702.140a).
+# Put on top (CR 702.140c), the merged creature is Mindleecher's 5/5 with its flying (CR 702.140e). "Whenever this creature mutates"
+# exiles the top card of Bot2's library face down (CR 406.3), and Bot1 may look at and play it while it stays exiled (CR 601.3, 406.3a).
+# Bot2 has drawn four cards by turn 9, so the Mountain on top of its library is the card exiled; Bot1 plays it on turn 11.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Mindleecher
+Swamp x20
+
+[Bot2 Deck]
+Island x11
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot2.Library.Count = 22
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Mindleecher.Cast(Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+? Bot2.Library.Count = 21
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Exile.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Mindleecher.Power = 5
+Bot1.Battlefield.Mindleecher.Toughness = 5
+Bot1.Battlefield.Mindleecher.Keywords = Flying; Mutate
+Bot2.Library.Count = 20
+Exile.Count = 0

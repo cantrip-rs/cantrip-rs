@@ -1,0 +1,11 @@
+{
+  "name": "Mindleecher",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Nightmare",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Mutate {4}{B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nFlying\nWhenever this creature mutates, exile the top card of each opponent's library face down. You may look at and play those cards for as long as they remain exiled.",
+  "keywords": [
+    "Flying"
+  ]
+}
