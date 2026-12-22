@@ -1,0 +1,33 @@
+# Cateran Summons {B}: "Search your library for a Mercenary card, reveal that card, put it into your hand, then shuffle." Any
+# Mercenary card will do, permanent or not: Nameless Inversion (a Kindred instant with changeling, CR 702.73a, every creature
+# type in the library too) is found and revealed. Llanowar Elves (not a Mercenary) is not on offer.
+
+[Bot1 Deck]
+Swamp
+Cateran Summons
+Island
+Island
+Island
+Island
+Island
+Llanowar Elves
+Nameless Inversion
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Summons.Cast
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Nameless Inversion)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Island; Nameless Inversion
+Bot1.Revealed = Nameless Inversion
+Bot1.Graveyard = Cateran Summons
+Bot1.Shuffles = 1
+Bot1.Library.Count = 12
