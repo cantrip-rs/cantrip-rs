@@ -37,6 +37,15 @@ pub fn spells_you_cast_from_your_graveyard_cost_less<const N: u8>(q: &dyn Query,
     if player == q.controller(source) && crate::cast_from_your_graveyard(q, spell, player) { CostDelta::less(N as u32) } else { CostDelta::NONE }
 }
 
+/// "Spells you cast from anywhere other than your hand cost {N} less to cast" (CR 601.2f, 118.7a, 109.5): a cost change of a
+/// permanent, for a spell its controller casts from any zone but their own hand (`cast_from_outside_your_hand`), another player's hand
+/// among those zones. It never takes off a colored symbol (CR 118.7a). Bilbo, Thief in the Night ({1}) and Sage of the Beyond ({2})
+/// print it.
+pub fn spells_you_cast_from_outside_your_hand_cost_less<const N: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
+    if player == q.controller(source) && crate::cast_from_outside_your_hand(q, spell, player) { CostDelta::less(N as u32) } else { CostDelta::NONE }
+}
+
 /// "This spell costs {N} less to cast if you control a [subtype]" (CR 601.2f, 118.7a): judged once, as the total cost is
 /// determined, for the cost of casting it only (the core asks a card's own change only as it is cast), and counting only the
 /// caster's permanents. `TYPE` is `lands::sub(Subtype::Kithkin)` and so on; the type is a word of the spell's rules text, read
