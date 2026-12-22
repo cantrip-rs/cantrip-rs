@@ -1,0 +1,55 @@
+# Earthshaker Khenra's enters trigger: "target creature with power less than or equal to this creature's power can't block this
+# turn" (CR 115.1, 509.1b). Cast on turn 3 for {1}{R} with Mox Ruby and Mox Jet, the Khenra (2/1) is judged against its own power
+# of 2. Bot2's Atlantean Cavalry (3/2) is refused as the target; Memnite (1/1) is a legal choice and can't block. The Khenra has
+# haste, attacks, and Memnite's block is refused. Bot2 declares no blocks (Cavalry could block but doesn't) and takes 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Earthshaker Khenra
+Island x14
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Mana Crypt
+Atlantean Cavalry
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mana Crypt.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Hand.Atlantean Cavalry.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Earthshaker Khenra.Cast
+Bot1.Pass
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Atlantean Cavalry)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Attack(Earthshaker Khenra > Bot2)
+! Bot2.Block(Memnite > Earthshaker Khenra)
+Bot2.Block(Count: 0)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Atlantean Cavalry.Power = 3
+Bot1.Battlefield.Earthshaker Khenra.Power = 2
+Bot1.Battlefield.Earthshaker Khenra.Toughness = 1
+Bot1.Battlefield.Earthshaker Khenra.Tapped = true

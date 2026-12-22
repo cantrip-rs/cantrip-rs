@@ -1,0 +1,58 @@
+# Earthshaker Khenra: "power less than or equal to this creature's power". Bot2's Grizzly Bears (2/2) has exactly the Khenra's power of 2,
+# so it is a legal target. Bot2 answers the trigger with Murder on the Khenra. As the ability resolves it uses the Khenra's last-known
+# power of 2 (CR 608.2h), so the Bears are still legal and can't block Bot1's Memnite, which deals 1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Earthshaker Khenra
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Jet
+Mox Ruby
+Grizzly Bears
+Murder
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Earthshaker Khenra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Earthshaker Khenra)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Earthshaker Khenra
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Graveyard = Earthshaker Khenra
