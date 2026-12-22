@@ -34,6 +34,6 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::ANY.between(0, TargetSpec::ANY_NUMBER)])
         .divide(Divide { total: TargetSpec::COUNTED, reads: Some(verses) }),
     ],
-    granted_preventions: &[prevention::ANY_DAMAGE.text("Prevent the next damage that would be dealt to this target this turn.")],
+    granted_preventions: &[prevention::ANY_DAMAGE.text("Prevent the next X damage that would be dealt this turn to any number of targets, divided as you choose, where X is the number of verse counters on this enchantment.")],
     ..oracle::SERRAS_HYMN
 };
