@@ -1,0 +1,49 @@
+# Nemesis Trap: "If a white creature is attacking, you may pay {B}{B} rather than pay this spell's mana cost." Bot2 casts Benalish
+# Cavalry (white) on turn 4 and attacks with it on turn 6. Bot1 pays {B}{B} with two Swamps and exiles the attacker. Bot1 gets a
+# token copy of it, which is exiled at the beginning of the next end step (Bot2's turn 6 end step), so Bot1 has only its two
+# Swamps by then. Bot1 takes no combat damage.
+
+[Bot1 Deck]
+Swamp
+Nemesis Trap
+Swamp x20
+
+[Bot2 Deck]
+Benalish Cavalry
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Benalish Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Benalish Cavalry > Bot1)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Nemesis Trap.Cast(Bot2.Battlefield.Benalish Cavalry; Ability: Pay {B}{B})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.Benalish Cavalry.Token = true
+? Bot1.Battlefield.Benalish Cavalry.Power = 2
+? Exile = Benalish Cavalry
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Count = 2
+
+[Expect]
+Exile = Benalish Cavalry
+Bot1.Life = 20
+Bot2.Battlefield.Count = 2
