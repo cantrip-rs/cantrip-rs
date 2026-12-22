@@ -1,0 +1,26 @@
+# Blood Celebrant: "{B}, Pay 1 life: Add one mana of any color." Bot1 casts it off Mox Jet's black. Mox Ruby is untapped but makes red, not the {B} the cost
+# needs, so the ability is refused. On turn 3 Mox Jet pays {B}, Bot1 pays 1 life and the ability makes one red mana.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Blood Celebrant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Celebrant.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Blood Celebrant.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blood Celebrant.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Life = 19

@@ -1,0 +1,29 @@
+# Blood Celebrant's ability is a mana ability (CR 605.1a), activated while Bot1 pays for Lightning Bolt (CR 605.3a): Mox Jet's {B} and 1 life
+# become the {R} the Bolt needs. The life is paid once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Blood Celebrant
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Celebrant.Cast
+Bot1.Hand.Mox Jet.Cast
+[T1 Bot1.Main2]
+? Bot1.Mana =
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Blood Celebrant.Activate(Color: Red)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Life = 19
+Bot1.Mana =
+Bot2.Life = 17
