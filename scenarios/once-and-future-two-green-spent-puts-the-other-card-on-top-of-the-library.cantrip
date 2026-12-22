@@ -1,0 +1,45 @@
+# Once and Future: two green mana (a Forest and a Mox Emerald) with a black and a red are one green fewer than adamant asks: the first
+# target goes to Bot1's hand and the second on top of its library. The spell is exiled.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Lotus Petal
+Walking Ballista
+Once and Future
+Black Lotus
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Walking Ballista
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+
+Bot1.Hand.Once and Future.Cast
+Bot1.Target(Bot1.Graveyard.Walking Ballista)
+Bot1.Target(Bot1.Graveyard.Lotus Petal)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Walking Ballista
+Bot1.Library = Lotus Petal; Swamp; Swamp
+Bot1.Graveyard.Count = 0
+Exile = Once and Future

@@ -1,0 +1,53 @@
+# Once and Future with two green mana spent: Bot2 exiles the first target with Cling to Dust in response. The other target is still legal,
+# so the spell resolves (CR 608.2b): that card goes on top of the library, nothing goes to hand, and the spell is exiled.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Lotus Petal
+Walking Ballista
+Once and Future
+Forest x7
+Swamp
+Swamp
+
+[Bot2 Deck]
+Swamp
+Cling to Dust
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Once and Future.Cast
+Bot1.Target(Bot1.Graveyard.Walking Ballista)
+Bot1.Target(Bot1.Graveyard.Lotus Petal)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Cling to Dust.Cast(Bot1.Graveyard.Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+? Exile = Walking Ballista
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Library = Lotus Petal; Forest; Forest; Forest; Forest; Forest; Swamp; Swamp
+Bot1.Graveyard.Count = 0
+Exile = Once and Future; Walking Ballista

@@ -1,0 +1,44 @@
+# Once and Future: "up to one other target card". With two green mana spent and no second target, the one card goes to Bot1's hand, the
+# other card in the graveyard stays there and the library is as it was.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Lotus Petal
+Walking Ballista
+Once and Future
+Black Lotus
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Walking Ballista
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+
+Bot1.Hand.Once and Future.Cast
+Bot1.Target(Bot1.Graveyard.Walking Ballista)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Walking Ballista
+Bot1.Library = Swamp; Swamp
+Bot1.Graveyard = Lotus Petal
+Exile = Once and Future
