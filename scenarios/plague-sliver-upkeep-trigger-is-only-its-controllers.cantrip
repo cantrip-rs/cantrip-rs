@@ -1,0 +1,48 @@
+# Plague Sliver: "At the beginning of your upkeep..." reads the upkeep of the Sliver's controller. With no opponent Slivers, Bot1
+# takes 1 in its turn-3 upkeep and Bot2 takes nothing in its turn-4 upkeep (life 19 / 20). Turn transitions use explicit passes.
+
+[Bot1 Deck]
+Plague Sliver
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plague Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 20
