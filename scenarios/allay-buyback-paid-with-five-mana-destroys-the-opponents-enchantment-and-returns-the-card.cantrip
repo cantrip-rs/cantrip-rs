@@ -1,0 +1,57 @@
+# Allay with buyback costs {1}{W} plus {3}: five mana. Plains, Mox Pearl, Mox Jet, Mox Sapphire and Mox Ruby pay it.
+# "Destroy target enchantment." Bot2's Bad Moon goes to its owner's graveyard (CR 701.8a); Bot2's Mox Jet (an artifact, not an
+# enchantment) and Bot2 the player are refused. The buyback cost is paid, so the card returns to Bot1's hand as it resolves.
+
+[Bot1 Deck]
+Allay
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Bad Moon
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Bad Moon.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Allay.Cast(Bot2.Battlefield.Mox Jet; Kicked: 1)
+! Bot1.Hand.Allay.Cast(Bot2; Kicked: 1)
+Bot1.Hand.Allay.Cast(Bot2.Battlefield.Bad Moon; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Swamp; Mox Jet
+Bot2.Graveyard = Bad Moon
+Bot1.Hand = Allay; Island; Island
+Bot1.Graveyard.Count = 0
