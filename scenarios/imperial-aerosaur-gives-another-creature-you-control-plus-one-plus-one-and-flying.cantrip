@@ -1,0 +1,65 @@
+# Imperial Aerosaur {3}{W}, Flying: "When this creature enters, target creature you control gets +1/+1 and gains flying until end of turn"
+# with "another": here "another creature you control" (CR 115.1). Elvish Mystic and Ornithopter are the two other creatures, so the question
+# is asked; the Aerosaur itself is refused, and so is Bot2's Memnite (CR 115.1). The Mystic is 2/2 and flying until end of turn (CR 611.2a) and 1/1 without flying on turn 4
+# (CR 514.2); the Ornithopter (0/2) is not chosen and stays 0/2. Black Lotus (white) and Mox Jet pay the four mana.
+
+[Bot1 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Imperial Aerosaur
+Mox Jet
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Imperial Aerosaur.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Imperial Aerosaur)
+! Bot1.Target(Memnite)
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 2
+? Bot1.Battlefield.Elvish Mystic.Toughness = 2
+? Bot1.Battlefield.Elvish Mystic.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Imperial Aerosaur.Power = 3
+? Bot1.Battlefield.Imperial Aerosaur.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Elvish Mystic.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Imperial Aerosaur.Power = 3

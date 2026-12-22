@@ -1,0 +1,11 @@
+{
+  "name": "Imperial Aerosaur",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, another target creature you control gets +1/+1 and gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
