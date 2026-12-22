@@ -1,0 +1,66 @@
+# Sensei Golden-Tail trains any creature, an opponent's too, and its ability resolves without it (CR 113.7a): Bot2 answers
+# with Lightning Bolt on the Sensei, and Bot2's Hill Giant still gets the counter, bushido 1 and the type. On turn 4 the
+# Giant attacks and Bot1's Ornithopter blocks: the Giant's trigger is Bot2's and makes it a 4/4.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Sensei Golden-Tail
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Mountain
+Hill Giant
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sensei Golden-Tail.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Sensei Golden-Tail.Activate(Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sensei Golden-Tail)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Sensei Golden-Tail
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Counters.Training = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Ornithopter > Hill Giant)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 4
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Toughness = 4
+Bot2.Battlefield.Hill Giant.Subtypes = Giant; Samurai
+Bot1.Graveyard = Ornithopter; Sensei Golden-Tail
