@@ -1,0 +1,38 @@
+# Discovery is {1}{U/B}: "Surveil 2, then draw a card." Two red mana don't cast it, as the hybrid symbol takes blue or
+# black. Paid here with black. Of the top two cards Bot1 puts Counterspell into the graveyard and keeps Shock, and then
+# draws the Shock.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Discovery // Dispersal
+Mox Jet
+Island x3
+Counterspell
+Shock
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Discovery // Dispersal.Cast(Ability: Discovery; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Discovery // Dispersal.Cast(Ability: Discovery)
+? Bot1.Mana =
+? Stack.Discovery.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Shock | Counterspell)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Shock
+Bot1.Graveyard = Discovery // Dispersal; Counterspell
+Bot1.Library.Count = 11

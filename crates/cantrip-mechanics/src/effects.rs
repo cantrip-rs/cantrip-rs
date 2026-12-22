@@ -2078,7 +2078,8 @@ pub fn surveil(g: &mut dyn Game, item: &StackItem, n: usize) -> Result<(), Suspe
 }
 
 /// "Surveil 2, then draw a card" (CR 701.25, 121.1, 608.2c): the surveil is complete, its own triggers waiting, before the
-/// draw. Test of Priorities' first mode and Found Footage's sacrifice ability print it.
+/// draw. Test of Priorities' first mode, Discovery // Dispersal and Found Footage's sacrifice
+/// ability print it.
 pub fn surveil_2_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     surveil(g, item, 2)?;
     draw(g, item, 1)

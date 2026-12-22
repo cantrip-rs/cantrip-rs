@@ -1,0 +1,79 @@
+# Dispersal is {3}{U}{B}, cast at instant speed in Bot2's turn: "Each opponent returns a nonland permanent they control
+# with the greatest mana value among permanents they control to its owner's hand, then discards a card." Bot2 chooses
+# between two permanents of mana value 2, Watchwolf and Crusade, and Eager Cadet (1) isn't one of the choices. It
+# returns the Crusade and then discards a card of its choice. Bot3 has only a land: it returns nothing and still
+# discards (the ruling). Bot1, no opponent, keeps its permanents and hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Sol Ring
+Discovery // Dispersal
+Memnite
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Plains
+Watchwolf
+Eager Cadet
+Crusade
+Plains x15
+
+[Bot3 Deck]
+Forest
+Bronze Sable
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Eager Cadet.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Crusade.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Discovery // Dispersal.Cast(Ability: Dispersal)
+? Bot1.Mana =
+? Stack.Dispersal.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Eager Cadet)
+Bot2.Choose(Crusade)
+Bot2.Choose(Crusade)
+Bot3.Choose(Bronze Sable)
+
+[Expect]
+Bot2.Battlefield = Eager Cadet; Mox Emerald; Mox Pearl; Plains; Plains; Watchwolf
+Bot2.Graveyard = Crusade
+Bot3.Graveyard = Bronze Sable
+Bot3.Battlefield = Forest
+Bot1.Hand = Island; Island; Memnite
