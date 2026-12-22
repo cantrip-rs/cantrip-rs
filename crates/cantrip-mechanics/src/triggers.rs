@@ -246,6 +246,15 @@ pub fn token_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Opt
     }
 }
 
+/// "Whenever a creature token you control enters" (CR 603.6a): `token_you_control_enters` for a token that entered as a creature
+/// (CR 111.1, 205.2a). The event's subject is the token. Anointer Priest and Securitron Squadron print it.
+pub fn creature_token_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, .. } if q.chars(*new).is(CardType::Creature) => token_you_control_enters(q, me, event),
+        _ => None,
+    }
+}
+
 /// The card types `nontoken_you_control_enters` and `another_nontoken_you_control_enters` are parameterised by (`CardType as u8`).
 pub const ARTIFACT_TYPE: u8 = CardType::Artifact as u8;
 pub const CREATURE_TYPE: u8 = CardType::Creature as u8;
