@@ -1,0 +1,47 @@
+# Lunar Avenger: each activation is a new choice. The turn it is cast, with five counters, it can't attack until one buys haste; a second
+# buys first strike. It attacks as a 5/5 (2/2 and three counters). On the next turn both keywords are gone.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Lunar Avenger
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lunar Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lunar Avenger.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(haste)
+Bot1.Battlefield.Lunar Avenger.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(first strike)
+? Bot1.Battlefield.Lunar Avenger.Keywords = FirstStrike; Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Lunar Avenger > Bot2)
+[T2 Bot2.Main1]
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Battlefield.Lunar Avenger.Keywords = (absent)
+Bot1.Battlefield.Lunar Avenger.Counters.PlusOnePlusOne = 3

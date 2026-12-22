@@ -1,0 +1,49 @@
+# Lunar Avenger: "Remove a +1/+1 counter from this creature: This creature gains your choice of flying, first strike, or haste until end
+# of turn." Turn 5 it removes one of its five counters and the controller chooses flying: it has flying, a 6/6 with four counters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Lunar Avenger
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lunar Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lunar Avenger.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Flying)
+
+[Expect]
+Bot1.Battlefield.Lunar Avenger.Keywords = Flying
+Bot1.Battlefield.Lunar Avenger.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Lunar Avenger.Power = 6
+Bot1.Battlefield.Lunar Avenger.Toughness = 6
