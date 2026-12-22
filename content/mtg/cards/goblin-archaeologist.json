@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Archaeologist",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{R}, {T}: Flip a coin. If you win the flip, destroy target artifact and untap this creature. If you lose the flip, sacrifice this creature."
+}
