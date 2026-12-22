@@ -1,0 +1,38 @@
+# Slingbow Trap: "If a black creature with flying is attacking, you may pay {G} rather than pay this spell's mana cost." Bot2 casts
+# Basilica Screecher (black, flying) on turn 4 with two Swamps and attacks with it on turn 6. Bot1's Mox Emerald pays {G} and the
+# Trap destroys the attacking flyer before damage, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Slingbow Trap
+Forest x20
+
+[Bot2 Deck]
+Basilica Screecher
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Basilica Screecher.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Basilica Screecher)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Slingbow Trap.Cast(Bot2.Battlefield.Basilica Screecher; Ability: Pay {G})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Basilica Screecher
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Count = 1
+Bot1.Life = 20
