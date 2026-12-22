@@ -1,0 +1,54 @@
+# Pale Rider of Trostad has skulk (CR 702.118b): it can't be blocked by creatures with greater power. On turn 5 Bot2's Juggernaut (5 power,
+# untapped) is refused as a blocker, while its Memnite (1 power) may block; Bot2 blocks with the Memnite, so no damage goes through.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Pale Rider of Trostad
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Juggernaut
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pale Rider of Trostad.Cast
+Bot1.Pass
+Bot1.Choose(Island)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Pale Rider of Trostad > Bot2)
+! Bot2.Block(Juggernaut > Pale Rider of Trostad)
+Bot2.Block(Memnite > Pale Rider of Trostad)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Juggernaut.Power = 5
+Bot1.Battlefield.Pale Rider of Trostad.Power = 3
