@@ -1,0 +1,6 @@
+{
+  "name": "Path of the Ghosthunter",
+  "manaCost": "{X}{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create X 1/1 white Spirit creature tokens with flying.\nWill of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues."
+}
