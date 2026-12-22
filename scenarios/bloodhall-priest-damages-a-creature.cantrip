@@ -1,0 +1,46 @@
+# Bloodhall Priest's "any target" (CR 115.4) can be a creature: attacking on turn 3 with Bot1's hand empty, it deals 2 damage to Bot2's
+# Kraken Hatchling (0/4), and Bot2 loses only the 4 combat damage after the 2 of the enters trigger.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Bloodhall Priest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bloodhall Priest.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodhall Priest > Bot2)
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Kraken Hatchling.Damage = 2
+
+[Expect]
+Bot2.Life = 14

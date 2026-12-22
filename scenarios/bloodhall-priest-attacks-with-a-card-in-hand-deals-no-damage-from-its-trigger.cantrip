@@ -1,0 +1,38 @@
+# Bloodhall Priest's attack trigger has the intervening "if you have no cards in hand" (CR 603.4): on turn 3 Bot1 still holds an Island
+# after playing one, so the trigger is not put on the stack. Only the 4 combat damage gets through: Bot2 ends at 16.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Bloodhall Priest
+Island x23
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bloodhall Priest.Cast
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodhall Priest > Bot2)
+
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
