@@ -1,0 +1,34 @@
+# Partner with Yannik, Scavenging Sentinel (CR 702.124j): Bot1 targets itself, cannot take the Memnite, reveals Yannik,
+# Scavenging Sentinel and puts it into its hand, then shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Nikara, Lair Scavenger
+Island x5
+Memnite
+Yannik, Scavenging Sentinel
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nikara, Lair Scavenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Yannik, Scavenging Sentinel)
+? Bot1.Revealed = Yannik, Scavenging Sentinel
+
+[Expect]
+Bot1.Hand.Yannik, Scavenging Sentinel.Power = 3
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

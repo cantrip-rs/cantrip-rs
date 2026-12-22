@@ -1,0 +1,70 @@
+# Nikara's "if it had one or more counters on it" (CR 603.10a, 122.1): Toothy is cast on turn 3 after Bot1's draw, so it has
+# no counter. Bot2's Lightning Bolt kills it on turn 4 and Nikara does not trigger: Bot1 stays at 20 life and its library
+# keeps 14 cards (the turn-3 draw only).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Nikara, Lair Scavenger
+Toothy, Imaginary Friend
+Swamp
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nikara, Lair Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toothy, Imaginary Friend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Toothy, Imaginary Friend)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Toothy, Imaginary Friend = (absent)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Toothy, Imaginary Friend = (absent)
+Bot1.Battlefield.Nikara, Lair Scavenger.Power = 2
+Bot1.Life = 20
+Bot1.Library.Count = 14

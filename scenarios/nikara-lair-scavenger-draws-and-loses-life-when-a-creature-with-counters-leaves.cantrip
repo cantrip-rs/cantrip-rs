@@ -1,0 +1,70 @@
+# Nikara's "Whenever another creature you control leaves the battlefield, if it had one or more counters on it, you draw a
+# card and you lose 1 life." (CR 603.6c, 603.10a, 122.1): Toothy gets a +1/+1 counter from Bot1's turn-5 draw, then Bot2's
+# Lightning Bolt kills it on turn 6. Toothy's own "draw a card for each +1/+1 counter" makes one card and Nikara makes one
+# card and costs Bot1 1 life (20 -> 19). Library 15 -> 11.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Nikara, Lair Scavenger
+Toothy, Imaginary Friend
+Swamp
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nikara, Lair Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toothy, Imaginary Friend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Toothy, Imaginary Friend.Power = 2
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Toothy, Imaginary Friend)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Toothy, Imaginary Friend = (absent)
+
+[Expect]
+Bot1.Battlefield.Toothy, Imaginary Friend = (absent)
+Bot1.Battlefield.Nikara, Lair Scavenger.Power = 2
+Bot1.Life = 19
+Bot1.Library.Count = 11
+Bot1.Battlefield.Nikara, Lair Scavenger.Keywords = Menace
