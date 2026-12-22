@@ -1,0 +1,8 @@
+{
+  "name": "Predatory Sliver",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sliver creatures you control get +1/+1."
+}
