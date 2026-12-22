@@ -1,0 +1,67 @@
+# Gray Slaad (CR 604.1): with three creature cards in Bot1's graveyard (Entropic Decay mills Grizzly Bears x3 and a Swamp, CR 701.17a) the
+# static ability does not apply, so the 4/1 has neither menace nor deathtouch. On turn 7 Bot2's single Grizzly Bears may block it legally,
+# and the block happens (CR 509.1b); the 4/1 and the 2/2 both die.
+
+[Bot1 Deck]
+Gray Slaad
+Swamp x6
+Grizzly Bears x4
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Exile.Gray Slaad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Gray Slaad > Bot2)
+Bot2.Block(Grizzly Bears > Gray Slaad)
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20

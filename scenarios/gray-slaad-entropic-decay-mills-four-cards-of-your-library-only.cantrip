@@ -1,0 +1,38 @@
+# Entropic Decay (CR 701.17a): "Mill four cards." on turn 3 moves the top four cards of Bot1's library, Grizzly Bears x3 and a Swamp, to
+# Bot1's graveyard and nothing of Bot2's. The Adventure then goes to exile (CR 716.3d).
+
+[Bot1 Deck]
+Gray Slaad
+Swamp x6
+Grizzly Bears x4
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gray Slaad.Cast(Ability: Entropic Decay)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 19
+Bot2.Graveyard.Count = 0
+Exile = Gray Slaad
