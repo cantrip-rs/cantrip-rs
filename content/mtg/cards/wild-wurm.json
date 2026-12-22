@@ -1,0 +1,8 @@
+{
+  "name": "Wild Wurm",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Wurm",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "When this creature enters, flip a coin. If you lose the flip, return this creature to its owner's hand."
+}
