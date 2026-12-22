@@ -292,6 +292,23 @@ pub fn cast_only_before_blockers(q: &dyn Query, _: &Asker) -> bool {
     matches!(q.state().turn.step(), Step::BeginCombat | Step::DeclareAttackers)
 }
 
+/// "Cast this spell only during combat after blockers are declared" (CR 506.8b, 506.8c): from the beginning of the declare
+/// blockers step through the end of combat step of any combat phase, whether or not a creature blocked. A combat phase that
+/// skipped its declare blockers step, nothing attacking (CR 508.8), has no such time, its end of combat step included (CR
+/// 506.8f). Aleatory and Chaotic Strike print it.
+pub fn cast_only_after_blockers(q: &dyn Query, _: &Asker) -> bool {
+    match q.state().turn.step() {
+        Step::DeclareBlockers | Step::CombatDamage => true,
+        // This combat phase's own declare blockers step: it has begun since the phase did.
+        Step::EndOfCombat => q.history().this_turn().iter().rev().find_map(|r| match r.event {
+            Event::StepBegan { step: Step::DeclareBlockers } => Some(true),
+            Event::StepBegan { step: Step::BeginCombat } => Some(false),
+            _ => None,
+        }) == Some(true),
+        _ => false,
+    }
+}
+
 /// "Cast this spell / activate only before blockers are declared" (CR 506.8b, 506.8d, 506.8e, 506.8g): the turn has not reached the
 /// declare blockers step of its first combat phase - any step before it, so a precombat main phase too, but not a later combat
 /// phase's steps, even when an effect ended the first before blockers were declared (CR 725.2d), nor the end of combat step of

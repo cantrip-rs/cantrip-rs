@@ -1175,6 +1175,16 @@ pub fn first_target_cant_attack_or_block_this_turn(g: &mut dyn Game, item: &Stac
     Ok(())
 }
 
+/// "Flip a coin. If you lose the flip, return this creature to its owner's hand" (CR 705.1, 400.3): the ability's controller
+/// makes the flip, and a lost flip returns the source. Scoria Wurm (upkeep trigger) and Wild Wurm (enters trigger) print it.
+pub fn flip_or_return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if g.flip_coin(item.controller) {
+        return Ok(());
+    }
+    g.end_sentence();
+    return_this_to_hand(g, item)
+}
+
 /// "Draw N cards" (CR 121.1). Chromatic Star and Mind Stone print "draw a card"; Coveted Jewel and Bankrupt in Blood draw
 /// three.
 pub fn draw(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<(), Suspend> {
