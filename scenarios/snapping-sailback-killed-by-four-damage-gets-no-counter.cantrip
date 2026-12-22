@@ -1,0 +1,36 @@
+# Flame Slash deals exactly lethal damage to Snapping Sailback (4/4): it is put into the graveyard before its trigger resolves, and there it
+# is a new object that gets no counter (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Snapping Sailback
+Island x20
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Snapping Sailback.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Snapping Sailback)
+Bot2.Pass
+Bot1.Pass
+? Stack = Snapping Sailback
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Snapping Sailback; Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Jet

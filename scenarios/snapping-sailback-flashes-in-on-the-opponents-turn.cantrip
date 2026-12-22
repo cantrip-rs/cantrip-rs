@@ -1,0 +1,36 @@
+# Snapping Sailback (4/4, {4}{G}, Flash, CR 702.8) is not cast on turn 1. On turn 2, in Bot2's main phase, after Bot2 passes without a
+# spell, Bot1 casts it with Black Lotus (GGG), Mox Emerald and Mox Jet (5 mana): it resolves on Bot2's turn and is on Bot1's battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Snapping Sailback
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Snapping Sailback.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Snapping Sailback.Power = 4
