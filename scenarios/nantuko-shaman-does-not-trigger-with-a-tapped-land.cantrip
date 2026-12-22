@@ -1,0 +1,31 @@
+# Nantuko Shaman (CR 603.4): Bot1 taps its Forest for the {G}, so as the Shaman enters Bot1 controls a tapped land and the
+# ability doesn't trigger.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Nantuko Shaman
+Forest x17
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nantuko Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nantuko Shaman.Power = 3
+Bot1.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
