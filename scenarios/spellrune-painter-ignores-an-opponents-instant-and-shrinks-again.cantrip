@@ -1,0 +1,55 @@
+# Spellrune Painter, "Whenever you cast an instant or sorcery spell": Bot2's Lightning Bolt on turn 2 gives it nothing. Bot1's own on turn 3
+# makes it 3/4, and on turn 4 it is 2/3 again (CR 514.2). Bot2 casts nothing on turn 4, so turn 5 is night: a second Bolt makes
+# Spellrune Howler 5/6, and on turn 6 it is 3/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Spellrune Painter
+Lightning Bolt x2
+Mountain x24
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spellrune Painter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Spellrune Painter.Power = 2
+? Bot1.Battlefield.Spellrune Painter.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spellrune Painter.Power = 3
+? Bot1.Battlefield.Spellrune Painter.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Spellrune Painter.Power = 2
+? Bot1.Battlefield.Spellrune Painter.Toughness = 3
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spellrune Howler.Power = 5
+? Bot1.Battlefield.Spellrune Howler.Toughness = 6
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Spellrune Howler.Power = 3
+Bot1.Battlefield.Spellrune Howler.Toughness = 4

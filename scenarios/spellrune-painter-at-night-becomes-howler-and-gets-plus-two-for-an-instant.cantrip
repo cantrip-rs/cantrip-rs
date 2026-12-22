@@ -1,0 +1,56 @@
+# Spellrune Howler at night (CR 702.145c, 611.2a, 732.1): Bot2 casts nothing on turn 2, so turn 3 is night. The Painter turns over into
+# Spellrune Howler (3/4, Nightbound) and the front is gone. Lightning Bolt cast on turn 3 gives +2/+2 until end of turn: the Howler is 5/6
+# while the Bolt resolves, and the Bolt deals 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spellrune Painter
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spellrune Painter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Spellrune Howler.Power = 3
+? Bot1.Battlefield.Spellrune Howler.Toughness = 4
+? Bot1.Battlefield.Spellrune Howler.Keywords = Nightbound
+? Bot1.Battlefield.Spellrune Howler.Transformed = true
+? Bot1.Battlefield.Spellrune Painter = (absent)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spellrune Howler.Power = 5
+? Bot1.Battlefield.Spellrune Howler.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Spellrune Howler.Power = 5
+Bot1.Battlefield.Spellrune Howler.Toughness = 6
+Bot1.Battlefield.Spellrune Howler.Transformed = true
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Black Lotus

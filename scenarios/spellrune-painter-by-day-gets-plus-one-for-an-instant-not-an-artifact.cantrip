@@ -1,0 +1,61 @@
+# Spellrune Painter by day (CR 603.1, 611.2a, 702.145c): Bot1's Painter (2/3) enters on turn 1, so it is day. On turn 2 Bot2 casts Black Lotus,
+# so turn 3 stays day. On turn 3 Bot1 casts Black Lotus (an artifact, not an instant or sorcery): no trigger, the Painter stays 2/3. Then
+# Lightning Bolt (an instant) is cast: the trigger gives +1/+1 until end of turn, so the Painter is 3/4 when the Bolt is resolving, and the
+# Bolt deals 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spellrune Painter
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spellrune Painter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Spellrune Painter.Power = 2
+? Bot1.Battlefield.Spellrune Painter.Toughness = 3
+? Bot1.Battlefield.Spellrune Painter.Keywords = Daybound
+? Bot1.Battlefield.Spellrune Painter.Transformed = (absent)
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spellrune Painter.Power = 2
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spellrune Painter.Power = 3
+? Bot1.Battlefield.Spellrune Painter.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Spellrune Painter.Power = 3
+Bot1.Battlefield.Spellrune Painter.Toughness = 4
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Black Lotus
