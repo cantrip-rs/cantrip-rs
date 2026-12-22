@@ -3699,11 +3699,22 @@ pub fn damage_that_player(g: &mut dyn Game, item: &StackItem, n: u32) -> Result<
 }
 
 /// "Target player loses `N` life" and "target opponent loses `N` life" (CR 119.3): the first target, which loses nothing if it is no longer
-/// a legal target (CR 608.2b). Which players may be chosen is the card's own target. Sweettooth Witch (2) and Dubious Delicacy (3) print it.
+/// a legal target (CR 608.2b). Which players may be chosen is the card's own target. Sweettooth Witch (2), Dubious Delicacy (3) and Geralf's
+/// Messenger (2, an opponent) print it.
 pub fn target_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
     g.lose_life(player, N);
     Ok(())
+}
+
+/// "They can't gain life for the rest of the game" (CR 119.7, 611.2a): each of `players`, from now until the game ends, whatever becomes of
+/// the ability's source; one instruction. Screaming Nemesis and Stigma Lasher print it.
+pub fn cant_gain_life_for_the_rest_of_the_game(g: &mut dyn Game, item: &StackItem, players: &[PlayerId]) {
+    instruction(g, |g| {
+        for &player in players {
+            g.add_effect(item.object, item.object, EffectKind::CantGainLife(player), Duration::Indefinite);
+        }
+    });
 }
 
 /// "That player loses `N` life" (CR 119.3): the player a trigger fired about (`Fired::about(Target::Player(..))`, its subject). Kai
