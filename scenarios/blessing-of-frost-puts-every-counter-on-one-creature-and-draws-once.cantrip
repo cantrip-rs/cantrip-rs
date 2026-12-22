@@ -1,0 +1,59 @@
+# Blessing of Frost (CR 122.1, 608.2d, 608.2h): the same three {S} as the first scenario, but all three counters go on Memnite, which
+# becomes a 4/4 and so draws one card. Icehide Golem is a creature Bot1 controls and is a decoy: it gets no counter and stays a 2/2,
+# so it does not draw. The counters are on Memnite only and the draw is one, not one per creature.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Mox Pearl
+Icehide Golem
+Memnite
+Snow-Covered Island
+Snow-Covered Plains
+Blessing of Frost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blessing of Frost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Memnite)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Icehide Golem.Power = 2
+Bot1.Battlefield.Icehide Golem.Counters.PlusOnePlusOne = (absent)

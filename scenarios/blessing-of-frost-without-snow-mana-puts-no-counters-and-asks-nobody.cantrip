@@ -1,0 +1,50 @@
+# Blessing of Frost (CR 107.3, 601.2h, 608.2d): paid with basic Forest, Plains and Island plus Mox Pearl, so no {S} is spent and X is 0.
+# With only three mana on turn 3 the cast is refused (CR 601.2f, a {3}{G} spell). On turn 5 it resolves with nothing distributed:
+# Bot1 is never asked to place a counter, Memnite stays a 1/1 with no counters, and no card is drawn.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Memnite
+Blessing of Frost
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Blessing of Frost.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blessing of Frost.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,53 @@
+# Blessing of Frost ({3}{G}, CR 601.2h, 106.3): the pool on turn 7 holds a Snow-Covered Forest's {G}, a basic Forest's {G}, two
+# Snow-Covered Islands' {U}, and Mox Pearl's {W}. The payer must choose which {G} pays the {G} pip, so the choice is named by
+# kind: the Snow-Covered Forest's {G} (snow), two {U} (snow) and Mox Pearl's {W} pay the four mana. Three snow mana is spent, so
+# X is 3 and Memnite (1/1) gets three counters and becomes a 4/4, and the basic Forest's {G} is left in the pool. A payer who
+# spent the basic Forest's {G} instead would get X of 2.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Mox Pearl
+Memnite
+Forest
+Snow-Covered Island
+Snow-Covered Island
+Blessing of Frost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blessing of Frost.Cast(Spend: G Snow, U Snow, U Snow, W)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
