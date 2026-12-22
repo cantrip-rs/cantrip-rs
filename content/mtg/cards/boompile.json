@@ -1,0 +1,6 @@
+{
+  "name": "Boompile",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{T}: Flip a coin. If you win the flip, destroy all nonland permanents."
+}
