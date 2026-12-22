@@ -1,0 +1,53 @@
+# Ley Weaver's "{T}: Untap two target lands." takes exactly two target lands (CR 601.2c, 602.2b): on turn 5 Bot1 has three
+# lands in play (Island#1, Island#2, Mountain), so a three-land target is refused. Then the two Islands are the two targets
+# and the ability resolves, tapping Ley Weaver. Ley Weaver was cast on turn 1 for {3}{G} from four Moxen. The one-land
+# refusal is ley-weaver-cannot-be-activated-with-fewer-than-two-lands.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ley Weaver
+Island
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ley Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Ley Weaver.Activate
+! Bot1.Target(Island#1; Island#2; Mountain)
+Bot1.Target(Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ley Weaver.Tapped = true
