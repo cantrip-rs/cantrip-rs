@@ -1,0 +1,45 @@
+# Memnite's attack on turn 3 makes Bot2 lose life, and Rix is cast for spectacle {2}{B}{R}. Reflections of Littjara, on the battlefield
+# with Human chosen, copies the spell. The copy was not cast, but its spectacle cost was paid as the original's was (CR 707.10): the token
+# discards the empty hand and draws three cards, then Rix itself discards those three and draws three more.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+Reflections of Littjara
+Rix Maadi Reveler
+Memnite
+Mox Ruby
+Black Lotus
+Swamp x3
+Plains x3
+Island x4
+
+[Bot2 Deck]
+Lightning Bolt x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Reflections of Littjara)
+Bot1.Modes(Human)
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rix Maadi Reveler.Cast(Ability: Spectacle)
+? Bot1.Mana =
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Ruby; Memnite; Reflections of Littjara; Rix Maadi Reveler; Rix Maadi Reveler
+Bot1.Hand = Plains; Plains; Plains
+Bot1.Graveyard = Swamp; Swamp; Swamp; Black Lotus; Show and Tell; Black Lotus
+Bot1.Library.Count = 4
