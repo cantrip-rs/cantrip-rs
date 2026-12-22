@@ -1,0 +1,8 @@
+{
+  "name": "Skullsnatcher",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat Ninja",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Ninjutsu {B} ({B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, exile up to two target cards from that player's graveyard."
+}
