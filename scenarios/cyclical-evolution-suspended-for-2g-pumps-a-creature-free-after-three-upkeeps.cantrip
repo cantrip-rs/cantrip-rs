@@ -1,0 +1,48 @@
+# Cyclical Evolution's Suspend 3 (CR 702.62a): Bot1 pays {2}{G} on turn five; the counters come off at turns seven, nine and
+# eleven, and the last removal casts it for free on Bot2's Ornithopter. It is 3/5 when the pump resolves (CR 611.2a), and the
+# card then exiles itself again with three time counters.
+
+[Bot1 Deck]
+Cyclical Evolution
+Forest x19
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Cyclical Evolution.Suspend
+? Bot1.Exile.Cyclical Evolution.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Exile.Cyclical Evolution.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Exile.Cyclical Evolution.Counters.Time = 1
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Toughness = 5
+Exile.Count = 1
+Bot1.Exile.Cyclical Evolution.Counters.Time = 3
