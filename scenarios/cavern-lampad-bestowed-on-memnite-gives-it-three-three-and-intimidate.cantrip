@@ -1,0 +1,61 @@
+# Cavern Lampad bestowed for {5}{B} (CR 702.103) on Bot1's Memnite (turn 5: Black Lotus for three Black and three Swamps). As an Aura it
+# gives the enchanted Memnite +2/+2 (CR 613.4c): 3/3, and the Memnite has intimidate (CR 702.13) from the Aura's static ability
+# (CR 613.1f): Bot2's green Llanowar Elves can't block it, and Bot2's Ornithopter, an artifact creature, can.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Memnite
+Cavern Lampad
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cavern Lampad.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = Intimidate
+Bot2.Life = 20
+Bot1.Battlefield.Cavern Lampad.AttachedTo = Memnite
