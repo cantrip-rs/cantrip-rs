@@ -1,0 +1,85 @@
+# Connive's target: "creature with power 2 or less" (CR 115.1, 608.2b). Turn 8 Bot2 casts Stone Giant (power 3), so on turn 9 the
+# Connive card is refused with Stone Giant as its target. Embereth Shieldbreaker (power 2, the boundary) is a legal target, and Bot1 gains it. The hybrid pips are paid by two Islands and the {2} by two Mountains.
+
+[Bot1 Deck]
+Island
+Island
+Mountain
+Mountain
+Connive // Concoct
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mountain
+Forest
+Embereth Shieldbreaker
+Stone Giant
+Mountain
+Forest
+Forest
+Forest x13
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Embereth Shieldbreaker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Stone Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Hand.Connive // Concoct.Cast(Stone Giant; Ability: Connive)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Connive // Concoct.Cast(Embereth Shieldbreaker; Ability: Connive)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot1.Battlefield.Embereth Shieldbreaker.Power = 2
+Bot2.Battlefield.Stone Giant.Power = 3
