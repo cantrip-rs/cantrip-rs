@@ -1,0 +1,55 @@
+# Noise Marine counts the spells "you've cast this turn". Bot1 cast three on turn 1 and Bot2 casts Shock in Bot1's upkeep on turn 3: none of
+# those count. Cascade finds Ornithopter and Bot1 declines it, so it is not cast and counts for nothing. With the Marine alone Sonic Blaster deals 1,
+# here to a creature: Bot2's Wall of Stone has 1 damage.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Jet
+Memnite
+Noise Marine
+Forest x2
+Forest
+Ornithopter
+Forest x8
+[Bot2 Deck]
+Mountain
+Black Lotus
+Wall of Stone
+Shock
+Mountain x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Noise Marine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Wall of Stone)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 1
+Bot2.Life = 20
+Bot1.Battlefield = Memnite; Mountain; Mox Jet; Noise Marine
+Bot1.Library.Count = 9
