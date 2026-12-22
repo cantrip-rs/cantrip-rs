@@ -1,0 +1,59 @@
+# Give // Take fused (CR 702.102, 608.2b): cast from the hand for {4}{G}{U} from six sources, both halves targeting Bot1's own
+# Ornithopter, chosen on cast. Give resolves first (left half), so Take removes the three counters it just got and draws three:
+# the hand goes 2 -> 5. Had Take resolved first it would have drawn none.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Forest
+Island
+Ornithopter
+Give // Take
+Forest
+Forest
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Give // Take.Cast(Ability: Fuse)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Stack.Give // Take.ManaValue = 6
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Give // Take
