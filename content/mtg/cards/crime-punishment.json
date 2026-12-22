@@ -1,0 +1,3 @@
+{"name": "Crime // Punishment", "oracleText": "", "halves": [
+{"name": "Crime", "manaCost": "{3}{W}{B}", "type": "Sorcery", "oracleText": "Put target creature or enchantment card from an opponent's graveyard onto the battlefield under your control."},
+{"name": "Punishment", "manaCost": "{X}{B}{G}", "type": "Sorcery", "oracleText": "Destroy each artifact, creature, and enchantment with mana value X."}]}

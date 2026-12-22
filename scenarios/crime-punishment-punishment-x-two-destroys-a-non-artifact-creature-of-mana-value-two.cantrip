@@ -1,0 +1,54 @@
+# Punishment, {X}{B}{G}, with X = 2 on turn 7 destroys Bot1's own Grizzly Bears, a creature with mana value 2 that is not an artifact.
+# Bears is cast on turn 3 with two Forests; Punishment then costs four: Swamp (B), Forest (G), Forest and Island (two generic).
+# Lands: Forest turn 1, Forest turn 3, Swamp turn 5, Island turn 7. Punishment is not a target spell, so only X is chosen.
+
+[Bot1 Deck]
+Forest
+Grizzly Bears
+Forest
+Swamp
+Crime // Punishment
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Crime // Punishment.Cast(Ability: Punishment; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 2
