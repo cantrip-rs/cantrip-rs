@@ -1,0 +1,8 @@
+{
+  "name": "Fickle Efreet",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Efreet",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks or blocks, flip a coin at end of combat. If you lose the flip, an opponent gains control of this creature."
+}
