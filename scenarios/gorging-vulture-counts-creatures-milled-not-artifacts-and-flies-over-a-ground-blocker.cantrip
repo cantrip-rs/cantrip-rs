@@ -1,0 +1,68 @@
+# Gorging Vulture: "Flying. When this creature enters, mill four cards. You gain 1 life for each creature card milled this way." Bot1
+# casts it on turn 1 for {2}{B} from three Moxes. The top four cards are Mox Sapphire, Ornithopter, Swamp, Ornithopter: three artifacts,
+# but only two creature cards, so Bot1 gains 2 (20 -> 22), not 3 (CR 119.3). On turn 3 the Vulture attacks, and Bot2's Grizzly Bears
+# cannot block it: flying (CR 702.9b). Bot2 takes 2 (20 -> 18).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Gorging Vulture
+Swamp
+Swamp
+Swamp
+Mox Sapphire
+Ornithopter
+Swamp
+Ornithopter
+Swamp x6
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest x2
+Island x3
+Island
+Mox Pearl
+Mox Ruby
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorging Vulture.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gorging Vulture > Bot2)
+! Bot2.Block(Grizzly Bears > Gorging Vulture)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Gorging Vulture.Power = 2
