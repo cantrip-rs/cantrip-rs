@@ -1,0 +1,44 @@
+# Whiplash Trap: "If an opponent had two or more creatures enter the battlefield under their control this turn, you may pay
+# {U}". Bot2 casts two Memnites on turn 2. "Return two target creatures to their owners' hands" takes exactly two: one or
+# three is refused. Bot1 takes its own Ornithopter, there since turn 1, and one of the Memnites: each goes to its own
+# owner's hand.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Whiplash Trap
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whiplash Trap.Cast(Ability: Pay {U})
+! Bot1.Target(Bot2.Battlefield.Memnite#1)
+! Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2)
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Memnite#1)
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Island
+Bot2.Battlefield.Count = 1
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Whiplash Trap
+Bot2.Graveyard.Count = 0
