@@ -1,0 +1,58 @@
+# {S}: Frostwalla gets +2/+2 until end of turn, and only once each turn (CR 602.5b). Bot1 casts it on turn 3 with three mana from
+# pooled sources, and on turn 5 pays {S} from a Snow-Covered Forest: 2/2 becomes 4/4. A second activation the same turn is refused
+# although a second snow land is untapped, so it stays 4/4. On turn 7 the pump has ended and a new activation makes it 4/4 again.
+
+[Bot1 Deck]
+Mox Emerald
+Snow-Covered Forest
+Frostwalla
+Snow-Covered Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Snow-Covered Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Frostwalla.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Frostwalla.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Frostwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Frostwalla.Power = 4
+! Bot1.Battlefield.Frostwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostwalla.Power = 4
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Frostwalla.Power = 2
+Bot1.Battlefield.Snow-Covered Forest#2.Activate
+Bot1.Battlefield.Frostwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostwalla.Power = 4
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Frostwalla.Power = 4
+Bot1.Battlefield.Frostwalla.Toughness = 4

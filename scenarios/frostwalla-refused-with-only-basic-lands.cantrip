@@ -1,0 +1,44 @@
+# Frostwalla's {S} needs snow mana: with two Forests and Mox Emerald pooled the activation is refused and Frostwalla stays 2/2
+# (CR 107.4h). A Snow-Covered Forest is then played and the same activation pays {S}: 4/4.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Frostwalla
+Forest
+Snow-Covered Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Frostwalla.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Frostwalla.Activate(Cost: short)
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Frostwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostwalla.Power = 4
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Frostwalla.Power = 4
