@@ -1,0 +1,46 @@
+# Acquisitions Expert with a Universal Automaton is a party of two, but Bot2 has one card in hand, Counterspell, and reveals that one
+# (CR 609.3). Bot1 chooses it and it is discarded.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Acquisitions Expert
+Swamp
+Swamp
+Swamp
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Counterspell
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Acquisitions Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand =
+Bot2.Graveyard = Counterspell
