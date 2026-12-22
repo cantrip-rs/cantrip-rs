@@ -1,0 +1,44 @@
+# Blood (CR 120.3, 608.2h): {R}{G}, "Target creature you control deals damage equal to its power to any target." Bot1's Llanowar Elves
+# (power 1) deals 1 to Bot2's Llanowar Elves (1/1), which dies. A one-power source shows that Blood uses the power itself, not a
+# larger number: a source with power 2 would deal 2 and hide an off-by-one in the power test.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mountain
+Flesh // Blood
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flesh // Blood.Cast(Ability: Blood)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Flesh // Blood
