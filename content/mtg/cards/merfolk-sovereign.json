@@ -1,0 +1,8 @@
+{
+  "name": "Merfolk Sovereign",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Merfolk Noble",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Merfolk creatures you control get +1/+1.\n{T}: Target Merfolk creature can't be blocked this turn."
+}
