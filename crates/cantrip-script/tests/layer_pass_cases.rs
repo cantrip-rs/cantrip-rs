@@ -424,6 +424,14 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts Treasures its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+1 for each",
     ),
     (
+        "Lashwrithe",
+        "its effect counts the Swamps its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for each Swamp, basic or not, none for an opponent's, and the count of another land type once the word is changed",
+    ),
+    (
+        "Tangleweave Armor",
+        "its effect reads the greatest mana value among its controller's commanders, and the synthetic players have none; its scenarios show the +X/+X for the greatest of two commanders in any zone and under an opponent's control, and nothing without a commander",
+    ),
+    (
         "Agatha's Soul Cauldron",
         "its effect gives the abilities of the creature cards exiled with it (`Obj::exiled`), a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
