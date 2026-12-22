@@ -1,0 +1,32 @@
+# Component Collector's trigger as night falls on turn 3 may target a nonland permanent of its own controller's, here
+# the Mox Jet Bot1 has, and Bot1 chooses to do nothing as it resolves ("you may", CR 608.2d): the Mox stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Component Collector
+Mox Jet
+Island x22
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Component Collector.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Stack.Count = 0
+
+[Expect]
+DayNight = Night
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Component Collector.Tapped = false

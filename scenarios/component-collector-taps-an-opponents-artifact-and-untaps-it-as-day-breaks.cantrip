@@ -1,0 +1,55 @@
+# Component Collector makes it day as it enters. Bot2 casts a Mox Ruby on turn 2, Bot1 nothing on turn 3, so night falls
+# on turn 4, in Bot2's untap step: Bot1 targets that Mox, a nonland permanent, not the Mountain, and taps it. Bot2 casts
+# two spells on turn 4, so day breaks on turn 5 and Bot1 untaps the Mox.
+
+[Bot1 Deck]
+Black Lotus
+Component Collector
+Island x23
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Component Collector.Cast
+? Bot1.Mana =
+? DayNight = (absent)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+? DayNight = Day
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+? DayNight = Night
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T5 Bot1.Upkeep]
+? DayNight = Day
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Component Collector.Power = 1
+Bot1.Battlefield.Component Collector.Toughness = 4
