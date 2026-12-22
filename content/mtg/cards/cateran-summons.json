@@ -1,0 +1,6 @@
+{
+  "name": "Cateran Summons",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a Mercenary card, reveal that card, put it into your hand, then shuffle."
+}
