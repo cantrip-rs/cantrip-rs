@@ -1,0 +1,46 @@
+# Blade of Shared Souls is equipped to Ornithopter and Bot2 destroys it with Shatter while the trigger is on the stack:
+# "for as long as this Equipment remains attached to it" is over before it begins (CR 611.2b), so Bot1 isn't asked and
+# the Ornithopter stays an Ornithopter.
+
+[Bot1 Deck]
+Blade of Shared Souls
+Black Lotus
+Memnite
+Ornithopter
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blade of Shared Souls.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Blade of Shared Souls.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Blade of Shared Souls)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Ornithopter; Rebel Token
+Bot1.Battlefield.Ornithopter.Toughness = 2
