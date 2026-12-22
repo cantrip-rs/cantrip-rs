@@ -1,0 +1,58 @@
+# Brokkos is in Bot1's graveyard, and Bot1 has mana for its mana cost {2}{B}{G}{U} and for its mutate cost {2}{U/B}{G}{G}. It may be
+# cast from there with its mutate ability only, and Benalish Hero is a Human and Bot2's Memnite not Bot1's own (CR 702.140a), so it
+# can't be cast at all. Once Bot1 has Ornithopter it can: Brokkos goes on top, a 6/6 with flying and trample.
+
+[Bot1 Deck]
+Benalish Hero
+Swamp
+Dark Ritual
+Buried Alive
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Brokkos, Apex of Forever
+Grizzly Bears
+Hill Giant
+Ornithopter x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Brokkos, Apex of Forever; Grizzly Bears; Hill Giant)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Benalish Hero.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Graveyard.Brokkos, Apex of Forever.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Graveyard.Brokkos, Apex of Forever.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Benalish Hero; Brokkos, Apex of Forever; Mox Pearl; Mox Sapphire; Swamp
+Bot1.Battlefield.Brokkos, Apex of Forever.Power = 6
+Bot1.Battlefield.Brokkos, Apex of Forever.Keywords = Flying; Mutate; Trample
+Bot1.Graveyard = Black Lotus; Buried Alive; Hill Giant; Grizzly Bears; Dark Ritual
