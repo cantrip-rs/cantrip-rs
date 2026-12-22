@@ -1,0 +1,42 @@
+# Psychotic Haze: "deals 1 damage to each creature and each player" (CR 120.3, 120.4). On turn 3 Bot1 casts it for {2}{B}{B} (Mox Jet and
+# Swamp for the black): Bot2's Memnite (1/1) dies, Bot1's Ornithopter (0/2) survives, and each player loses 1 life.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Emerald
+Psychotic Haze
+Ornithopter
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x22
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Psychotic Haze.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+? Bot1.Life = 19
+? Bot2.Battlefield.Count = 0
+? Bot1.Battlefield.Ornithopter.Damage = 1
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 0
