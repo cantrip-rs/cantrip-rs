@@ -1,0 +1,30 @@
+# Gutless Ghoul's {1} must be paid: once the Ghoul has resolved with three Mox Jets' mana (the pool empty, no land or other mana source),
+# Bot1 can't activate it, even with a creature (the Ghoul itself) to sacrifice (CR 602.2b). The life stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Gutless Ghoul
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Gutless Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Gutless Ghoul.Activate(Cost: short)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Gutless Ghoul.Tapped = false
