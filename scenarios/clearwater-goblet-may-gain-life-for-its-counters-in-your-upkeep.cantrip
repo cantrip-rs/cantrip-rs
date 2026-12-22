@@ -1,0 +1,43 @@
+# Clearwater Goblet, sunburst: three white mana, a black and a red are three colors, so it enters with three charge counters. Nothing
+# happens in Bot2's upkeep; in Bot1's, Bot1 gains 3 life, and in the next one it chooses not to.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Clearwater Goblet
+Plains x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clearwater Goblet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clearwater Goblet.Counters.Charge = 3
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 23
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Clearwater Goblet.Counters.Charge = 3

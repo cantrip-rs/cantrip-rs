@@ -1,0 +1,47 @@
+# Clearwater Goblet: Bot2 destroys it with Disenchant while the upkeep ability waits. The number of counters is what it last had on the
+# battlefield (CR 608.2h), so Bot1 may still gain 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Clearwater Goblet
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clearwater Goblet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clearwater Goblet.Counters.Charge = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Clearwater Goblet)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Clearwater Goblet; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
