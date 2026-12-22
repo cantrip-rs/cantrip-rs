@@ -1,0 +1,40 @@
+# Aleatory: "only during combat after blockers are declared". With nothing attacking there was no declare blockers step, so it is
+# refused in that combat's end of combat step (CR 508.8, 506.8f) and in the main phase after. Two turns later Memnite attacks and
+# Aleatory is cast in the end of combat step.
+
+[Bot1 Deck]
+Memnite
+Aleatory
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Aleatory.Cast(Memnite)
+[T3 Bot1.EndCombat]
+! Bot1.Hand.Aleatory.Cast(Memnite)
+[T3 Bot1.Main2]
+! Bot1.Hand.Aleatory.Cast(Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.EndCombat]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Aleatory.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Life = 19
