@@ -1,0 +1,40 @@
+# Dress Down makes creatures lose all abilities: Dauthi Warlord loses shadow and the ability that defines its power, so its power is 0
+# (CR 208.2a) and its printed toughness stays 1. When Dress Down is sacrificed at the end step, the Warlord counts itself again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Dauthi Warlord
+Island
+Black Lotus
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dauthi Warlord.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dauthi Warlord.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+? Bot1.Battlefield.Dauthi Warlord.Power = 0
+? Bot1.Battlefield.Dauthi Warlord.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dauthi Warlord.Power = 1
+Bot1.Graveyard.Dress Down.Colors = Blue

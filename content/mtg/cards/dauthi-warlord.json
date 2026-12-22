@@ -1,0 +1,11 @@
+{
+  "name": "Dauthi Warlord",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Dauthi Soldier",
+  "power": "*",
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nDauthi Warlord's power is equal to the number of creatures on the battlefield with shadow.",
+  "keywords": [
+    "Shadow"
+  ]
+}
