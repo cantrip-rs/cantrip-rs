@@ -1,0 +1,11 @@
+{
+  "name": "Locthwain Paladin",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nAdamant — If at least three black mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.",
+  "keywords": [
+    "Menace"
+  ]
+}
