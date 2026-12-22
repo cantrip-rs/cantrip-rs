@@ -1,0 +1,106 @@
+# Cateran Overlord: "Sacrifice a creature: Regenerate this creature." (CR 701.19a). Balduvian Bears is cast on turn 3 and sacrificed as the cost on turn 15,
+# after the Overlord (cast on turn 13) has its regeneration shield from the resolved ability. Two Lightning Bolts (3 + 3 damage) then destroy the 7/5, and the
+# shield replaces the destruction (CR 701.19a): the Overlord stays on the battlefield, tapped, with its damage removed, and the Bears are in the graveyard.
+
+[Bot1 Deck]
+Cateran Overlord
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Balduvian Bears
+Forest
+Forest
+Forest
+Island
+Island
+Island
+Island
+Cateran Slaver
+Cateran Overlord
+Jhovall Queen
+Thermal Glider
+Swamp
+Swamp
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Cateran Overlord.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T15 Bot1.Main1]
+Bot1.Battlefield.Cateran Overlord.Activate(Ability: Regenerate; Sacrifice: Balduvian Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cateran Overlord)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cateran Overlord)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Cateran Overlord.Tapped = true
+Bot1.Graveyard = Balduvian Bears
+Bot1.Graveyard.Count = 1

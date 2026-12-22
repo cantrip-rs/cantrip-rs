@@ -1,0 +1,89 @@
+# Cateran Overlord: "{6}, {T}: Search your library for a Mercenary permanent card with mana value 6 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24).
+# Cast on turn 13 for its 7 mana (3 Swamps for BBB, 4 Forests), its search is activated on turn 15 paid by 6 of the 7 lands in play.
+# Cateran Slaver (mana value 6, a Mercenary) is found and enters untapped as printed. The Overlord copy (mana value 7) and Jhovall Queen
+# (mana value 6, a Rebel, not a Mercenary) are not on offer, and neither is Thermal Glider (a Rebel of mana value 3).
+
+[Bot1 Deck]
+Cateran Overlord
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Balduvian Bears
+Forest
+Forest
+Forest
+Island
+Island
+Island
+Island
+Cateran Slaver
+Cateran Overlord
+Jhovall Queen
+Thermal Glider
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Cateran Overlord.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Cateran Overlord.Activate(Ability: Search)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Cateran Overlord)
+! Bot1.Search(Jhovall Queen)
+! Bot1.Search(Thermal Glider)
+Bot1.Search(Cateran Slaver)
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Cateran Slaver.Tapped = false
+Bot1.Battlefield.Cateran Overlord.Tapped = true
+Bot1.Library.Count = 5
+Bot1.Shuffles = 1
