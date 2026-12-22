@@ -1,0 +1,56 @@
+# Bot1 casts Memnite on turn 1 and on turn 3 casts Sméagol (Mox Jet for B, Mox Emerald for G, Mox Sapphire for the generic) and then
+# Lightning Bolt on its own Memnite (Mox Ruby for {R}), so a creature died under Bot1's control this turn. At Bot1's end step the Ring
+# tempts Bot1; Sméagol is the only creature, so Bot1 chooses it as Ring-bearer. The tempt then triggers Sméagol's reveal: Bot2 (target
+# opponent) reveals Lightning Bolt, Counterspell and Dark Ritual into Bot2's graveyard, then Island, which enters tapped under Bot1's control.
+
+[Bot1 Deck]
+Sméagol, Helpful Guide
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Counterspell
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sméagol, Helpful Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Sméagol, Helpful Guide)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Dark Ritual; Counterspell; Lightning Bolt; Island
+Bot2.Revealed = Lightning Bolt; Counterspell; Dark Ritual; Island
+Bot2.Looked = (absent)
+Bot2.Library.Count = 19

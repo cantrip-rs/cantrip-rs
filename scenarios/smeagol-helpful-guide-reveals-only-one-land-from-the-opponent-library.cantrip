@@ -1,0 +1,48 @@
+# Same line as the end-step scenario, but Bot2's library is all Islands, so the reveal takes exactly one card and leaves the rest
+# in order. Bot2 starts with 31 cards, draws 7 for its hand and 1 on turn 2, so 23 remain; revealing one land leaves 22. Only the
+# first land enters (tapped, under Bot1's control); a second land must not be revealed.
+
+[Bot1 Deck]
+Sméagol, Helpful Guide
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x31
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sméagol, Helpful Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Sméagol, Helpful Guide)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Library.Count = 22

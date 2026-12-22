@@ -1,0 +1,53 @@
+# Sméagol in a game of three: Birthday Escape tempts Bot1 and "target opponent" may be either. Bot1 itself is refused; it targets Bot3, which
+# reveals Memnite and then Swamp. Memnite goes to Bot3's graveyard and Swamp enters tapped under Bot1's control. Bot2's library is untouched.
+
+[Bot1 Deck]
+Sméagol, Helpful Guide
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Birthday Escape
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x7
+Memnite
+Swamp
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sméagol, Helpful Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Sméagol, Helpful Guide)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Swamp.Tapped = true
+Bot3.Graveyard = Memnite
+Bot3.Library.Count = 11
+Bot2.Library.Count = 13
