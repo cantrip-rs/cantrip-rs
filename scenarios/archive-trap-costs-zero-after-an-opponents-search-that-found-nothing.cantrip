@@ -1,0 +1,37 @@
+# Archive Trap: "If an opponent searched their library this turn, you may pay {0}". Bot2 casts Rampant Growth and finds
+# nothing, which is still a search (CR 701.23b); before it resolves {0} is refused. "Target opponent mills thirteen cards":
+# Bot1 itself is no legal target. Of the 32 cards of Bot2's library 13 go to its graveyard, on top of Rampant Growth.
+
+[Bot1 Deck]
+Archive Trap
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Rampant Growth
+Forest x37
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Pass
+! Bot1.Hand.Archive Trap.Cast(Bot2; Ability: Pay {0})
+Bot1.Pass
+Bot2.Search()
+Bot2.Pass
+! Bot1.Hand.Archive Trap.Cast(Bot1; Ability: Pay {0})
+Bot1.Hand.Archive Trap.Cast(Bot2; Ability: Pay {0})
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Library.Count = 19
+Bot2.Graveyard.Count = 14
+Bot2.Battlefield.Count = 2
+Bot1.Graveyard = Archive Trap

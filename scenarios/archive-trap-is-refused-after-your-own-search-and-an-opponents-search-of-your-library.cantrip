@@ -1,0 +1,49 @@
+# Archive Trap: "an opponent searched THEIR library". On turn 2 Bot1 searches its own library with Evolving Wilds, and Bot2
+# searches Bot1's with Jester's Cap: neither is an opponent searching its own, so {0} is refused.
+
+[Bot1 Deck]
+Evolving Wilds
+Archive Trap
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Jester's Cap
+Island x20
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Jester's Cap.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Jester's Cap.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Island; Island; Island)
+Bot2.Pass
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot2.Pass
+? Bot1.Shuffles = 2
+! Bot1.Hand.Archive Trap.Cast(Bot2; Ability: Pay {0})
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Exile.Count = 3
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield = Island
