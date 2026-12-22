@@ -1,0 +1,75 @@
+# Elrond of the White Council ({3}{G}{U}) 3/3: "For each fellowship vote, the voter chooses a creature they control. You gain control of
+# each creature chosen this way, and they gain "This creature can't attack its owner." Then for each aid vote, put a +1/+1 counter on
+# each creature you control." Bot1 votes aid and the others fellowship, and nobody is told a vote before all are cast. Bot2 chooses its
+# Memnite and Bot3 its only creature, Ornithopter; both go to Bot1 and get the counter, as Elrond does. On turn 7 Memnite can't attack
+# Bot2, its owner, but attacks Bot3, and Ornithopter, which is Bot3's, attacks Bot2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Elrond of the White Council
+Island x20
+
+[Bot2 Deck]
+Memnite
+Darksteel Myr
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elrond of the White Council.Cast
+Bot1.Modes(aid)
+? Bot1.Chose =
+Bot2.Modes(fellowship)
+? Bot2.Chose =
+Bot3.Modes(fellowship)
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Elrond of the White Council.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Darksteel Myr.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.Main1]
+! Bot1.Attack(Memnite > Bot2)
+Bot1.Attack(Memnite > Bot3; Ornithopter > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Elrond of the White Council; Memnite; Ornithopter
+Bot2.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Darksteel Myr
+Bot2.Life = 19
+Bot3.Battlefield =
+Bot3.Life = 18

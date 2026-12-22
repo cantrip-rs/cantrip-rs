@@ -1,0 +1,36 @@
+# Elrond of the White Council: both players vote fellowship. Elrond is Bot1's only creature and Bot2 controls none, so nothing changes
+# hands, and with no aid vote no counter is put on anything. Elrond is still 3/3 and attacks Bot2, who doesn't own it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Elrond of the White Council
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elrond of the White Council.Cast
+Bot1.Modes(fellowship)
+Bot2.Modes(fellowship)
+[T3 Bot1.Main1]
+Bot1.Attack(Elrond of the White Council > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elrond of the White Council.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 17

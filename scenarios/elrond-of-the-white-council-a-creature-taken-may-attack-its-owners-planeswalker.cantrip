@@ -1,0 +1,56 @@
+# Elrond of the White Council: "This creature can't attack its owner." Bot2's Memnite goes to Bot1 with one +1/+1 counter. It can't attack
+# Bot2, but nothing keeps it from attacking a planeswalker Bot2 controls: Karn, Scion of Urza goes from 5 loyalty to 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Elrond of the White Council
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Karn, Scion of Urza
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elrond of the White Council.Cast
+Bot1.Modes(aid)
+Bot2.Modes(fellowship)
+[T5 Bot1.Main1]
+! Bot1.Attack(Memnite > Bot2)
+Bot1.Attack(Memnite > Bot2.Battlefield.Karn, Scion of Urza)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 3
+Bot2.Life = 20
