@@ -1,0 +1,60 @@
+# Double Jump // Flying Kick fused (CR 702.102): {1}{U}{1}{R} from four sources, every target chosen on cast. Double Jump (left half) resolves
+# first: Bot1's Grizzly Bears gets a flying counter and base 5/5, so Flying Kick reads power 5 and kills Bot2's Ornithopter. Both
+# halves cost their mana cost paid once, and the card goes to the graveyard as one card. Bot2 ends with an Island in its graveyard:
+# it draws on T2, T4 and T6, holds eight cards at its T6 cleanup, and discards one Island to hand size.
+
+[Bot1 Deck]
+Forest
+Forest
+Island
+Grizzly Bears
+Double Jump // Flying Kick
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Double Jump // Flying Kick.Cast(Ability: Fuse)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Double Jump // Flying Kick.ManaValue = 4
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Island
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Toughness = 5
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+Bot1.Graveyard = Double Jump // Flying Kick
