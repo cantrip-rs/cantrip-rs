@@ -1,0 +1,6 @@
+{
+  "name": "Hold the Gates",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +0/+1 for each Gate you control and have vigilance."
+}

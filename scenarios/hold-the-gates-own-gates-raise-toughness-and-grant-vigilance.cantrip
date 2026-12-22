@@ -1,0 +1,62 @@
+# Hold the Gates: creatures you control get +0/+1 for each Gate you control and have vigilance (CR 613.4c, 613.1f, 702.20). Bot1's Savannah Lions
+# (2/1) gets +0/+1 per Bot1 Gate only: one Gate on turn 3 makes it 2/2, two on turn 5 make it 2/3. Bot2's Gate is not counted and Bot2's Memnite (1/1) is
+# not affected. The Lions attacks on turn 3 and stays untapped (vigilance). With no Gate, on turn 1, it is a 2/1 with vigilance.
+[Bot1 Deck]
+Hold the Gates
+Black Lotus
+Savannah Lions
+Azorius Guildgate
+Azorius Guildgate
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Azorius Guildgate
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hold the Gates.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+
+[T2 Bot2.Main1]
+Bot2.Hand.Azorius Guildgate.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block()
+
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot2.Life = 18
+
+[T5 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[Expect]
+Bot1.Battlefield.Hold the Gates.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Toughness = 3
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 18
