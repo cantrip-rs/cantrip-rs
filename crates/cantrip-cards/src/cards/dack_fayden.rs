@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// +1: target player draws two cards, then discards two cards (their choice, asked unless the hand is empty).
 fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::target_player_draws_then_discards(g, item, 0, 2)
+    effects::target_player_draws_then_discards(g, item, 0, 2, 2)
 }
 
 fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

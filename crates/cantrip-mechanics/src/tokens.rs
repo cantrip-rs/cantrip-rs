@@ -2040,6 +2040,15 @@ pub static SPIRIT_2_2_RED_WHITE: CardDef = CardDef {
     ..token!(Spirit)
 };
 
+/// The 3/2 red and white Spirit creature token. Quintorius Kand and Illuminate History make it.
+pub static SPIRIT_3_2_RED_WHITE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::White).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(2),
+    ..token!(Spirit)
+};
+
 /// The 1/1 red and white Soldier creature token with haste (CR 111.1, 111.4). Caesar, Legion's Emperor, Assemble the Legion,
 /// Blaze Commando and Sunhome Guildmage make it.
 pub static SOLDIER_RED_WHITE_HASTE: CardDef = CardDef {

@@ -1296,15 +1296,24 @@ pub fn target_player_draws_and_loses_life<const CARDS: u32, const LIFE: i32>(g: 
     Ok(())
 }
 
-/// "Target player draws N cards, then discards N cards" (CR 121.1, 701.9): the player the item targeted in `slot`, if the target is
-/// still legal (CR 608.2b), draws, then chooses that many cards of their hand and discards them. Dack Fayden and Prismari Command
-/// print it.
-pub fn target_player_draws_then_discards(g: &mut dyn Game, item: &StackItem, slot: usize, n: u32) -> Result<(), Suspend> {
-    if let Some(player) = crate::targets::player(g, item, slot) {
-        g.draw(player, n);
-        crate::discard_chosen(g, player, item.object, n)?;
-    }
+/// "[Player] draws `draw` cards, then discards `discard` cards" (CR 121.1, 701.9, 608.2c): `player` draws, the draw is done, then
+/// they choose that many cards of their hand, the drawn ones included, and discard them together (all of a smaller hand, nothing
+/// asked of an empty one). Pull from Tomorrow draws X this way, Flow of Knowledge one for each Island.
+pub fn player_draws_then_discards(g: &mut dyn Game, player: PlayerId, source: ObjectId, draw: u32, discard: u32) -> Result<(), Suspend> {
+    g.draw(player, draw);
+    // A draw replacement may change state without recording an event (CR 603.8, 608.2c).
+    g.end_sentence();
+    crate::discard_chosen(g, player, source, discard)?;
     Ok(())
+}
+
+/// "Target player draws `draw` cards, then discards `discard` cards": `player_draws_then_discards` for the player the item
+/// targeted in `slot`, who does both and makes the choice; nothing happens once that target is illegal (CR 608.2b). Dack Fayden
+/// and Prismari Command (two, two), Cephalid Coliseum (three, three), Wistful Thinking (two, four) and Whirlwind Technique (two,
+/// one) print it.
+pub fn target_player_draws_then_discards(g: &mut dyn Game, item: &StackItem, slot: usize, draw: u32, discard: u32) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, slot) else { return Ok(()) };
+    player_draws_then_discards(g, player, item.object, draw, discard)
 }
 
 /// "Draw a card, then discard a card" (CR 121.1, 701.9): the controller draws, then chooses a card of their hand and
@@ -1314,15 +1323,20 @@ pub fn loot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Draw DRAW cards, then discard DISCARD cards" (CR 121.1, 701.9, 608.2c): the controller draws, the draw is done, then they
-/// choose that many cards of their hand, the drawn ones included, and discard them together (all of a smaller hand, nothing
-/// asked of an empty one). Bazaar of Baghdad (two, three), Galvanic
-/// Giant's Storm Reading (four, two), Faithless Looting (two, two) and Overlord of the Floodpits (two, one) print it.
+/// "Draw DRAW cards, then discard DISCARD cards": `player_draws_then_discards` for the controller. Bazaar of Baghdad (two, three),
+/// Thoughtflare (four, two), Galvanic Giant's Storm Reading (four, two), Faithless Looting (two, two) and Overlord of the Floodpits (two, one) print it.
 pub fn draw_then_discard<const DRAW: u32, const DISCARD: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    player_draws_then_discards(g, item.controller, item.object, DRAW, DISCARD)
+}
+
+/// "Draw DRAW cards, then discard DISCARD cards at random" (CR 121.1, 701.9b, 608.2c): the controller draws, the draw is done,
+/// then `DISCARD` cards of their hand are picked uniformly at random and discarded together (a smaller hand leaves whole, with no
+/// random choice). Goblin Lore and Control of the Court (four, three) print it.
+pub fn draw_then_discard_at_random<const DRAW: u32, const DISCARD: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, DRAW);
     // A draw replacement may change state without recording an event (CR 603.8, 608.2c).
     g.end_sentence();
-    crate::discard_chosen(g, item.controller, item.object, DISCARD)?;
+    crate::discard_at_random(g, item.controller, DISCARD as usize);
     Ok(())
 }
 
@@ -1368,15 +1382,16 @@ fn loot_then_reflexive_discarding(g: &mut dyn Game, item: &StackItem, ability: A
 
 /// "[Player] discards any number of cards, then draws that many cards" (CR 701.9, 121.1): `player` chooses any number of cards of
 /// their hand and discards them as one event, then draws as many as were discarded; nothing is asked of an empty hand and nothing
-/// is drawn for no cards. Leave // Chance discards and draws for its caster, Steal the Show for its target player.
+/// is drawn for no cards. Leave // Chance and Illuminate History discard and draw for their caster, Steal the Show for its target
+/// player.
 pub fn discard_any_number_then_draw(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(), Suspend> {
     let hand: Vec<ObjectId> = g.state().zone(Zone::hand(player)).to_vec();
     let cards = crate::choose::any_number_of(g, player, source, Purpose::Discard, "", hand.clone(), hand)?;
     if cards.is_empty() {
         return Ok(());
     }
-    g.discard_together(&cards);
-    g.draw(player, cards.len() as u32);
+    let discarded = g.discard_together(&cards);
+    g.draw(player, discarded.len() as u32);
     Ok(())
 }
 
@@ -1568,6 +1583,15 @@ pub fn discard_hand_then_draw(g: &mut dyn Game, item: &StackItem, n: u32) -> Res
     Ok(())
 }
 
+/// "Discard all the cards in your hand, then draw that many cards" (CR 701.9a, 121.1), with PLUS more cards for a card that
+/// prints "plus one": the number is the cards that left the hand, counted as the discard happens, so an empty hand draws only
+/// the PLUS. Tolarian Winds (none more) and Heartwarming Redemption (one more) print it.
+pub fn discard_hand_then_draw_that_many<const PLUS: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let discarded = g.discard_hand(item.controller).len() as u32;
+    g.draw(item.controller, discarded + PLUS);
+    Ok(())
+}
+
 /// "You may discard your hand" (CR 608.2c-d, 701.9): its controller is asked as the ability resolves, and their whole hand
 /// goes at once if they accept. An empty hand may be discarded too, and that counts as having done it.
 ///
@@ -1606,7 +1630,7 @@ pub fn each_player_discards_hand_then_draws_seven(g: &mut dyn Game, _: &StackIte
 
 /// The discard-and-draw of the wheel for the given `players` (listed in turn order from the active player, CR 101.4): their
 /// hands go together (CR 701.9a), then each draws seven in that order (CR 121.2c). Wheel of Fortune and Reforge the Soul pass
-/// every player; Arc of Fortune passes those who chose it.
+/// every player, Arc of Fortune those who chose it, Wheel and Deal the opponents it targeted.
 pub fn players_discard_hands_then_draw_seven(g: &mut dyn Game, players: &[PlayerId]) {
     let hands: Vec<ObjectId> = players.iter().flat_map(|&p| g.state().zone(Zone::hand(p)).to_vec()).collect();
     g.discard_together(&hands);
@@ -2381,6 +2405,19 @@ pub fn you_mill_then_draw<const MILL: u32, const DRAW: u32>(g: &mut dyn Game, it
     g.mill(item.controller, MILL);
     g.draw(item.controller, DRAW);
     Ok(())
+}
+
+/// "Tap [the targets]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a): the targeted
+/// permanents still legal are tapped together, then each is held tapped through the next untap step of whoever controls it by
+/// then, one that was already tapped as much as one this taps. Tamiyo, Field Researcher and Snow Day print it.
+pub fn tap_targets_and_keep_them_tapped(g: &mut dyn Game, item: &StackItem) {
+    let permanents = crate::targets::legal_objects(g, item);
+    g.tap_together(&permanents);
+    instruction(g, |g| {
+        for &permanent in &permanents {
+            g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+        }
+    });
 }
 
 /// "Discard any number of cards, then draw that many cards plus one" (CR 701.9, 121.1): the controller chooses how many as it
@@ -4559,11 +4596,7 @@ pub fn gain_life_equal_sacrificed_creatures_toughness(g: &mut dyn Game, item: &S
 /// after drawing nothing. Tom, Bert, and William (one) and Greater Good (three) print it.
 pub fn draw_sacrificed_creatures_power_then_discard<const DISCARD: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let power = g.cost_objects(item).first().and_then(|&creature| g.chars(creature).power).unwrap_or(0).max(0) as u32;
-    g.draw(item.controller, power);
-    // A draw replacement may change state without recording an event (CR 603.8, 608.2c).
-    g.end_sentence();
-    crate::discard_chosen(g, item.controller, item.object, DISCARD)?;
-    Ok(())
+    player_draws_then_discards(g, item.controller, item.object, power, DISCARD)
 }
 
 /// "Put N charge counters on this artifact" (CR 122.1a): the source itself, as the ability resolves. Weather Maker prints it
