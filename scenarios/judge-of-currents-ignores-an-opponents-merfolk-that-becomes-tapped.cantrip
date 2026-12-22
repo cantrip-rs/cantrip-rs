@@ -1,0 +1,31 @@
+# Judge of Currents: "Whenever a Merfolk you control becomes tapped." Bot2's Merfolk attacks on turn 4 and becomes tapped (CR
+# 508.1f): nothing triggers, and Bot1 takes 1.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Judge of Currents
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Judge of Currents.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Merfolk of the Pearl Trident > Bot1)
+? Bot2.Battlefield.Merfolk of the Pearl Trident.Tapped = true
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
