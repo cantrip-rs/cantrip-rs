@@ -1,0 +1,40 @@
+# Supply with X = 0 costs only {G}{W}: it creates no Saproling tokens (CR 107.3a). On turn 1 Bot1 has only a Forest, which makes green but
+# no white, so Supply with X = 0 is refused (Mana: short). On turn 3 a Plains is played and Forest plus Plains pay it, and the spell
+# resolves into nothing: Bot1 has no creature and the spell is in the graveyard.
+
+[Bot1 Deck]
+Forest
+Plains
+Supply // Demand
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Supply // Demand.Cast(Ability: Supply; X: 0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Supply // Demand.Cast(Ability: Supply; X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Forest; Plains

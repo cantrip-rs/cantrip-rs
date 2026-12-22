@@ -1,0 +1,46 @@
+# Demand, {1}{W}{U}, with Baleful Strix (blue-black, multicolored) in the library: a search for a quality may find nothing (CR 701.23b),
+# so Bot1 answers the search with nothing and keeps the Strix. The library stays 20 -> 13 (opening hand) -> 12 (turn 3 draw); Hand 4 after
+# Demand. The search is answered `Bot1.Search()`: an effect that forced one find would refuse it.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Plains
+Supply // Demand
+Mountain
+Mountain
+Forest
+Island
+Island
+Baleful Strix
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Supply // Demand.Cast(Ability: Demand; Mana: short)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Supply // Demand.Cast(Ability: Demand)
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Island; Sol Ring; Plains

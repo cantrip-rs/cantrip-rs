@@ -1,0 +1,41 @@
+# Demand with no multicolored card anywhere in Bot1's library (only Islands, Mountains, a Forest, a Plains and Sol Ring, which is colorless):
+# the search finds nothing (CR 701.23), Demand resolves, and the library is shuffled. Hand: 7 opening, Island and Sol Ring out, the
+# turn 3 draw in, Plains and Demand out: 4 cards. Library: 20 -> 13 -> 12 after the draw.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Plains
+Supply // Demand
+Mountain
+Mountain
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Supply // Demand.Cast(Ability: Demand)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Island; Sol Ring; Plains
