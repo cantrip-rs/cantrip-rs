@@ -1,0 +1,48 @@
+# Watcher of Hours (Suspend 6-{1}{U}): each time a time counter comes off it while exiled, its controller surveils 1. Infiltrator il-Kor
+# is suspended beside it on turn 5, so its counter coming off on turn 7 must not surveil for Watcher: only Watcher's own counter does.
+# The first upkeep puts the top card into the graveyard; the counter count drops from 6 to 5.
+
+[Bot1 Deck]
+Island
+Island
+Watcher of Hours
+Island
+Infiltrator il-Kor
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Watcher of Hours.Suspend
+? Bot1.Exile.Watcher of Hours.Counters.Time = 6
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Arrange(| Island)
+[T5 Bot1.Main1]
+? Bot1.Exile.Watcher of Hours.Counters.Time = 5
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Infiltrator il-Kor.Suspend
+? Bot1.Exile.Infiltrator il-Kor.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Infiltrator il-Kor.Counters.Time = 1
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Exile.Watcher of Hours.Counters.Time = 4
+Bot1.Exile.Infiltrator il-Kor.Counters.Time = 1

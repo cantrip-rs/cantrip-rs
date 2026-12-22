@@ -1,0 +1,45 @@
+# Watcher of Hours (Suspend 6-{1}{U}): cast from exile when its last time counter comes off, with haste and its printed flying.
+# Each counter removal surveils 1, so the library is arranged at every upkeep it is asked about.
+
+[Bot1 Deck]
+Island
+Island
+Watcher of Hours
+Island
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Watcher of Hours.Suspend
+? Bot1.Exile.Watcher of Hours.Counters.Time = 6
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Arrange(| Island)
+[T7 Bot1.Upkeep]
+Bot1.Arrange(| Island)
+[T9 Bot1.Upkeep]
+Bot1.Arrange(| Island)
+[T11 Bot1.Upkeep]
+Bot1.Arrange(| Island)
+[T13 Bot1.Upkeep]
+Bot1.Arrange(| Island)
+[T15 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Arrange(| Island)
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+? Bot1.Battlefield.Watcher of Hours.Keywords = Flying; Haste; Suspend
+
+[Expect]
+Bot1.Battlefield.Watcher of Hours.Keywords = Flying; Haste; Suspend
