@@ -1,0 +1,3 @@
+{"name": "Invert // Invent", "oracleText": "", "halves": [
+{"name": "Invert", "manaCost": "{U/R}", "type": "Instant", "oracleText": "Switch the power and toughness of each of up to two target creatures until end of turn."},
+{"name": "Invent", "manaCost": "{4}{U}{R}", "type": "Instant", "oracleText": "Search your library for an instant card and/or a sorcery card, reveal them, put them into your hand, then shuffle."}]}

@@ -1,0 +1,29 @@
+# Invert, {U/R}: "up to two target creatures", so it may be cast with no target at all (CR 115.1, 601.2c). Cast on turn 1 with the Mountain
+# alone (red pays the hybrid), it resolves with nothing to switch: Bot1's Memnite stays a creature of its printed 1/1 and
+# the spell goes to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Invert // Invent
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invert // Invent.Cast(Ability: Invert)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
