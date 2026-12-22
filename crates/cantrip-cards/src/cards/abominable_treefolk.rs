@@ -10,16 +10,10 @@ fn snow_permanents_you_control(q: &dyn LayerQuery, source: ObjectId, chars: &mut
     chars.toughness = Some(snow);
 }
 
-/// "Tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step" (CR 701.26a, 502.3).
-fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::tap_targets_and_keep_them_tapped(g, item);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         triggers::THIS_ENTERS,
-        tap_and_keep_tapped,
+        effects::tap_and_keep_tapped,
         "When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
     )
     .targets(&[targets::CREATURE_AN_OPPONENT_CONTROLS])],
