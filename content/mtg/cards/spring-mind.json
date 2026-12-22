@@ -1,0 +1,19 @@
+{
+  "name": "Spring // Mind",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Spring",
+      "manaCost": "{2}{G}",
+      "type": "Sorcery",
+      "oracleText": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+    },
+    {
+      "name": "Mind",
+      "manaCost": "{4}{U}{U}",
+      "type": "Instant",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nDraw two cards.",
+      "aftermath": true
+    }
+  ]
+}

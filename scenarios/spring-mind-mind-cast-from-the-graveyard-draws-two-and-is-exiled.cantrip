@@ -1,0 +1,53 @@
+# Mind (aftermath, {4}{U}{U}, CR 702.127a): after Spring is cast from hand and the split card is in Bot1's graveyard, Bot1 casts Mind from
+# the graveyard on turn 3 with six mana: Sapphire, Island, Emerald, Pearl, Jet and Ruby. Mind draws two cards (Bot1 holds the Island drawn
+# on turn 3, then three cards) and the split card is exiled afterwards, not returned to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Spring // Mind
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spring // Mind.Cast(Ability: Spring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Spring // Mind.Cast(Ability: Mind)
+? Stack.Mind.ManaValue = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Spring // Mind.Colors = Blue; Green
+Bot1.Hand.Count = 3
