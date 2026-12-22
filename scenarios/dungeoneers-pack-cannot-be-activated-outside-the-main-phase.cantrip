@@ -1,0 +1,60 @@
+# Dungeoneer's Pack's ability is "Activate only as a sorcery": on turn 7 at the upkeep, with the pack untapped and {2} available from two Islands,
+# the activation is refused; Bot1 stays at 20 life and the pack stays on the battlefield untapped.
+[Bot1 Deck]
+Dungeoneer's Pack
+Island
+Island
+Island
+Plains
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Dungeoneer's Pack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+! Bot1.Battlefield.Dungeoneer's Pack.Activate
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Dungeoneer's Pack.Tapped = false

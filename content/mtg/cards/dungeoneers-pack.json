@@ -1,0 +1,6 @@
+{
+  "name": "Dungeoneer's Pack",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped.\n{2}, {T}, Sacrifice this artifact: You take the initiative, gain 3 life, draw a card, and create a Treasure token. Activate only as a sorcery. (A Treasure token is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
