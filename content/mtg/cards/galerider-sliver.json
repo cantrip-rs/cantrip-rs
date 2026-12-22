@@ -1,0 +1,8 @@
+{
+  "name": "Galerider Sliver",
+  "manaCost": "{U}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sliver creatures you control have flying."
+}
