@@ -1,0 +1,49 @@
+# Pious Wayfarer: "Whenever an enchantment you control enters, target creature gets +1/+1 until end of turn." Turn 3:
+# Exploration enters and Bot2's Savannah Lions are 3/2; Fang of Shigeki, an enchantment that is also a creature, enters and the
+# Wayfarer, 1/2, targets itself: 2/3. On turn 4 both are back to their own size.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Pious Wayfarer
+Exploration
+Fang of Shigeki
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pious Wayfarer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 3
+? Bot2.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Target(Pious Wayfarer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pious Wayfarer.Power = 2
+? Bot1.Battlefield.Pious Wayfarer.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Pious Wayfarer.Power = 1
+Bot1.Battlefield.Pious Wayfarer.Toughness = 2
