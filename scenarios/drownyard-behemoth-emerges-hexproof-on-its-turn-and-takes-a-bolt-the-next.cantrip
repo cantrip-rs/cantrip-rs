@@ -1,0 +1,65 @@
+# Drownyard Behemoth: "Emerge {7}{U}" (CR 702.119a) sacrificing Grizzly Bears (mana value 2) makes the total {5}{U}: six lands. On turn 9 Bot1 has five, one short, so emerge is refused.
+# On turn 11 it emerges; the Behemoth is hexproof as long as it entered this turn, so Bot2's Lightning Bolt cannot target it on turn 11 (CR 702.11b). On turn 12 the hexproof is gone and the Bolt deals 3 damage to the 5/7.
+
+[Bot1 Deck]
+Forest x3
+Island x2
+Grizzly Bears
+Drownyard Behemoth
+Forest x4
+Island x4
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Drownyard Behemoth.Cast(Ability: Emerge; Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Drownyard Behemoth.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Drownyard Behemoth)
+[T12 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Drownyard Behemoth)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 12
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Drownyard Behemoth.Power = 5
+Bot1.Battlefield.Drownyard Behemoth.Damage = 3
+Bot1.Mana =
+Stack.Count = 0
