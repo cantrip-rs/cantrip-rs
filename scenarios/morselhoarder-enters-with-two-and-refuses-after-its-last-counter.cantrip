@@ -1,0 +1,36 @@
+# Morselhoarder: "This creature enters with two -1/-1 counters on it. Remove a -1/-1 counter from this creature: Add one mana of any color." Turn 1 Bot1
+# casts it off two Black Lotuses (red and green for its hybrid cost) and it enters as 4/2. Each activation removes a counter and adds the chosen colour;
+# after the second it is 6/4 with no counters, and a third activation is refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Morselhoarder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Morselhoarder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Morselhoarder.Counters.MinusOneMinusOne = 2
+? Bot1.Battlefield.Morselhoarder.Power = 4
+? Bot1.Battlefield.Morselhoarder.Toughness = 2
+Bot1.Battlefield.Morselhoarder.Activate(Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Morselhoarder.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Morselhoarder.Activate(Color: Green)
+? Bot1.Mana = {R}{G}
+? Bot1.Battlefield.Morselhoarder.Counters.MinusOneMinusOne = (absent)
+! Bot1.Battlefield.Morselhoarder.Activate(Color: Blue)
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Morselhoarder.Power = 6
+Bot1.Battlefield.Morselhoarder.Toughness = 4
