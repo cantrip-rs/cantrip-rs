@@ -1,0 +1,42 @@
+# Porcuparrot (3/4, mutate {2}{R}) is cast over Memnite on turn 5 with three Mountains. Its {T} ability deals X damage to any
+# target, X the number of times it has mutated (CR 702.140d, 120.3): X is 1, so Bot2 goes from 20 to 19 and the merged creature
+# is tapped.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Porcuparrot
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Porcuparrot.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Porcuparrot.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Porcuparrot.Tapped = true
+Bot1.Battlefield.Count = 5
