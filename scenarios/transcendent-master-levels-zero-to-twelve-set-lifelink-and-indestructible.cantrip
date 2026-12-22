@@ -1,0 +1,115 @@
+# Transcendent Master (CR 711.2a, CR 702.87): 3/3 at level 5 with no lifelink, 6/6 lifelink at level 6 (first of the band), still
+# 6/6 lifelink at level 11 (last of the band), 9/9 lifelink and indestructible at level 12 (first of the next band). Level up {1}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Transcendent Master
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Transcendent Master.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Power = 3
+? Bot1.Battlefield.Transcendent Master.Toughness = 3
+? Bot1.Battlefield.Transcendent Master.Keywords = (absent)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 2
+? Bot1.Battlefield.Transcendent Master.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 3
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 5
+? Bot1.Battlefield.Transcendent Master.Power = 3
+? Bot1.Battlefield.Transcendent Master.Toughness = 3
+? Bot1.Battlefield.Transcendent Master.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 6
+? Bot1.Battlefield.Transcendent Master.Power = 6
+? Bot1.Battlefield.Transcendent Master.Toughness = 6
+? Bot1.Battlefield.Transcendent Master.Keywords = Lifelink
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 7
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 8
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 9
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 10
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 11
+? Bot1.Battlefield.Transcendent Master.Power = 6
+? Bot1.Battlefield.Transcendent Master.Toughness = 6
+? Bot1.Battlefield.Transcendent Master.Keywords = Lifelink
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 12
+? Bot1.Battlefield.Transcendent Master.Power = 9
+? Bot1.Battlefield.Transcendent Master.Toughness = 9
+? Bot1.Battlefield.Transcendent Master.Keywords = Indestructible; Lifelink
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Transcendent Master.Counters.Level = 12
+Bot1.Battlefield.Transcendent Master.Power = 9
+Bot1.Battlefield.Transcendent Master.Keywords = Indestructible; Lifelink

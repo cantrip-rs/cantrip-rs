@@ -1,0 +1,44 @@
+# Transcendent Master (CR 702.87a): level up {1} is an activated ability that can be activated only as a sorcery. Bot1 keeps two
+# generic sources untapped through Bot2's turn, and the level up is not offered there; it is offered on Bot1's own turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Transcendent Master
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Transcendent Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Transcendent Master.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Transcendent Master.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transcendent Master.Counters.Level = 1
+? Bot1.Battlefield.Transcendent Master.Power = 3
+
+[Expect]
+Bot1.Battlefield.Transcendent Master.Counters.Level = 1
