@@ -1,0 +1,6 @@
+{
+  "name": "On Thin Ice",
+  "manaCost": "{W}",
+  "type": "Snow Enchantment — Aura",
+  "oracleText": "Enchant snow land you control\nWhen this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield."
+}
