@@ -1,0 +1,82 @@
+# Mangara's Tome: "the next time you would draw a card this turn". Activated in Bot2's upkeep, it does not touch Bot2's draw, and it has
+# ended by turn 5, when Bot1 draws its card for the turn. Activated again on turn 5, it still replaces the first of Ancestral
+# Recall's draws after Boomerang has returned the Tome to its owner's hand (the die says the second card of the pile).
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Sapphire
+Mangara's Tome
+Island
+Island
+Ancestral Recall
+Lightning Bolt
+Grizzly Bears
+Serra Angel
+Mountain
+Shivan Dragon
+Boomerang
+Swamp
+Forest
+Plains
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mangara's Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt; Grizzly Bears; Serra Angel; Mountain; Shivan Dragon)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 8
+? Exile.Count = 5
+[T5 Bot1.Main1]
+? Exile.Count = 5
+? Bot1.Hand = Ancestral Recall; Boomerang; Swamp
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Mangara's Tome)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mangara's Tome = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp; Mangara's Tome; Grizzly Bears; Forest; Plains
+Exile.Count = 4

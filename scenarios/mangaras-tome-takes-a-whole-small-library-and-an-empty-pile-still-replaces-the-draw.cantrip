@@ -1,0 +1,65 @@
+# Mangara's Tome with three cards in the library: all three are exiled (CR 701.23d), and two are refused. In each of its next upkeeps
+# Bot1 pays {2}, so that turn's draw is a card of the pile and Bot1 does not lose for drawing from an empty library. On turn 9 the
+# pile is empty: the draw is still replaced, by nothing (the ruling), and Bot1 is still in the game.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mangara's Tome
+Island
+Plains
+Plains
+Plains
+Lightning Bolt
+Grizzly Bears
+Serra Angel
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3; 1
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mangara's Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Lightning Bolt; Grizzly Bears)
+Bot1.Search(Lightning Bolt; Grizzly Bears; Serra Angel)
+? Bot1.Library.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+[T3 Bot1.Main1]
+? Bot1.Hand = Plains; Plains; Plains; Serra Angel
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+[T5 Bot1.Main1]
+? Bot1.Hand = Plains; Plains; Plains; Serra Angel; Lightning Bolt
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+[T7 Bot1.Main1]
+? Exile.Count = 0
+Bot1.Hand.Plains.Play
+[T9 Bot1.Upkeep]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+
+[Expect]
+Bot1.Hand = Plains; Serra Angel; Lightning Bolt; Grizzly Bears
