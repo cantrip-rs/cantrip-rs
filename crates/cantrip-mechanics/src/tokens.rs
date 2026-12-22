@@ -1061,17 +1061,8 @@ pub static ZOMBIE: CardDef = CardDef {
     ..token!(Zombie)
 };
 
-/// The 2/2 black Rogue creature token (CR 111.1, 111.4). Currency Converter and Girder Goons make it.
-pub static ROGUE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Rogue)
-};
-
 /// The 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target." (CR 111.1, 111.4). Ob Nixilis,
-/// the Adversary and Pugnacious Pugilist make it.
+/// the Adversary, Pugnacious Pugilist and Spiked Corridor make it.
 pub static DEVIL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -1091,6 +1082,15 @@ pub static ZOMBIE_ROGUE: CardDef = CardDef {
     power: Some(2),
     toughness: Some(2),
     ..token!(Zombie Rogue)
+};
+
+/// The 2/2 black Rogue creature token (CR 111.1, 111.4). Currency Converter and Girder Goons make it.
+pub static ROGUE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Rogue)
 };
 
 /// The 2/2 black Zombie Druid creature token (CR 111.1, 111.4). Essence Anchor, Adorned Crocodile, Sultai Monument, Teval's
