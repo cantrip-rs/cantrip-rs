@@ -1,0 +1,70 @@
+# "Whenever another nontoken creature you control enters, put a +1/+1 counter on target creature." Rocksteady's own arrival
+# triggers only partner with. Memnite's puts a counter on Rocksteady. Mox Sapphire, no creature, triggers nothing. Turn 2:
+# Bot2's Ornithopter triggers nothing. Turn 3: two Goblin tokens trigger nothing; Bot1's Ornithopter puts a counter on
+# Bot2's Ornithopter ("target creature", any player's).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Rocksteady, Mutant Marauder
+Memnite
+Ornithopter
+Mox Ruby
+Dragon Fodder
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rocksteady, Mutant Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Rocksteady, Mutant Marauder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rocksteady, Mutant Marauder.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Rocksteady, Mutant Marauder.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Rocksteady, Mutant Marauder.Power = 4

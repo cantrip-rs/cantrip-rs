@@ -1,0 +1,35 @@
+# Partner with Bebop, Skull & Crossbones (CR 702.124j): the reminder text calls the card "Bebop", but what is found is the
+# card with the whole name. Bot1 targets itself, cannot take the Memnite, reveals Bebop and puts it into its hand.
+
+[Bot1 Deck]
+Black Lotus
+Rocksteady, Mutant Marauder
+Island x5
+Memnite
+Bebop, Skull & Crossbones
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rocksteady, Mutant Marauder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Bebop, Skull & Crossbones)
+? Bot1.Revealed = Bebop, Skull & Crossbones
+
+[Expect]
+Bot1.Hand.Bebop, Skull & Crossbones.Power = 2
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
+Bot1.Battlefield.Rocksteady, Mutant Marauder.Keywords = Trample
