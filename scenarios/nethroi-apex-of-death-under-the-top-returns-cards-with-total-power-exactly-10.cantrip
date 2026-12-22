@@ -1,0 +1,67 @@
+# Nethroi goes under Ornithopter, which stays on top with Nethroi's deathtouch and lifelink (CR 702.140e), and its trigger
+# targets any number of creature cards in Bot1's graveyard with total power 10 or less. Craw Wurm (6), Hill Giant (3) and Gray
+# Ogre (2) make 11 and are refused, as are Craw Wurm, Air Elemental (4) and Memnite (1), and Black Lotus, no creature card; Craw
+# Wurm, Hill Giant and Memnite make 10 and return. The {G/W} of the mutate cost is paid with white mana (CR 107.4e).
+
+[Bot1 Deck]
+Ornithopter
+Nethroi, Apex of Death
+Swamp
+Dark Ritual
+Buried Alive
+Buried Alive
+Black Lotus
+Black Lotus
+Black Lotus
+Craw Wurm
+Hill Giant
+Memnite
+Gray Ogre
+Air Elemental
+Grizzly Bears
+Black Lotus x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Craw Wurm; Hill Giant; Memnite)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Gray Ogre; Air Elemental; Grizzly Bears)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nethroi, Apex of Death.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Craw Wurm; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Gray Ogre)
+! Bot1.Target(Bot1.Graveyard.Craw Wurm; Bot1.Graveyard.Air Elemental; Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Craw Wurm; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Craw Wurm; Hill Giant; Memnite; Ornithopter; Swamp
+Bot1.Battlefield.Craw Wurm.Tapped = false
+Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying; Lifelink; Mutate
+Bot1.Battlefield.Ornithopter.Power = 0

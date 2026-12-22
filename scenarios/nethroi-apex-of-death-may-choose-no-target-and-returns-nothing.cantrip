@@ -1,0 +1,50 @@
+# "Any number" may be none (CR 601.2c): Nethroi goes over Ornithopter, Bot1 chooses no target, and Grizzly Bears, Gray Ogre and
+# Hill Giant stay in its graveyard. The {G/W} of the mutate cost is paid with green mana (CR 107.4e). Nethroi, on top, is 5/5.
+
+[Bot1 Deck]
+Ornithopter
+Nethroi, Apex of Death
+Swamp
+Dark Ritual
+Buried Alive
+Black Lotus
+Black Lotus
+Mox Jet
+Grizzly Bears
+Gray Ogre
+Hill Giant
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Grizzly Bears; Gray Ogre; Hill Giant)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nethroi, Apex of Death.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target()
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Nethroi, Apex of Death; Swamp
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Nethroi, Apex of Death.Toughness = 5
