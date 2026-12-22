@@ -49,7 +49,7 @@ fn resolve(size: usize, count: usize, faces: &[u8]) -> (RulesGame, Vec<ObjectId>
     game.run();
     assert_eq!(game.state.zone(Zone::hand(THEM)), &[other]);
     assert_eq!(game.state.zone(Zone::hand(YOU)).len(), size.saturating_sub(count));
-    assert_eq!(game.log.iter().filter(|r| matches!(r.event, Event::Discarded { player: YOU, .. })).count(), size.min(count));
+    assert_eq!(game.log.iter().filter(|r| matches!(r.event, Event::Discarded { player: YOU, at_random: true, .. })).count(), size.min(count));
     (game, original)
 }
 

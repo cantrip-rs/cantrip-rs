@@ -9,7 +9,7 @@ fn reveal_and_discard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     g.reveal(opponent, &hand);
     let creatures: Vec<ObjectId> = hand.into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
     if let Some(card) = library::random_of(g, &creatures) {
-        g.discard_revealed(&[card]);
+        g.discard_at_random(&[card], true);
     }
     Ok(())
 }
