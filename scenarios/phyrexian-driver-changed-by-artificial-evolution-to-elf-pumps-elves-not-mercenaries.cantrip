@@ -1,0 +1,62 @@
+# Phyrexian Driver's "other Mercenary creatures" names a creature type in its text (CR 205.3m, 612.2). On turn 3 the Driver is
+# cast off Black Lotus, and Artificial Evolution, cast on the Driver spell, replaces Mercenary with Elf; the change lasts as the
+# spell becomes the permanent (CR 400.7a). Its trigger then gives Bot1's Llanowar Elves +1/+1 (1/1 to 2/2) and leaves Hired Claw
+# (a Lizard Mercenary) a 1/2. A Driver read as printed would pump the Claw and not the Elves. (Changing the text only once the
+# trigger is on the stack would change nothing: the ability exists apart from its source, CR 113.7a.)
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Llanowar Elves
+Hired Claw
+Phyrexian Driver
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hired Claw.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Driver.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Phyrexian Driver)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mercenary)
+Bot1.Modes(Elf)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Hired Claw.Power = 1
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Hired Claw.Power = 1
+Bot1.Battlefield.Hired Claw.Toughness = 2
+Bot1.Battlefield.Phyrexian Driver.Power = 1
