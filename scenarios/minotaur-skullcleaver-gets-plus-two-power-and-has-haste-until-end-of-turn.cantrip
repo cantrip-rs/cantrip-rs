@@ -1,0 +1,40 @@
+# Minotaur Skullcleaver {2}{R}: "Haste. When this creature enters, it gets +2/+0 until end of turn." Paid by three moxen on turn 1 it is a
+# 4/2 with haste (CR 702.10); on turn 2 the +2/+0 has ended (CR 514.2) and it is the printed 2/2.
+
+[Bot1 Deck]
+Minotaur Skullcleaver
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Minotaur Skullcleaver.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Minotaur Skullcleaver.Power = 4
+? Bot1.Battlefield.Minotaur Skullcleaver.Toughness = 2
+? Bot1.Battlefield.Minotaur Skullcleaver.Keywords = Haste
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Minotaur Skullcleaver.Power = 2
+
+[Expect]
+Bot1.Battlefield.Minotaur Skullcleaver.Power = 2
+Bot1.Battlefield.Minotaur Skullcleaver.Toughness = 2
+Bot1.Battlefield.Minotaur Skullcleaver.Keywords = Haste
