@@ -1,0 +1,49 @@
+# Sokenzan Renegade: the "if" is asked again as the ability resolves (CR 603.4). On turn 3's upkeep Bot2 leads, four cards
+# to three, and it triggers. Bot2 casts Lightning Bolt in response: three each, no player has the most, and Bot1 keeps the
+# Renegade.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Sokenzan Renegade
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Memnite
+Memnite
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sokenzan Renegade.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Sokenzan Renegade.Power = 3
