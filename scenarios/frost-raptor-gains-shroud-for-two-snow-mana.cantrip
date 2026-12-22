@@ -1,0 +1,64 @@
+# {S}{S}: Frost Raptor gains shroud until end of turn (CR 702.18a, 611.2a). Two Snow-Covered Islands pay {S}{S} on turn 5. Its
+# own controller's Shock then can't target it, though the same red mana lets Shock hit Bot2 for 2. The Raptor attacks for 2 more.
+# On turn 6 it has flying and no shroud.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Sapphire
+Mox Jet
+Frost Raptor
+Mountain
+Snow-Covered Island
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frost Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Frost Raptor.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Frost Raptor.Keywords = Flying; Shroud
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Shock.Cast(Target: Frost Raptor)
+Bot1.Hand.Shock.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Frost Raptor.Keywords = Flying; Shroud
+
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Frost Raptor > Bot2)
+
+[T5 Bot1.End]
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Life = 16
+Bot1.Battlefield.Frost Raptor.Keywords = Flying
