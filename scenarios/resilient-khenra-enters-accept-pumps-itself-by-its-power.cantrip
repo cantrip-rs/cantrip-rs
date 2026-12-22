@@ -1,0 +1,28 @@
+# Resilient Khenra's enters trigger: "you may have target creature get +X/+X until end of turn, where X is this creature's power"
+# (CR 603.1, 611.2a, 608.2h). Turn 1: Mox Emerald and an Island pay {1}{G}. The Khenra (2/2) targets itself and accepts: X is its
+# power of 2, so it is 4/4 for the turn. The Khenra is the only creature in play, so it is the only legal target and is chosen
+# without a prompt (CR 115.1).
+
+[Bot1 Deck]
+Mox Emerald
+Resilient Khenra
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Resilient Khenra.Cast
+Bot1.Pass
+Bot1.Accept
+
+[T1 Bot1.Main2]
+[Expect]
+Turn = 1
+Bot1.Battlefield.Resilient Khenra.Power = 4
+Bot1.Battlefield.Resilient Khenra.Toughness = 4

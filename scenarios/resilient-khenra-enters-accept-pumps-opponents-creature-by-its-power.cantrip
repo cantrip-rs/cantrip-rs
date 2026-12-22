@@ -1,0 +1,34 @@
+# Resilient Khenra's enters trigger on turn 3 with Bot2's Memnite (1/1) as the target: the player accepts, and Memnite gets +2/+2
+# (X = the Khenra's power of 2) until end of turn, so it is 3/3. Cast with Mox Emerald and an Island, as in the turn 1 scenarios.
+
+[Bot1 Deck]
+Mox Emerald
+Resilient Khenra
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Resilient Khenra.Cast
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Resilient Khenra.Power = 2
+Bot1.Battlefield.Resilient Khenra.Toughness = 2
