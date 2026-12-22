@@ -1,0 +1,46 @@
+# Regna, the Redeemer's partner with Krav, the Unredeemed (CR 702.124j): Bot1 targets Bot2 with the enters trigger, so Bot2
+# is asked, finds Krav in its own library, reveals it and shuffles. Regna is cast on turn 1 for six mana (Black Lotus's
+# three white and three Moxen). Bot2 has no Regna in its library and Bot1 is not asked: the partner search is Bot2's alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Regna, the Redeemer
+Island x15
+
+[Bot2 Deck]
+Island x7
+Krav, the Unredeemed
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Regna, the Redeemer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Krav, the Unredeemed)
+? Bot2.Revealed = Krav, the Unredeemed
+
+[Expect]
+Bot1.Battlefield.Regna, the Redeemer.Power = 4
+Bot1.Battlefield.Regna, the Redeemer.Toughness = 4
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12
