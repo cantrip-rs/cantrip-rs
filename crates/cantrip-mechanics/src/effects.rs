@@ -3734,9 +3734,9 @@ pub fn target_creature_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackI
     Ok(())
 }
 
-/// "Target creature gets +`P`/+`T` until end of turn and can't be blocked this turn" (CR 611.2a, 509.1b): one instruction of two
-/// continuous effects on the ability's first target (CR 608.2b): both do nothing if it is no longer a legal target as the ability
-/// resolves. Temmet, Vizier of Naktamun (+1/+1) and Lore, Positronic Provocateur (+1/+0) print it.
+/// "Target creature gets +`P`/+`T` until end of turn and can't be blocked this turn" (CR 611.2a, 509.1b): both halves act on the
+/// same target, and nothing happens if it is no longer a legal target as this resolves (CR 608.2b). Distortion Strike,
+/// Taigam's Strike (+1/+0) and Temmet, Vizier of Naktamun (+1/+1) print it.
 pub fn target_creature_gets_and_cant_be_blocked_this_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.one_instruction(&mut |g| {
         target_creature_gets::<P, T>(g, item)?;
