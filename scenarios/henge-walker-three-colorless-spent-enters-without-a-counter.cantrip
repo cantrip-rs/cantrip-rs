@@ -1,0 +1,28 @@
+# Henge Walker: "three mana of the same color". Colorless is not a color (CR 105.1), so the three colorless mana of a Mana Vault are not
+# enough: a 2/2 with no counter.
+
+[Bot1 Deck]
+Mox Ruby
+Mana Vault
+Henge Walker
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+? Bot1.Mana = {C}{C}{C}
+Bot1.Hand.Henge Walker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Henge Walker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Henge Walker.Power = 2
