@@ -1,0 +1,29 @@
+# Corpulent Corpse: declined when its last time counter comes off on turn 13 (CR 702.62a), it is not cast and stays in exile.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Corpulent Corpse
+Swamp x17
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Corpulent Corpse.Suspend
+? Bot1.Exile.Corpulent Corpse.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Upkeep]
+Bot1.Decline
+[T13 Bot1.Main1]
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 2
