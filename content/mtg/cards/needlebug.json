@@ -1,0 +1,11 @@
+{
+  "name": "Needlebug",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Insect",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nProtection from artifacts",
+  "keywords": [
+    "Flash"
+  ]
+}
