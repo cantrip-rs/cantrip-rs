@@ -1,0 +1,43 @@
+# "{1}, {T}, Discard a card: Create a 1/1 colorless Sliver artifact creature token named Metallic Sliver" (CR 111.1, 111.4,
+# 602.2): Sliversmith is cast on turn 1 with two Moxes, so on turn 3 it can tap (no summoning sickness) for {1} from an
+# Island and discard the Mountain. Bot1 gets one 1/1 Metallic Sliver.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Sliversmith
+Mountain
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sliversmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sliversmith.Activate
+Bot1.Choose(Mountain)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Metallic Sliver.Power = 1
+
+[Expect]
+Bot1.Battlefield.Metallic Sliver.Power = 1
+Bot1.Battlefield.Metallic Sliver.Toughness = 1
+Bot1.Battlefield.Metallic Sliver.Types = Artifact; Creature
+Bot1.Battlefield.Metallic Sliver.Subtypes = Sliver
+Bot1.Graveyard.Count = 1

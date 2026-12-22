@@ -1,0 +1,8 @@
+{
+  "name": "Sliversmith",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}, {T}, Discard a card: Create a 1/1 colorless Sliver artifact creature token named Metallic Sliver."
+}
