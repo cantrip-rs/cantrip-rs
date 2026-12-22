@@ -1,0 +1,12 @@
+{
+  "name": "Student of Warfare",
+  "manaCost": "{W}",
+  "type": "Creature — Human Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Level up {W} ({W}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 2-6\n3/3\nFirst strike\nLEVEL 7+\n4/4\nDouble strike",
+  "keywords": [
+    "FirstStrike",
+    "DoubleStrike"
+  ]
+}
