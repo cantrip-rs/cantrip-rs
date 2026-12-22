@@ -1,0 +1,8 @@
+{
+  "name": "Platoon Dispenser",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Construct",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "At the beginning of your end step, if you control two or more other creatures, draw a card.\n{3}{W}: Create a 1/1 colorless Soldier artifact creature token.\nUnearth {2}{W}{W}"
+}
