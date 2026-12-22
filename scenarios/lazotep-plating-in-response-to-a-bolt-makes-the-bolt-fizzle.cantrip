@@ -1,0 +1,38 @@
+# Lazotep Plating in response: Bot2 casts Lightning Bolt at Bot1 on turn 2. Bot1 responds with Plating (Island plus Mox Sapphire, both
+# available on Bot2's turn). Plating resolves first, giving Bot1 hexproof, so the Bolt's target is illegal on resolution (CR 608.2b): it does
+# nothing, Bot1 stays at 20, and the amass still makes a 1/1 Zombie Army.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Lazotep Plating
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lazotep Plating.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Lazotep Plating
+Bot1.Battlefield.Zombie Army Token.Power = 1

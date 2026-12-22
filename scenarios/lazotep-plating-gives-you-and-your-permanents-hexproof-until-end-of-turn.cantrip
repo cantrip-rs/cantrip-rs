@@ -1,0 +1,52 @@
+# Lazotep Plating {1}{U}: "Amass Zombies 1. You and permanents you control gain hexproof until end of turn." The amass comes
+# first, so the new Army has hexproof as Bot1's Memnite and lands do; Bot2's Memnite doesn't. On turn 4 it has ended: Bot2 may
+# Shock Bot1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Lazotep Plating
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lazotep Plating.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Army Token.Keywords = Hexproof
+? Bot1.Battlefield.Zombie Army Token.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = Hexproof
+? Bot1.Battlefield.Island.Keywords = Hexproof
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot1)
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Zombie Army Token.Keywords = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 18
