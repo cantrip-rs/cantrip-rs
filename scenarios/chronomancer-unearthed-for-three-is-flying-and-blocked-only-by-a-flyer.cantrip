@@ -1,0 +1,59 @@
+# Chronomancer's unearth costs {2}{B} (CR 702.84a): three mana, one of it black. Bot1 casts the 1/1 flyer on turn 1 with Mox Pearl
+# and Mox Jet ({1}{B}). Bot2's Lightning Bolt kills it on turn 2, and Bot2 also casts Memnite and Ornithopter. On turn 3 Bot1
+# unearths it with Mox Pearl, Mox Jet and an Island, exactly {2}{B}. It has haste and attacks. Memnite is a ground creature and
+# can't block a flyer, so that block is refused; Ornithopter blocks, and Bot2 stays at 20. The unearth exile removes it at the end
+# step.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Chronomancer
+Island x21
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chronomancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Chronomancer)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Chronomancer
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Chronomancer.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Chronomancer > Bot2)
+! Bot2.Block(Memnite > Chronomancer)
+Bot2.Block(Ornithopter > Chronomancer)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Exile = Chronomancer
+Bot1.Graveyard.Count = 0
