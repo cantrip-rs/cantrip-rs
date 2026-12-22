@@ -1,0 +1,55 @@
+# Bot2's Lightning Bolt deals 2 to Bot1 and Memnite's combat damage of 1 is prevented whole. Bot2's Shock deals its full
+# 2 to Bot1's Ornithopter, and Bot1's own Lightning Bolt deals its full 3 to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Heart-Shaped Herb
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Memnite
+Shock
+Mountain x3
+Mountain x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Heart-Shaped Herb.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 15
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
