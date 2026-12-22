@@ -1,0 +1,3 @@
+{"name": "Hide // Seek", "oracleText": "", "halves": [
+{"name": "Hide", "manaCost": "{R}{W}", "type": "Instant", "oracleText": "Put target artifact or enchantment on the bottom of its owner's library."},
+{"name": "Seek", "manaCost": "{W}{B}", "type": "Instant", "oracleText": "Search target opponent's library for a card and exile it. You gain life equal to its mana value. Then that player shuffles."}]}

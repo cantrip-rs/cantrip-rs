@@ -1,0 +1,44 @@
+# Seek is {W}{B}: "Search target opponent's library for a card and exile it. You gain life equal to its mana value. Then
+# that player shuffles." White and red mana don't cast it, and Bot1 itself is no target. Finding nothing isn't allowed,
+# as any card will do. Assault // Battery, {R} and {3}{G}, has mana value 5 in a library and in exile (CR 709.4b), so
+# Bot1 goes to 25. The library is then shuffled, here reversed: Shock was above Plains and is now below it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Hide // Seek
+Mox Jet
+Island x14
+
+[Bot2 Deck]
+Plains x7
+Shock
+Assault // Battery
+Plains
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hide // Seek.Cast(Bot2; Ability: Seek; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Hide // Seek.Cast(Bot1; Ability: Seek)
+Bot1.Hand.Hide // Seek.Cast(Bot2; Ability: Seek)
+? Bot1.Mana =
+? Stack.Seek.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search()
+Bot1.Search(Assault // Battery)
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 20
+Exile = Assault // Battery
+Bot2.Library = Plains; Shock

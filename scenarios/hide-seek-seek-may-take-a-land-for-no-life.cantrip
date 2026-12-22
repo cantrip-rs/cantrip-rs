@@ -1,0 +1,27 @@
+# Any card may be found: Bot1 exiles a Plains from Bot2's library, of mana value 0, and stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Hide // Seek
+Island x14
+
+[Bot2 Deck]
+Plains x7
+Shock
+Plains
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hide // Seek.Cast(Bot2; Ability: Seek)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Life = 20
+Exile = Plains
+Bot2.Library = Shock
