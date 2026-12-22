@@ -1,0 +1,45 @@
+# Backup 1 (CR 702.165a) targeting itself: Consuming Aetherborn gets the counter (2/2 -> 3/3) and nothing is granted. Mother of
+# Runes (1/1) is unblocked and hits for one with no lifelink: Bot2 at 19, Bot1 still at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mother of Runes
+Consuming Aetherborn
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Consuming Aetherborn.Cast
+Bot1.Target(Consuming Aetherborn)
+Bot1.Attack(Mother of Runes > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Life = 20
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Consuming Aetherborn.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Consuming Aetherborn.Power = 3
+Bot1.Battlefield.Consuming Aetherborn.Toughness = 3
