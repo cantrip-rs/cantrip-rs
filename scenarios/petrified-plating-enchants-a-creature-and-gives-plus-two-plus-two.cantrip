@@ -1,0 +1,42 @@
+# Petrified Plating (Suspend 2-{G}): suspended on turn 3; its last counter comes off on turn 5's upkeep and it is cast free as an
+# Aura on Arboreal Grazer (0/3), which becomes 2/5.
+
+[Bot1 Deck]
+Forest
+Arboreal Grazer
+Petrified Plating
+Forest x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Arboreal Grazer.Cast
+? Bot1.Battlefield.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Petrified Plating.Suspend
+? Bot1.Exile.Petrified Plating.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+
+? Bot1.Battlefield = Arboreal Grazer; Forest; Forest; Forest; Petrified Plating
+? Bot1.Battlefield.Arboreal Grazer.Power = 2
+? Bot1.Battlefield.Arboreal Grazer.Toughness = 5
+? Exile.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Arboreal Grazer.Power = 2
+Bot1.Battlefield.Arboreal Grazer.Toughness = 5
+Exile.Count = 0
