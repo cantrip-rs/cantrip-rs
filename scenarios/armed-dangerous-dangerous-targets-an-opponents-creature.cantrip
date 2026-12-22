@@ -1,0 +1,55 @@
+# Armed // Dangerous, Dangerous half (CR 115.1, 601.2c): "All creatures able to block target creature this turn do so." Dangerous is a sorcery
+# with no attack needed, so it targets Bot2's Llanowar Elves on T3 (the target is an opponent's creature, which the spell may target). The Elves
+# are not affected by combat here; the Dangerous half goes to Bot1's graveyard, showing the opponent's creature is a legal target.
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Armed // Dangerous
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armed // Dangerous.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Dangerous)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Armed // Dangerous

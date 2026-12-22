@@ -1,0 +1,68 @@
+# Armed // Dangerous fused (CR 702.102): {1}{R} and {3}{G} paid together for {4}{R}{G}, from six sources on T5 (Forest, Forest, Mountain, Mox Emerald,
+# Mox Pearl, Mox Jet). Armed (left half) resolves first: Bot1's Grizzly Bears becomes a 3/3 double striker. Dangerous then forces Bot2's
+# Llanowar Elves, the only creature able to block, to block it. The Bears' first-strike 3 kills the Elves before it deals damage, so the
+# Bears takes nothing. Both halves target Bot1's Bears, chosen on cast, one target line per half in slot order.
+
+[Bot1 Deck]
+Forest
+Mountain
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Armed // Dangerous
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armed // Dangerous.Cast(Ability: Fuse)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+? Stack.Armed // Dangerous.ManaValue = 6
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = DoubleStrike
+Bot1.Graveyard = Armed // Dangerous

@@ -1,0 +1,56 @@
+# Dangerous, {3}{G}: "All creatures able to block target creature this turn do so." Bot2's Memnite and Ornithopter are able to block Bot1's
+# Savannah Lions, so both must: either alone is refused (CR 509.1c). Llanowar Elves, tapped for mana, is not able to block (CR 509.1a) and does
+# not have to. Bot1's second attacker, Memnite, is not the target and no creature blocks it: 1 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Savannah Lions
+Memnite
+Armed // Dangerous
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Armed // Dangerous.Cast(Bot1.Battlefield.Savannah Lions; Ability: Dangerous)
+Bot1.Pass
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Attack(Savannah Lions > Bot2; Memnite > Bot2)
+! Bot2.Block(Bot2.Battlefield.Memnite > Savannah Lions)
+! Bot2.Block(Ornithopter > Savannah Lions)
+Bot2.Block(Bot2.Battlefield.Memnite > Savannah Lions; Ornithopter > Savannah Lions)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Llanowar Elves.Tapped = true
