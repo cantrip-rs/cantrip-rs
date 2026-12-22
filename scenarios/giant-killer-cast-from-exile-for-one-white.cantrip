@@ -1,0 +1,67 @@
+# Giant Killer (CR 716.3d): Chop Down resolves on turn 5 and the card is exiled. On turn 7 Bot1 casts the creature from exile for its own
+# cost of {W} and it enters on the battlefield as a 1/2, not in exile.
+
+[Bot1 Deck]
+Giant Killer
+Plains x24
+
+[Bot2 Deck]
+Mox Emerald
+Alpine Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Giant Killer.Cast(Ability: Chop Down; Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Exile.Giant Killer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Giant Killer.Power = 1
+Bot1.Battlefield.Giant Killer.Toughness = 2
+Bot2.Graveyard = Alpine Grizzly

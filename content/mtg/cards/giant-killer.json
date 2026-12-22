@@ -1,0 +1,14 @@
+{
+  "name": "Giant Killer",
+  "manaCost": "{W}",
+  "type": "Creature — Human Peasant",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}{W}, {T}: Tap target creature.",
+  "adventure": {
+    "name": "Chop Down",
+    "manaCost": "{2}{W}",
+    "type": "Instant — Adventure",
+    "oracleText": "Destroy target creature with power 4 or greater. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
