@@ -1,0 +1,50 @@
+# Golgari Guildmage: "{4}{G}: Put a +1/+1 counter on target creature." The Guildmage itself is not the only choice: Bot1's Sol
+# Ring (no creature) is refused, and Bot2's Memnite gets the counter for the whole pool of five.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Sol Ring
+Golgari Guildmage
+Mox Sapphire
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Golgari Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Golgari Guildmage.Activate(Ability: {4}{G}; Bot1.Battlefield.Sol Ring)
+Bot1.Battlefield.Golgari Guildmage.Activate(Ability: {4}{G}; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Golgari Guildmage.Power = 2
