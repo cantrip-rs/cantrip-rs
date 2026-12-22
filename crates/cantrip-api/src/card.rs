@@ -5000,7 +5000,8 @@ impl CardDef {
     /// `CardTable::new` so that it is never quietly absent: a characteristic-defining ability, which functions in every
     /// zone (CR 604.3), and a static ability that takes abilities or sets land types, which the entering and layer guards
     /// read off the Room's card; replacement and prevention effects and an entering rule, which would be asked of the
-    /// Room as it enters, before or as its door is unlocked; a triggered ability that functions outside the battlefield,
+    /// Room as it enters, before or as its door is unlocked - but for a replacement of damage, which is never asked then, and is
+    /// read through the walk (Torture Pit); a triggered ability that functions outside the battlefield,
     /// as a door has no text anywhere else; a keyword, which would be the whole card's whether or not the door is
     /// unlocked; and the rules that are read off the object's own card rather than its texts (a cast limit, a
     /// designation keyword, a permanent's rule, a cleanup rider, basic land types, cause rules), or by a reader with no
@@ -5009,7 +5010,7 @@ impl CardDef {
     pub fn door_unsupported(&self) -> Option<&'static str> {
         let refused = [
             (self.statics.iter().any(|s| s.own || s.loses_all || s.sets_land_subtypes), "a characteristic-defining, ability-removing or land-type-setting static ability"),
-            (!self.replacements.is_empty(), "replacement effects"),
+            (self.replacements.iter().any(|r| r.kind != ReplacementKind::Damage), "replacement effects other than of damage"),
             (!self.preventions.is_empty(), "prevention effects"),
             (self.enters.is_some() || self.enters_as_copy.is_some(), "an enters rule"),
             (self.keywords != Keywords::NONE, "keywords"),

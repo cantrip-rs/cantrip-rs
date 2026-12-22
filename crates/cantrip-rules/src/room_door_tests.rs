@@ -94,8 +94,52 @@ static ANYWHERE_DOOR: CardDef = CardDef {
 };
 static KEYWORD_DOOR: CardDef = CardDef { name: "Keyword Door", keywords: Keywords::of(&[Keyword::Flying]), ..PLAIN_DOOR };
 
+fn any_damage(_: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(_))
+}
+
+fn two_more(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.amount += 2;
+    }
+}
+
+fn any_move(_: &dyn Query, _: &Asker, _: &Proposal) -> bool {
+    true
+}
+
+fn unchanged(_: &dyn Query, _: &Asker, _: &mut Proposal) {}
+
+/// "If a source would deal damage, it deals that much damage plus 2 instead" (Torture Pit's kind).
+static DAMAGE_DOOR: CardDef =
+    CardDef { name: "Damage Door", replacements: &[replacement(ReplacementKind::Damage, any_damage, two_more, "plus 2")], ..PLAIN_DOOR };
+static MOVE_DOOR: CardDef =
+    CardDef { name: "Move Door", replacements: &[replacement(ReplacementKind::ZoneChange, any_move, unchanged, "as it was")], ..PLAIN_DOOR };
+static DAMAGE_ROOM: CardDef = CardDef { name: "Plain Door // Damage Door", split: Some((&PLAIN_DOOR, &DAMAGE_DOOR)), ..PLAIN_DOOR };
+
+/// A door's replacement effect of damage (CR 614.1a) applies while that door is unlocked and only then (CR 709.5): not with
+/// both locked, nor with the other alone unlocked, and once however many are.
+#[test]
+fn a_doors_damage_replacement_applies_while_the_door_is_unlocked() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PLAIN_DOOR, &DAMAGE_DOOR, &DAMAGE_ROOM])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let room = game.state.push_obj(Obj::new(table.id_of(&DAMAGE_ROOM), YOU, Zone::BATTLEFIELD));
+    game.state.zone_push(Zone::BATTLEFIELD, room);
+    let mut cx = cx(&mut game);
+    let deal = |cx: &mut Cx| crate::ops::damage(cx, room, Target::Player(YOU), 1, false);
+    assert_eq!(deal(&mut cx), 1, "both locked");
+    crate::ops::unlock_door(&mut cx, room, DOOR_LEFT, YOU);
+    assert_eq!(deal(&mut cx), 1, "the other door alone");
+    crate::ops::unlock_door(&mut cx, room, DOOR_RIGHT, YOU);
+    assert_eq!(deal(&mut cx), 3, "both unlocked");
+    crate::ops::lock_door(&mut cx, room, DOOR_LEFT);
+    assert_eq!(deal(&mut cx), 3, "its own alone");
+    crate::ops::lock_door(&mut cx, room, DOOR_RIGHT);
+    assert_eq!(deal(&mut cx), 1, "locked again");
+}
+
 /// Each kind of text the walk can't give the Room is refused on a door, by name; a door with abilities (a state trigger, a
-/// triggered mana ability) or standing rules (trigger rules, additional triggers, cost changes, activation rules) is not,
+/// triggered mana ability), a replacement of damage or standing rules (trigger rules, additional triggers, cost changes, activation rules) is not,
 /// as an unlocked door's are read through `CardTable::texts` as any card's.
 #[test]
 fn a_door_with_text_the_room_would_not_have_is_refused() {
@@ -105,6 +149,8 @@ fn a_door_with_text_the_room_would_not_have_is_refused() {
     assert_eq!(ACTIVATION_DOOR.door_unsupported(), None);
     assert_eq!(ANYWHERE_DOOR.door_unsupported(), Some("a triggered ability that functions outside the battlefield"));
     assert_eq!(KEYWORD_DOOR.door_unsupported(), Some("keywords"));
+    assert_eq!(MOVE_DOOR.door_unsupported(), Some("replacement effects other than of damage"));
+    assert_eq!(DAMAGE_DOOR.door_unsupported(), None);
     assert_eq!(PLAIN_DOOR.door_unsupported(), None);
     assert_eq!(STATE_DOOR.door_unsupported(), None);
     assert_eq!(MANA_DOOR.door_unsupported(), None);

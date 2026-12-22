@@ -360,14 +360,21 @@ fn card_of(cx: &Cx, id: ObjectId) -> CardId {
     cx.cards().current(cx.s().obj(id))
 }
 
+/// Whether `obj`'s text may be more than its card's (`CardTable::texts`): it has copiable values of its own, as a merged
+/// permanent has (CR 702.140e), or it is a Room with an unlocked door (CR 709.5). Nearly no object is, and there is nothing
+/// more to walk.
+fn has_more_text(obj: &Obj) -> bool {
+    obj.copy.is_some() || obj.marks.doors != 0
+}
+
 /// The definitions `id`'s printed replacement and prevention effects come from (`source_card`), and, for a merged permanent,
-/// each of its other components' (CR 702.140e, `CardTable::texts`): a printed effect's index counts through them all, in
-/// this order.
+/// each of its other components' (CR 702.140e, `CardTable::texts`), and for a Room each of its unlocked doors' (CR 709.5): a
+/// printed effect's index counts through them all, in this order.
 fn source_text_ids<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = CardId> + 'a {
     let entering = matches!(cx.entering, Some(w) if w.object == id);
     let first = source_card(cx, id);
     let obj = cx.s().obj(id);
-    let rest = if entering || obj.copy.is_none() { None } else { Some(cx.cards().texts(cx.s(), obj).skip(1)) };
+    let rest = if entering || !has_more_text(obj) { None } else { Some(cx.cards().texts(cx.s(), obj).skip(1)) };
     std::iter::once(first).chain(rest.into_iter().flatten())
 }
 
@@ -377,8 +384,7 @@ fn source_text_ids<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = CardId>
 fn source_texts_linked<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = (CardId, Option<Linked>)> + 'a {
     let entering = matches!(cx.entering, Some(w) if w.object == id);
     let first = (source_card(cx, id), None);
-    // An object with no copiable values of its own (nearly every one) has no text but its card's: nothing more to walk.
-    let rest = if entering || cx.s().obj(id).copy.is_none() { None } else { Some(cx.cards().texts_linked(cx.s(), id).skip(1)) };
+    let rest = if entering || !has_more_text(cx.s().obj(id)) { None } else { Some(cx.cards().texts_linked(cx.s(), id).skip(1)) };
     std::iter::once(first).chain(rest.into_iter().flatten())
 }
 

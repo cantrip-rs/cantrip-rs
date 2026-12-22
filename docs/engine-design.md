@@ -5344,7 +5344,7 @@ Known gaps:
   (`ops::HandedOn`), so it is judged as it enters with that door's name, mana value and abilities (CR 614.12), and
   the unlock is recorded with its entry. A token an effect creates as a copy of a Room has both doors locked. Not yet: what
   the walk can't give a door (`CardDef::door_unsupported`: a characteristic-defining, ability-removing or land-type static,
-  replacement effects, an enters rule, among others; the card table refuses one).
+  a replacement effect other than of damage, an enters rule, among others; the card table refuses one).
 
 ## Open questions
 
