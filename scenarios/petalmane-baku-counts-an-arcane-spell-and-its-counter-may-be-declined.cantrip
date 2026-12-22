@@ -1,0 +1,64 @@
+# Kodama's Reach is Arcane and no Spirit: the counter is taken. For the Spirit spell it is declined ("you may"), so
+# one is there. X may be less than all that is there (CR 107.3a): with X = 0 the {1} buys nothing and the counter
+# stays; with X = 1 it is one blue mana.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Petalmane Baku
+Kodama's Reach
+Mox Sapphire
+Wandering Ones
+Mox Jet
+Forest x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Petalmane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kodama's Reach.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Petalmane Baku.Counters.Ki = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Petalmane Baku.Counters.Ki = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Petalmane Baku.Activate(X: 0; Color: Blue)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Petalmane Baku.Counters.Ki = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Petalmane Baku.Activate(X: 1; Color: Blue)
+Bot1.Pass
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Petalmane Baku.Counters.Ki = (absent)

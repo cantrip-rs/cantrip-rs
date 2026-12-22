@@ -1,0 +1,69 @@
+# Bot1's Spirit spells each give a ki counter; its Moxen and Bot2's own Spirit spell give none. For {1} and two
+# counters Petalmane Baku adds two mana of one color, red (CR 107.3a, 106.1b): X can't be three. It does not tap for
+# it.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Petalmane Baku
+Mox Sapphire
+Wandering Ones
+Mox Jet
+Will-o'-the-Wisp
+Forest x25
+
+[Bot2 Deck]
+Island
+Wandering Ones
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Petalmane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Battlefield.Petalmane Baku.Counters.Ki = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Petalmane Baku.Counters.Ki = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Petalmane Baku.Counters.Ki = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Petalmane Baku.Activate(X: 2; Color: Red)
+! Bot1.Battlefield.Petalmane Baku.Activate(X: 3)
+Bot1.Pass
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Battlefield.Petalmane Baku.Counters.Ki = (absent)
+Bot1.Battlefield.Petalmane Baku.Tapped = false
