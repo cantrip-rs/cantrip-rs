@@ -1,0 +1,54 @@
+# Trueheart Twins (4/4) exerts as it attacks beside Memnite (1/1) on turn 3: one ability triggers, and Bot1's creatures get +1/+0 until end of
+# turn. They deal 5 and 2 (20 -> 13). Bot2's own Memnite stays 1/1. On turn 5 the bonus is gone and the Twins are still tapped.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Memnite
+Trueheart Twins
+Mountain
+Mountain x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Trueheart Twins.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Trueheart Twins; Memnite > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Trueheart Twins.Power = 5
+? Bot1.Battlefield.Trueheart Twins.Toughness = 4
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Trueheart Twins.Power = 4
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Trueheart Twins.Tapped = true
+Bot2.Life = 13
