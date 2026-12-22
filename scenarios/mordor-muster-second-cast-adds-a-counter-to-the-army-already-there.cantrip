@@ -1,0 +1,40 @@
+# Mordor Muster cast twice: the first cast on turn 1 leaves a 1/1 Orc Army; on turn 3 the second cast adds one counter to that same
+# Army (no second token), so it is a 2/2 and Bot1 has lost two life in all (20 to 18).
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mordor Muster
+Mordor Muster
+Swamp
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mordor Muster.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mordor Muster.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 18
+Bot1.Battlefield.Orc Army Token.Power = 2
+Bot1.Battlefield.Orc Army Token.Toughness = 2
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2

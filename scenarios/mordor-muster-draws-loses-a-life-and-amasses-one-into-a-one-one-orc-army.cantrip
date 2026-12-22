@@ -1,0 +1,37 @@
+# Mordor Muster: "You draw a card and you lose 1 life. Amass Orcs 1." Bot1 casts it on turn 1 with a Swamp and a Mox Ruby: the draw
+# takes one card from the library (17 cards, 7 in hand, so 10 before the draw), Bot1 goes from 20 to 19, and with no Army a 0/0
+# black Orc Army token arrives with one counter, a 1/1 that is also an Orc.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mordor Muster
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mordor Muster.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 19
+Bot1.Library.Count = 9
+Bot1.Hand.Count = 5
+Bot1.Battlefield = Swamp; Mox Ruby; Orc Army Token
+Bot1.Battlefield.Orc Army Token.Token = true
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Toughness = 1
+Bot1.Battlefield.Orc Army Token.Colors = Black
+Bot1.Battlefield.Orc Army Token.Types = Creature
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
