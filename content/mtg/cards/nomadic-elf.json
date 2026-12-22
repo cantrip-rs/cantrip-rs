@@ -1,0 +1,8 @@
+{
+  "name": "Nomadic Elf",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Nomad",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{G}: Add one mana of any color."
+}

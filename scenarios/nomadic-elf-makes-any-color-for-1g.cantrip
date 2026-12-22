@@ -1,0 +1,29 @@
+# Nomadic Elf: "{1}{G}: Add one mana of any color." Turn 1 Bot1 casts the Elf off Mox Emerald's G and Mox Jet. Before turn 3 the ability is refused with only
+# the blue Island untapped, a wrong colour for {G}. On turn 3 Mox Emerald and the Island pay {1}{G} and the ability makes blue.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Nomadic Elf
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nomadic Elf.Cast
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Nomadic Elf.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Nomadic Elf.Activate(Ability: {1}{G}: Add one mana of any color; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Count = 4
