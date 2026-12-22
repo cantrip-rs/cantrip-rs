@@ -1,0 +1,50 @@
+# Murderous Compulsion's madness cost is {1}{B} (CR 702.35a): discarded to Faithless Looting (paid with Mox Ruby) with Island and
+# Mox Sapphire's {U}{U} in the pool, as much mana as the cost but no black, it can't be paid for: the cast is cancelled and the card
+# goes to the graveyard. Bog Rats, tapped from attacking, is a legal target and survives.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Faithless Looting
+Murderous Compulsion
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Bog Rats
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Bog Rats > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Murderous Compulsion; Island)
+Bot1.Accept
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Bog Rats; Ornithopter
+Bot1.Graveyard = Murderous Compulsion; Faithless Looting; Island
+Exile.Count = 0
