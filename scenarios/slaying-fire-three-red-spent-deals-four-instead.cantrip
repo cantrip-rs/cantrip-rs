@@ -1,0 +1,36 @@
+# Slaying Fire, adamant: three red mana (Black Lotus) pay {2}{R}, so it deals 4 damage instead of 3 (CR 207.2c), once: Bot2's Caelorna,
+# Coral Tyrant (0/8) has 4 damage, not 3 and not 7. "Any target": a creature here, a player in the scenario beside this one.
+
+[Bot1 Deck]
+Black Lotus
+Slaying Fire
+Mountain x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Caelorna, Coral Tyrant
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Slaying Fire.Cast(Bot2.Battlefield.Caelorna, Coral Tyrant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Slaying Fire; Black Lotus

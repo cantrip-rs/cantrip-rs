@@ -1,0 +1,6 @@
+{
+  "name": "Slaying Fire",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Slaying Fire deals 3 damage to any target.\nAdamant — If at least three red mana was spent to cast this spell, it deals 4 damage instead."
+}
