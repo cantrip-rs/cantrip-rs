@@ -1,0 +1,8 @@
+{
+  "name": "Tomb of Horrors Adventurer",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Elf Monk",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you take the initiative.\nWhenever you cast your second spell each turn, copy it. If you've completed a dungeon, copy that spell twice instead. You may choose new targets for the copies. (A copy of a permanent spell becomes a token.)"
+}

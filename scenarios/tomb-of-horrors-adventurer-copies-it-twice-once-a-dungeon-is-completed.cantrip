@@ -1,0 +1,37 @@
+# Bot1 walks the Undercity through Lost Well, Stash and Catacombs to its last room and completes it on turn 9 (CR
+# 309.7). The second spell of that turn is then copied twice: three Lightning Bolts deal 9 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Tomb of Horrors Adventurer
+Mox Ruby
+Lightning Bolt
+Island x3
+Island x30
+
+[Bot2 Deck]
+Swamp x7
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tomb of Horrors Adventurer.Cast
+Bot1.Search(Island)
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T5 Bot1.Upkeep]
+Bot1.Modes(Stash)
+[T9 Bot1.Main1]
+? Bot1.DungeonsCompleted = 1
+? Bot2.Life = 20
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 11
