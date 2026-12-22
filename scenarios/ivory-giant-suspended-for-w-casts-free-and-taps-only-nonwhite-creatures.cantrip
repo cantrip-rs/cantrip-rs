@@ -1,0 +1,79 @@
+# Ivory Giant suspended for {W} on turn three: the five counters come off at the upkeeps of turns five, seven, nine and eleven,
+# and the last one casts it free at the upkeep of turn thirteen (CR 702.62a). Its enters trigger taps Bot2's Memnite, a
+# nonwhite creature, and not Bot1's Savannah Lions, which is white. Bot2's Mox Ruby is a nonwhite artifact that is not a
+# creature, so the trigger leaves it untapped.
+
+[Bot1 Deck]
+Ivory Giant
+Savannah Lions
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ivory Giant.Suspend
+? Bot1.Exile.Ivory Giant.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T13 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Ivory Giant.Tapped = false
+Exile.Count = 0
