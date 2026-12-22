@@ -1,0 +1,34 @@
+# Woe Strider cast from hand for {2}{B} (Swamp, Mox Jet, Mox Ruby) enters with no +1/+1 counters: "escapes with" applies
+# only when it was cast by escape (CR 702.138c). It stays a 3/2 and makes its Goat from the enters trigger.
+
+[Bot1 Deck]
+Woe Strider
+Swamp
+Mox Jet
+Mox Ruby
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Woe Strider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Woe Strider.Power = 3
+Bot1.Battlefield.Woe Strider.Toughness = 2
+Bot1.Battlefield.Woe Strider.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Count = 3

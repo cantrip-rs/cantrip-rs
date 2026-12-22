@@ -1,0 +1,8 @@
+{
+  "name": "Woe Strider",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Horror",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a 0/1 white Goat creature token.\nSacrifice another creature: Scry 1.\nEscape—{3}{B}{B}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with two +1/+1 counters on it."
+}
