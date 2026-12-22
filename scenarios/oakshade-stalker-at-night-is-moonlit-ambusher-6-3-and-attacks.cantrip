@@ -1,0 +1,50 @@
+# Oakshade Stalker at night (CR 702.145c): Bot2 casts no spell on turn 2, so turn 3 is night and the Stalker transforms, front face gone, into
+# Moonlit Ambusher (6/3, Nightbound). The back has no abilities, and the 6/3 attacks unblocked for 6 (20 to 14). The Stalker was cast on
+# turn 1 by sorcery-speed payment (three from Black Lotus), so it is not summoning sick on turn 3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Oakshade Stalker
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Oakshade Stalker.Cast
+Bot1.Modes(Cast without flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Moonlit Ambusher.Power = 6
+? Bot1.Battlefield.Moonlit Ambusher.Toughness = 3
+? Bot1.Battlefield.Moonlit Ambusher.Keywords = Nightbound
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Moonlit Ambusher > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot2.Life = 14
+Bot1.Battlefield.Moonlit Ambusher.Transformed = true
+Bot1.Battlefield.Moonlit Ambusher.Power = 6
+Bot1.Battlefield.Moonlit Ambusher.Toughness = 3

@@ -1,0 +1,24 @@
+{
+  "name": "Oakshade Stalker",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Ranger Werewolf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "You may cast this spell as though it had flash if you pay {2} more to cast it.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Moonlit Ambusher",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 6,
+    "toughness": 3,
+    "oracleText": "Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Nightbound"
+    ]
+  }
+}
