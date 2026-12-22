@@ -1,0 +1,42 @@
+# Creepy Doll: Memnite blocks it and dies of its 1 damage. The trigger still flips a coin (Tavern Scoundrel sees the flip won and
+# makes two Treasures), and there is nothing left to destroy.
+
+[Bot1 Deck]
+Creepy Doll
+Black Lotus
+Mox Ruby
+Mountain
+Tavern Scoundrel
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Creepy Doll.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tavern Scoundrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Creepy Doll > Bot2)
+Bot2.Block(Memnite > Creepy Doll)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Creepy Doll; Mountain; Mox Ruby; Tavern Scoundrel; Treasure Token; Treasure Token
