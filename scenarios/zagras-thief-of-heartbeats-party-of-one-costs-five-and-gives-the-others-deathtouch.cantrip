@@ -1,0 +1,56 @@
+# Zagras, Thief of Heartbeats ({4}{B}{R}): "costs {1} less to cast for each creature in your party." With Cabal Evangel (Cleric)
+# the party is one, so Zagras costs {3}{B}{R}: five mana. Swamp (B), Mox Jet (B), Mox Pearl (W), Mox Ruby (R) and Mountain (R) pay it
+# exactly. Zagras is a 4/4 and Cabal Evangel, the other creature Bot1 controls, gets deathtouch from its static ability.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Cabal Evangel
+Mountain
+Zagras, Thief of Heartbeats
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zagras, Thief of Heartbeats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Zagras, Thief of Heartbeats.Power = 4
+Bot1.Battlefield.Zagras, Thief of Heartbeats.Keywords = Deathtouch; Flying; Haste
+Bot1.Battlefield.Cabal Evangel.Keywords = Deathtouch
