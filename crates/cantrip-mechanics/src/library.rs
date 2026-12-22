@@ -146,6 +146,32 @@ pub fn find_to_top(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: S
     Ok(found)
 }
 
+/// "You may search your library for [`rule`], reveal it, then shuffle and put that card on top" (CR 701.23) as a whole ability:
+/// `ask` first, by `ask_may_search`, and a declined search looks at nothing and shuffles nothing. Silver Deputy (a basic land card or
+/// a Desert card), Compass Gnome (a basic land card or Cave card), Forerunner of the Heralds and Merrow Harbinger (a Merfolk card)
+/// print it.
+pub fn may_search_to_top(g: &mut dyn Game, item: &StackItem, ask: &'static Question, rule: Selection) -> Result<(), Suspend> {
+    if ask_may_search(g, item.controller, item.object, ask)? {
+        find_to_top(g, item.controller, item.object, rule, true)?;
+    }
+    Ok(())
+}
+
+/// "You may search your library for a Merfolk card, reveal it, then shuffle and put that card on top" (CR 701.23):
+/// `may_search_to_top` for a card with the subtype Merfolk, read through the words of the ability's source (CR 612.2). Forerunner of
+/// the Heralds and Merrow Harbinger print it.
+pub fn may_search_for_a_merfolk_card_to_top(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    const ASK: Question = Question::new(
+        "SearchLibrary",
+        "search your library for a Merfolk card?",
+        "Reveal it, then shuffle and put that card on top of your library",
+        "Search",
+        "Don't search",
+    );
+    const MERFOLK_CARD: Selection = Selection::of(crate::select::up_to(1), &[crate::select::subtype_card(Subtype::Merfolk)]).called("Merfolk");
+    may_search_to_top(g, item, &ASK, MERFOLK_CARD)
+}
+
 /// "Search your [`zones`] and/or library for [`rule`]" (CR 701.23, 701.23a-b): the cards found, and whether the library was
 /// searched, for the "if you search your library this way, shuffle" that follows. The player chooses first whether to search
 /// the library (`ask`, by `ask_may_search`, a search the effect can't cause being declined). If they do, `zones` and the
