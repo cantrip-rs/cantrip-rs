@@ -1,0 +1,42 @@
+# Radiant Flames, converge: Mox Ruby, Mountain and Mountain are all red, so one color is spent and X = 1. Both Phyrexian Walkers (0/3)
+# survive with one damage each.
+
+[Bot1 Deck]
+Phyrexian Walker
+Mox Ruby
+Mountain
+Mountain
+Radiant Flames
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Radiant Flames.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 1
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot1.Life = 20
+Bot2.Life = 20
