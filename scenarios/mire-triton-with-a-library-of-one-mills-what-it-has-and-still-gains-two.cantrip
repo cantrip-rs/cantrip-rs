@@ -1,0 +1,32 @@
+# Mire Triton: a library with one card mills that one card (CR 701.17a: a player mills as many cards as the library holds), and the
+# life gain still happens afterwards: Bot1 goes 20 -> 22 with an empty library and one card in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mire Triton
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 0
