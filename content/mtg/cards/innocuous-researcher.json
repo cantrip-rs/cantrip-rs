@@ -1,0 +1,8 @@
+{
+  "name": "Innocuous Researcher",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Centaur Detective",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Parley — Whenever this creature attacks, each player reveals the top card of their library. For each nonland card revealed this way, you investigate. Then each player draws a card.\nAt the beginning of your end step, you may untap all lands you control. If you do, you can't cast spells until your next turn."
+}
