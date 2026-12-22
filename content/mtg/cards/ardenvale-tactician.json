@@ -1,0 +1,17 @@
+{
+  "name": "Ardenvale Tactician",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Dizzying Swoop",
+    "manaCost": "{1}{W}",
+    "type": "Instant — Adventure",
+    "oracleText": "Tap up to two target creatures. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

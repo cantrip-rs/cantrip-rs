@@ -1,0 +1,37 @@
+# Ardenvale Tactician cast straight from hand for {1}{W}{W} (CR 702.9): it is a 2/3 creature with flying, and it is not in exile.
+# Two Plains and Mox Pearl pay the cost exactly, so the pool is empty afterwards.
+
+[Bot1 Deck]
+Ardenvale Tactician
+Mox Pearl
+Plains x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ardenvale Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ardenvale Tactician.Power = 2
+Bot1.Battlefield.Ardenvale Tactician.Toughness = 3
+Bot1.Battlefield.Ardenvale Tactician.Keywords = Flying
+Exile.Count = 0
