@@ -1,0 +1,43 @@
+# Custodi Squire: the only artifact, creature, or enchantment card in Bot1's graveyard is Black Lotus, sacrificed for mana. Every vote can
+# only be for it, so nobody is asked, and it returns to Bot1's hand.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Custodi Squire
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Custodi Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Black Lotus; Island; Island
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Plains; Mox Pearl; Mox Sapphire; Custodi Squire
+Bot1.Battlefield.Custodi Squire.Keywords = Flying

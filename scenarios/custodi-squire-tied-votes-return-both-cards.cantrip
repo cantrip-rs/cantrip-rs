@@ -1,0 +1,50 @@
+# Custodi Squire: Bot1 votes for Memnite and Bot2 for Black Lotus, one vote each. Both are tied for most votes, so both return to Bot1's
+# hand. Lightning Bolt, an instant card, can't be voted for and stays in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Memnite
+Lightning Bolt
+Custodi Squire
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Custodi Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose(Black Lotus)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Memnite; Black Lotus
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Mountain; Mox Pearl; Mox Sapphire; Custodi Squire

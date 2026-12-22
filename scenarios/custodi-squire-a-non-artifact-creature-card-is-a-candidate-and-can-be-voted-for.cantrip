@@ -1,0 +1,57 @@
+# Custodi Squire: Savannah Lions, a creature and no artifact, dies to Bot2's Lightning Bolt on turn 2, and Black Lotus is sacrificed for
+# mana on turn 3. Bot1 votes for the Lions and Bot2 for Black Lotus: tied for most votes, so both return to Bot1's hand.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Savannah Lions
+Lightning Bolt
+Custodi Squire
+Island x8
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Custodi Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions)
+Bot2.Choose(Black Lotus)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Lightning Bolt; Savannah Lions; Black Lotus
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mountain; Custodi Squire
+Bot2.Graveyard = Lightning Bolt
