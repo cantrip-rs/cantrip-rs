@@ -1,0 +1,33 @@
+# Declining Glory-Bound Initiate's exert: it attacks as a 3/1 with no lifelink, deals 3 (20 -> 17) and Bot1 stays on 20.
+# Not exerted, it untaps in Bot1's next untap step like any creature.
+
+[Bot1 Deck]
+Plains
+Glory-Bound Initiate
+Plains x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glory-Bound Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Glory-Bound Initiate > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Glory-Bound Initiate.Exerted = (absent)
+? Bot1.Battlefield.Glory-Bound Initiate.Power = 3
+? Bot1.Battlefield.Glory-Bound Initiate.Keywords = (absent)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Glory-Bound Initiate.Tapped = false
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Life = 20
