@@ -1,0 +1,34 @@
+# Loathsome Chimera cast from hand for {2}{G} is a 4/1 with no counter: CR 702.138c applies only to an escape. Forest pays
+# the green on turn 3 along with Sol Ring's two colorless mana.
+
+[Bot1 Deck]
+Loathsome Chimera
+Forest
+Mountain
+Mountain
+Island
+Island
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Loathsome Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Loathsome Chimera.Power = 4
+Bot1.Battlefield.Loathsome Chimera.Toughness = 1
+Bot1.Battlefield.Loathsome Chimera.Counters.PlusOnePlusOne = (absent)

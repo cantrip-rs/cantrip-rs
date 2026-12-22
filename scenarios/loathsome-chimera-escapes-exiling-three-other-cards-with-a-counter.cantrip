@@ -1,0 +1,55 @@
+# Loathsome Chimera escapes for {4}{G} and exiles three *other* cards (CR 702.138a), then "escapes with a +1/+1 counter" (CR
+# 702.138c). Turn 1: a Mountain pays one Faithless Looting, which discards the Chimera and an Island. Turn 3: a second
+# Mountain and Sol Ring are played, and a second Looting discards two Islands; five other cards are then in the graveyard.
+# Turn 5: Forest plus two Mountains and Sol Ring pay {4}{G}; three others are exiled, two remain, and the Chimera returns as
+# a 5/2.
+
+[Bot1 Deck]
+Loathsome Chimera
+Faithless Looting
+Faithless Looting
+Mountain
+Mountain
+Sol Ring
+Forest
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Loathsome Chimera; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Loathsome Chimera.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting#1; Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Loathsome Chimera.Power = 5
+Bot1.Battlefield.Loathsome Chimera.Toughness = 2
+Bot1.Battlefield.Loathsome Chimera.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard.Count = 2
+Exile.Count = 3
+Bot2.Life = 20
