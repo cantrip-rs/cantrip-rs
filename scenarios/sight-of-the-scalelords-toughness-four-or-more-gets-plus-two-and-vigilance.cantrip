@@ -1,0 +1,89 @@
+# Sight of the Scalelords on turn 3: at the beginning of combat Serra Angel (4/4) gets +2/+2 and vigilance until end of turn (6/6).
+# Serra Angel is 4/4 on Bot2's turn 4 (the bonus is only on Bot1's own turn). On turn 5 Savannah Lions (toughness 1) gets no bonus; Serra is 6/6 again.
+[Bot1 Deck]
+Sight of the Scalelords
+Serra Angel
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Plains
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sight of the Scalelords.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Angel.Power = 4
+
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Angel.Power = 6
+? Bot1.Battlefield.Serra Angel.Toughness = 6
+? Bot1.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+
+[T4 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Serra Angel.Power = 4
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.BeginCombat]
+? Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serra Angel.Power = 6
+? Bot1.Battlefield.Serra Angel.Toughness = 6
+? Bot1.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Sight of the Scalelords.Types = Enchantment
+Bot1.Battlefield.Serra Angel.Toughness = 6
+Bot1.Battlefield.Savannah Lions.Toughness = 1

@@ -1,0 +1,70 @@
+# Sight of the Scalelords cast on turn 1 with five moxes: on turn 3 Hill Giant (3/3, toughness 3) is cast, and at the beginning of combat it is not pumped and gains no vigilance, since its toughness is below 4.
+# Only the toughness-4-or-greater creatures get +2/+2 and vigilance, so Hill Giant stays 3/3 with no keywords (CR 613.4c, 702.20).
+[Bot1 Deck]
+Sight of the Scalelords
+Hill Giant
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sight of the Scalelords.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Hill Giant.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot1.Battlefield.Hill Giant.Toughness = 3
+? Bot1.Battlefield.Hill Giant.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Sight of the Scalelords.Types = Enchantment
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Toughness = 3
+Bot1.Battlefield.Hill Giant.Keywords = (absent)

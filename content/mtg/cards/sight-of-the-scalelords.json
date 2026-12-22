@@ -1,0 +1,6 @@
+{
+  "name": "Sight of the Scalelords",
+  "manaCost": "{4}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of combat on your turn, creatures you control with toughness 4 or greater get +2/+2 and gain vigilance until end of turn."
+}
