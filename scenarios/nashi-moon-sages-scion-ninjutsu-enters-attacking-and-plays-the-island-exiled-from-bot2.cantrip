@@ -1,0 +1,51 @@
+# Nashi's ninjutsu {3}{B} (CR 702.49a): on turn 3 Bot1's Memnite is unblocked, and a Swamp and three Moxen pay {3}{B} exactly,
+# returning the Memnite to hand. Nashi enters tapped and attacking and deals 3 combat damage (20 to 17). Its trigger exiles the top card
+# of each library, and Bot1 plays the Island from Bot2's library from exile as its land for the turn (CR 305.1).
+
+[Bot1 Deck]
+Memnite
+Nashi, Moon Sage's Scion
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nashi, Moon Sage's Scion.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Exile.Island.Play
+
+[Expect]
+Bot2.Life = 17
+Exile = Swamp
+Bot1.Hand = Memnite; Swamp; Swamp
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl; Mox Ruby; Nashi, Moon Sage's Scion; Island

@@ -1,0 +1,57 @@
+# Nashi's ninjutsu {3}{B} (CR 702.49a) on turn 3 is paid by a Swamp and three Moxen, none of them red. Its trigger exiles Bot1's
+# Smuggler's Copter and Bot2's Island. Bot1 casts the Copter in Main2 for 2 life, its mana value, with no mana left (CR 118.9). That
+# was the one card, so the Island can't be played, though Bot1 has played no land this turn.
+
+[Bot1 Deck]
+Memnite
+Nashi, Moon Sage's Scion
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp x3
+Smuggler's Copter
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nashi, Moon Sage's Scion.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Exile.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Island.Play
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 18
+Exile = Island
+Bot1.Hand = Memnite; Swamp; Swamp
+Bot1.Battlefield.Count = 6
