@@ -1,0 +1,37 @@
+# Swift Warden (a Merfolk Warrior): Flash, and "When this creature enters, target Merfolk you control gains hexproof until end of
+# turn." Bot1 casts it on turn 1 with Forest, Mox Emerald and Mox Pearl. Its only Merfolk is itself, so the one legal target is chosen
+# automatically; it has hexproof until the cleanup step (CR 702.11b, 514.2), and on turn 3 it has only Flash.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Swift Warden
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swift Warden.Keywords = Flash; Hexproof
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Swift Warden.Keywords = Flash
+
+[Expect]
+Bot1.Battlefield.Swift Warden.Keywords = Flash
+Bot1.Battlefield.Swift Warden.Power = 3
