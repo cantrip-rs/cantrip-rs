@@ -1,0 +1,68 @@
+# Tidal Courier: "{3}{U}: This creature gains flying until end of turn" (CR 702.9a, 611.2a). Bot1 casts the Courier on turn 1 with its
+# four Moxes, then on turn 3 pays {3}{U} with the four Moxes untapped again and the Courier gains flying. Bot2 has no creature, and
+# the Courier has flying once the ability resolves, and no longer on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Tidal Courier
+Island
+Island
+Coral Merfolk
+Grizzly Bears
+Merfolk Cave-Diver
+Island
+Mesa Pegasus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tidal Courier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Grizzly Bears)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tidal Courier.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tidal Courier.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Tidal Courier.Keywords = (absent)
