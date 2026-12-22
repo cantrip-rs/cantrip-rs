@@ -1,0 +1,38 @@
+# Surreal Memoir (CR 702.88a): "Return an instant card at random from your graveyard to your hand. Rebound." With three Black Lotuses and no
+# instant card in the graveyard nothing is returned; the spell has still resolved, so it is exiled and turn 3's upkeep offers it again.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Surreal Memoir
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Surreal Memoir.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus; Black Lotus; Black Lotus
+? Bot1.Hand = Island; Island
+? Exile = Surreal Memoir
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Graveyard = Surreal Memoir; Black Lotus; Black Lotus; Black Lotus
+Bot1.Hand = Island; Island
