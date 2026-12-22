@@ -580,8 +580,8 @@ pub const DAMAGE_TO_YOU_AND_YOUR_OTHER_PERMANENTS_IS_DEALT_TO_THIS: ReplacementD
 /// "If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls" (CR 614.1,
 /// 120.3): damage of any source its controller controls (a spell or an ability on the stack, a permanent), of an amount
 /// above zero (damage already prevented to nothing is no damage to add to, CR 615.6) that is not combat damage, dealt to
-/// an opponent of the controller or a permanent an opponent controls. Artist's Talent (at level 3, with `plus::<2>`) and
-/// Tomik, Izzet Sparkmage (with `plus::<1>`) print it.
+/// an opponent of the controller or a permanent an opponent controls. Aether Revolt (under revolt) and Artist's Talent (at
+/// level 3), each with `plus::<2>`, and Tomik, Izzet Sparkmage (with `plus::<1>`) print it.
 pub fn noncombat_damage_you_deal_to_an_opponent_or_their_permanent(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Damage(d) if !d.combat) && damage_you_deal_to_an_opponent_or_their_permanent(q, asker, proposal)
 }

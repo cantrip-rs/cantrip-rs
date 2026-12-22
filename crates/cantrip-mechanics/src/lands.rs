@@ -424,7 +424,7 @@ pub const FETCH_BASIC_TO_HAND: Question = Question::new(
 );
 
 /// "Search your library for a basic land card, reveal it, put it into your hand, then shuffle" (CR 701.23): the player
-/// finding one or none, and the library shuffled either way. Bushwhack's first mode and Environmental Scientist print it.
+/// finding one or none, and the library shuffled either way. Bushwhack's first mode, Caravan Vigil and Environmental Scientist print it.
 pub fn search_basic_land_to_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(), Suspend> {
     find_to_hand(g, player, source, select::BASIC_LAND_CARD, true)?;
     Ok(())

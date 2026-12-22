@@ -1597,8 +1597,8 @@ pub static REBEL: CardDef = CardDef {
 };
 
 /// "Create a 1/1 colorless Servo artifact creature token." (CR 111.1) as an ability's whole effect: one `SERVO` under `item`'s
-/// controller (the ability's controller, as it resolves, CR 603.3a), the card file listing it in its `EXTRA`. Nesting Bot,
-/// Retrofitter Foundry and Saheeli, Sublime Artificer print it.
+/// controller (the ability's controller, as it resolves, CR 603.3a), the card file listing it in its `EXTRA`. Countless
+/// Gears Renegade, Hidden Stockpile, Nesting Bot, Retrofitter Foundry and Saheeli, Sublime Artificer print it.
 pub fn create_a_servo(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &SERVO, 1)?;
     Ok(())
