@@ -1,0 +1,53 @@
+# Wall of Lost Thoughts (Defender): "When this creature enters, target player mills four cards." Bot1 casts the Wall on turn 1 for
+# {1}{U} from Mox Sapphire and Mox Pearl and targets Bot2: four cards go to Bot2's graveyard. On turn 3 the Wall is no longer summoning
+# sick, and its attack is refused only by defender: it "can't attack" (CR 702.3b). A second attacker, a 0/2 Ornithopter, keeps the declare
+# step open. Bot2 stays at 20.
+
+[Bot1 Deck]
+Wall of Lost Thoughts
+Mox Sapphire
+Mox Pearl
+Ornithopter
+Swamp x3
+Swamp x9
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wall of Lost Thoughts.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Lost Thoughts > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Lost Thoughts.Power = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 4
+Bot2.Life = 20
+Bot1.Battlefield.Wall of Lost Thoughts.Power = 0
