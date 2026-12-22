@@ -1,0 +1,46 @@
+# Caldaia Strongarm blitzed for {3}{G}: refused with four blue mana, and {U} is left once the green is there. Its two +1/+1
+# counters go on the Strongarm rather than the Memnite, and it attacks for 4. At the end step it is sacrificed and Bot1
+# draws.
+
+[Bot1 Deck]
+Caldaia Strongarm
+Gleemox x5
+Memnite
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Caldaia Strongarm.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Caldaia Strongarm.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Caldaia Strongarm)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caldaia Strongarm.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Caldaia Strongarm.Keywords = Haste
+Bot1.Attack(Caldaia Strongarm > Bot2)
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Caldaia Strongarm
+Bot1.Hand = Craw Wurm
