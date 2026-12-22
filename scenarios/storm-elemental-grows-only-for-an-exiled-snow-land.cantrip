@@ -1,0 +1,59 @@
+# Storm Elemental: "{U}, Exile the top card of your library: If the exiled card is a snow land, this creature gets +1/+1 until end of turn"
+# (CR 608.2h, 205.4g). In turn 3 Bot1 exiles Snow-Covered Forest (+1/+1), Icehide Golem (snow, no land: nothing) and Forest (a nonsnow
+# land: nothing). In turn 4 the Elemental is 3/4 again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mana Vault
+Black Lotus
+Storm Elemental
+Island
+Island
+Island
+Island
+Snow-Covered Forest
+Icehide Golem
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Storm Elemental.Cast
+Bot1.Hand.Island.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Storm Elemental.Activate(Ability: If the exiled card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Storm Elemental.Power = 4
+? Bot1.Battlefield.Storm Elemental.Toughness = 5
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Storm Elemental.Activate(Ability: If the exiled card)
+Bot1.Pass
+Bot2.Pass
+? Exile = Icehide Golem; Snow-Covered Forest
+? Bot1.Battlefield.Storm Elemental.Power = 4
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Storm Elemental.Activate(Ability: If the exiled card)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 3
+? Bot1.Battlefield.Storm Elemental.Power = 4
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Storm Elemental.Power = 3
+Bot1.Battlefield.Storm Elemental.Toughness = 4
