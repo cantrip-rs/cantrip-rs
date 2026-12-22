@@ -1,0 +1,35 @@
+# Quirion Beastcaller dies with no +1/+1 counter and no other creature of Bot1's: X is zero and there is nothing to target.
+# "Any number of target creatures" may be none, so the ability still goes on the stack, and puts nothing anywhere.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Quirion Beastcaller
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quirion Beastcaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Quirion Beastcaller)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Quirion Beastcaller
