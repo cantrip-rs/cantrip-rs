@@ -1,0 +1,52 @@
+# A creature exploits a creature when the controller of the exploit ability makes the sacrifice, whoever controls the creature by
+# then (CR 702.110b). Bot2 takes Qarsi Sadist with Ray of Command while its exploit ability waits. Bot1, who controls that
+# ability, sacrifices Memnite - the Sadist is not Bot1's to sacrifice - and the Sadist's own ability triggers for Bot2: Bot1
+# loses 2 life and Bot2 gains 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Memnite
+Ornithopter
+Qarsi Sadist
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Ray of Command
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Qarsi Sadist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ray of Command.Cast(Qarsi Sadist)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Qarsi Sadist)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Mox Sapphire; Qarsi Sadist
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 22
+Bot1.Graveyard = Memnite
