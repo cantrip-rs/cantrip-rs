@@ -1,0 +1,35 @@
+# Uninvited Geist (2/2, skulk): "can't be blocked by creatures with greater power" (CR 702.118b), so an Ornithopter (power 0) is
+# not refused and may block. The Geist deals its 2 combat damage to the Ornithopter (0/2), a creature, not a player, so the
+# "deals combat damage to a player" trigger does not fire: the Geist stays a 2/2 Uninvited Geist, and the Ornithopter dies.
+
+[Bot1 Deck]
+Black Lotus
+Uninvited Geist
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Uninvited Geist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Uninvited Geist > Bot2)
+Bot2.Block(Ornithopter > Uninvited Geist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Uninvited Geist.Power = 2
+Bot1.Battlefield.Uninvited Geist.Toughness = 2
+Bot2.Graveyard = Ornithopter; Black Lotus

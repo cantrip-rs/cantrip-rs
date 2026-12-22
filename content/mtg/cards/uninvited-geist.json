@@ -1,0 +1,24 @@
+{
+  "name": "Uninvited Geist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Skulk (This creature can't be blocked by creatures with greater power.)\nWhen this creature deals combat damage to a player, transform it.",
+  "keywords": [
+    "Skulk"
+  ],
+  "backFace": {
+    "name": "Unimpeded Trespasser",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Spirit",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "This creature can't be blocked.",
+    "keywords": [
+      "CantBeBlocked"
+    ]
+  }
+}
