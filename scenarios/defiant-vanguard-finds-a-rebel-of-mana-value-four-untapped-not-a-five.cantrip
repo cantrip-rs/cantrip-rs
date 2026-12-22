@@ -1,0 +1,59 @@
+# Defiant Vanguard: "{5}, {T}: Search your library for a Rebel permanent card with mana value 4 or less, put it onto the
+# battlefield, then shuffle" (CR 701.23, 701.24). Cast on turn 1 off a Plains and two Moxen, it uses the ability on turn 3,
+# paid exactly by two Plains and three Moxen. Ramosian Revivalist (a Rebel of mana value 4, exactly at the limit) is found and
+# enters untapped. Ramosian Sky Marshal (a Rebel of mana value 5) and Armored Armadillo (mana value 1, an Armadillo) are not on offer.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Defiant Vanguard
+Plains
+Ramosian Sky Marshal
+Armored Armadillo
+Ramosian Revivalist
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defiant Vanguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Defiant Vanguard.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Ramosian Sky Marshal)
+! Bot1.Search(Armored Armadillo)
+Bot1.Search(Ramosian Revivalist)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Defiant Vanguard.Tapped = true
+Bot1.Battlefield.Ramosian Revivalist.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
