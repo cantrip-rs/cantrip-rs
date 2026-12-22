@@ -33,7 +33,7 @@ static MODAL: ModalDef = modes(&[
         .targets(&[target(targets::noncreature_nonland_permanent_with_mana_value_at_most::<2>)]),
     mode(effects::target_creature_gets::<-3, -1>, "Target creature gets -3/-1 until end of turn.")
         .targets(&[targets::CREATURE]),
-    mode(|g, item| effects::target_player_loses_life_you_gain_life(g, item, 2), "Target opponent loses 2 life and you gain 2 life.")
+    mode(effects::target_player_loses_n_life_you_gain_n::<2>, "Target opponent loses 2 life and you gain 2 life.")
         .targets(&[targets::OPPONENT]),
 ])
     .choose(2, 2);

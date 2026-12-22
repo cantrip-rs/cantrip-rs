@@ -20,7 +20,7 @@ fn small_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask::ZONE_CHANGE, small_creature_you_control_dies),
-        |g, item| effects::target_player_loses_life_you_gain_life(g, item, 2),
+        effects::target_player_loses_n_life_you_gain_n::<2>,
         "Whenever a creature you control with power or toughness 1 or less dies, target opponent loses 2 life and you gain 2 life.",
     )
     .targets(&[targets::OPPONENT])],

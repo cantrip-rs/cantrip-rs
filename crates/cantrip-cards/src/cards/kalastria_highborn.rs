@@ -8,7 +8,7 @@ const DRAIN: Question = Question::new("LoseLife", "pay {cost} so that the target
 /// no longer legal does not resolve at all (CR 608.2b), so it never gets here to ask.
 fn pay_to_drain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.may_pay(g.item_asker(item, item.controller), item.object, cost("{B}"), &DRAIN)? {
-        effects::target_player_loses_life_you_gain_life(g, item, 2)?;
+        effects::target_player_loses_n_life_you_gain_n::<2>(g, item)?;
     }
     Ok(())
 }
