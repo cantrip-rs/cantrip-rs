@@ -1,0 +1,48 @@
+# Disease Carriers {2}{B}{B} dies to Bot2's Lightning Bolt. Its trigger refuses Bot2's Mox Ruby (no creature), then targets Bot1's own
+# Ornithopter (0/2): -2/-2 makes it -2/0, so it dies as state-based action (CR 704.5f). Bot2's Phyrexian Walker is not touched.
+
+[Bot1 Deck]
+Black Lotus
+Disease Carriers
+Ornithopter
+Swamp x4
+Swamp x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Mountain x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Disease Carriers.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Disease Carriers)
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
