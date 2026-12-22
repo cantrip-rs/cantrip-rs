@@ -1,0 +1,63 @@
+# Fantastic Elasticity (CR 700.2, 702.88a): "Choose one — Return target nonland permanent to its owner's hand; or return target instant or
+# sorcery card from your graveyard to your hand. Rebound." Turn 1: Bot1 casts the Bolt at Bot2 (17), then Elasticity (three mana:
+# two Mox Sapphires and a Mox Ruby) on mode 2, returning the Bolt to hand. Turn 3's upkeep: the free cast chooses mode 1 and bounces
+# Bot2's Elvish Mystic; a Mountain of Bot1's is refused as a target for that mode.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Fantastic Elasticity
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fantastic Elasticity.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Target(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Lightning Bolt
+? Exile.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Modes(1)
+! Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 1
+? Bot2.Hand.Count = 7
+? Exile.Count = 0
+? Bot1.Graveyard = Fantastic Elasticity
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard = Fantastic Elasticity
+Exile.Count = 0
