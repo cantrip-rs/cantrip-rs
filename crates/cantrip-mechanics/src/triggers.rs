@@ -3076,6 +3076,21 @@ pub fn subtype_spell_you_cast<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, eve
     }
 }
 
+/// "Whenever you cast a Spirit or Arcane spell" (CR 603.2, 601.2i, 205.3): a spell its controller casts, never a copy (CR 707.10),
+/// with the creature type Spirit or the spell type Arcane as it is on the stack, both words read through the source's text
+/// (CR 612.2). A spell that is both triggers it once. The Bakus (Waxmane, Skullmane and the rest) and Baku Altar print it.
+pub fn spirit_or_arcane_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let printed = |word| crate::lands::word(q, me.source, crate::lands::sub(word));
+    match event {
+        Event::SpellCast { spell, player, .. }
+            if *player == me.controller && [Subtype::Spirit, Subtype::Arcane].into_iter().any(|word| q.chars(*spell).has_subtype(printed(word))) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a noncreature or [subtype] spell" (CR 603.2, 601.2i), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): one
 /// cast event triggers once, whether the spell is noncreature, of the subtype or both, judged on the spell as it is on the
 /// stack, the subtype read through the words of the source's text (CR 612). Firespitter Whelp (Dragons), Harnesser of Storms
@@ -3804,6 +3819,7 @@ pub fn you_cast_an_enchantment(q: &dyn Query, me: &Asker, event: &Event) -> Opti
 pub const ENCHANTMENT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_an_enchantment);
 
 pub const ARTIFACT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, artifact_spell_you_cast);
+pub const SPIRIT_OR_ARCANE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, spirit_or_arcane_spell_you_cast);
 pub const LEGENDARY_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, legendary_spell_you_cast);
 pub const CREATURE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, creature_spell_you_cast);
 pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_player_event);
