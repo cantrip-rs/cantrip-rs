@@ -1,0 +1,8 @@
+{
+  "name": "Lullmage Mentor",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a spell or ability you control counters a spell, you may create a 1/1 blue Merfolk creature token.\nTap seven untapped Merfolk you control: Counter target spell."
+}
