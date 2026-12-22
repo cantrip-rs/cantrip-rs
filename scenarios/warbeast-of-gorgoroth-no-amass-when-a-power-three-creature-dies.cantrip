@@ -1,0 +1,59 @@
+# Warbeast of Gorgoroth {4}{R}: "Whenever this creature or another creature you control with power 4 or greater dies, amass Orcs 2." Bot1 casts
+# Warbeast on turn 1 with four Moxen and an Island. On turn 3 it casts Darklight Phoenix (power 3, not 4) and Lightning Bolts it: the
+# Phoenix dies with power 3, so the "power 4 or greater" check must fail and no Orc Army appears. The Phoenix's own graveyard return needs
+# two creature deaths in one turn, which never happens here.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Warbeast of Gorgoroth
+Island
+Darklight Phoenix
+Lightning Bolt
+Island x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Warbeast of Gorgoroth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darklight Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darklight Phoenix)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Warbeast of Gorgoroth
+Bot1.Graveyard = Darklight Phoenix; Lightning Bolt

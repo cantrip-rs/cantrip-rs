@@ -1,0 +1,55 @@
+# Warbeast of Gorgoroth {4}{R}: "Whenever this creature or another creature you control with power 4 or greater dies, amass Orcs
+# 2." The power is asked of the other creature only. Bot2's Bleeding Edge makes the 5/4 Warbeast 3/2 and its Shock kills it: Bot1
+# still amasses Orcs 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Warbeast of Gorgoroth
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Ruby
+Bleeding Edge
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Warbeast of Gorgoroth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Bleeding Edge.Cast(Bot1.Battlefield.Warbeast of Gorgoroth)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Warbeast of Gorgoroth.Power = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Warbeast of Gorgoroth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Warbeast of Gorgoroth; Black Lotus
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
