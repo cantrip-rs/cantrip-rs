@@ -1,0 +1,44 @@
+# Frost Bite deals 2 damage to target creature or planeswalker, and 3 only if its controller controls three or more snow permanents (CR
+# 608.2h, 205.4g). On turn 3 Bot1 controls two snow lands (Snow-Covered Mountain and Snow-Covered Island); Bot2's Snow-Covered Plains is not
+# Bot1's, so it does not count. Frost Bite deals 2 to Bot2's Armored Warhorse (2/3), which survives with 2 damage.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Island
+Frost Bite
+Snow-Covered Plains
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Snow-Covered Plains
+Armored Warhorse
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Snow-Covered Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Snow-Covered Plains.Activate
+Bot2.Hand.Armored Warhorse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Hand.Frost Bite.Cast(Bot2.Battlefield.Armored Warhorse)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Armored Warhorse.Damage = 2
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Armored Warhorse.Damage = 2
+Bot2.Life = 20

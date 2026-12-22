@@ -1,0 +1,28 @@
+# Frost Bite's target is "target creature or planeswalker" (CR 115.1, 120.3c): on turn 1 Bot1 casts Liliana of the Veil, loyalty
+# 3, and Frost Bite on it. With one snow permanent it deals 2, so Liliana has 1 loyalty left.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Black Lotus
+Liliana of the Veil
+Frost Bite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Hand.Frost Bite.Cast(Bot1.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
+Bot1.Graveyard = Frost Bite; Black Lotus

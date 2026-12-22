@@ -1,0 +1,47 @@
+# Frost Bite deals 3 instead of 2 when its controller controls three or more snow permanents (CR 608.2h). On turn 5 Bot1 controls a
+# Snow-Covered Mountain, a Snow-Covered Island and a Snow-Covered Plains, three snow permanents, so Frost Bite deals 3 to Bot2's Armored
+# Warhorse (2/3) and it dies. Bot1's basic Island is not snow and the count is three without it.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Island
+Frost Bite
+Snow-Covered Plains
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Snow-Covered Plains
+Armored Warhorse
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Snow-Covered Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Snow-Covered Plains.Activate
+Bot2.Hand.Armored Warhorse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Hand.Frost Bite.Cast(Bot2.Battlefield.Armored Warhorse)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Armored Warhorse
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Armored Warhorse
