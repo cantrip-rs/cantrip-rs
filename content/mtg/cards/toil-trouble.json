@@ -1,0 +1,18 @@
+{
+  "name": "Toil // Trouble",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Toil",
+      "manaCost": "{2}{B}",
+      "type": "Sorcery",
+      "oracleText": "Target player draws two cards and loses 2 life.\nFuse (You may cast one or both halves of this card from your hand.)"
+    },
+    {
+      "name": "Trouble",
+      "manaCost": "{2}{R}",
+      "type": "Sorcery",
+      "oracleText": "Trouble deals damage to target player equal to the number of cards in that player's hand.\nFuse (You may cast one or both halves of this card from your hand.)"
+    }
+  ]
+}

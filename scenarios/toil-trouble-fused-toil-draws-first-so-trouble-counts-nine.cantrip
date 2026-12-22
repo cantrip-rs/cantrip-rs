@@ -1,0 +1,43 @@
+# Toil // Trouble fused (CR 702.102d): both halves cast from hand for {2}{B}{2}{R} = 6 mana, both targeting Bot2, chosen on cast.
+# Toil resolves first: Bot2 draws two (nine cards) and loses 2 life. Trouble then deals nine damage, the hand as it stands, so Bot2
+# goes from 20 to 9 life. Had Trouble resolved first, it would have dealt seven. The split card goes to Bot1's graveyard whole,
+# with colours black and red, both halves together.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island
+Toil // Trouble
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Toil // Trouble.Cast(Ability: Fuse)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Toil // Trouble.ManaValue = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 9
+Bot2.Life = 9
+Bot1.Graveyard = Toil // Trouble
+Bot1.Graveyard.Toil // Trouble.Colors = Black; Red
