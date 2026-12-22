@@ -1,0 +1,43 @@
+# Yuffie's ninjutsu {1}{R} (CR 702.49a) on turn 3 with Bot1 controlling no Equipment: the Memnite is returned to hand and Yuffie enters
+# tapped and attacking for 3 (20 to 17). Her trigger takes Bot2's Mox Ruby, and with no Equipment to attach there is nothing to choose.
+
+[Bot1 Deck]
+Memnite
+Yuffie, Materia Hunter
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Yuffie, Materia Hunter.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Memnite; Mountain; Mountain; Mountain; Mountain
+Bot1.Battlefield = Mountain; Mountain; Yuffie, Materia Hunter; Mox Ruby
+Bot2.Battlefield = Island
