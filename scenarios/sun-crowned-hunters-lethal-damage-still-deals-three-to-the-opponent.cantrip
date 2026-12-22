@@ -1,0 +1,53 @@
+# Sun-Crowned Hunters (5/4) is killed by Lightning Bolt (3) and Shock (2) on turn 2, one after the other. Its enrage still
+# resolves with the Hunters in the graveyard (CR 113.7a). Each damage event is its own trigger (CR 603.2c), so two triggers deal 3 each: 20 -> 14.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Sun-Crowned Hunters
+Island x2
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Lightning Bolt
+Shock
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sun-Crowned Hunters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sun-Crowned Hunters)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Sun-Crowned Hunters)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+? Bot1.Graveyard = Sun-Crowned Hunters; Black Lotus
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Sun-Crowned Hunters; Black Lotus

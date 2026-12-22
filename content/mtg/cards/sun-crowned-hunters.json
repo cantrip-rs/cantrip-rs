@@ -1,0 +1,8 @@
+{
+  "name": "Sun-Crowned Hunters",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Enrage — Whenever this creature is dealt damage, it deals 3 damage to target opponent or planeswalker."
+}
