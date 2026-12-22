@@ -1,0 +1,45 @@
+# Surge of Strength, {R}{G} instant (CR 118.8, 608.2h): "discard a red or green card": the black Dark Ritual can't be the card discarded, the
+# green Llanowar Elves can. X is the target's mana value, 3, not its power or toughness: Bot2's Leatherback Baloth (4/5) is a 7/5 with
+# trample until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Surge of Strength
+Llanowar Elves
+Dark Ritual
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Surge of Strength.Cast(Bot2.Battlefield.Leatherback Baloth)
+! Bot1.Choose(Dark Ritual)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 7
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 5
+? Bot2.Battlefield.Leatherback Baloth.Keywords = Trample
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Surge of Strength; Llanowar Elves
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5
+Bot2.Battlefield.Leatherback Baloth.Keywords = (absent)
