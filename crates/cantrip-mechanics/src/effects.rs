@@ -2941,6 +2941,19 @@ pub fn may_sacrifice_when_you_do(g: &mut dyn Game, item: &StackItem, rule: Selec
     Ok(())
 }
 
+/// "You may sacrifice another creature. When you do, [an effect sized by that creature's power]" (CR 701.21a, 603.12): the creature
+/// is chosen as the ability resolves, not targeted, and nothing is asked with no other creature. The card's `delayed` ability number
+/// 0 triggers as a reflexive ability only if one was sacrificed, and its X is the power that creature last had on the battlefield
+/// (CR 608.2h), its pumps and counters included; a power below 0 is 0 (CR 107.1b). Bolg of the North and Heart-Piercer Manticore
+/// print it.
+pub fn may_sacrifice_another_creature_when_you_do_with_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = crate::select::another_creature_permanents(crate::select::up_to(1));
+    let Some(&card) = may_sacrifice(g, item.controller, item.object, rule)?.objects().first() else { return Ok(()) };
+    let power = crate::history::power_of_sacrificed_permanent(g, card).max(0) as u32;
+    g.reflexive_trigger_counted(item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::None, power);
+    Ok(())
+}
+
 /// "The owner of [a permanent] puts it into their library second from the top or on the bottom" (CR 401.4, 400.3): its owner,
 /// not the ability's controller, chooses which, and it moves as it stands on the battlefield. The card lists the two options
 /// in its `labels`, "Second from the top" first and "On the bottom" second. Wan Shi Tong, All-Knowing and Trickster's
