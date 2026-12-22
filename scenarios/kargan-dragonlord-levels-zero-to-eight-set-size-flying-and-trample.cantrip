@@ -1,0 +1,95 @@
+# Kargan Dragonlord (CR 711.2a, CR 702.87): 2/2 at levels 0-3 (one below and last of the first band), 4/4 flying at level 4
+# (first of the band), still 4/4 flying at level 7 (last of the band), 8/8 flying and trample at level 8 (first of the next band).
+# Level up {R} is paid from Mountains and Mox Ruby; the {R}: +1/+0 ability works only at level 8 and up.
+
+[Bot1 Deck]
+Mox Ruby
+Kargan Dragonlord
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kargan Dragonlord.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Dragonlord.Power = 2
+? Bot1.Battlefield.Kargan Dragonlord.Toughness = 2
+? Bot1.Battlefield.Kargan Dragonlord.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Dragonlord.Counters.Level = 3
+? Bot1.Battlefield.Kargan Dragonlord.Power = 2
+? Bot1.Battlefield.Kargan Dragonlord.Toughness = 2
+? Bot1.Battlefield.Kargan Dragonlord.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Dragonlord.Counters.Level = 4
+? Bot1.Battlefield.Kargan Dragonlord.Power = 4
+? Bot1.Battlefield.Kargan Dragonlord.Toughness = 4
+? Bot1.Battlefield.Kargan Dragonlord.Keywords = Flying
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Dragonlord.Counters.Level = 7
+? Bot1.Battlefield.Kargan Dragonlord.Power = 4
+? Bot1.Battlefield.Kargan Dragonlord.Toughness = 4
+? Bot1.Battlefield.Kargan Dragonlord.Keywords = Flying
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Dragonlord.Counters.Level = 8
+? Bot1.Battlefield.Kargan Dragonlord.Power = 8
+? Bot1.Battlefield.Kargan Dragonlord.Toughness = 8
+? Bot1.Battlefield.Kargan Dragonlord.Keywords = Flying; Trample
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Kargan Dragonlord.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Dragonlord.Power = 9
+? Bot1.Battlefield.Kargan Dragonlord.Toughness = 8
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kargan Dragonlord.Counters.Level = 8
+Bot1.Battlefield.Kargan Dragonlord.Power = 9
+Bot1.Battlefield.Kargan Dragonlord.Toughness = 8
+Bot1.Battlefield.Kargan Dragonlord.Keywords = Flying; Trample
