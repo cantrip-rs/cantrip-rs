@@ -1,0 +1,56 @@
+# Keldon Halberdier (4/1 first strike): Bot2 casts Juggernaut (5/3) on turn 10, so it can block on turn 11. Keldon's first-strike
+# damage (4) kills it before it deals any damage, so Keldon survives, Bot2 takes nothing and Juggernaut goes to the graveyard.
+# Bot2 plays a land on every turn it has one, so its hand never exceeds seven and nothing is discarded into its graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Keldon Halberdier
+Mountain x17
+
+[Bot2 Deck]
+Juggernaut
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Keldon Halberdier.Suspend
+? Bot1.Exile.Keldon Halberdier.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Battlefield.Mountain#4.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot1.Attack(Keldon Halberdier > Bot2)
+Bot2.Block(Juggernaut > Keldon Halberdier)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Juggernaut
+Bot1.Battlefield.Keldon Halberdier.Tapped = true
