@@ -1,0 +1,11 @@
+{
+  "name": "Defiant Falcon",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Rebel Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{4}, {T}: Search your library for a Rebel permanent card with mana value 3 or less, put it onto the battlefield, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
