@@ -1,0 +1,35 @@
+# Restore Balance (Suspend 6-{W}): suspended from hand on turn 3 with six counters; cast free at turn 15's upkeep. Bot2 never plays a
+# land, so Bot1 must sacrifice every land it controls to match the fewest.
+
+[Bot1 Deck]
+Plains
+Restore Balance
+Plains
+Plains
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Restore Balance.Suspend
+? Bot1.Exile.Restore Balance.Counters.Time = 6
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+
+? Exile.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Exile.Count = 0

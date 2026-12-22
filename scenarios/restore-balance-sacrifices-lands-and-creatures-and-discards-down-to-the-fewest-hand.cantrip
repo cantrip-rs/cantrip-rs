@@ -1,0 +1,57 @@
+# Restore Balance (Suspend 6-{W}): Bot2 has no lands or creatures, so Bot1 sacrifices every land and its Savannah Lions. Bot1 holds
+# four Plains and Bot2 holds seven cards, so Bot2 discards down to four; Bot1's hand is unchanged (four plus its turn-15 draw).
+
+[Bot1 Deck]
+Plains
+Restore Balance
+Savannah Lions
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Restore Balance.Suspend
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Exile.Restore Balance.Counters.Time = 6
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 4
