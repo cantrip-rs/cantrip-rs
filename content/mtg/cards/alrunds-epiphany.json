@@ -1,0 +1,6 @@
+{
+  "name": "Alrund's Epiphany",
+  "manaCost": "{5}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Create two 1/1 blue Bird creature tokens with flying. Take an extra turn after this one. Exile Alrund's Epiphany.\nForetell {4}{U}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}

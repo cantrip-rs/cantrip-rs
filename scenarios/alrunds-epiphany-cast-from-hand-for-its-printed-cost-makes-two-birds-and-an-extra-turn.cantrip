@@ -1,0 +1,54 @@
+# Alrund's Epiphany cast from hand for its printed cost {5}{U}{U} (CR 601.2f) on turn 3, paid by five Moxen, two Islands (the U from Mox Sapphire
+# and an Island). Two 1/1 blue Bird tokens with flying enter for Bot1, the extra turn (CR 500.7) follows turn 3 so turn 4 is Bot1's,
+# and the Epiphany is exiled rather than put into the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Alrund's Epiphany
+Island
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Alrund's Epiphany.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+? ActivePlayer = Bot1
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot1
+Stack.Count = 0
+Exile = Alrund's Epiphany
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#1.Toughness = 1
+Bot1.Battlefield.Bird Token#2.Colors = Blue

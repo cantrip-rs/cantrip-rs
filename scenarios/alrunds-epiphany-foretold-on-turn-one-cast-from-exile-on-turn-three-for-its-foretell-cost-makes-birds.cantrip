@@ -1,0 +1,54 @@
+# Alrund's Epiphany, foretold on turn 1 for {2} (the foretell special action, CR 702.143a: Mox Jet and Mox Ruby), then cast from exile on turn 3
+# for its foretell cost {4}{U}{U} (CR 702.143a), paid exactly by four Moxen and two Islands, with the U from Mox Sapphire and an Island. Two Birds
+# enter for Bot1 and the extra turn follows turn 3; the Epiphany is exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Alrund's Epiphany
+Island
+Island
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alrund's Epiphany.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Alrund's Epiphany.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+? ActivePlayer = Bot1
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot1
+Stack.Count = 0
+Exile = Alrund's Epiphany
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#2.Toughness = 1
