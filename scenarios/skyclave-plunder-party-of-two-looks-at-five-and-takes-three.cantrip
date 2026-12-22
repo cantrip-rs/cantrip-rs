@@ -1,0 +1,67 @@
+# Skyclave Plunder ({4}{U} sorcery): look at the top X cards, X = three plus the creatures in your party. Bot1 has Triton Shorethief (a
+# Rogue) and Cabal Evangel (a Cleric), a party of two, so X is five. Bot1 chooses Mountain, Swamp and Plains for its hand; Forest and
+# Island go to the bottom in a random order (not pinned here). Five mana from Island, Mox Sapphire, Mox Jet, Mox Pearl and Mox Ruby pays
+# {4}{U} exactly. Taking two or four of the five is refused, and nothing is revealed: the text only looks. Library: 14 before the spell, 5 looked at, 3 taken, 2 back on the bottom: 11.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Triton Shorethief
+Cabal Evangel
+Skyclave Plunder
+Mountain
+Swamp
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyclave Plunder.Cast
+? Bot1.Mana =
+! Bot1.Arrange(Mountain; Swamp | Plains; Forest; Island)
+! Bot1.Arrange(Mountain; Swamp; Plains; Forest | Island)
+Bot1.Arrange(Mountain; Swamp; Plains | Forest; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Mountain; Swamp; Plains
+Bot1.Library.Count = 11
+Bot1.Revealed = (absent)

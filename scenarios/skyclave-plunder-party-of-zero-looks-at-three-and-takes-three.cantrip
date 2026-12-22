@@ -1,0 +1,46 @@
+# Skyclave Plunder ({4}{U} sorcery): look at the top X cards, X = three plus the creatures in your party. Bot1 has no creature, so X is
+# three and all three looked-at cards are taken. Island, Mox Sapphire, Mox Jet, Mox Pearl and Mox Ruby pay {4}{U} on turn 1. Library:
+# 15 at the start, 3 taken: 12.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Skyclave Plunder
+Forest
+Mountain
+Swamp
+Plains
+Island x12
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyclave Plunder.Cast
+? Bot1.Mana =
+Bot1.Arrange(Mountain; Swamp; Plains | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Mountain; Swamp; Plains
+Bot1.Library.Count = 12
