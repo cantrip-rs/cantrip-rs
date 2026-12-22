@@ -1,0 +1,31 @@
+# Greenwheel Liberator: Bot1 sacrifices its Black Lotus on turn 1, and casts the Liberator on turn 3. The Lotus left on an earlier
+# turn, so the Liberator enters as a plain 2/1 (CR 207.2c: "this turn").
+
+[Bot1 Deck]
+Black Lotus
+Greenwheel Liberator
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Greenwheel Liberator.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greenwheel Liberator.Power = 2
+? Bot1.Battlefield.Greenwheel Liberator.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Greenwheel Liberator.Counters.PlusOnePlusOne = (absent)

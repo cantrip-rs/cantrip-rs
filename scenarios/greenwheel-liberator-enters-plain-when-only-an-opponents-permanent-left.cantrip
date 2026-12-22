@@ -1,0 +1,33 @@
+# Greenwheel Liberator: Bot2 sacrifices its own Black Lotus during Bot1's turn 3 upkeep, so a permanent left the battlefield, but
+# under Bot2's control. Revolt asks about the permanents under the Liberator's controller's control, so Bot1's Liberator enters as
+# a plain 2/1 (CR 207.2c).
+
+[Bot1 Deck]
+Greenwheel Liberator
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Greenwheel Liberator.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greenwheel Liberator.Power = 2
+? Bot1.Battlefield.Greenwheel Liberator.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Greenwheel Liberator.Counters.PlusOnePlusOne = (absent)
