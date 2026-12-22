@@ -192,3 +192,24 @@ fn what_enters_alone_with_nothing_else_to_exile_is_asked_nothing() {
     assert!(game.pending().is_none());
     assert!(game.state.obj(game.state.obj(entering).became.expect("it moved")).zone.is(ZoneKind::Battlefield));
 }
+
+/// Nor is what enters with it under another player's control, each player's entries worked out in their turn (CR 101.4), put
+/// there attached or not.
+#[test]
+fn what_enters_under_another_player_at_the_same_time_cant_be_exiled() {
+    const THEM: PlayerId = PlayerId(1);
+    for attached in [false, true] {
+        let mut game = game();
+        let host = put(&mut game, &LAND, Zone::BATTLEFIELD);
+        let exiler = put(&mut game, &EXILER, Zone::graveyard(YOU));
+        let theirs = put(&mut game, &LAND, Zone::graveyard(YOU));
+        let staying = put(&mut game, &LAND, Zone::graveyard(YOU));
+        if attached {
+            let _ = ops::put_all_onto_battlefield_attached(&mut cx(&mut game), &[(exiler, YOU, host), (theirs, THEM, host)]);
+        } else {
+            let _ = ops::put_onto_battlefield(&mut cx(&mut game), &[(exiler, YOU, false), (theirs, THEM, false)], ZoneReason::Other);
+        }
+        assert!(game.state.moving_together.borrow().is_empty());
+        assert_eq!(offered(&game), vec![staying], "attached: {attached}");
+    }
+}

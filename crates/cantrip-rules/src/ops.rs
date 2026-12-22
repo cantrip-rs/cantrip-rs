@@ -2728,7 +2728,8 @@ fn put_onto_battlefield_into(
 ) -> R<Vec<ObjectId>> {
     let owned = |m: &Moving| cx.s().obj(m.id).controller;
     if several(objects.iter().map(|o| o.1).chain(moves.iter().map(owned))) {
-        return players_in_turn(cx, reason, |cx, judged| {
+        let moving = moves.iter().map(|m| m.id).chain(objects.iter().map(|o| o.0)).collect();
+        return players_in_turn(cx, moving, reason, |cx, judged| {
             entries_in_turn(cx, moves, objects, reason, with, becomes, counters_if, attacking, putters, judged)
         });
     }
@@ -2746,12 +2747,16 @@ fn several(mut players: impl Iterator<Item = PlayerId>) -> bool {
 /// Permanents of several players put onto the battlefield at once. How a permanent enters is chosen in two steps, what it
 /// enters as (`prepare_entry`, CR 616.1b-d) and the other replacements (`entry_replacements`, CR 616.1e), and a player makes every
 /// choice of both for theirs before the next player in turn order makes any (CR 101.4, 616.1). `moves_of` works it all out,
-/// each player's in turn, `judge_moves` with it; then they all move.
-fn players_in_turn(cx: &mut Cx, reason: ZoneReason, moves_of: impl FnOnce(&mut Cx, &mut Vec<Judged>) -> R<Vec<Moving>>) -> R<Vec<ObjectId>> {
+/// each player's in turn, `judge_moves` with it; then they all move. None of `moving`, all that moves, is one any of them may
+/// choose to move (CR 614.13a).
+fn players_in_turn(cx: &mut Cx, moving: Vec<ObjectId>, reason: ZoneReason, moves_of: impl FnOnce(&mut Cx, &mut Vec<Judged>) -> R<Vec<Moving>>) -> R<Vec<ObjectId>> {
     cx.one_event(|cx| {
         cx.instruction(|cx| replace::event(cx, |cx| {
             let mut judged = Vec::new();
-            match cx.working_out(|cx| moves_of(cx, &mut judged)) {
+            let outer_moving = std::mem::replace(&mut *cx.s().moving_together.borrow_mut(), moving);
+            let worked_out = cx.working_out(|cx| moves_of(cx, &mut judged));
+            *cx.s().moving_together.borrow_mut() = outer_moving;
+            match worked_out {
                 Ok(moves) => Ok(move_together_in_event(cx, &moves, reason, Alongside { judged, ..Alongside::default() }).0),
                 Err(stop) => {
                     // A question with no answer yet leaves the run to be redone with it.
@@ -2778,27 +2783,20 @@ fn entries_in_turn(
     putters: &[(ObjectId, PutBy)],
     judged: &mut Vec<Judged>,
 ) -> R<Vec<Moving>> {
-    let moving: Vec<ObjectId> = others.iter().map(|m| m.id).chain(objects.iter().map(|o| o.0)).collect();
-    let outer_moving = std::mem::replace(&mut *cx.s().moving_together.borrow_mut(), moving);
-    // What enters with an Aura is nothing it could enchant (CR 303.4f): not a card that stays where it is.
+    // What moves with an Aura is nothing it could enchant (CR 303.4f): not a card that stays where it is.
     let bans = crate::static_rules::enter_bans(cx);
-    let entering: Vec<ObjectId> = objects.iter().map(|o| o.0).filter(|&id| can_be_put_there(cx, &bans, id)).collect();
+    let along = objects.iter().map(|o| o.0).filter(|&id| can_be_put_there(cx, &bans, id));
+    let entering: Vec<ObjectId> = others.iter().map(|m| m.id).chain(along).collect();
     let mut moves: Vec<Moving> = Vec::with_capacity(others.len() + objects.len());
-    let mut worked_out = || -> R<()> {
-        for player in cx.s().apnap() {
-            let mut theirs: Vec<Moving> = others.iter().copied().filter(|m| cx.s().obj(m.id).controller == player).collect();
-            let entries: Vec<_> = objects.iter().copied().filter(|o| o.1 == player).collect();
-            prepare_entries(cx, &mut theirs, &entries, with, becomes, counters_if)?;
-            say_how_they_enter(&mut theirs, attacking, putters);
-            crate::attach::choose_aura_hosts(cx, &mut theirs, &entering)?;
-            judge_moves(cx, &theirs, reason, judged);
-            moves.append(&mut theirs);
-        }
-        Ok(())
-    };
-    let done = worked_out();
-    *cx.s().moving_together.borrow_mut() = outer_moving;
-    done?;
+    for player in cx.s().apnap() {
+        let mut theirs: Vec<Moving> = others.iter().copied().filter(|m| cx.s().obj(m.id).controller == player).collect();
+        let entries: Vec<_> = objects.iter().copied().filter(|o| o.1 == player).collect();
+        prepare_entries(cx, &mut theirs, &entries, with, becomes, counters_if)?;
+        say_how_they_enter(&mut theirs, attacking, putters);
+        crate::attach::choose_aura_hosts(cx, &mut theirs, &entering)?;
+        judge_moves(cx, &theirs, reason, judged);
+        moves.append(&mut theirs);
+    }
     // They move in the order listed, whoever chose first.
     moves.sort_by_key(|m| others.iter().map(|m| m.id).chain(objects.iter().map(|o| o.0)).position(|id| id == m.id));
     Ok(moves)
@@ -3095,8 +3093,8 @@ fn put_attached_as_one_event(cx: &mut Cx, objects: &[(ObjectId, PlayerId, Object
     let named: Vec<(usize, (ObjectId, PlayerId, ObjectId))> =
         objects.iter().copied().enumerate().filter(|&(i, (id, _, _))| !objects[..i].iter().any(|o| o.0 == id)).collect();
     let new = if several(objects.iter().map(|o| o.1)) {
-        players_in_turn(cx, ZoneReason::Other, |cx, judged| {
-            let entering: Vec<ObjectId> = named.iter().map(|(_, o)| o.0).collect();
+        let entering: Vec<ObjectId> = named.iter().map(|(_, o)| o.0).collect();
+        players_in_turn(cx, entering.clone(), ZoneReason::Other, |cx, judged| {
             let mut moves = Vec::with_capacity(named.len());
             for player in cx.s().apnap() {
                 let theirs: Vec<_> = named.iter().map(|&(_, o)| o).filter(|o| o.1 == player).collect();
