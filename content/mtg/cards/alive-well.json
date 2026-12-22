@@ -1,0 +1,18 @@
+{
+  "name": "Alive // Well",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Alive",
+      "manaCost": "{3}{G}",
+      "type": "Sorcery",
+      "oracleText": "Create a 3/3 green Centaur creature token.\nFuse (You may cast one or both halves of this card from your hand.)"
+    },
+    {
+      "name": "Well",
+      "manaCost": "{W}",
+      "type": "Sorcery",
+      "oracleText": "You gain 2 life for each creature you control.\nFuse (You may cast one or both halves of this card from your hand.)"
+    }
+  ]
+}
