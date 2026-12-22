@@ -1,0 +1,74 @@
+# Spiteful Sliver: "Sliver creatures you control have 'Whenever this creature is dealt damage, it deals that much damage to target
+# player or planeswalker.'" Bot1's Spiteful Sliver (cast turn 1) does not reach Bot2's Bladeback Sliver: Bot1's Cautery Sliver (cast turn 3)
+# sacrifices itself to deal 1 damage to Bladeback, which takes 1 and triggers nothing. Both players stay at 20.
+
+[Bot1 Deck]
+Spiteful Sliver
+Cautery Sliver
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Bladeback Sliver
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spiteful Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Bladeback Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cautery Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cautery Sliver.Activate(Bot2.Battlefield.Bladeback Sliver; Ability: deals)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Bladeback Sliver.Power = 2
+Bot2.Battlefield.Bladeback Sliver.Damage = 1

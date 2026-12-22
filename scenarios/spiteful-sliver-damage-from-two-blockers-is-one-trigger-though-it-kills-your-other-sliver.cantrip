@@ -1,0 +1,64 @@
+# Spiteful Sliver: "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker."
+# Bot1's Quick Sliver has the ability from Spiteful Sliver. Two Grizzly Bears block it and deal it 4 at once: one trigger,
+# though the damage killed it, and the 4 goes to Bot2, 20 -> 16.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Spiteful Sliver
+Quick Sliver
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Grizzly Bears
+Mox Emerald
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Spiteful Sliver)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Quick Sliver > Bot2)
+Bot2.Block(Grizzly Bears#1 > Quick Sliver; Grizzly Bears#2 > Quick Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Quick Sliver = (absent)
+Bot1.Battlefield.Spiteful Sliver.Damage = 0
