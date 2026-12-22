@@ -1,0 +1,38 @@
+# Bloodmad Vampire's trigger needs combat damage to a player (CR 510.1, 603.1). Blocked by Bot2's Ornithopter, it deals its damage to
+# the blocker, so no counter goes on it and Bot2 keeps its 20 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Bloodmad Vampire
+Island x23
+
+[Bot2 Deck]
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bloodmad Vampire.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodmad Vampire > Bot2)
+Bot2.Block(Ornithopter > Bot1.Battlefield.Bloodmad Vampire)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Bloodmad Vampire.Power = 4
+? Bot1.Battlefield.Bloodmad Vampire.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Count = 4
