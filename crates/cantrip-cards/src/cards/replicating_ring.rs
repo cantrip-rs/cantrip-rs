@@ -14,13 +14,14 @@ pub static REPLICATED_RING: CardDef = CardDef {
 };
 
 /// "Put a night counter on this artifact. Then if it has eight or more night counters on it, remove all of them and create eight
-/// [Replicated Rings]" (CR 122.1, 608.2c): the count is looked at only here (its ruling), and a Ring that has left has no
-/// counters to remove and makes none.
+/// [Replicated Rings]" (CR 122.1, 608.2c): the count is looked at only here (its ruling). A Ring that has left takes no counter and
+/// has none to remove, but "if it has" reads it as it last was (CR 608.2h): with eight or more then, the tokens are still made.
 fn nightfall(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let ring = item.object;
     g.add_counters(ring, CounterKind::Night, 1);
+    g.end_sentence();
     let nights = g.obj(ring).counters(CounterKind::Night);
-    if g.is_on_battlefield(ring) && nights >= 8 {
+    if nights >= 8 {
         g.remove_counters(ring, CounterKind::Night, nights);
         tokens::create(g, item.controller, &REPLICATED_RING, 8)?;
     }
