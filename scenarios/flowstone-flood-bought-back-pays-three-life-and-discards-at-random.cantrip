@@ -1,0 +1,48 @@
+# Flowstone Flood's buyback has two parts, "Pay 3 life, Discard a card at random" (CR 702.27a, 118.8, 701.9b): at 4 life Bot1 pays 3
+# and is left with 1. The random card is Shock, Bot2's Island is destroyed (CR 701.8a), and Flowstone Flood returns to hand. A Mox
+# is no land and is refused.
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Emerald
+Flowstone Flood
+Shock
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Flowstone Flood.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Flowstone Flood.Cast(Bot2.Battlefield.Island)
+Bot1.Modes(Buyback—Pay 3 life, Discard a card at random)
+? Bot1.Life = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 1
+Bot1.Graveyard = Shock
+Bot1.Hand = Flowstone Flood; Plains; Plains
+Bot2.Graveyard = Island

@@ -1,0 +1,45 @@
+# A player can't pay more life than they have (CR 119.4): at 2 life the buyback cost's 3 life can't be paid, so it isn't offered though
+# there are cards to discard, and none is discarded.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Emerald
+Flowstone Flood
+Shock
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flowstone Flood.Cast(Bot2.Battlefield.Island)
+! Bot1.Modes(Buyback—Pay 3 life, Discard a card at random)
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 2
+Bot1.Graveyard = Flowstone Flood
+Bot1.Hand = Plains; Plains; Shock
+Bot2.Graveyard = Island
