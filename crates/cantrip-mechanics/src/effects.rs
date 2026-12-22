@@ -2222,6 +2222,14 @@ pub fn scry_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     scry(g, item, 2)
 }
 
+/// "Flip a coin until you lose a flip" (CR 705.1, 705.2) for the ability's controller: the controller flips one coin after another
+/// and stops at the first flip they lose. Each flip they win is its own event, so "whenever a player wins a coin flip" triggers
+/// once for each (CR 603.2, 705.2). Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos print it.
+pub fn flip_coins_until_you_lose_a_flip(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    while g.flip_coin(item.controller) {}
+    Ok(())
+}
+
 /// "You become the monarch" (CR 726.1). Aragorn, King of Gondor and Court of Garenbrig print it.
 pub fn become_monarch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.become_monarch(item.controller);
