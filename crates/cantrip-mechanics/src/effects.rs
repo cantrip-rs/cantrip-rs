@@ -865,12 +865,14 @@ pub fn plus_one_counter_on_this_and_draw_a_card(g: &mut dyn Game, item: &StackIt
     draw(g, item, 1)
 }
 
-/// "You may put a +1/+1 counter on [this creature]" (CR 122.1, 608.2d): asked of the ability's controller as it resolves, and only
-/// while the source is still the permanent that triggered; once it has left the battlefield it is a new object (CR 400.7), so
-/// nothing is asked and nothing is put. Mold Adder and Taurean Mauler print it.
-pub fn may_put_a_plus_one_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may_this_card(g, item, Purpose::PutCounters(CounterKind::PlusOne, 1))? {
-        plus_one_counter_on_this(g, item)?;
+/// "You may put a [kind] counter on [this permanent]" (CR 122.1, 608.2d), `KIND` being `CounterKind::X as usize`: asked of the
+/// ability's controller as it resolves, and only while the source is still the permanent that triggered; once it has left the
+/// battlefield it is a new object (CR 400.7), so nothing is asked and nothing is put. Mold Adder and Taurean Mauler (+1/+1),
+/// Beastmaster Ascension (quest), Vile Requiem and the other enchantments that gain a verse counter each upkeep, and the Bakus (ki)
+/// print it.
+pub fn may_put_a_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if ask_may_this_card(g, item, Purpose::PutCounters(CounterKind::ALL[KIND], 1))? {
+        counters_on_self::<KIND, 1>(g, item)?;
     }
     Ok(())
 }

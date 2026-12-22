@@ -1,6 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::ask_may;
-use cantrip_mechanics::{library, targets};
+use cantrip_mechanics::{effects, library, targets};
 use cantrip_oracle as oracle;
 
 /// "Whenever a card is put into your graveyard from anywhere" (CR 603.2): any zone change into the graveyard of
@@ -18,17 +17,6 @@ fn card_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Opt
     }
 }
 
-const PUT_COUNTER: Question = Question::new("QuestCounter", "put a quest counter on it?", "", "Put a counter", "Don't");
-
-/// "You may put a quest counter on this enchantment" (CR 122.1): asked as the trigger resolves; an enchantment that has
-/// left the battlefield gets nothing, the core does not put a counter on it.
-fn quest_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_COUNTER))? {
-        g.add_counters(item.object, CounterKind::Quest, 1);
-    }
-    Ok(())
-}
-
 /// "Target player shuffles their graveyard into their library" (CR 701.24a). The cost, five counters and the sacrifice,
 /// was paid on activation, so the enchantment itself is in its owner's graveyard and is shuffled in when it is the target
 /// player's. Nothing happens for a target that is no longer legal (CR 608.2b).
@@ -43,7 +31,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::ZONE_CHANGE, card_put_into_your_graveyard),
-            quest_counter,
+            effects::may_put_a_counter_on_this::<{ CounterKind::Quest as usize }>,
             "Whenever a card is put into your graveyard from anywhere, you may put a quest counter on this enchantment.",
         ),
         ability(

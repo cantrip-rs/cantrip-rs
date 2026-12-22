@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::ask_may;
+use cantrip_mechanics::effects::{self, ask_may};
 use cantrip_mechanics::triggers::EACH_END_STEP;
 use cantrip_oracle as oracle;
 
@@ -8,17 +8,6 @@ use cantrip_oracle as oracle;
 /// enough. Checked as the end step begins and again as the ability resolves.
 fn an_opponent_lost_two_or_more_life(q: &dyn Query, asker: &Asker) -> bool {
     q.state().opponents_ever(asker.controller).any(|opponent| q.history().life_lost(opponent) >= 2)
-}
-
-const PUT_COUNTER: Question = Question::new("QuestCounter", "put a quest counter on it?", "", "Put a counter", "Don't");
-
-/// "You may put a quest counter on this enchantment" (CR 122.1): asked as the trigger resolves; an enchantment that has left
-/// the battlefield gets nothing, the core does not put a counter on it.
-fn quest_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_COUNTER))? {
-        g.add_counters(item.object, CounterKind::Quest, 1);
-    }
-    Ok(())
 }
 
 /// "Whenever a card is put into an opponent's graveyard from anywhere" (CR 603.2): any zone change into the graveyard of an
@@ -60,7 +49,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             EACH_END_STEP,
-            quest_counter,
+            effects::may_put_a_counter_on_this::<{ CounterKind::Quest as usize }>,
             "At the beginning of each end step, if an opponent lost 2 or more life this turn, you may put a quest counter on this enchantment.",
         )
         .condition(an_opponent_lost_two_or_more_life),
