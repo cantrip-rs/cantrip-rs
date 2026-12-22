@@ -1,0 +1,48 @@
+# Dredge replaces each card drawn on its own (CR 121.2, 702.52a). On turn 3 Bot1 declines to dredge its draw step's card,
+# then Faithless Looting draws two: Nightmare Void's dredge replaces the first and mills Necroplasm and a Forest, and the
+# Necroplasm's, in the graveyard only since then, replaces the second.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Faithless Looting
+Faithless Looting
+Nightmare Void
+Plains
+Plains
+Island
+Island
+Swamp
+Necroplasm
+Forest
+Lightning Bolt
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Nightmare Void; Plains)
+[T3 Bot1.Upkeep]
+Bot1.Decline
+? Turn = 3
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 14
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Accept
+? Turn = 3
+Bot1.Accept
+? Turn = 3
+Bot1.Choose(Island; Island)
+? Turn = 3
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Hand = Necroplasm; Nightmare Void; Plains; Swamp
+Bot1.Graveyard.Count = 8

@@ -1,0 +1,54 @@
+# Nightmare Void: Bot2 reveals its hand, Bot1 chooses a card from it, here a land with a Lightning Bolt beside it, and Bot2
+# discards that card. Its {3}{B} can't be paid with four mana of the other colours; with the Mox Jet for one of them it is
+# paid exactly.
+
+[Bot1 Deck]
+Nightmare Void
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Memnite
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island
+Swamp x6
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Nightmare Void.Cast(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightmare Void.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Hand = Lightning Bolt; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Nightmare Void
+Bot1.Hand = Island; Memnite
