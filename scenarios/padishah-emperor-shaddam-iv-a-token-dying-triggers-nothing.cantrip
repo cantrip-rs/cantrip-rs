@@ -1,0 +1,40 @@
+# At Bot1's end step one of Bot2's two Goblin tokens is destroyed while Bot1 is the monarch: a token isn't a nontoken
+# creature, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Padishah Emperor Shaddam IV
+Swamp x3
+Swamp x30
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Mountain x5
+Mountain x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Padishah Emperor Shaddam IV.Cast
+[T3 Bot1.End]
+Bot1.Target(Bot2.Battlefield.Goblin Token#1)
+? Monarch = Bot1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Goblin Token#2 = (absent)
+? Bot2.Battlefield.Goblin Token.Power = 1
+? Bot1.Battlefield.Treasure Token = (absent)
+
+[Expect]
+Bot1.Life = 20
