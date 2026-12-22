@@ -1,0 +1,37 @@
+# Profane Tutor (Suspend 2-{1}{B}): no mana cost, so it is suspended from hand; the last counter comes off on turn 5's upkeep and it
+# is cast free, searching the library for a card and putting it into hand. Lightning Bolt sits deep in the library, out of the draws.
+
+[Bot1 Deck]
+Swamp
+Profane Tutor
+Swamp x5
+Swamp x6
+Lightning Bolt
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Profane Tutor.Suspend
+? Bot1.Exile.Profane Tutor.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Search(Lightning Bolt)
+
+
+? Bot1.Library.Count = 10
+? Exile.Count = 0
+
+[Expect]
+Bot1.Library.Count = 10
+Exile.Count = 0
