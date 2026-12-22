@@ -1,0 +1,22 @@
+# Shimmering Grotto: "{1}, {T}: Add one mana of any color." (CR 605.1a) is a mana ability that adds the colour named as it is activated. On turn 3
+# Bot1 plays the Grotto beside the Island it played on turn 1: the Island's {U} pays the {1}, and the land adds one Red mana and is tapped.
+[Bot1 Deck]
+Shimmering Grotto
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Shimmering Grotto.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+Bot1.Battlefield.Shimmering Grotto.Activate(Ability: #2; Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Shimmering Grotto.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Shimmering Grotto.Tapped = true
