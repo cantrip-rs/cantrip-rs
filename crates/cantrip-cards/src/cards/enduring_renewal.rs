@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::top_of_library;
+use cantrip_mechanics::{top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// "Play with your hand revealed. If you would draw a card, reveal the top card of your library instead. If it's a creature card, put it into your graveyard. Otherwise, draw a card. Whenever a creature is put into your graveyard from the battlefield, return it to your hand." (CR 604.1).
@@ -33,19 +33,9 @@ fn if_would_draw_card_reveal_then(g: &mut dyn Game, _: &Asker, replaced: &[Repla
 }
 
 /// "Whenever a creature is put into your graveyard from the battlefield" (CR 603.2).
-fn when_creature_put_into_graveyard_battlefield(
-    q: &dyn Query,
-    asker: &Asker,
-    event: &Event,
-) -> Option<Fired> {
-    let Event::ZoneChange { old, from, to, .. } = event else { return None };
-    if from.is(ZoneKind::Battlefield)
-        && *to == Zone::graveyard(asker.controller)
-        && q.chars(*old).is(CardType::Creature)
-    {
-        return Fired::about(Target::Object(*old));
-    }
-    None
+fn when_creature_put_into_graveyard_battlefield(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    let creature = triggers::dying_into_your_graveyard(q, asker, event, |q, old| q.chars(old).is(CardType::Creature))?;
+    Fired::about(Target::Object(creature))
 }
 
 /// "Whenever a creature is put into your graveyard from the battlefield, return it to your hand." (CR 608.2, 400.7).
