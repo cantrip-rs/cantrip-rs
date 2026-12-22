@@ -1,0 +1,62 @@
+# Quilled Sliver: "All Slivers have '{T}: This permanent deals 1 damage to target attacking or blocking creature.'" Bot2's Bladeback
+# Sliver (2/2, cast turn 2) attacks Bot1 on turn 4. Bot1's Quilled Sliver deals 1 damage to it; the 2/2 survives with 1 damage
+# and deals its 2 combat damage to Bot1 (20 -> 18).
+
+[Bot1 Deck]
+Quilled Sliver
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Bladeback Sliver
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quilled Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Bladeback Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Bladeback Sliver > Bot1)
+Bot1.Battlefield.Quilled Sliver.Activate(Bot2.Battlefield.Bladeback Sliver)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Battlefield.Bladeback Sliver.Power = 2
+Bot2.Battlefield.Bladeback Sliver.Toughness = 2
+Bot2.Battlefield.Bladeback Sliver.Damage = 1

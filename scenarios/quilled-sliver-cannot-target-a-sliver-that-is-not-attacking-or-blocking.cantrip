@@ -1,0 +1,57 @@
+# Quilled Sliver: "{T}: This permanent deals 1 damage to target attacking or blocking creature." On turn 4 Bot2's Quick Sliver stays home
+# (neither attacking nor blocking), so Bot1's Quilled Sliver cannot target it: the activation is refused and Quick Sliver is untouched.
+# The positive control is the attacking Quick Sliver in quilled-sliver-kills-an-attacking-sliver-of-the-opponent.
+
+[Bot1 Deck]
+Quilled Sliver
+Mox Pearl
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quilled Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Quilled Sliver.Activate(Bot2.Battlefield.Quick Sliver)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Quick Sliver.Power = 1
+Bot1.Battlefield.Quilled Sliver.Tapped = false
+Bot2.Life = 20
