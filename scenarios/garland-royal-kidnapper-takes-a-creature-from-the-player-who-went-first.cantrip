@@ -1,0 +1,42 @@
+# Bot2's Garland makes Bot1 the monarch and takes Bot1's Ornithopter, which Bot2 controls as a 2/4 while Bot1 is the
+# monarch. Bot2's Memnite then deals Bot1 combat damage: Bot2 is the monarch, and Ornithopter goes back as a 0/2.
+
+[Bot1 Deck]
+Ornithopter
+Island x6
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Garland, Royal Kidnapper
+Memnite
+Island x3
+Island x30
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Garland, Royal Kidnapper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.DeclareAttackers]
+? Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+? Monarch = Bot2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Main1]

@@ -1,0 +1,47 @@
+# With Garland's second ability on the stack, Bot1 becomes the monarch with Throne of the High City. The duration is
+# over before it begins, so Bot2 keeps Memnite (CR 611.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Throne of the High City
+Garland, Royal Kidnapper
+Island
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Throne of the High City.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Garland, Royal Kidnapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot2
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
