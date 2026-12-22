@@ -1,0 +1,46 @@
+# Orchard Elemental ({5}{G}) 2/2: "Put two +1/+1 counters on this creature for each sprout vote. You gain 3 life for each harvest vote."
+# Two sprout votes and one harvest vote: four counters, so 6/6, and Bot1 gains 3 life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Orchard Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Orchard Elemental.Cast
+Bot1.Modes(sprout)
+? Bot1.Chose = sprout
+Bot2.Modes(harvest)
+Bot3.Modes(sprout)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Orchard Elemental.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Orchard Elemental.Power = 6
+Bot1.Battlefield.Orchard Elemental.Toughness = 6
+Bot1.Life = 23
+Bot2.Life = 20
+Bot3.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Orchard Elemental",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Council's dilemma — When this creature enters, starting with you, each player votes for sprout or harvest. Put two +1/+1 counters on this creature for each sprout vote. You gain 3 life for each harvest vote."
+}
