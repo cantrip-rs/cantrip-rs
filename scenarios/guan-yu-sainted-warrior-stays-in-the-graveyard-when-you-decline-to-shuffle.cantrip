@@ -1,0 +1,51 @@
+# Guan Yu, Sainted Warrior ("you may shuffle Guan Yu into your library"; CR 603.10a, 701.24): the same turn-4 Murder kills Guan Yu,
+# and Bot1 declines the shuffle. Guan Yu stays in Bot1's graveyard, newest first above the Black Lotus sacrificed for mana.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Guan Yu, Sainted Warrior
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Murder
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Guan Yu, Sainted Warrior.Cast
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Guan Yu, Sainted Warrior)
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Guan Yu, Sainted Warrior = (absent)
+Bot1.Graveyard = Guan Yu, Sainted Warrior; Black Lotus
