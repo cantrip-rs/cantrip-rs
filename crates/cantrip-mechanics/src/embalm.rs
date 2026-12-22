@@ -16,5 +16,5 @@ fn make_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub const fn ability(cost: ManaCost, text: &'static str) -> AbilityDef {
-    crate::copy_from_graveyard::ability(cost, make_token, text)
+    crate::copy_from_graveyard::ability(Cost::mana(cost), make_token, text)
 }
