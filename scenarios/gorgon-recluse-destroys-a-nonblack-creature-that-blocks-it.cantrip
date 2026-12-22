@@ -1,0 +1,40 @@
+# Gorgon Recluse "becomes blocked by a nonblack creature" (CR 509.3d, 603.7): it attacks on turn 3 and Bot2's blue Kraken Hatchling (0/4)
+# blocks. The Recluse's 2 combat damage would not kill it, but it is destroyed at end of combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Gorgon Recluse
+Mox Sapphire
+Sleight of Mind
+Swamp x18
+
+[Bot2 Deck]
+Mox Sapphire
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorgon Recluse.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gorgon Recluse > Bot2)
+Bot2.Block(Kraken Hatchling > Gorgon Recluse)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Kraken Hatchling
+Bot2.Life = 20
