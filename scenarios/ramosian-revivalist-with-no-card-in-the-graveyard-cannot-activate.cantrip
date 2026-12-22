@@ -1,0 +1,70 @@
+# Ramosian Revivalist with six lands but nothing in Bot1's graveyard: its {6}, {T} ability has no Rebel permanent card with mana
+# value 5 or less to return, so it is not offered (CR 601.2c: no legal target). Bot1 has the mana, so the refusal is about the target.
+
+[Bot1 Deck]
+Plains
+Swamp
+Plains
+Swamp
+Ramosian Revivalist
+Island
+Island
+Plains
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ramosian Revivalist.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Ramosian Revivalist.Activate
+? Bot1.Mana =
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Ramosian Revivalist.Tapped = false
+Bot1.Graveyard.Count = 0

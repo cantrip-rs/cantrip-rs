@@ -1,0 +1,8 @@
+{
+  "name": "Ramosian Revivalist",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Rebel Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{6}, {T}: Return target Rebel permanent card with mana value 5 or less from your graveyard to the battlefield."
+}

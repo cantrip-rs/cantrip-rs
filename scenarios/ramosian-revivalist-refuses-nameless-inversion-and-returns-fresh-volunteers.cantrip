@@ -1,0 +1,72 @@
+# Ramosian Revivalist: "{6}, {T}: Return target Rebel permanent card with mana value 5 or less from your graveyard to the
+# battlefield." Nameless Inversion is a Rebel by changeling (CR 702.73a works in every zone) and of mana value 2, but a Kindred
+# instant, not a permanent card (CR 110.4a), so it is no legal target (CR 115.1). Fresh Volunteers (a 2/1 Rebel) is killed by
+# that Inversion on turn 5 and is returned on turn 11, untapped.
+
+[Bot1 Deck]
+Plains
+Swamp
+Fresh Volunteers
+Nameless Inversion
+Ramosian Revivalist
+Plains
+Swamp
+Plains
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Fresh Volunteers.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Fresh Volunteers)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Fresh Volunteers; Nameless Inversion
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ramosian Revivalist.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Ramosian Revivalist.Activate(Bot1.Graveyard.Nameless Inversion)
+Bot1.Battlefield.Ramosian Revivalist.Activate(Bot1.Graveyard.Fresh Volunteers)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Fresh Volunteers.Tapped = false
+Bot1.Battlefield.Ramosian Revivalist.Tapped = true
+Bot1.Graveyard = Nameless Inversion
