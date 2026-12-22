@@ -2,7 +2,7 @@ use cantrip_api::select::part;
 use cantrip_api::*;
 use cantrip_mechanics::library;
 use cantrip_mechanics::select::{up_to, Part, Selection};
-use cantrip_mechanics::statics::plus_pt;
+use cantrip_mechanics::statics::{plus_pt, your_creatures_of_subtype};
 use cantrip_mechanics::triggers::THIS_ENTERS_OR_ATTACKS;
 use cantrip_mechanics::lands;
 use cantrip_oracle as oracle;
@@ -14,16 +14,6 @@ const ASK: Question = Question::new(
     "Search both",
     "Graveyard only",
 );
-
-/// "Spacecraft creatures you control get +3/+3." (CR 613.4c, layer 7c, 612.2): every creature of the controller's with the
-/// Spacecraft subtype, judged on what the earlier layers made each object - a Spacecraft is an artifact creature only while
-/// it has the charge counters its station ability names, so one below that is no creature and gets nothing - and by control,
-/// not ownership. The source itself is a Human Officer, so it is never among them.
-fn your_spacecraft_creatures(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    so_far.is(CardType::Creature)
-        && q.controller(affected) == q.controller(source)
-        && so_far.has_subtype(q.words(source).subtype(Subtype::Spacecraft))
-}
 
 /// "A basic land card or a card named Starship Enterprise" (CR 701.23, 201.2a): a basic land card, or a card one of whose
 /// names is that printed name, as it is in the zone searched.
@@ -55,7 +45,8 @@ pub static CARD: CardDef = CardDef {
     )],
     statics: &[static_ability(
         Layer::PtModify,
-        your_spacecraft_creatures,
+        // A Spacecraft is a creature only while it has the charge counters its station ability names (CR 702.184).
+        your_creatures_of_subtype::<{ lands::sub(Subtype::Spacecraft) }>,
         plus_pt::<3, 3>,
         "Spacecraft creatures you control get +3/+3.",
     )],
