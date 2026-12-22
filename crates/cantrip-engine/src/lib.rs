@@ -242,6 +242,18 @@ pub fn label_text_in(table: &'static CardTable, label: &Label) -> Cow<'static, s
         Label::GivenWay(_, cost) => Cow::Owned(format!("{} {cost}", printed_label_text_in(table, label))),
         Label::Overload(card) => Cow::Owned(table.get(card).overload.map_or_else(String::new, |cost| format!("Overload {cost}"))),
         Label::Bestow(card) => Cow::Owned(format!("Bestow {}", table.get(card).bestow_cost)),
+        // One coin of several flipped together, with what the others came to: "Win flip 2: win / win / either".
+        Label::CoinFlip { called, coin, ref set } if set.len() > 1 => {
+            let (yes, no) = if called { ("win", "lose") } else { ("heads", "tails") };
+            let results: Vec<&str> = set.iter().map(|result| result.map_or("either", |r| if r { yes } else { no })).collect();
+            let kept = match (called, set[coin]) {
+                (true, Some(true)) => "Win",
+                (true, _) => "Lose",
+                (false, Some(true)) => "Heads for",
+                (false, _) => "Tails for",
+            };
+            Cow::Owned(format!("{kept} flip {}: {}", coin + 1, results.join(" / ")))
+        }
         _ =>Cow::Borrowed(printed_label_text_in(table, label)),
     }
 }
@@ -256,6 +268,13 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
         Label::Fused(_) => "Fuse: both halves",
         Label::Mutate { on_top: true } => "Put it on top",
         Label::Mutate { on_top: false } => "Put it under",
+        // One of several is worded with the others by `label_text_in`.
+        Label::CoinFlip { called, coin, ref set } => match (called, set[coin] == Some(true)) {
+            (true, true) => "Win the flip",
+            (true, false) => "Lose the flip",
+            (false, true) => "Heads",
+            (false, false) => "Tails",
+        },
         Label::TargetSlot(text, ..) => text,
         Label::Pile { first: true, ref cards } if cards.is_empty() => "First pile: nothing",
         Label::Pile { first: true, .. } => "First pile",
