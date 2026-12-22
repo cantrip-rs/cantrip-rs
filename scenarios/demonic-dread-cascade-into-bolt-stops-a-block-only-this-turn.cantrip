@@ -1,0 +1,68 @@
+# Demonic Dread ({1}{B}{R}) is cast from hand off Mox Jet (B), Mox Ruby (R) and Mox Pearl. Its cascade (CR 702.85a) exiles an Island
+# and then Lightning Bolt (mana value 1), which Bot1 casts at Bot2's face. Dread's target is Bot2's Ornithopter (0/2, flying), so
+# on turn 3 it has no legal block, so the engine never asks Bot2 to block Bot1's Grizzly Bears, and Bot2 takes 3 from the
+# Bolt and 2 from the Bears (15). On turn 5 the effect has ended, and the same Ornithopter is offered the block and dies.
+
+[Bot1 Deck]
+Demonic Dread
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Grizzly Bears
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Demonic Dread.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears)
+Bot1.Pass
+! Bot2.Block(Ornithopter > Grizzly Bears)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears)
+Bot1.Pass
+Bot2.Block(Ornithopter > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 15
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Ornithopter.Power = 0
+Bot1.Graveyard = Demonic Dread; Lightning Bolt
+Bot1.Battlefield.Grizzly Bears.Power = 2
