@@ -1,0 +1,44 @@
+# Gregor, Shrewd Magistrate deals 1 combat damage, and with its trigger on the stack Bot2 casts Fleeting Distraction on it twice: its power
+# is -1 as the trigger resolves, and it is treated as 0 (CR 107.1b). Bot1 draws no card: four Islands stay in hand after turn 3's draw.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Gregor, Shrewd Magistrate
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fleeting Distraction
+Fleeting Distraction
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gregor, Shrewd Magistrate.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Gregor, Shrewd Magistrate > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Fleeting Distraction.Cast(Bot1.Battlefield.Gregor, Shrewd Magistrate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Fleeting Distraction.Cast(Bot1.Battlefield.Gregor, Shrewd Magistrate)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gregor, Shrewd Magistrate.Power = -1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 5
