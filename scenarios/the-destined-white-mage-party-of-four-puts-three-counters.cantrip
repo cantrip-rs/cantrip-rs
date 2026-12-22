@@ -1,0 +1,80 @@
+# As the party-of-three scenario, then Sworn Guardian (Warrior) makes the party full on Bot1's third turn. The Mage attacks with lifelink
+# again: Bot1 gains 3, and the full party puts three +1/+1 counters on the Mage. With its earlier counter the Mage is a 6/7.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+The Destined White Mage
+Triton Shorethief
+Fugitive Wizard
+Sworn Guardian
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Destined White Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Destined White Mage > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.The Destined White Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sworn Guardian.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(The Destined White Mage > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.The Destined White Mage)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 25
+Bot1.Battlefield.The Destined White Mage.Power = 6
+Bot1.Battlefield.The Destined White Mage.Counters.PlusOnePlusOne = 4

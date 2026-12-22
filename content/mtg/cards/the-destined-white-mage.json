@@ -1,0 +1,11 @@
+{
+  "name": "The Destined White Mage",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Lifelink\n{W}, {T}: Another target creature you control gains lifelink until end of turn.\nWhenever you gain life, put a +1/+1 counter on target creature you control. If you have a full party, put three +1/+1 counters on that creature instead.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

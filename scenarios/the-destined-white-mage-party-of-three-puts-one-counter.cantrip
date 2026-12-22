@@ -1,0 +1,60 @@
+# The Destined White Mage (Cleric) with Triton Shorethief (Rogue) and Fugitive Wizard (Wizard) is a party of three, not full. Attacking with
+# its lifelink, the Mage deals 2 to Bot2 and Bot1 gains 2; that life gain puts one +1/+1 counter on the Mage: a 3/4.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+The Destined White Mage
+Triton Shorethief
+Fugitive Wizard
+Sworn Guardian
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Destined White Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Destined White Mage > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.The Destined White Mage)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.The Destined White Mage.Power = 3
+Bot1.Battlefield.The Destined White Mage.Counters.PlusOnePlusOne = 1
