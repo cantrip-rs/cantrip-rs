@@ -1,0 +1,38 @@
+# Winter's Rest (CR 502.3, 205.4g): "When this Aura enters, tap enchanted creature. As long as you control another snow permanent, enchanted
+# creature doesn't untap during its controller's untap step." On turn 3 Bot1 casts it on Bot2's Ornithopter with an Island and a
+# Snow-Covered Island, so Bot1 controls another snow permanent. The Ornithopter stays tapped through Bot2's turn-4 and turn-6 untap steps.
+
+[Bot1 Deck]
+Winter's Rest
+Island
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Winter's Rest.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true

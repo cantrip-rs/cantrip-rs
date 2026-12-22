@@ -1,0 +1,6 @@
+{
+  "name": "Winter's Rest",
+  "manaCost": "{1}{U}",
+  "type": "Snow Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nAs long as you control another snow permanent, enchanted creature doesn't untap during its controller's untap step."
+}
