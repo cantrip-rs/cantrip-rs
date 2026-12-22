@@ -1,0 +1,58 @@
+# Insult, then Injury, in one turn (CR 608.2c, 611.2a): Bot2's Angelic Wall (0/4) is on the battlefield from its turn-2 cast. On turn 3
+# Bot1 plays its second Mountain and casts Insult from hand, paid by Mox Ruby, Mox Jet and Mox Pearl. Insult doubles every damage a source
+# Bot1 controls deals this turn. Insult resolves, the split card sits in the graveyard, and Injury is cast from there, paid by Mox Emerald
+# and both Mountains. Its 2 to the Wall becomes 4, lethal for a 0/4, and its 2 to Bot2 becomes 4 (Bot2 20 to 16). Injury is exiled afterwards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Insult // Injury
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Angelic Wall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Angelic Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Insult // Injury.Cast(Ability: Insult)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Graveyard.Insult // Injury.Cast(Ability: Injury)
+Bot1.Target(Bot2.Battlefield.Angelic Wall)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Angelic Wall = (absent)
+Bot2.Life = 16
+Bot1.Graveyard.Count = 0
+Bot1.Exile.Insult // Injury.Colors = Red

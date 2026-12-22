@@ -1,0 +1,72 @@
+# Insult: "Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage instead."
+# Bot2 answers Injury with Healing Salve on itself (prevent the next 3 damage) and a Lightning Bolt at Bot1. The Salve prevents nothing
+# (CR 615.12), so Injury's 2 are doubled to 4 and Bot2 goes to 16. The Bolt's source is not Bot1's: it deals 3, and Bot1 goes to 17.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Insult // Injury
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mountain
+Healing Salve
+Lightning Bolt
+Memnite
+Mountain x3
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Insult // Injury.Cast(Ability: Insult)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Graveyard.Insult // Injury.Cast(Ability: Injury)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot2)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Healing Salve; Lightning Bolt
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 16
+Bot2.Battlefield.Memnite = (absent)
+Exile = Insult // Injury
