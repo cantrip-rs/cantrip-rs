@@ -1,0 +1,55 @@
+# Gavony Dawnguard triggers for night becoming day as well. Bot1 takes the Grizzly Bears as night falls on turn 3 and
+# casts two spells that turn, so it becomes day as Bot2's turn 4 begins (CR 732.2b): Bot1 looks at the top four cards
+# again and takes nothing of them ("you may"), though Memnite is there; nothing is revealed and all four go to the
+# bottom.
+
+[Bot1 Deck]
+Black Lotus
+Gavony Dawnguard
+Mox Jet
+Mox Pearl
+Plains
+Plains
+Plains
+Grizzly Bears
+Swamp
+Swamp
+Swamp
+Forest
+Memnite
+Mountain
+Mountain
+Mountain
+Island
+Island
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gavony Dawnguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Arrange(Swamp; Swamp; Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.Upkeep]
+? DayNight = Day
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot1.Arrange(Memnite; Mountain; Mountain; Mountain)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Grizzly Bears; Plains; Plains; Plains
+Bot1.Library = Island; Island; Swamp; Swamp; Swamp; Memnite; Mountain; Mountain; Mountain
