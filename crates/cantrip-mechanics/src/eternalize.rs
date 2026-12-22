@@ -19,5 +19,13 @@ fn make_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub const fn ability(cost: ManaCost, text: &'static str) -> AbilityDef {
-    crate::copy_from_graveyard::ability(cost, make_token, text)
+    crate::copy_from_graveyard::ability(Cost::mana(cost), make_token, text)
+}
+
+/// "Eternalize—{cost}, Discard a card" (CR 702.129a, 701.9a): the eternalize ability whose cost also discards a card from
+/// hand, so it cannot be paid with an empty hand, and the card being eternalized is in the graveyard, not in hand, so it
+/// cannot discard itself. Sinuous Striker prints "Eternalize—{3}{U}{U}, Discard a card." and Sunscourge Champion prints
+/// "Eternalize—{2}{W}{W}, Discard a card."; their tokens are the same 4/4 black Zombie copy as any other eternalize token.
+pub const fn ability_discarding_a_card(cost: ManaCost, text: &'static str) -> AbilityDef {
+    crate::copy_from_graveyard::ability(Cost::mana(cost).and(discard_cards(1)), make_token, text)
 }
