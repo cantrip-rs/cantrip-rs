@@ -1,0 +1,54 @@
+# Screaming Swarm: "Whenever you attack with one or more creatures, target player mills that many cards." On turn 3 the Swarm
+# and one of two Memnites attack: one trigger, and Bot2 mills two. Bot2's own attack on turn 4 triggers nothing. On turn 5 a
+# lone Memnite attacks without the Swarm, and Bot1 mills itself for one. Bot2's Memnite can't block the Swarm: flying.
+
+[Bot1 Deck]
+Black Lotus x2
+Screaming Swarm
+Memnite x2
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Screaming Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Screaming Swarm > Bot2; Memnite#1 > Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Mountain; Mountain
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Screaming Swarm)
+Bot2.Block()
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Plains; Black Lotus; Black Lotus
