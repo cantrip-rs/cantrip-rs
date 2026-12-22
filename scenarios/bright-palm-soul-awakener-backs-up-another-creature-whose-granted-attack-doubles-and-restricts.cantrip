@@ -1,0 +1,74 @@
+# Backup 1 (CR 702.165a) on Mother of Runes: it gets the counter (2/2) and the granted attack trigger until end of turn (CR 702.165d).
+# Mother attacks the same turn; the trigger doubles its counters to two (3/3) and it can't be blocked by creatures with power 2 or less,
+# so Elite Vanguard may not block it. No block is declared and Bot2 takes three (17). Bright-Palm keeps no counter: it did not back itself up.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mother of Runes
+Bright-Palm, Soul Awakener
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Plains
+Cliffhaven Sell-Sword
+Elite Vanguard
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Cliffhaven Sell-Sword.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bright-Palm, Soul Awakener.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mother of Runes > Bot2)
+Bot1.Target(Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Elite Vanguard > Mother of Runes)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mother of Runes.Power = 3
+Bot1.Battlefield.Bright-Palm, Soul Awakener.Counters.PlusOnePlusOne = (absent)
