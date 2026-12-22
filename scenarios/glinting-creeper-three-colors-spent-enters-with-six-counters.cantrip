@@ -1,0 +1,31 @@
+# Glinting Creeper, converge: "two +1/+1 counters on it for each color of mana spent to cast it." Black Lotus's three green, a Mox Ruby
+# and a Mox Pearl are three colors, so six counters: a 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Glinting Creeper
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Glinting Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Glinting Creeper.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Glinting Creeper.Power = 6
+Bot1.Battlefield.Glinting Creeper.Toughness = 6
+Bot1.Mana =
