@@ -1,0 +1,36 @@
+# Find, {B/G}{B/G}: a hybrid symbol is paid only by black or green (CR 107.4e). On turn 1 a Mountain alone is refused (CR 601.2f), and on
+# turn 3 a Mountain and a Swamp are refused as well: the Swamp pays one symbol and the Mountain's red pays neither. Find stays in hand.
+
+[Bot1 Deck]
+Mountain
+Find // Finality
+Mountain
+Swamp
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Find // Finality.Cast(Ability: Find; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Find // Finality.Cast(Ability: Find; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0
