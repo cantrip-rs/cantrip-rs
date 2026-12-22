@@ -1,0 +1,8 @@
+{
+  "name": "Blur Sliver",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sliver creatures you control have haste. (They can attack and {T} as soon as they come under your control.)"
+}
