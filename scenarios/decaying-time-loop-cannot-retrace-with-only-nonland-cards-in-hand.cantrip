@@ -1,0 +1,56 @@
+# Retrace needs a land card discarded in addition (CR 702.81a): on turn 9 Bot1's hand holds six Lightning Bolts and no land,
+# so Decaying Time Loop cannot be cast from the graveyard even with four untapped Mountains. It stays in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Decaying Time Loop
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Island
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Decaying Time Loop.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Graveyard.Decaying Time Loop.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Mountain#1.Tapped = false
+Bot1.Battlefield.Mountain#2.Tapped = false
+Bot1.Battlefield.Mountain#3.Tapped = false
+Bot1.Battlefield.Mountain#4.Tapped = false
