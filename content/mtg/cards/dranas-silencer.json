@@ -1,0 +1,8 @@
+{
+  "name": "Drana's Silencer",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, target creature an opponent controls gets -X/-X until end of turn, where X is the number of creatures in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)"
+}
