@@ -1,0 +1,6 @@
+{
+  "name": "Recantation",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{U}, Sacrifice this enchantment: Return up to X target permanents to their owners' hands, where X is the number of verse counters on this enchantment."
+}
