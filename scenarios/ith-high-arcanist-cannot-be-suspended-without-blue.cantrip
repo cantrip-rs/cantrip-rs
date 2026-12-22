@@ -1,0 +1,32 @@
+# Ith, High Arcanist's suspend costs {W}{U}, so with only a Plains in play (white, no blue) the suspend is refused as short by
+# one mana (CR 601.2g). With an Island added in the next turn the suspend is accepted (the positive control) and the card is
+# exiled with four time counters.
+
+[Bot1 Deck]
+Ith, High Arcanist
+Plains
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Hand.Ith, High Arcanist.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ith, High Arcanist.Suspend
+? Bot1.Exile.Ith, High Arcanist.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
