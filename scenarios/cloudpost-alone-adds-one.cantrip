@@ -1,0 +1,21 @@
+# Cloudpost: "{T}: Add {C} for each Locus on the battlefield." (CR 605.1a). Alone, its own type line makes it the one Locus: it adds one C. It enters tapped
+# (CR 614.1d), so on turn 1 the ability is refused; the Island beside it on turn 3 is no Locus and adds nothing.
+[Bot1 Deck]
+Cloudpost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cloudpost.Play
+? Bot1.Battlefield.Cloudpost.Tapped = true
+! Bot1.Battlefield.Cloudpost.Activate(Ability: #1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Cloudpost.Activate(Ability: #1)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cloudpost.Tapped = true

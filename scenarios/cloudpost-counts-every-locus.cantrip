@@ -1,0 +1,21 @@
+# Cloudpost: "{T}: Add {C} for each Locus on the battlefield." (CR 605.1a). Bot1's Cloudpost and Bot2's Cloudpost are both Loci on the
+# battlefield on turn 3, so Bot1's Cloudpost adds two C, whoever controls each one.
+[Bot1 Deck]
+Cloudpost
+Island x20
+
+[Bot2 Deck]
+Cloudpost
+Island x19
+
+[Actions]
+Bot1.Hand.Cloudpost.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Cloudpost.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cloudpost.Activate(Ability: #1)
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cloudpost.Tapped = true
