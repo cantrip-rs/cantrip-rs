@@ -1,0 +1,8 @@
+{
+  "name": "Shadow Sliver",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Sliver creatures have shadow. (They can block or be blocked by only creatures with shadow.)"
+}
