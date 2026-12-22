@@ -9,7 +9,7 @@ static RETURN: Question =
 
 /// "You may pay {R}. If you do, return this card from your graveyard to the battlefield."
 fn pay_to_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::may_pay_to_return_this_to_the_battlefield(g, item, cost("{R}"), &RETURN, &[])
+    effects::may_pay_to_return_this_to_the_battlefield(g, item, cost("{R}"), &RETURN, false, &[])
 }
 
 /// "Ferocious — At the beginning of combat on your turn, if you control a creature with power 4 or greater" (CR 603.4): an
