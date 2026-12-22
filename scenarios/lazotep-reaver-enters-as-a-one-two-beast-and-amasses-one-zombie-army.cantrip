@@ -1,0 +1,31 @@
+# Lazotep Reaver: "When this creature enters, amass Zombies 1." Cast on turn 1 with a Mox Jet and a Mox Ruby, the Reaver is a 1/2
+# Zombie Beast and its trigger makes a 1/1 black Zombie Army with one counter, the Army a Zombie too.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Lazotep Reaver
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lazotep Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Lazotep Reaver.Power = 1
+Bot1.Battlefield.Lazotep Reaver.Toughness = 2
+Bot1.Battlefield.Lazotep Reaver.Subtypes = Beast; Zombie
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Toughness = 1
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1
