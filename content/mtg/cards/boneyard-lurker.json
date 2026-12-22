@@ -1,0 +1,8 @@
+{
+  "name": "Boneyard Lurker",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Nightmare Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Mutate {2}{B/G}{B/G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nWhenever this creature mutates, return target permanent card from your graveyard to your hand."
+}
