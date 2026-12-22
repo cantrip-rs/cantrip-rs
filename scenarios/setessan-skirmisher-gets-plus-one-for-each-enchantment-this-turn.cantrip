@@ -1,0 +1,45 @@
+# Setessan Skirmisher: "Whenever an enchantment you control enters, this creature gets +1/+1 until end of turn." Two
+# enchantments enter on turn 3 and the 2/1 is 4/3; Memnite is not touched. On turn 4 it is 2/1 again.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Setessan Skirmisher
+Memnite
+Exploration x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Setessan Skirmisher.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Setessan Skirmisher.Power = 3
+? Bot1.Battlefield.Setessan Skirmisher.Toughness = 2
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Setessan Skirmisher.Power = 4
+? Bot1.Battlefield.Setessan Skirmisher.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Setessan Skirmisher.Power = 2
+Bot1.Battlefield.Setessan Skirmisher.Toughness = 1
