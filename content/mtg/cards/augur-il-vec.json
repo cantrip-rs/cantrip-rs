@@ -1,0 +1,11 @@
+{
+  "name": "Augur il-Vec",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nSacrifice this creature: You gain 4 life. Activate only during your upkeep.",
+  "keywords": [
+    "Shadow"
+  ]
+}
