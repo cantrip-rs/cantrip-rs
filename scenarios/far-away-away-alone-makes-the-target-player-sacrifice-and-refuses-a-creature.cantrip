@@ -1,0 +1,37 @@
+# Away (instant half, {2}{B}) cast alone targets only a player (the rulings): a creature is refused as its target, then Away
+# targets Bot2, which sacrifices its only creature, the Ornithopter, to its graveyard. Mox Sapphire, Mox Jet and Mox Ruby pay
+# {2}{B} exactly.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Far // Away
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Far // Away.Cast(Bot2.Battlefield.Ornithopter; Ability: Away)
+Bot1.Hand.Far // Away.Cast(Bot2; Ability: Away)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Far // Away
