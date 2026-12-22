@@ -1,0 +1,84 @@
+# Dementia Sliver gives Bot2's Lancer Sliver the ability, which Bot2 activates on its own turn to name a card from Bot3's hand; Bot2's
+# Lancer is refused on the turn it came in (summoning sickness), and Bot2's Memnite, not a Sliver, has no such ability. Bot3 plays the
+# Plains it draws, so only the named discard reaches its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Dementia Sliver
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Lancer Sliver
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot3 Deck]
+Lightning Bolt x7
+Plains
+Plains
+Lightning Bolt x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Dementia Sliver.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Lancer Sliver.Cast
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot2.Battlefield.Lancer Sliver.Activate(Bot3; Cost: short)
+! Bot2.Battlefield.Memnite.Activate(Bot3)
+[T6 Bot3.Main1]
+Bot3.Hand.Plains.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Lancer Sliver.Activate(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Name(Lightning Bolt)
+
+[Expect]
+Bot3.Graveyard = Lightning Bolt
+Bot2.Battlefield.Lancer Sliver.Tapped = true
+Bot1.Battlefield.Dementia Sliver.Tapped = false
