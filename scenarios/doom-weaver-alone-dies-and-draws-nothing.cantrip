@@ -1,0 +1,53 @@
+# Doom Weaver is cast with no other creature, so it is unpaired and has no death ability (CR 702.95b, 613.1f). Bot2 Murders it on turn 2
+# and Bot1 draws nothing from the death: its hand is its two Islands until its own draw on turn 3. Bot2 casts Black Lotus and Murder, so
+# it discards nothing at cleanup.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Doom Weaver
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doom Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Doom Weaver.PairedWith = (absent)
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Doom Weaver)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Doom Weaver; Black Lotus
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Graveyard = Doom Weaver; Black Lotus
+Bot1.Hand.Count = 3
+Bot2.Life = 20
