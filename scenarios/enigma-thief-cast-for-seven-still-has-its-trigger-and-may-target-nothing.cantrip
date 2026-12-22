@@ -1,0 +1,38 @@
+# Enigma Thief's trigger does not ask for the prowl cost: cast for {5}{U}{U} on turn 3 it still triggers. "Up to one" may be
+# none, and Bot2's Memnite stays.
+
+[Bot1 Deck]
+Enigma Thief
+Black Lotus x2
+Gleemox
+Island x3
+Island x12
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Enigma Thief.Cast(Ability: Prowl)
+Bot1.Hand.Enigma Thief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Enigma Thief.Power = 5
+Bot1.Battlefield.Enigma Thief.Toughness = 5

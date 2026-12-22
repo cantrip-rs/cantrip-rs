@@ -1,0 +1,47 @@
+# Enigma Thief is a Sphinx Rogue, so combat damage by a Serra Sphinx opens its prowl cost. In a two-player game it returns
+# Bot2's Memnite.
+
+[Bot1 Deck]
+Serra Sphinx
+Enigma Thief
+Gleemox x5
+Island x12
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Serra Sphinx.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Serra Sphinx > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Enigma Thief.Cast(Ability: Prowl)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Hand.Count = 8
