@@ -1,0 +1,6 @@
+{
+  "name": "Aysen Highway",
+  "manaCost": "{3}{W}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "White creatures have plainswalk. (They can't be blocked as long as defending player controls a Plains.)"
+}

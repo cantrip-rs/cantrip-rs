@@ -1,0 +1,42 @@
+# Plainswalk works only while the defending player controls a Plains (CR 702.14c): Bot2 has an Island, and its Memnite blocks Bot1's
+# Savannah Lions.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aysen Highway
+Plains
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Island
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aysen Highway.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Memnite > Savannah Lions)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
