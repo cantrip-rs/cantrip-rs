@@ -1,0 +1,72 @@
+# Forerunner of the Heralds: "another Merfolk you control" (CR 603.2, 603.6a). Turn 1 Bot1 declines the search, so turn 3's draw
+# is Grizzly Bears: a creature that is not a Merfolk enters under Bot1, and turn 4 Bot2's Coral Merfolk, a Merfolk, enters under
+# Bot2. Neither adds a counter: Forerunner stays a 3/2 (CR 109.5: "you control" is Bot1's, and Bot2's Merfolk is not Bot1's).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Forerunner of the Heralds
+Island
+Island
+Grizzly Bears
+Merfolk Cave-Diver
+Island x4
+Coral Merfolk
+Island x10
+
+[Bot2 Deck]
+Coral Merfolk
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forerunner of the Heralds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forerunner of the Heralds.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Coral Merfolk.Power = 2
+? Bot1.Battlefield.Forerunner of the Heralds.Power = 3
+
+[Expect]
+Bot1.Battlefield.Forerunner of the Heralds.Power = 3
+Bot1.Battlefield.Forerunner of the Heralds.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Coral Merfolk.Power = 2
