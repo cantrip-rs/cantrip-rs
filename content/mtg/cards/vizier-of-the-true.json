@@ -1,0 +1,8 @@
+{
+  "name": "Vizier of the True",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, tap target creature an opponent controls."
+}

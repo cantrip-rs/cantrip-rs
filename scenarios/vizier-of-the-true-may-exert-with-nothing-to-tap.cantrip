@@ -1,0 +1,44 @@
+# Bot2 controls no creature, but Vizier of the True may still be exerted as it attacks (CR 701.43a). Its trigger has no legal target and leaves the
+# stack (CR 603.3d): Bot1's own Memnite is not tapped. The Vizier deals 3 (20 -> 17) and stays tapped on turn 5. On turn 7 Bot1 declines and it
+# untaps on turn 9.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Memnite
+Vizier of the True
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vizier of the True.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Vizier of the True > Bot2)
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Vizier of the True.Exerted = true
+? Bot1.Battlefield.Memnite.Tapped = false
+[T5 Bot1.Main1]
+? Bot2.Life = 17
+? Bot1.Battlefield.Vizier of the True.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Attack(Vizier of the True > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Vizier of the True.Exerted = (absent)
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Vizier of the True.Tapped = false
+Bot2.Life = 14
