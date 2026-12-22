@@ -1,0 +1,60 @@
+# Shivan Meteor ({3}{R}{R}) from hand: "deals 13 damage to target creature" (CR 120.3). Bot2 casts Tree of Redemption, a 0/13
+# Defender, on turn eight with four Forests. Bot1 casts Shivan Meteor on turn nine with five Mountains at it: 13 damage is
+# lethal for toughness 13, so the Tree dies and goes to Bot2's graveyard. (12 damage would leave it alive.)
+
+[Bot1 Deck]
+Shivan Meteor
+Mountain x19
+
+[Bot2 Deck]
+Tree of Redemption
+Forest x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Battlefield.Forest#4.Activate
+Bot2.Hand.Tree of Redemption.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Shivan Meteor.Cast(Bot2.Battlefield.Tree of Redemption)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard = Shivan Meteor
