@@ -1,0 +1,52 @@
+# Coveted Prize ({4}{B} sorcery): costs {1} less for each creature in your party. Triton Shorethief (a Rogue) and Cabal Evangel (a Cleric)
+# make a party of two, so it costs {2}{B}: Island, Mox Sapphire and Mox Jet pay it exactly on turn 3. Bot1 searches for Lightning Bolt
+# and puts it into hand. The party is not full, so no card is cast free. Library: 17 cards, 7 in hand, 1 drawn on turn 3, 1 searched: 8.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Triton Shorethief
+Cabal Evangel
+Coveted Prize
+Island x10
+Lightning Bolt
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coveted Prize.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt)
+
+[Expect]
+Bot1.Hand = Island; Island; Lightning Bolt
+Bot1.Library.Count = 8
+Bot1.Graveyard = Coveted Prize
