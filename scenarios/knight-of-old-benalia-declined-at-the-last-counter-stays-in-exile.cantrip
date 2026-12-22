@@ -1,0 +1,29 @@
+# Knight of Old Benalia: declined when its last time counter comes off on turn 13 (CR 702.62a), it is not cast and stays in exile.
+
+[Bot1 Deck]
+Plains
+Plains
+Knight of Old Benalia
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Knight of Old Benalia.Suspend
+? Bot1.Exile.Knight of Old Benalia.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Upkeep]
+Bot1.Decline
+[T13 Bot1.Main1]
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 2

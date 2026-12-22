@@ -1,0 +1,58 @@
+# Knight of Old Benalia: "When this creature enters, other creatures you control get +1/+1 until end of turn." The Shade of
+# Trokair (suspended on turn 3, cast free on turn 9) is the other creature; the Knight is hard-cast with five Plains on turn 9.
+# Shade is 2/3 that turn and back to 1/2 on turn 11.
+
+[Bot1 Deck]
+Shade of Trokair
+Knight of Old Benalia
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Shade of Trokair.Suspend
+? Bot1.Exile.Shade of Trokair.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Exile.Shade of Trokair.Counters.Time = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Exile.Shade of Trokair.Counters.Time = 1
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Hand.Knight of Old Benalia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shade of Trokair.Power = 2
+? Bot1.Battlefield.Shade of Trokair.Toughness = 3
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Shade of Trokair.Power = 1
+? Bot1.Battlefield.Shade of Trokair.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Knight of Old Benalia.Power = 3
+Bot1.Battlefield.Shade of Trokair.Power = 1
+Bot1.Battlefield.Shade of Trokair.Toughness = 2
