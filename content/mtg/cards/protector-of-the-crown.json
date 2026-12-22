@@ -1,0 +1,8 @@
+{
+  "name": "Protector of the Crown",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Giant Soldier",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you become the monarch.\nAll damage that would be dealt to you is dealt to this creature instead."
+}
