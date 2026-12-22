@@ -1,0 +1,6 @@
+{
+  "name": "Flow of Knowledge",
+  "manaCost": "{4}{U}",
+  "type": "Instant",
+  "oracleText": "Draw a card for each Island you control, then discard two cards."
+}
