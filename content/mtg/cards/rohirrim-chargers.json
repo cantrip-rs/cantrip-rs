@@ -1,0 +1,8 @@
+{
+  "name": "Rohirrim Chargers",
+  "manaCost": "{2}{R}{W}",
+  "type": "Creature — Human Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, reveal cards from the top of your library until you reveal an Equipment card. Put that card onto the battlefield attached to that creature, then put the rest on the bottom of your library in a random order."
+}

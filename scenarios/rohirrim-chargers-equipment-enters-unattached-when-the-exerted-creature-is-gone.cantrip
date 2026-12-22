@@ -1,0 +1,59 @@
+# Bot2 answers the trigger for the exerted Steward of Solidarity with Shock, and the Steward dies. The Equipment still enters the battlefield, attached to
+# nothing (CR 301.5e), and not to Rohirrim Chargers; the Steward's own ability still makes its Warrior.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Sol Ring
+Steward of Solidarity
+Rohirrim Chargers
+Plains
+Plains
+Plains
+Goldvein Pick
+Forest
+Island x5
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steward of Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rohirrim Chargers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Steward of Solidarity.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Steward of Solidarity)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Steward of Solidarity; Black Lotus
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Goldvein Pick.Tapped = false
+? Bot1.Battlefield.Goldvein Pick.AttachedTo = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Rohirrim Chargers.Power = 4
+Bot1.Battlefield.Warrior Token.Power = 1

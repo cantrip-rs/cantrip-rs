@@ -1,0 +1,53 @@
+# Rohirrim Chargers exerts as it attacks on turn 3. Bot1 reveals the Swamp and then Goldvein Pick (equipped creature gets +1/+1), which enters attached
+# to the Chargers without a target or a cost; the Swamp goes to the bottom of the library, and the second Pick stays where it was. The 5/5 deals 5
+# (20 -> 15), and the Chargers are still tapped on turn 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Sol Ring
+Rohirrim Chargers
+Plains
+Plains
+Plains
+Plains
+Swamp
+Goldvein Pick
+Forest
+Goldvein Pick
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rohirrim Chargers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library = Swamp; Goldvein Pick; Forest; Goldvein Pick; Island
+Bot1.Attack(Rohirrim Chargers > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Goldvein Pick.AttachedTo = Rohirrim Chargers
+? Bot1.Battlefield.Rohirrim Chargers.Power = 5
+? Bot1.Battlefield.Rohirrim Chargers.Toughness = 5
+? Bot1.Library = Forest; Goldvein Pick; Island; Swamp
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Rohirrim Chargers.Tapped = true
