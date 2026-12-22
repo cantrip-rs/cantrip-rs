@@ -1,0 +1,54 @@
+# Moonblade Shinobi's ninjutsu {2}{U} (CR 702.49a): on turn 5 Bot1's Memnite is unblocked, and three Islands pay {2}{U} exactly,
+# returning the Memnite to hand. The Shinobi enters tapped and attacking and deals 3 combat damage to Bot2 (20 to 17); its trigger
+# then creates a 1/1 blue Illusion token with flying for Bot1.
+
+[Bot1 Deck]
+Memnite
+Moonblade Shinobi
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Moonblade Shinobi.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Illusion Token.Keywords = Flying
+? Bot1.Battlefield.Illusion Token.Colors = Blue
+? Bot1.Battlefield.Illusion Token.Types = Creature
+? Bot1.Battlefield.Illusion Token.Power = 1
+? Bot1.Battlefield.Illusion Token.Toughness = 1
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Island; Island; Island; Island; Memnite
+Bot1.Battlefield = Island; Island; Island; Moonblade Shinobi; Illusion Token
