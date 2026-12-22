@@ -1,0 +1,36 @@
+# Stone Idol Trap: one attacking creature takes off only {1}, so the {4}{R} cost needs five mana. Bot1's own Ornithopter is the only
+# attacker on turn 3, and Bot1 has four Mox Rubies: four mana is short, so the cast is refused. Bot2 has no creature to attack
+# with, so the only attacker counted is Bot1's own.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Stone Idol Trap
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+! Bot1.Hand.Stone Idol Trap.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Life = 20
+Bot2.Life = 20

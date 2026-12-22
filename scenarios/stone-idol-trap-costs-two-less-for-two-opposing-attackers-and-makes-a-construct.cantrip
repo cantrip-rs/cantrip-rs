@@ -1,0 +1,49 @@
+# Stone Idol Trap: "costs {1} less to cast for each attacking creature." Bot2 attacks with two Ornithopters on turn 4, so the {5}{R} Trap, flashed in, costs {3}{R}: four Mox Rubies pay it exactly
+# (nothing floats). Bot1 then has the 6/12 trample Construct it created, next to its four Mox Rubies (the exile at Bot1's next end
+# step is checked in stone-idol-trap-construct-is-exiled-at-your-next-end-step-not-the-opponents). The attack deals nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Stone Idol Trap
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter#1; Ornithopter#2)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Stone Idol Trap.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Construct Token.Types = Artifact; Creature
+? Bot1.Battlefield.Construct Token.Power = 6
+? Bot1.Battlefield.Construct Token.Toughness = 12
+? Bot1.Battlefield.Construct Token.Keywords = Trample
+? Bot1.Battlefield.Construct Token.Colors = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20
