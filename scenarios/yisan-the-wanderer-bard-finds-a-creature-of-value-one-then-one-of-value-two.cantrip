@@ -1,0 +1,77 @@
+# The verse counter is part of the cost, so the first use finds mana value 1, the second 2 (CR 202.3). First: Memnite
+# (0), Watchwolf (2) and the instant Shock (1) are not findable, Willow Elf is. Then: Willow Elf's twin (1) and Woolly
+# Thoctar (3) are not, Watchwolf is. One card is found, not two. White mana does not pay {2}{G}. The library is shuffled each time.
+
+[Bot1 Deck]
+Black Lotus
+Yisan, the Wanderer Bard
+Forest
+Plains
+Plains
+Mox Pearl
+Mox Pearl
+Forest
+Forest
+Willow Elf
+Willow Elf
+Watchwolf
+Shock
+Woolly Thoctar
+Memnite x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yisan, the Wanderer Bard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Yisan, the Wanderer Bard.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Yisan, the Wanderer Bard.Activate
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Yisan, the Wanderer Bard.Counters.Verse = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+! Bot1.Search(Watchwolf)
+! Bot1.Search(Shock)
+! Bot1.Search(Willow Elf; Willow Elf)
+Bot1.Search(Willow Elf)
+? Bot1.Shuffles = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Yisan, the Wanderer Bard.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Willow Elf)
+! Bot1.Search(Woolly Thoctar)
+Bot1.Search(Watchwolf)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Yisan, the Wanderer Bard.Counters.Verse = 2
+Bot1.Battlefield.Watchwolf.Tapped = false
+Bot1.Battlefield.Willow Elf.Tapped = false
+Bot1.Shuffles = 2
+Bot1.Revealed = (absent)

@@ -1,0 +1,58 @@
+# Its ruling: Yisan gone, its last existence on the battlefield tells the number: 1, the counter put on it as a cost
+# though it dies in response. So Willow Elf (1) is found and Memnite (0) is not.
+
+[Bot1 Deck]
+Black Lotus
+Yisan, the Wanderer Bard
+Forest
+Forest
+Forest
+Mox Emerald
+Forest
+Forest
+Willow Elf
+Memnite
+Forest x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yisan, the Wanderer Bard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Yisan, the Wanderer Bard.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Yisan, the Wanderer Bard)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+Bot1.Search(Willow Elf)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Willow Elf
+Bot1.Graveyard = Yisan, the Wanderer Bard; Black Lotus
+Bot1.Shuffles = 1
