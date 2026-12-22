@@ -1,0 +1,103 @@
+# Brimstone Mage (CR 711.2a, CR 702.87): 2/2 with no ping at level 0 (one below the first band), 2/3 with "{T}: deals 1 damage to any
+# target" at levels 1-2 (first and last of the band), and 2/4 with the 3-damage ping from level 3 (first of the next band). Level up
+# {3}{R} is four mana each; the 1-damage ping takes Bot2 from 20 to 19 and then 18, the 3-damage ping from 18 to 15.
+
+[Bot1 Deck]
+Mountain x2
+Brimstone Mage
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brimstone Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brimstone Mage.Power = 2
+? Bot1.Battlefield.Brimstone Mage.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Brimstone Mage.Activate(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Brimstone Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brimstone Mage.Counters.Level = 1
+? Bot1.Battlefield.Brimstone Mage.Power = 2
+? Bot1.Battlefield.Brimstone Mage.Toughness = 3
+Bot1.Battlefield.Brimstone Mage.Activate(Ability: deals 1 damage; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brimstone Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brimstone Mage.Counters.Level = 2
+? Bot1.Battlefield.Brimstone Mage.Toughness = 3
+! Bot1.Battlefield.Brimstone Mage.Activate(Ability: deals 3 damage; Bot2)
+Bot1.Battlefield.Brimstone Mage.Activate(Ability: deals 1 damage; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Brimstone Mage.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brimstone Mage.Counters.Level = 3
+? Bot1.Battlefield.Brimstone Mage.Power = 2
+? Bot1.Battlefield.Brimstone Mage.Toughness = 4
+! Bot1.Battlefield.Brimstone Mage.Activate(Ability: deals 1 damage; Bot2)
+Bot1.Battlefield.Brimstone Mage.Activate(Ability: deals 3 damage; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Battlefield.Brimstone Mage.Counters.Level = 3
+Bot1.Battlefield.Brimstone Mage.Toughness = 4
+Bot2.Life = 15
