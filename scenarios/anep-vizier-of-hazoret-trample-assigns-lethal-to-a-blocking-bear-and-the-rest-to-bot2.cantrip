@@ -1,0 +1,46 @@
+# Anep, Vizier of Hazoret (4/2 trample) is not exerted and is blocked by Grizzly Bears on turn 7: the Bears take lethal damage (2),
+# the other 2 trample over, so Bot2 drops from 20 to 18 and the Bears die.
+
+[Bot1 Deck]
+Mountain
+Anep, Vizier of Hazoret
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Anep, Vizier of Hazoret.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Attack(Anep, Vizier of Hazoret > Bot2)
+Bot1.Decline
+Bot2.Block(Grizzly Bears > Anep, Vizier of Hazoret)
+[T7 Bot1.Main2]
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+? Bot2.Life = 18
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
