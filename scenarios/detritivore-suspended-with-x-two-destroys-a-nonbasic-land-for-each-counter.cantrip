@@ -1,0 +1,70 @@
+# Detritivore (Suspend X-{X}{3}{R}, X can't be 0): four mana pay only for X as 0, which is refused; six suspend it with two
+# time counters. On turn 3 one comes off and Bot1 destroys Bot2's Tundra. On turn 5 its own two Karplusan
+# Forests are the only nonbasic lands left (Bot2's Mountain is basic and can't be chosen), and the trigger is not optional, so
+# one of them is destroyed. The Detritivore cast then is 1/1: only opponents' graveyards count.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Karplusan Forest
+Detritivore
+Mox Pearl
+Karplusan Forest
+Mountain x13
+
+[Bot2 Deck]
+Tundra
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Detritivore.Suspend(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Detritivore.Suspend(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Bot1.Exile.Detritivore.Counters.Time = 2
+Bot1.Hand.Karplusan Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Tundra)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Karplusan Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Upkeep]
+Bot1.Triggers(you may cast; Whenever a time counter)
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot1.Battlefield.Karplusan Forest#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Karplusan Forest; Black Lotus
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Detritivore.Power = 1
+? Bot1.Battlefield.Detritivore.Toughness = 1
+Bot1.Attack(Detritivore > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Mountain
