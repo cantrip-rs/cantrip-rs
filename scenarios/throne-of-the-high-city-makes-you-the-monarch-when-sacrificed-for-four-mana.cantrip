@@ -1,0 +1,48 @@
+# Throne of the High City: {4}, {T}, Sacrifice this land: you become the monarch. Four Mox Pearls pay the {4} and the Throne taps and is
+# sacrificed as the cost, so it is in the graveyard when the monarchy is taken on resolution (CR 726.1, CR 602.2).
+[Bot1 Deck]
+Throne of the High City
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Throne of the High City.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Throne of the High City = (absent)
+Bot1.Graveyard = Throne of the High City

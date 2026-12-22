@@ -1,0 +1,32 @@
+# Throne of the High City: {T}: Add {C} is a mana ability. Tapping it adds one colorless mana and sacrifices nothing, so the
+# land stays on the battlefield tapped and no one becomes the monarch.
+[Bot1 Deck]
+Throne of the High City
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Throne of the High City.Play
+Bot1.Battlefield.Throne of the High City.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Monarch = (absent)
+Bot1.Battlefield.Throne of the High City.Tapped = true
+Bot1.Graveyard.Count = 0
