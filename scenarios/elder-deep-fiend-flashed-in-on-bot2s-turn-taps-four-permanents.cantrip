@@ -1,0 +1,70 @@
+# Elder Deep-Fiend's flash: Bot1 holds five lands untapped through turn 9 and flashes it in on Bot2's turn 10, emerging by sacrificing Grizzly Bears.
+# The cast trigger taps Bot2's four permanents (Memnite, Ornithopter, two Islands) during Bot2's own turn (CR 702.8a, 702.119a).
+
+[Bot1 Deck]
+Forest x3
+Island x2
+Grizzly Bears
+Elder Deep-Fiend
+Forest x4
+Island x4
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Island
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Elder Deep-Fiend.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Island#1; Bot2.Battlefield.Island#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 10
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Elder Deep-Fiend.Power = 5
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Island#1.Tapped = true
+Bot2.Battlefield.Island#2.Tapped = true
+Bot1.Mana =
+Stack.Count = 0
