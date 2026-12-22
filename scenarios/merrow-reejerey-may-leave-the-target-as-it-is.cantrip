@@ -1,0 +1,30 @@
+# Merrow Reejerey: "you may tap or untap target permanent." Bot1 casts a Merfolk spell with its Island, the trigger targets that
+# tapped Island, and as it resolves Bot1 chooses to do nothing (CR 608.2d): the Island stays tapped.
+
+[Bot1 Deck]
+Black Lotus
+Merrow Reejerey
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merrow Reejerey.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 2
