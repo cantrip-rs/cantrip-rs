@@ -1,0 +1,6 @@
+{
+  "name": "Senseless Rage",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+2.\nMadness {1}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+}
