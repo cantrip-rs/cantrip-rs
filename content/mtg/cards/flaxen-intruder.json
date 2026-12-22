@@ -1,0 +1,14 @@
+{
+  "name": "Flaxen Intruder",
+  "manaCost": "{G}",
+  "type": "Creature — Human Berserker",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, you may sacrifice it. When you do, destroy target artifact or enchantment.",
+  "adventure": {
+    "name": "Welcome Home",
+    "manaCost": "{5}{G}{G}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Create three 2/2 green Bear creature tokens. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
