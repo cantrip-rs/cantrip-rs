@@ -1,0 +1,38 @@
+# Darkheart Sliver: "All Slivers have "Sacrifice this permanent: You gain 3 life."" (CR 613.1f). It has no cost but sacrifice, so Bot1 uses it at once
+# on turn 1, after casting Darkheart for {B}{G} (Black Lotus's black and the Forest's green). Bot1 goes from 20 to 23.
+# Memnite, not a Sliver, has no such ability.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Darkheart Sliver
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Darkheart Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Memnite.Activate
+Bot1.Battlefield.Darkheart Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Life = 23
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard.Count = 2
