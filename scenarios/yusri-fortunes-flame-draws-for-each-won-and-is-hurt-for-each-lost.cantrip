@@ -1,0 +1,37 @@
+# Yusri, Fortune's Flame: a number between 1 and 5, so 0 and 6 are refused. Three coins, won, lost and won: two cards and 2 damage
+# to Bot1. Not five were won, so Hill Giant can't be cast for nothing.
+
+[Bot1 Deck]
+Yusri, Fortune's Flame
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2; 1; 1; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yusri, Fortune's Flame.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Yusri, Fortune's Flame > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(0)
+! Bot1.Number(6)
+Bot1.Number(3)
+? Bot1.Hand.Count = 7
+? Bot1.Life = 18
+[T3 Bot1.Main2]
+! Bot1.Hand.Hill Giant.Cast(Ability: Without paying their mana costs)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18

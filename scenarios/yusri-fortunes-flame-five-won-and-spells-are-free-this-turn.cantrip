@@ -1,0 +1,55 @@
+# Yusri, Fortune's Flame: five flips won: five cards, and Bot1 casts spells from its hand for nothing this turn. Fling still costs a
+# sacrificed creature (CR 118.9d), and with Yusri itself sacrificed the permission lasts: a second spell is free too. A creature is
+# still cast only when a creature could be (not in combat), and a land isn't cast at all.
+
+[Bot1 Deck]
+Yusri, Fortune's Flame
+Black Lotus
+Hill Giant
+Fling
+Mountain x20
+
+[Bot2 Deck]
+Shock
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Dice]
+1; 1; 1; 1; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Yusri, Fortune's Flame.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Fling.Cast(Ability: Without paying their mana costs)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yusri, Fortune's Flame > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(5)
+? Bot1.Life = 20
+? Bot1.Hand.Count = 10
+! Bot1.Hand.Hill Giant.Cast(Ability: Without paying their mana costs)
+! Bot2.Hand.Shock.Cast(Ability: Without paying their mana costs)
+Bot1.Hand.Fling.Cast(Bot2; Ability: Without paying their mana costs)
+Bot1.Choose(Yusri, Fortune's Flame)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main2]
+! Bot1.Hand.Mountain.Cast(Ability: Without paying their mana costs)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying their mana costs)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Mountain
+Bot1.Battlefield.Mountain.Tapped = false

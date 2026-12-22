@@ -1,0 +1,11 @@
+{
+  "name": "Yusri, Fortune's Flame",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Efreet",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever Yusri attacks, choose a number between 1 and 5. Flip that many coins. For each flip you win, draw a card. For each flip you lose, Yusri deals 2 damage to you. If you won five flips this way, you may cast spells from your hand this turn without paying their mana costs.",
+  "keywords": [
+    "Flying"
+  ]
+}
