@@ -1,0 +1,61 @@
+# Anathemancer's unearth {5}{B}{R} (CR 702.84a): on turn 5 six sources (Jet, Ruby, Emerald, Sapphire, Boseiju, Island) make six
+# mana, one short of seven. Mox Pearl and the second Mountain stay in hand, so nothing else can pay: the unearth is refused
+# (`Mana: short`), Anathemancer stays in the graveyard and no trigger deals damage (Bot1 20).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Faithless Looting
+Anathemancer
+Boseiju, Who Endures
+Mountain
+Island
+Mountain
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Anathemancer; Mountain)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Boseiju, Who Endures.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Boseiju, Who Endures.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}{B}{R}{G}{G}
+! Bot1.Graveyard.Anathemancer.Activate(Ability: Unearth; Mana: short)
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Faithless Looting; Mountain; Anathemancer
+Bot1.Battlefield = Boseiju, Who Endures; Island; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire

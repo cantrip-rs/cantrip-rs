@@ -1,0 +1,48 @@
+# Anathemancer: "it deals damage to target player equal to the number of nonbasic lands that player controls". Bot2 controls two
+# nonbasic lands (Myriad Landscape and Boseiju) and an Island, Bot1 controls one (Reliquary Tower). Cast on turn 7 with Bot2 as
+# the target, it deals 2: neither the Island nor Bot1's Tower is counted (Bot2 18, Bot1 20).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Anathemancer
+Reliquary Tower
+Island x20
+
+[Bot2 Deck]
+Myriad Landscape
+Boseiju, Who Endures
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Reliquary Tower.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Myriad Landscape.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Boseiju, Who Endures.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{R}{G}
+Bot1.Hand.Anathemancer.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Boseiju, Who Endures; Island; Myriad Landscape
+Bot1.Battlefield.Anathemancer.Power = 2

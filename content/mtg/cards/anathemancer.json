@@ -1,0 +1,8 @@
+{
+  "name": "Anathemancer",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals damage to target player equal to the number of nonbasic lands that player controls.\nUnearth {5}{B}{R} ({5}{B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+}
