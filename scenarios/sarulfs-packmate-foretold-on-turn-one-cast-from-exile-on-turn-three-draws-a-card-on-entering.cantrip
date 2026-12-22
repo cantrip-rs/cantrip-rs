@@ -1,0 +1,39 @@
+# Sarulf's Packmate, foretold on turn 1 for {2} (the foretell special action, CR 702.143a: Mox Emerald and a Forest), cast from exile
+# on turn 3 for its foretell cost {1}{G} (Mox Emerald and a Forest). It enters as a 3/3 and its enters trigger draws a card (CR 603.2).
+
+[Bot1 Deck]
+Mox Emerald
+Sarulf's Packmate
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sarulf's Packmate.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Exile.Sarulf's Packmate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Sarulf's Packmate.Power = 3
+Bot1.Battlefield.Sarulf's Packmate.Toughness = 3
+Exile =
+Bot1.Hand.Count = 5
