@@ -1,0 +1,52 @@
+# Strength of the Tajuru: "Choose target creature, then choose another target creature for each time this spell was kicked.
+# Put X +1/+1 counters on each of them." The kicks and X are both announced (CR 601.2b), and the targets chosen after them
+# (CR 601.2c) follow the kicks, not X: kicked twice with X 1 it has three targets, never two, nor one creature twice, nor a
+# noncreature. {1}{G}{G} and twice {1} is five mana. Bot2's Grizzly Bears gets a counter like Bot1's two creatures.
+
+[Bot1 Deck]
+Strength of the Tajuru
+Black Lotus
+Mox Emerald
+Mox Ruby
+Ornithopter
+Phyrexian Walker
+Forest x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Llanowar Elves
+Forest x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main2]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strength of the Tajuru.Cast(Kicked: 2; X: 1)
+! Bot1.Target(Ornithopter; Phyrexian Walker)
+! Bot1.Target(Ornithopter; Ornithopter; Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Ornithopter; Phyrexian Walker; Grizzly Bears)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Phyrexian Walker.Toughness = 4
+Bot2.Battlefield.Grizzly Bears.Power = 3
+Bot2.Battlefield.Grizzly Bears.Toughness = 3
