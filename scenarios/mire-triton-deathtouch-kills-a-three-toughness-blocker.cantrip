@@ -1,0 +1,53 @@
+# Mire Triton: "Deathtouch. When this creature enters, mill two cards and you gain 2 life." Bot1 casts it on turn 1 for {1}{B} with Mox Jet
+# and Mox Pearl; it mills two Swamps and gains 2 (20 -> 22). On turn 3 Triton attacks and Bot2's Wailing Ghoul (1/3) blocks: Triton
+# deals only 2 damage, which does not kill a 1/3, so the Ghoul dies only to deathtouch (CR 702.2b, 704.5g). Triton dies to the Ghoul's 1.
+
+[Bot1 Deck]
+Mire Triton
+Mox Jet
+Mox Pearl
+Swamp x4
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Wailing Ghoul
+Forest
+Swamp x4
+Swamp x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Triton.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wailing Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mire Triton > Bot2)
+Bot2.Block(Wailing Ghoul > Mire Triton)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Battlefield.Wailing Ghoul = (absent)
+Bot1.Battlefield.Mire Triton = (absent)
