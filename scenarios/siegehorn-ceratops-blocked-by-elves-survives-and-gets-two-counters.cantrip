@@ -1,0 +1,44 @@
+# Siegehorn Ceratops (2/2, {G}{W}) cast with Mox Emerald and Mox Pearl on turn 1. It attacks on turn 3 and Llanowar Elves (1/1) blocks:
+# it survives with 1 damage, and enrage (CR 207.2c) puts two +1/+1 counters on it (CR 122.1): it becomes 4/4 (CR 613.4c).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Siegehorn Ceratops
+Island x4
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Siegehorn Ceratops.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Siegehorn Ceratops > Bot2)
+Bot2.Block(Llanowar Elves > Siegehorn Ceratops)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Siegehorn Ceratops.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Siegehorn Ceratops.Power = 4
+? Bot1.Battlefield.Siegehorn Ceratops.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Siegehorn Ceratops.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Siegehorn Ceratops.Power = 4
+Bot1.Battlefield.Siegehorn Ceratops.Toughness = 4

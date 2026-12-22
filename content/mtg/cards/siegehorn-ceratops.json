@@ -1,0 +1,8 @@
+{
+  "name": "Siegehorn Ceratops",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Enrage — Whenever this creature is dealt damage, put two +1/+1 counters on it. (It must survive the damage to get the counters.)"
+}
