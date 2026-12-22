@@ -1,0 +1,19 @@
+{
+  "name": "Farm // Market",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Farm",
+      "manaCost": "{2}{W}",
+      "type": "Instant",
+      "oracleText": "Destroy target attacking or blocking creature."
+    },
+    {
+      "name": "Market",
+      "manaCost": "{2}{U}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nDraw two cards, then discard two cards.",
+      "aftermath": true
+    }
+  ]
+}

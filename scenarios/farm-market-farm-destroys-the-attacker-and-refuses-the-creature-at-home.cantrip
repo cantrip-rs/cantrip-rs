@@ -1,0 +1,61 @@
+# Farm (CR 701.8a, 508.1): "Destroy target attacking or blocking creature." Bot2 attacks with Ornithopter and keeps Grizzly Bears
+# home. Bot1 first tries Farm on the Bears (a refusal: it is neither attacking nor blocking), then on the attacking Ornithopter,
+# paying {2}{W} from Mox Pearl and two Islands that were held back through Bot2's turn. The Bears survive.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Farm // Market
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+! Bot1.Hand.Farm // Market.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Farm)
+Bot1.Hand.Farm // Market.Cast(Bot2.Battlefield.Ornithopter; Ability: Farm)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Farm // Market
