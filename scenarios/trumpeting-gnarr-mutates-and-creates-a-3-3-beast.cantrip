@@ -1,0 +1,50 @@
+# Trumpeting Gnarr (3/3, mutate {3}{G/U}{G/U}) is cast over Memnite on turn 9 with five Forests. "Whenever this creature
+# mutates, create a 3/3 green Beast creature token" (CR 702.140d, 111.1): the Beast is 3/3 under Bot1's control, and Bot1 has
+# eight permanents: five Forests, Memnite #2, the merged creature, and the Beast.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Trumpeting Gnarr
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.Trumpeting Gnarr.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Beast Token.Power = 3
+Bot1.Battlefield.Beast Token.Toughness = 3
+Bot1.Battlefield.Count = 8

@@ -1,0 +1,50 @@
+# Trumpeting Gnarr goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Trumpeting Gnarr's abilities each time (CR 702.140e), and "whenever this creature
+# mutates" triggers for each of the two (CR 702.140d). Each creates a 3/3 Beast. The two hybrid symbols of the mutate cost
+# {3}{G/U}{G/U} are paid with blue mana (CR 107.4e).
+
+[Bot1 Deck]
+Ornithopter
+Trumpeting Gnarr
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Trumpeting Gnarr.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Beast Token; Black Lotus; Black Lotus; Mountain; Mountain; Ornithopter
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Beast Token; Beast Token; Black Lotus; Mountain; Mountain; Sea-Dasher Octopus
+Bot1.Battlefield.Beast Token#2.Power = 3
