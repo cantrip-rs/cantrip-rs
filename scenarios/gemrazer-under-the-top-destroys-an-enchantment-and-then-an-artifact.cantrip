@@ -1,0 +1,74 @@
+# Gemrazer goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is Ornithopter
+# and then the Octopus, but it has Gemrazer's abilities each time (CR 702.140e), and "whenever this creature mutates" triggers
+# for each of the two (CR 702.140d). Bot1 may choose neither Savannah Lions, which is no artifact and no enchantment, nor its
+# own Black Lotus. The first destroys Bot2's Glorious Anthem, the second its Sol Ring. The creature has Gemrazer's reach and
+# trample.
+
+[Bot1 Deck]
+Ornithopter
+Gemrazer
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Sol Ring
+Island
+Glorious Anthem
+Savannah Lions
+Black Lotus
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemrazer.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions)
+! Bot1.Target(Bot1.Battlefield.Black Lotus)
+Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island; Mox Pearl; Savannah Lions; Sol Ring
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Mox Pearl; Savannah Lions
+Bot2.Graveyard = Sol Ring; Glorious Anthem; Black Lotus
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate; Reach; Trample
