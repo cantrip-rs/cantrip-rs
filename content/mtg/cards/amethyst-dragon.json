@@ -1,0 +1,18 @@
+{
+  "name": "Amethyst Dragon",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ],
+  "adventure": {
+    "name": "Explosive Crystal",
+    "manaCost": "{4}{R}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Explosive Crystal deals 4 damage divided as you choose among any number of targets. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
