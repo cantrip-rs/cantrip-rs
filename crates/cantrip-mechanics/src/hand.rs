@@ -91,6 +91,15 @@ pub fn discard_chosen_nonland_from_revealed_hand(g: &mut dyn Game, item: &StackI
     discard_chosen_from_revealed_hand_of_kind(g, item, player, Purpose::TakeFromHand, "nonland", |q, c| !q.chars(c).is(CardType::Land))
 }
 
+/// "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card." (CR 701.9a, 608.2b):
+/// nothing if the opponent is no longer a legal target as the spell resolves. Cerebral Confiscation's second mode, Down,
+/// Down to Goblin-town, Pilfer, The Torment of Gollum and Toll of the Invasion print it.
+pub fn target_opponent_discards_chosen_nonland(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    discard_chosen_nonland_from_revealed_hand(g, item, opponent)?;
+    Ok(())
+}
+
 /// "[Target player] reveals their hand. You choose an artifact or creature card from it. That player discards that card." (CR 701.9a,
 /// 205.2a): a card that is an artifact, a creature or both (an artifact creature is one card), and none being there, no choice is
 /// asked (CR 608.2d). Visage of Dread and Poison the Waters print it.
