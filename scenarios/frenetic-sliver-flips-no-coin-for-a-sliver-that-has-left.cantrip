@@ -1,0 +1,52 @@
+# "If this permanent is on the battlefield": Metallic Sliver's ability is activated twice. The first flip is won and exiles it,
+# so the second flips no coin. Frenetic Sliver's own ability then gets the next flip, a loss, and it is sacrificed. Metallic
+# Sliver returns at the end step though Frenetic Sliver is gone.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Frenetic Sliver
+Metallic Sliver
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Dice]
+1; 2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Frenetic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Metallic Sliver.Activate
+Bot1.Battlefield.Metallic Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Metallic Sliver
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Frenetic Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Frenetic Sliver; Show and Tell; Black Lotus
+? Exile = Metallic Sliver
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Metallic Sliver; Omniscience
