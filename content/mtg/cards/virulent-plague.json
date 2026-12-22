@@ -1,0 +1,6 @@
+{
+  "name": "Virulent Plague",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "Creature tokens get -2/-2."
+}
