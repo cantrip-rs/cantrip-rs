@@ -1,0 +1,6 @@
+{
+  "name": "Needlebite Trap",
+  "manaCost": "{5}{B}{B}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent gained life this turn, you may pay {B} rather than pay this spell's mana cost.\nTarget player loses 5 life and you gain 5 life."
+}

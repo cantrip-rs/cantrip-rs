@@ -1,0 +1,43 @@
+# Needlebite Trap: "If an opponent gained life this turn". Bot2's Lightning Helix gained it 3 on turn 2; on Bot1's turn 3
+# the {B} way is refused with {B} floating (CR 118.9). The full {5}{B}{B} still casts it: Bot2 goes from 23 to 18 and Bot1
+# from 17 to 22.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Needlebite Trap
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Helix
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot2.Life = 23
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Needlebite Trap.Cast(Bot2; Ability: Pay {B})
+? Bot1.Mana = {B}
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Needlebite Trap.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
