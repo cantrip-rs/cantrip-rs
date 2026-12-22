@@ -1,0 +1,43 @@
+# Declining Rhonas's Stalwart's exert leaves a 2/2 that Grizzly Bears can block: both deal 2, both die. Bot2 stays on 20.
+# Without the exert the restriction is not there, so the same block is legal that the exerted Stalwart refuses.
+
+[Bot1 Deck]
+Forest
+Rhonas's Stalwart
+Forest x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rhonas's Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Rhonas's Stalwart > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Rhonas's Stalwart.Power = 2
+Bot2.Block(Grizzly Bears > Rhonas's Stalwart)
+[T5 Bot1.Main2]
+? Bot1.Graveyard.Rhonas's Stalwart.Power = 2
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+
+[Expect]
+Turn = 5
+Bot2.Life = 20

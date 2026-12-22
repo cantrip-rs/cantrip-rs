@@ -1,0 +1,49 @@
+# Rhonas's Stalwart exerts as it attacks: it gets +1/+1 (a 3/3) and can't be blocked by creatures with power 2 or less. Grizzly Bears
+# (power 2) cannot block it, so the Stalwart deals 3 (20 -> 17). The exert leaves it tapped through Bot1's next untap step.
+
+[Bot1 Deck]
+Forest
+Rhonas's Stalwart
+Forest x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rhonas's Stalwart.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Rhonas's Stalwart > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rhonas's Stalwart.Power = 3
+? Bot1.Battlefield.Rhonas's Stalwart.Toughness = 3
+! Bot2.Block(Grizzly Bears > Rhonas's Stalwart)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Rhonas's Stalwart.Exerted = true
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Rhonas's Stalwart.Tapped = true
