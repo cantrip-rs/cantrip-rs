@@ -1,0 +1,60 @@
+# Wretched Gryff has flying. Emerged on turn 7 (sacrificing Grizzly Bears, four mana), it attacks on turn 9. Bot2's Memnite has no
+# flying or reach, so it cannot block the Gryff: the block is refused, and the Gryff's 3 damage reaches Bot2 (20 to 17).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Island
+Island
+Grizzly Bears
+Wretched Gryff
+Forest
+Island
+Island
+Memnite
+Island x9
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wretched Gryff.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Wretched Gryff > Bot2)
+! Bot2.Block(Memnite > Wretched Gryff)
+[T9 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Wretched Gryff.Damage = 0
+Stack.Count = 0
