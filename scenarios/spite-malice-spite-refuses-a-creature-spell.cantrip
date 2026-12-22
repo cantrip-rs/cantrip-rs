@@ -1,0 +1,41 @@
+# Spite counters only a noncreature spell: Ornithopter on the stack is an artifact creature spell, so Spite is refused and the
+# Ornithopter resolves onto Bot2's battlefield. Bot1 has four Moxen for {3}{U}, so the refusal happens with mana available.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Spite // Malice
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Spite // Malice.Cast(Stack.Ornithopter; Ability: Spite)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard.Count = 0

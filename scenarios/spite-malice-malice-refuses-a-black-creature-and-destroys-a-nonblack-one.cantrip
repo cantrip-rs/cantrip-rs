@@ -1,0 +1,47 @@
+# Malice's target must be a nonblack creature (CR 115.1a): Bot2's black Bog Rats is refused, and Bot1's colorless Ornithopter is a
+# legal target and is destroyed. Bot1 has four Moxen for {3}{B}, so the refusal happens with mana available.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Spite // Malice
+Ornithopter
+Swamp x14
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Spite // Malice.Cast(Bot2.Battlefield.Bog Rats; Ability: Malice)
+Bot1.Hand.Spite // Malice.Cast(Bot1.Battlefield.Ornithopter; Ability: Malice)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Bog Rats.Toughness = 1
