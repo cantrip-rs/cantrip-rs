@@ -1,0 +1,62 @@
+# Reflex Sliver {3}{G}, 2/2: "All Sliver creatures have haste." Bot1 pays {3}{G} with a Forest and three Moxes on turn 1 and
+# attacks with it the turn it enters: haste. Bot2's Plated Sliver enters on turn 2 and attacks at once, given haste by Bot1's
+# Reflex Sliver. Plated's +0/+1 makes Reflex Sliver 2/3 on turn 2. Bot1's Ornithopter is not a Sliver and keeps only flying.
+
+[Bot1 Deck]
+Reflex Sliver
+Ornithopter
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Plated Sliver
+Mox Pearl
+Plains x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reflex Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reflex Sliver.Keywords = Haste
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Reflex Sliver > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plated Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Plated Sliver > Bot1)
+[T2 Bot2.End]
+
+[Expect]
+Turn = 2
+Bot2.Life = 18
+Bot1.Battlefield.Reflex Sliver.Toughness = 3
+Bot2.Battlefield.Plated Sliver.Toughness = 2
+Bot2.Battlefield.Plated Sliver.Tapped = true
+Bot1.Battlefield.Ornithopter.Keywords = Flying
