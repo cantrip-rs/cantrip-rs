@@ -1,0 +1,47 @@
+# Artificial Evolution changes Hivestone's word Sliver to Goblin (CR 612.2): Memnite is a Goblin instead and Goblin King gives
+# it +1/+1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hivestone
+Artificial Evolution
+Memnite
+Goblin King
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Hivestone.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin King.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hivestone; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Goblin)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
+Bot1.Battlefield.Memnite.Power = 2
