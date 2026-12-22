@@ -51,6 +51,8 @@ fn keyword_abilities() -> Vec<(&'static str, &'static str)> {
         (text(earthbend::RETURN), "earthbend"),
         (text(cipher::TRIGGER), "cipher"),
         (text(evoke::GIVEN_SACRIFICE), "evoke"),
+        (text(blitz::DELAYED[0]), "blitz"),
+        (text(blitz::DELAYED[1]), "blitz"),
     ]
 }
 
