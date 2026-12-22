@@ -1,0 +1,27 @@
+# Ticked Off is a sorcery (CR 307.1): with {1}{R} ready and its Memnite attacking, Bot1 is refused the cast in the declare attackers
+# step. The Memnite deals its 1 damage once, Bot2 to 19.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Ticked Off
+Mox Ruby
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ticked Off.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard.Count = 0
