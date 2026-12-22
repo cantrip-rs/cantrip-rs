@@ -1,0 +1,51 @@
+# Ashaya's Enduring Bond with a legendary planeswalker (Wrenn and Six) and no legendary creature: the cast is allowed (CR 205.4e).
+# Goblin Electromancer takes {1} off it, so {R}{G} is spent and X is 2, not the mana value 3 (CR 601.2f-h): the discover passes Alpine
+# Grizzly (mana value 3) and casts Bear Cub (mana value 2).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Wrenn and Six
+Goblin Electromancer
+Ashaya's Enduring Bond
+Island
+Alpine Grizzly
+Bear Cub
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goblin Electromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ashaya's Enduring Bond.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Emerald; Mox Sapphire; Wrenn and Six; Goblin Electromancer; Bear Cub
+Bot1.Graveyard = Ashaya's Enduring Bond
