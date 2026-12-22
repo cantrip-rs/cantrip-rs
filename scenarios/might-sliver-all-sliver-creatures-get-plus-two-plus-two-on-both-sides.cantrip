@@ -1,0 +1,78 @@
+# Might Sliver {4}{G}, 2/2: "All Sliver creatures get +2/+2." Bot1 plays a Forest and pays {4}{G} with it and four Moxes on turn
+# 1; Bot2 does the same on turn 2. Each copy is a Sliver creature under either player's control, so each is +2/+2 from both
+# copies: 2/2 + 4/+4 = 6/6 (CR 613.4c; the two effects add). Bot1's Ornithopter is not a Sliver and stays 0/2.
+
+[Bot1 Deck]
+Might Sliver
+Ornithopter
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Might Sliver
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Might Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Might Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Might Sliver.Power = 6
+Bot1.Battlefield.Might Sliver.Toughness = 6
+Bot2.Battlefield.Might Sliver.Power = 6
+Bot2.Battlefield.Might Sliver.Toughness = 6
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
