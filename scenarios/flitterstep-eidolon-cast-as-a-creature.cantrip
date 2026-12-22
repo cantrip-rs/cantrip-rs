@@ -1,0 +1,38 @@
+# Flitterstep Eidolon cast for its mana cost (CR 702.103a), not bestowed: a 1/1 Spirit creature, not attached to anything. It keeps its
+# printed "This creature can't be blocked." Black Lotus (Blue) adds three blue mana; {1}{U} uses two, so one {U} floats afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Flitterstep Eidolon
+Island
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flitterstep Eidolon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Flitterstep Eidolon.Types = Enchantment; Creature
+Bot1.Battlefield.Flitterstep Eidolon.Power = 1
+Bot1.Battlefield.Flitterstep Eidolon.Toughness = 1
+Bot1.Battlefield.Flitterstep Eidolon.AttachedTo = (absent)
+Bot1.Battlefield.Flitterstep Eidolon.Keywords = CantBeBlocked
