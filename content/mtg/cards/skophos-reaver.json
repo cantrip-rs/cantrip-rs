@@ -1,0 +1,8 @@
+{
+  "name": "Skophos Reaver",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "During your turn, this creature gets +2/+0.\nMadness {1}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+}
