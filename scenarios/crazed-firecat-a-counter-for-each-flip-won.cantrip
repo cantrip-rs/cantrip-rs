@@ -1,0 +1,50 @@
+# Crazed Firecat, a 4/4: two flips are won before one is lost, for two +1/+1 counters. The second Firecat loses its first flip and has none.
+
+[Bot1 Deck]
+Crazed Firecat
+Crazed Firecat
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 1; 2; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crazed Firecat#1.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crazed Firecat.Power = 6
+? Bot1.Battlefield.Crazed Firecat.Toughness = 6
+? Bot1.Battlefield.Crazed Firecat.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crazed Firecat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crazed Firecat#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Crazed Firecat#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Crazed Firecat#2.Power = 4
