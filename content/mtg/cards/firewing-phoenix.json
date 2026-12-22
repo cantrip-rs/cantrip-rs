@@ -1,0 +1,11 @@
+{
+  "name": "Firewing Phoenix",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Phoenix",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Flying\n{1}{R}{R}{R}: Return this card from your graveyard to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
