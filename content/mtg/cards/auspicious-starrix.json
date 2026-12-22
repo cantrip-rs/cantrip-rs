@@ -1,0 +1,8 @@
+{
+  "name": "Auspicious Starrix",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elk Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Mutate {5}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nWhenever this creature mutates, exile cards from the top of your library until you exile X permanent cards, where X is the number of times this creature has mutated. Put those permanent cards onto the battlefield."
+}
