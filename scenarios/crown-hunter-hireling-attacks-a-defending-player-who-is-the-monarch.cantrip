@@ -1,0 +1,61 @@
+# Bot1 casts Crown-Hunter Hireling on turn 1 and becomes the monarch. On turn 2 Bot2 casts Court of Grace and becomes the monarch,
+# so on turn 3 the Hireling may attack Bot2, the defending player who is the monarch (CR 508.1c). Bot2 has no blockers: 4 damage, and
+# combat damage dealt to the monarch makes the Hireling's controller, Bot1, the monarch again.
+[Bot1 Deck]
+Crown-Hunter Hireling
+Mountain
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Court of Grace
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crown-Hunter Hireling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Court of Grace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Crown-Hunter Hireling > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Monarch = Bot1
+Bot2.Life = 16
+Bot1.Battlefield.Crown-Hunter Hireling.Tapped = true
