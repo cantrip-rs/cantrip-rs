@@ -1,0 +1,40 @@
+# "Creatures without flying have reach": Bot2's Savannah Lions blocks Bot1's Suntail Hawk (CR 702.17b).
+
+[Bot1 Deck]
+Black Lotus
+Chaosphere
+Plains
+Suntail Hawk
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaosphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Suntail Hawk > Bot2)
+Bot2.Block(Savannah Lions > Suntail Hawk)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Suntail Hawk = (absent)
+Bot2.Battlefield.Savannah Lions = (absent)

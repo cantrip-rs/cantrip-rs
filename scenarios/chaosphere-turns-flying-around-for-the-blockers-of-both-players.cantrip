@@ -1,0 +1,64 @@
+# Chaosphere: "Creatures with flying can block only creatures with flying. Creatures without flying have reach." On turn 3 Bot2's Suntail
+# Hawk cannot block Bot1's Savannah Lions, but its Memnite, with reach, blocks the flying Suntail Hawk. On turn 4 Bot1's own flying
+# Wind Drake cannot block Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Chaosphere
+Plains
+Suntail Hawk
+Mox Pearl
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Suntail Hawk
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chaosphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Reach
+? Bot1.Battlefield.Suntail Hawk.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = Reach
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+! Bot2.Block(Suntail Hawk > Savannah Lions)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Suntail Hawk > Bot1; Memnite > Bot1)
+! Bot1.Block(Suntail Hawk > Memnite)
+Bot1.Block(Suntail Hawk > Suntail Hawk)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Battlefield.Suntail Hawk = (absent)
+
+[Expect]
+Bot1.Battlefield.Suntail Hawk = (absent)
+Bot1.Battlefield.Savannah Lions.Keywords = Reach
