@@ -1,0 +1,11 @@
+{
+  "name": "Signpost Scarecrow",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Vigilance\n{2}: Add one mana of any color.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
