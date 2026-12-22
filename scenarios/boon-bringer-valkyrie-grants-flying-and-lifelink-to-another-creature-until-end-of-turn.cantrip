@@ -1,0 +1,57 @@
+# Backup 1 (CR 702.165a) on another creature: Boon-Bringer Valkyrie puts its counter on Mother of Runes (2/2), which gains flying,
+# first strike and lifelink until end of turn (CR 702.9a, 702.7a, 702.15a). On turn three Wall of Wood (no flying, no reach) may not
+# block Mother, so Mother hits for two: Bot2 at 18, and Bot1 gains two from lifelink (22). On turn five the abilities are gone and
+# the counter stays: Wall of Wood may block Mother and no damage gets through.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Boon-Bringer Valkyrie
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Boon-Bringer Valkyrie.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+! Bot2.Block(Wall of Wood > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 22
+? Bot1.Battlefield.Mother of Runes.Keywords = FirstStrike; Flying; Lifelink
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Wall of Wood > Mother of Runes)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mother of Runes.Power = 2
+Bot1.Battlefield.Mother of Runes.Toughness = 2
+Bot1.Battlefield.Boon-Bringer Valkyrie.Keywords = FirstStrike; Flying; Lifelink

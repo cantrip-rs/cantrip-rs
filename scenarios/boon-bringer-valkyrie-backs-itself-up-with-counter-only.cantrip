@@ -1,0 +1,49 @@
+# Backup 1 (CR 702.165a) targeting itself: Boon-Bringer Valkyrie gets the counter (4/4 -> 5/5) and nothing is granted. Mother of Runes
+# gets no counter and no flying: the ground Wall of Wood blocks it, so Bot2 stays at 20 and Bot1 gains nothing from lifelink.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Boon-Bringer Valkyrie
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Boon-Bringer Valkyrie.Cast
+Bot1.Target(Boon-Bringer Valkyrie)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Wall of Wood > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Life = 20
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Boon-Bringer Valkyrie.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Boon-Bringer Valkyrie.Power = 5
+Bot1.Battlefield.Boon-Bringer Valkyrie.Toughness = 5
+Bot1.Battlefield.Boon-Bringer Valkyrie.Keywords = FirstStrike; Flying; Lifelink
