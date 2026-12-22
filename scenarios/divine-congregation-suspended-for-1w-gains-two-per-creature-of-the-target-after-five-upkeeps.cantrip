@@ -1,0 +1,64 @@
+# Divine Congregation's Suspend 5 (CR 702.62a): Bot1 pays {1}{W} on turn three; the counters come off at turns five through
+# thirteen and the last casts it for free, targeting Bot2. Bot2 controls two Memnites, so Bot1 gains 4 (20 to 24): the count is
+# of creatures Bot2 controls (CR 119.3), not Bot1's own, and Bot1 has none.
+
+[Bot1 Deck]
+Divine Congregation
+Plains x19
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Divine Congregation.Suspend
+? Bot1.Exile.Divine Congregation.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T13 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 24
+Bot1.Graveyard = Divine Congregation
