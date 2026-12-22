@@ -1,0 +1,102 @@
+# Hallowed Haunting (CR 603.2, 111.2, 613.4a): each enchantment spell Bot1 casts after it enters makes a white Spirit Cleric token.
+# Each token's power and toughness equal the Spirits Bot1 controls, the other tokens included, so every token grows with each new one.
+# Circles cast before Hallowed Haunting enters make none, and an enchantment Bot2 casts makes none for Bot1 ("you cast").
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Circle of Protection: White
+Circle of Protection: White
+Circle of Protection: White
+Hallowed Haunting
+Circle of Protection: White
+Circle of Protection: White
+Circle of Protection: White
+Plains x20
+
+[Bot2 Deck]
+Plains
+Plains
+Memnite
+Circle of Protection: White
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Hallowed Haunting.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hallowed Haunting.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Circle of Protection: White.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Spirit Cleric Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token.Colors = White
+? Bot1.Battlefield.Spirit Cleric Token.Power = 1
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token#1.Power = 2
+? Bot1.Battlefield.Spirit Cleric Token#2.Power = 2
+? Bot1.Battlefield.Spirit Cleric Token#1.Toughness = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token#1.Power = 3
+? Bot1.Battlefield.Spirit Cleric Token#3.Power = 3
+
+[Expect]
+Bot1.Battlefield.Spirit Cleric Token#1.Power = 3
+Bot1.Battlefield.Spirit Cleric Token#3.Toughness = 3
+Bot1.Battlefield.Spirit Cleric Token#4 = (absent)
+Bot2.Battlefield.Spirit Cleric Token = (absent)
+Bot1.Life = 20

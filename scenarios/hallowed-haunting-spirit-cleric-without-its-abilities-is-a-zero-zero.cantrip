@@ -1,0 +1,72 @@
+# The token's power and toughness are an ability of the token (CR 604.3), and it prints none in their place. Casting the Mox makes no token: it is
+# no enchantment spell. Glorious Anthem's cast makes one, a 2/2 under the Anthem. Bot2's Dress Down takes all abilities of creatures (CR 613.1f), so
+# the Spirit Cleric is 0/0 (CR 208.2) and a 1/1 under the Anthem; when Disenchant destroys the Anthem, it dies (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Hallowed Haunting
+Mox Pearl
+Glorious Anthem
+Plains
+Island x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Dress Down
+Disenchant
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hallowed Haunting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glorious Anthem.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token.Power = 1
+? Bot1.Battlefield.Spirit Cleric Token.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Cleric Token.Power = 2
+? Bot1.Battlefield.Spirit Cleric Token.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dress Down.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Spirit Cleric Token.Power = 1
+? Bot1.Battlefield.Spirit Cleric Token.Toughness = 1
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Glorious Anthem)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Cleric Token = (absent)
+Bot1.Battlefield.Glorious Anthem = (absent)
+Bot1.Battlefield.Hallowed Haunting.Types = Enchantment
