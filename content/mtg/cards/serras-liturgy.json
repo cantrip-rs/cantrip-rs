@@ -1,0 +1,6 @@
+{
+  "name": "Serra's Liturgy",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{W}, Sacrifice this enchantment: Destroy up to X target artifacts and/or enchantments, where X is the number of verse counters on this enchantment."
+}
