@@ -1,0 +1,47 @@
+# Nylea's Colossus: "double target creature's power and toughness until end of turn." Turn 3: it targets Bot2's Savannah Lions,
+# 2/1, which become 4/2 (CR 701.10b). Exploration entering triggers it again and the same Lions become 8/4. The Colossus stays
+# 6/6.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Nylea's Colossus
+Exploration
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nylea's Colossus.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 4
+? Bot2.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 8
+Bot2.Battlefield.Savannah Lions.Toughness = 4
+Bot1.Battlefield.Nylea's Colossus.Power = 6
+Bot1.Battlefield.Nylea's Colossus.Toughness = 6
