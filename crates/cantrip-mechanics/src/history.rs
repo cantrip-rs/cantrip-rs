@@ -353,6 +353,17 @@ pub fn disappear(q: &dyn Query, asker: &Asker) -> bool {
     permanent_left_battlefield_this_turn(q, asker.controller)
 }
 
+/// "This creature enters with `N` +1/+1 counters on it if a permanent left the battlefield under your control this turn" (CR 614.1c,
+/// 122.6, 207.2c): revolt as an enters replacement, judged as it enters for the player it enters under, from the history. The counters
+/// are on it as it enters, not put on it afterwards. Putrid Pals (two), Lifecraft Cavalry and Greenwheel Liberator (two), Night Market
+/// Aeronaut and Narnam Renegade (one) print it.
+pub fn enters_with_plus_one_counters_if_a_permanent_left<const N: i32>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    if permanent_left_battlefield_this_turn(g, entering.controller) {
+        entering.counters[CounterKind::PlusOne as usize] += N;
+    }
+    Ok(())
+}
+
 /// "Another creature entered the battlefield under your control this turn" (CR 603.6a): a creature other than `except` entered
 /// under `player`'s control this turn, judged as it entered (the controller and card types `Event::Entered` holds), so one that has
 /// since died, been stolen or stopped being a creature still counts and one that entered under an opponent's control and was
@@ -630,14 +641,21 @@ pub fn n_or_more_creatures_died_this_turn<const N: usize>(q: &dyn Query, _: &Ask
     creatures_died_this_turn(q, None) >= N
 }
 
-/// "This creature enters with a +1/+1 counter on it if a creature died this turn" (CR 614.1c, 700.4): judged as it enters, from the
-/// event history; any creature's death this turn counts, the opponents' and tokens' too, and the entering permanent is not yet on the
-/// battlefield, so it is not one of them. Cackling Slasher and Blacksnag Buzzard print it.
-pub fn enters_with_a_plus_one_counter_if_a_creature_died(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+/// "This creature enters with `N` +1/+1 counters on it if a creature died this turn" (CR 614.1c, 700.4): the morbid form of
+/// `enters_with_plus_one_counters_if_a_permanent_left`, judged as it enters from the event history, any creature's death this turn
+/// counting (an opponent's, a token's). The entering permanent is not yet on the battlefield, so it is not one of them. Festerhide
+/// Boar and Somberwald Spider (two) and Gravetiller Wurm (four) print it.
+pub fn enters_with_plus_one_counters_if_a_creature_died<const N: i32>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     if creatures_died_this_turn(g, None) > 0 {
-        entering.counters[CounterKind::PlusOne as usize] += 1;
+        entering.counters[CounterKind::PlusOne as usize] += N;
     }
     Ok(())
+}
+
+/// "This creature enters with a +1/+1 counter on it if a creature died this turn" (CR 614.1c, 700.4):
+/// `enters_with_plus_one_counters_if_a_creature_died` with one counter. Cackling Slasher and Blacksnag Buzzard print it.
+pub fn enters_with_a_plus_one_counter_if_a_creature_died(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    enters_with_plus_one_counters_if_a_creature_died::<1>(g, entering)
 }
 
 /// "If you gained life this turn" (CR 603.4, 119.3): whether `player` has gained any life this turn. Ocelot Pride's and
