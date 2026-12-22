@@ -1,0 +1,11 @@
+{
+  "name": "Root Sliver",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This spell can't be countered.\nSliver spells can't be countered.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
