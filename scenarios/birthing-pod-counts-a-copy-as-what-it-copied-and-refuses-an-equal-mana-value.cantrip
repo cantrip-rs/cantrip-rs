@@ -1,0 +1,70 @@
+# Birthing Pod: the sacrificed creature's mana value is that of the creature as it last was on the battlefield (CR 608.2h). Clone (mana
+# value 4) has copied Grizzly Bears, so it counts as 2 (CR 707.2): Watchwolf (2, the same) and Serra Angel (5, one more than Clone's
+# own) are refused, and Vampire Nighthawk (3) is found.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Birthing Pod
+Grizzly Bears
+Clone
+Island
+Island
+Watchwolf
+Serra Angel
+Vampire Nighthawk
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birthing Pod.Cast
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Birthing Pod.Activate
+Bot1.Modes()
+Bot1.Choose(Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Watchwolf)
+! Bot1.Search(Serra Angel)
+Bot1.Search(Vampire Nighthawk)
+
+[Expect]
+Bot1.Graveyard = Clone; Black Lotus; Black Lotus
+Bot1.Battlefield.Vampire Nighthawk.Tapped = false
+Bot1.Shuffles = 1
