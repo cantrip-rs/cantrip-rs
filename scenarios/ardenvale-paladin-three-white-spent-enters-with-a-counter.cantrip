@@ -1,0 +1,27 @@
+# Ardenvale Paladin, adamant: three white mana (Black Lotus's, and a Mox Ruby for the generic) gives a +1/+1 counter: a 3/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Ardenvale Paladin
+Plains x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ardenvale Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ardenvale Paladin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ardenvale Paladin.Power = 3
+Bot1.Battlefield.Ardenvale Paladin.Toughness = 6
+Bot1.Mana =
