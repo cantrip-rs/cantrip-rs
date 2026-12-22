@@ -1,0 +1,76 @@
+# Poultice Sliver: "All Slivers have "{2}, {T}: Regenerate target Sliver."" (CR 613.1f). Bot1's Poultice is cast with Black Lotus (WWW).
+# Lancer Sliver ({2}{W}, 2/2, no regeneration of its own) is a Sliver other than the source. Bot2's Shock on turn 4 is answered by
+# Poultice's own {2}, {T} ability (CR 701.19a: the shield replaces destruction, which lethal damage causes): Lancer survives, tapped, with
+# its damage removed. Poultice (not sick: on the battlefield since turn 1) pays the {T}; Plains and the Moxes pay {2} from turn 3's untap.
+# Before that, Bot1 tries to regenerate Memnite (not a Sliver): refused, since "target Sliver" is a filter word (CR 115.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Black Lotus
+Poultice Sliver
+Lancer Sliver
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Poultice Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lancer Sliver.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Lancer Sliver)
+Bot2.Pass
+! Bot1.Battlefield.Poultice Sliver.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Poultice Sliver.Activate(Bot1.Battlefield.Lancer Sliver)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Bot1.Battlefield.Lancer Sliver.Tapped = true
+? Bot1.Battlefield.Poultice Sliver.Tapped = true
+? Bot1.Graveyard.Count = 1
+? Bot2.Graveyard.Count = 1
+
+[Expect]
+Bot1.Battlefield.Lancer Sliver.Tapped = true
+Bot1.Battlefield.Poultice Sliver.Tapped = true
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 1
