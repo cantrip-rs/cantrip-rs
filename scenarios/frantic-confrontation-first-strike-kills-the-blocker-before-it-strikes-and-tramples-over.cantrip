@@ -1,0 +1,50 @@
+# Frantic Confrontation, {X}{R} instant (CR 107.3a, 702.7b, 702.19b): Bot1's Grizzly Bears attacks, Bot2's Llanowar Elves (1/1) blocks.
+# After blocks X = 1 makes the Bears a 3/2 with first strike and trample. In the first-strike damage step the Bears assign 1 to the
+# Elves (lethal damage) and 2 to Bot2 (trample), so the Elves die before dealing their regular damage: the Bears take no damage and
+# stay on the battlefield, and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Frantic Confrontation
+Mountain x12
+Forest x9
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Llanowar Elves > Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frantic Confrontation.Cast(Bot1.Battlefield.Grizzly Bears; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Frantic Confrontation
