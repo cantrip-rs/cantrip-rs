@@ -1,0 +1,50 @@
+# Declining Champion of Rhonas's exert on turn 9 leaves Grizzly Bears in hand: the Champion deals 3 (20 -> 17), and on the same turn
+# Bot1 casts the Bears from hand for {1}{G}, which it could not do if the Bears had been put onto the battlefield.
+
+[Bot1 Deck]
+Forest
+Champion of Rhonas
+Grizzly Bears
+Forest x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Champion of Rhonas.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Attack(Champion of Rhonas > Bot2)
+Bot1.Decline
+[T9 Bot1.Main2]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Exertions.Count = 0
+
+[Expect]
+Turn = 9
+Bot2.Life = 17

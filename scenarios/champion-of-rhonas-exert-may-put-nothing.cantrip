@@ -1,0 +1,37 @@
+# Champion of Rhonas is exerted, but Bot1 declines the "you may": Grizzly Bears stays in the hand, and nothing enters. The exert still holds, so the Champion is
+# tapped on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Champion of Rhonas
+Grizzly Bears
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Champion of Rhonas.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Champion of Rhonas > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Battlefield = Sol Ring; Champion of Rhonas
+? Bot1.Hand = Grizzly Bears; Forest; Forest; Forest; Forest
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Champion of Rhonas.Tapped = true
+Bot2.Life = 17

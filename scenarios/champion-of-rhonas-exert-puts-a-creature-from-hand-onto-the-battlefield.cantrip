@@ -1,0 +1,50 @@
+# Champion of Rhonas exerts as it attacks on turn 9, and Bot1 accepts the "may": Grizzly Bears comes from Bot1's hand onto the battlefield
+# as a 2/2. The Champion deals 3 (20 -> 17) and is exerted.
+
+[Bot1 Deck]
+Forest
+Champion of Rhonas
+Grizzly Bears
+Forest x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Champion of Rhonas.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Attack(Champion of Rhonas > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Exertions.Count = 1
+[T9 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Turn = 9
+Bot2.Life = 17
