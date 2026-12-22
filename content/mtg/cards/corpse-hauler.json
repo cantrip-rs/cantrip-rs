@@ -1,0 +1,8 @@
+{
+  "name": "Corpse Hauler",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}{B}, Sacrifice this creature: Return target creature card from your graveyard to your hand."
+}
