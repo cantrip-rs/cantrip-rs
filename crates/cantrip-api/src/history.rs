@@ -173,6 +173,12 @@ impl DamageDealt {
             None => c,
         }
     }
+
+    /// Whether the source was a commander as it dealt the damage (CR 903.3), whoever owns it: the designations its last-known
+    /// row keeps, as `History::commander_combat_damage` reads them.
+    pub fn by_commander(&self, q: &dyn crate::Query) -> bool {
+        q.state().last_known.get(self.known as usize).is_some_and(|row| row.commander_ids.iter().any(|&id| id != ObjectId::NONE))
+    }
 }
 
 /// What made an event happen.
