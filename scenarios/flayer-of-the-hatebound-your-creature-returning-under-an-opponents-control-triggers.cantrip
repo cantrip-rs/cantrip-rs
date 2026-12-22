@@ -1,0 +1,52 @@
+# Flayer of the Hatebound asks whose graveyard the creature came from, not who controls it (the ruling of 2011-01-22): Bot2 Reanimates
+# Bot1's Memnite, it enters under Bot2's control from Bot1's graveyard, and the Flayer's trigger has it deal its 1 power to Bot2.
+[Bot1 Deck]
+Flayer of the Hatebound
+Black Lotus
+Black Lotus
+Memnite
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Reanimate
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flayer of the Hatebound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Reanimate.Cast(Bot1.Graveyard.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Life = 20
+Bot2.Life = 19
