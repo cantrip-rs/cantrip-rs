@@ -1,0 +1,66 @@
+# Change of Heart costs {W}; buyback costs {3}, so the kicked cast needs four mana: Mox Pearl (W), Mox Jet, Mox Sapphire and Mox Ruby.
+# "Target creature can't attack this turn." Bot2's Savannah Lions, cast on turn 2, is the target during Bot2's turn 4 main phase, so
+# it cannot attack that turn while Bot2's Ornithopter still can (CR 508.1c). A non-creature (Mox Jet, Bot2's Plains) and a player
+# are refused. On turn 6 the Lions may attack again (the restriction was this turn only, CR 611.2a); the scenario ends at that declaration,
+# before damage, so Bot1 is still at 20. The buyback cost is paid, so the card returns to Bot1's hand as it resolves (CR 702.27a).
+
+[Bot1 Deck]
+Change of Heart
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Change of Heart.Cast(Bot1.Battlefield.Mox Jet; Kicked: 1)
+! Bot1.Hand.Change of Heart.Cast(Bot2; Kicked: 1)
+! Bot1.Hand.Change of Heart.Cast(Bot2.Battlefield.Plains; Kicked: 1)
+Bot1.Hand.Change of Heart.Cast(Bot2.Battlefield.Savannah Lions; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+
+[Expect]
+Bot1.Hand = Change of Heart; Plains; Plains; Plains
+Bot1.Graveyard.Count = 0
+Bot1.Life = 20
