@@ -1,0 +1,41 @@
+# {S}{S} needs two snow mana: with two Forests and Mox Emerald pooled (three mana, G included), Icehide Troll's activation is refused,
+# so it stays 2/3, untapped and without indestructible (CR 107.4h). No snow source is in the deck.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Icehide Troll
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Icehide Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Icehide Troll.Activate(Cost: short)
+? Bot1.Battlefield.Icehide Troll.Power = 2
+? Bot1.Battlefield.Icehide Troll.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Icehide Troll.Power = 2
+Bot1.Battlefield.Icehide Troll.Toughness = 3
+Bot1.Battlefield.Icehide Troll.Tapped = false
