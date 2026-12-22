@@ -192,21 +192,28 @@ pub(crate) fn activation_permitted(cx: &Cx, id: ObjectId, player: PlayerId, abil
 
 /// The activated abilities `player` may begin to activate now (CR 602.2), whatever they cost.
 pub(crate) fn activated_options(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
-    // A card in exile has no activated ability of its own that functions there (CR 113.6b): only one an effect gave it, and
-    // said it functions there (Q, Stacking the Deck's). Taken from the effects that grant abilities, so a game where none
-    // grants one pays nothing for the exile.
-    let mut granted_in_exile: Vec<ObjectId> = Vec::new();
+    // A card in exile whose text says one of its own activated abilities functions there (CR 113.6b: Greater Gargadon's
+    // "activate only if this card is suspended"), or one an effect gave such an ability (Q, Stacking the Deck's). The first
+    // is known from the card alone and the second is taken from the effects that grant abilities, so any other card in exile
+    // costs one test.
+    let mut in_exile: Vec<ObjectId> = cx
+        .s()
+        .zone(Zone::exile(player))
+        .iter()
+        .copied()
+        .filter(|&id| cx.cards().texts(cx.s(), cx.s().obj(id)).any(|c| cx.cards().exile_activated[c.0 as usize]))
+        .collect();
     for e in &cx.s().effects {
-        if !matches!(e.kind, EffectKind::AddAbility(_)) || granted_in_exile.contains(&e.affected) {
+        if !matches!(e.kind, EffectKind::AddAbility(_)) || in_exile.contains(&e.affected) {
             continue;
         }
         let obj = cx.s().obj(e.affected);
         if obj.controller == player && obj.zone.is(ZoneKind::Exile) {
-            granted_in_exile.push(e.affected);
+            in_exile.push(e.affected);
         }
     }
     // Abilities of permanents, then abilities that function from the hand (cycling) and the graveyard (unearth), then the
-    // exile zone's granted ones, then those of the cards the player owns in the shared command zone (commander ninjutsu,
+    // exile zone's, then those of the cards the player owns in the shared command zone (commander ninjutsu,
     // CR 702.49d): an object there has no controller, so its owner activates (CR 602.2). A game with an empty command zone
     // walks nothing more.
     let given = layers::acquisition_possible(cx.cards(), cx.s());
@@ -218,7 +225,7 @@ pub(crate) fn activated_options(cx: &Cx, player: PlayerId, options: &mut Vec<Act
         .filter(|&id| activation_source(cx, id, player, given))
         .chain(cx.s().zone(Zone::hand(player)).iter().copied())
         .chain(cx.s().zone(Zone::graveyard(player)).iter().copied())
-        .chain(granted_in_exile)
+        .chain(in_exile)
         .chain(cx.s().zone(Zone::COMMAND).iter().copied().filter(|&id| cx.s().obj(id).owner == player))
         .collect();
     let forbidders = static_rules::activation_forbidders(cx);
