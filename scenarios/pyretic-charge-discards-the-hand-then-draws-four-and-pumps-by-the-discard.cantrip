@@ -1,0 +1,37 @@
+# Pyretic Charge {4}{R}: "Discard your hand, then draw four cards. For each card discarded this way, creatures you control get +1/+0 until
+# end of turn." Island and Mountain are in hand when it resolves, so two are discarded, four Swamps/Plains/Forests are drawn, and
+# Ornithopter (0/2) gets +2/+0 until end of turn: 2/2. Mox Ruby, Mox Jet and Black Lotus (Red) pay {4}{R}.
+
+[Bot1 Deck]
+Pyretic Charge
+Black Lotus
+Mox Ruby
+Mox Jet
+Ornithopter
+Island
+Mountain
+Swamp
+Plains
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyretic Charge.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Forest; Plains; Swamp; Swamp
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Ornithopter.Power = 2

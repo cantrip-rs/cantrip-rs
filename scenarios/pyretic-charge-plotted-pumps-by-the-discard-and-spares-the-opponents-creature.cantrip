@@ -1,0 +1,43 @@
+# Pyretic Charge is plotted on turn 1 (Plot {3}{R}, paid by Mox Ruby and Black Lotus (Red)). On turn 3 it is cast from exile without
+# paying its mana cost. Four cards are in hand (Island, Mountain, Plains and the turn-3 draw, Swamp), all discarded, so Bot1's Ornithopter
+# gets +4/+0 until end of turn: 4/2. Bot2's Ornithopter, cast on turn 2, is not a creature Bot1 controls, so it stays 0/2.
+# Four Forests are drawn.
+
+[Bot1 Deck]
+Pyretic Charge
+Black Lotus
+Mox Ruby
+Ornithopter
+Island
+Mountain
+Plains
+Swamp
+Forest
+Forest
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyretic Charge.Activate(Ability: Plot)
+[Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Exile.Pyretic Charge.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Forest; Forest; Forest; Forest
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 6
