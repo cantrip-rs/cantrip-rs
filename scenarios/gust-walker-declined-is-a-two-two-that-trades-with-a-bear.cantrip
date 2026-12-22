@@ -1,0 +1,46 @@
+# Declining Gust Walker's exert leaves it a 2/2 with no flying, so Grizzly Bears can block it: both die and Bot2 stays on 20.
+# Had Gust Walker been exerted it would have flown past the Bears (see gust-walker-exert-flies-past-a-ground-blocker).
+
+[Bot1 Deck]
+Plains
+Gust Walker
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gust Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Gust Walker > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Gust Walker.Exerted = (absent)
+? Bot1.Battlefield.Gust Walker.Power = 2
+? Bot1.Battlefield.Gust Walker.Keywords = (absent)
+Bot2.Block(Grizzly Bears > Gust Walker)
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot1.Graveyard = Gust Walker
+Bot2.Graveyard = Grizzly Bears

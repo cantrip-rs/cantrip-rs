@@ -1,0 +1,58 @@
+# Gust Walker exerts as it attacks: it gets +1/+1 and flying until end of turn, so Bot2's Grizzly Bears cannot block it and it
+# deals 3 (20 -> 17). The exert is paid by the choice alone, and the exerted Walker stays tapped through Bot1's next untap step.
+# On turn 7 the +1/+1 and flying are gone (2/2, no keywords). On turn 9 it untaps.
+
+[Bot1 Deck]
+Plains
+Gust Walker
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gust Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Gust Walker.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Gust Walker > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Gust Walker.Exerted = true
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gust Walker.Power = 3
+? Bot1.Battlefield.Gust Walker.Toughness = 3
+? Bot1.Battlefield.Gust Walker.Keywords = Flying
+! Bot2.Block(Grizzly Bears > Gust Walker)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Gust Walker.Tapped = true
+? Bot1.Battlefield.Gust Walker.Exerted = (absent)
+? Bot1.Battlefield.Gust Walker.Power = 2
+? Bot1.Battlefield.Gust Walker.Keywords = (absent)
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot2.Life = 17
+Bot1.Battlefield.Gust Walker.Tapped = false
