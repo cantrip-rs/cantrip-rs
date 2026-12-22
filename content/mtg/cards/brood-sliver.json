@@ -1,0 +1,8 @@
+{
+  "name": "Brood Sliver",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a Sliver deals combat damage to a player, its controller may create a 1/1 colorless Sliver creature token."
+}
