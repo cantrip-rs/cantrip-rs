@@ -1,0 +1,43 @@
+# Night Market Aeronaut: Bot1 sacrifices its Black Lotus on turn 1 and casts the Aeronaut on turn 3, paying with four Moxen. The
+# Lotus left on an earlier turn, so the Aeronaut enters as a plain 2/2 (CR 207.2c: "this turn").
+
+[Bot1 Deck]
+Black Lotus
+Night Market Aeronaut
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Night Market Aeronaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Night Market Aeronaut.Power = 2
+? Bot1.Battlefield.Night Market Aeronaut.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Night Market Aeronaut.Counters.PlusOnePlusOne = (absent)
