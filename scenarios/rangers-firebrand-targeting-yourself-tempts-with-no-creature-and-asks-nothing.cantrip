@@ -1,0 +1,29 @@
+# Ranger's Firebrand, Bot1 controls no creature: 2 damage to Bot1 itself (Life 18), then the Ring tempts Bot1 with no creature to
+# choose. The Ring emblem is still made and the temptation counts (CR 701.54c-d), and nothing is asked: the spell ends with the
+# stack empty and no choice pending.
+
+[Bot1 Deck]
+Mountain
+Ranger's Firebrand
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ranger's Firebrand.Cast(Bot1)
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+? Bot1.RingTempted = 1
+? Bot1.Emblems = The Ring
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring

@@ -1,0 +1,44 @@
+# Two Ranger's Firebrands in one turn, each 2 damage to Bot2 (20 to 16), and each tempts Bot1. Memnite is already the Ring-bearer
+# after the first, yet the second temptation asks for a creature again (CR 701.54a: choose one even if it is already the
+# Ring-bearer): no choice is refused, Memnite is chosen both times, and RingTempted reads 2.
+
+[Bot1 Deck]
+Mox Ruby
+Ranger's Firebrand
+Ranger's Firebrand
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ranger's Firebrand.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ranger's Firebrand.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot2.Life = 16
+? Bot1.RingTempted = 2
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.RingTempted = 2
+Bot1.Battlefield.Memnite.RingBearer = true

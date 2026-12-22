@@ -1,0 +1,39 @@
+# Ranger's Firebrand aimed at Bot1's own Memnite ("any target" includes a creature): 2 damage kills the 0/1, then the Ring
+# tempts Bot1 - the second sentence comes after the first (CR 608.2c) - and Bot1 controls no creature, so nothing is asked
+# and the temptation still counts with the emblem made (CR 701.54c-d). Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Ranger's Firebrand
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ranger's Firebrand.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack = Ranger's Firebrand
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Life = 20
+? Bot1.RingTempted = 1
+? Bot1.Emblems = The Ring
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Memnite = (absent)
