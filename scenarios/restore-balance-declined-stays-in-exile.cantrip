@@ -1,0 +1,33 @@
+# Restore Balance (Suspend 6-{W}): declined at its last time counter on turn 15's upkeep, so it stays in exile, is not cast, and
+# no lands, creatures, or hand cards are sacrificed or discarded.
+
+[Bot1 Deck]
+Plains
+Restore Balance
+Plains
+Plains
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Restore Balance.Suspend
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Upkeep]
+Bot1.Decline
+
+
+? Exile.Count = 1
+? Bot1.Battlefield = Plains; Plains
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 2
