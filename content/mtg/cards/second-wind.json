@@ -1,0 +1,6 @@
+{
+  "name": "Second Wind",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\n{T}: Tap enchanted creature.\n{T}: Untap enchanted creature."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Fiery Finish",
+  "manaCost": "{4}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Fiery Finish deals 7 damage to target creature."
+}

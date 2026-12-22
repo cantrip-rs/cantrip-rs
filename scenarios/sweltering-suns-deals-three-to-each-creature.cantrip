@@ -1,0 +1,54 @@
+# Sweltering Suns ({1}{R}{R} sorcery: 3 damage to each creature). Bot1 has Grizzly Bears (cast with Black Lotus on turn 1), and Bot2 has
+# its own Grizzly Bears (cast with its Black Lotus on turn 2). On turn 5 Bot1 casts a second Black Lotus, activates it for three red
+# mana, and casts Suns: both Bears die (2 toughness) and no player is damaged.
+# Graveyards: Bot1 has two Black Lotus, Grizzly Bears and Suns; Bot2 has Black Lotus and Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Sweltering Suns
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Sweltering Suns.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 2
+Bot1.Life = 20
+Bot2.Life = 20

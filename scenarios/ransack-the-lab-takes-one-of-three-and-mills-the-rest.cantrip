@@ -1,0 +1,37 @@
+# Ransack the Lab ({1}{B}): paid with Mox Jet (black) and Mox Ruby, leaving the pool empty. It looks at the top three cards
+# (Memnite, Ornithopter, Darksteel Myr); Bot1 takes the Ornithopter and the other two go to the graveyard. Taking two is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Ransack the Lab
+Island
+Island
+Island
+Island
+Memnite
+Ornithopter
+Darksteel Myr
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ransack the Lab.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Ornithopter; Memnite | Darksteel Myr)
+! Bot1.Arrange(Shuffle)
+Bot1.Arrange(Ornithopter | Memnite; Darksteel Myr)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Ornithopter
+Bot1.Graveyard = Ransack the Lab; Darksteel Myr; Memnite
+Bot1.Library.Count = 10

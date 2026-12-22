@@ -1,0 +1,6 @@
+{
+  "name": "Desperate Charge",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Creatures you control get +2/+0 until end of turn."
+}

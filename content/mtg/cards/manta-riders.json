@@ -1,0 +1,8 @@
+{
+  "name": "Manta Riders",
+  "manaCost": "{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}: This creature gains flying until end of turn."
+}

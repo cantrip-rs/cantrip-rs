@@ -1,0 +1,6 @@
+{
+  "name": "Chant of the Skifsang",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets -13/-0."
+}

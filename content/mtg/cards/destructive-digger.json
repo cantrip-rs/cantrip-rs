@@ -1,0 +1,8 @@
+{
+  "name": "Destructive Digger",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{3}, {T}, Sacrifice an artifact or land: Draw a card."
+}

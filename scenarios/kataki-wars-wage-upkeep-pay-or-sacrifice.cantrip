@@ -1,0 +1,44 @@
+# Each artifact gets its controller's upkeep trigger (CR 603.2, 701.21a). Bot1 pays {1} with Ancient Tomb to keep its Memnite on turn 3.
+# Bot2 has no mana on turn 4, so it cannot pay for its own Memnite or Ornithopter and both are sacrificed.
+[Bot1 Deck]
+Black Lotus
+Kataki, War's Wage
+Memnite
+Ancient Tomb
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kataki, War's Wage.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Upkeep]
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Memnite; Ornithopter
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Memnite; Ornithopter

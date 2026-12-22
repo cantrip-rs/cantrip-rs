@@ -1,0 +1,27 @@
+# Knight of the Skyward Eye ({1}{W}): refused without white mana. Enough mana is on the battlefield for the whole cost (2 mana), but one of the white pips is covered by blue mana instead, so the cast is refused (CR 601.2f, 107.4); a white source is cast next and the Knight of the Skyward Eye is paid for exactly.
+
+[Bot1 Deck]
+Knight of the Skyward Eye
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Hand.Knight of the Skyward Eye.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the Skyward Eye.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Knight of the Skyward Eye.Tapped = false

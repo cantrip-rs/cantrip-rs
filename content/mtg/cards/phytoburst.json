@@ -1,0 +1,6 @@
+{
+  "name": "Phytoburst",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +5/+5 until end of turn."
+}

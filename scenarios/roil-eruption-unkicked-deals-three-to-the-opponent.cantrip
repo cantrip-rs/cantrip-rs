@@ -1,0 +1,32 @@
+# Roil Eruption {1}{R}, unkicked: "deals 3 damage to any target" (Oracle; CR 120.3). Two Moxen (R from Ruby, generic from Jet) pay
+# for it and Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Roil Eruption
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roil Eruption.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Roil Eruption

@@ -1,0 +1,6 @@
+{
+  "name": "Sandblast",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Sandblast deals 5 damage to target attacking or blocking creature."
+}

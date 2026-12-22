@@ -1,0 +1,49 @@
+# Lightning-Core Excavator: "{5}, {T}, Sacrifice this creature: It deals 3 damage to any target." (CR 115.4). Bot1 aims the 3 damage
+# at its own face (Life 20 -> 17) and the Excavator is sacrificed. A noncreature Mox Ruby is not a legal target, so the activation
+# aimed at it is refused (`!`) while the {5} is already floating from five sources.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Lightning-Core Excavator
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning-Core Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Lightning-Core Excavator.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Lightning-Core Excavator.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard = Lightning-Core Excavator

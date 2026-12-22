@@ -1,0 +1,46 @@
+# Perilous Shadow ({2}{B}{B}, 0/4): "{1}{B}: +2/+2 until end of turn." Cast on turn 1 with Black Lotus (BBB) and Swamp; one pump on
+# turn 3 (two Swamps and Mox Jet pay {1}{B}) makes it 2/6, and 0/4 again on turn 4.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Perilous Shadow
+Mox Jet
+Sol Ring
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Perilous Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Perilous Shadow.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Perilous Shadow.Power = 2
+? Bot1.Battlefield.Perilous Shadow.Toughness = 6
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Perilous Shadow.Power = 0
+Bot1.Battlefield.Perilous Shadow.Toughness = 4

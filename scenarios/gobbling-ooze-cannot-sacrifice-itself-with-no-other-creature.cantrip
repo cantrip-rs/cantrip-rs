@@ -1,0 +1,45 @@
+# Gobbling Ooze ({4}{G} 3/3; {G}, sacrifice another creature: +1/+1 counter). Bot1 casts it on turn 1 with five moxen and a Forest. On turn 3
+# Bot1 has green mana (Forest) and Ooze is its only creature, so the ability is refused: it cannot sacrifice itself (CR 118.8).
+# Ooze stays a 3/3 with no counters.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Gobbling Ooze
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gobbling Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Gobbling Ooze.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gobbling Ooze.Power = 3
+Bot1.Battlefield.Gobbling Ooze.Toughness = 3
+Bot1.Life = 20

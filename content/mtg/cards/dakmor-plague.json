@@ -1,0 +1,6 @@
+{
+  "name": "Dakmor Plague",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Dakmor Plague deals 3 damage to each creature and each player."
+}

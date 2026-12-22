@@ -1,0 +1,8 @@
+{
+  "name": "Elite Arrester",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{1}{U}, {T}: Tap target creature."
+}

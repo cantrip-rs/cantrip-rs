@@ -1,0 +1,6 @@
+{
+  "name": "Breath of Malfegor",
+  "manaCost": "{3}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Breath of Malfegor deals 5 damage to each opponent."
+}

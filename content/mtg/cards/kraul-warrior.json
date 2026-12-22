@@ -1,0 +1,8 @@
+{
+  "name": "Kraul Warrior",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Insect Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{5}{G}: This creature gets +3/+3 until end of turn."
+}

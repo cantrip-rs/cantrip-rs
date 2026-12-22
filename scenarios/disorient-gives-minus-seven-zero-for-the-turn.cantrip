@@ -1,0 +1,47 @@
+# Disorient ({3}{U} instant): target creature gets -7/-0 until end of turn. Bot2's Grizzly Bears (2/2) are exactly -5/2 for the turn, with the toughness untouched (CR 613.4c), and a 2/2 again on turn 4
+# (CR 514.2); a player is refused (CR 115.1). Paid with Mox Sapphire, Mox Pearl, Mox Jet and Mox Ruby.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Disorient
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Disorient.Cast(Bot2)
+Bot1.Hand.Disorient.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = -5
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Disorient

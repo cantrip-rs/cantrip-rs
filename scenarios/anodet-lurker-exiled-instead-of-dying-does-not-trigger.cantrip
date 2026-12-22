@@ -1,0 +1,58 @@
+# Anodet Lurker, exiled by Rest in Peace ("If a creature card would die, exile it instead", CR 614.1a) instead of dying, does not
+# go to the graveyard (Rest in Peace exiles every card put into a graveyard, so Black Lotus and both Bolts are exiled too) and does not trigger its "when this dies" ability (CR 700.4): Bot2, its controller, stays at 20 life.
+# Bot2 casts it with Black Lotus and 2 Mox(es) on turn 2; Bot1's two Lightning Bolts (3 + 3 damage) kill it on turn 3.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Rest in Peace
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Anodet Lurker
+Forest x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Anodet Lurker.Cast
+? Bot2.Mana =
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Anodet Lurker)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Anodet Lurker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+
+[Expect]
+Exile = Black Lotus; Lightning Bolt; Lightning Bolt; Anodet Lurker
+Bot2.Life = 20
+Bot1.Life = 20

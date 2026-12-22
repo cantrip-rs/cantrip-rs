@@ -1,0 +1,38 @@
+# Yavimaya Ancients' {G} ability gives +1/-2 until end of turn; a Forest supplies the green.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Yavimaya Ancients
+Forest
+Island
+Island
+Forest x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yavimaya Ancients.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Yavimaya Ancients.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yavimaya Ancients.Power = 3
+? Bot1.Battlefield.Yavimaya Ancients.Toughness = 5
+! Bot1.Battlefield.Yavimaya Ancients.Activate(Mana: short)
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Yavimaya Ancients.Toughness = 7
+[Expect]
+Bot1.Battlefield.Yavimaya Ancients.Power = 2
+Bot1.Battlefield.Yavimaya Ancients.Toughness = 7

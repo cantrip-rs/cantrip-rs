@@ -1,0 +1,6 @@
+{
+  "name": "Bloodtallow Candle",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{6}, {T}, Sacrifice this artifact: Target creature gets -5/-5 until end of turn."
+}

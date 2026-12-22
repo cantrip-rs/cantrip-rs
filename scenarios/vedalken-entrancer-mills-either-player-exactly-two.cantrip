@@ -1,0 +1,51 @@
+# Vedalken Entrancer ({3}{U}) cast on turn 3 with two Islands and two Moxen, then on turn 5 its {U}, {T} mills Bot2 two cards:
+# Bot2's library goes from 3 to 1 (CR 701.13a, 602.5a).
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Jet
+Vedalken Entrancer
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vedalken Entrancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot2.Library.Count = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Vedalken Entrancer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 1
+
+[Expect]
+Bot2.Library.Count = 1
+Bot2.Life = 20

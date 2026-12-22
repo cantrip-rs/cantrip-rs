@@ -1,0 +1,40 @@
+# Afflict ({2}{B}): "Target creature gets -1/-1 until end of turn. Draw a card." Cast on turn 3 at Bot2's Ornithopter (0/2), paid
+# with Mox Jet (black), Mox Pearl and Mox Sapphire. It becomes -1/1, Bot1 draws exactly one card (hand 5), and the -1/-1 has
+# ended on turn 5, when the Ornithopter is 0/2 again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Afflict
+Plains x3
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Afflict.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Graveyard = Afflict
+Bot2.Battlefield.Ornithopter.Power = 0

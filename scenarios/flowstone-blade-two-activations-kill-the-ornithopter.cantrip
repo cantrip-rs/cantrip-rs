@@ -1,0 +1,38 @@
+# Two {R} activations of Flowstone Blade on Ornithopter (0/2) take its toughness to 0: it dies as a state-based action and the
+# Blade goes to the graveyard with it (CR 704.5f, 704.5m). Each activation is a separate ability, so two Pass pairs (CR 608.2).
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Ornithopter
+Flowstone Blade
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flowstone Blade.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Flowstone Blade.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Flowstone Blade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard.Ornithopter.Power = 0

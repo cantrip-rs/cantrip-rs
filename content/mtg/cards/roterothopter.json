@@ -1,0 +1,11 @@
+{
+  "name": "Roterothopter",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Thopter",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Flying\n{2}: This creature gets +1/+0 until end of turn. Activate no more than twice each turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Vampiric Feast",
+  "manaCost": "{5}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Vampiric Feast deals 4 damage to any target and you gain 4 life."
+}

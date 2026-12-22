@@ -1,0 +1,40 @@
+# Netcaster Spider (2/3) blocks Bot2's Grizzly Bears (2/2, no flying): no bonus. The Bears die and Spider survives with 2 damage on its 3 toughness.
+
+[Bot1 Deck]
+Black Lotus
+Netcaster Spider
+Island x18
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Netcaster Spider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Netcaster Spider > Grizzly Bears)
+? Bot1.Battlefield.Netcaster Spider.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Netcaster Spider.Power = 2
+Bot1.Battlefield.Netcaster Spider.Toughness = 3

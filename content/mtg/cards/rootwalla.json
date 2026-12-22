@@ -1,0 +1,8 @@
+{
+  "name": "Rootwalla",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Lizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn."
+}

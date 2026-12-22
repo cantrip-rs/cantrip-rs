@@ -1,0 +1,43 @@
+# Destructive Digger {2}{R} 3/2: "{3}, {T}, Sacrifice an artifact or land: Draw a card." (CR 602.2, 701.17.) Cast on turn 1 with three Moxen
+# (Mox Ruby pays the {R}). On turn 3, Mox Jet, Mox Ruby and an Island pay {3}; the Digger taps; Mox Emerald (an artifact, untapped and not
+# used for mana) is sacrificed as the cost and Bot1 draws. Mox Emerald is in the graveyard and the Digger is tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Destructive Digger
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Destructive Digger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Destructive Digger.Activate
+Bot1.Choose(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mox Emerald
+Bot1.Battlefield.Destructive Digger.Tapped = true
+Bot1.Hand.Count = 3

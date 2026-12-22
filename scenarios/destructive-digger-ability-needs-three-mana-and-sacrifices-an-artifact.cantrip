@@ -1,0 +1,39 @@
+# Destructive Digger ({2}{R}, 3/2): "{3}, {T}, Sacrifice an artifact or land: Draw a card." The Digger is cast on turn 1 with a Black Lotus (RRR). On turn 3 only Mox Ruby and Mox Jet are cast (two mana in the pool,
+# and both are artifacts to sacrifice) and the ability is refused as too expensive (CR 118.3); with Mox Pearl the third mana is there, and Bot1 pays {3}, taps the Digger and sacrifices the
+# Mox Pearl (an artifact) to draw a card: the Pearl is in the graveyard on top of the Lotus, and Mox Ruby and Mox Jet stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Destructive Digger
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Destructive Digger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Destructive Digger.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Destructive Digger.Activate
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mox Pearl; Black Lotus
+Bot1.Battlefield.Destructive Digger.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true

@@ -1,0 +1,31 @@
+# Nature's Revolt affects every land. Bot2's Island, played on turn 2, is a 2/2 creature on turn 4 after Bot1 casts the Revolt on turn 3.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Nature's Revolt
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nature's Revolt.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Battlefield.Island.Power = 2

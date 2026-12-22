@@ -1,0 +1,43 @@
+# Sudden Strength ({3}{G}): "Target creature gets +3/+3 until end of turn. Draw a card." Cast on turn 3 at Bot2's Ornithopter (0/2),
+# paid with Mox Emerald (green) and Mox Jet, Mox Pearl and Mox Sapphire for the other three. It becomes 3/5, Bot1 draws one card
+# (hand 4), and on turn 5 the Ornithopter is 0/2 again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Sudden Strength
+Plains x2
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sudden Strength.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 3
+? Bot2.Battlefield.Ornithopter.Toughness = 5
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Graveyard = Sudden Strength
+Bot2.Battlefield.Ornithopter.Toughness = 2

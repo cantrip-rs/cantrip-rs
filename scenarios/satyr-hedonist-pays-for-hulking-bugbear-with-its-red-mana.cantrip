@@ -1,0 +1,44 @@
+# Satyr Hedonist {1}{G} (Oracle: {R}, Sacrifice this creature: Add {R}{R}{R}.). Its three red mana pays {1}{R}{R} of Hulking Bugbear (Oracle cost,
+# 3/3) in the same main phase (CR 605.3b: mana abilities are used while paying a cost). The Bugbear resolves onto the battlefield and the
+# Hedonist is in the graveyard. Mox Emerald and Mox Jet pay the Hedonist on turn 1; Mox Ruby pays its {R} on turn 3.
+
+[Bot1 Deck]
+Satyr Hedonist
+Mox Emerald
+Mox Jet
+Mox Ruby
+Hulking Bugbear
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Satyr Hedonist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Satyr Hedonist.Activate
+? Bot1.Mana = {R}{R}{R}
+Bot1.Hand.Hulking Bugbear.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hulking Bugbear.Power = 3
+Bot1.Graveyard = Satyr Hedonist
+Bot1.Life = 20

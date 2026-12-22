@@ -1,0 +1,6 @@
+{
+  "name": "Shocking Grasp",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -2/-0 until end of turn.\nDraw a card."
+}

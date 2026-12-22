@@ -1,0 +1,44 @@
+# Ebony Treefolk (3/3, {1}{B}{G}): "{B}{G}: This creature gets +1/+1 until end of turn." One pump from Mox Jet and Mox Emerald
+# makes it 4/4; a second pump with only Forest (green) is refused one short (no black); the bonus is lost at cleanup.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Forest
+Ebony Treefolk
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ebony Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ebony Treefolk.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ebony Treefolk.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ebony Treefolk.Power = 4
+? Bot1.Battlefield.Ebony Treefolk.Toughness = 4
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Ebony Treefolk.Activate(Mana: short)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ebony Treefolk.Power = 3
+? Bot1.Battlefield.Ebony Treefolk.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Ebony Treefolk.Power = 3
+Bot1.Battlefield.Ebony Treefolk.Toughness = 3

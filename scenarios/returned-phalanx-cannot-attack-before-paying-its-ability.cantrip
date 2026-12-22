@@ -1,0 +1,33 @@
+# Returned Phalanx ({1}{B}, 3/3 defender): "{1}{U}: This creature can attack this turn as though it didn't have defender." (CR 702.3b)
+# Jet and Sapphire pay the cast on turn 1, so the Phalanx is on the battlefield and not summoning sick by turn 3. On turn 3 Jet and
+# Sapphire are untapped, so {1}{U} is payable, but no activation is made: the Phalanx's attack is refused, while Memnite (cast on
+# turn 1, a positive control) attacks for 1. Bot2 goes 20 -> 19.
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Returned Phalanx
+Memnite
+Island x23
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Returned Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack(Returned Phalanx > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Returned Phalanx.Power = 3

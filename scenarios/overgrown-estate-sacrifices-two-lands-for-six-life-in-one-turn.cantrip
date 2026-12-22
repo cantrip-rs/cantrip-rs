@@ -1,0 +1,46 @@
+# Overgrown Estate: "Sacrifice a land: You gain 3 life." The cost needs a land its controller controls: refused with no land on turn 1
+# and with only Bot2's Island in play on turn 2. On turn 5 Bot1 sacrifices two of its own Plains in one turn for 6 life (CR 118.1, 602.2).
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Overgrown Estate
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Overgrown Estate.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Overgrown Estate.Activate(Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot1.Battlefield.Overgrown Estate.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Overgrown Estate.Activate(Sacrifice: Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Overgrown Estate.Activate(Sacrifice: Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Graveyard = Plains; Plains
+Bot1.Battlefield.Overgrown Estate.Power = (absent)
+Bot2.Battlefield = Island

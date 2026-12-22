@@ -1,0 +1,60 @@
+# Mortal's Resolve {1}{G}: "Target creature gets +1/+1 and gains indestructible until end of turn." Bot2's Infernal Grasp
+# ("destroy target creature") is answered on turn 2 by Mortal's Resolve on Bot1's Grizzly Bears. The Resolve resolves first: the
+# Bears are a 3/3 with indestructible (CR 702.12b), so the Grasp's destroy does nothing and Bot2 still loses 2 life. On turn 3 the
+# effect has ended (CR 514.2): the Bears are a 2/2 with no keyword.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Grizzly Bears
+Mortal's Resolve
+Forest
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Infernal Grasp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mortal's Resolve.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Life = 18
+Bot2.Graveyard = Infernal Grasp

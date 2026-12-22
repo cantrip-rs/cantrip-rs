@@ -1,0 +1,37 @@
+# Cinder Storm ({6}{R}): refused without red mana. Enough mana is on the battlefield for the whole cost (7 mana), but one of the red pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a red source is cast next and the Cinder Storm is paid for exactly.
+
+[Bot1 Deck]
+Cinder Storm
+Mox Pearl
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Cinder Storm.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cinder Storm.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Cinder Storm; Black Lotus
+Bot2.Life = 13

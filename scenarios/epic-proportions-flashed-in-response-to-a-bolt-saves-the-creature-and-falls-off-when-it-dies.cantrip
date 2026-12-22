@@ -1,0 +1,54 @@
+# Flash on Bot2's turn: Bot2's Lightning Bolt (3 damage) targets Bot1's Memnite (1/1) and Bot1 responds with Epic Proportions
+# ({4}{G}{G}, +5/+5), paid from four Moxen and a Black Lotus kept from turn 1 (Forest is not needed). The 6/6 Memnite survives
+# 3 damage marked (CR 704.5g). A second Bolt (3 more, 6 total >= 6) kills it, and Epic Proportions, no longer attached to anything,
+# is put into its owner's graveyard as a state-based action (CR 704.5m).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Epic Proportions
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Epic Proportions.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Damage = 3
+? Bot1.Battlefield.Memnite.Toughness = 6
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Epic Proportions; Memnite; Black Lotus
+Bot1.Battlefield.Count = 4
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt; Black Lotus
+Stack.Count = 0

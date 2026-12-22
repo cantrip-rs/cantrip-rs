@@ -1,0 +1,51 @@
+# Howling Fury ({2}{B} sorcery): target creature gets +4/+0 until end of turn. Refused on Bot2's turn 2 (a sorcery, CR 307.1) although Mox Jet, Mox Pearl and Mox Ruby, cast on turn 1, are untapped. On
+# turn 3 it makes Bot1's Grizzly Bears a 6/2 (toughness untouched); a player is refused (CR 115.1); the Bears attack for 6 (20 -> 14), and are a 2/2 again on turn 5 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Grizzly Bears
+Howling Fury
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Hand.Howling Fury.Cast(Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Howling Fury.Cast(Bot2)
+Bot1.Hand.Howling Fury.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 6
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Howling Fury; Black Lotus

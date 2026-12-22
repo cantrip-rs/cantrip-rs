@@ -1,0 +1,47 @@
+# Emrakul has protection from colored spells (CR 702.16a), so Searing Wind (red) cannot target it. Bot1 sneaks Emrakul in on turn 3
+# with Sneak Attack and attacks Bot2. Bot2 holds Searing Wind and three Black Lotus, paid at declare attackers for nine; the refusal
+# names Emrakul, and the Wind at Bot1 is the positive control: Bot1 goes 20 -> 10.
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Emerald
+Sneak Attack
+Emrakul, the Aeons Torn
+Mountain
+Mountain x14
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Searing Wind
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Choose(Emrakul, the Aeons Torn)
+Bot1.Pass
+Bot1.Attack(Emrakul, the Aeons Torn > Bot2)
+[T3 Bot1.DeclareAttackers]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot2.Hand.Searing Wind.Cast(Bot1.Battlefield.Emrakul, the Aeons Torn)
+Bot2.Hand.Searing Wind.Cast(Bot1)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Life = 10

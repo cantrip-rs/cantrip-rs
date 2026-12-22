@@ -1,0 +1,65 @@
+# Sweltering Suns deals exactly 3 to each creature. Bot1's Grizzly Bears (cast on turn 3) gets +2/+2 from Give In to Violence on turn 5, so it
+# is a 4/4 with lifelink. Bot2's Hill Giant (3/3, cast on turn 2 with its Black Lotus and Mountain) is 3 toughness. Suns (cast with Bot1's
+# Black Lotus for three red mana) leaves the 4/4 Bears alive with 3 damage and kills the Hill Giant. No player is damaged.
+
+[Bot1 Deck]
+Forest
+Swamp
+Black Lotus
+Grizzly Bears
+Give In to Violence
+Sweltering Suns
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Give In to Violence.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sweltering Suns.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot2.Battlefield = Mountain
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20

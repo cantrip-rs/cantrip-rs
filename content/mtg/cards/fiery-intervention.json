@@ -1,0 +1,6 @@
+{
+  "name": "Fiery Intervention",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Fiery Intervention deals 5 damage to target creature.\n• Destroy target artifact."
+}

@@ -1,0 +1,33 @@
+# Naga Oracle {3}{U} 2/4, "When this creature enters, surveil 3" (CR 701.25a): every one of the top three is put into the graveyard,
+# and the card below them is not touched. Bot1 casts Naga on turn 1 with Black Lotus and an Island; the surveil does not draw a card.
+
+[Bot1 Deck]
+Black Lotus
+Naga Oracle
+Island
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Counterspell
+Mountain
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Naga Oracle.Cast
+Bot1.Arrange( | Mountain; Lightning Bolt; Counterspell)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Counterspell; Lightning Bolt; Mountain; Black Lotus
+Bot1.Library = Island
+? Bot1.Hand.Count = 4

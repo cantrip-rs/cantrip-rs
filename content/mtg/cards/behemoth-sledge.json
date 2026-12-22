@@ -1,0 +1,6 @@
+{
+  "name": "Behemoth Sledge",
+  "manaCost": "{1}{G}{W}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+2 and has trample and lifelink.\nEquip {3}"
+}

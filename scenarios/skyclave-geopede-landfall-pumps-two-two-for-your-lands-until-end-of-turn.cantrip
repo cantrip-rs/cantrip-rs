@@ -1,0 +1,35 @@
+# Skyclave Geopede (3/1, {2}{R}, Trample): "Landfall - Whenever a land you control enters, this creature gets +2/+2 until end of turn."
+# Mox Ruby (R), Mox Emerald and Mox Sapphire pay {2}{R}. Bot1's Forest makes it 5/3 with trample; 3/1 again at cleanup (CR 514.2).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Skyclave Geopede
+Forest
+Island x15
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skyclave Geopede.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclave Geopede.Power = 3
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclave Geopede.Power = 5
+? Bot1.Battlefield.Skyclave Geopede.Toughness = 3
+? Bot1.Battlefield.Skyclave Geopede.Keywords = Trample
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Skyclave Geopede.Power = 3
+Bot1.Battlefield.Skyclave Geopede.Toughness = 1

@@ -1,0 +1,80 @@
+# Accelerated Evolution's Oracle: "Flash. Enchant creature you control. When this Aura enters, enchanted creature gains hexproof until end of
+# turn. Enchanted creature gets +2/+2." (Repairs the held file, which wrongly said +1/+2.) Cost {2}{G}: Mox Emerald, Mox Jet and Mox Pearl pay it.
+# On Bot1's turn 3 the Aura on its own 0/2 Ornithopter gives it hexproof (CR 702.11a) and makes it 2/4, so Bot2's Lightning Bolt is refused (CR 115.4).
+# On Bot2's turn 4 the hexproof has ended but the +2/+2 stays: the Bolt targets the Ornithopter, which survives with 3 damage on its 4 toughness.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Memnite
+Accelerated Evolution
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Accelerated Evolution.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Damage = 3
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Accelerated Evolution.AttachedTo = Ornithopter
+Bot1.Graveyard = Memnite

@@ -1,0 +1,47 @@
+# Warleader's Helix ({2}{R}{W} instant): 4 damage to any target and you gain 4 life. On Bot2's turn 2, after Bot2's Wall of Stone (0/8) has resolved, Bot1 casts it from untapped Moxen: the Wall has
+# exactly 4 damage and is still there (toughness 8), Bot1 is at 24 (CR 120.3, 608.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Warleader's Helix
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Warleader's Helix.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Damage = 4
+? Bot1.Life = 24
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Damage = 4
+Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot1.Life = 24
+Bot2.Life = 20

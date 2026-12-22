@@ -1,0 +1,6 @@
+{
+  "name": "Burn Bright",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +2/+0 until end of turn."
+}

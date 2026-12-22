@@ -1,0 +1,48 @@
+# Fires of Undeath is an instant, so its flashback ({5}{B}, CR 702.34a) is cast at instant speed (CR 304.1, 117.1a). Turn 1: Faithless
+# Looting ({R}, Mox Ruby) discards Fires of Undeath. Mox Ruby, Mox Jet and Mox Pearl are still untapped on Bot2's turn 2, and Black Lotus
+# gives three black: exactly six, so Bot1 flashes the spell back at Bot2 during Bot2's main phase, and it is exiled.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Faithless Looting
+Fires of Undeath
+Black Lotus
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Fires of Undeath; Island)
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Fires of Undeath.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Fires of Undeath

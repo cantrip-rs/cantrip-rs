@@ -1,0 +1,48 @@
+# Persistent Specimen (1/1, {B}) in the graveyard: "{2}{B}: Return this card from your graveyard to the battlefield tapped." Bot1 pays the Specimen with Black Lotus, and Bot2's Lightning Bolt kills it. On turn 3 Bot1 taps three Moxen for white, blue and red: that is three mana, but none is black, so the return is refused (CR 602.2b, 107.4). A Swamp then adds black, and the four mana pay {2}{B}: the Specimen returns tapped (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Persistent Specimen
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Persistent Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Persistent Specimen)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Persistent Specimen; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Persistent Specimen.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Persistent Specimen.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Persistent Specimen.Tapped = true
+Bot1.Graveyard = Black Lotus

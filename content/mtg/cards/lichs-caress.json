@@ -1,0 +1,6 @@
+{
+  "name": "Lich's Caress",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. You gain 3 life."
+}

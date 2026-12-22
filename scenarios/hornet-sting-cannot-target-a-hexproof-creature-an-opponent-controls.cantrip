@@ -1,0 +1,38 @@
+# Sylvan Caryatid has hexproof: Bot1 cannot target it with Hornet Sting (refusal naming it). Bot1 pays G with Mox Emerald
+# and the Sting aimed at Bot2 instead is the positive control: Bot2 goes to 19, the Caryatid is unharmed (CR 702.11b).
+
+[Bot1 Deck]
+Mox Emerald
+Hornet Sting
+Island x18
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Sylvan Caryatid
+Forest x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sylvan Caryatid.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Hornet Sting.Cast(Bot2.Battlefield.Sylvan Caryatid)
+Bot1.Hand.Hornet Sting.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Forest; Mox Emerald; Sylvan Caryatid
+Bot2.Battlefield.Sylvan Caryatid.Damage = 0

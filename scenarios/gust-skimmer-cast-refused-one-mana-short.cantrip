@@ -1,0 +1,24 @@
+# Gust-Skimmer ({2}): refused one mana short. The sources on the battlefield give 1 of the 2 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Gust-Skimmer is then paid for exactly.
+
+[Bot1 Deck]
+Gust-Skimmer
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+! Bot1.Hand.Gust-Skimmer.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Gust-Skimmer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gust-Skimmer.Tapped = false

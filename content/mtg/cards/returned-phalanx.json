@@ -1,0 +1,11 @@
+{
+  "name": "Returned Phalanx",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Defender\n{1}{U}: This creature can attack this turn as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}

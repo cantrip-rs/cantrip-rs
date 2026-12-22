@@ -1,0 +1,8 @@
+{
+  "name": "Thornglint Bridge",
+  "type": "Artifact Land",
+  "oracleText": "This land enters tapped.\nIndestructible\n{T}: Add {G} or {W}.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

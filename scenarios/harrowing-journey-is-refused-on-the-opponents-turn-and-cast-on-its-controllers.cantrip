@@ -1,0 +1,49 @@
+# Harrowing Journey ({4}{B}) is a sorcery (CR 117.1a): on Bot2's turn 2, with Black Lotus (BBB), Mox Jet (B) and Mox Pearl (W) all activated so
+# the full {4}{B} is in the pool, the cast on Bot2 is refused; on Bot1's turn 3 the second Lotus pays and it resolves: Bot2 draws three and loses 3 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Harrowing Journey
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Swamp x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{B}{B}{B}
+! Bot1.Hand.Harrowing Journey.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harrowing Journey.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Graveyard = Harrowing Journey; Black Lotus; Black Lotus

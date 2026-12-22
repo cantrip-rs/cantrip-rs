@@ -1,0 +1,6 @@
+{
+  "name": "Ragefire",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Ragefire deals 3 damage to target creature."
+}

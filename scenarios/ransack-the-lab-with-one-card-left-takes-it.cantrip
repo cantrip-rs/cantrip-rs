@@ -1,0 +1,30 @@
+# Ransack the Lab with a one-card library: Bot1 looks at the single card (Memnite) and takes it. Paid with Mox Jet and Mox Ruby.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Ransack the Lab
+Island
+Island
+Island
+Island
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ransack the Lab.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite | )
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Memnite
+Bot1.Graveyard = Ransack the Lab
+Bot1.Library.Count = 0

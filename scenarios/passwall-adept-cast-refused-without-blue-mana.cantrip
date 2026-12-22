@@ -1,0 +1,27 @@
+# Passwall Adept ({1}{U}): refused without blue mana. Enough mana is on the battlefield for the whole cost (2 mana), but one of the blue pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a blue source is cast next and the Passwall Adept is paid for exactly.
+
+[Bot1 Deck]
+Passwall Adept
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Passwall Adept.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Passwall Adept.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Passwall Adept.Tapped = false

@@ -1,0 +1,36 @@
+# Defensive Stance ({U}) is an Aura spell, a noninstant, so it can only be cast in its controller's main phase (CR 117.1a): on Bot2's turn 2, with
+# Mox Sapphire activated ({U} in the pool), the cast on Bot2's Ornithopter is refused; on Bot1's turn 3 it resolves and the Ornithopter (0/2) is -1/3.
+
+[Bot1 Deck]
+Mox Sapphire
+Defensive Stance
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+! Bot1.Hand.Defensive Stance.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Defensive Stance.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 3

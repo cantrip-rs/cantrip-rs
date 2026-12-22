@@ -1,0 +1,8 @@
+{
+  "name": "Kranioceros",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "{1}{W}: This creature gets +0/+3 until end of turn."
+}

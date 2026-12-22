@@ -1,0 +1,51 @@
+# Breath of Malfegor's Oracle: Instant, "Breath of Malfegor deals 5 damage to each opponent." Cost {3}{B}{R}. (Repairs the held file, which
+# said three at sorcery speed; the Oracle is an Instant that deals 5.) Five Moxen (R from Ruby, B from Jet) pay the cost in Bot2's upkeep,
+# so the Breath is cast on the opponent's turn (CR 117.1a, 304.1) and takes Bot2 from 20 to 15. Bot1 is untouched (CR 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Breath of Malfegor
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Breath of Malfegor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 15
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Life = 20
+Bot1.Graveyard = Breath of Malfegor

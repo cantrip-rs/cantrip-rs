@@ -1,0 +1,45 @@
+# Grandmother Sengir ({4}{B}, 3/3): "{1}{B}, {T}: Target creature gets -1/-1 until end of turn." Bot1 cast it on turn 1 with Black Lotus, Mox Jet and a Swamp, so it is
+# not summoning sick on turn 3. On turn 3 Mox Jet's mana is spent on Duress, which leaves one Swamp: only {B}, one short of {1}{B}, so the activation is
+# refused with its cost unpaid and Bot2's Ornithopter stays 0/2.
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Grandmother Sengir
+Duress
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grandmother Sengir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Grandmother Sengir.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Grandmother Sengir.Tapped = false

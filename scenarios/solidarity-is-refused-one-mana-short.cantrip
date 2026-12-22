@@ -1,0 +1,44 @@
+# "Creatures you control get +0/+5 until end of turn." (instant, {3}{W}): three moxen float {W}{U}{B}, one short.
+# Bot1 floats one mana less than the spell costs, so the cast is refused (! line). Crimson Kobolds stays 0/1.
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Solidarity
+Island x3
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Solidarity.Cast(Mana: short)
+? Bot1.Battlefield.Crimson Kobolds.Power = 0
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Toughness = 1

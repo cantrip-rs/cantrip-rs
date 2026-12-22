@@ -1,0 +1,56 @@
+# Massive Might ({G}): "Target creature gets +2/+2 and gains trample until end of turn." Black Lotus pays it. A player is refused as its target (CR 115.1). Cast on Bot1's Grizzly Bears (2/2) it is a 4/4 with trample (CR 611.2a); blocked by Bot2's Memnite (1/1, lethal damage 1) it assigns 1 to the Memnite and 3 to Bot2 (CR 702.19b): Bot2 is at 20 - 3 = 17. On turn 5 the Bears is a 2/2 with no keyword again (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Black Lotus
+Massive Might
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Massive Might.Cast(Bot2)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Massive Might.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Massive Might; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

@@ -1,0 +1,35 @@
+# Sweltering Suns has cycling {3}. Bot1 keeps a Black Lotus on the battlefield from turn 1 (not activated). On turn 5, with no creatures
+# on the battlefield, Bot1 cycles Suns from hand and pays {3} by activating the Lotus for three mana. Suns goes to the graveyard
+# (with the Lotus), and no damage is dealt to anyone.
+
+[Bot1 Deck]
+Black Lotus
+Sweltering Suns
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Sweltering Suns.Activate(Ability: Cycling)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Life = 20
+Bot2.Life = 20

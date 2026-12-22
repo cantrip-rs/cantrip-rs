@@ -1,0 +1,52 @@
+# Gust-Skimmer ({2}, 2/1): "{U}: gains flying until end of turn." On turn 3 Mox Pearl's {W} and Mox Ruby's {R} are in the pool (two mana, no blue) and the ability is refused (CR 601.2f, 602.2b);
+# Mox Sapphire is cast only afterwards and its {U} pays it. Bot2's Grizzly Bears (untapped, no flying or reach) then cannot block it and it hits for 2 (20 -> 18); on turn 5 it has lost flying (CR 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Gust-Skimmer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gust-Skimmer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Gust-Skimmer.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gust-Skimmer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gust-Skimmer.Keywords = flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gust-Skimmer > Bot2)
+! Bot2.Block(Grizzly Bears > Gust-Skimmer)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Gust-Skimmer.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Gust-Skimmer.Keywords = (absent)

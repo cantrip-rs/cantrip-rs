@@ -1,0 +1,45 @@
+# Grizzly Bears without Mantle of Webs has no reach, so it cannot block Wind Drake and Bot1 takes 2 (CR 702.17b).
+[Bot1 Deck]
+Island
+Black Lotus
+Grizzly Bears
+Mantle of Webs
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake > Bot1)
+! Bot1.Block(Grizzly Bears > Wind Drake)
+[T4 Bot2.EndCombat]
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard.Count = 1

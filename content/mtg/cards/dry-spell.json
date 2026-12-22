@@ -1,0 +1,6 @@
+{
+  "name": "Dry Spell",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Dry Spell deals 1 damage to each creature and each player."
+}

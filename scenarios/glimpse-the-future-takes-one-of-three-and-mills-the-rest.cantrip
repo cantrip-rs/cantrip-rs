@@ -1,0 +1,40 @@
+# Glimpse the Future ({2}{U}): paid with Mox Sapphire (blue), Mox Pearl and Mox Ruby. It looks at the top three cards (Ponder,
+# Lightning Bolt, Brainstorm); Bot1 takes Ponder into hand and the other two go to the graveyard. Taking two, or shuffling, is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Glimpse the Future
+Island
+Island
+Island
+Ponder
+Lightning Bolt
+Brainstorm
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glimpse the Future.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Ponder; Brainstorm | Lightning Bolt)
+! Bot1.Arrange(Shuffle)
+Bot1.Arrange(Ponder | Lightning Bolt; Brainstorm)
+? Bot1.Looked = Ponder; Lightning Bolt; Brainstorm
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Ponder
+Bot1.Graveyard = Glimpse the Future; Brainstorm; Lightning Bolt
+Bot1.Library.Count = 10

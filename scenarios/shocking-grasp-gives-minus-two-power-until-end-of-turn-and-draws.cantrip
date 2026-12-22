@@ -1,0 +1,43 @@
+# Shocking Grasp ({1}{U} instant): target creature gets -2/-0 until end of turn, then you draw a card. Bot2's Grizzly Bears
+# goes from 2/2 to 0/2 on turn 3 (toughness unchanged), is back to 2/2 on turn 4, and Bot1 draws (CR 611.2a, 514.2). A player and an artifact (Bot1's Mox Pearl) are refused as targets (CR 115.1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Shocking Grasp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Shocking Grasp.Cast(Bot2)
+! Bot1.Hand.Shocking Grasp.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Shocking Grasp.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2

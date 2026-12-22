@@ -1,0 +1,48 @@
+# Enslaved Scout's {2} mountainwalk is refused as a block on turn 3 (Bot2 controls a Mountain), and on turn 5 without the activation a Memnite may block it (CR 702.14c, 611.2a).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Enslaved Scout
+Mountain
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Enslaved Scout.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Enslaved Scout.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Enslaved Scout > Bot2)
+! Bot2.Block(Memnite > Enslaved Scout)
+[T5 Bot1.Main1]
+Bot1.Attack(Enslaved Scout > Bot2)
+Bot2.Block(Memnite > Enslaved Scout)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Memnite

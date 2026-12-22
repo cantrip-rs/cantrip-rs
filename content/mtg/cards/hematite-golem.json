@@ -1,0 +1,8 @@
+{
+  "name": "Hematite Golem",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{1}{R}: This creature gets +2/+0 until end of turn."
+}

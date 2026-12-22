@@ -1,0 +1,41 @@
+# Merfolk Mesmerist mills a library with no cards: Bot2 has 9 cards, drawn down to an empty library by turn 4, and the
+# turn-5 activation mills nothing and does not make Bot2 lose (CR 701.17b, 704.5b: losing needs a draw from an empty library).
+
+[Bot1 Deck]
+Island x6
+Merfolk Mesmerist
+Island x14
+
+[Bot2 Deck]
+Island x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Mesmerist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Merfolk Mesmerist.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 0
+
+[Expect]
+Bot2.Library.Count = 0
+Bot2.Life = 20

@@ -1,0 +1,6 @@
+{
+  "name": "Roil Eruption",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {5} (You may pay an additional {5} as you cast this spell.)\nRoil Eruption deals 3 damage to any target. If this spell was kicked, it deals 5 damage instead."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Split-Tail Miko",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Fox Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Prevent the next 2 damage that would be dealt to any target this turn."
+}

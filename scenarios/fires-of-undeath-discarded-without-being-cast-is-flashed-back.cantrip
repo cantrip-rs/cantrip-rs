@@ -1,0 +1,52 @@
+# Fires of Undeath is discarded uncast to Faithless Looting (draw two, discard two). In the graveyard it still has flashback
+# {5}{B} (CR 702.34a asks only that the card be in its owner's graveyard): on turn 5 Black Lotus (black, 3), Mox Jet, Mox Ruby,
+# Mountain and Island pay six, the spell hits Bot2 for 2 more, and it is exiled. Sorcery timing is not shown here.
+[Bot1 Deck]
+Faithless Looting
+Mountain
+Fires of Undeath
+Mox Jet
+Mox Ruby
+Black Lotus
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Fires of Undeath; Island)
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Fires of Undeath.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Fires of Undeath

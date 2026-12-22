@@ -1,0 +1,47 @@
+# Horned Troll ({G}: Regenerate this creature, CR 701.19a): the {G} pays for one shield that replaces one destruction. Shock
+# (2 damage to a 2/2) is replaced and the Troll is tapped with no damage; a second Shock with no shield left kills it. Black
+# Mox Jet cannot pay the {G} (refused with Mana: short).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Horned Troll
+Shock
+Shock
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Horned Troll.Cast
+? Bot1.Mana =
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Horned Troll.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Horned Troll.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Horned Troll)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horned Troll.Tapped = true
+? Bot1.Battlefield.Horned Troll.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Horned Troll)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Horned Troll = (absent)
+Bot1.Graveyard = Horned Troll; Shock; Shock; Black Lotus

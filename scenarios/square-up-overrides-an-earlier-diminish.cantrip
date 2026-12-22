@@ -1,0 +1,62 @@
+# Diminish then Square Up on the same creature: the later base-setting effect wins (CR 613.4b, timestamp order), so Bot2's
+# Grizzly Bears is 4/4 on turn 5, not 1/1. Diminish is cast first (Island), then Square Up (Island + Island).
+
+[Bot1 Deck]
+Island
+Island
+Diminish
+Square Up
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x4
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diminish.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Square Up.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Toughness = 4
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Grizzly Bears.Toughness = 4

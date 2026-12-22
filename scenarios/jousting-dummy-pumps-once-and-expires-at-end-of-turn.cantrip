@@ -1,0 +1,40 @@
+# Jousting Dummy (2/1 artifact, {2}): "{3}: This creature gets +1/+0 until end of turn." Black Lotus and Mox Ruby pay the cast
+# on turn 1; turn 3 Mox Ruby, Mountain and a new Island pay one pump to 3/1; the bonus is lost at cleanup (CR 602.2, 611.2a).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Jousting Dummy
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jousting Dummy.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jousting Dummy.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Jousting Dummy.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jousting Dummy.Power = 3
+? Bot1.Battlefield.Jousting Dummy.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Jousting Dummy.Power = 2
+
+[Expect]
+Bot1.Battlefield.Jousting Dummy.Power = 2
+Bot1.Battlefield.Jousting Dummy.Toughness = 1

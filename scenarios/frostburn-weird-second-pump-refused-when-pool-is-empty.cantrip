@@ -1,0 +1,27 @@
+# Frostburn Weird's hybrid ability needs one blue or red mana per activation; an empty pool refuses it.
+[Bot1 Deck]
+Black Lotus
+Frostburn Weird
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frostburn Weird.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Frostburn Weird.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostburn Weird.Power = 2
+! Bot1.Battlefield.Frostburn Weird.Activate(Mana: short)
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Frostburn Weird.Power = 2
+Bot1.Battlefield.Frostburn Weird.Toughness = 3

@@ -1,0 +1,47 @@
+# Legion's Judgment ({2}{W} sorcery): "Destroy target creature with power 4 or greater." Bot2's Alpine Grizzly (4/2) is on the battlefield on turn 4 and Bot1 has three untapped Moxen, but a sorcery may not be cast on the opponent's turn (CR 307.1, 117.1a): refused. On Bot1's turn 5 it is cast and the Grizzly is destroyed (CR 701.8a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Legion's Judgment
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Legion's Judgment.Cast(Bot2.Battlefield.Alpine Grizzly)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Legion's Judgment.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Alpine Grizzly; Black Lotus
+Bot1.Graveyard = Legion's Judgment

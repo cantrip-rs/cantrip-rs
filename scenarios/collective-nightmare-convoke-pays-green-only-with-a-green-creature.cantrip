@@ -1,0 +1,25 @@
+# Collective Nightmare costs {2}{B}. Bot1's only creature is a white Mother of Runes and its only mana is a Plains and a Mox Pearl:
+# the Mother can pay {1} by convoke but never the {B} (a white creature pays generic or {W} only), so the cast is refused although plenty of mana is untapped (CR 702.51a).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mother of Runes
+Collective Nightmare
+Plains x13
+
+[Bot2 Deck]
+Plains x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mother of Runes.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+! Bot1.Hand.Collective Nightmare.Cast(Mother of Runes; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Tapped = false
+Stack.Count = 0

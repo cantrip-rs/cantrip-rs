@@ -1,0 +1,41 @@
+# Hematite Golem (1/4 artifact, {4}): "{1}{R}: This creature gets +2/+0 until end of turn." Cast with Mox Ruby, Black Lotus
+# (three red); one pump paid by Mox Ruby and Mountain makes it 3/4; the bonus is lost at cleanup (CR 602.2, 611.2a, 514.2).
+# With only Mox Ruby tapped ({R} in the pool) and no land in play the pump is one mana short and refused; the Mountain, played only now, makes it payable (CR 602.2b).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mountain
+Hematite Golem
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hematite Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hematite Golem.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Hematite Golem.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hematite Golem.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hematite Golem.Power = 3
+? Bot1.Battlefield.Hematite Golem.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Hematite Golem.Power = 1
+
+[Expect]
+Bot1.Battlefield.Hematite Golem.Power = 1
+Bot1.Battlefield.Hematite Golem.Toughness = 4

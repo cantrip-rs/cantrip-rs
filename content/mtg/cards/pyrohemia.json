@@ -1,0 +1,6 @@
+{
+  "name": "Pyrohemia",
+  "manaCost": "{2}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{R}: This enchantment deals 1 damage to each creature and each player."
+}

@@ -1,0 +1,35 @@
+# Sanctum Custodian's {T} ability cannot be used the turn it enters (summoning sick), so on the opponent's turn a Lightning Bolt deals its full 3 (CR 302.6).
+[Bot1 Deck]
+Black Lotus
+Sanctum Custodian
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanctum Custodian.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot1.Battlefield.Sanctum Custodian.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 17

@@ -1,0 +1,8 @@
+{
+  "name": "Dawnhart Rejuvenator",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Warlock",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 3 life.\n{T}: Add one mana of any color."
+}

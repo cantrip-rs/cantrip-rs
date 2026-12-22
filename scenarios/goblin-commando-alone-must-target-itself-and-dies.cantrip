@@ -1,0 +1,31 @@
+# Goblin Commando ({4}{R} 2/2, ETB: 2 damage to target creature): with no other creature on the battlefield its trigger has only
+# one legal target, the Commando itself, so nothing is asked, and the 2 damage kills it (2 toughness, CR 603.3d, 120.3).
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Commando
+Mountain x4
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Goblin Commando; Black Lotus
+Bot1.Battlefield = Mountain; Mountain

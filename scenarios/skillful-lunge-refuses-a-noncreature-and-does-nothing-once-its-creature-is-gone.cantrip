@@ -1,0 +1,40 @@
+# Skillful Lunge targets a creature only (CR 115.1): a Mox Pearl and a player are refused although {1}{W} is payable from two Pearls.
+# Bot1 then targets its Ornithopter and, holding priority, Lightning Bolts it; with its only target gone, the Lunge does not resolve
+# (CR 608.2b) and nothing gets +2/+0 or first strike.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Skillful Lunge
+Lightning Bolt
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Skillful Lunge.Cast(Bot1.Battlefield.Mox Pearl#3)
+! Bot1.Hand.Skillful Lunge.Cast(Bot2)
+Bot1.Hand.Skillful Lunge.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Ornithopter; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Skillful Lunge; Ornithopter; Lightning Bolt
+Stack.Count = 0

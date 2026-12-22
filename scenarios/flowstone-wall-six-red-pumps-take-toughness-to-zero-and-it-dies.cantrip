@@ -1,0 +1,48 @@
+# Flowstone Wall (0/6 Defender): "{R}: This creature gets +1/-1 until end of turn." Three pumps from one Black Lotus make it 3/3;
+# three more from a second Lotus take its toughness to 0 and it is put into the graveyard (CR 704.5f). Each pump costs one {R}.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Flowstone Wall
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Flowstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Wall.Toughness = 6
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Flowstone Wall.Activate
+Bot1.Battlefield.Flowstone Wall.Activate
+Bot1.Battlefield.Flowstone Wall.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Flowstone Wall.Activate
+Bot1.Battlefield.Flowstone Wall.Activate
+Bot1.Battlefield.Flowstone Wall.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Flowstone Wall = (absent)

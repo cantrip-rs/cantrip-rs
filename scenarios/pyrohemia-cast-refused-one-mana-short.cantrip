@@ -1,0 +1,30 @@
+# Pyrohemia ({2}{R}{R}): refused one mana short. The sources on the battlefield give 3 of the 4 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Pyrohemia is then paid for exactly.
+
+[Bot1 Deck]
+Pyrohemia
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+! Bot1.Hand.Pyrohemia.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Pyrohemia.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pyrohemia.Tapped = false

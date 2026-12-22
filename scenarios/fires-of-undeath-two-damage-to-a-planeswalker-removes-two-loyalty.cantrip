@@ -1,0 +1,43 @@
+# "Any target" includes a planeswalker (CR 115.1, 120.3c): Fires of Undeath's 2 damage to Bot2's Chandra, Acolyte of Flame (loyalty 4)
+# removes two loyalty counters and leaves her at 2. Bot2 cast Chandra on turn 2 with Black Lotus (red, three mana).
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Fires of Undeath
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Chandra, Acolyte of Flame
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Chandra, Acolyte of Flame.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fires of Undeath.Cast(Bot2.Battlefield.Chandra, Acolyte of Flame)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Chandra, Acolyte of Flame.Counters.Loyalty = 2
+Bot1.Graveyard = Fires of Undeath

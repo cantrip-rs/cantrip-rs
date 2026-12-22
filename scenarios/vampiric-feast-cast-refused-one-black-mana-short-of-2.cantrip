@@ -1,0 +1,38 @@
+# Vampiric Feast ({5}{B}{B}): refused without black mana. Enough mana is on the battlefield for the whole cost (7 mana), but one of the black pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a black source is cast next and the Vampiric Feast is paid for exactly.
+
+[Bot1 Deck]
+Vampiric Feast
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Pearl
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Vampiric Feast.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Vampiric Feast.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Vampiric Feast; Black Lotus
+Bot2.Life = 16
+Bot1.Life = 24

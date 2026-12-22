@@ -1,0 +1,59 @@
+# Military Discipline (Oracle): the enchanted creature gains first strike until end of turn and gets +1/+0. Bot1's Ageless Guardian (1/4) becomes 2/4 with
+# first strike and attacks on turn 3; Bot2's Grizzly Bears (2/2) blocks. The first-strike damage kills the Bears before they deal damage, so the Guardian has no damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ageless Guardian
+Military Discipline
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ageless Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Military Discipline.Cast(Bot1.Battlefield.Ageless Guardian)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ageless Guardian > Bot2)
+Bot2.Block(Grizzly Bears > Ageless Guardian)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ageless Guardian.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ageless Guardian.Damage = 0
+Bot2.Graveyard = Grizzly Bears

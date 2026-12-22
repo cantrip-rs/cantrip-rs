@@ -1,0 +1,6 @@
+{
+  "name": "Tanglebloom",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: You gain 1 life."
+}

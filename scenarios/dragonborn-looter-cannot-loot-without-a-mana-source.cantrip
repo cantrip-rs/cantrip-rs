@@ -1,0 +1,23 @@
+# Dragonborn Looter's loot costs {1}: with no land or mana source left after Black Lotus pays the cast, the turn-3 activation is refused.
+[Bot1 Deck]
+Black Lotus
+Dragonborn Looter
+Island x25
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dragonborn Looter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dragonborn Looter.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Library.Count = 19
+Bot1.Graveyard = Black Lotus

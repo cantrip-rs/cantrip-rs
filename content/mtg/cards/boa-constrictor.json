@@ -1,0 +1,8 @@
+{
+  "name": "Boa Constrictor",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Snake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}: This creature gets +3/+3 until end of turn."
+}

@@ -1,0 +1,45 @@
+# Hopping Automaton (2/2, {3}): "{0}: This creature gets -1/-1 and gains flying until end of turn." One activation on turn 3 makes it
+# a 1/1 flyer: Bot2's ground Memnite cannot block it, so Bot2 takes 1. The effect ends at cleanup (CR 514.2): 2/2 again on turn 4.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Hopping Automaton
+Island x20
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hopping Automaton.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hopping Automaton.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hopping Automaton.Power = 1
+? Bot1.Battlefield.Hopping Automaton.Toughness = 1
+? Bot1.Battlefield.Hopping Automaton.Keywords = Flying
+Bot1.Attack(Hopping Automaton > Bot2)
+! Bot2.Block(Memnite > Hopping Automaton)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Hopping Automaton.Power = 2
+? Bot1.Battlefield.Hopping Automaton.Toughness = 2
+[Expect]
+Bot1.Battlefield.Hopping Automaton.Power = 2
+Bot1.Battlefield.Hopping Automaton.Toughness = 2
+Bot1.Battlefield.Hopping Automaton.Keywords = (absent)
+Bot2.Life = 19

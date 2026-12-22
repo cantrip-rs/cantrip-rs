@@ -1,0 +1,33 @@
+# Horned Troll's regeneration shield (CR 701.19a) that is not used this turn is removed at cleanup (CR 514.2): on Bot1's next turn a
+# Shock for lethal damage destroys the Troll with no shield left.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Horned Troll
+Shock
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Horned Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Horned Troll.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horned Troll.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Horned Troll)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Horned Troll = (absent)
+Bot1.Graveyard = Horned Troll; Shock; Black Lotus

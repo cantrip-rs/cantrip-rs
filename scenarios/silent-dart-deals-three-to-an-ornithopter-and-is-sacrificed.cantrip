@@ -1,0 +1,55 @@
+# Silent Dart ({1} artifact): "{4}, {T}, Sacrifice this artifact: It deals 3 damage to target creature." Mox Ruby, Mountain,
+# and two Islands pay {4} on turn 5; Ornithopter (0/2) dies to 3 damage, and the Dart is sacrificed (CR 602.2, 701.17a).
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Silent Dart
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Silent Dart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Silent Dart.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Ornithopter.Power = 0
+? Bot1.Graveyard.Silent Dart.Colors.Count = 0
+
+[Expect]
+Bot2.Graveyard.Ornithopter.Power = 0

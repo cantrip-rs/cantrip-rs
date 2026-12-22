@@ -1,0 +1,29 @@
+# Shocking Grasp ({1}{U}): refused one mana short. The sources on the battlefield give 1 of the 2 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Shocking Grasp is then paid for exactly.
+
+[Bot1 Deck]
+Shocking Grasp
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Shocking Grasp.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shocking Grasp.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Shocking Grasp
+Bot2.Battlefield.Memnite.Power = -1

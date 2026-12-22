@@ -1,0 +1,8 @@
+{
+  "name": "Darkmoss Bridge",
+  "type": "Artifact Land",
+  "oracleText": "This land enters tapped.\nIndestructible\n{T}: Add {B} or {G}.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

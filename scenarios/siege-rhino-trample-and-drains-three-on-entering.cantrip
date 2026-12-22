@@ -1,0 +1,40 @@
+# Siege Rhino ({1}{W}{B}{G}, 4/5 trample): "When this creature enters, each opponent loses 3 life and you gain 3 life."
+# Mox Pearl (W), Mox Jet (B), Mox Sapphire (U, pays the generic) and Mox Emerald (G) pay exactly four mana. Before Mox Emerald is cast
+# the three moxen give W B U, one short with no green, so the Rhino is refused. After it enters Bot1 goes to 23 and Bot2 to 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Siege Rhino
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Siege Rhino.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Siege Rhino.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Siege Rhino.Keywords = Trample
+? Bot1.Battlefield.Siege Rhino.Power = 4
+? Bot1.Battlefield.Siege Rhino.Toughness = 5
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17

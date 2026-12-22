@@ -1,0 +1,66 @@
+# Knight of the Skyward Eye (2/2, {1}{W}): "{3}{G}: This creature gets +3/+3 until end of turn. Activate only once each turn."
+# Bot1 casts it on turn 1 with Mox Pearl and Mox Ruby#1. On turn 3 a Black Lotus (GGG) and Mox Ruby#2 pay {3}{G} exactly (the pool is empty after) and it is a 5/5 that attacks
+# (Bot2 20 -> 15). A second activation in combat is refused although Mox Pearl, Mox Ruby#1, Mox Ruby#3 and Mox Emerald would pay it in full ({W}{R}{R}{G}), so the refusal is the
+# once-each-turn clause (CR 602.5b), not the cost. On turn 5 it is a 2/2 again and the same four Moxen pump it again.
+
+[Bot1 Deck]
+Knight of the Skyward Eye
+Mox Pearl
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Knight of the Skyward Eye.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Knight of the Skyward Eye.Power = 2
+? Bot1.Battlefield.Knight of the Skyward Eye.Toughness = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Knight of the Skyward Eye.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight of the Skyward Eye.Power = 5
+? Bot1.Battlefield.Knight of the Skyward Eye.Toughness = 5
+Bot1.Attack(Knight of the Skyward Eye > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Knight of the Skyward Eye.Activate
+? Bot1.Battlefield.Knight of the Skyward Eye.Power = 5
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Knight of the Skyward Eye.Power = 2
+? Bot1.Battlefield.Knight of the Skyward Eye.Toughness = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Knight of the Skyward Eye.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Knight of the Skyward Eye.Power = 5
+Bot1.Battlefield.Knight of the Skyward Eye.Toughness = 5
+Bot2.Life = 15

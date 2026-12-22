@@ -1,0 +1,40 @@
+# Fatal Fumes ({3}{B} instant): target creature gets -4/-2 until end of turn. Bot2's Wall of Stone (0/8) becomes exactly -4/6 for the turn (survives) and is 0/8 again on turn 4 (CR 514.2).
+# A player is refused as the target (CR 115.1). Paid with a Black Lotus (BBB) and a Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Fatal Fumes
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Fatal Fumes.Cast(Bot2)
+Bot1.Hand.Fatal Fumes.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Power = -4
+? Bot2.Battlefield.Wall of Stone.Toughness = 6
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Wall of Stone.Power = 0
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot1.Graveyard = Fatal Fumes; Black Lotus

@@ -1,0 +1,41 @@
+# An activated ability uses the Aura's last attachment when it is destroyed in response (CR 113.7a, 608.2h). Bot1 activates
+# Flowstone Blade's +1/-1 on Bot2's Ornithopter (0/2); Bot2 Disenchants the Blade in response, and the activation still resolves:
+# the Ornithopter is 1/1 until end of turn.
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Flowstone Blade
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flowstone Blade.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Flowstone Blade.Activate
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Flowstone Blade)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Graveyard = Flowstone Blade

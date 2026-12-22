@@ -1,0 +1,62 @@
+# Bloodtallow Candle's {6} is one short on turn 3: Mox Ruby, Mountain, one Island and Sol Ring give five. The refusal leaves the
+# Candle on the battlefield; on turn 5 the sixth mana resolves it and Ornithopter dies (CR 602.2, 118.3).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Sol Ring
+Bloodtallow Candle
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Bloodtallow Candle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Bloodtallow Candle.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Bloodtallow Candle.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Graveyard.Ornithopter.Power = 0

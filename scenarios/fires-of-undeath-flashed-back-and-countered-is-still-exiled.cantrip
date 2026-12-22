@@ -1,0 +1,54 @@
+# A flashback spell is exiled even when countered (CR 702.34a, ruling 2021-03-19). On turn 5 Bot1 flashes Fires of Undeath back
+# at Bot2 for {5}{B}; Bot2 counters it with Counterspell (UU from two Islands). Bot2 takes no damage from it, and it is exiled.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Fires of Undeath
+Black Lotus
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x6
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fires of Undeath.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Fires of Undeath.Cast(Bot2; Ability: Flashback)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Fires of Undeath)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Fires of Undeath

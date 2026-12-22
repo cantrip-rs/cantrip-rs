@@ -1,0 +1,43 @@
+# Forbidden Alchemy ({2}{U}): paid with Mox Sapphire (blue), Mox Pearl and Mox Ruby. It looks at the top four cards (Memnite,
+# Ornithopter, Darksteel Myr, Island); Bot1 takes the Ornithopter and the other three go to the graveyard. Taking two, or shuffling,
+# is refused. The Plains left on top of the library is not touched.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Forbidden Alchemy
+Island
+Island
+Island
+Memnite
+Ornithopter
+Darksteel Myr
+Island
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forbidden Alchemy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Ornithopter; Memnite | Darksteel Myr; Island)
+! Bot1.Arrange(Shuffle)
+Bot1.Arrange(Ornithopter | Memnite; Darksteel Myr; Island)
+? Bot1.Looked = Memnite; Ornithopter; Darksteel Myr; Island
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Ornithopter
+Bot1.Graveyard = Forbidden Alchemy; Island; Darksteel Myr; Memnite
+Bot1.Library.Count = 10

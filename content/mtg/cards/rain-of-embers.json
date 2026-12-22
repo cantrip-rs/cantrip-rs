@@ -1,0 +1,6 @@
+{
+  "name": "Rain of Embers",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Rain of Embers deals 1 damage to each creature and each player."
+}

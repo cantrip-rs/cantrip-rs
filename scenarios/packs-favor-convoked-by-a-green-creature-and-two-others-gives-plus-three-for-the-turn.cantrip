@@ -1,0 +1,45 @@
+# Pack's Favor ({2}{G}, Convoke, instant): each creature tapped pays {1} or one mana of its colour (CR 702.51a). Bot1 casts a Grizzly Bears with Mox Emerald and Mox Jet, then taps the Bears (pays {G}), a Memnite
+# and an Ornithopter (pay {1} each) for the whole cost. A player is refused as target (CR 115.1); the tapped Bears are 5/5 for the turn and 2/2 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Memnite
+Ornithopter
+Pack's Favor
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Pack's Favor.Cast(Bot2; Convoke: Grizzly Bears, Memnite, Ornithopter)
+Bot1.Hand.Pack's Favor.Cast(Bot1.Battlefield.Grizzly Bears; Convoke: Grizzly Bears, Memnite, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Pack's Favor
+Bot1.Battlefield.Memnite.Tapped = true

@@ -1,0 +1,63 @@
+# Lava Coil's Oracle: "Lava Coil deals 4 damage to target creature. If that creature would die this turn, exile it instead." Cost {1}{R}.
+# (Repairs the held files, which said six and cost four.) Barkweave Crusher (2/5) takes exactly 4 from Coil and survives. Bolt (drawn turn 3)
+# then adds 3 damage the same turn, so it would die this turn and is exiled instead of going to the graveyard (CR 614.1a). Exile.Count is 1 and
+# the graveyard holds only Coil and Bolt. The exile only applies while the turn lasts, so the Crusher is not exiled by damage on a later turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Barkweave Crusher
+Lava Coil
+Lightning Bolt
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Barkweave Crusher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lava Coil.Cast(Bot1.Battlefield.Barkweave Crusher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Barkweave Crusher.Damage = 4
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Barkweave Crusher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Graveyard.Count = 2

@@ -1,0 +1,57 @@
+# Azimaet Drake (1/3 flying) attacks on turn 3; Ornithopter (0/2 flying) blocks. The {U} pump after blockers makes it 2/3, so the
+# blocker dies and the Drake takes no damage (CR 509, 510.2, 702.9).
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Azimaet Drake
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Azimaet Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Azimaet Drake > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Azimaet Drake)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Azimaet Drake.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azimaet Drake.Power = 2
+? Bot1.Battlefield.Azimaet Drake.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Azimaet Drake.Damage = 0

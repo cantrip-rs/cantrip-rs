@@ -1,0 +1,6 @@
+{
+  "name": "Solidarity",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +0/+5 until end of turn."
+}

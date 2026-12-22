@@ -1,0 +1,6 @@
+{
+  "name": "Path of Anger's Flame",
+  "manaCost": "{2}{R}",
+  "type": "Instant — Arcane",
+  "oracleText": "Creatures you control get +2/+0 until end of turn."
+}

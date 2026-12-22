@@ -1,0 +1,35 @@
+# Frilled Oculus works only once each turn: after one pump on turn 3, Mox Emerald#1 and Mox Pearl still make {1}{G}, but the second
+# activation is not offered (CR 602.5b).
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Frilled Oculus
+Island x22
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Frilled Oculus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Frilled Oculus.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frilled Oculus.Power = 3
+! Bot1.Battlefield.Frilled Oculus.Activate
+[Expect]
+Bot1.Battlefield.Frilled Oculus.Power = 3
+Bot1.Battlefield.Frilled Oculus.Toughness = 5

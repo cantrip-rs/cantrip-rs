@@ -1,0 +1,41 @@
+# Ezuri's Archers (cost {G}): Reach, and "Whenever this creature blocks a creature with flying, this creature gets +3/+0 until end of turn." The Black Lotus's GGG pays {G} and leaves {G}{G} floating, checked before the block.
+# It blocks Bot2's Suntail Hawk (1/1 flying): 4/2 with the toughness untouched, the Hawk dies, and it survives the Hawk's 1 damage.
+# On turn 5 it is 1/2 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Ezuri's Archers
+Island x18
+
+[Bot2 Deck]
+Mox Pearl
+Suntail Hawk
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ezuri's Archers.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Suntail Hawk > Bot1)
+Bot1.Block(Ezuri's Archers > Suntail Hawk)
+? Bot1.Battlefield.Ezuri's Archers.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezuri's Archers.Power = 4
+? Bot1.Battlefield.Ezuri's Archers.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ezuri's Archers.Power = 1
+Bot1.Battlefield.Ezuri's Archers.Toughness = 2
+Bot2.Graveyard = Suntail Hawk

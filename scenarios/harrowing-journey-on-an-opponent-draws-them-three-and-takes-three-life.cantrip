@@ -1,0 +1,37 @@
+# Harrowing Journey aimed at Bot2 (a legal target, a player): Bot2 draws three (library 13 to 10, hand 7 to 10) and loses 3 (20 to 17).
+# Bot1 pays {4}{B} with Black Lotus (BBB), Mox Jet and Mox Pearl exactly, and keeps its 20 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Harrowing Journey
+Island x3
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harrowing Journey.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Hand.Count = 10
+Bot2.Library.Count = 10

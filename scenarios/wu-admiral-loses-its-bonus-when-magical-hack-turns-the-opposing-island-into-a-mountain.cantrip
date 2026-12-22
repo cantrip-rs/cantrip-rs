@@ -1,0 +1,43 @@
+# Wu Admiral (3/3, "+1/+1 as long as an opponent controls an Island") is 4/4 while Bot2's Island is an Island; Magical Hack ({U})
+# changes that Island's type to Mountain, so Bot1 no longer has an opponent controlling an Island and the Admiral is 3/3 (CR 612.2).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Wu Admiral
+Magical Hack
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wu Admiral.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Wu Admiral.Power = 4
+? Bot1.Battlefield.Wu Admiral.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot2.Battlefield.Island)
+Bot1.Modes(Island)
+Bot1.Modes(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wu Admiral.Power = 3
+? Bot1.Battlefield.Wu Admiral.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Wu Admiral.Power = 3
+Bot1.Battlefield.Wu Admiral.Toughness = 3
+Bot2.Battlefield.Island.Subtypes = Mountain

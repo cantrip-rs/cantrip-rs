@@ -1,0 +1,75 @@
+# Elite Archers {5}{W} (3/3): {T}: This creature deals 3 damage to target attacking or blocking creature (Oracle). Turn 3: Archers cast with five Moxen and a Plains.
+# Working case: Ageless Guardian (1/4) blocks Savannah Lions on turn 5; Archers (not summoning-sick) deals exactly 3, so the Guardian has 3 damage and survives.
+# CR 302.6 (summoning sickness) and 602.5a: Archers cannot pay {T} on turn 4 (it has been under Bot1 since turn 3, not since the start of turn 4).
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Elite Archers
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Plains x14
+
+[Bot2 Deck]
+Mox Pearl
+Ageless Guardian
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Archers.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Ageless Guardian > Savannah Lions)
+Bot1.Battlefield.Elite Archers.Activate(Bot2.Battlefield.Ageless Guardian)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ageless Guardian.Damage = 3
+
+[Expect]
+Bot2.Battlefield.Ageless Guardian.Damage = 3
+Bot2.Battlefield.Ageless Guardian.Toughness = 4

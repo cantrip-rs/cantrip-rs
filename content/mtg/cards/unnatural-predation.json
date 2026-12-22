@@ -1,0 +1,6 @@
+{
+  "name": "Unnatural Predation",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/+1 and gains trample until end of turn."
+}

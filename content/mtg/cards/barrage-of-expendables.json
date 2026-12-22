@@ -1,0 +1,6 @@
+{
+  "name": "Barrage of Expendables",
+  "manaCost": "{R}",
+  "type": "Enchantment",
+  "oracleText": "{R}, Sacrifice a creature: This enchantment deals 1 damage to any target."
+}

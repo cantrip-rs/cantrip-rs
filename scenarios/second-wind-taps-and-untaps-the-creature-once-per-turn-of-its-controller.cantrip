@@ -1,0 +1,67 @@
+# Second Wind ({2}{U} Aura): {T}: tap enchanted creature. Bot1 controls it, enchanting Bot2's Grizzly Bears on turn 3. Its
+# own {T} taps the Bears and Second Wind stays tapped, so the Bears untap in Bot2's untap step on turn 4 and Second Wind is
+# still tapped until Bot1's untap step (CR 602.2, 502.3, 701.26a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Second Wind
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Second Wind.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Second Wind.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Battlefield.Second Wind.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Second Wind.Tapped = true
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Battlefield.Second Wind.Tapped = false
+Bot1.Battlefield.Second Wind.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Second Wind.Tapped = true

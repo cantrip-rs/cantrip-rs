@@ -1,0 +1,8 @@
+{
+  "name": "Erebor Flamesmith",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dwarf Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent."
+}

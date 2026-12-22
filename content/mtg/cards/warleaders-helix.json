@@ -1,0 +1,6 @@
+{
+  "name": "Warleader's Helix",
+  "manaCost": "{2}{R}{W}",
+  "type": "Instant",
+  "oracleText": "Warleader's Helix deals 4 damage to any target and you gain 4 life."
+}

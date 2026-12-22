@@ -1,0 +1,11 @@
+{
+  "name": "Makindi Sliderunner",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Trample\nLandfall — Whenever a land you control enters, this creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

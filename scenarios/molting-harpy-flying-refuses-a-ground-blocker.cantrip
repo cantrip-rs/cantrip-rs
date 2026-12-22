@@ -1,0 +1,43 @@
+# Molting Harpy ({1}{B}, 2/1 flying): Flying (CR 702.9b). Bot1 pays {2} in the turn-3 upkeep so the Harpy stays, then attacks. Bot2 has a ground
+# creature (Memnite) and a flier (Ornithopter): the Memnite's block is refused, the Ornithopter's is allowed, so the Harpy is
+# blocked (1 block) and Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Molting Harpy
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Molting Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Attack(Molting Harpy > Bot2)
+! Bot2.Block(Memnite > Molting Harpy)
+Bot2.Block(Ornithopter > Molting Harpy)
+? Combat.Blocks.Count = 1
+[Bot1.Main2]
+[Expect]
+Bot2.Life = 20

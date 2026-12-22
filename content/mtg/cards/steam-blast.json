@@ -1,0 +1,6 @@
+{
+  "name": "Steam Blast",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Steam Blast deals 2 damage to each creature and each player."
+}

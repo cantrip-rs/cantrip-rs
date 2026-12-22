@@ -1,0 +1,36 @@
+# "Any target" includes a planeswalker: damage dealt to one removes that many loyalty counters instead of marking damage
+# (CR 120.3c). Hornet Sting (1 damage) takes Bot2's Karn, Scion of Urza from loyalty 5 to 4 and Karn stays on the battlefield.
+# Bot2's life is untouched.
+
+[Bot1 Deck]
+Mox Emerald
+Hornet Sting
+Island x18
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Mox Pearl
+Mox Emerald
+Karn, Scion of Urza
+Island x15
+
+[Actions]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hornet Sting.Cast(Bot2.Battlefield.Karn, Scion of Urza)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Karn, Scion of Urza.Counters.Loyalty = 4

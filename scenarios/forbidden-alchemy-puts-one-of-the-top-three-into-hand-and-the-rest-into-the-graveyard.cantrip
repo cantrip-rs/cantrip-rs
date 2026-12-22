@@ -1,0 +1,36 @@
+# Forbidden Alchemy ({2}{U}) with a three-card library: it looks at all three (Memnite, Ornithopter, Darksteel Myr). Bot1 takes the
+# Ornithopter; the other two go to the graveyard. Paid with Mox Sapphire, Mox Pearl and Mox Ruby.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Forbidden Alchemy
+Island
+Island
+Island
+Memnite
+Ornithopter
+Darksteel Myr
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forbidden Alchemy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Memnite; Darksteel Myr)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Ornithopter
+Bot1.Graveyard = Forbidden Alchemy; Darksteel Myr; Memnite
+Bot1.Library.Count = 0

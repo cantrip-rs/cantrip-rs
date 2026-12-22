@@ -1,0 +1,6 @@
+{
+  "name": "Hold the Line",
+  "manaCost": "{1}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Blocking creatures get +7/+7 until end of turn."
+}

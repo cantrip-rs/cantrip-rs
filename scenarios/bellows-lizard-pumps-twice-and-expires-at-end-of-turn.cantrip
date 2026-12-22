@@ -1,0 +1,58 @@
+# Bellows Lizard: "{1}{R}: This creature gets +1/+0 until end of turn." Two activations stack to +2/+0, a third
+# needs two more mana and is refused; the bonus is lost at cleanup (CR 602.2, 611.2a, 514.2).
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Bellows Lizard
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bellows Lizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Bellows Lizard.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bellows Lizard.Power = 2
+? Bot1.Battlefield.Bellows Lizard.Toughness = 1
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Bellows Lizard.Activate(Mana: short)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Bellows Lizard.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Bellows Lizard.Activate
+Bot1.Battlefield.Bellows Lizard.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bellows Lizard.Power = 3
+
+[Expect]
+Bot1.Battlefield.Bellows Lizard.Power = 3
+Bot1.Battlefield.Bellows Lizard.Toughness = 1

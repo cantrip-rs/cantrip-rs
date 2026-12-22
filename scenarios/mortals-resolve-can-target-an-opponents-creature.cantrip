@@ -1,0 +1,54 @@
+# Mortal's Resolve {1}{G}: "Target creature gets +1/+1 and gains indestructible until end of turn." The Oracle says "target creature", not
+# "creature you control" (CR 115.1), so Bot1 may cast it on Bot2's Grizzly Bears: they become a 3/3 with indestructible.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mortal's Resolve
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mortal's Resolve.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 3
+Bot2.Battlefield.Grizzly Bears.Toughness = 3
+Bot2.Battlefield.Grizzly Bears.Keywords = Indestructible
+Bot1.Graveyard = Mortal's Resolve

@@ -1,0 +1,54 @@
+# A spell whose only target has become illegal does not resolve (CR 608.2b): Bot2's Giver of Runes ({W}, untapped since turn 4)
+# gives its Ornithopter protection from red in response to Fires of Undeath, so the 2 damage is never dealt. The fizzled spell goes
+# to the graveyard (CR 608.2b), not exile. Bot1 pays {2}{R} with three Mountains on turn 5.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Fires of Undeath
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Plains
+Giver of Runes
+Ornithopter
+Plains x4
+Plains x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Giver of Runes.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fires of Undeath.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Battlefield.Giver of Runes.Activate(Ornithopter)
+Bot2.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Damage = 0
+
+[Expect]
+Bot1.Graveyard = Fires of Undeath
+Exile.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 0

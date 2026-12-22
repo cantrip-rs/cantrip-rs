@@ -1,0 +1,41 @@
+# Aquus Steed ({3}{U}, 1/3): "{2}{U}, {T}: Target creature gets -2/-0 until end of turn." Bot1 cast it on turn 1 with Black Lotus and an Island, so it is no longer
+# summoning sick on turn 3. An Island and Mox Sapphire make only two mana (nothing else is untapped), one short of {2}{U}, so the activation
+# is refused with its cost unpaid: Bot2's Ornithopter stays 0/2 and the Steed stays untapped.
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Aquus Steed
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aquus Steed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}
+! Bot1.Battlefield.Aquus Steed.Activate(Bot2.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Aquus Steed.Tapped = false

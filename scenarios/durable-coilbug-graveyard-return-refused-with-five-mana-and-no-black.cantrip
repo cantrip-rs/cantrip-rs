@@ -1,0 +1,54 @@
+# Durable Coilbug ({1}{B}): the {B} of "{4}{B}: Return this card from your graveyard to your hand" is needed. Bot1 casts it on turn 1 with a Black Lotus (BBB, {1}{B} paid) and Bot2's Lightning Bolt
+# kills it. On turn 3 Pearl#1, Pearl#2, Ruby, Sapphire and Emerald give five mana and no black: the ability is refused (CR 601.2f). A Mox Jet drawn this turn is cast, its {B} makes the same
+# five-and-black payable and the Coilbug returns to hand.
+
+[Bot1 Deck]
+Durable Coilbug
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Durable Coilbug.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Durable Coilbug)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{W}{U}{R}{G}
+! Bot1.Graveyard.Durable Coilbug.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Durable Coilbug.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 1

@@ -1,0 +1,48 @@
+# Chorus of Woe costs {B} (sorcery): "Creatures you control get +1/+0 until end of turn." As it resolves, Bot1's Crimson Kobolds
+# (0/1) becomes 1/1 and Bot2's Crimson Kobolds stays 0/1 (CR 611.2a, 611.2c). Crookshank Kobolds (0/1) cast afterwards is left
+# as printed: the set is fixed as the spell resolves (CR 611.2c). On turn 4 the bonus is over (CR 514.2).
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Jet
+Chorus of Woe
+Crookshank Kobolds
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chorus of Woe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Kobolds.Power = 1
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+? Bot2.Battlefield.Crimson Kobolds.Power = 0
+? Bot2.Battlefield.Crimson Kobolds.Toughness = 1
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crookshank Kobolds.Power = 0
+? Bot1.Battlefield.Crookshank Kobolds.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+Bot1.Battlefield.Crookshank Kobolds.Power = 0
+Bot2.Battlefield.Crimson Kobolds.Power = 0

@@ -1,0 +1,45 @@
+# Magnify ({G}, instant) affects only the creatures on the battlefield when it resolves (CR 611.2c): the Ornithopter already in play
+# becomes 1/3, but a second Ornithopter cast after Magnify resolved stays 0/2, and both are 0/2 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Forest
+Magnify
+Ornithopter
+Ornithopter
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Magnify.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Power = 1
+? Bot1.Battlefield.Ornithopter#1.Toughness = 3
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter#1.Power = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#1.Toughness = 2
+Bot1.Battlefield.Ornithopter#2.Toughness = 2
+Bot1.Life = 20

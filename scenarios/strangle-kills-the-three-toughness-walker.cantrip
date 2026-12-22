@@ -1,0 +1,38 @@
+# Strangle deals 3 damage to Bot2's Phyrexian Walker (0/3), which dies; two damage would not be enough (CR 120.3d).
+[Bot1 Deck]
+Mountain
+Strangle
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Strangle.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Graveyard = Strangle

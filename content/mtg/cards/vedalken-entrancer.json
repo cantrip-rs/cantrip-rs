@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Entrancer",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{U}, {T}: Target player mills two cards."
+}

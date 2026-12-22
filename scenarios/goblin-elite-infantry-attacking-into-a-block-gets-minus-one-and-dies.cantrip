@@ -1,0 +1,55 @@
+# Goblin Elite Infantry becomes blocked when Grizzly Bears blocks it on turn 3, so its trigger makes it 1/1 before damage. Bears' 2 damage kills it.
+# Corner case: a goblin that is blocked during Bot1's own attack shows the trigger from "becomes blocked", not "blocks".
+
+[Bot1 Deck]
+Goblin Elite Infantry
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Elite Infantry.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Elite Infantry > Bot2)
+Bot2.Block(Grizzly Bears > Goblin Elite Infantry)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Elite Infantry.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Goblin Elite Infantry
+Bot2.Battlefield.Grizzly Bears.Damage = 1

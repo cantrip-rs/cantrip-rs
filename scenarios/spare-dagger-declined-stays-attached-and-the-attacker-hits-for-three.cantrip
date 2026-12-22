@@ -1,0 +1,51 @@
+# Spare Dagger ({1} Equipment, Equip {1}): "Equipped creature gets +1/+0 and has 'Whenever this creature attacks, you may sacrifice Spare Dagger. When you do, this creature deals 1 damage to any target.'" With Mox Emerald and Mox Jet spent on Bears, Pearl on the Dagger, the Equip is refused for lack of mana (CR 602.2b); with Mox Ruby it is paid (CR 702.6a) and the Bears (2/2) is a 3/2. On turn 3 it attacks and Bot1 declines the sacrifice: no damage is dealt by the Dagger, it stays attached to the Bears and the Bears deals 3 combat damage (20 - 3 = 17).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Mox Pearl
+Mox Ruby
+Spare Dagger
+Island x19
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spare Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Spare Dagger.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Spare Dagger.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Spare Dagger.AttachedTo = Grizzly Bears
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard =
+Bot1.Battlefield.Spare Dagger.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 3

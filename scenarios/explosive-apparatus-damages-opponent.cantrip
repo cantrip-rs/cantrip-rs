@@ -1,0 +1,41 @@
+# Explosive Apparatus: "{3}, {T}, Sacrifice this artifact: It deals 2 damage to any target." (CR 120.3). Bot1 has only two Moxen,
+# so with both tapped the {3} is short by one and the activation is refused (`!`). A land drop on turn 3 supplies the third
+# mana: Bot2 goes from 20 to 18 and the Apparatus is sacrificed to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Explosive Apparatus
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Explosive Apparatus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Explosive Apparatus.Activate(Bot2; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Explosive Apparatus.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Explosive Apparatus

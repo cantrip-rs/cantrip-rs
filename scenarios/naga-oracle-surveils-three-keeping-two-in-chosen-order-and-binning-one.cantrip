@@ -1,0 +1,36 @@
+# Naga Oracle {3}{U} 2/4: "When this creature enters, surveil 3" (CR 701.25a). Black Lotus makes three blue and an Island one more,
+# so Naga is cast on turn 1. The top three are Lightning Bolt, Counterspell, Mountain. Bot1 keeps Counterspell on top, then Lightning
+# Bolt, and puts the Mountain in the graveyard. Surveil looks at the top three, so the Mountain is reachable; surveil 2 could not reach it.
+
+[Bot1 Deck]
+Black Lotus
+Naga Oracle
+Island
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Counterspell
+Mountain
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Naga Oracle.Cast
+Bot1.Arrange(Counterspell; Lightning Bolt | Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Naga Oracle.Power = 2
+Bot1.Battlefield.Naga Oracle.Toughness = 4
+Bot1.Graveyard = Mountain; Black Lotus
+Bot1.Library = Counterspell; Lightning Bolt; Island
+? Bot1.Hand.Count = 4

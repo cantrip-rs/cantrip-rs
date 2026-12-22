@@ -1,0 +1,45 @@
+# Zof Shade ({3}{B} 2/2; {2}{B}: +2/+2 until end of turn). Cast on turn 1 with Mox Jet and Black Lotus. On turn 3 Bot1 has the Mox and one
+# Swamp untapped, two mana, so the {2}{B} pump is exactly one short and refused (CR 602.2b); the next Swamp is still in hand. On turn 5
+# three sources pay for it and the Shade is 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Zof Shade
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zof Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Zof Shade.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Zof Shade.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Zof Shade.Power = 4
+Bot1.Battlefield.Zof Shade.Toughness = 4

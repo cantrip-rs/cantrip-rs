@@ -1,0 +1,46 @@
+# Witch's Web ({1}{G}, instant): "Target creature gets +3/+3 and gains reach until end of turn. Untap it." Cast on turn 3 at Bot2's Elvish Mystic
+# (1/1) it is 4/4 with reach; on turn 4 it is a 1/1 again, and the Web is in Bot1's graveyard (CR 514.2).
+
+[Bot1 Deck]
+Forest
+Forest
+Witch's Web
+Island x4
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Witch's Web.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 4
+? Bot2.Battlefield.Elvish Mystic.Toughness = 4
+? Bot2.Battlefield.Elvish Mystic.Keywords = Reach
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+? Bot2.Battlefield.Elvish Mystic.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Witch's Web
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Commando",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals 2 damage to target creature."
+}

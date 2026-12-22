@@ -1,0 +1,8 @@
+{
+  "name": "Nantuko Disciple",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Insect Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{G}, {T}: Target creature gets +2/+2 until end of turn."
+}

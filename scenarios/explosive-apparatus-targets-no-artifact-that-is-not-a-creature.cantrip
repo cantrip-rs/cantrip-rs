@@ -1,0 +1,45 @@
+# Explosive Apparatus deals its 2 damage to "any target" (CR 115.4): a target is a creature, a player, a planeswalker or a battle,
+# and a Mox that is a non-creature artifact is none of those. With three Moxen untapped for the {3}, the Apparatus cannot target Mox
+# Pearl (`!`), and the Apparatus stays on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Explosive Apparatus
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Explosive Apparatus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Explosive Apparatus.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Explosive Apparatus.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Explosive Apparatus

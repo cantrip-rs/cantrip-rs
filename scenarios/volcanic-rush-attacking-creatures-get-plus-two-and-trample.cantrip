@@ -1,0 +1,46 @@
+# Volcanic Rush ({4}{R} instant): attacking creatures get +2/+0 and gain trample until end of turn. Black Lotus (RRR) and two Mox Rubies (RR)
+# pay exactly five. Only the attacking Ornithopter (0/2 flying) is pumped to 2/2 with trample; Memnite (1/1) stays home at 1/1, and
+# Bot2 goes 20 to 18.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Ornithopter
+Memnite
+Black Lotus
+Volcanic Rush
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Volcanic Rush.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

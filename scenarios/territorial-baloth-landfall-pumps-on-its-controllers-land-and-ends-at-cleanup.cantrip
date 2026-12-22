@@ -1,0 +1,54 @@
+# Territorial Baloth (4/4), "Landfall - Whenever a land you control enters, this creature gets +2/+2 until end of turn." Bot1 casts it on turn 1
+# and plays a Forest: 6/6 until cleanup, back to 4/4 on turn 2, and 6/6 again after its turn-3 Forest (CR 603.2, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Territorial Baloth
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Territorial Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Territorial Baloth.Power = 6
+? Bot1.Battlefield.Territorial Baloth.Toughness = 6
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Territorial Baloth.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Territorial Baloth.Power = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Territorial Baloth.Power = 4
+Bot1.Battlefield.Territorial Baloth.Toughness = 4
+Bot1.Life = 20
+Bot2.Life = 20

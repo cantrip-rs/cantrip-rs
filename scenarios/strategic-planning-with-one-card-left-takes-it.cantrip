@@ -1,0 +1,30 @@
+# Strategic Planning with a one-card library: Bot1 looks at the single card (Ornithopter) and takes it. Paid with Mox Sapphire and Mox Ruby.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Strategic Planning
+Island
+Island
+Island
+Island
+Ornithopter
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strategic Planning.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | )
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Ornithopter
+Bot1.Graveyard = Strategic Planning
+Bot1.Library.Count = 0

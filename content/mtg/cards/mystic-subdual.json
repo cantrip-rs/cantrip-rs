@@ -1,0 +1,9 @@
+{
+  "name": "Mystic Subdual",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nEnchanted creature gets -2/-0 and loses all abilities. (Mutating onto the creature won't give it new abilities. It can gain abilities in other ways.)",
+  "keywords": [
+    "Flash"
+  ]
+}

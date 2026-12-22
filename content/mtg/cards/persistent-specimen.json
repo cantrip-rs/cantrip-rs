@@ -1,0 +1,8 @@
+{
+  "name": "Persistent Specimen",
+  "manaCost": "{B}",
+  "type": "Creature — Skeleton",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{B}: Return this card from your graveyard to the battlefield tapped."
+}

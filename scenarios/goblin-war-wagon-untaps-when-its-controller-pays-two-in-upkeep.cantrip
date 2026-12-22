@@ -1,0 +1,51 @@
+# Goblin War Wagon: "doesn't untap during your untap step"; "at the beginning of your upkeep, you may pay {2}. If you do, untap
+# this creature" (CR 502.2, 603.2, 118.3). It attacks on turn 3 and stays tapped; on turn 5 upkeep Bot1 pays {2} from two Moxen
+# and the Wagon untaps.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Goblin War Wagon
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goblin War Wagon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin War Wagon > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 17
+? Bot1.Battlefield.Goblin War Wagon.Tapped = true
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Goblin War Wagon.Tapped = false
+Bot2.Life = 17

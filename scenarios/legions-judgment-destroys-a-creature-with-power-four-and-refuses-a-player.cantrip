@@ -1,0 +1,63 @@
+# Legion's Judgment ({2}{W}, sorcery): "Destroy target creature with power 4 or greater." Bot2's Kozilek's Channeler (a 4/4) is
+# the only legal target and is destroyed (CR 701.8). Bot2 as a player is not a creature, so that cast is refused.
+# Bot1 pays {2}{W} with three Mox Pearls; Bot2 pays {5} with five Mox Pearls for the Channeler on turn 2.
+
+[Bot1 Deck]
+Legion's Judgment
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Kozilek's Channeler
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Battlefield.Mox Pearl#5.Activate
+Bot2.Hand.Kozilek's Channeler.Cast
+Bot2.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+! Bot1.Hand.Legion's Judgment.Cast(Bot2)
+Bot1.Hand.Legion's Judgment.Cast(Bot2.Battlefield.Kozilek's Channeler)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Kozilek's Channeler
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Kozilek's Channeler
+Bot1.Graveyard = Legion's Judgment

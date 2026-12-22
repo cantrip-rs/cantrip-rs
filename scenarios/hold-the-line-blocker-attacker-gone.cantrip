@@ -1,0 +1,64 @@
+# Hold the Line ({1}{W}{W}, instant) pumps a blocking creature even after its attacker has left combat: Bot2 attacks with Memnite,
+# Bot1 blocks with Ornithopter, then Bot1 Bolts the attacker. The blocker is still blocking, so Hold the Line gives it +7/+7 (7/9),
+# and the attacker's removal deals no damage to anyone. Everything returns to 0/2 at cleanup (CR 509.1, 611.2c, 514.2).
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Pearl
+Hold the Line
+Lightning Bolt
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Hold the Line.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 7
+? Bot1.Battlefield.Ornithopter.Toughness = 9
+[T5 Bot1.Main1]
+
+? Bot2.Graveyard = Memnite
+? Bot1.Graveyard = Hold the Line; Lightning Bolt
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Life = 20
+? Bot2.Life = 20
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Hold the Line; Lightning Bolt
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Dross Ripper",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Phyrexian Dog",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}{B}: This creature gets +1/+1 until end of turn."
+}

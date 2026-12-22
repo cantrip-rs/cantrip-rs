@@ -1,0 +1,6 @@
+{
+  "name": "Inspired Charge",
+  "manaCost": "{2}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +2/+1 until end of turn."
+}

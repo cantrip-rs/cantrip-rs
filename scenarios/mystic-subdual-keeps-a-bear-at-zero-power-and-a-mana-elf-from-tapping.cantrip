@@ -1,0 +1,38 @@
+# Mystic Subdual ({1}{U} Aura, flash): the enchanted creature gets -2/-0 and loses all abilities for as long as the aura is on it (CR 613.1f, 613.4c). Bot1's Llanowar Elves taps for {G} on turn 3
+# and that {G} and a Mox Sapphire pay for the Subdual on the Elves. They are then a -1/1 that cannot tap for mana on turn 5 (the ability is not offered), and the -1 power
+# is not a until-end-of-turn effect: it is still there two turns later.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Llanowar Elves
+Mystic Subdual
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Mystic Subdual.Cast(Bot1.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = -1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Llanowar Elves.Activate
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = -1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

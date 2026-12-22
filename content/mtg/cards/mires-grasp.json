@@ -1,0 +1,6 @@
+{
+  "name": "Mire's Grasp",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets -3/-3."
+}

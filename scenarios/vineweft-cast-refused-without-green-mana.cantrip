@@ -1,0 +1,28 @@
+# Vineweft ({G}): refused without green mana. Enough mana is on the battlefield for the whole cost (1 mana), but one of the green pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a green source is cast next and the Vineweft is paid for exactly.
+
+[Bot1 Deck]
+Vineweft
+Memnite
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Vineweft.Cast(Memnite; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vineweft.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vineweft.Tapped = false

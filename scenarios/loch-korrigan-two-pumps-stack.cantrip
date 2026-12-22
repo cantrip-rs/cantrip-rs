@@ -1,0 +1,45 @@
+# Loch Korrigan's pump stacks: on turn 3 two Swamps each pay {U/B} for a +1/+1 (two pass pairs, one per activation), so it is 3/3 and attacks
+# for 3: Bot2 at 17.
+
+[Bot1 Deck]
+Black Lotus
+Loch Korrigan
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Loch Korrigan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Loch Korrigan.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Loch Korrigan.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loch Korrigan.Power = 3
+[T3 Bot1.Attackers]
+Bot1.Attack(Loch Korrigan > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

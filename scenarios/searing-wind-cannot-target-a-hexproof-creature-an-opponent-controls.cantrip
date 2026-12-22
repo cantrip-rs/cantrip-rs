@@ -1,0 +1,39 @@
+# Sylvan Caryatid has hexproof (CR 702.11b): Bot1 cannot target it with Searing Wind ({8}{R}), and the refusal names it. Three Black
+# Lotus give nine on turn 3 (one red). The Wind aimed at Bot2 is the positive control: Bot2 goes 20 -> 10 and the Caryatid is unharmed.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Searing Wind
+Island x20
+[Bot2 Deck]
+Forest
+Mox Emerald
+Sylvan Caryatid
+Forest x16
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sylvan Caryatid.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Searing Wind.Cast(Bot2.Battlefield.Sylvan Caryatid)
+Bot1.Hand.Searing Wind.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 10
+Bot2.Battlefield = Forest; Mox Emerald; Sylvan Caryatid
+Bot2.Battlefield.Sylvan Caryatid.Damage = 0

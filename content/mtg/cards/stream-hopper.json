@@ -1,0 +1,8 @@
+{
+  "name": "Stream Hopper",
+  "manaCost": "{U/R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U/R}: This creature gains flying until end of turn."
+}

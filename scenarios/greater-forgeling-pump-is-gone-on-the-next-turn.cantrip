@@ -1,0 +1,48 @@
+# Greater Forgeling ({3}{R}{R}, base 3/4): "{1}{R}: This creature gets +3/-3 until end of turn." Turn 3 Mox Ruby and Mountain pump
+# it in Bot1's main phase to 6/1; on Bot2's turn 4 it is back to 3/4, and it is still 3/4 on Bot1's turn 5 (CR 611.2a, 514.2).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mountain
+Greater Forgeling
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Greater Forgeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Greater Forgeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greater Forgeling.Power = 6
+? Bot1.Battlefield.Greater Forgeling.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Greater Forgeling.Power = 3
+? Bot1.Battlefield.Greater Forgeling.Toughness = 4
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Greater Forgeling.Power = 3
+? Bot1.Battlefield.Greater Forgeling.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Greater Forgeling.Power = 3
+Bot1.Battlefield.Greater Forgeling.Toughness = 4
+Bot1.Battlefield.Greater Forgeling.Damage = 0

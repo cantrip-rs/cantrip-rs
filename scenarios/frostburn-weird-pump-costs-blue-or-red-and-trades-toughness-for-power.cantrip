@@ -1,0 +1,38 @@
+# Frostburn Weird's {U/R} ability gives +1/-1 until end of turn; hybrid cost is paid by either blue or red.
+[Bot1 Deck]
+Black Lotus
+Frostburn Weird
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frostburn Weird.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Frostburn Weird.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostburn Weird.Power = 2
+? Bot1.Battlefield.Frostburn Weird.Toughness = 3
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Frostburn Weird.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostburn Weird.Power = 3
+? Bot1.Battlefield.Frostburn Weird.Toughness = 2
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Frostburn Weird.Power = 1
+? Bot1.Battlefield.Frostburn Weird.Toughness = 4
+[Expect]
+Bot1.Battlefield.Frostburn Weird.Power = 1
+Bot1.Battlefield.Frostburn Weird.Toughness = 4

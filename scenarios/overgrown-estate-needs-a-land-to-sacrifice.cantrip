@@ -1,0 +1,32 @@
+# With no land on the battlefield, Overgrown Estate has nothing to sacrifice, so its ability is refused and Bot1 stays at 20 life (CR 602.2).
+[Bot1 Deck]
+Overgrown Estate
+Mox Pearl
+Mox Jet
+Black Lotus
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overgrown Estate.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Overgrown Estate.Activate(Cost: short)
+[T2 Bot2.Main1]
+[Expect]
+Bot1.Life = 20

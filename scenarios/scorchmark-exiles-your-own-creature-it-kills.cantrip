@@ -1,0 +1,28 @@
+# Scorchmark ({1}{R}): 2 damage to target creature; if it would die this turn, exile it instead (CR 614.1a). The target may be
+# Bot1's own creature: Bot1's Ornithopter (0/2) dies to the 2 damage and is exiled, not put into the graveyard.
+[Bot1 Deck]
+Mox Ruby
+Ornithopter
+Scorchmark
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scorchmark.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Ornithopter.Toughness = 2
+Bot1.Graveyard = Scorchmark

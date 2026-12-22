@@ -1,0 +1,37 @@
+# Military Discipline {W} (flash Aura): enchanted creature gets +1/+0 (Oracle). Bot1 casts it on its own turn 3 on Ornithopter (0/2) with Mox Pearl's white,
+# so Ornithopter becomes 1/2. First strike is granted until end of turn and is not checked here.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Military Discipline
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Military Discipline.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2

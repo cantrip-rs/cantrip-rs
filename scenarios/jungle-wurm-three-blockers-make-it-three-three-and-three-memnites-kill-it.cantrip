@@ -1,0 +1,57 @@
+# Jungle Wurm (5/5): three Memnites (1/1) block it, two beyond the first, so it gets -2/-2 for the turn and is a 3/3 (CR 509.1h, 608.2h). The three Memnites deal 3 damage, exactly lethal
+# for a 3/3 (704.5g), and it deals 3 damage, killing all three: only a -2/-2 leaves both sides dead (-1/-1 would leave a 4/4 that survives, -3/-3 a 2/2 that kills only two).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Jungle Wurm
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jungle Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jungle Wurm > Bot2)
+Bot2.Block(Memnite#1 > Jungle Wurm; Memnite#2 > Jungle Wurm; Memnite#3 > Jungle Wurm)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jungle Wurm.Power = 3
+? Bot1.Battlefield.Jungle Wurm.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Jungle Wurm; Black Lotus
+Bot2.Graveyard = Memnite; Memnite; Memnite

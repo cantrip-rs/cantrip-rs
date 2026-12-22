@@ -1,0 +1,67 @@
+# Plated Rootwalla (3/3, {4}{G}): "{2}{G}: This creature gets +3/+3 until end of turn. Activate only once each turn."
+# Bot1 casts it on turn 1 with six Moxen (five of their mana pays {4}{G} exactly; the sixth mana is left over and empties). On turn 3 Emerald#1,
+# Ruby#1 and Ruby#2 pay {2}{G} exactly (the pool is empty after) and it is a 6/6 that attacks (20 -> 14); a second activation in
+# combat (Emerald#2, Ruby#3 and Ruby#4 would pay it) is refused, once each turn. On turn 5 it is a 3/3 again and can be pumped again.
+
+[Bot1 Deck]
+Plated Rootwalla
+Mox Emerald
+Mox Ruby x4
+Mox Emerald
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Plated Rootwalla.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Plated Rootwalla.Power = 3
+? Bot1.Battlefield.Plated Rootwalla.Toughness = 3
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Plated Rootwalla.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Plated Rootwalla.Power = 6
+Bot1.Attack(Plated Rootwalla > Bot2)
+? Bot1.Battlefield.Plated Rootwalla.Toughness = 6
+! Bot1.Battlefield.Plated Rootwalla.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Plated Rootwalla.Power = 3
+? Bot1.Battlefield.Plated Rootwalla.Toughness = 3
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Plated Rootwalla.Activate
+Bot1.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Plated Rootwalla.Power = 6
+Bot2.Life = 14

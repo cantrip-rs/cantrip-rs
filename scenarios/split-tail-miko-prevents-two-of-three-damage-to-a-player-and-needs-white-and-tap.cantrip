@@ -1,0 +1,48 @@
+# Split-Tail Miko ({W},{T}): "Prevent the next 2 damage that would be dealt to any target this turn." (CR 615.7). On turn 3 Bot1 spends the white of Mox Pearl on Defiant Strike,
+# so the ability is refused for want of white mana (the Mox Sapphire beside it makes only blue, CR 118.3); a second Mox Pearl pays, Bot1 targets itself and
+# Lightning Bolt then takes 1 life (3 damage, 2 prevented): 19. Miko is tapped, so a second activation is refused for its {T} (CR 602.5a), Pearl or no Pearl.
+
+[Bot1 Deck]
+Split-Tail Miko
+Grizzly Bears
+Defiant Strike
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Split-Tail Miko.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Defiant Strike.Cast(Bot1.Battlefield.Split-Tail Miko)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Split-Tail Miko.Activate(Bot1; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Split-Tail Miko.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Split-Tail Miko.Tapped = true

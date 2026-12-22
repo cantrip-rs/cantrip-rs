@@ -1,0 +1,6 @@
+{
+  "name": "Parasitic Bond",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, this Aura deals 2 damage to that player."
+}

@@ -1,0 +1,48 @@
+# Hold the Line cast while nothing is blocking affects no creature: Bot1's attacking Ornithopter is unblocked and Bot2 takes 0 (its power is 0),
+# and Bot2's own Ornithopter stays 0/2 (CR 509.1, 611.2c).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Hold the Line
+Ornithopter
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Hold the Line.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Life = 20
+Bot1.Life = 20

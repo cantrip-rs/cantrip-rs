@@ -1,0 +1,6 @@
+{
+  "name": "Harrowing Journey",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player draws three cards and loses 3 life."
+}

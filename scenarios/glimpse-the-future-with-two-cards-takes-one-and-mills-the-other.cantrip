@@ -1,0 +1,34 @@
+# Glimpse the Future with only two cards in the library: it looks at both (Lightning Bolt and Ponder, with nothing else left), Bot1
+# takes the Lightning Bolt, and the Ponder goes to the graveyard. The library is empty afterwards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Glimpse the Future
+Island
+Island
+Island
+Ponder
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glimpse the Future.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Ponder)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Lightning Bolt
+Bot1.Graveyard = Glimpse the Future; Ponder
+Bot1.Library.Count = 0

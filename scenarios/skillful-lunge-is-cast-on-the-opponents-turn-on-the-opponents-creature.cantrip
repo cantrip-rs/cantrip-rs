@@ -1,0 +1,42 @@
+# Skillful Lunge ({1}{W}) is an instant (CR 117.1a): Bot1 casts it during Bot2's turn 2, after Bot2's Ornithopter resolved, on Bot2's creature
+# ("Target creature gets +2/+0 and gains first strike until end of turn."). Two Mox Pearls pay exactly {1}{W}. Bot2's Ornithopter is 2/2 with
+# first strike and flying for the turn and 0/2 flying again on turn 3 (CR 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Skillful Lunge
+Island x17
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Skillful Lunge.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Skillful Lunge
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Keywords = Flying

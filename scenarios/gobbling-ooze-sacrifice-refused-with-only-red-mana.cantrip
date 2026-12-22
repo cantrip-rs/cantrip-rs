@@ -1,0 +1,49 @@
+# Gobbling Ooze ({4}{G} 3/3; {G}, sacrifice another creature: +1/+1 counter). Memnite is cast on turn 1, and the Ooze with Black Lotus green,
+# a Mountain and Mox Ruby. On turn 3 only red sources are untapped, and Memnite is there to sacrifice: the ability is refused for want of {G}
+# (CR 602.2b). Bot1 then plays a Forest, pays {G} and sacrifices Memnite: the Ooze is 4/4.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Memnite
+Gobbling Ooze
+Mox Ruby
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gobbling Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Gobbling Ooze.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gobbling Ooze.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gobbling Ooze.Power = 4
+Bot1.Battlefield.Gobbling Ooze.Toughness = 4

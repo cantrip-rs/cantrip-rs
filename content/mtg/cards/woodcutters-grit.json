@@ -1,0 +1,6 @@
+{
+  "name": "Woodcutter's Grit",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gets +3/+3 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)"
+}

@@ -1,0 +1,58 @@
+# Slash of Talons {W} deals 2 damage to target attacking or blocking creature (Oracle). Bot1's Savannah Lions attacks on turn 3 and Bot2 blocks with Ageless
+# Guardian (1/4). The 2 damage is exact: Guardian has 2 damage marked and 4 toughness, so the spell leaves it alive (CR 704.5g: lethal only at
+# damage >= toughness). The scenario ends before combat damage, so the 2 is the only damage on it.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Mox Ruby
+Mox Jet
+Slash of Talons
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mox Pearl
+Ageless Guardian
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Ageless Guardian > Savannah Lions)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Slash of Talons.Cast(Bot2.Battlefield.Ageless Guardian)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ageless Guardian.Damage = 2
+
+[Expect]
+Bot2.Battlefield.Ageless Guardian.Damage = 2
+Bot2.Battlefield.Ageless Guardian.Toughness = 4

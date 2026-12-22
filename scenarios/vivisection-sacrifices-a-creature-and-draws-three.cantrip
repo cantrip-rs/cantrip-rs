@@ -1,0 +1,35 @@
+# Vivisection's additional cost sacrifices a creature (CR 118.8) and the spell draws three cards. Ornithopter is on the battlefield
+# when the cast is paid with Black Lotus (blue) and an Island, so it is the creature sacrificed; the Lotus, the Ornithopter and
+# Vivisection go to the graveyard, and three cards are drawn. Bot1 is on the play, so the only draws come from the spell.
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Vivisection
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vivisection.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 17
+Bot1.Graveyard.Count = 3

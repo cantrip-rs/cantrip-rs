@@ -1,0 +1,6 @@
+{
+  "name": "Goblin Rally",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create four 1/1 red Goblin creature tokens."
+}

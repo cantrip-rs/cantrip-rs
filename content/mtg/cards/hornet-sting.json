@@ -1,0 +1,6 @@
+{
+  "name": "Hornet Sting",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Hornet Sting deals 1 damage to any target."
+}

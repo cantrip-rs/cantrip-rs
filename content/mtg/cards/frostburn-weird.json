@@ -1,0 +1,8 @@
+{
+  "name": "Frostburn Weird",
+  "manaCost": "{U/R}{U/R}",
+  "type": "Creature — Weird",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{U/R}: This creature gets +1/-1 until end of turn."
+}

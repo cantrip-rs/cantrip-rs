@@ -1,0 +1,44 @@
+# Flame-Blessed Bolt's exile-if-it-would-die lasts only that turn: Frostburn Weird (1/4) survives 2 damage on turn 3, and when Lightning Bolt and Shock kill it on turn 5 it goes to the graveyard (CR 611.2a).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Frostburn Weird
+Flame-Blessed Bolt
+Lightning Bolt
+Mountain
+Shock
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frostburn Weird.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flame-Blessed Bolt.Cast(Bot1.Battlefield.Frostburn Weird)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostburn Weird.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frostburn Weird)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Frostburn Weird)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Frostburn Weird; Shock; Lightning Bolt; Flame-Blessed Bolt; Black Lotus
+Bot1.Life = 20

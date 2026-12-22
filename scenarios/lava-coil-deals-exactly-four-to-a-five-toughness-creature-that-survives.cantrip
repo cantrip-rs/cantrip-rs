@@ -1,0 +1,49 @@
+# Lava Coil deals exactly 4 damage to target creature (Oracle). Bot1 casts Barkweave Crusher (2/5) on turn 1 with four Moxen. On turn 3 Lava Coil
+# targets the Crusher: it survives with exactly 4 damage marked, and is not exiled (it would not die this turn).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Barkweave Crusher
+Lava Coil
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Barkweave Crusher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lava Coil.Cast(Bot1.Battlefield.Barkweave Crusher)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Barkweave Crusher.Damage = 4
+Bot1.Battlefield.Barkweave Crusher.Toughness = 5

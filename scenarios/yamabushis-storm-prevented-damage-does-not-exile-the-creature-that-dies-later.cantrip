@@ -1,0 +1,61 @@
+# Yamabushi's Storm is a red source: Sea Sprite (1/1, protection from red) has its 1 damage prevented, so Storm never dealt it
+# damage. Sea Sprite was not "dealt damage this way", so the exile replacement does not apply (CR 614.1a, 615). Infernal Grasp
+# destroys it on a later turn and it goes to the graveyard, not exile.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Sea Sprite
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Yamabushi's Storm
+Infernal Grasp
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sea Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Yamabushi's Storm.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sea Sprite.Damage = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Sea Sprite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Sea Sprite
+Exile.Count = 0

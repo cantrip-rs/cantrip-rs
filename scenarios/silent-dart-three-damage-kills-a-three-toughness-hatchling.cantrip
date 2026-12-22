@@ -1,0 +1,50 @@
+# Silent Dart ({4}, {T}, sacrifice: 3 damage to target creature) kills Bot2's Drake Hatchling (1/3). A 2-damage version would not.
+# Turn 1: Mox Ruby, Mox Jet and Mox Emerald are cast for nothing; Mountain pays Silent Dart's {1}. Turn 3: the three Moxen and Mountain
+# pay {4}.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Silent Dart
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Drake Hatchling
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Silent Dart.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Drake Hatchling.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Silent Dart.Activate(Bot2.Battlefield.Drake Hatchling)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Drake Hatchling; Black Lotus

@@ -1,0 +1,37 @@
+# Perilous Shadow ({2}{B}{B} 0/4; {1}{B}: +2/+2 until end of turn). Cast on turn 1 with Mox Jet and Black Lotus. On turn 3 the Mox is the
+# only source untapped, so the {1}{B} pump is exactly one mana short and refused (CR 602.2b). Bot1 then plays a Swamp, pays {1}{B} from it
+# and the Mox, and the Shadow is 2/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Perilous Shadow
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Perilous Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Perilous Shadow.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Perilous Shadow.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Perilous Shadow.Power = 2
+Bot1.Battlefield.Perilous Shadow.Toughness = 6

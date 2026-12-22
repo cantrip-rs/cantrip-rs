@@ -1,0 +1,6 @@
+{
+  "name": "Opportunity",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Target player draws four cards."
+}

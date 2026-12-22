@@ -1,0 +1,55 @@
+# Collective Nightmare ({2}{B}, Convoke, instant): each creature tapped pays {1} or one mana of its colour (CR 702.51a). Bot1 has no mana left after casting a Black Knight with two Mox Jets, then taps
+# the Knight (pays {B}), a Memnite and an Ornithopter (pay {1} each) for the whole cost. A player is refused as target (CR 115.1); Bot2's Wall of Stone (0/8) becomes -3/5 for the turn
+# and is 0/8 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Black Knight
+Memnite
+Ornithopter
+Collective Nightmare
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Black Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Collective Nightmare.Cast(Bot2; Convoke: Black Knight, Memnite, Ornithopter)
+Bot1.Hand.Collective Nightmare.Cast(Bot2.Battlefield.Wall of Stone; Convoke: Black Knight, Memnite, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Power = -3
+? Bot2.Battlefield.Wall of Stone.Toughness = 5
+? Bot1.Battlefield.Black Knight.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Wall of Stone.Power = 0
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot1.Graveyard = Collective Nightmare
+Bot1.Battlefield.Ornithopter.Tapped = true

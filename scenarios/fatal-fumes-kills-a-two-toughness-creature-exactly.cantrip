@@ -1,0 +1,37 @@
+# Fatal Fumes ({3}{B}): -4/-2 until end of turn. Bot2's Grizzly Bears (2/2) get toughness 2 - 2 = 0 and die to the state-based action for toughness 0 or less (CR 704.5f); with only -1 toughness
+# (a smaller penalty) they would live. Paid with a Black Lotus (BBB) and a Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Fatal Fumes
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fatal Fumes.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Fatal Fumes; Black Lotus

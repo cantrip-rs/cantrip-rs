@@ -1,0 +1,53 @@
+# Amphin Pathmage ({3}{U} 3/2, {2}{U}: target creature can't be blocked this turn). Turn 1: Black Lotus (blue) and an Island pay the
+# cast. Turn 3: Mox Sapphire and two Islands pay {2}{U} to make the Pathmage unblockable. Bot2's Ornithopter may not block the Pathmage
+# (refused, CR 509.1b) but blocks Bot1's own Ornithopter (the control), so only the Pathmage connects: Bot2 goes to 17.
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Amphin Pathmage
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Amphin Pathmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Amphin Pathmage.Activate(Bot1.Battlefield.Amphin Pathmage)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Amphin Pathmage > Bot2; Ornithopter > Bot2)
+! Bot2.Block(Ornithopter > Amphin Pathmage)
+Bot2.Block(Ornithopter > Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Amphin Pathmage.Power = 3

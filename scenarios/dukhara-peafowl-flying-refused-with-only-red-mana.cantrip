@@ -1,0 +1,35 @@
+# Dukhara Peafowl ({4} 2/4; {U}: flying until end of turn). Cast on turn 1 with Black Lotus and a Mountain. On turn 3 the Mountain is the only
+# source untapped: {U} can't be paid from red mana, so the ability is refused (CR 602.2b). Bot1 then plays an Island and pays {U} from it.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Dukhara Peafowl
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dukhara Peafowl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dukhara Peafowl.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Dukhara Peafowl.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Dukhara Peafowl.Power = 2
+Bot1.Battlefield.Dukhara Peafowl.Toughness = 4

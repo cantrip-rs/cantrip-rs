@@ -1,0 +1,6 @@
+{
+  "name": "Tremor",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Tremor deals 1 damage to each creature without flying."
+}

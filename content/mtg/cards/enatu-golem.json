@@ -1,0 +1,8 @@
+{
+  "name": "Enatu Golem",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "When this creature dies, you gain 4 life."
+}

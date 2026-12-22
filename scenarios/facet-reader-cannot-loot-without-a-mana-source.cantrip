@@ -1,0 +1,23 @@
+# Facet Reader's loot costs {1}: Black Lotus pays the cast on turn 1 and is sacrificed, so the turn-3 activation is refused.
+[Bot1 Deck]
+Black Lotus
+Facet Reader
+Island x25
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Facet Reader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Facet Reader.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Library.Count = 19
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,40 @@
+# Cudgel Troll ({2}{G}{G} 4/3, {G}: Regenerate). Turn 1: Mox Emerald (G) and Black Lotus (green) pay the cast. Turn 3: Repulsor Rays
+# deals 3 damage (lethal); the regeneration shield from {G} (Forest) is set up before the spell resolves, so the Troll survives with its
+# damage removed (CR 701.19a, 614.8).
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Cudgel Troll
+Repulsor Rays
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cudgel Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Repulsor Rays.Cast(Bot1.Battlefield.Cudgel Troll)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Cudgel Troll.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cudgel Troll.Power = 4
+Bot1.Battlefield.Cudgel Troll.Damage = 0

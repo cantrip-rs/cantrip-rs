@@ -1,0 +1,6 @@
+{
+  "name": "Legion's Judgment",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with power 4 or greater."
+}

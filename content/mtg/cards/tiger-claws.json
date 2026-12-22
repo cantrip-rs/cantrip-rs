@@ -1,0 +1,9 @@
+{
+  "name": "Tiger Claws",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +1/+1 and has trample.",
+  "keywords": [
+    "Flash"
+  ]
+}

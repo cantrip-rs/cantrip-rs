@@ -1,0 +1,8 @@
+{
+  "name": "Weaselback Redcap",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{R}: This creature gets +2/+0 until end of turn."
+}

@@ -1,0 +1,37 @@
+# Military Discipline has flash (Oracle): Bot1 casts it in Bot2's end step on turn 2 with Mox Pearl's white, on Ornithopter (0/2), which
+# becomes 1/2. Corner case: the Aura is cast at instant timing on an opponent's turn, not on Bot1's own turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Military Discipline
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Military Discipline.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2

@@ -1,0 +1,29 @@
+# Steam Blast costs three mana: Mox Ruby and Mox Sapphire make two, so the cast is refused. Ornithopter and Memnite both survive at full life.
+[Bot1 Deck]
+Ornithopter
+Mox Ruby
+Mox Sapphire
+Steam Blast
+Island x20
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Steam Blast.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,21 @@
+# Scare Tactics ({B}): refused one mana short. The sources on the battlefield give 0 of the 1 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Scare Tactics is then paid for exactly.
+
+[Bot1 Deck]
+Scare Tactics
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Scare Tactics.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scare Tactics.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Scare Tactics

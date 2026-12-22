@@ -1,0 +1,8 @@
+{
+  "name": "Lightning-Core Excavator",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Golem",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{5}, {T}, Sacrifice this creature: It deals 3 damage to any target."
+}

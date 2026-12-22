@@ -1,0 +1,6 @@
+{
+  "name": "Desert Sandstorm",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Desert Sandstorm deals 1 damage to each creature."
+}

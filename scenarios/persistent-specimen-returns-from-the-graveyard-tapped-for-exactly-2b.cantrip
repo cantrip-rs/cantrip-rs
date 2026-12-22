@@ -1,0 +1,47 @@
+# Bot2's Lightning Bolt kills Persistent Specimen (1/1, {B}). Its graveyard ability costs {2}{B}. On turn 3 Bot1 has only
+# two mana (Mox Jet, Mox Sapphire) and no land in play, so the ability is refused with Mana: short. Playing a Swamp makes
+# three mana, which pays {2}{B}: the Specimen returns to the battlefield tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Persistent Specimen
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Persistent Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Persistent Specimen)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Persistent Specimen
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Persistent Specimen.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Persistent Specimen.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Persistent Specimen.Tapped = true
+? Bot1.Mana =

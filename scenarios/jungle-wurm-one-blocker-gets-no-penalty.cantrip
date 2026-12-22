@@ -1,0 +1,60 @@
+# Jungle Wurm (5/5, {3}{G}{G}): whenever it becomes blocked, it gets -1/-1 for each blocker beyond the first. One blocker
+# (Grizzly Bears) means no penalty: the Wurm stays 5/5, takes 2, and the Bears die (CR 509.1h, 608.2h).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Jungle Wurm
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jungle Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jungle Wurm > Bot2)
+Bot2.Block(Grizzly Bears > Jungle Wurm)
+? Bot1.Battlefield.Jungle Wurm.Power = 5
+? Bot1.Battlefield.Jungle Wurm.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jungle Wurm.Power = 5
+Bot1.Battlefield.Jungle Wurm.Damage = 2
+Bot2.Graveyard = Grizzly Bears

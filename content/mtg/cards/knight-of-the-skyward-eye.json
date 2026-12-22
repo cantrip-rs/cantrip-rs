@@ -1,0 +1,8 @@
+{
+  "name": "Knight of the Skyward Eye",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}{G}: This creature gets +3/+3 until end of turn. Activate only once each turn."
+}

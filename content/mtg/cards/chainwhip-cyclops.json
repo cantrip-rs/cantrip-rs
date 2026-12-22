@@ -1,0 +1,8 @@
+{
+  "name": "Chainwhip Cyclops",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Cyclops Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{3}{R}: Target creature can't block this turn."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Void Helix",
+  "manaCost": "{4}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Void Helix deals 5 damage to any target and you gain 5 life."
+}

@@ -1,0 +1,44 @@
+# Parasitic Bond deals 2 damage to the enchanted creature's controller at that player's upkeep, so Bot2 takes it when Bot2's creature is enchanted (CR 503.1a, 603.2).
+[Bot1 Deck]
+Black Lotus
+Parasitic Bond
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Parasitic Bond.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Life = 18
+? Bot1.Life = 20
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

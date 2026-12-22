@@ -1,0 +1,8 @@
+{
+  "name": "Anodet Lurker",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, you gain 3 life."
+}

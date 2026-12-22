@@ -1,0 +1,8 @@
+{
+  "name": "Hopping Automaton",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{0}: This creature gets -1/-1 and gains flying until end of turn."
+}

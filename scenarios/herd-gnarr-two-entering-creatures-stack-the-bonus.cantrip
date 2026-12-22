@@ -1,0 +1,59 @@
+# Two creatures of Bot1's entering in the same turn each give Herd Gnarr +2/+2, so it is 6/6 on turn 3 after Ornithopter and
+# Elvish Mystic enter, and back to 2/2 on turn 5 (CR 603.2, 611.2a).
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Elvish Mystic
+Herd Gnarr
+Ornithopter
+Plains x8
+
+[Bot2 Deck]
+Forest
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Herd Gnarr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herd Gnarr.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herd Gnarr.Power = 6
+? Bot1.Battlefield.Herd Gnarr.Toughness = 6
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Herd Gnarr.Power = 2
+Bot1.Battlefield.Herd Gnarr.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Elvish Mystic.Power = 1

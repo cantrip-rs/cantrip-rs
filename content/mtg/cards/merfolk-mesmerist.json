@@ -1,0 +1,8 @@
+{
+  "name": "Merfolk Mesmerist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{U}, {T}: Target player mills two cards."
+}

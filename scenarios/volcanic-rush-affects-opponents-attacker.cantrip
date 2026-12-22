@@ -1,0 +1,39 @@
+# Volcanic Rush affects an opponent's attacking creature too: Bot1 casts it during Bot2's combat, so Bot2's attacking Memnite becomes
+# 3/1 with trample and deals 3 to Bot1 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Volcanic Rush
+Mountain x16
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Volcanic Rush.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = Trample
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17

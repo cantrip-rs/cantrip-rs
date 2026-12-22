@@ -1,0 +1,42 @@
+# Elite Arrester ({1}{U}, {T}: tap target creature). On turn 3 Bot1 has only its Plains untapped (one mana, W), so the tap is one mana short
+# and is refused (CR 602.2b). Bot1 then plays Island and pays {1}{U} with Plains and Island, tapping Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Plains
+Elite Arrester
+Island
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Arrester.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Elite Arrester.Activate(Bot2.Battlefield.Grizzly Bears; Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Elite Arrester.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Elite Arrester.Tapped = true
+Bot2.Life = 20

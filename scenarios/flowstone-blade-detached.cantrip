@@ -1,0 +1,41 @@
+# Flowstone Blade ({R} aura, "{R}: Enchanted creature gets +1/-1 until end of turn"): the bonus from one activation on Bot2's Ornithopter
+# (0/2) remains after Bot2's Disenchant removes the Blade in the same turn, so the Ornithopter is 1/1 (CR 611.2a).
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Flowstone Blade
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flowstone Blade.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Flowstone Blade.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Flowstone Blade)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Graveyard = Flowstone Blade

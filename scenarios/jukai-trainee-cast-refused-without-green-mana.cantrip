@@ -1,0 +1,27 @@
+# Jukai Trainee ({1}{G}): refused without green mana. Enough mana is on the battlefield for the whole cost (2 mana), but one of the green pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a green source is cast next and the Jukai Trainee is paid for exactly.
+
+[Bot1 Deck]
+Jukai Trainee
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Jukai Trainee.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jukai Trainee.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jukai Trainee.Tapped = false

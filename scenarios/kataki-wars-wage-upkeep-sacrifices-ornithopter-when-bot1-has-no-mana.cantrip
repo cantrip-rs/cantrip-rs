@@ -1,0 +1,33 @@
+# Kataki, War's Wage ({1}{W} 2/1 legendary) gives every artifact "At the beginning of your upkeep, sacrifice this artifact unless you
+# pay {1}." Turn 1: Black Lotus (white) pays {1}{W} and Ornithopter costs nothing. On turn 3 Bot1 has no untapped mana at upkeep: the trigger
+# resolves first, then paying {1} is refused (nothing to pay with) and the Ornithopter is sacrificed (CR 603.1, 118.1, 701.21a).
+[Bot1 Deck]
+Black Lotus
+Kataki, War's Wage
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kataki, War's Wage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Ornithopter; Black Lotus
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot1.Battlefield.Kataki, War's Wage.Power = 2

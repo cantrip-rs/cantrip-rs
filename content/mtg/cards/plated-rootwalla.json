@@ -1,0 +1,8 @@
+{
+  "name": "Plated Rootwalla",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Lizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}{G}: This creature gets +3/+3 until end of turn. Activate only once each turn."
+}

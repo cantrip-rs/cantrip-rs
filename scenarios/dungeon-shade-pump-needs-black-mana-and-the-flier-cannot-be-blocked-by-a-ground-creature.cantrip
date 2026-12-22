@@ -1,0 +1,52 @@
+# Dungeon Shade ({3}{B}, 1/1 flying): "{B}: +1/+1 until end of turn." It is cast on turn 1 with a Black Lotus (BBB) and a Mox Ruby. On turn 3 a Mox Pearl's {W} and the untapped Ruby's {R} are available (no black)
+# and the pump is refused (CR 601.2f); the Mox Jet is cast only afterwards and its {B} pays it: a 2/2 until end of turn (1/1 again on turn 5, CR 514.2). Bot2's untapped Memnite (no flying or
+# reach) cannot block it, so it hits for 2 (20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Dungeon Shade
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dungeon Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Dungeon Shade.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dungeon Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dungeon Shade.Power = 2
+? Bot1.Battlefield.Dungeon Shade.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dungeon Shade > Bot2)
+! Bot2.Block(Memnite > Dungeon Shade)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Dungeon Shade.Power = 1
+? Bot1.Battlefield.Dungeon Shade.Toughness = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dungeon Shade.Power = 1

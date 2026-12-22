@@ -1,0 +1,56 @@
+# Goblin Elite Infantry {1}{R} 2/2: "Whenever this creature blocks or becomes blocked, it gets -1/-1 until end of turn" (Oracle). It blocks Grizzly Bears
+# (2/2) on turn 4: the trigger makes it 1/1, so Bears' 2 damage kills it, and it deals 1 to Bears.
+
+[Bot1 Deck]
+Goblin Elite Infantry
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Elite Infantry.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Goblin Elite Infantry > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Goblin Elite Infantry.Power = 1
+? Bot1.Battlefield.Goblin Elite Infantry.Toughness = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Goblin Elite Infantry
+Bot2.Battlefield.Grizzly Bears.Damage = 1

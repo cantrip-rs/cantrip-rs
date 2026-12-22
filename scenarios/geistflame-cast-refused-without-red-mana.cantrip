@@ -1,0 +1,24 @@
+# Geistflame ({R}): refused without red mana. Enough mana is on the battlefield for the whole cost (1 mana), but one of the red pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a red source is cast next and the Geistflame is paid for exactly.
+
+[Bot1 Deck]
+Geistflame
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Geistflame.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geistflame.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Geistflame

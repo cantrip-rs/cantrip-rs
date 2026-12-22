@@ -1,0 +1,56 @@
+# Heavy Ballista ({3}{W} 2/3, {T}: 2 damage to target attacking or blocking creature). Black Lotus (white) and Mox Pearl pay the
+# cast on turn 1. Turn 3 Bot1's Ornithopter attacks, Bot2's Ornithopter blocks, and the Ballista taps to kill the blocker.
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Heavy Ballista
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heavy Ballista.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Ornithopter)
+Bot1.Battlefield.Heavy Ballista.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Heavy Ballista.Power = 2
+Bot1.Battlefield.Heavy Ballista.Toughness = 3

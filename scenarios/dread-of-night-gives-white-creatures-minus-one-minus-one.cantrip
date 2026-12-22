@@ -1,0 +1,43 @@
+# Dread of Night {B} (Oracle: White creatures get -1/-1). Mox Jet pays on turn 3. Bot2's Ageless Guardian (white 1/4) becomes 0/3.
+
+[Bot1 Deck]
+Mox Jet
+Dread of Night
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Ageless Guardian
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dread of Night.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ageless Guardian.Power = 0
+Bot2.Battlefield.Ageless Guardian.Toughness = 3

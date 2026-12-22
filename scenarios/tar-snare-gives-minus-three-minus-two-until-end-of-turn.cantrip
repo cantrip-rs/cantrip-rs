@@ -1,0 +1,49 @@
+# Tar Snare ({2}{B}): "Target creature gets -3/-2 until end of turn." Bot2's Craw Wurm (6/4) is a 3/2 when it resolves (CR 611.2a) and is not destroyed; it is 6/4 again on turn 4 (CR 514.2). A player is refused as its target (CR 115.1). Black Lotus pays it.
+
+[Bot1 Deck]
+Black Lotus
+Tar Snare
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Craw Wurm
+Island
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Tar Snare.Cast(Bot2)
+? Bot2.Battlefield.Craw Wurm.Power = 6
+Bot1.Hand.Tar Snare.Cast(Bot2.Battlefield.Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 3
+? Bot2.Battlefield.Craw Wurm.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Tar Snare; Black Lotus
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Toughness = 4

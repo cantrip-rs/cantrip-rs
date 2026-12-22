@@ -1,0 +1,56 @@
+# Forbidden Alchemy's flashback {6}{B} (CR 702.34): cast from the graveyard on turn 3 with seven mana, black from Black Lotus. Four
+# Moxen and the Lotus make exactly seven; Mox Jet stays untapped. Its first cast left the Island in the graveyard and the Plains on
+# top: Bot1 draws the Plains on turn 3, then the flashback looks at the next four (Forest, Mountain, Swamp, Swamp) and takes the Forest.
+# The card is exiled instead of staying in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Forbidden Alchemy
+Memnite
+Ornithopter
+Darksteel Myr
+Island
+Plains
+Forest
+Mountain
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forbidden Alchemy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Memnite; Darksteel Myr; Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Forbidden Alchemy.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Mountain; Swamp; Swamp)
+
+[Expect]
+Stack.Count = 0
+Exile = Forbidden Alchemy
+Bot1.Hand = Ornithopter; Plains; Forest
+Bot1.Battlefield.Mox Jet.Tapped = false

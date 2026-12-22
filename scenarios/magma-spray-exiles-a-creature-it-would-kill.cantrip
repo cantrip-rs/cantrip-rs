@@ -1,0 +1,42 @@
+# Magma Spray ({R} instant): 2 damage to target creature; if that creature would die this turn, exile it instead (CR 614.1, 614.6).
+# Ornithopter (0/2) dies to the spray, so it is exiled and never reaches the graveyard.
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Magma Spray
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Magma Spray.Cast(Bot2)
+Bot1.Hand.Magma Spray.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Exile.Ornithopter.Toughness = 2

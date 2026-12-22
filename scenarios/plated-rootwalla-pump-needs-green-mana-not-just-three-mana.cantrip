@@ -1,0 +1,45 @@
+# Plated Rootwalla ({4}{G}, 3/3): "{2}{G}: +3/+3 until end of turn. Activate only once each turn." It is cast on turn 1 with a Black Lotus (GGG), Mox Pearl and Mox Ruby. On turn 3 Mox Pearl, Mox Ruby and a Mox Jet cast
+# now give three mana ({W}{R}{B}) and no green, and the pump is refused (CR 601.2f); with Mox Emerald's {G} cast afterwards it is paid ({2}{G}) and the Rootwalla is a 6/6 until end of turn, a 3/3 on turn 5 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Plated Rootwalla
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plated Rootwalla.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Plated Rootwalla.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plated Rootwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plated Rootwalla.Power = 6
+? Bot1.Battlefield.Plated Rootwalla.Toughness = 6
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Plated Rootwalla.Power = 3
+
+[Expect]
+Bot1.Battlefield.Plated Rootwalla.Toughness = 3
+Bot1.Graveyard = Black Lotus

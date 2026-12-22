@@ -1,0 +1,6 @@
+{
+  "name": "Famine",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Famine deals 3 damage to each creature and each player."
+}

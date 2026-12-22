@@ -1,0 +1,32 @@
+# Aggressive Urge ({1}{G}): with Mox Emerald and Mox Pearl both tapped for mana (two in the pool, exactly the cost), targeting Bot1's
+# own Mox Pearl, a noncreature, is refused. Once the refusal is shown the spell is cast on Bot2's Ornithopter and that works.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Aggressive Urge
+Plains x4
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Aggressive Urge.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Aggressive Urge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot1.Graveyard = Aggressive Urge

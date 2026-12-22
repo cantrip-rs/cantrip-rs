@@ -1,0 +1,40 @@
+# Grove Rumbler (3/3, {2}{R}{G}, Trample): "Landfall - Whenever a land you control enters, this creature gets +2/+2 until end of turn."
+# Four Moxen pay {2}{R}{G} exactly. Bot1's Forest on turn 1 makes it 5/5 with trample; at cleanup it is a 3/3 again (CR 514.2).
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Grove Rumbler
+Forest
+Island x14
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grove Rumbler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grove Rumbler.Power = 3
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grove Rumbler.Power = 5
+? Bot1.Battlefield.Grove Rumbler.Toughness = 5
+? Bot1.Battlefield.Grove Rumbler.Keywords = Trample
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Grove Rumbler.Power = 3
+Bot1.Battlefield.Grove Rumbler.Toughness = 3
+Bot1.Battlefield.Grove Rumbler.Keywords = Trample

@@ -1,0 +1,59 @@
+# Kranioceros ({4}{R} 5/2; {1}{W}: +0/+3 until end of turn). Cast on turn 1 with a Mountain, Mox Ruby and Black Lotus. On turn 3 Bot1 spends
+# the Mountain's and the Mox's mana on two Lightning Bolts at Bot2, so a Plains is the only source untapped: the {1}{W} pump is exactly
+# one mana short and refused (CR 602.2b). On turn 5 a second Plains pays for it and the Kranioceros is 5/5.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Kranioceros
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kranioceros.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt#1.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Kranioceros.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Kranioceros.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Bot1.Battlefield.Kranioceros.Power = 5
+Bot1.Battlefield.Kranioceros.Toughness = 5

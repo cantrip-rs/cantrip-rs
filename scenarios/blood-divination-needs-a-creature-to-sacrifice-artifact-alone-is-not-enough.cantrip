@@ -1,0 +1,29 @@
+# Blood Divination's additional cost sacrifices a creature (CR 118.8). Black Lotus and Mox Jet are artifacts, not creatures, and
+# together with a Swamp they give four mana. Lotus is sacrificed to make its mana, so with only Mox Jet and a Swamp left the cast
+# is refused with Cost: short; the card stays in hand and no creature is sacrificed.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Blood Divination
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Blood Divination.Cast(Cost: short)
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Blood Divination; Swamp; Swamp; Swamp

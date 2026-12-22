@@ -1,0 +1,30 @@
+# Cavern Thoctar's {1}{R} ability is refused when the pool has no red source at all (green, white, blue and black only) (CR 602.2).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Cavern Thoctar
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cavern Thoctar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Cavern Thoctar.Activate(Mana: short)
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Cavern Thoctar.Power = 5
+Bot1.Battlefield.Cavern Thoctar.Toughness = 5

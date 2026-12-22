@@ -1,0 +1,8 @@
+{
+  "name": "Grandmother Sengir",
+  "manaCost": "{4}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{B}, {T}: Target creature gets -1/-1 until end of turn."
+}

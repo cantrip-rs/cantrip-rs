@@ -1,0 +1,8 @@
+{
+  "name": "Mistvault Bridge",
+  "type": "Artifact Land",
+  "oracleText": "This land enters tapped.\nIndestructible\n{T}: Add {U} or {B}.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

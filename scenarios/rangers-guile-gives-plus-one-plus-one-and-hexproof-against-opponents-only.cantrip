@@ -1,0 +1,59 @@
+# Ranger's Guile ({G}): "Target creature you control gets +1/+1 and gains hexproof until end of turn." (CR 702.11b, 611.2a). On Bot2's turn 2 Bot1 casts it on its
+# Grizzly Bears (3/3 with hexproof): Bot2's Lightning Bolt may not target the Bears (refused) but Bot1's own Geistflame may, leaving 1 damage on the 3/3.
+# Bot2's Memnite and Bot2 itself are not creatures Bot1 controls, so Guile cannot be cast at them. At turn 3 the Bears are a plain 2/2 again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Grizzly Bears
+Ranger's Guile
+Geistflame
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+! Bot1.Hand.Ranger's Guile.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Ranger's Guile.Cast(Bot2)
+Bot1.Hand.Ranger's Guile.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof
+? Bot2.Battlefield.Memnite.Power = 1
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Geistflame.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Damage = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Life = 20

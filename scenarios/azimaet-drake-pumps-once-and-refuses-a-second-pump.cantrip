@@ -1,0 +1,40 @@
+# Azimaet Drake (1/3 flying, {2}{U}): "{U}: This creature gets +1/+0 until end of turn. Activate only once each turn." Black
+# Lotus (blue) pays the cast on turn 1. On turn 3 one pump makes it 2/3; a second activation with Mox Sapphire's blue is refused
+# by the once-each-turn restriction, not by mana. The bonus is lost at cleanup (CR 602.2, 611.2a, 514.2).
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Azimaet Drake
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Azimaet Drake.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azimaet Drake.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Azimaet Drake.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azimaet Drake.Power = 2
+? Bot1.Battlefield.Azimaet Drake.Toughness = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Azimaet Drake.Activate
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Azimaet Drake.Power = 1
+
+[Expect]
+Bot1.Battlefield.Azimaet Drake.Power = 1
+Bot1.Battlefield.Azimaet Drake.Toughness = 3

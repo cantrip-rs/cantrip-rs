@@ -1,0 +1,6 @@
+{
+  "name": "Yamabushi's Storm",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Yamabushi's Storm deals 1 damage to each creature. If a creature dealt damage this way would die this turn, exile it instead."
+}

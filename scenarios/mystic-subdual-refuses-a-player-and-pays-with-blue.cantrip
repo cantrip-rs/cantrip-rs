@@ -1,0 +1,43 @@
+# Mystic Subdual ({1}{U}): "Enchant creature" refuses a player as its target (CR 303.4a, 115.1) while the two mana is ready. Bot2's Grizzly Bears (2/2) is then enchanted
+# and is a 0/2 for good: the -2 power is still there on turn 4 and 6, and the toughness never moves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mystic Subdual
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Mystic Subdual.Cast(Bot2)
+Bot1.Hand.Mystic Subdual.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 0
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard =

@@ -1,0 +1,6 @@
+{
+  "name": "Vivisection",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nDraw three cards."
+}

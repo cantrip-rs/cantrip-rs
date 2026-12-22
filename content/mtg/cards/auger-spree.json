@@ -1,0 +1,6 @@
+{
+  "name": "Auger Spree",
+  "manaCost": "{1}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +4/-4 until end of turn."
+}

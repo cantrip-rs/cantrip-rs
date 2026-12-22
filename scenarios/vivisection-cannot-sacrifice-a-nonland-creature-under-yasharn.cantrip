@@ -1,0 +1,44 @@
+# Yasharn, Implacable Earth: players can't sacrifice nonland permanents to cast spells (CR 101.2, 118.3). Vivisection's
+# additional cost sacrifices a creature. On turn 3 Bot1 has four mana (Mox Jet, Mox Sapphire, Mox Pearl and an Island) and Memnite,
+# a nonland creature Yasharn protects, as the only creature that could be sacrificed, so the cast is refused with Cost: short and
+# Vivisection stays in hand. Yasharn's search finds no Forest or Plains in this library, so nothing else is drawn.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Yasharn, Implacable Earth
+Vivisection
+Mox Jet
+Mox Sapphire
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yasharn, Implacable Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Vivisection.Cast(Cost: short)
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Vivisection
+Bot1.Battlefield = Mox Pearl; Yasharn, Implacable Earth; Memnite; Mox Jet; Mox Sapphire; Island

@@ -1,0 +1,33 @@
+# Tanglebloom ({1}, {T}: gain 1 life). On turn 1 Bot1 casts Tanglebloom with its only Island, so the ability is one mana short
+# (no untapped source) and refused. On turn 3 with a fresh Island the ability works: life 20 to 21.
+
+[Bot1 Deck]
+Island
+Tanglebloom
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tanglebloom.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tanglebloom.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Tanglebloom.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Tanglebloom.Tapped = true

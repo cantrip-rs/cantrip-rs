@@ -1,0 +1,41 @@
+# Jukai Trainee ({1}{G}): "Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn." (CR 509.3c, 611.2a). Bot1's 2/2 Trainee attacks, Bot2's Ornithopter
+# blocks it and the trigger makes it 3/3 for the turn (still with no damage: the Ornithopter has 0 power). On turn 5 it attacks into no blocker and stays 2/2 with Bot2 at 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Jukai Trainee
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jukai Trainee.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jukai Trainee > Bot2)
+Bot2.Block(Ornithopter > Jukai Trainee)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jukai Trainee.Power = 3
+? Bot1.Battlefield.Jukai Trainee.Toughness = 3
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Jukai Trainee.Power = 2
+? Bot1.Battlefield.Jukai Trainee.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Jukai Trainee.Power = 2
+Bot1.Battlefield.Jukai Trainee.Damage = 0
+Bot2.Life = 20

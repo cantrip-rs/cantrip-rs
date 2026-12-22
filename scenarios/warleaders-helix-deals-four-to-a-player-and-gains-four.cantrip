@@ -1,0 +1,41 @@
+# Warleader's Helix ({2}{R}{W} instant): 4 damage to any target and you gain 4 life. Bot1 pays it exactly with Mox Ruby, Mox Pearl, Mox Jet and Mox Sapphire on turn 3 and aims it at Bot2:
+# 20 -> 16 and Bot1 20 -> 24. A Mox Jet of Bot2 (an artifact) is refused as the target (CR 115.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Warleader's Helix
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Warleader's Helix.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Warleader's Helix.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Graveyard = Warleader's Helix

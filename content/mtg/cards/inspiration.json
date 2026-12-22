@@ -1,0 +1,6 @@
+{
+  "name": "Inspiration",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Target player draws two cards."
+}

@@ -1,0 +1,62 @@
+# Fit of Rage ({1}{R}): "Target creature gets +3/+3 and gains first strike until end of turn." Black Lotus pays it. A player is refused as its target (CR 115.1). Cast on Bot1's Grizzly Bears (2/2) it is a 5/5 with first strike (CR 611.2a). Bot2's Gust-Skimmer (2/1) blocks it: first-strike damage (5) destroys the Skimmer before it deals regular damage (CR 702.7b), so the Bears has 0 damage; without first strike both would die. On turn 5 the Bears is a 2/2 with no keyword again (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Black Lotus
+Fit of Rage
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gust-Skimmer
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Gust-Skimmer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Fit of Rage.Cast(Bot2)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Fit of Rage.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Gust-Skimmer > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Gust-Skimmer = (absent)
+Bot1.Graveyard = Fit of Rage; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

@@ -1,0 +1,11 @@
+{
+  "name": "Malach of the Dawn",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\n{W}{W}{W}: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

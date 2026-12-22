@@ -1,0 +1,33 @@
+# Darkmoss Bridge, an Artifact Land: "This land enters tapped. {T}: Add {B} or {G}." Played on turn 1 it enters tapped (CR 614.1d), so no mana of
+# either colour can be had from it that turn. On turn 3 it is untapped and a tap for black or green mana is offered but white and blue are not (CR 605.1a, 106.1):
+# it adds {B} and is tapped. On turn 5 it adds {G} the same way, so each of the two colours is shown as the one it adds.
+
+[Bot1 Deck]
+Darkmoss Bridge
+Island
+Island x19
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Darkmoss Bridge.Play
+? Bot1.Battlefield.Darkmoss Bridge.Tapped = true
+! Bot1.Battlefield.Darkmoss Bridge.Activate(Color: Black)
+! Bot1.Battlefield.Darkmoss Bridge.Activate(Color: Green)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Darkmoss Bridge.Tapped = false
+! Bot1.Battlefield.Darkmoss Bridge.Activate(Color: White)
+! Bot1.Battlefield.Darkmoss Bridge.Activate(Color: Blue)
+Bot1.Battlefield.Darkmoss Bridge.Activate(Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Darkmoss Bridge.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Mana =
+Bot1.Battlefield.Darkmoss Bridge.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Darkmoss Bridge.Tapped = true
+Bot1.Mana = {G}

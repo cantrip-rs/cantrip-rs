@@ -1,0 +1,8 @@
+{
+  "name": "Corrupt Eunuchs",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Advisor",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals 2 damage to target creature."
+}

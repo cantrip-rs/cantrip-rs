@@ -1,0 +1,51 @@
+# Boulderfall deals 5 damage divided as Bot1 chooses: 2 to Bot2 and 3 to Bot2's Memnite, which dies, while Bot2 goes to 18 (CR 601.2d, 608.2).
+# Cost {6}{R}{R} is paid on turn 3 by Black Lotus (red), Mox Ruby, Mox Pearl, Mox Jet, Mox Sapphire and Mox Emerald: eight mana, four red.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Boulderfall
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boulderfall.Cast
+Bot1.Divide(Bot2: 2; Bot2.Battlefield.Memnite: 3)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Boulderfall; Black Lotus

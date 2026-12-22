@@ -1,0 +1,40 @@
+# Hordeling Outburst ({1}{R}{R} sorcery): create three 1/1 red Goblin creature tokens (CR 701.7a). It is refused on Bot2's turn 2 although two Mox Rubys and a Mox Pearl cast on turn 1 are untapped
+# (sorcery timing, CR 307.1). On turn 3 it is paid exactly and Bot1 has Goblin Token#1 to #3 (1/1, red) and no fourth; Bot2 has none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Hordeling Outburst
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Hand.Hordeling Outburst.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hordeling Outburst.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#1.Toughness = 1
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Token#2.Colors = Red
+Bot1.Battlefield.Goblin Token#3.Colors = Red
+Bot1.Battlefield.Goblin Token#4 = (absent)
+Bot2.Battlefield.Goblin Token#1 = (absent)
+Bot1.Graveyard = Hordeling Outburst

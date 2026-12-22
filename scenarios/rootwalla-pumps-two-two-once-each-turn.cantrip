@@ -1,0 +1,37 @@
+# Rootwalla ({2}{G}, 2/2): "{1}{G}: +2/+2 until end of turn. Activate only once each turn." Emerald, Pearl and Sapphire pay the cast on turn 1;
+# on turn 3 Emerald and Pearl pay one pump: 4/4. It is a 2/2 again on turn 4 (CR 514.2).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Rootwalla
+Island x23
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rootwalla.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rootwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rootwalla.Power = 4
+? Bot1.Battlefield.Rootwalla.Toughness = 4
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Rootwalla.Power = 2
+Bot1.Battlefield.Rootwalla.Toughness = 2

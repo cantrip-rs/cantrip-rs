@@ -1,0 +1,8 @@
+{
+  "name": "Sanctum Custodian",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Prevent the next 2 damage that would be dealt to any target this turn."
+}

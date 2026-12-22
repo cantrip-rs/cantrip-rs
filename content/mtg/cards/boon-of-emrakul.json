@@ -1,0 +1,6 @@
+{
+  "name": "Boon of Emrakul",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +3/-3."
+}

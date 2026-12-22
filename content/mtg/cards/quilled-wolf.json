@@ -1,0 +1,8 @@
+{
+  "name": "Quilled Wolf",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Wolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{5}{G}: This creature gets +4/+4 until end of turn."
+}

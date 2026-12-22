@@ -1,0 +1,36 @@
+# Searing Wind deals 10, enough for Tarmogoyf at any size it can reach here. Three Black Lotus pay nine on turn 3 (one red); Goyf goes to
+# Bot2's graveyard.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Searing Wind
+Island x20
+[Bot2 Deck]
+Forest
+Mox Emerald
+Tarmogoyf
+Forest x16
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tarmogoyf.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Searing Wind.Cast(Bot2.Battlefield.Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Tarmogoyf

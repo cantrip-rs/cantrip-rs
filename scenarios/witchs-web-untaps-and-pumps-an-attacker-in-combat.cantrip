@@ -1,0 +1,46 @@
+# Witch's Web on Bot1's attacking Elvish Mystic (1/1, tapped by attacking): it untaps the Mystic and makes it 4/4 with reach, so the Mystic
+# still deals 4 to Bot2 in combat (16 life), and it is untapped after combat. The +3/+3 ends at cleanup (CR 701.26a, 514.2).
+
+[Bot1 Deck]
+Forest
+Forest
+Elvish Mystic
+Witch's Web
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Elvish Mystic > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Witch's Web.Cast(Bot1.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Tapped = false
+? Bot1.Battlefield.Elvish Mystic.Power = 4
+? Bot1.Battlefield.Elvish Mystic.Keywords = Reach
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Elvish Mystic.Tapped = false
+Bot2.Life = 16
+Bot1.Life = 20

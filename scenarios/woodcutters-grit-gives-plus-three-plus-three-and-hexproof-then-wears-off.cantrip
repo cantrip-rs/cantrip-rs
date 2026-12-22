@@ -1,0 +1,56 @@
+# Woodcutter's Grit ({2}{G}): "Target creature you control gets +3/+3 and gains hexproof until end of turn." (CR 702.11b, 611.2a). On Bot2's turn 2 Bot1 casts it on
+# its Grizzly Bears (5/5 with hexproof): Bot2's Lightning Bolt may not target it (refused), Bot2's Memnite is not a creature Bot1 controls and a player is not a creature, so
+# both are refused. On turn 3 the Bears are a plain 2/2 again with no keyword.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Grizzly Bears
+Woodcutter's Grit
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Hand.Woodcutter's Grit.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Woodcutter's Grit.Cast(Bot2)
+Bot1.Hand.Woodcutter's Grit.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Battlefield.Memnite.Power = 1

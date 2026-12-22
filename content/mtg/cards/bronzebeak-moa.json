@@ -1,0 +1,8 @@
+{
+  "name": "Bronzebeak Moa",
+  "manaCost": "{2}{G}{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another creature you control enters, this creature gets +3/+3 until end of turn."
+}

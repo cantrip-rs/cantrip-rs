@@ -1,0 +1,6 @@
+{
+  "name": "Silent Dart",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}, Sacrifice this artifact: It deals 3 damage to target creature."
+}

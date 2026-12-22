@@ -1,0 +1,32 @@
+# Phytoburst ({1}{G} sorcery): target creature gets +5/+5 until end of turn. Black Lotus (GGG) pays the Elvish Mystic's {G} and the {1}{G}
+# of the Phytoburst on it: the 1/1 is 6/6 for the turn and 1/1 again on turn 3 (CR 514.2). Lotus and Phytoburst are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Elvish Mystic
+Phytoburst
+Forest x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Hand.Phytoburst.Cast(Bot1.Battlefield.Elvish Mystic)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 6
+? Bot1.Battlefield.Elvish Mystic.Toughness = 6
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Elvish Mystic.Toughness = 1
+Bot1.Graveyard = Phytoburst; Black Lotus

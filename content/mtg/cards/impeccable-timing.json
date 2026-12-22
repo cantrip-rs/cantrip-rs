@@ -1,0 +1,6 @@
+{
+  "name": "Impeccable Timing",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Impeccable Timing deals 3 damage to target attacking or blocking creature."
+}

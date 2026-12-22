@@ -1,0 +1,6 @@
+{
+  "name": "Cinder Storm",
+  "manaCost": "{6}{R}",
+  "type": "Sorcery",
+  "oracleText": "Cinder Storm deals 7 damage to any target."
+}

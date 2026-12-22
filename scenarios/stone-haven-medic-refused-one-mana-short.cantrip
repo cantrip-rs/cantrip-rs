@@ -1,0 +1,31 @@
+# Stone Haven Medic costs {1}{W}: on turn 1 Bot1 has a single Plains and no other source, so the cast is exactly one mana short and
+# refused. On turn 3 with two Plains it is cast, and no life is gained since the Medic has no ability use in this scenario.
+
+[Bot1 Deck]
+Plains
+Stone Haven Medic
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Stone Haven Medic.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Stone Haven Medic.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Stone Haven Medic.Tapped = false

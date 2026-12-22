@@ -1,0 +1,39 @@
+# Goblin War Wagon: "At the beginning of your upkeep, you may pay {2}. If you do, untap this creature." Black Lotus (3 red) and Mox Ruby (1) pay
+# its {4} on turn 1 and the Lotus is gone, so on turn 5 Mox Ruby is Bot1's only source. The upkeep trigger resolves first (the payment is asked
+# of Bot1 only then); with Ruby tapped there is {R} in the pool and no source left, so paying {2} is refused as one mana short (CR 118.3).
+# The Wagon stays tapped after its turn-3 attack (3 damage: Bot2 20 -> 17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin War Wagon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin War Wagon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin War Wagon > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 17
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}
+! Bot1.PayCost
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Goblin War Wagon.Tapped = true
+Bot2.Life = 17

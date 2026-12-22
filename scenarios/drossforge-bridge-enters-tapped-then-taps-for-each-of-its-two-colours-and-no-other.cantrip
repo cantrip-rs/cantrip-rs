@@ -1,0 +1,33 @@
+# Drossforge Bridge, an Artifact Land: "This land enters tapped. {T}: Add {B} or {R}." Played on turn 1 it enters tapped (CR 614.1d), so no mana of
+# either colour can be had from it that turn. On turn 3 it is untapped and a tap for black or red mana is offered but white and blue are not (CR 605.1a, 106.1):
+# it adds {B} and is tapped. On turn 5 it adds {R} the same way, so each of the two colours is shown as the one it adds.
+
+[Bot1 Deck]
+Drossforge Bridge
+Island
+Island x19
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Drossforge Bridge.Play
+? Bot1.Battlefield.Drossforge Bridge.Tapped = true
+! Bot1.Battlefield.Drossforge Bridge.Activate(Color: Black)
+! Bot1.Battlefield.Drossforge Bridge.Activate(Color: Red)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Drossforge Bridge.Tapped = false
+! Bot1.Battlefield.Drossforge Bridge.Activate(Color: White)
+! Bot1.Battlefield.Drossforge Bridge.Activate(Color: Blue)
+Bot1.Battlefield.Drossforge Bridge.Activate(Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Drossforge Bridge.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Mana =
+Bot1.Battlefield.Drossforge Bridge.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Drossforge Bridge.Tapped = true
+Bot1.Mana = {R}
