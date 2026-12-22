@@ -1,0 +1,66 @@
+# Rimescale Dragon's ability costs {2}{S} (CR 107.4h): the {S} must be paid with one mana from a snow source. This deck has no snow
+# land, so Bot1's seven Mountains (three of them tapped for the ability's first mana on turn 15) cannot pay the {S}: the ability is refused
+# (CR 602.2), and Bot2's Ornithopter, never targeted, stays untapped.
+
+[Bot1 Deck]
+Mountain x6
+Rimescale Dragon
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Battlefield.Mountain#7.Activate
+Bot1.Hand.Rimescale Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+! Bot1.Battlefield.Rimescale Dragon.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Rimescale Dragon.Tapped = false

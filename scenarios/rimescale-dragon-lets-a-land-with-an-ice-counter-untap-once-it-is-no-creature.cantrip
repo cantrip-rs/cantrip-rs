@@ -1,0 +1,51 @@
+# Rimescale Dragon's rule is about creatures with ice counters (CR 502.3). In turn 3 Mishra's Factory is a creature until the
+# turn ends; the Dragon taps it and puts an ice counter on it. In turn 5 it is a land with an ice counter and no creature, so it
+# untaps.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Mana Vault
+Black Lotus
+Rimescale Dragon
+Mishra's Factory
+Snow-Covered Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rimescale Dragon.Cast
+Bot1.Hand.Snow-Covered Mountain.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Rimescale Dragon.Activate(Bot1.Battlefield.Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Tapped = true
+
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mishra's Factory.Counters.Ice = 1
+Bot1.Battlefield.Mishra's Factory.Tapped = false

@@ -1,0 +1,71 @@
+# The Dragon's rule is "creatures with ice counters on them don't untap" (CR 502.3): a creature with no ice counter untaps in its
+# controller's untap step as usual. Bot1 casts the Dragon on turn 13 and attacks with it on turn 15, so it is tapped; no ice counter is
+# ever put on it, and its untap step on turn 17 untaps it.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Rimescale Dragon
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x14
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Hand.Rimescale Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rimescale Dragon.Keywords = Flying
+[T15 Bot1.Main1]
+Bot1.Attack(Rimescale Dragon > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rimescale Dragon.Tapped = true
+[T17 Bot1.Main1]
+? Bot1.Battlefield.Rimescale Dragon.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Rimescale Dragon.Tapped = false
+Bot1.Battlefield.Rimescale Dragon.Keywords = Flying

@@ -1,0 +1,78 @@
+# Rimescale Dragon's "{2}{S}: Tap target creature and put an ice counter on it" (CR 701.26a, 122.1) and "Creatures with ice counters
+# on them don't untap during their controllers' untap steps" (CR 502.3). Bot1 casts the Dragon on turn 13 with its seven lands; on turn 15
+# it pays {2}{S} with a snow source, refuses the Snow-Covered Mountain as its target (not a creature), and targets Bot2's Ornithopter.
+# Bot2's untap step on turn 16 leaves the Ornithopter tapped because it has an ice counter.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Rimescale Dragon
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x14
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Hand.Rimescale Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Battlefield.Rimescale Dragon.Activate(Bot1.Battlefield.Snow-Covered Mountain)
+Bot1.Battlefield.Rimescale Dragon.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Ornithopter.Counters.Ice = 1
+[T16 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Ornithopter.Counters.Ice = 1
