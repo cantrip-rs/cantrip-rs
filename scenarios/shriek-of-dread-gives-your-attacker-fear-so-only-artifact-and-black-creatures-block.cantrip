@@ -1,0 +1,58 @@
+# Shriek of Dread, instant {1}{B}: "Target creature gains fear until end of turn." Bot1 pays with two Swamps (the pool is empty
+# after) and gives its Memnite fear. Bot2's Llanowar Elves is green and not an artifact, so it can't block (CR 702.36b); Bot2's
+# Bog Rats is black and can block. Bot1 is refused a Swamp, which is not a creature. The Memnite and the Bog Rats trade.
+
+[Bot1 Deck]
+Swamp
+Memnite
+Shriek of Dread
+Swamp
+Island x16
+
+[Bot2 Deck]
+Mox Emerald
+Swamp
+Llanowar Elves
+Bog Rats
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Shriek of Dread.Cast(Bot1.Battlefield.Swamp#2)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Shriek of Dread.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Fear
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+Bot2.Block(Bog Rats > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Bog Rats
+Bot1.Battlefield = Swamp; Swamp
+Bot2.Battlefield = Mox Emerald; Swamp; Llanowar Elves; Ornithopter

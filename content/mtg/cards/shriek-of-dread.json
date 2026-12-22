@@ -1,0 +1,6 @@
+{
+  "name": "Shriek of Dread",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)"
+}

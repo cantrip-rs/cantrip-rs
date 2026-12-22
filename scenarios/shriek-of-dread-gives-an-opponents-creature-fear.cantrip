@@ -1,0 +1,45 @@
+# Shriek of Dread: "Target creature gains fear until end of turn." Bot1 gives Bot2's Llanowar Elves fear on Bot1's turn, paying with
+# two Swamps. Bot1's own Memnite, not targeted, has none. Next turn the Elves have no fear.
+
+[Bot1 Deck]
+Swamp
+Memnite
+Shriek of Dread
+Swamp
+Island x16
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Llanowar Elves
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Shriek of Dread.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Keywords = Fear
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Shriek of Dread
+Bot2.Battlefield = Mox Emerald; Forest; Llanowar Elves
