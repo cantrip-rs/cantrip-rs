@@ -1,0 +1,53 @@
+# {W/U}, {Q}: Look at the top card of your library. You may exile that card. Untapped, Puresight Merrow is refused (CR 118.3). Turn 3:
+# white mana pays, and Bot1 exiles the Forest on top. Turn 5: blue mana pays, and the Swamp looked at is left on top of the library,
+# where turn 7 draws it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Puresight Merrow
+Island x5
+Forest
+Island
+Swamp
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Puresight Merrow.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Puresight Merrow.Activate(Cost: short)
+Bot1.Attack(Puresight Merrow)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Puresight Merrow.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Puresight Merrow.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Looked = Forest
+? Exile = Forest
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Puresight Merrow)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Puresight Merrow.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Looked = Forest; Swamp
+? Exile = Forest
+? Bot1.Library.Count = 13
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Swamp.Colors.Count = 0
+Exile = Forest
