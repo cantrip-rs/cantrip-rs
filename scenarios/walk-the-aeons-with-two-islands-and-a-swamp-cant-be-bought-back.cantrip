@@ -1,0 +1,48 @@
+# Two Islands and a Swamp aren't three Islands, and Bot2's Island isn't Bot1's to sacrifice (CR 701.21a), so buyback isn't offered.
+# Cast without it, Walk the Aeons gives Bot2, the target, the turn after this one and then Bot2's own (CR 500.7), and goes to the
+# graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Island
+Island
+Swamp
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Walk the Aeons
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walk the Aeons.Cast(Bot2)
+! Bot1.Modes(Buyback—Sacrifice three Islands)
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? ActivePlayer = Bot2
+[T7 Bot2.Main1]
+? ActivePlayer = Bot2
+[T8 Bot1.Upkeep]
+
+[Expect]
+Bot1.Graveyard = Walk the Aeons
+Bot1.Battlefield = Island; Island; Mox Jet; Mox Pearl; Mox Sapphire; Swamp

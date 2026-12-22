@@ -1,0 +1,48 @@
+# Walk the Aeons' buyback is "Sacrifice three Islands" (CR 702.27a, 118.8): lands with the Island type, so Underground Sea is one of them.
+# They have been tapped for the spell's mana first. Bot1 takes the turn after this one (CR 500.7) and the card returns to hand.
+
+[Bot1 Deck]
+Island
+Island
+Underground Sea
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Walk the Aeons
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Underground Sea.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Underground Sea.Activate(Ability: Add {U})
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walk the Aeons.Cast(Bot1)
+Bot1.Modes(Buyback—Sacrifice three Islands)
+Bot1.Choose(Island#1; Island#2; Underground Sea)
+? Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Swamp; Swamp; Walk the Aeons
+[T6 Bot1.Main1]
+? ActivePlayer = Bot1
+[T7 Bot2.Main1]
+
+[Expect]
+ActivePlayer = Bot2
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Island
