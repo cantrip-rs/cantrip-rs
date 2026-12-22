@@ -1,0 +1,64 @@
+# "All Slivers" (CR 613.1f): the granted ability belongs to the Sliver that has it, so Bot2's Lancer Sliver can use it. Bot2 casts Lancer on
+# turn 2 (sick until its turn 4), then on turn 4 Shocks its own Lancer and regenerates it with the granted ability: Bot2 pays {2} and taps
+# Bot2's Lancer (CR 602.2, CR 302.6 satisfied on turn 4). Bot1's Poultice gives Bot2's Sliver the ability; Bot1 does not pay for it.
+# Bot1 has only Poultice on the battlefield (Lotus was spent on it); no Bot1 Lancer is needed here.
+
+[Bot1 Deck]
+Black Lotus
+Poultice Sliver
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mountain
+Lancer Sliver
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Poultice Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lancer Sliver.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Lancer Sliver)
+Bot2.Battlefield.Lancer Sliver.Activate(Bot2.Battlefield.Lancer Sliver)
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Battlefield.Lancer Sliver.Tapped = true
+? Bot2.Graveyard.Count = 1
+? Bot1.Battlefield.Poultice Sliver.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Lancer Sliver.Tapped = true
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Poultice Sliver.Tapped = false
