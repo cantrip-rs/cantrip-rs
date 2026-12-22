@@ -1,0 +1,56 @@
+# Krav, the Unredeemed: "{B}, Sacrifice X creatures: Target player draws X cards and gains X life. Put X +1/+1 counters on
+# Krav." X = 1 (CR 107.3a): on turn 3 Mox Jet pays {B} and one Ornithopter is sacrificed (Krav is not one of the sacrificed
+# creatures). Bot2, the target, draws one and gains one life (library 13 - 1 (turn 2) - 1 = 11), and Krav gets exactly one
+# counter (3/3 becomes 4/4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Krav, the Unredeemed
+Ornithopter
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Krav, the Unredeemed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Krav, the Unredeemed.Activate(Bot2; X: 1)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 21
+Bot1.Battlefield = Krav, the Unredeemed; Mox Jet; Mox Pearl; Ornithopter
+Bot1.Battlefield.Krav, the Unredeemed.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Krav, the Unredeemed.Power = 4
+Bot1.Battlefield.Krav, the Unredeemed.Toughness = 4
+Bot1.Graveyard.Count = 2
+Bot2.Library.Count = 11

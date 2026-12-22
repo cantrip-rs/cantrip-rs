@@ -1,0 +1,41 @@
+# Krav is a creature Bot1 controls, so it can be one of the X = 2 sacrificed. Bot1 still draws two cards and gains 2
+# life; the counters have no Krav to go on (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Krav, the Unredeemed
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Krav, the Unredeemed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Krav, the Unredeemed.Activate(Bot1; X: 2)
+Bot1.Choose(Krav, the Unredeemed; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Library.Count = 10
+Bot1.Battlefield = Mox Jet; Mox Pearl
+Bot1.Graveyard = Memnite; Krav, the Unredeemed; Black Lotus
+Bot1.Graveyard.Krav, the Unredeemed.Counters.PlusOnePlusOne = (absent)
