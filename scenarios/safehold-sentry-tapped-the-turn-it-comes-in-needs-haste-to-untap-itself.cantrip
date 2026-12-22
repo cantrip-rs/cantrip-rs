@@ -1,0 +1,50 @@
+# A creature's {Q} ability needs it to have been under its controller's control since their turn began, as {T} does (CR 302.6,
+# 602.5a). Springleaf Drum taps the Safehold Sentry the turn it is cast (tapping it for another permanent's cost is no {T}), and
+# with four white mana floating its ability looks unpayable and, tried, is taken back with the mana still there (CR 734.1);
+# Lightning Greaves gives it haste (CR 702.10c) and the same activation goes through.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Safehold Sentry
+Springleaf Drum
+Lightning Greaves
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Safehold Sentry.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Springleaf Drum.Cast
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Springleaf Drum.Activate(Tap: Safehold Sentry; Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{W}
+? Bot1.Battlefield.Safehold Sentry.Tapped = true
+! Bot1.Battlefield.Safehold Sentry.Activate(Cost: short)
+Bot1.Battlefield.Safehold Sentry.Activate(Cost: short)
+? Stack.Count = 0
+? Bot1.Mana = {W}{W}{W}{W}
+Bot1.Battlefield.Lightning Greaves.Activate(Safehold Sentry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Safehold Sentry.Activate
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Safehold Sentry.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Safehold Sentry.Toughness = 4
