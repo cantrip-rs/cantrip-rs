@@ -1,0 +1,50 @@
+# Winter Sky, lost flip (face 2): each player draws a card (CR 705.1, 121.1). No damage is dealt, so the Goat and the Bandit stay,
+# and each player's hand grows by one.
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain Goat
+Winter Sky
+Mountain x20
+
+[Bot2 Deck]
+Mountain Bandit
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mountain Goat.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mountain Bandit.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Winter Sky.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20
+? Bot1.Battlefield.Count = 3
+? Bot2.Battlefield.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 2
+Bot1.Graveyard = Winter Sky
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
