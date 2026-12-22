@@ -2,10 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{level_up, tokens};
 use cantrip_oracle as oracle;
 
-/// "Create two 3/3 green Elephant creature tokens" (CR 111.1): the one-Elephant effect twice.
+/// "Create two 3/3 green Elephant creature tokens" (CR 111.1): one instruction, so the two are made together and enter as
+/// one event (CR 603.2c).
 fn create_two_elephants(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_a_3_3_elephant(g, item)?;
-    tokens::create_a_3_3_elephant(g, item)
+    tokens::create(g, item.controller, &tokens::ELEPHANT_3_3, 2)?;
+    Ok(())
 }
 
 pub static CARD: CardDef = CardDef {
