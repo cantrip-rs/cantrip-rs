@@ -1,0 +1,35 @@
+# Shatterskull Minotaur ({4}{R}{R}): Joined Researchers (Cleric Wizard) fills one role, and as the Wizard it leaves the Cleric's place to
+# Cabal Evangel (CR 700.8b): a party of two, so the Minotaur costs {2}{R}{R}. Four mana pays it exactly.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Joined Researchers
+Cabal Evangel
+Shatterskull Minotaur
+Black Lotus
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Joined Researchers.Cast
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shatterskull Minotaur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shatterskull Minotaur.Power = 5
