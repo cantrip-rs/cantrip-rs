@@ -1,0 +1,64 @@
+# Horses of the Bruinen with one target only, Bot2's Ornithopter (the opponent's creature): it returns and Bot1 scries 1, then the
+# Ring tempts Bot1, which must choose a creature it controls (CR 701.54a). Memnite, Bot1's only creature, is chosen and becomes the
+# Ring-bearer; "up to two" does not need two targets. Refusal: no choice is taken until the scry is arranged, and a second choice
+# is not offered. Turn-3 mana: Black Lotus (three blue), Mox Sapphire, Mox Jet and Mox Ruby pay {4}{U}{U}.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Memnite
+Horses of the Bruinen
+Lightning Bolt
+Counterspell
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horses of the Bruinen.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Counterspell)
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot2.Hand.Ornithopter.Power = 0
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Bot1.RingTempted = 1
+Bot1.Graveyard = Horses of the Bruinen; Black Lotus

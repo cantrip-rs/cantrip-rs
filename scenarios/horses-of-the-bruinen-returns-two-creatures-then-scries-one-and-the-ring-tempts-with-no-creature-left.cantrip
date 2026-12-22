@@ -1,0 +1,65 @@
+# Horses of the Bruinen ({4}{U}{U}) targets Bot2's Ornithopter and Bot1's own Memnite ("up to two"): both return together (CR 608.2b),
+# then Bot1 scries 1 and the Ring tempts Bot1 with no creature left on its battlefield, so nothing is asked for a Ring-bearer
+# (CR 701.54a). The emblem is made and RingTempted reads 1. Mana on turn 3: Black Lotus (three blue), Mox Sapphire, Mox Jet and
+# Mox Ruby pay the six. The turn-3 draw is Lightning Bolt, so the scry sees Counterspell and puts it on the bottom.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Memnite
+Horses of the Bruinen
+Lightning Bolt
+Counterspell
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horses of the Bruinen.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Counterspell)
+? Bot1.Emblems = The Ring
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Memnite
+Bot2.Hand.Ornithopter.Power = 0
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby
+Bot1.Graveyard = Horses of the Bruinen; Black Lotus
+Bot1.Emblems = The Ring
+Bot1.RingTempted = 1
