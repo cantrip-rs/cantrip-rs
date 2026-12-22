@@ -1,0 +1,38 @@
+# The same board as the opposing-Sliver scenario, but Bot2 casts Memnite, a non-Sliver artifact creature: the granted trigger reaches
+# only Slivers, so Memnite entering triggers nothing and Bot1's Mox Ruby stays on the battlefield untapped.
+
+[Bot1 Deck]
+Black Lotus
+Harmonic Sliver
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Lancer Sliver
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harmonic Sliver.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
