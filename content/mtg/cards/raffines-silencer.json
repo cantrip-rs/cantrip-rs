@@ -1,0 +1,8 @@
+{
+  "name": "Raffine's Silencer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)\nWhen this creature dies, target creature an opponent controls gets -X/-X until end of turn, where X is this creature's power."
+}
