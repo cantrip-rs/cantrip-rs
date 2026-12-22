@@ -2063,6 +2063,23 @@ pub fn each_opponent_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Resu
     Ok(())
 }
 
+/// "Each player discards a card" (CR 701.9, 101.4): every player still in the game chooses in turn order from the active player
+/// and the cards are discarded together; one with no card in hand does not discard. Rotting Rats, Liliana of the Veil and
+/// Geier Reach Sanitarium print it.
+pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::each_discards_a_card(g, &players, item.object)?;
+    Ok(())
+}
+
+/// "That player discards a card" (CR 701.9a-b): the player a trigger fired about (`Fired::about(Target::Player(..))`, its
+/// subject) chooses the card. Sedraxis Specter, Abyssal Specter and Sword of Feast and Famine print it.
+pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    crate::discard_chosen(g, player, item.object, 1)?;
+    Ok(())
+}
+
 /// "Each opponent discards a card and loses N life" (CR 701.9, 119.3, 608.2c): the discard is the first sentence of the
 /// instruction, the life loss follows whether or not anyone could discard (ruling 2023-09-01), every opponent losing it
 /// together. Hopeless Nightmare and Arbiter of Woe print it of 2.
@@ -3448,14 +3465,6 @@ pub fn that_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) 
     if let Target::Player(player) = item.subject {
         g.lose_life(player, N);
     }
-    Ok(())
-}
-
-/// "That player discards a card" (CR 701.9b): the player a trigger fired about (its subject), who chooses the card; nothing from an
-/// empty hand. Abyssal Specter, Helm of the Ghastlord and Necrogoyf print it.
-pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(player) = item.subject.player() else { return Ok(()) };
-    crate::discard_chosen(g, player, item.object, 1)?;
     Ok(())
 }
 
