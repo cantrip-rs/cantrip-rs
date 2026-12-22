@@ -1,0 +1,44 @@
+# Search for Glory with three Moxes and no snow mana: the search refuses Forest (a basic land that isn't snow), Grizzly Bears
+# (neither snow nor legendary), Blizzard Brawl (snow, but a sorcery and no permanent card) and two cards at once, then takes
+# Urza's Saga, a Saga card, and reveals it (CR 701.20a). No {S} was spent, so Bot1 gains no life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Search for Glory
+Mountain
+Island
+Forest
+Forest
+Grizzly Bears
+Urza's Saga
+Blizzard Brawl
+Krang, Master Mind
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Search for Glory.Cast
+Bot1.Pass
+! Bot1.Search(Forest)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Blizzard Brawl)
+! Bot1.Search(Krang, Master Mind; Urza's Saga)
+Bot1.Search(Urza's Saga)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand = Mountain; Island; Forest; Urza's Saga
+Bot1.Library.Count = 10
+Bot1.Revealed = Urza's Saga

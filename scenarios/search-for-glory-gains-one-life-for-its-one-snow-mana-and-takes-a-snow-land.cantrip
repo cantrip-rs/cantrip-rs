@@ -1,0 +1,35 @@
+# Search for Glory (CR 701.23, 107.4h): {2}{W} is paid with {W} from Snow-Covered Plains, the only snow mana, and two Moxes. The
+# search finds Snow-Covered Island, a snow permanent card. Bot1 gains 1 life for the one {S} spent.
+
+[Bot1 Deck]
+Snow-Covered Plains
+Mox Jet
+Mox Ruby
+Search for Glory
+Mountain
+Island
+Forest
+Snow-Covered Island
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Search for Glory.Cast
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Pass
+Bot1.Search(Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Hand = Mountain; Island; Forest; Snow-Covered Island
+Bot1.Library.Count = 10
