@@ -1,0 +1,8 @@
+{
+  "name": "Necropanther",
+  "manaCost": "{1}{W}{B}",
+  "type": "Creature — Cat Nightmare",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Mutate {2}{W/B}{W/B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nWhenever this creature mutates, return target creature card with mana value 3 or less from your graveyard to the battlefield."
+}
