@@ -1,0 +1,57 @@
+# Vineshaper Mystic: "up to two target Merfolk you control" is one slot of at most two (CR 601.2c, 115.1). On turn five Bot1 has three
+# Merfolk to choose from (two Mindspring Merfolk and the Mystic itself): an answer naming all three is refused, and the two
+# Mindspring Merfolk named instead get a counter each; the Mystic gets none.
+
+[Bot1 Deck]
+Mox Emerald
+Island
+Island
+Mindspring Merfolk
+Mindspring Merfolk
+Vineshaper Mystic
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Vineshaper Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Count: 3)
+Bot1.Target(Bot1.Battlefield.Mindspring Merfolk#1; Bot1.Battlefield.Mindspring Merfolk#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mindspring Merfolk#1.Power = 2
+Bot1.Battlefield.Mindspring Merfolk#2.Power = 2
+Bot1.Battlefield.Vineshaper Mystic.Power = 1
+Bot1.Battlefield.Vineshaper Mystic.Toughness = 3
