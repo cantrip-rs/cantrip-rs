@@ -1,0 +1,57 @@
+# Nashi's trigger on turn 3 exiles Bot1's Swamp and Bot2's Island, and Bot1 plays neither that turn. The permission lasts until end of
+# turn, so on turn 5, with a land still to play, neither can be played (CR 514.2).
+
+[Bot1 Deck]
+Memnite
+Nashi, Moon Sage's Scion
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nashi, Moon Sage's Scion.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Exile.Island.Play
+! Bot1.Exile.Swamp.Play
+
+[Expect]
+Bot2.Life = 17
+Exile = Swamp; Island
+Bot1.Hand = Memnite; Swamp; Swamp; Swamp
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl; Mox Ruby; Nashi, Moon Sage's Scion
