@@ -1,0 +1,56 @@
+# Glyph Keeper: "Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or
+# ability" (CR 603.2, 701.6a). Bot1 casts Glyph Keeper on turn 1 with five sources. On turn 2 Bot2's Moment of Craving targets it: the
+# trigger goes on the stack above the spell and counters it first, so the -2/-2 never applies and Bot2 gains no life.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Glyph Keeper
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Moment of Craving
+Last Gasp
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glyph Keeper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Glyph Keeper)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Glyph Keeper.Power = 5
+Bot1.Battlefield.Glyph Keeper.Toughness = 3
+Bot2.Graveyard = Moment of Craving

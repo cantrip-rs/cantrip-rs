@@ -1,0 +1,82 @@
+# Glyph Keeper: "Embalm {5}{U}{U}" (CR 702.128a). On turn 2 Bot2's Moment of Craving is countered by the Keeper's trigger and Last Gasp
+# then kills it. On turn 3 Bot1 embalms it with exactly seven mana, two of it blue (Mox Sapphire and Island) and none black. The token is
+# a white Zombie Sphinx, a 5/3 copy with flying, and the card is exiled as the cost.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Plains
+Glyph Keeper
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Moment of Craving
+Last Gasp
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glyph Keeper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Glyph Keeper)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Glyph Keeper)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Glyph Keeper.Activate(Ability: Embalm)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Glyph Keeper
+Bot1.Battlefield.Glyph Keeper.Power = 5
+Bot1.Battlefield.Glyph Keeper.Toughness = 3
+Bot2.Life = 20
+Bot1.Battlefield.Glyph Keeper.Colors = White
+Bot1.Battlefield.Glyph Keeper.Subtypes = Sphinx; Zombie
+Bot1.Battlefield.Glyph Keeper.Keywords = Flying
