@@ -1,0 +1,43 @@
+# Oona's Grace's retrace (CR 702.81a) needs a land card in hand to discard. Bot1 cast Oona's Grace from hand on turn 5
+# targeting Bot2, with three Islands; the turn draws after the opening hand are Lightning Bolts, so on turn 7 Bot1's hand
+# holds only Bolts and the retrace is refused, even with three untapped Islands. Bot1's library: 30 cards, 23 after the
+# opening hand, 3 turn draws = 20.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Oona's Grace
+Lightning Bolt x6
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Oona's Grace.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+! Bot1.Graveyard.Oona's Grace.Cast(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Oona's Grace
+Bot1.Library.Count = 20

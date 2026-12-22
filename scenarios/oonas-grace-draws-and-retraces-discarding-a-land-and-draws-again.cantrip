@@ -1,0 +1,49 @@
+# Oona's Grace (CR 121.1): target player draws a card, cast from hand on turn 5 with three Islands targeting Bot1, then
+# retraced (CR 702.81a) on turn 7 with {2}{U} from the same three Islands, a Swamp from hand discarded as the retrace cost,
+# and Bot1 draws again. Oona's Grace returns to the graveyard with the Swamp under it. Bot1's library: 27 cards, 20 after
+# the opening hand; two turn draws (turns 3 and 5) and the first Oona's Grace draw leave 17 (checked); the turn 7 draw and
+# the retrace draw leave 15.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Oona's Grace
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Oona's Grace.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 17
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Graveyard.Oona's Grace.Cast(Bot1)
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 15
+Bot1.Graveyard = Oona's Grace; Swamp
