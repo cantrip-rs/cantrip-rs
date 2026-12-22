@@ -1,0 +1,43 @@
+# Obsessive Astronomer makes it day as it enters. As night falls on turn 3 Bot1 discards two cards, three being too
+# many, then draws two (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Obsessive Astronomer
+Island
+Island
+Island
+Swamp
+Swamp
+Plains
+Forest
+Mountain x16
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Obsessive Astronomer.Cast
+? Bot1.Mana = {R}
+? DayNight = (absent)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp; Swamp; Island)
+Bot1.Choose(Swamp; Swamp)
+? Bot1.Hand = Forest; Island; Island; Island; Plains
+? Bot1.Graveyard = Swamp; Swamp; Black Lotus
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Island; Mountain; Plains
+Bot1.Battlefield.Obsessive Astronomer.Power = 2
+Bot1.Battlefield.Obsessive Astronomer.Toughness = 2
