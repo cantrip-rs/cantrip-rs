@@ -1,0 +1,6 @@
+{
+  "name": "Icebind Pillar",
+  "manaCost": "{2}{U}",
+  "type": "Snow Artifact",
+  "oracleText": "{S}, {T}: Tap target artifact or creature. ({S} can be paid with one mana from a snow source.)"
+}
