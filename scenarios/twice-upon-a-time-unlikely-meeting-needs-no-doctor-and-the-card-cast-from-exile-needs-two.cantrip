@@ -1,0 +1,75 @@
+# Unlikely Meeting ({2}{U}) is cast by a player who controls no Doctor: "cast this spell only" is printed on the other half and
+# speaks about that half alone (CR 716.3a). It finds a Doctor card, so not Grizzly Bears: Bot1 takes Emergency Medical Hologram. On turn 3
+# Twice Upon a Time is refused from exile while Bot1 controls one Doctor and Bot2 another, and cast from there once Bot1 controls
+# two. It exiles itself again and turn 4 is Bot1's.
+
+[Bot1 Deck]
+Island
+Black Lotus x2
+Sol Ring
+Mox Sapphire
+Universal Automaton
+Twice Upon a Time
+Grizzly Bears
+Emergency Medical Hologram
+Island x20
+
+[Bot2 Deck]
+Island
+Universal Automaton
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twice Upon a Time.Cast(Ability: Unlikely Meeting)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Emergency Medical Hologram)
+? Bot1.Revealed = Emergency Medical Hologram
+? Bot1.Shuffles = 1
+? Bot1.Hand = Universal Automaton; Emergency Medical Hologram
+? Exile = Twice Upon a Time
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Twice Upon a Time.Cast
+Bot1.Hand.Emergency Medical Hologram.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Emergency Medical Hologram)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Twice Upon a Time.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Twice Upon a Time
+
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot1
