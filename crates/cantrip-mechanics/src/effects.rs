@@ -3448,13 +3448,20 @@ pub fn target_creature_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackI
 }
 
 /// "Target creature gets +`P`/+`T` until end of turn and can't be blocked this turn" (CR 611.2a, 509.1b): both halves act on the
-/// same target, and nothing happens if it is no longer a legal target as this resolves (CR 608.2b). Distortion Strike and
-/// Taigam's Strike print it.
+/// same target, and nothing happens if it is no longer a legal target as this resolves (CR 608.2b). Distortion Strike,
+/// Taigam's Strike (+1/+0) and Temmet, Vizier of Naktamun (+1/+1) print it.
 pub fn target_creature_gets_and_cant_be_blocked_this_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.one_instruction(&mut |g| {
         target_creature_gets::<P, T>(g, item)?;
         target_creature_cant_be_blocked_this_turn(g, item)
     })
+}
+
+/// "This creature can't be blocked this turn" (CR 509.1b, 611.2): an effect on the source creature itself, for as long as it stays the
+/// same permanent (CR 611.2c, 400.7). Matterbending Mage and Snooping Page print it.
+pub fn this_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_effect(item.object, item.object, EffectKind::CantBeBlocked, Duration::EndOfTurn);
+    Ok(())
 }
 
 /// "Target creature you control gains protection from the color of your choice until end of turn" (CR 702.16, 611.2c): the color
@@ -3464,13 +3471,6 @@ pub fn target_creature_you_control_gains_protection_from_chosen_color(g: &mut dy
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     let color = crate::choose_color(g, item.controller, item.object)?;
     g.add_effect(item.object, creature, EffectKind::Protection(ColorSet::of(color)), Duration::EndOfTurn);
-    Ok(())
-}
-
-/// "This creature can't be blocked this turn" (CR 509.1b, 611.2): an effect on the source creature itself, for as long as it stays the
-/// same permanent (CR 611.2c, 400.7). Matterbending Mage and Snooping Page print it.
-pub fn this_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_effect(item.object, item.object, EffectKind::CantBeBlocked, Duration::EndOfTurn);
     Ok(())
 }
 
