@@ -1,0 +1,60 @@
+# Forbid itself is on the stack as its costs are paid (CR 601.2a), so with one other card in hand Bot2 can't discard two and buyback
+# isn't offered. Cast without it, Forbid counters Lab Rats and goes to the graveyard (CR 608.2n), and the Bolt stays in hand.
+
+[Bot1 Deck]
+Lab Rats
+Swamp
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Forbid
+Island
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Ornithopter
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lab Rats.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+? Bot2.Hand = Forbid; Lightning Bolt
+Bot2.Hand.Forbid.Cast(Stack.Lab Rats)
+! Bot2.Modes(Buyback—Discard two cards)
+Bot2.Modes(Cast without buyback)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand = Lightning Bolt
+Bot2.Graveyard = Forbid
+Bot1.Graveyard = Lab Rats
