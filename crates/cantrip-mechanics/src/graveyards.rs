@@ -21,7 +21,7 @@ pub fn as_this_enters_exile_creature_cards(g: &mut dyn Game, entering: &Entering
         .collect();
     let rule = crate::select::creature_cards(count);
     let selected = crate::choose::select(g, entering.controller, entering.object, Purpose::Exile, cards, rule)?;
-    Ok(g.exile_with(&selected, g.text_linked(entering.object), false))
+    Ok(g.exile_with(&selected, g.enters_linked(entering), false))
 }
 
 /// Every creature card in every graveyard (CR 404.1), by the characteristics it has there now: Lhurgoyf's and Cruel

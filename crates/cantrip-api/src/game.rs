@@ -1038,6 +1038,16 @@ pub trait Query {
         Asker::rule(self.card_table(), self.state(), entering.object, controller, None, card, crate::RuleList::Enters, 0)
     }
 
+    /// The ability `enters_asker` names, as linked abilities know it (CR 607.1, 607.5): of the text whose replacement is applying,
+    /// which for a Clone is what it enters as a copy of (CR 614.12, 707.2) and the permanent has as its own (CR 707.9a) - never
+    /// the text the object has before it enters (`text_linked`). What an "as this enters, exile ..." links the cards it exiles
+    /// to (`Game::exile_with`); a sacrifice is linked by `Game::sacrifice_as_enters`, a choice by the entry that keeps it.
+    fn enters_linked(&self, entering: &Entering) -> Linked {
+        debug_assert!(entering.own.is_some(), "an entering replacement links as it applies");
+        let card = entering.own.unwrap_or_else(|| self.card_table().current(self.obj(entering.object)));
+        Linked { object: entering.object, text: self.linked_card(card), acquired: Acquired::OWN }
+    }
+
     /// The object `left` became when it moved to a public zone, if that object is still where the move put it (CR 400.7e):
     /// "return it to the battlefield" from a "when this dies" ability finds the card in the graveyard it went to, and
     /// nothing once that card has moved again (a new object, CR 400.7). Persist, earthbend, Enduring Innocence and Enduring Curiosity return it.
