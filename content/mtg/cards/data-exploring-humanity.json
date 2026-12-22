@@ -1,0 +1,8 @@
+{
+  "name": "Data, Exploring Humanity",
+  "manaCost": "{4}{U}",
+  "type": "Legendary Artifact Creature — Android Scientist",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Seek out — Whenever you draw your second card each turn, discover 4. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)"
+}
