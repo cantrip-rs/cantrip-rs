@@ -1,0 +1,50 @@
+# {S}: Boreal Centaur gets +1/+1 until end of turn, and only once each turn (CR 602.5b). Turn 3 Bot1 casts the Centaur, then pays
+# {S} from a Snow-Covered Forest: 3/3. Turn 5 a second snow land is played; one activation makes it 3/3 again, and a second one in
+# the same turn is refused although snow mana is still there, so it stays 3/3.
+
+[Bot1 Deck]
+Mox Emerald
+Snow-Covered Forest
+Boreal Centaur
+Snow-Covered Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boreal Centaur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Boreal Centaur.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boreal Centaur.Power = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+? Bot1.Battlefield.Boreal Centaur.Power = 2
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Boreal Centaur.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boreal Centaur.Power = 3
+! Bot1.Battlefield.Boreal Centaur.Activate
+? Bot1.Battlefield.Boreal Centaur.Power = 3
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Boreal Centaur.Power = 3
+Bot1.Battlefield.Boreal Centaur.Toughness = 3
