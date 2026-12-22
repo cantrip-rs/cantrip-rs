@@ -1,0 +1,51 @@
+# Malicious Affliction: "you may copy Malicious Affliction". Bot1's Lightning Bolt kills its own Memnite on turn 3, so the cast of
+# Malicious Affliction asks about the copy; Bot1 declines, and only the target, one of Bot2's two Memnites, is destroyed (CR
+# 603.4, 701.8a).
+
+[Bot1 Deck]
+Memnite
+Memnite
+Lightning Bolt
+Malicious Affliction
+Mox Ruby
+Swamp x2
+Island x16
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Malicious Affliction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Memnite.Power = 1

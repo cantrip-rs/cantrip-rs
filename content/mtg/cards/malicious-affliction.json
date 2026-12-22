@@ -1,0 +1,6 @@
+{
+  "name": "Malicious Affliction",
+  "manaCost": "{B}{B}",
+  "type": "Instant",
+  "oracleText": "Morbid — When you cast this spell, if a creature died this turn, you may copy Malicious Affliction and may choose a new target for the copy.\nDestroy target nonblack creature."
+}

@@ -1,0 +1,56 @@
+# Malicious Affliction: "Morbid — When you cast this spell, if a creature died this turn, you may copy Malicious Affliction and may choose a new
+# target for the copy." Bot1's first Memnite dies to Lightning Bolt on turn 3; Malicious Affliction is then cast at Bot2's Memnite, and the copy
+# question is accepted (CR 603.4, 707.10c, 701.8a). Bot1 then chooses its own remaining Memnite as the copy's new target, so both Memnites die:
+# Bot2's to the original and Bot1's to the copy. A copy that kept the original target would leave Bot1's Memnite alive (CR 707.10c).
+
+[Bot1 Deck]
+Memnite
+Memnite
+Lightning Bolt
+Malicious Affliction
+Mox Ruby
+Swamp x2
+Island x16
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Malicious Affliction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 1
+? Bot1.Battlefield.Count = 3
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 3
