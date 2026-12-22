@@ -1,0 +1,8 @@
+{
+  "name": "Jade Bearer",
+  "manaCost": "{G}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put a +1/+1 counter on another target Merfolk you control."
+}
