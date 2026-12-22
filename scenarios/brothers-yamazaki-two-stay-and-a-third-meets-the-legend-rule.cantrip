@@ -1,0 +1,65 @@
+# Brothers Yamazaki: with exactly two on the battlefield the "legend rule" doesn't apply to them (CR 704.5j), and each gives
+# the other +2/+2 and haste: two 4/3s attack on turn 1 for 8, Memnite stays 1/1. On turn 3 a third makes them three: Bot1
+# keeps one and puts the rest into the graveyard, and the one left is a 2/1 without haste.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Black Lotus
+Brothers Yamazaki
+Brothers Yamazaki
+Memnite
+Brothers Yamazaki
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Brothers Yamazaki.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brothers Yamazaki.Power = 2
+? Bot1.Battlefield.Brothers Yamazaki.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brothers Yamazaki.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Bot1.Battlefield.Brothers Yamazaki#1.Power = 4
+? Bot1.Battlefield.Brothers Yamazaki#1.Toughness = 3
+? Bot1.Battlefield.Brothers Yamazaki#2.Power = 4
+? Bot1.Battlefield.Brothers Yamazaki#2.Keywords = Haste
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Brothers Yamazaki#1 > Bot2; Brothers Yamazaki#2 > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 12
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Brothers Yamazaki.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Brothers Yamazaki#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Brothers Yamazaki; Brothers Yamazaki; Black Lotus
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Memnite; Brothers Yamazaki
+Bot1.Battlefield.Brothers Yamazaki.Power = 2
+Bot1.Battlefield.Brothers Yamazaki.Toughness = 1
+Bot1.Battlefield.Brothers Yamazaki.Keywords = (absent)
