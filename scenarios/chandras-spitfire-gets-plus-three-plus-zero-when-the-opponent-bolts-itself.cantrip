@@ -1,0 +1,45 @@
+# Chandra's Spitfire asks only that an opponent is dealt noncombat damage, not whose source deals it (CR 603.2): on turn 2 Bot2's own
+# Lightning Bolt hits Bot2's own face, and Bot1's Spitfire (1/3) is 4/3 until end of turn. On turn 3 it is 1/3 again.
+
+[Bot1 Deck]
+Black Lotus
+Chandra's Spitfire
+Lightning Bolt
+Mountain
+Mountain x3
+Mountain x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Mountain x4
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chandra's Spitfire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Chandra's Spitfire.Power = 4
+? Bot1.Battlefield.Chandra's Spitfire.Toughness = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Chandra's Spitfire.Power = 1
+Bot1.Battlefield.Chandra's Spitfire.Toughness = 3
