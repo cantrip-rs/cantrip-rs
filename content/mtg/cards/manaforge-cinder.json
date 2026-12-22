@@ -1,0 +1,8 @@
+{
+  "name": "Manaforge Cinder",
+  "manaCost": "{B/R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}: Add {B} or {R}. Activate no more than three times each turn."
+}
