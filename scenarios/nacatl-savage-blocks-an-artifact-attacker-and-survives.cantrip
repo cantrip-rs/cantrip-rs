@@ -1,0 +1,36 @@
+# Protection from artifacts (CR 702.16e): damage from an artifact source to Nacatl Savage is prevented, so it blocks Bot2's Memnite (a 1/1 artifact creature) and survives its 1 damage; the 2 damage kills Memnite.
+
+[Bot1 Deck]
+Nacatl Savage
+Mox Emerald
+Mox Pearl
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nacatl Savage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+Bot1.Block(Nacatl Savage > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Nacatl Savage.Toughness = 1
