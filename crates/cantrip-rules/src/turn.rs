@@ -1615,8 +1615,11 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
         return false;
     }
     // "It can't be blocked this turn" from a resolved spell or ability: an effect on the attacker, not an ability, so it holds
-    // whatever abilities the attacker has lost since (CR 113.1a, 611.2c, 613.1f).
-    if cx.s().effects.iter().any(|e| e.affected == attacker && e.kind == EffectKind::CantBeBlocked) {
+    // whatever abilities the attacker has lost since (CR 113.1a, 611.2c, 613.1f); or a rule about an open set of creatures that
+    // takes it in now (`LastingRuleKind::CantBeBlocked`: Veiling Oddity).
+    if cx.s().effects.iter().any(|e| e.affected == attacker && e.kind == EffectKind::CantBeBlocked)
+        || crate::static_rules::lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::CantBeBlocked).next().is_some()
+    {
         return false;
     }
     // Each rule is read in its own text, though the ability resolving is one of its source's.

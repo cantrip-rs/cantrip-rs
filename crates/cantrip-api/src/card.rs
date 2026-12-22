@@ -2945,9 +2945,9 @@ pub struct BlockersInstead {
 pub type OpenSet = fn(&dyn Query, &Asker, Target, ObjectId) -> bool;
 
 /// What a `LastingRule` says of each permanent it applies to: the rules read of one object (`EffectKind`'s `CantBlock` and
-/// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Can't be
-/// blocked" and "blocks if able" (whichever attacker) join it with the first printed card that says one of a set. Two are about cards outside the
-/// battlefield rather than permanents: "can't be played" and "revealed in a hand".
+/// `DoesntUntap`, and "attacks each combat if able" as a requirement, not an ability), here of a set. "Blocks if able" (whichever attacker) joins it
+/// with the first printed card that says one of a set. Two are about cards outside the battlefield
+/// rather than permanents: "can't be played" and "revealed in a hand".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LastingRuleKind {
     /// "Can't attack" (CR 508.1c): a resolved rule about an open set that takes the creature in, as Peace in Our Time's
@@ -2956,6 +2956,10 @@ pub enum LastingRuleKind {
     /// "Can't block" (CR 509.1b): Falter's "creatures without flying", Aragorn, King of Gondor's "creatures", Headliner
     /// Scarlett's "creatures target player controls".
     CantBlock,
+    /// "Can't be blocked" (CR 509.1b): no creature may block an attacker the rule takes in, one that entered after it was made
+    /// among them (CR 611.2c). It is no ability, unlike `Keyword::CantBeBlocked`, and it is about a set, unlike
+    /// `EffectKind::CantBeBlocked`. Veiling Oddity's "creatures can't be blocked this turn".
+    CantBeBlocked,
     /// The affected set can block this many additional attackers; u32::MAX means any number.
     AdditionalBlocks(u32),
     /// "Attacks [this turn] if able" (CR 508.1d): one requirement for each such effect. The creature's controller still
