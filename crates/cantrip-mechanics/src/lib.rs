@@ -166,6 +166,7 @@ pub mod saddle;
 pub mod seek_out;
 pub mod select;
 pub mod soulbond;
+pub mod soulshift;
 pub mod replicate;
 pub mod retrace;
 pub mod reveal_cost;
