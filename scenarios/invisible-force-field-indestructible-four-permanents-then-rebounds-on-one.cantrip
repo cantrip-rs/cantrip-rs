@@ -1,0 +1,55 @@
+# Invisible Force Field (CR 702.88a, 115.1): "Up to four target permanents you control gain indestructible until end of turn. Rebound."
+# Turn 1: Bot1 casts it for {1}{W} at four of its five Moxes; a fifth Mox is refused as a fifth target. The four gain indestructible
+# until end of turn, and the Emerald does not. # Turn 3's upkeep: the free cast takes only Mox Emerald (one target of up to four) after
+# Bot2's Island, a permanent Bot1 does not control, is refused; the card goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Invisible Force Field
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invisible Force Field.Cast
+! Bot1.Target(Mox Pearl; Mox Ruby; Mox Jet; Mox Sapphire; Mox Emerald)
+Bot1.Target(Mox Pearl; Mox Ruby; Mox Jet; Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Keywords = Indestructible
+? Bot1.Battlefield.Mox Ruby.Keywords = Indestructible
+? Bot1.Battlefield.Mox Jet.Keywords = Indestructible
+? Bot1.Battlefield.Mox Sapphire.Keywords = Indestructible
+? Bot1.Battlefield.Mox Emerald.Keywords = (absent)
+? Exile.Count = 1
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Keywords = Indestructible
+? Exile.Count = 0
+? Bot1.Graveyard = Invisible Force Field
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Invisible Force Field
+Exile.Count = 0

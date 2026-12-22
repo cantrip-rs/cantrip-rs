@@ -1,0 +1,6 @@
+{
+  "name": "Invisible Force Field",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Up to four target permanents you control gain indestructible until end of turn.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)"
+}
