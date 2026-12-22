@@ -1,0 +1,47 @@
+# Protection from artifacts (CR 702.16f): only artifacts are barred from blocking Tel-Jilad Archers, so Bot2's Llanowar Elves (a green creature that is not an artifact) may block it; the 2 damage kills it and Bot2 stays on 20.
+
+[Bot1 Deck]
+Tel-Jilad Archers
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains x13
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tel-Jilad Archers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tel-Jilad Archers > Bot2)
+Bot2.Block(Llanowar Elves > Tel-Jilad Archers)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
