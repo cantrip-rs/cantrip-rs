@@ -1,0 +1,67 @@
+# Stonewright enters beside Memnite and pairs with it (CR 702.95a). Both have "{R}: This creature gets +1/+0 until end of
+# turn." (CR 613.1f, CR 602.1). Stonewright is pumped once and Memnite once, each from Black Lotus red; a third creature
+# (Bot1's Grizzly Bears) has no such ability and cannot be pumped. The pumps end at cleanup (CR 514.2).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Stonewright
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stonewright.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Stonewright.PairedWith = Memnite
+? Bot1.Battlefield.Stonewright.Power = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+! Bot1.Battlefield.Grizzly Bears.Activate
+Bot1.Battlefield.Stonewright.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stonewright.Power = 2
+? Bot1.Battlefield.Stonewright.Toughness = 1
+? Bot1.Mana = {R}{R}
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Grizzly Bears.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Stonewright.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Stonewright.PairedWith = Memnite
+Bot1.Battlefield.Stonewright.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
