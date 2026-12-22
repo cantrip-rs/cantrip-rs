@@ -1,0 +1,48 @@
+# Struggle for Skemfar foretold on turn 1 (Mox Pearl and Mox Jet), cast on turn 3 for {G} with only its first target: Bot1's Ornithopter.
+# Bot2 has no creature, so the "up to one" second target is absent: the counter is put on (Ornithopter 1/3) and nothing fights, so
+# Bot1's Ornithopter takes no damage (CR 701.14b).
+
+[Bot1 Deck]
+Struggle for Skemfar
+Mox Pearl
+Mox Jet
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Struggle for Skemfar.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Struggle for Skemfar.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Damage = 0
+Exile =
