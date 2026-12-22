@@ -1,0 +1,38 @@
+# The additional cost exiles a creature card from YOUR graveyard (CR 601.2b, 601.2h): Bot2's own Ornithopter, Bolted in its graveyard
+# on turn 2, is no card of Bot1's to exile, so with Bot1's graveyard empty the cast is refused though five mana is there to pay the
+# {3}{U}{U}, and the Ornithopter stays in Bot2's graveyard.
+[Bot1 Deck]
+Relentless Skaabs
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island x20
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Hand.Count = 5
+! Bot1.Hand.Relentless Skaabs.Cast(Cost: short)
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Relentless Skaabs = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
