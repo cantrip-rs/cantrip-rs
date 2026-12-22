@@ -1,0 +1,44 @@
+# Three players. Bot1 targets both opponents in turn 4, and Bot2 answers with Veil of Summer, whose hexproof from blue makes Bot2 an
+# illegal target. Bot2 draws only Veil's own card and discards nothing; Bot3 is wheeled and Bot1 draws a card (CR 608.2b).
+
+[Bot1 Deck]
+Wheel and Deal
+Black Lotus
+Mox Pearl
+Forest x4
+Forest
+Forest
+Plains x10
+
+[Bot2 Deck]
+Mox Emerald
+Veil of Summer
+Island x5
+Island
+Swamp x20
+
+[Bot3 Deck]
+Island x7
+Island
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wheel and Deal.Cast
+Bot1.Target(Bot2; Bot3)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Veil of Summer.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Forest; Plains
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Swamp
+Bot2.Graveyard = Veil of Summer
+Bot3.Hand = Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
