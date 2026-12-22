@@ -1,0 +1,58 @@
+# Kopala, Warden of Waves: "Spells your opponents cast that target a Merfolk you control cost {2} more to cast" (CR 601.2f). On
+# turn 2 Bot2 has two mana: Lightning Bolt at Kopala, a Merfolk herself, or at Bot1's other Merfolk is a mana short, and at
+# Bot1's Memnite it costs {R}. On turn 4 three mana pay for the Bolt at the other Merfolk exactly.
+
+[Bot1 Deck]
+Black Lotus
+Kopala, Warden of Waves
+Merfolk of the Pearl Trident
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kopala, Warden of Waves.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kopala, Warden of Waves)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {R}
+? Bot1.Graveyard = Memnite; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Merfolk of the Pearl Trident; Memnite; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
