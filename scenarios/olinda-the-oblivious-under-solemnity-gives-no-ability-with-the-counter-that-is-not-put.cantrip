@@ -1,0 +1,51 @@
+# Solemnity lets no counter be put on creatures, so the target has none and never gains the ability (CR 611.2b): Bot2
+# loses nothing at its upkeep.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Olinda the Oblivious
+Swamp x25
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Plains
+Mox Pearl
+Mox Jet
+Solemnity
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Solemnity.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Olinda the Oblivious.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Odor = (absent)
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
