@@ -1,0 +1,36 @@
+# Zhang He's trigger gives "each other creature you control" +1/+0 whether or not it attacks (CR 611.2c): Zhang He attacks alone on turn 3,
+# and the Ornithopter at home is 1/2 (from 0/2), while Bot2 takes Zhang He's 4 (20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Zhang He, Wei General
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zhang He, Wei General.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Zhang He, Wei General > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Zhang He, Wei General.Power = 4
