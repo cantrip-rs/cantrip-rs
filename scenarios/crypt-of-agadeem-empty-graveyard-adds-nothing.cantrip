@@ -1,0 +1,26 @@
+# Crypt of Agadeem: "{2}, {T}: Add {B} for each black creature card in your graveyard." (CR 605.1a, 106.4). With no black creature card in
+# the graveyard the count is zero: the cost is paid and the Crypt adds no mana.
+[Bot1 Deck]
+Crypt of Agadeem
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crypt of Agadeem.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Crypt of Agadeem.Activate(Ability: #2)
+? Bot1.Mana =
+? Bot1.Battlefield.Crypt of Agadeem.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Crypt of Agadeem.Tapped = true

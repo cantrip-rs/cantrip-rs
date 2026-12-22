@@ -1,0 +1,22 @@
+# Crypt of Agadeem: "This land enters tapped." (CR 614.1d) and "{T}: Add {B}." (CR 605.1a). Tapped on turn 1 by its entry; on turn 3 it
+# taps for one B, and the {2} ability is refused for want of mana.
+[Bot1 Deck]
+Crypt of Agadeem
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crypt of Agadeem.Play
+? Bot1.Battlefield.Crypt of Agadeem.Tapped = true
+
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Crypt of Agadeem.Activate(Ability: #2; Mana: short)
+Bot1.Battlefield.Crypt of Agadeem.Activate(Ability: #1)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Crypt of Agadeem.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Crypt of Agadeem.Tapped = true
