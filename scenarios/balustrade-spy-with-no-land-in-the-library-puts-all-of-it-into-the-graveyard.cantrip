@@ -1,0 +1,39 @@
+# Balustrade Spy: Bot2's library holds no land card, so every card in it is revealed and put into its graveyard (the ruling
+# of 2017-11-17; CR 701.20a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Balustrade Spy
+Swamp x13
+
+[Bot2 Deck]
+Island x7
+Ornithopter
+Grizzly Bears
+Mox Pearl
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Balustrade Spy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Library.Count = 0
+Bot2.Graveyard = Mox Pearl; Grizzly Bears; Ornithopter
+Bot2.Revealed = Grizzly Bears; Mox Pearl; Ornithopter
+Bot1.Graveyard.Count = 0
