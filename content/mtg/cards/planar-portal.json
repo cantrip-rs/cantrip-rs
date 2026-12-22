@@ -1,0 +1,6 @@
+{
+  "name": "Planar Portal",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "{6}, {T}: Search your library for a card, put that card into your hand, then shuffle."
+}

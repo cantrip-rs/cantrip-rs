@@ -1,0 +1,63 @@
+# Planar Portal: "{6}, {T}: Search your library for a card, put that card into your hand, then shuffle." On turn 3 Bot1 taps six
+# Moxen (the Portal was cast on turn 1 with all six) and searches for a nonbasic land: Volcanic Island is found and goes to the
+# hand, unrevealed, and the library is shuffled (CR 701.23e). A nonbasic land is a legal find: "a card" is not limited to basic lands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Emerald
+Planar Portal
+Island
+Volcanic Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Planar Portal.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Planar Portal.Activate
+Bot1.Search(Volcanic Island)
+
+[Expect]
+Bot1.Hand = Island; Volcanic Island
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
