@@ -1,0 +1,57 @@
+# Erebos's Emissary bestowed for {5}{B} (CR 702.103) on Bot1's Memnite (turn 5: Black Lotus and three Swamps for six mana). As an Aura it
+# gives the enchanted Memnite +3/+3 (CR 613.4c): 4/4. Its discard ability (CR 602.2) gives +2/+2 until end of turn (CR 611.2a) to the enchanted
+# Memnite, since the Emissary is an Aura attached to it: 6/6. Memnite costs no mana, so it is cast on turn 1; the discarded card is the other one.
+# A Swamp in hand is no creature card and can't be discarded for it.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Black Lotus
+Erebos's Emissary
+Memnite
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Erebos's Emissary.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Erebos's Emissary.Activate
+! Bot1.Choose(Swamp)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 6
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 6
+Bot1.Battlefield.Memnite.Toughness = 6
+Bot1.Battlefield.Erebos's Emissary.AttachedTo = Memnite
+Bot1.Graveyard = Memnite; Black Lotus
