@@ -1,0 +1,22 @@
+# Sanguine Sacrament with X = 0 costs only {W}{W}: Black Lotus pays it. Twice zero is zero, so Bot1 keeps its 20 life, and the spell
+# still goes to the bottom of the library rather than the graveyard (CR 608.2c, 608.2n), so the graveyard holds only the sacrificed Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Sanguine Sacrament
+Island x22
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sanguine Sacrament.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Black Lotus
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Sanguine Sacrament

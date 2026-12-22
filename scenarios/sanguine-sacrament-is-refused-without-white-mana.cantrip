@@ -1,0 +1,23 @@
+# Sanguine Sacrament needs {W}{W} on top of its X (its cost is {X}{W}{W}): Bot1 has only Mox Jet (black), so the cast with X = 0 is refused,
+# and no life is gained.
+
+[Bot1 Deck]
+Mox Jet
+Sanguine Sacrament
+Island x22
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sanguine Sacrament.Cast(X: 0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard.Count = 0
