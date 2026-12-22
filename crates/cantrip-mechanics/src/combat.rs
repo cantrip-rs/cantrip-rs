@@ -83,6 +83,22 @@ pub fn this_must_be_blocked_if_able(_: &dyn Query, source: ObjectId, attacker: O
     attacker == source
 }
 
+/// "All creatures able to block target creature this turn do so" (CR 509.1c, 611.2a): a requirement to block it, on every other
+/// permanent there is as the spell or ability resolves. Whether a permanent is a creature able to block it is judged only as
+/// blockers are declared (a tapped creature, one without reach when the target flies, or a land is required nothing), so one that untaps
+/// or becomes a creature in between is covered; one that enters later in the turn is not: the engine has no lasting requirement of that kind. Nothing
+/// if the target is no longer legal (CR 608.2b). Dangerous (Armed // Dangerous) and Lead (Destined // Lead) print it.
+pub fn all_creatures_able_to_block_target_do_so(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(attacker) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let others: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| id != attacker).collect();
+    instruction(g, |g| {
+        for &other in &others {
+            g.add_effect(item.object, other, EffectKind::MustBlockAttacker(attacker), Duration::EndOfTurn);
+        }
+    });
+    Ok(())
+}
+
 /// "An unblocked creature" (CR 509.1h, 508.4d): an attacking creature that is not blocked, from the declare blockers step on -
 /// before blockers are declared an attacking creature is neither blocked nor unblocked. Veteran Bodyguard, Kjeldoran Royal Guard
 /// and Forcefield print it, and ninjutsu and sneak return one (`unblocked_attacker_you_control`).
