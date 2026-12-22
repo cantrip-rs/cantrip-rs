@@ -1,0 +1,42 @@
+# Ranging Raptors (2/3) is killed by Lightning Bolt (3) on turn 2. Enrage triggers for the lethal damage (CR 113.7a, 704.5g), the
+# trigger resolves with the Raptor already in the graveyard, and its controller still searches: a Forest comes in tapped.
+
+[Bot1 Deck]
+Black Lotus
+Ranging Raptors
+Island x5
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ranging Raptors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ranging Raptors)
+? Stack = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+? Stack = Ranging Raptors
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Bot1.Graveyard = Ranging Raptors; Black Lotus
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Graveyard = Lightning Bolt
