@@ -1,0 +1,13 @@
+{
+  "name": "Zagras, Thief of Heartbeats",
+  "manaCost": "{4}{B}{R}",
+  "type": "Legendary Creature — Vampire Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This spell costs {1} less to cast for each creature in your party.\nFlying, deathtouch, haste\nOther creatures you control have deathtouch.\nWhenever a creature you control deals combat damage to a planeswalker, destroy that planeswalker.",
+  "keywords": [
+    "Flying",
+    "Deathtouch",
+    "Haste"
+  ]
+}
