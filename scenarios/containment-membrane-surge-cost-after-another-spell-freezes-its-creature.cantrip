@@ -1,0 +1,48 @@
+# Containment Membrane "Surge {U}" (CR 702.117a): on turn 3 Bot1's Memnite, which attacked and is tapped, is the target of the
+# Aura. Surge is refused first, while no other spell has been cast this turn (an untapped Island could pay {U}, so only the
+# surge condition refuses it). Mox Jet, cast for no mana, is that other spell; then the Aura is cast for {U}, paid with one
+# Island, and the pool is empty. Enchanted Memnite stays tapped through Bot1's turn-5 untap step (CR 502.3), and Ornithopter,
+# which attacked beside it, untaps.
+
+[Bot1 Deck]
+Island
+Island
+Memnite
+Ornithopter
+Mox Jet
+Containment Membrane
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Hand.Containment Membrane.Cast(Ability: Surge; Bot1.Battlefield.Memnite)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Containment Membrane.Cast(Ability: Surge; Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false
