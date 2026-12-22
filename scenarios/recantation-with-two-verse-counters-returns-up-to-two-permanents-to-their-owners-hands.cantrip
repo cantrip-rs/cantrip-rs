@@ -1,0 +1,65 @@
+# Two verse counters: three permanents are refused, and red mana does not pay {U}. A creature of Bot1's and a land of
+# Bot2's go back, each to its owner's hand; Bot2's Phyrexian Walker stays. At Bot2's upkeep nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Recantation
+Plains
+Mox Sapphire
+Memnite
+Swamp
+Plains x25
+
+[Bot2 Deck]
+Mountain
+Phyrexian Walker
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Recantation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Recantation.Counters.Verse = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Recantation.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Recantation.Activate
+! Bot1.Target(Memnite; Bot2.Battlefield.Mountain; Phyrexian Walker)
+Bot1.Target(Memnite; Bot2.Battlefield.Mountain)
+? Bot1.Mana = {W}{R}
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Memnite; Plains; Plains; Swamp
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Plains
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Mountain
