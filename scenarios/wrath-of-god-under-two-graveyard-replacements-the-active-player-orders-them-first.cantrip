@@ -1,0 +1,45 @@
+# CR 616.1, 101.4: Bot1's Wrath of God destroys a creature of each player under Rest in Peace and a Leyline of the Void on each
+# side. Bot2's creature entered first, yet Bot1, the active player, orders the effects on its own creature's move first.
+[Bot1 Deck]
+Leyline of the Void
+Black Lotus
+Show and Tell
+Omniscience
+Grizzly Bears
+Rest in Peace
+Wrath of God
+Island x20
+[Bot2 Deck]
+Leyline of the Void
+Serra Angel
+Island x20
+[Actions]
+Bot1.Accept
+Bot2.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Serra Angel)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rest in Peace.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Rest in Peace)
+Bot2.Replace(Leyline of the Void)
+[Expect]
+Turn = 1
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Count = 1

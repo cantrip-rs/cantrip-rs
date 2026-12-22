@@ -1,0 +1,40 @@
+# CR 616.1, 101.4: "If two or more players have to make these choices at the same time, choices are made in APNAP order".
+# Bot1's Anger of the Gods deals 3 damage to a creature of each player under Furnace of Rath and Gisela, Blade of Goldnight.
+# Bot2's creature entered first, yet Bot1, the active player, orders the effects on its own Gisela's damage first: halved to
+# 1 and then doubled to 2 (furnace first would leave 3). Bot2 is asked after it.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gisela, Blade of Goldnight
+Furnace of Rath
+Anger of the Gods
+Island x20
+[Bot2 Deck]
+Serra Angel
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Serra Angel)
+Bot1.Hand.Gisela, Blade of Goldnight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Furnace of Rath.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Anger of the Gods.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Gisela, Blade of Goldnight)
+Bot2.Replace(Furnace of Rath)
+[Expect]
+Turn = 1
+Bot1.Battlefield.Gisela, Blade of Goldnight.Damage = 2
+Exile = Serra Angel

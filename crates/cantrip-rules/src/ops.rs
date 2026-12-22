@@ -375,6 +375,40 @@ fn moving_proposal(cx: &Cx, mut m: Moving, reason: ZoneReason) -> (Moving, ZoneC
     (m, proposed)
 }
 
+/// A move of `move_together` whose replacements are worked out already (`Alongside::judged`): the change of zones they left,
+/// or None where a static ability keeps it from entering, and what it enters as.
+#[derive(Clone, Copy)]
+struct Judged {
+    id: ObjectId,
+    entering: Option<Entering>,
+    change: Option<ZoneChange>,
+}
+
+/// The replacements of an entry (`entry_replacements`): what it enters as, unless one sent it elsewhere, and the change left.
+fn entry_judged(cx: &mut Cx, mut entering: Entering, proposed: ZoneChange) -> (Option<Entering>, ZoneChange) {
+    let change = entry_replacements(cx, &mut entering, proposed);
+    (Some(entering).filter(|e| change.to.is(ZoneKind::Battlefield) && e.instead.is_none()), change)
+}
+
+/// The replacements of `moves`, all one player's, worked out against the game as it is, for the event that will make them.
+fn judge_moves(cx: &mut Cx, moves: &[Moving], reason: ZoneReason, judged: &mut Vec<Judged>) {
+    for m in moves {
+        // A merged permanent's move is judged with its components' as it is made (CR 731.3d-e).
+        if !live(cx.s(), m.id) || crate::merge::components(cx, m.id).is_some() {
+            continue;
+        }
+        let (m, proposed) = moving_proposal(cx, *m, m.reason.unwrap_or(reason));
+        judged.push(match m.entering {
+            Some(e) if entry_forbidden(cx, &e) => Judged { id: m.id, entering: Some(e), change: None },
+            Some(e) => {
+                let (entering, change) = entry_judged(cx, e, proposed);
+                Judged { id: m.id, entering, change: Some(change) }
+            }
+            None => Judged { id: m.id, entering: None, change: Some(replace::zone_change(cx, proposed)) },
+        });
+    }
+}
+
 /// The moves of `move_together`, as a part of an event its caller carries out (`replace::event`), and with them all that
 /// happens with them (`Alongside`, CR 101.4). The new objects, those seen by all as they moved, and the life lost.
 fn move_together_in_event(cx: &mut Cx, moves: &[Moving], reason: ZoneReason, with: Alongside) -> (Vec<ObjectId>, Vec<ObjectId>, i32) {
@@ -442,7 +476,13 @@ fn move_together_entering_moves(
     // Saved and put back as this move is done, so a move made while it is worked out (a replacement's) leaves it as it was.
     let outer_moving = std::mem::replace(&mut *cx.s().moving_together.borrow_mut(), moving);
     // Only life-plus-move instructions need a mixed replacement scheduler; ordinary moves keep their direct path.
-    let mut mixed = if with.changes.is_empty() { None } else {
+    // And where a commander moves under another player's control than its owner's: whether it goes to the command zone instead is
+    // its owner's choice (CR 903.9b), in their turn among those of who controls what else moves.
+    let another_owns = cx.s().commander && moves.len() > 1 && moves.iter().any(|m| {
+        let o = cx.s().obj(m.id);
+        o.commander && o.owner != o.controller
+    }) && moves.iter().all(|m| m.entering.is_none());
+    let mut mixed = if with.changes.is_empty() && !another_owns { None } else {
         let mut proposals: Vec<Proposal> = moves.iter().map(|m| {
             Proposal::ZoneChange(moving_proposal(cx, *m, m.reason.unwrap_or(reason)).1)
         }).collect();
@@ -484,7 +524,12 @@ fn move_together_entering_moves(
             _ => None,
         }));
     }
-    for (move_index, selected) in moves.iter().copied().enumerate() {
+    // Each is asked about in its controller's turn (CR 101.4, 616.1): whose it is, or whom it enters under.
+    let mover = |cx: &Cx, m: &Moving| m.entering.map_or_else(|| cx.s().obj(m.id).controller, |e| e.controller);
+    let order = if mixed.is_some() { None } else { replace::in_turn_order(cx, moves.iter().map(|m| mover(cx, m))) };
+    for n in 0..moves.len() {
+        let move_index = order.as_ref().map_or(n, |order| order[n]);
+        let selected = moves[move_index];
         if mixed.is_some() && !live(cx.s(), selected.id) { continue; }
         let m = &selected;
         let reason = m.reason.unwrap_or(reason);
@@ -495,9 +540,8 @@ fn move_together_entering_moves(
         // One a static ability keeps from entering, as it would exist with what its own replacements made of it (CR 614.17d),
         // can't: no other replacement effect modifies or replaces the event (CR 614.17c), and it stays where it is - closed
         // in the history as an entry stopped without a move.
-        if let Some(e) = entry
-            && entry_forbidden(cx, &e)
-        {
+        let judged = with.judged.iter().find(|judged| judged.id == m.id);
+        if judged.map_or_else(|| entry.is_some_and(|e| entry_forbidden(cx, &e)), |judged| judged.change.is_none()) {
             cx.record(Event::EntryAttemptFailed { entering: m.id });
             replaced.push(m.id);
             continue;
@@ -513,11 +557,14 @@ fn move_together_entering_moves(
                 Proposal::ZoneChange(z) => z,
                 _ => unreachable!("mixed move proposal remains a zone change"),
             }
+        } else if let Some(&Judged { entering, change: Some(change), .. }) = judged {
+            m.entering = entering;
+            change
         } else {
             match entry {
-                Some(mut e) => {
-                    let change = entry_replacements(cx, &mut e, proposed);
-                    m.entering = Some(e).filter(|_| change.to.is(ZoneKind::Battlefield) && e.instead.is_none());
+                Some(e) => {
+                    let (entering, change) = entry_judged(cx, e, proposed);
+                    m.entering = entering;
                     change
                 }
                 None if (from.is(ZoneKind::Battlefield) || from.is(ZoneKind::PhasedOut))
@@ -637,6 +684,17 @@ fn move_together_entering_moves(
         plans.push(Plan { m: Moving { entering: entry, ..*m }, reason, old, from, to, requested_to, change, madness, new, last_known, seen_by_all, components, rank: plans.len() });
     }
     *cx.s().moving_together.borrow_mut() = outer_moving;
+    // They move in the order listed, whoever chose first.
+    if order.is_some() {
+        let place = |id: ObjectId| moves.iter().position(|m| m.id == id);
+        plans.sort_by_key(|p| place(p.m.id));
+        for (rank, plan) in plans.iter_mut().enumerate() {
+            plan.rank = rank;
+        }
+        regenerating.sort_by_key(|r| place(r.0));
+        shielded.sort_by_key(|&id| place(id));
+        replaced.sort_by_key(|&id| place(id));
+    }
     // They receive their timestamps at once, in an order that is the rules' and their players' (CR 613.7m), asked once what each
     // enters as is known. Unanswered yet, the run goes on with the order listed and is replayed with the answer.
     if plans.len() > 1 {
@@ -2668,10 +2726,96 @@ fn put_onto_battlefield_into(
     attacking: &[(ObjectId, Target)],
     putters: &[(ObjectId, PutBy)],
 ) -> R<Vec<ObjectId>> {
+    let owned = |m: &Moving| cx.s().obj(m.id).controller;
+    if several(objects.iter().map(|o| o.1).chain(moves.iter().map(owned))) {
+        return players_in_turn(cx, reason, |cx, judged| {
+            entries_in_turn(cx, moves, objects, reason, with, becomes, counters_if, attacking, putters, judged)
+        });
+    }
     cx.one_event(|cx| {
         let moves = cx.working_out(|cx| entries_into(cx, moves, objects, with, becomes, counters_if, attacking, putters))?;
         Ok(move_together(cx, &moves, reason))
     })
+}
+
+/// Whether more than one player is among `players`.
+fn several(mut players: impl Iterator<Item = PlayerId>) -> bool {
+    players.next().is_some_and(|first| players.any(|p| p != first))
+}
+
+/// Permanents of several players put onto the battlefield at once. How a permanent enters is chosen in two steps, what it
+/// enters as (`prepare_entry`, CR 616.1b-d) and the other replacements (`entry_replacements`, CR 616.1e), and a player makes every
+/// choice of both for theirs before the next player in turn order makes any (CR 101.4, 616.1). `moves_of` works it all out,
+/// each player's in turn, `judge_moves` with it; then they all move.
+fn players_in_turn(cx: &mut Cx, reason: ZoneReason, moves_of: impl FnOnce(&mut Cx, &mut Vec<Judged>) -> R<Vec<Moving>>) -> R<Vec<ObjectId>> {
+    cx.one_event(|cx| {
+        cx.instruction(|cx| replace::event(cx, |cx| {
+            let mut judged = Vec::new();
+            match cx.working_out(|cx| moves_of(cx, &mut judged)) {
+                Ok(moves) => Ok(move_together_in_event(cx, &moves, reason, Alongside { judged, ..Alongside::default() }).0),
+                Err(stop) => {
+                    // A question with no answer yet leaves the run to be redone with it.
+                    replace::event_stopped(cx);
+                    Err(stop)
+                }
+            }
+        }), |done| done.is_ok())
+    })
+}
+
+/// `entries_into` for the permanents of several players, each player's entries and other moves worked out whole in turn order,
+/// their replacements with them (`judged`).
+#[allow(clippy::too_many_arguments)]
+fn entries_in_turn(
+    cx: &mut Cx,
+    others: Vec<Moving>,
+    objects: &[(ObjectId, PlayerId, bool)],
+    reason: ZoneReason,
+    with: &[(CounterKind, i32)],
+    becomes: Option<Becomes>,
+    counters_if: Option<CountersIf>,
+    attacking: &[(ObjectId, Target)],
+    putters: &[(ObjectId, PutBy)],
+    judged: &mut Vec<Judged>,
+) -> R<Vec<Moving>> {
+    let moving: Vec<ObjectId> = others.iter().map(|m| m.id).chain(objects.iter().map(|o| o.0)).collect();
+    let outer_moving = std::mem::replace(&mut *cx.s().moving_together.borrow_mut(), moving);
+    // What enters with an Aura is nothing it could enchant (CR 303.4f): not a card that stays where it is.
+    let bans = crate::static_rules::enter_bans(cx);
+    let entering: Vec<ObjectId> = objects.iter().map(|o| o.0).filter(|&id| can_be_put_there(cx, &bans, id)).collect();
+    let mut moves: Vec<Moving> = Vec::with_capacity(others.len() + objects.len());
+    let mut worked_out = || -> R<()> {
+        for player in cx.s().apnap() {
+            let mut theirs: Vec<Moving> = others.iter().copied().filter(|m| cx.s().obj(m.id).controller == player).collect();
+            let entries: Vec<_> = objects.iter().copied().filter(|o| o.1 == player).collect();
+            prepare_entries(cx, &mut theirs, &entries, with, becomes, counters_if)?;
+            say_how_they_enter(&mut theirs, attacking, putters);
+            crate::attach::choose_aura_hosts(cx, &mut theirs, &entering)?;
+            judge_moves(cx, &theirs, reason, judged);
+            moves.append(&mut theirs);
+        }
+        Ok(())
+    };
+    let done = worked_out();
+    *cx.s().moving_together.borrow_mut() = outer_moving;
+    done?;
+    // They move in the order listed, whoever chose first.
+    moves.sort_by_key(|m| others.iter().map(|m| m.id).chain(objects.iter().map(|o| o.0)).position(|id| id == m.id));
+    Ok(moves)
+}
+
+/// What the instruction says of each of `moves`: what it attacks as it enters, and who puts it there.
+fn say_how_they_enter(moves: &mut [Moving], attacking: &[(ObjectId, Target)], putters: &[(ObjectId, PutBy)]) {
+    if !attacking.is_empty() {
+        for moving in &mut *moves {
+            moving.attacking = attacking.iter().find(|(id, _)| *id == moving.id).map(|&(_, defender)| defender);
+        }
+    }
+    if !putters.is_empty() {
+        for moving in moves {
+            if let Some((_, by)) = putters.iter().find(|(id, _)| *id == moving.id) { moving.put_by = *by; }
+        }
+    }
 }
 
 /// The moves of `put_onto_battlefield_into`, each entry prepared: `moves`, then those of `objects` that can enter.
@@ -2693,17 +2837,9 @@ fn entries_into(
     let prepared = prepare_entries(cx, &mut moves, objects, with, becomes, counters_if);
     *cx.s().moving_together.borrow_mut() = outer_moving;
     prepared?;
-    if !attacking.is_empty() {
-        for moving in &mut moves {
-            moving.attacking = attacking.iter().find(|(id, _)| *id == moving.id).map(|&(_, defender)| defender);
-        }
-    }
-    if !putters.is_empty() {
-        for moving in &mut moves {
-            if let Some((_, by)) = putters.iter().find(|(id, _)| *id == moving.id) { moving.put_by = *by; }
-        }
-    }
-    crate::attach::choose_aura_hosts(cx, &mut moves)?;
+    say_how_they_enter(&mut moves, attacking, putters);
+    let entering: Vec<ObjectId> = moves.iter().map(|m| m.id).collect();
+    crate::attach::choose_aura_hosts(cx, &mut moves, &entering)?;
     Ok(moves)
 }
 
@@ -2728,6 +2864,20 @@ pub(crate) fn instant_or_sorcery(def: &CardDef) -> bool {
     def.types.has(CardType::Instant) || def.types.has(CardType::Sorcery)
 }
 
+/// Whether an instruction can put `id` onto the battlefield at all, `bans` the static abilities that keep cards from entering.
+fn can_be_put_there(cx: &Cx, bans: &[crate::static_rules::RuleText], id: ObjectId) -> bool {
+    // A card that has changed zones since it was chosen is a new object, not the one to put onto the battlefield
+    // (CR 400.7), as for the other moves of a chosen object. A token that has left the battlefield can't come back to
+    // it (CR 111.8): no entering, so nothing of one - an Aura's host among it - is asked.
+    if !live(cx.s(), id) || cx.s().obj(id).left_battlefield_token() {
+        return false;
+    }
+    // A card a static ability keeps from entering stays where it is (CR 101.2, 101.3): nothing of its entering is asked
+    // or applied, as no entering happens.
+    // Nor does an instant or sorcery card (CR 304.4, 307.4).
+    !(!bans.is_empty() && crate::static_rules::enter_banned(cx, bans, id)) && !instant_or_sorcery_entering(cx, id, false)
+}
+
 /// Each of `objects` prepared to enter (`prepare_entry`) and added to `moves`.
 fn prepare_entries(
     cx: &mut Cx,
@@ -2739,16 +2889,7 @@ fn prepare_entries(
 ) -> R<()> {
     let bans = crate::static_rules::enter_bans(cx);
     for &(id, controller, tapped) in objects {
-        // A card that has changed zones since it was chosen is a new object, not the one to put onto the battlefield
-        // (CR 400.7), as for the other moves of a chosen object. A token that has left the battlefield can't come back to
-        // it (CR 111.8): no entering, so nothing of one - an Aura's host among it - is asked.
-        if !live(cx.s(), id) || cx.s().obj(id).left_battlefield_token() {
-            continue;
-        }
-        // A card a static ability keeps from entering stays where it is (CR 101.2, 101.3): nothing of its entering is asked
-        // or applied, as no entering happens.
-        // Nor does an instant or sorcery card (CR 304.4, 307.4).
-        if (!bans.is_empty() && crate::static_rules::enter_banned(cx, &bans, id)) || instant_or_sorcery_entering(cx, id, false) {
+        if !can_be_put_there(cx, &bans, id) {
             continue;
         }
         let mut entering = Entering { tapped, counters: entry_counters(with), becomes, counters_if, ..Entering::new(id, controller) };
@@ -2950,43 +3091,59 @@ pub fn put_all_onto_battlefield_attached(cx: &mut Cx, objects: &[(ObjectId, Play
 }
 
 fn put_attached_as_one_event(cx: &mut Cx, objects: &[(ObjectId, PlayerId, ObjectId)]) -> R<Vec<Option<ObjectId>>> {
+    // An object moves once however many times it is named (CR 400.7), with the first host named.
+    let named: Vec<(usize, (ObjectId, PlayerId, ObjectId))> =
+        objects.iter().copied().enumerate().filter(|&(i, (id, _, _))| !objects[..i].iter().any(|o| o.0 == id)).collect();
+    let new = if several(objects.iter().map(|o| o.1)) {
+        players_in_turn(cx, ZoneReason::Other, |cx, judged| {
+            let entering: Vec<ObjectId> = named.iter().map(|(_, o)| o.0).collect();
+            let mut moves = Vec::with_capacity(named.len());
+            for player in cx.s().apnap() {
+                let theirs: Vec<_> = named.iter().map(|&(_, o)| o).filter(|o| o.1 == player).collect();
+                let theirs = attached_moves(cx, &theirs, Some(&entering))?;
+                judge_moves(cx, &theirs, ZoneReason::Other, judged);
+                moves.extend(theirs);
+            }
+            // They move in the order listed, whoever chose first.
+            moves.sort_by_key(|m| named.iter().position(|(_, o)| o.0 == m.id));
+            Ok(moves)
+        })?
+    } else {
+        let listed: Vec<_> = named.iter().map(|&(_, o)| o).collect();
+        let moves = cx.working_out(|cx| attached_moves(cx, &listed, None))?;
+        if moves.is_empty() { Vec::new() } else { move_together(cx, &moves, ZoneReason::Other) }
+    };
+    let mut out = vec![None; objects.len()];
+    for (i, (id, _, _)) in named {
+        out[i] = cx.s().obj(id).became.filter(|&n| new.contains(&n) && live(cx.s(), n) && cx.s().obj(n).zone.is(ZoneKind::Battlefield));
+    }
+    Ok(out)
+}
+
+/// The moves of `put_all_onto_battlefield_attached`, each entry prepared and judged on its host: of those of `objects` that can
+/// enter. `entering` is everything entering with them, where that is more than these.
+fn attached_moves(cx: &mut Cx, objects: &[(ObjectId, PlayerId, ObjectId)], entering: Option<&[ObjectId]>) -> R<Vec<Moving>> {
     let bans = crate::static_rules::enter_bans(cx);
-    let mut prepared: Vec<(usize, Entering)> = Vec::with_capacity(objects.len());
-    for (i, &(id, controller, host)) in objects.iter().enumerate() {
-        // An object moves once however many times it is named (CR 400.7), with the first host named.
-        if prepared.iter().any(|(_, e)| e.object == id) {
-            continue;
-        }
+    let mut prepared: Vec<Entering> = Vec::with_capacity(objects.len());
+    for &(id, controller, host) in objects {
         let Some(mut entering) = entering_attached(cx, &bans, id, controller, host) else { continue };
-        cx.working_out(|cx| prepare_entry(cx, &mut entering))?;
+        prepare_entry(cx, &mut entering)?;
         if entering.transformed && instant_or_sorcery_entering(cx, id, true) {
             continue;
         }
-        prepared.push((i, entering));
+        prepared.push(entering);
     }
-    let entering_ids: Vec<ObjectId> = prepared.iter().map(|(_, e)| e.object).collect();
+    let these: Vec<ObjectId> = prepared.iter().map(|e| e.object).collect();
     let mut moves: Vec<Moving> = Vec::with_capacity(prepared.len());
-    let mut moved: Vec<usize> = Vec::with_capacity(prepared.len());
-    for (i, mut entering) in prepared {
-        match attached_entry(cx, &entering, &entering_ids) {
+    for mut e in prepared {
+        match attached_entry(cx, &e, entering.unwrap_or(&these)) {
             AttachedEntry::Stays => continue,
-            AttachedEntry::Unattached => entering.attach = None,
+            AttachedEntry::Unattached => e.attach = None,
             AttachedEntry::Attached => {}
         }
-        moves.push(Moving { entering: Some(entering), ..Moving::to(entering.object, Zone::BATTLEFIELD) });
-        moved.push(i);
+        moves.push(Moving { entering: Some(e), ..Moving::to(e.object, Zone::BATTLEFIELD) });
     }
-    let mut out = vec![None; objects.len()];
-    if moves.is_empty() {
-        return Ok(out);
-    }
-    let new = move_together(cx, &moves, ZoneReason::Other);
-    for (&i, &n) in moved.iter().zip(&new) {
-        if live(cx.s(), n) && cx.s().obj(n).zone.is(ZoneKind::Battlefield) {
-            out[i] = Some(n);
-        }
-    }
-    Ok(out)
+    Ok(moves)
 }
 
 /// How an object put onto the battlefield attached to a host the effect names enters (CR 303.4i, 301.5e, 303.4h).
@@ -3854,7 +4011,12 @@ fn token_entries(
     // created (below) leaves its place to the next. The one place every creation is held to it; the token a copy of a
     // permanent spell becomes is not created, and is not held to it.
     let mut rooms: Vec<(PlayerId, usize)> = Vec::new();
-    for (place, &(card, copy, controller)) in tokens.iter().enumerate() {
+    // What each enters with is its controller's to choose, in turn order (CR 101.4).
+    let order = replace::in_turn_order(cx, tokens.iter().map(|t| t.2));
+    let mut places: Vec<usize> = Vec::new();
+    for n in 0..tokens.len() {
+        let place = order.as_ref().map_or(n, |order| order[n]);
+        let (card, copy, controller) = tokens[place];
         let made_for = controller;
         if spell.is_none() && *room_left(cx.s(), &mut rooms, made_for) == 0 {
             continue;
@@ -3972,8 +4134,20 @@ fn token_entries(
             continue;
         }
         arriving.push(TokenEntry { entering: as_replaced(cx, entering, &change), put_by: change.put_by, attacking: change.attacking, asked: stands_for(place), rank: arriving.len() });
+        if order.is_some() {
+            places.push(place);
+        }
         if spell.is_none() {
             *room_left(cx.s(), &mut rooms, made_for) -= 1;
+        }
+    }
+    // They arrive in the order asked for, whoever chose first.
+    if order.is_some() {
+        let mut placed: Vec<(usize, TokenEntry)> = places.into_iter().zip(arriving).collect();
+        placed.sort_by_key(|&(place, _)| place);
+        arriving = placed.into_iter().map(|(_, token)| token).collect();
+        for (rank, token) in arriving.iter_mut().enumerate() {
+            token.rank = rank;
         }
     }
     Ok(arriving)
@@ -4852,10 +5026,15 @@ pub fn mill_result(cx: &mut Cx, player: PlayerId, count: u32) -> MillResult {
 /// count is read before any card moves - the caller works them out first - and all the cards move in one simultaneous
 /// zone change, announced as one event, so "whenever one or more cards are milled" sees one action (CR 603.2c). Each
 /// player's cards are their library's top cards, top first. The effects that change how many a player mills apply to
-/// each player's number first (CR 614.1a, `replace::mill_count`), every number before any card moves; a player mills as
+/// each player's number first (CR 614.1a, `replace::mill_count`), in turn order and every number before any card moves; a player mills as
 /// many as their library holds (CR 701.17b).
 pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
-    let counts: Vec<(PlayerId, u32)> = mills.iter().map(|&(player, count)| (player, replace::mill_count(cx, player, count))).collect();
+    let order = replace::in_turn_order(cx, mills.iter().map(|m| m.0));
+    let mut counts = mills.to_vec();
+    for n in 0..counts.len() {
+        let (player, count) = &mut counts[order.as_ref().map_or(n, |order| order[n])];
+        *count = replace::mill_count(cx, *player, *count);
+    }
     mill_counted(cx, &counts)
 }
 
@@ -5007,7 +5186,18 @@ pub fn order_for_shields(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: 
 
 #[cfg(test)]
 pub(crate) fn order_for_shield_events(cx: &mut Cx, hits: &[DamageEvent]) -> Vec<usize> {
-    damage_source_order(cx, hits).order
+    let order: Vec<usize> = (0..hits.len())
+        .filter(|&i| match hits[i].target {
+            Target::Player(p) => cx.s().in_game(p),
+            Target::Object(id) => !cantrip_state::departed(cx.s(), id),
+            _ => true,
+        })
+        .collect();
+    let mut plan = DamageSourceOrder { established: order.clone(), order };
+    for player in cx.s().apnap() {
+        damage_source_order(cx, hits, player, &mut plan);
+    }
+    plan.order
 }
 
 /// Indices whose relative order was chosen (or immaterial because all remaining damage was covered). An unasked suffix
@@ -5016,47 +5206,25 @@ pub(crate) struct DamageSourceOrder {
     pub order: Vec<usize>,
     pub established: Vec<usize>,
 }
-pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent]) -> DamageSourceOrder {
-    let mut order: Vec<usize> = (0..hits.len())
-        .filter(|&i| match hits[i].target {
-            Target::Player(p) => cx.s().in_game(p),
-            Target::Object(id) => !cantrip_state::departed(cx.s(), id),
-            _ => true,
-        })
-        .collect();
-    let mut established = order.clone();
-    if hits.len() < 2
-        || !cx.s().effects.iter().any(|e| {
-            matches!(
-                e.kind,
-                EffectKind::Prevention {
-                    shield: Shield::Next(_),
-                    ..
-                }
-            )
-        })
-    {
-        return DamageSourceOrder { order, established };
+/// `chooser`'s part of it (`order_for_shields`): for each recipient that is theirs, asked as their turn comes among the players
+/// with something to choose about the event (CR 101.4, `replace::damage_event`).
+pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent], chooser: PlayerId, plan: &mut DamageSourceOrder) {
+    let DamageSourceOrder { order, established } = plan;
+    if hits.len() < 2 {
+        return;
     }
-    let mut recipients: Vec<(PlayerId, Target)> = Vec::new();
+    let mut recipients: Vec<Target> = Vec::new();
     for d in hits {
-        let to = d.target;
-        let chooser = match to {
-            Target::Player(p) if cx.s().in_game(p) => p,
-            Target::Object(id)
-                if live(cx.s(), id) && cx.s().obj(id).zone.is(ZoneKind::Battlefield) =>
-            {
-                cx.s().obj(id).controller
-            }
-            _ => continue,
+        let theirs = match d.target {
+            Target::Player(p) => p == chooser && cx.s().in_game(p),
+            Target::Object(id) => live(cx.s(), id) && cx.s().obj(id).zone.is(ZoneKind::Battlefield) && cx.s().obj(id).controller == chooser,
+            _ => false,
         };
-        if !recipients.iter().any(|&(_, t)| t == to) {
-            recipients.push((chooser, to));
+        if theirs && !recipients.contains(&d.target) {
+            recipients.push(d.target);
         }
     }
-    let apnap: Vec<PlayerId> = cx.s().apnap().collect();
-    recipients.sort_by_key(|&(p, _)| apnap.iter().position(|&q| q == p).unwrap_or(usize::MAX));
-    for (chooser, to) in recipients {
+    for to in recipients {
         // The assignments to it that a shield applies to, and what the shields have left between them.
         let mut shielded: Vec<usize> = Vec::new();
         let (mut by, mut left) = (ObjectId(0), 0u32);
@@ -5137,14 +5305,13 @@ pub(crate) fn damage_source_order(cx: &mut Cx, hits: &[DamageEvent]) -> DamageSo
         // The shielded assignments take their places in the order chosen.
         let mut slots: Vec<usize> = shielded
             .iter()
-            .map(|i| order.iter().position(|o| o == i).expect("in the order"))
+            .filter_map(|i| order.iter().position(|o| o == i))
             .collect();
         slots.sort_unstable();
         for (slot, i) in slots.into_iter().zip(chosen) {
             order[slot] = i;
         }
     }
-    DamageSourceOrder { order, established }
 }
 
 /// The results of one damage event, prepared and not yet applied (`DamageBatch::prepare_results`, CR 120.4c): the changes
@@ -5728,6 +5895,8 @@ struct Alongside<'a> {
     counters: Vec<counters::Batch>,
     /// The counters removed, each with who removes them.
     removed: Vec<(Option<PlayerId>, ObjectId, CounterKind, i32)>,
+    /// The moves whose replacements the caller has worked out (`judge_moves`).
+    judged: Vec<Judged>,
 }
 
 impl Alongside<'_> {
@@ -6586,13 +6755,12 @@ pub(crate) fn untap_together_in(cx: &mut Cx, ids: &[ObjectId], untap_step: Optio
     // Each untap meets the effects that would replace it, nothing changing until all have (CR 614.6). The guard that keeps
     // the hot path free of replacement work: one scan for a replacement effect, and none where none is in play.
     let replaceable = crate::replace::possible(cx, None);
-    let order: Vec<PlayerId> = cx.s().apnap().collect();
-    let mut by_apnap: Vec<usize> = (0..plan.len()).collect();
-    by_apnap.sort_by_key(|&at| order.iter().position(|&p| p == cx.s().obj(plan[at]).controller));
+    let order = crate::replace::in_turn_order(cx, plan.iter().map(|&id| cx.s().obj(id).controller));
     let mut outcome: Vec<Untap> = plan.iter().map(|&permanent| Untap {
         permanent, controller: cx.s().obj(permanent).controller, untap_step, untaps: true, remove: [0; CounterKind::COUNT],
     }).collect();
-    for at in by_apnap {
+    for n in 0..plan.len() {
+        let at = order.as_ref().map_or(n, |order| order[n]);
         let u = outcome[at];
         if replaceable || cx.s().obj(u.permanent).counters(CounterKind::Stun) > 0 {
             outcome[at] = crate::replace::untap(cx, u);
@@ -7780,6 +7948,9 @@ mod recipient_replacement_tests;
 #[cfg(test)]
 #[path = "shield_total_tests.rs"]
 mod shield_total_tests;
+#[cfg(test)]
+#[path = "asking_order_tests.rs"]
+mod asking_order_tests;
 
 #[cfg(test)]
 mod tests {

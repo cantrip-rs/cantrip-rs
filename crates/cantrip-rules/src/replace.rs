@@ -660,6 +660,27 @@ fn affected(cx: &Cx, proposal: &Proposal) -> PlayerId {
     }
 }
 
+/// The one order in which what happens to several players, or to things of several players, at one time is asked about: the
+/// active player's first, then each other player's in turn order (CR 101.4, 616.1), what is one player's staying in the order
+/// it was listed. `players` is who each is asked of, in that listed order; the answer the places in it in the order to ask, or
+/// None where they are in turn order already, as they are where one player has them all: nothing is made for the common event.
+pub(crate) fn in_turn_order(cx: &Cx, players: impl Iterator<Item = PlayerId> + Clone) -> Option<Vec<usize>> {
+    let turn = |p: PlayerId| turns_away(cx, p);
+    if players.clone().map(turn).is_sorted() {
+        return None;
+    }
+    let turns: Vec<u8> = players.map(turn).collect();
+    let mut order: Vec<usize> = (0..turns.len()).collect();
+    order.sort_by_key(|&at| turns[at]);
+    Some(order)
+}
+
+/// How many players choose before `player` when all do at one time (CR 101.4), those who have left the game counted with them.
+fn turns_away(cx: &Cx, player: PlayerId) -> u8 {
+    let players = cx.s().players.len() as u8;
+    (player.0 + players - cx.s().turn.active.0) % players
+}
+
 /// Every effect that applies to the event and has not been applied to it yet (CR 614.5), in a deterministic order:
 /// by source, then by the order the card lists them.
 fn candidates(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Option<&Entering>, commander_declined_to: [Option<Zone>; 8]) -> Vec<Candidate> {
@@ -2123,14 +2144,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
             });
             pending[at].selected = chosen;
             let part = &pending[at];
-            let actor = if let Some(c) = chosen {
-                match c.origin {
-                    Origin::Printed if printed_replacement(cx, c.source, c.index).optional.is_some() =>
-                        printed_controller(cx, c.source, c.index, &part.proposal),
-                    Origin::Commander => cx.s().obj(c.source).owner,
-                    _ => affected(cx, &part.proposal),
-                }
-            } else { affected(cx, &part.proposal) };
+            let actor = chosen.and_then(|c| taker(cx, c, &part.proposal)).unwrap_or_else(|| affected(cx, &part.proposal));
             options.push((at, actor, mixed_has_choice(cx, &part.proposal, &found)));
         }
         if options.is_empty() { break; }
@@ -2239,6 +2253,17 @@ fn candidate_optional(cx: &Cx, c: Candidate) -> bool {
         Origin::Printed => printed_replacement(cx, c.source, c.index).optional.is_some(),
         Origin::Granted(timestamp) => granted(cx, timestamp).is_some_and(|(_, d)| d.optional.is_some()),
         _ => false,
+    }
+}
+
+/// Who is asked whether an effect applies once its turn comes, for one that asks: the controller of an optional one (`takes`),
+/// or the owner of a commander (CR 903.9b). None for a mandatory one.
+fn taker(cx: &Cx, c: Candidate, proposal: &Proposal) -> Option<PlayerId> {
+    match c.origin {
+        Origin::Commander => Some(cx.s().obj(c.source).owner),
+        Origin::Granted(timestamp) if candidate_optional(cx, c) => granted(cx, timestamp).map(|(effect, _)| effect.controller),
+        _ if candidate_optional(cx, c) => Some(printed_controller(cx, c.source, c.index, proposal)),
+        _ => None,
     }
 }
 
@@ -3188,9 +3213,11 @@ pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)])
     let mut after = groups.clone();
     // The groups an effect added to the event (`ReplacementDef::plus`), each with the run its tokens are made for, if any.
     let mut added: Vec<(TokenCreation, Option<usize>)> = Vec::new();
-    // Each player's, the affected player's (CR 616.1), in the order they first appear.
+    // Each player's, the affected player's (CR 616.1), in turn order (CR 101.4).
     let mut done: Vec<PlayerId> = Vec::new();
-    for g in &groups {
+    let order = in_turn_order(cx, groups.iter().map(|g| g.controller));
+    for n in 0..groups.len() {
+        let g = groups[order.as_ref().map_or(n, |order| order[n])];
         if done.contains(&g.controller) {
             continue;
         }
@@ -3573,38 +3600,75 @@ fn finish_damage(parts: &[PendingDamage]) -> Vec<DamagePart> {
     });
     out
 }
+/// Who is asked about the damage of `group` next, `found` being what applies to it: its player or controller where they order
+/// several effects (CR 616.1), else who may take the one that comes (`taker`). None where what comes is asked of nobody.
+fn asked_of(cx: &Cx, parts: &[PendingDamage], group: &[usize], damage: &DamageEvent, found: &[Candidate]) -> Option<PlayerId> {
+    let proposal = Proposal::Damage(*damage);
+    if orders_damage(cx, found)
+        && identical_sets(cx, std::slice::from_ref(&proposal), found, &|cx, a, b| alike_on(cx, parts, group, a, b)).len() > 1
+    {
+        return Some(affected(cx, &proposal));
+    }
+    taker(cx, found[0], &proposal)
+}
+/// Whether the order of the effects found on some damage could matter: not of one alone, nor of several that each prevent it all.
+fn orders_damage(cx: &Cx, found: &[Candidate]) -> bool {
+    found.len() > 1 && !found.iter().all(|c| prevents_all(cx, c))
+}
+/// Identical effects have had their opportunity at the same parts of the damage (CR 614.5, RX-12).
+fn alike_on(cx: &Cx, parts: &[PendingDamage], group: &[usize], a: Candidate, b: Candidate) -> bool {
+    let eligible = |c: Candidate| eligibility(cx, parts, group, (c.source, c.index, c.origin));
+    eligible(a) == eligible(b)
+}
+
+/// The order the assignments of one damage event meet their effects in where one player is asked about them: as listed, or as
+/// they chose for their shields (CR 615.7). Whose question comes next is `damage_event_inner`'s to find.
 struct DamagePlan {
     order: Vec<DamageScope>,
     established: Vec<DamageScope>,
     shields: Vec<u32>,
     choosers: Vec<(DamageScope, PlayerId)>,
     eligible: Vec<DamageScope>,
+    /// The players who have chosen which damage their shields prevent first, each as their damage's turn came (CR 101.4).
+    sourced: Vec<PlayerId>,
 }
 impl DamagePlan {
-    fn new(cx: &mut Cx, events: &[DamageEvent]) -> Self {
-        let plan = crate::ops::damage_source_order(cx, events);
+    fn new(cx: &Cx, events: &[DamageEvent]) -> Self {
+        let order: Vec<DamageScope> = events.iter().filter(|e| there(cx, e)).map(DamageScope::of).collect();
         Self {
-            order: plan
-                .order
-                .into_iter()
-                .map(|i| DamageScope::of(&events[i]))
-                .collect(),
-            established: plan
-                .established
-                .into_iter()
-                .map(|i| DamageScope::of(&events[i]))
-                .collect(),
+            established: order.clone(),
+            order,
             shields: Self::shields(cx),
-            choosers: events
-                .iter()
-                .map(|e| (DamageScope::of(e), affected(cx, &Proposal::Damage(*e))))
-                .collect(),
+            choosers: events.iter().map(|e| (DamageScope::of(e), affected(cx, &Proposal::Damage(*e)))).collect(),
             eligible: events
                 .iter()
                 .filter(|e| shields(cx, e).is_some())
                 .map(DamageScope::of)
                 .collect(),
+            sourced: Vec::new(),
         }
+    }
+    /// The player who has yet to say which of the damage dealt them or theirs their shields prevent first (CR 615.7), where a
+    /// shield applies to `damage`.
+    fn unsourced(&self, cx: &Cx, damage: &DamageEvent) -> Option<PlayerId> {
+        let player = affected(cx, &Proposal::Damage(*damage));
+        (self.eligible.contains(&DamageScope::of(damage)) && !self.sourced.contains(&player)).then_some(player)
+    }
+    /// `player` chooses which damage their shields prevent first (CR 615.7), if they have not yet: whether they had it to choose.
+    fn order_sources(&mut self, cx: &mut Cx, events: &[DamageEvent], player: PlayerId) -> bool {
+        if self.shields.is_empty() || self.sourced.contains(&player) {
+            return false;
+        }
+        self.sourced.push(player);
+        let places = |scopes: &[DamageScope]| -> Vec<usize> {
+            scopes.iter().filter_map(|scope| events.iter().position(|e| DamageScope::of(e) == *scope)).collect()
+        };
+        let mut plan = crate::ops::DamageSourceOrder { order: places(&self.order), established: places(&self.established) };
+        crate::ops::damage_source_order(cx, events, player, &mut plan);
+        let scopes = |places: Vec<usize>| places.into_iter().map(|i| DamageScope::of(&events[i])).collect();
+        self.order = scopes(plan.order);
+        self.established = scopes(plan.established);
+        true
     }
     fn shields(cx: &Cx) -> Vec<u32> {
         cx.s()
@@ -3623,7 +3687,7 @@ impl DamagePlan {
             .collect()
     }
     fn valid(&self, cx: &Cx, events: &[DamageEvent]) -> bool {
-        events.iter().all(|e| {
+        events.iter().filter(|e| there(cx, e)).all(|e| {
             self.order.contains(&DamageScope::of(e))
                 && self
                     .choosers
@@ -3633,6 +3697,14 @@ impl DamagePlan {
                 .iter()
                 .filter(|e| shields(cx, e).is_some())
                 .all(|e| self.eligible.contains(&DamageScope::of(e)))
+    }
+}
+/// Whether what the damage would be dealt to has not left with a player who left the game (CR 800.4a).
+fn there(cx: &Cx, d: &DamageEvent) -> bool {
+    match d.target {
+        Target::Player(p) => cx.s().in_game(p),
+        Target::Object(id) => !cantrip_state::departed(cx.s(), id),
+        _ => true,
     }
 }
 fn damage_event_inner(
@@ -3673,7 +3745,7 @@ fn damage_event_inner(
         if plan.as_ref().is_none_or(|p| !p.valid(cx, &events)) {
             plan = Some(DamagePlan::new(cx, &events));
         }
-        let Some(current) = plan.as_ref() else { break };
+        let Some(current) = plan.as_mut() else { break };
         let order: Vec<_> = current
             .order
             .iter()
@@ -3681,19 +3753,48 @@ fn damage_event_inner(
             .collect();
         let mut choice = None;
         let mut unasked = false;
-        for at in order {
-            let group = &grouped[at];
-            let found = formed_candidates(cx, &parts, group);
+        let mut sourced = false;
+        for (n, &first) in order.iter().enumerate() {
+            let mut at = first;
+            let mut found = formed_candidates(cx, &parts, &grouped[at]);
             if !found.is_empty() {
+                // Where somebody is about to be asked, a player earlier in turn order with a choice to make about other damage
+                // of the event makes it first (CR 101.4, 616.1) - about what is dealt them or theirs, or about an effect of
+                // theirs they may take on whoever's damage. A player's own choices stay in the order of the plan.
+                let asks = |at: usize, found: &[Candidate]| {
+                    current.unsourced(cx, &events[at]).or_else(|| asked_of(cx, &parts, &grouped[at], &events[at], found))
+                };
+                if order.len() > n + 1
+                    && let Some(asked) = asks(at, &found)
+                {
+                    let mut turn = turns_away(cx, asked);
+                    for &later in &order[n + 1..] {
+                        if turn == 0 {
+                            break;
+                        }
+                        let its = formed_candidates(cx, &parts, &grouped[later]);
+                        if !its.is_empty()
+                            && let Some(asked) = asks(later, &its)
+                            && turns_away(cx, asked) < turn
+                        {
+                            turn = turns_away(cx, asked);
+                            (at, found) = (later, its);
+                        }
+                    }
+                }
+                let player = affected(cx, &Proposal::Damage(events[at]));
+                if current.order_sources(cx, &events, player) {
+                    sourced = true;
+                    break;
+                }
                 if !current.established.contains(&DamageScope::of(&events[at])) {
                     unasked = true;
                     break;
                 }
+                let group = &grouped[at];
                 let proposal = Proposal::Damage(events[at]);
-                let pick = if found.len() > 1 && !found.iter().all(|c| prevents_all(cx, c)) {
-                    // Identical effects have had their opportunity at the same parts of the damage (CR 614.5, RX-12).
-                    let eligible = |cx: &Cx, c: Candidate| eligibility(cx, &parts, group, (c.source, c.index, c.origin));
-                    let alike = |cx: &Cx, a: Candidate, b: Candidate| eligible(cx, a) == eligible(cx, b);
+                let pick = if orders_damage(cx, &found) {
+                    let alike = |cx: &Cx, a: Candidate, b: Candidate| alike_on(cx, &parts, group, a, b);
                     cx.instruction(
                         |cx| cx.own_text(false, |cx| choose_among(cx, &proposal, &found, std::slice::from_ref(&proposal), &alike)),
                         |_| true,
@@ -3709,6 +3810,7 @@ fn damage_event_inner(
                 choice = Some((group.clone(), found[pick]));
                 break;
             }
+            let group = &grouped[at];
             if events[at].amount > 0
                 && let Some(by) = crate::ops::protection_prevents(
                     cx,
@@ -3721,6 +3823,9 @@ fn damage_event_inner(
                 prevent(cx, &mut result.event, events[at].amount, by);
                 resize_selected(&mut parts, group, i64::from(result.event.amount));
             }
+        }
+        if sourced {
+            continue;
         }
         if unasked {
             plan = Some(DamagePlan::new(cx, &events));

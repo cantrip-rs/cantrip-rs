@@ -186,13 +186,12 @@ fn enters_as_aura(cx: &Cx, m: &ops::Moving) -> bool {
 
 /// Auras entering without being cast choose what they enchant, in turn order (CR 303.4f, 101.4); a choice made for
 /// one is no target (hexproof does not matter), and an Aura with nothing to enchant does not enter (CR 303.4g). A card an
-/// effect puts there as an Aura (`EntersAs::aura`) is one as it enters.
-pub fn choose_aura_hosts(cx: &mut Cx, moves: &mut Vec<ops::Moving>) -> R<()> {
+/// effect puts there as an Aura (`EntersAs::aura`) is one as it enters. `entering` is all that moves with them.
+pub fn choose_aura_hosts(cx: &mut Cx, moves: &mut Vec<ops::Moving>, entering: &[ObjectId]) -> R<()> {
     let mut auras: Vec<usize> = (0..moves.len()).filter(|&i| enters_as_aura(cx, &moves[i])).collect();
     if auras.is_empty() {
         return Ok(());
     }
-    let entering: Vec<ObjectId> = moves.iter().map(|m| m.id).collect();
     let apnap: Vec<PlayerId> = cx.s().apnap().collect();
     auras.sort_by_key(|&i| {
         let controller = moves[i].entering.map(|e| e.controller);
@@ -214,7 +213,7 @@ pub fn choose_aura_hosts(cx: &mut Cx, moves: &mut Vec<ops::Moving>) -> R<()> {
         if ops::entry_forbidden(cx, &e) {
             continue;
         }
-        let hosts = aura_hosts(cx, moves[i].id, &prospective.chars, e.controller, prospective.mana_value, &entering);
+        let hosts = aura_hosts(cx, moves[i].id, &prospective.chars, e.controller, prospective.mana_value, entering);
         let chosen = match choose_among_hosts(cx, moves[i].id, e.controller, hosts)? {
             HostChoice::None => {
                 dropped.push(i);

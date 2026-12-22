@@ -1539,7 +1539,14 @@ APNAP recheck (CR 101.4c–d, 616.1). When a player has choices on multiple occu
 question names the relevant life amount or object without revealing a hidden card. A merged token's physical card component
 is considered after the parent move survives replacement (CR 731.3e). If a replacement continuation changes the game,
 the original action's look-back battlefield is captured after those continuations and before any original move. Ordinary
-moves without life keep their direct path.
+moves without life keep their direct path, but a stolen commander moving with others, whose owner has the choice.
+
+What happens to several players, or to things of several players, at one time is asked about in turn order from the active
+player (CR 101.4, 616.1), whatever order the instruction lists it in, and happens in the order listed: moves, untaps, mills
+and tokens go through `replace::in_turn_order`, which makes nothing where the listed order is turn order already. Damage finds
+the earliest player with a question only once one is about to be asked (`replace::damage_event_inner`), a shield's choice of
+sources (CR 615.7) included. Permanents entering under several players have each player's choices of both steps of an entry
+made before the next player's (`ops::players_in_turn`).
 
 Damage uses that same life preparation and application within the existing `ops::DamageBatch`, with the four phases
 of CR 120.4 kept distinct. Once every damage replacement and prevention has applied, the batch finalizes actual damage
