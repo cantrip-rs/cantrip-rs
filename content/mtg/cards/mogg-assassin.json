@@ -1,0 +1,8 @@
+{
+  "name": "Mogg Assassin",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Assassin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: You choose target creature an opponent controls, and that opponent chooses target creature. Flip a coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the creature your opponent chose."
+}

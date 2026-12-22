@@ -1,0 +1,35 @@
+# Mogg Assassin: Bot1 chooses a creature Bot2 controls (its own Memnite is refused), and Bot2 chooses the second one, here Bot1's Memnite. The flip is won: only Bot2's Ornithopter dies.
+
+[Bot1 Deck]
+Mogg Assassin
+Memnite
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Raging Goblin
+Mountain
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mogg Assassin.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mogg Assassin.Activate
+! Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+Bot2.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Mogg Assassin
+Bot2.Battlefield =
