@@ -1,0 +1,40 @@
+# Easterling Vanguard: "When this creature dies, amass Orcs 1." Bot1 casts it on turn 1 with Mox Jet and Mox Ruby, then Shocks it
+# (Mountain): it dies, and its death trigger amasses one with no Army yet, leaving a 0/0 Orc Army with one counter, a 1/1 that is
+# also an Orc.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Easterling Vanguard
+Shock
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Easterling Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Easterling Vanguard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Easterling Vanguard; Shock
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby; Orc Army Token
+Bot1.Battlefield.Orc Army Token.Token = true
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Toughness = 1
+Bot1.Battlefield.Orc Army Token.Colors = Black
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
