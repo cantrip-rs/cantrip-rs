@@ -1,0 +1,66 @@
+# Tri-Sentinel, Act of Vengeance: Faithless Looting on turn 1 discards it. Unearth {7} (CR 702.84a) is paid exactly on turn 3 by four
+# Moxen and Black Lotus. The returned 7/7 has haste: its ETB kills Bot2's Phyrexian Walker, it attacks into the empty board (Bot2 20 to 13),
+# and it is exiled at the end step.
+
+[Bot1 Deck]
+Faithless Looting
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Tri-Sentinel, Act of Vengeance
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Tri-Sentinel, Act of Vengeance; Island)
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Tri-Sentinel, Act of Vengeance.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Tri-Sentinel, Act of Vengeance > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot2.Graveyard = Phyrexian Walker
+Exile = Tri-Sentinel, Act of Vengeance
