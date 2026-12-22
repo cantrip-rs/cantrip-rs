@@ -1,0 +1,51 @@
+# Sudden Spoiling affects the creatures the target player controls as it resolves, until end of turn (CR 611.2c, 514.2). Bot1 casts
+# it on Bot2's turn 4: Bot2's Grizzly Bears is 0/2, Bot1's own Memnite stays 1/1, and the Memnite Bot2 casts afterwards is 1/1. On
+# turn 5 the Bears is 2/2 again.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Memnite
+Sudden Spoiling
+Swamp x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Memnite
+Forest x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sudden Spoiling.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
