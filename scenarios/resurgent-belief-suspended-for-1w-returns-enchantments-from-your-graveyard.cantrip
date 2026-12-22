@@ -1,0 +1,62 @@
+# Resurgent Belief has no mana cost, so it is cast only by suspending it for {1}{W} (CR 702.62a). Authority of the Consuls is
+# cast on turn one and destroyed by Bot2's Disenchant on turn four, so it is in Bot1's graveyard. Resurgent Belief is suspended on
+# turn five with two time counters, which come off at the upkeeps of turns seven and nine; the free cast at turn nine returns the
+# enchantment to the battlefield. Resurgent Belief is then in Bot1's graveyard, and Disenchant is in Bot2's.
+
+[Bot1 Deck]
+Authority of the Consuls
+Resurgent Belief
+Plains x18
+
+[Bot2 Deck]
+Disenchant
+Plains x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Authority of the Consuls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Authority of the Consuls)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Resurgent Belief.Suspend
+? Bot1.Exile.Resurgent Belief.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Authority of the Consuls.Tapped = false
