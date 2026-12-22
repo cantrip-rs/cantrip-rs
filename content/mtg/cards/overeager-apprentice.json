@@ -1,0 +1,8 @@
+{
+  "name": "Overeager Apprentice",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Minion",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Discard a card, Sacrifice this creature: Add {B}{B}{B}."
+}
