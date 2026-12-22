@@ -1,0 +1,63 @@
+# Assembly Hall: "{4}, {T}: Reveal a creature card in your hand. Search your library for a card with the same name as that card,
+# reveal it, put it into your hand, then shuffle." (CR 701.20, 701.23). Grizzly Bears is the only creature in hand and is revealed.
+# A different creature (Serra Angel) is refused as the search; the second Grizzly Bears is found and revealed. The Hall costs {5}
+# (five moxen), and its {4} is paid from four moxen, leaving Mox Emerald untapped (paid exactly; the pool is empty after).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Assembly Hall
+Grizzly Bears
+Island
+Serra Angel
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Assembly Hall.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Assembly Hall.Activate
+? Bot1.Battlefield.Assembly Hall.Tapped = true
+? Bot1.Mana =
+Bot1.Choose(Grizzly Bears)
+! Bot1.Search(Serra Angel)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Grizzly Bears; Island
+Bot1.Revealed = Grizzly Bears; Grizzly Bears
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Library.Count = 11

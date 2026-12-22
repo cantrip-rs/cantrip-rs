@@ -1,0 +1,60 @@
+# Assembly Hall: "Search your library for a card with the same name as that card" finds at most one card (CR 701.23b). Two Grizzly
+# Bears sit in the library, so a search for both is refused; a search for one finds one. The revealed Grizzly Bears is the
+# only creature in hand. The Hall's {4} is paid from four moxen; Mox Emerald stays untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Assembly Hall
+Grizzly Bears
+Island
+Grizzly Bears
+Grizzly Bears
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Assembly Hall.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Assembly Hall.Activate
+Bot1.Choose(Grizzly Bears)
+! Bot1.Search(Grizzly Bears; Grizzly Bears)
+Bot1.Search(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Grizzly Bears; Island
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Library.Count = 12
