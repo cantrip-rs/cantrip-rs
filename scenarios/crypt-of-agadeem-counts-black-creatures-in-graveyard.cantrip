@@ -1,0 +1,40 @@
+# Crypt of Agadeem: "{2}, {T}: Add {B} for each black creature card in your graveyard." (CR 605.1a, 106.4). On turn 3 Bot1 casts Carrion Feeder,
+# a black creature, with Swamp and Mountain, then sacrifices it to its own ability: one black creature card is in the graveyard. On turn 7 the
+# Crypt adds one B.
+[Bot1 Deck]
+Swamp
+Carrion Feeder
+Crypt of Agadeem
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Carrion Feeder)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Crypt of Agadeem.Play
+? Bot1.Battlefield.Crypt of Agadeem.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Crypt of Agadeem.Activate(Ability: #2)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Crypt of Agadeem.Tapped = true
+? Bot1.Graveyard = Carrion Feeder
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Crypt of Agadeem.Tapped = true
+Bot1.Graveyard = Carrion Feeder

@@ -1,0 +1,59 @@
+# Crypt of Agadeem: "{2}, {T}: Add {B} for each black creature card in your graveyard." Bot1's Buried Alive puts two Carrion Feeders (black) and
+# a Llanowar Elves (green) into its graveyard, itself a black sorcery; Bot2's puts a third Carrion Feeder into Bot2's. On turn 5 the
+# Crypt adds {B}{B}: the Elves, the sorcery and the opponent's card are not counted. On turn 7 Sleight of Mind makes the Crypt's
+# "black" read "green" (CR 612.2) and it adds {B} for the Elves alone: the mana symbol is no word and stays black.
+[Bot1 Deck]
+Crypt of Agadeem
+Black Lotus
+Buried Alive
+Mox Sapphire
+Sleight of Mind
+Island x5
+Carrion Feeder x2
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Buried Alive
+Island x8
+Carrion Feeder
+Island x10
+
+[Actions]
+Bot1.Hand.Crypt of Agadeem.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Carrion Feeder; Carrion Feeder; Llanowar Elves)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Buried Alive.Cast
+Bot2.Search(Carrion Feeder)
+? Bot2.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Crypt of Agadeem.Activate(Ability: #2)
+? Bot1.Mana = {B}{B}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Crypt of Agadeem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Crypt of Agadeem.Activate(Ability: #2)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Crypt of Agadeem.Tapped = true
