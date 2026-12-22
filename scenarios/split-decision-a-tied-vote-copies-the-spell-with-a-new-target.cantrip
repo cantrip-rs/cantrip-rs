@@ -1,0 +1,35 @@
+# Split Decision: "If duplication gets more votes or the vote is tied, copy the spell. You may choose new targets for the copy." Bot1
+# votes denial and Bot2 duplication, a tie. Bot1 gets a copy of Bot2's Lightning Bolt and turns it on Bot2; the Bolt itself still
+# hits Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Split Decision
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Split Decision.Cast(Stack.Lightning Bolt)
+Bot1.Modes(denial)
+Bot2.Modes(duplication)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
