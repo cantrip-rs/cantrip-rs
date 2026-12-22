@@ -1,0 +1,54 @@
+# Ecstatic Beauty (Suspend 4-{R}): black mana doesn't suspend it, red does, with four time counters. A second one, cast for
+# {2}{R}, exiles a Mountain, Lotus Bloom and Lightning Bolt. Only Lotus Bloom has suspend, so it alone gets four time
+# counters. The Mountain is played from exile; the Bolt is not, and next turn it can't be. The Bloom has lost one counter by
+# then.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Ecstatic Beauty
+Ecstatic Beauty
+Swamp
+Swamp
+Mountain
+Lotus Bloom
+Lightning Bolt
+Swamp x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Ecstatic Beauty.Suspend(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ecstatic Beauty.Suspend
+? Bot1.Mana = {B}
+? Bot1.Exile.Ecstatic Beauty.Counters.Time = 4
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ecstatic Beauty.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Ecstatic Beauty; Lightning Bolt; Lotus Bloom; Mountain
+? Bot1.Exile.Lotus Bloom.Counters.Time = 4
+? Bot1.Exile.Lightning Bolt.Counters.Time = (absent)
+? Bot1.Exile.Mountain.Counters.Time = (absent)
+Bot1.Exile.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Lightning Bolt.Cast
+
+[Expect]
+Bot1.Exile.Lotus Bloom.Counters.Time = 3
+Bot1.Exile.Ecstatic Beauty.Counters.Time = 3
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby

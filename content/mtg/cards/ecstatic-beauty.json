@@ -1,0 +1,6 @@
+{
+  "name": "Ecstatic Beauty",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top three cards of your library. You may play those cards until end of turn. Put four time counters on each of those cards that has suspend.\nSuspend 4—{R}"
+}
