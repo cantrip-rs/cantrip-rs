@@ -1,0 +1,49 @@
+# Kabira Outrider (Human Warrior): "When this creature enters, target creature gets +1/+1 until end of turn for each creature in your
+# party." Alone, Kabira is the Warrior and the party is one. Kabira is the only creature, so it is the target without a choice:
+# 3/3 becomes 4/4 until end of turn. Mana: Swamp, Plains, Mox Jet, Mox Pearl on T3 pay {3}{W}.
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Jet
+Mox Pearl
+Kabira Outrider
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kabira Outrider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kabira Outrider.Power = 4
+Bot1.Battlefield.Kabira Outrider.Toughness = 4
