@@ -20,16 +20,9 @@ fn zoological_study(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static ZOOLOGICAL_STUDY: CardDef = CardDef { spell: spell(&[], zoological_study), ..oracle::ZOOLOGICAL_STUDY };
 
-/// "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield." The card is chosen as the ability resolves
-/// (CR 608.2d); the hand is asked about whether or not it holds a creature card (CR 400.2).
-fn put_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    hand::may_put_onto_battlefield(g, item.controller, item.object, |c| c.is(CardType::Creature))?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     adventure: Some(&ZOOLOGICAL_STUDY),
-    abilities: &[ability(cost("{1}{G}").and(TAP), put_creature, "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield.")],
+    abilities: &[ability(cost("{1}{G}").and(TAP), hand::may_put_a_creature_card_onto_battlefield, "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield.")],
     ..oracle::MONSTER_MANUAL
 };
 
