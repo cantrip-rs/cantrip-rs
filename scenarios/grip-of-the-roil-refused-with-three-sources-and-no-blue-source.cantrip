@@ -1,0 +1,55 @@
+# Three Plains and a Memnite cast on turn 1 (no blue source at all): Grip's normal cost {2}{U} and its surge cost {1}{U} both need
+# blue mana, so casting it at Memnite is refused even with three lands to pay. The Grip stays in hand and nothing is tapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Grip of the Roil
+Memnite
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Grip of the Roil.Cast(Bot1.Battlefield.Memnite; Ability: Surge)
+! Bot1.Hand.Grip of the Roil.Cast(Bot1.Battlefield.Memnite; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Memnite.Tapped = false
