@@ -20,13 +20,6 @@ fn another_creature_you_control_dies_or_is_exiled(q: &dyn Query, me: &Asker, eve
     }
 }
 
-/// "Put a +1/+1 counter on [this creature] and you gain 1 life" (CR 122.1, 119.3): the counter only if the source is still the
-/// object that triggered (CR 400.7), the life whatever became of it.
-fn counter_and_gain_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::plus_one_counter_on_this(g, item)?;
-    effects::gain_life(g, item, 1)
-}
-
 /// "When this creature dies or is put into exile while its power is 4 or greater" (CR 700.4, 603.10a): this creature went from
 /// the battlefield to a graveyard or to exile, and its power, as it last was on the battlefield, was 4 or more. That is the trigger's
 /// own condition, read as it happens: the ability resolves whatever its power became.
@@ -48,7 +41,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_dies_or_is_exiled),
-            counter_and_gain_a_life,
+            effects::plus_one_counter_on_this_and_gain_a_life,
             "Whenever another creature you control dies or is put into exile, put a +1/+1 counter on Syr Vondam and you gain 1 life.",
         ),
         triggered(

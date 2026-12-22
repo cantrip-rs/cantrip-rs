@@ -36,3 +36,9 @@ pub const fn way(cost: ManaCost, text: &'static str) -> WayDef {
 pub const fn way_with_cost(cost: Cost, text: &'static str) -> WayDef {
     cantrip_api::way(cost, ZoneKind::Hand, text).condition(assassin_or_commander_dealt_combat_damage).kind(WayKind::Freerunning)
 }
+
+/// "A card with freerunning" (CR 702.173a): the card has the keyword itself, read from what it is now, whether or not its cost
+/// could be paid. Jacob Frye asks it of a card in a graveyard.
+pub fn has_freerunning(q: &dyn Query, card: ObjectId) -> bool {
+    q.card(q.chars(card).card).ways.iter().any(|way| way.kind == WayKind::Freerunning)
+}

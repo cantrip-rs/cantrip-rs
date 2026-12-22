@@ -104,8 +104,9 @@ fn not_by_greater_power(q: &dyn Query, ring: ObjectId, blocker: ObjectId, attack
 }
 
 /// "As long as the Ring has tempted that player N or more times, it has [ability]" (CR 701.54c), for the Ring's triggered
-/// abilities: whether its owner has been tempted that often when the event happens.
-fn tempted_at_least(q: &dyn Query, player: PlayerId, times: usize) -> bool {
+/// abilities: whether its owner has been tempted that often when the event happens. Frodo, Adventurous Hobbit asks it of his
+/// controller ("the Ring has tempted you two or more times this game").
+pub fn tempted_at_least(q: &dyn Query, player: PlayerId, times: usize) -> bool {
     q.history().times_ring_tempted(player) >= times
 }
 

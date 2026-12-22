@@ -981,6 +981,23 @@ pub fn may_put_a_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "Put a +1/+1 counter on [this creature] and you gain 1 life" (CR 122.1, 119.3): the counter goes on only while the source is
+/// still the permanent that triggered (CR 400.7), the life is gained whatever became of it. Syr Vondam, Sunstar Exemplar and
+/// Shabraz, the Skyshark print it.
+pub fn plus_one_counter_on_this_and_gain_a_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    plus_one_counter_on_this(g, item)?;
+    gain_life(g, item, 1)
+}
+
+/// "Put a +1/+1 counter on [this creature] and it deals 1 damage to each opponent" (CR 122.1, 120.3): the counter goes on only while
+/// the source is still the permanent that triggered (CR 400.7); one that has left deals the damage as it last existed (CR 113.7a).
+/// Vivi Ornitier and Brallin, Skyshark Rider print it.
+pub fn plus_one_counter_on_this_and_it_damages_each_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    plus_one_counter_on_this(g, item)?;
+    damage_each_opponent(g, item, 1);
+    Ok(())
+}
+
 /// "Put X +1/+1 counters on [this creature]" (CR 122.1, 107.3): the X announced for or paid into the ability, on its source as it is
 /// now; a source that has left the battlefield is a new object (CR 400.7) and gets none. Stature, Size Shifter's power-up and
 /// Wildborn Preserver's reflexive ability print it.

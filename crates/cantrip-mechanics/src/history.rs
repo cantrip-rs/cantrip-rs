@@ -652,6 +652,13 @@ pub fn you_gained_life_this_turn(q: &dyn Query, asker: &Asker) -> bool {
     gained_life_this_turn(q, asker.controller)
 }
 
+/// "If you gained 3 or more life this turn" (CR 603.4, 119.3): the life the ability's controller has gained over the turn, however
+/// many events it took and whatever life they lost beside it, asked as the event happens and again as the ability resolves. The
+/// Gaffer and Frodo, Adventurous Hobbit print it.
+pub fn you_gained_three_or_more_life_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    q.history().life_gained(asker.controller) >= 3
+}
+
 /// "If you've gained 5 or more life this turn" (CR 603.4, 119.3): whether the ability's controller has gained at least five life
 /// this turn, as an intervening "if" or a "to solve" condition. Resplendent Angel and Case of the Uneaten Feast print it.
 pub fn you_gained_five_or_more_life_this_turn(q: &dyn Query, asker: &Asker) -> bool {
