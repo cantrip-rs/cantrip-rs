@@ -475,6 +475,8 @@ mod static_rules;
 mod static_rule_source_tests;
 #[cfg(test)]
 mod transformed_cast_tests;
+#[cfg(test)]
+mod cast_only_if_tests;
 mod turn;
 mod untap_limits;
 #[cfg(test)]

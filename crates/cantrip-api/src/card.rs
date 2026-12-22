@@ -4259,7 +4259,7 @@ pub struct CardDef {
     /// the graveyard for its bestow cost, and the card is not otherwise cast from there.
     pub bestow_from_graveyard: bool,
     /// A restriction on when this spell may be cast at all (CR 601.3): "Cast this spell only before the combat damage
-    /// step". Judged for every way of casting it, from any zone.
+    /// step". Judged for every way of casting it, from any zone, and for this face alone: an Adventure has its own.
     pub cast_only_if: Option<Condition>,
     /// A split card (CR 709): its two halves, each a card of its own that is the spell on the stack when it is cast
     /// (CR 709.3). The card itself has both halves' characteristics together in every other zone (CR 709.4). The

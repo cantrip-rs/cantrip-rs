@@ -445,9 +445,15 @@ impl<'a> Ways<'a> {
         if !def.can_be_cast() {
             return;
         }
-        if !cast_only_if_met(cx, def, &Asker::spell(card, player)) {
+        let asker = Asker::spell(card, player);
+        if static_rules::play_forbidden(cx, cx.cards(), card, player) {
             return;
         }
+        let out = &mut |way: Way| {
+            if face_may_be_cast(cx, def, way.face_index, &asker) {
+                out(way);
+            }
+        };
         let own = zone.player == player || (zone.is(ZoneKind::Command) && cx.s().obj(card).owner == player);
         match zone.kind() {
             ZoneKind::Hand if own => {
@@ -690,6 +696,18 @@ fn begun(cx: &Cx, player: PlayerId, card: ObjectId, way: &Way) -> Option<ActionO
     offer_begun(cx, &Asker::spell(card, player), way.face, &mut option).then_some(option)
 }
 
+/// Whether what the face `face_index` of the card `whole` says of when it may be cast is met (CR 601.3,
+/// `CardDef::cast_only_if`): only the characteristics the spell would have are looked at (CR 601.3e, 709.3a, 716.3a), so a
+/// restriction on a card says nothing of its Adventure, nor an Adventure's of the card. A face-down spell is judged
+/// without its text (CR 708.4). Bestowed or fused it is still the card's own spell, with the card's restriction.
+fn face_may_be_cast(cx: &Cx, whole: &'static CardDef, face_index: u8, asker: &Asker) -> bool {
+    if face_down_values_of(whole, face_index).is_some() {
+        return true;
+    }
+    let face = faces_to_cast(whole).find(|&(way, _)| way == face_index).map_or(whole, |(_, face)| face);
+    face.cast_only_if.is_none_or(|only_if| only_if(cx, asker))
+}
+
 /// Each way `player` could cast a card on this pass (`instants`: the instant-speed one or the sorcery-speed one), with the
 /// card, given to `f` as it is judged as the spell it would be cast that way (`judging_cast`): from their hand, their
 /// graveyard, any player's exile, outside the game and the top of their library, each by everything that lets it be cast
@@ -724,9 +742,15 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
         });
         if !routes.is_empty() {
             let def = cx.card(cx.s().obj(top).card);
-            if def.can_be_cast() && cast_only_if_met(cx, def, &Asker::spell(top, player)) {
+            if def.can_be_cast() && !static_rules::play_forbidden(cx, cx.cards(), top, player) {
+                let asker = Asker::spell(top, player);
+                let out = &mut |way: Way| {
+                    if face_may_be_cast(cx, def, way.face_index, &asker) {
+                        f(top, way);
+                    }
+                };
                 for route in &routes {
-                    judging_cast(cx, top, route.by, player, || ways.by_route(top, def, route, |way| way.from == ZoneKind::Hand && !way.only_from, &mut |way| f(top, way)));
+                    judging_cast(cx, top, route.by, player, || ways.by_route(top, def, route, |way| way.from == ZoneKind::Hand && !way.only_from, out));
                 }
             }
         }
