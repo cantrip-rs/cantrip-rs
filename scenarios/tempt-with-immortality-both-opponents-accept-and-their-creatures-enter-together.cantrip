@@ -1,0 +1,60 @@
+# Tempt with Immortality with three players, every hand put into the graveyards by Wheel of Fortune. Bot1 returns Grizzly Bears. Bot2
+# chooses Hill Giant (Lightning Bolt is no creature card) and Bot3 Soul Warden, its only one, and the two enter at the same time (the
+# ruling), so Soul Warden sees Hill Giant. Two opponents accepted, so Bot1 returns two more, Savannah
+# Lions and Memnite, which Soul Warden sees as well: Bot3 gains 3 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Mana Vault
+Wheel of Fortune
+Grizzly Bears
+Savannah Lions
+Memnite
+Mox Jet
+Tempt with Immortality
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Savannah Lions
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Soul Warden
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tempt with Immortality.Cast
+! Bot1.Choose(Wheel of Fortune)
+Bot1.Choose(Grizzly Bears)
+Bot2.Accept
+Bot3.Accept
+! Bot2.Choose(Lightning Bolt)
+Bot2.Choose(Hill Giant)
+Bot1.Choose(Savannah Lions)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Mana Vault; Mox Jet; Grizzly Bears; Savannah Lions; Memnite
+Bot2.Battlefield = Hill Giant
+Bot2.Battlefield.Hill Giant.Tapped = false
+Bot2.Graveyard.Count = 6
+Bot3.Battlefield = Soul Warden
+Bot3.Life = 23
