@@ -1,0 +1,54 @@
+# Memnite's combat damage makes nobody the monarch, and neither does Raging Goblin, Bot2's commander. Bot1's commander
+# Kytheon hits on turn 5: Bot1 becomes the monarch and draws two cards at its end step, one for being the monarch and
+# one for the Archivist.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Archivist of Gondor
+Memnite
+Island x3
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Mountain x6
+Mountain x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archivist of Gondor.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin)
+[T3 Bot1.Main1]
+? Bot1.Life = 39
+? Monarch = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 39
+? Monarch = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Kytheon, Hero of Akros)
+[T5 Bot1.Main2]
+? Bot2.Life = 37
+? Monarch = Bot1
+? Bot1.Hand.Count = 5
+[T6 Bot2.Main1]
+? Bot1.Hand.Count = 7

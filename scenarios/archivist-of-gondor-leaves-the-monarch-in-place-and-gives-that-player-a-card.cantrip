@@ -1,0 +1,53 @@
+# Bot3 becomes the monarch on turn 3 and draws two cards at its end step, one of them for Bot1's Archivist. Bot1's
+# commander deals combat damage to Bot2 on turn 4, but there is a monarch, so Bot3 stays the monarch.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Archivist of Gondor
+Island x4
+Island x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Bot3 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archivist of Gondor.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Throne of the High City.Play
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot3
+? Bot3.Hand.Count = 5
+[T4 Bot1.Main1]
+? Bot3.Hand.Count = 7
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Kytheon, Hero of Akros > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 38
+? Monarch = Bot3
+[T5 Bot2.Main1]

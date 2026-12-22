@@ -1,0 +1,8 @@
+{
+  "name": "Archivist of Gondor",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Advisor",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When your commander deals combat damage to a player, if there is no monarch, you become the monarch.\nAt the beginning of the monarch's end step, that player draws a card."
+}
