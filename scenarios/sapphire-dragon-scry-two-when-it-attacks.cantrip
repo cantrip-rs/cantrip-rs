@@ -1,0 +1,59 @@
+# "Whenever this creature attacks or blocks, scry 2" (CR 603.2, 701.22a): Bot1's Sapphire Dragon is cast on turn 1 with five moxen
+# and Black Lotus (CR 601.2f, seven mana: {5}{U}{U}) and attacks on turn 3. Bot2 has no creature, so nothing blocks. The trigger
+# looks at the top two cards, Grizzly Bears and Memnite: Bears stays on top and Memnite goes to the bottom (CR 701.22a), and the
+# Dragon deals 5 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Sapphire Dragon
+Island
+Grizzly Bears
+Memnite
+Island x3
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sapphire Dragon.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sapphire Dragon > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Memnite)
+[T3 Bot1.Main2]
+? Bot1.Library = Grizzly Bears; Island; Island; Island; Memnite
+? Bot1.Library.Top = Grizzly Bears
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Library.Count = 5
