@@ -1,0 +1,50 @@
+# Flaxen Intruder: "When you do, destroy target artifact or enchantment." The Intruder deals combat damage on turn 3 and Bot1
+# sacrifices it. Bot2's Plains is neither an artifact nor an enchantment and is refused; its Glorious Anthem, an enchantment, is
+# destroyed.
+
+[Bot1 Deck]
+Flaxen Intruder
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Glorious Anthem
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flaxen Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flaxen Intruder > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Glorious Anthem
+Bot1.Graveyard = Flaxen Intruder
