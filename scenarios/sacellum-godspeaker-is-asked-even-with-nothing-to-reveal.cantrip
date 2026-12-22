@@ -1,0 +1,24 @@
+# Revealing none is allowed, and a player whose hand holds no creature card with power 5 or greater is asked all the same, so that the
+# question tells nobody what the hand holds (CR 400.2). Bot1 reveals nothing and gets no mana.
+
+[Bot1 Deck]
+Black Lotus
+Sacellum Godspeaker
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sacellum Godspeaker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sacellum Godspeaker.Activate
+Bot1.Choose()
+? Bot1.Mana =
+? Bot1.Revealed = (absent)
+
+[Expect]
+Bot1.Battlefield.Sacellum Godspeaker.Tapped = true
