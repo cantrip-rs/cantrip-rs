@@ -2836,6 +2836,19 @@ pub fn untap_all_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Re
     Ok(())
 }
 
+/// "Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an
+/// additional main phase" (CR 701.26b, 508.1, 500.8): Own the Day and Waves of Aggression. The untap is
+/// [`untap_creatures_that_attacked_this_turn`]; the phases follow this individual main phase, and only while a main phase is
+/// underway (CR 500.8): cast from a non-main step, they add nothing.
+pub fn untap_attackers_then_add_combat_and_main_phases(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    untap_creatures_that_attacked_this_turn(g);
+    g.end_sentence();
+    if g.state().turn.step().is_main() {
+        g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Combat), PhaseSpec::Whole(Phase::Main)]);
+    }
+    Ok(())
+}
+
 /// "Untap all nonland permanents you control" (CR 701.26b): everything the ability's controller controls as it resolves that is
 /// not a land, with no choice, untapped together (CR 101.4). Paradox Engine and Unstoppable Plan print it.
 pub fn untap_all_nonland_permanents_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
