@@ -1,0 +1,56 @@
+# Fighting Chance flips once per blocking creature, in battlefield order (Goblin Piker, then Swab Goblin). Both flips are won,
+# so neither blocker's combat damage reaches Hill Giant: it stays alive.
+
+[Bot1 Deck]
+Black Lotus
+Hill Giant
+Fighting Chance
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Swab Goblin
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Dice]
+1;1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Hand.Swab Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Goblin Piker > Hill Giant; Swab Goblin > Hill Giant)
+[T3 Bot1.Blockers]
+Bot1.Hand.Fighting Chance.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Graveyard = Fighting Chance; Black Lotus
+Bot2.Life = 20
