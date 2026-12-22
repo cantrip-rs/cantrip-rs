@@ -1,0 +1,49 @@
+# The Black Breath ({2}{B}, CR 611.2c, 701.54): Bot2's Ornithopter (0/2) gets -1/-1 and becomes -1/1 until end of turn; Bot1's own
+# Memnite is unaffected. The Ring tempts Bot1 and Memnite is chosen as the Ring-bearer. Bot1 pays with Black Lotus, Mox Jet and Mox Sapphire.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Memnite
+The Black Breath
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Black Breath.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.RingBearer = true

@@ -1,0 +1,49 @@
+# The Black Breath gives -1/-1 to the creatures Bot1's opponents control as it resolves (CR 611.2c): Bot2's Ornithopter is -1/1 this turn, and
+# Bot2's Samwise the Stouthearted, cast with flash afterwards in the same turn, stays 2/1. On Bot2's turn Ornithopter is 0/2 again.
+
+[Bot1 Deck]
+Black Lotus
+The Black Breath
+Island x15
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Samwise the Stouthearted
+Plains x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Black Breath.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot1.RingTempted = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Samwise the Stouthearted.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose()
+Bot2.Choose(Samwise the Stouthearted)
+? Turn = 3
+? Bot2.Battlefield.Samwise the Stouthearted.Power = 2
+? Bot2.Battlefield.Samwise the Stouthearted.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Emblems = The Ring
