@@ -1,0 +1,44 @@
+# Wolfir Silverheart enters with no other creature, so it is unpaired and 4/4 (CR 702.95a: no partner to pair with). When
+# Memnite enters after it, Wolfir's second soulbond ability (CR 702.95a, "whenever another creature enters") pairs the
+# two. Both get +4/+4 from that moment (CR 702.95b): Wolfir 8/8, Memnite 5/5. The Memnite enters under Bot1 this turn.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Mox Jet
+Wolfir Silverheart
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wolfir Silverheart.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wolfir Silverheart.PairedWith = (absent)
+? Bot1.Battlefield.Wolfir Silverheart.Power = 4
+? Bot1.Battlefield.Wolfir Silverheart.Toughness = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Wolfir Silverheart.PairedWith = Memnite
+? Bot1.Battlefield.Wolfir Silverheart.Power = 8
+? Bot1.Battlefield.Memnite.Power = 5
+
+[Expect]
+Bot1.Battlefield.Wolfir Silverheart.PairedWith = Memnite
+Bot1.Battlefield.Wolfir Silverheart.Power = 8
+Bot1.Battlefield.Wolfir Silverheart.Toughness = 8
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
