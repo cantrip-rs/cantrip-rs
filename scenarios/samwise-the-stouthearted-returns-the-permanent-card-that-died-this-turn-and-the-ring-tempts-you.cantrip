@@ -1,0 +1,53 @@
+# Samwise the Stouthearted {1}{W} 2/1 flash, "When Samwise enters, choose up to one target permanent card in your graveyard that was
+# put there from the battlefield this turn. Return it to your hand. Then the Ring tempts you." On Bot1's turn 3 Lightning Bolt (paid
+# by Mox Ruby) kills Bot1's Memnite, which goes to the graveyard this turn; then Samwise is flashed in (Mox Pearl and a Plains) and
+# its trigger returns Memnite to hand. Bot1 controls only Samwise by then, so the Ring tempt is asked and Choose(Samwise the Stouthearted) makes it
+# the Ring-bearer. Opening hand: Plains, Mox Ruby, Mox Pearl, Memnite, Lightning Bolt, Samwise, Plains; the draw on turn 3 is a Plains.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Memnite
+Lightning Bolt
+Samwise the Stouthearted
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Samwise the Stouthearted.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Samwise the Stouthearted)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Samwise the Stouthearted.RingBearer = true
+Bot1.Hand.Count = 2
+Bot1.Hand = Plains; Memnite
+Bot1.Library.Count = 12
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield = Plains; Plains; Mox Ruby; Mox Pearl; Samwise the Stouthearted
