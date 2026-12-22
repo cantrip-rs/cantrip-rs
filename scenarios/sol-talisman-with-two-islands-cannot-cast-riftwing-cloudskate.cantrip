@@ -1,0 +1,53 @@
+# Sol Talisman suspended on turn one with an Island, cast free at the turn-seven upkeep. On turn seven Bot1 has two Islands and
+# Sol Talisman, which adds {C}{C}: four mana in the pool, one short of Riftwing Cloudskate ({3}{U}{U}). A Sol Talisman that added
+# three colorless mana would pay for it (CR 106.4, 702.62a), so the refusal checks the exact amount Sol adds.
+
+[Bot1 Deck]
+Sol Talisman
+Island
+Riftwing Cloudskate
+Island
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sol Talisman.Suspend
+? Bot1.Exile.Sol Talisman.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Talisman.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Riftwing Cloudskate.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Sol Talisman.Tapped = true
+Bot1.Battlefield.Count = 3

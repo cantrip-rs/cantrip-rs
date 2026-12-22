@@ -1,0 +1,24 @@
+# Sol Talisman has no mana cost, so casting it from hand is refused in main phase one (CR 118.6) even with an Island in play.
+# Suspending it for {1} from the same Island is accepted (the positive control), and it is exiled with three time counters.
+
+[Bot1 Deck]
+Sol Talisman
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Sol Talisman.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sol Talisman.Suspend
+? Bot1.Exile.Sol Talisman.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
