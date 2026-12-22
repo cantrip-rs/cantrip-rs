@@ -1,0 +1,71 @@
+# Crush of Tentacles (CR 702.117a surge {3}{U}{U}): two spells cast this turn (Mox Jet, Mox Pearl) make surge available, so the
+# surge cost is paid exactly by Island, Island (UU), Island, Mox Jet and Mox Pearl (five mana). Crush resolves: every nonland permanent
+# returns (Bot1's two moxen to hand, Bot2's Ornithopter to hand) and the surged spell makes one 8/8 blue Octopus. The three Islands stay.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mox Jet
+Mox Pearl
+Mox Emerald
+Crush of Tentacles
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Crush of Tentacles.Cast(Ability: Surge)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Octopus Token.Colors = Blue
+? Bot1.Battlefield.Octopus Token.Types = Creature
+? Bot1.Battlefield.Octopus Token.Power = 8
+? Bot1.Battlefield.Octopus Token.Toughness = 8
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 7
+Bot1.Graveyard = Crush of Tentacles
+Bot2.Battlefield.Count = 1
