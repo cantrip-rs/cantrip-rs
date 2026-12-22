@@ -1,0 +1,32 @@
+# Imperious Mindbreaker is cast with no other creature, so it is unpaired and has no granted ability (CR 702.95b). Turn 3 it attacks
+# alone and Bot2 declares no blocks: nothing is milled, so Bot2's graveyard holds only the one Island it discarded at turn 2 cleanup,
+# and it takes 1 damage (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Imperious Mindbreaker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imperious Mindbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Imperious Mindbreaker.PairedWith = (absent)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Island
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Imperious Mindbreaker > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Island
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Graveyard = Island
+Bot2.Life = 19
+Bot1.Battlefield.Imperious Mindbreaker.PairedWith = (absent)

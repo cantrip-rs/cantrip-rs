@@ -1,0 +1,37 @@
+# Imperious Mindbreaker pairs with Memnite as it enters (CR 702.95a), and each of the pair has "Whenever this creature attacks, each
+# opponent mills cards equal to its toughness" (CR 613.1f). Turn 3 both attack and Bot2 declares no blocks. Memnite (toughness 1)
+# mills 1 and Imperious Mindbreaker (toughness 4, power 1) mills 4 (CR 701.17a), so a power-based mill would give 3 Islands, not 5.
+# Bot2 discards one Island at its turn 2 cleanup (eight cards in hand), so its graveyard holds six Islands once both triggers resolve.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Imperious Mindbreaker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imperious Mindbreaker.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Imperious Mindbreaker.PairedWith = Memnite
+? Bot1.Battlefield.Memnite.PairedWith = Imperious Mindbreaker
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Island
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Imperious Mindbreaker > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Island; Island; Island; Island; Island; Island
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Graveyard = Island; Island; Island; Island; Island; Island
+Bot2.Life = 18
+Bot1.Battlefield.Imperious Mindbreaker.PairedWith = Memnite
