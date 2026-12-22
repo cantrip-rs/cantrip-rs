@@ -1,0 +1,30 @@
+# Tyrant's Choice: "If torture gets more votes or the vote is tied, each opponent loses 4 life." Bot1 votes death and Bot2 torture, a tie:
+# Bot2 loses 4 life and keeps its creature, and Bot1 loses none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Tyrant's Choice
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tyrant's Choice.Cast
+Bot1.Modes(death)
+Bot2.Modes(torture)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot2.Battlefield = Memnite

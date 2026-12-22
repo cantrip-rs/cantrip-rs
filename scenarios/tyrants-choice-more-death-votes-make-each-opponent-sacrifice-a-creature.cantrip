@@ -1,0 +1,47 @@
+# Tyrant's Choice ({1}{B}): "If death gets more votes, each opponent sacrifices a creature of their choice." Bot1 and Bot3 vote death. Bot2
+# sacrifices the Memnite it chooses and keeps Ornithopter, Bot3 its only creature, and Bot1 none. Nobody loses life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Tyrant's Choice
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Savannah Lions.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tyrant's Choice.Cast
+Bot1.Modes(death)
+Bot2.Modes(torture)
+Bot3.Modes(death)
+Bot2.Choose(Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Memnite
+Bot2.Battlefield = Ornithopter
+Bot2.Life = 20
+Bot3.Battlefield = Mox Pearl
+Bot3.Life = 20
