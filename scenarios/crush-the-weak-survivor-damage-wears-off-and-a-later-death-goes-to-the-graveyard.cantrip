@@ -1,0 +1,53 @@
+# Crush the Weak's replacement lasts only the turn it was cast (CR 611.2a, 514.2). Crush's 2 damage does not kill Bot1's 0/4
+# Spellskite on turn 3, and the damage wears off at cleanup. On turn 5 two Lightning Bolts deal 3 + 3 = 6 to it: it dies with no
+# replacement left, so it goes to the graveyard, not to exile.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Jet
+Spellskite
+Crush the Weak
+Lightning Bolt
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Spellskite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crush the Weak.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Spellskite.Damage = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Spellskite.Damage = 0
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spellskite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spellskite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Spellskite; Lightning Bolt; Lightning Bolt; Crush the Weak
+Exile =

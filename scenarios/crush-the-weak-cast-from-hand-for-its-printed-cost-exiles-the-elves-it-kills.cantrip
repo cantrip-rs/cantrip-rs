@@ -1,0 +1,42 @@
+# Crush the Weak cast from hand on turn 3 for its printed cost {2}{R}: Mox Ruby, Mountain and Mountain pay it. Bot2's Llanowar Elves
+# (1/1) is dealt 2 damage and dies, and it is exiled instead of going to the graveyard, because it was dealt damage this way (CR 614.1a).
+# Bot1's Crush the Weak goes to Bot1's graveyard, not exile, since it was cast from the hand.
+
+[Bot1 Deck]
+Mox Ruby
+Crush the Weak
+Mountain x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Crush the Weak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard =
+Bot1.Graveyard = Crush the Weak
+Exile = Llanowar Elves

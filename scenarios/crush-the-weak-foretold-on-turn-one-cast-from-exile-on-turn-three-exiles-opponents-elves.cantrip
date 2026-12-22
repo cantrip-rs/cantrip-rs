@@ -1,0 +1,44 @@
+# Crush the Weak, foretold on turn 1 for {2} (the foretell special action, CR 702.143a), cast from exile on turn 3 for its foretell
+# cost {R}: 2 damage to each creature, so Bot2's Llanowar Elves (1/1) dies, and because the damage was dealt this way the Elves are
+# exiled instead (CR 614.1a), not put into the graveyard. Bot1's Crush the Weak goes to Bot1's graveyard after it resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Crush the Weak
+Mountain x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crush the Weak.Foretell
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Exile.Crush the Weak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard =
+Bot1.Graveyard = Crush the Weak
+Exile = Llanowar Elves
