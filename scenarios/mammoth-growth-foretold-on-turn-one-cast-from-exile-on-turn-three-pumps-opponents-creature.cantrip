@@ -1,0 +1,49 @@
+# Mammoth Growth, foretold on turn 1 for {2} (CR 702.143a), cast from exile on turn 3 for its foretell cost {G}: its target is
+# Bot2's Llanowar Elves (1/1), which becomes 5/5 with +4/+4 (CR 611.2a). The pump is gone on Bot2's turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mammoth Growth
+Llanowar Elves
+Forest x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mammoth Growth.Foretell
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Mammoth Growth.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Llanowar Elves.Power = 5
+? Bot2.Battlefield.Llanowar Elves.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Graveyard = Mammoth Growth
+Exile =
