@@ -1,0 +1,66 @@
+# Fighting Chance: the flip for the blocking Prodigal Sorcerer is won. Its combat damage is prevented; the damage of its {T} ability
+# isn't, and on the next turn it deals combat damage again.
+
+[Bot1 Deck]
+Memnite
+Fighting Chance
+Mox Ruby
+Glorious Anthem
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Prodigal Sorcerer
+Mox Sapphire
+Mox Jet
+Island
+Glorious Anthem
+Black Lotus
+Glorious Anthem
+Black Lotus
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem#1.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Prodigal Sorcerer > Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fighting Chance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Damage = 1
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Damage = 1
+? Bot2.Battlefield.Prodigal Sorcerer.Damage = 2
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Prodigal Sorcerer > Bot1)
+[T7 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 17
