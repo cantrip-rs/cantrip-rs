@@ -1,0 +1,44 @@
+# Poisonous 1 is granted to every Sliver creature under either controller (CR 613.1f, 702.70a): Bot2's Virulent Sliver
+# grants it to Bot1's Winged Sliver (1/1, flying, cast on turn 3). The Winged Sliver attacks Bot2 on turn 5 and is
+# unblocked, so Bot2 gets the poison counter (life 20 to 19, poison 0 to 1) and Bot1 gets none. Only Slivers its controller
+# controls would leave Bot2 with no poison counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Winged Sliver
+Island x20
+[Bot2 Deck]
+Virulent Sliver
+Forest
+Forest x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Virulent Sliver.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Winged Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Winged Sliver > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Poison = 1
+Bot1.Poison = 0
