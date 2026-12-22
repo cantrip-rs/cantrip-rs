@@ -146,6 +146,7 @@ pub(crate) mod returns_with_counter;
 pub mod overload;
 pub mod paradigm;
 pub mod parley;
+pub mod partner_with;
 pub mod plot;
 pub mod power_up;
 pub mod poisonous;
