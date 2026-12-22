@@ -1,0 +1,8 @@
+{
+  "name": "Karplusan Wolverine",
+  "manaCost": "{R}",
+  "type": "Snow Creature — Wolverine Beast",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature becomes blocked, you may have it deal 1 damage to any target."
+}

@@ -1,0 +1,35 @@
+# "Any target" is a creature, player, planeswalker or battle (CR 115.4): a Plains on the battlefield can't be the trigger's
+# target (the refusal).
+
+[Bot1 Deck]
+Black Lotus
+Karplusan Wolverine
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Karplusan Wolverine.Cast
+? Bot1.Mana = {R}{R}
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Karplusan Wolverine > Bot2)
+Bot2.Block(Grizzly Bears > Karplusan Wolverine)
+! Bot1.Target(Plains)
+Bot1.Target(Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20

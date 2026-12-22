@@ -1,0 +1,24 @@
+# Unblocked, Karplusan Wolverine does not become blocked, so no trigger: it deals its 1 combat damage to Bot2 only (19).
+
+[Bot1 Deck]
+Black Lotus
+Karplusan Wolverine
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Karplusan Wolverine.Cast
+? Bot1.Mana = {R}{R}
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Karplusan Wolverine > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
