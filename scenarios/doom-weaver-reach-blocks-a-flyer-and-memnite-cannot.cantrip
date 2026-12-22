@@ -1,0 +1,51 @@
+# Doom Weaver has reach (printed, CR 702.17a), so Bot2's Doom Weaver may block Bot1's flying Ornithopter; Bot2's Memnite, which has
+# neither flying nor reach, may not (CR 702.17b; CR 509.1b). Doom Weaver is paired with Memnite on Bot2's turn 2 (CR 702.95a). Turn 3 Bot1 attacks
+# with Ornithopter, the refused Memnite block is declared first, then Doom Weaver blocks; Bot2 takes no damage (Ornithopter has 0 power).
+
+[Bot1 Deck]
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Doom Weaver
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Doom Weaver.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Bot2.Battlefield.Doom Weaver.PairedWith = Memnite
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Ornithopter)
+Bot2.Block(Doom Weaver > Ornithopter)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Doom Weaver.PairedWith = Memnite
