@@ -1,0 +1,52 @@
+# Supply with X = 2, {X}{G}{W}: on turn 3 Bot1 has a Forest (G), a Plains (W) and Sol Ring (two colorless) for the X. Before the Plains is
+# played, Supply is refused: Forest and Sol Ring make only three mana with no white. Then two 1/1 green Saproling tokens are created
+# under Bot1 (CR 107.3a, 111.1). Turn 1's Sol Ring was cast with the Forest.
+
+[Bot1 Deck]
+Forest
+Plains
+Sol Ring
+Supply // Demand
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Supply // Demand.Cast(Ability: Supply; X: 2; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Supply // Demand.Cast(Ability: Supply; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Forest; Sol Ring; Plains; Saproling Token; Saproling Token
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#1.Toughness = 1
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot1.Battlefield.Saproling Token#1.Token = true
+Bot1.Battlefield.Saproling Token#2.Power = 1
+Bot1.Battlefield.Saproling Token#2.Toughness = 1
+Bot1.Battlefield.Saproling Token#2.Colors = Green
+Bot1.Battlefield.Saproling Token#2.Token = true
