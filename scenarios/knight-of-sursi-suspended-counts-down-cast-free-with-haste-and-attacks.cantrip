@@ -1,0 +1,38 @@
+# Knight of Sursi (Suspend 3-{W}, CR 702.62a): 3 time counters on it when exiled on turn 3; one comes off at each of Bot1's
+# upkeeps; the last comes off on turn 9 and it is cast without paying its mana cost. It has haste, so it attacks that turn.
+
+[Bot1 Deck]
+Plains
+Plains
+Knight of Sursi
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Knight of Sursi.Suspend
+? Bot1.Exile.Knight of Sursi.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Knight of Sursi.Counters.Time = 2
+[T7 Bot1.Main1]
+? Bot1.Exile.Knight of Sursi.Counters.Time = 1
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.Main1]
+Bot1.Pass
+? Bot1.Battlefield.Knight of Sursi.Keywords = Flying; Haste; Suspend
+Bot1.Attack(Knight of Sursi > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Knight of Sursi.Tapped = true
