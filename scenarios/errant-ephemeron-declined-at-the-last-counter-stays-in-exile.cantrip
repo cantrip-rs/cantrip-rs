@@ -1,0 +1,30 @@
+# Errant Ephemeron: declined when its last time counter comes off on turn 11 (CR 702.62a), it is not cast and stays in exile.
+
+[Bot1 Deck]
+Island
+Island
+Errant Ephemeron
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Errant Ephemeron.Suspend
+? Bot1.Exile.Errant Ephemeron.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Decline
+[T11 Bot1.Main1]
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 2
