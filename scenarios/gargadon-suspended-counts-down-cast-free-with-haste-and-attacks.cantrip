@@ -1,0 +1,41 @@
+# Gargadon (Suspend 4-{1}{R}, CR 702.62a): 4 time counters on it when exiled on turn 3; one comes off at each of Bot1's
+# upkeeps; the last comes off on turn 11 and it is cast without paying its mana cost. It has haste, so it attacks that turn.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Gargadon
+Mountain x17
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gargadon.Suspend
+? Bot1.Exile.Gargadon.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Gargadon.Counters.Time = 3
+[T7 Bot1.Main1]
+? Bot1.Exile.Gargadon.Counters.Time = 2
+[T9 Bot1.Main1]
+? Bot1.Exile.Gargadon.Counters.Time = 1
+[T11 Bot1.Upkeep]
+Bot1.Accept
+[T11 Bot1.Main1]
+Bot1.Pass
+? Bot1.Battlefield.Gargadon.Keywords = Haste; Suspend; Trample
+Bot1.Attack(Gargadon > Bot2)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Gargadon.Tapped = true
