@@ -1,0 +1,41 @@
+# Aeon Chronicler: suspended with X as 2, it draws a card on turn 3 and another on turn 5, as each counter comes off. The
+# seven cards of the opening hand less the six played, plus those two and the draw of turn 3, are four in turn 5's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Aeon Chronicler
+Island x15
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aeon Chronicler.Suspend(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Exile.Aeon Chronicler.Counters.Time = 2
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+? Bot1.Exile.Aeon Chronicler.Counters.Time = 1
+? Bot1.Hand.Count = 4
+[T5 Bot1.Upkeep]
+Bot1.Triggers(you may cast; Whenever a time counter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
