@@ -303,6 +303,14 @@ pub fn itself_while_you_drew_two_or_more(q: &dyn LayerQuery, source: ObjectId, a
     source == affected && q.history().drawn(q.state().obj(source).controller) >= 2
 }
 
+/// "As long as another creature entered the battlefield under your control this turn" (CR 611.3a, 603.6a) as a static ability's
+/// `StaticDef::affects`: only the source itself, and only while a creature other than it entered under its controller's control this
+/// turn (`another_creature_entered_under_control_this_turn`), asked again whenever the layers apply. Bristlebane Outrider and
+/// Saddled Rimestag print it.
+pub fn itself_while_another_creature_entered_this_turn(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    source == affected && crate::history::another_creature_entered_under_control_this_turn(view.history(), view.state().obj(source).controller, source)
+}
+
 /// "... as long as you've committed a crime this turn" (CR 611.3a, 700.13) as a static ability's `StaticDef::affects`: only the
 /// source itself, and only while its controller has committed a crime this turn. The layers ask again whenever characteristics are
 /// computed, so it turns on with the crime and off as the turn ends. Nimble Brigand and Slickshot Vault-Buster print it.
