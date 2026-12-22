@@ -1,0 +1,63 @@
+# Rimefeather Owl's power and toughness are each the number of snow permanents on the battlefield (CR 604.3): itself alone at first, then
+# also Bot2's Snow-Covered Forest and Bot1's Snow-Covered Island, and never the Moxen. "{1}{S}: Put an ice counter on target permanent"
+# can't be paid with the Moxen's nonsnow mana alone (CR 107.4h). Paid with the Island's, it ices Bot2's Memnite, and "Permanents with ice
+# counters on them are snow" makes Memnite snow and the Owl 4/4 (CR 613.1d). The Owl flies, so Memnite can't block it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Mana Vault
+Rimefeather Owl
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Forest
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rimefeather Owl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rimefeather Owl.Power = 1
+? Bot1.Battlefield.Rimefeather Owl.Toughness = 1
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Forest.Play
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Rimefeather Owl.Power = 2
+? Bot2.Battlefield.Memnite.Supertypes = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Rimefeather Owl.Activate(Cost: short)
+Bot1.Hand.Snow-Covered Island.Play
+? Bot1.Battlefield.Rimefeather Owl.Power = 3
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Rimefeather Owl.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Ice = 1
+? Bot2.Battlefield.Memnite.Supertypes = Snow
+Bot1.Attack(Rimefeather Owl > Bot2)
+! Bot2.Block(Memnite > Rimefeather Owl)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rimefeather Owl.Power = 4
+Bot1.Battlefield.Rimefeather Owl.Toughness = 4
+Bot2.Life = 16
