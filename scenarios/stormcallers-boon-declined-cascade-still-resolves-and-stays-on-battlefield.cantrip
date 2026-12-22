@@ -1,0 +1,48 @@
+# Stormcaller's Boon is cast on turn 3 with four Moxen, and its cascade is declined: no Ornithopter is cast and the Boon resolves
+# onto the battlefield untouched (CR 702.85a: casting the exiled card is optional). Its sacrifice ability is still unused.
+
+[Bot1 Deck]
+Stormcaller's Boon
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Plains
+Island
+Island
+Meteoric Mace
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stormcaller's Boon.Cast
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Stormcaller's Boon.Tapped = false

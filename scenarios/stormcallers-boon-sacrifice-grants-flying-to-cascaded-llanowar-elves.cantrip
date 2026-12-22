@@ -1,0 +1,55 @@
+# Stormcaller's Boon is cast on turn 3 with four Moxen. Its cascade (mana value 4) exiles an Island and Meteoric Mace (both put on
+# the bottom) and casts Llanowar Elves (mana value 1) for free, a 1/1 without flying. Once the Boon resolves, sacrificing it
+# (its only cost, CR 602.2) gives creatures Bot1 controls flying until end of turn, so the Elves gains flying (CR 611.2a).
+
+[Bot1 Deck]
+Stormcaller's Boon
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Plains
+Island
+Island
+Meteoric Mace
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stormcaller's Boon.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Stormcaller's Boon.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+Bot1.Battlefield.Stormcaller's Boon = (absent)

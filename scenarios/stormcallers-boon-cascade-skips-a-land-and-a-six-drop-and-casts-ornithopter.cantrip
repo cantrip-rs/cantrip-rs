@@ -1,0 +1,51 @@
+# Stormcaller's Boon ({2}{W}{U}) is cast on turn 3 with four Moxen (Pearl for W, Sapphire for U, Jet and Ruby for the generic
+# part). Its cascade (mana value 4) exiles an Island (a land: put on the bottom) and Meteoric Mace (mana value 6, not less than
+# 4: put on the bottom), then casts Ornithopter (mana value 0) for free (CR 702.85a). The Boon itself stays on the battlefield.
+
+[Bot1 Deck]
+Stormcaller's Boon
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Plains
+Island
+Island
+Meteoric Mace
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stormcaller's Boon.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Stormcaller's Boon.Tapped = false
