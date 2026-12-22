@@ -1,0 +1,11 @@
+{
+  "name": "Ahn-Crop Crasher",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nYou may exert this creature as it attacks. When you do, target creature can't block this turn. (An exerted creature won't untap during your next untap step.)",
+  "keywords": [
+    "Haste"
+  ]
+}
