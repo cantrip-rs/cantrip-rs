@@ -1,0 +1,64 @@
+# Jaxis, the Troublemaker cast for {3}{R} stays. With Doubling Season his ability makes two tokens, each with haste and its
+# own card on death, and both are sacrificed at the end step (the ruling): two cards. It is activated only as a sorcery, so
+# not in the upkeep, and not on Bot2's creature.
+
+[Bot1 Deck]
+Jaxis, the Troublemaker
+Doubling Season
+Gleemox x5
+Memnite
+Walking Corpse
+Craw Wurm
+Hill Giant
+Serra Angel
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Jaxis, the Troublemaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaxis, the Troublemaker.Keywords = (absent)
+[T5 Bot1.Draw]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Jaxis, the Troublemaker.Activate(Bot1.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Jaxis, the Troublemaker.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Jaxis, the Troublemaker.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#3.Keywords = Haste
+? Bot1.Graveyard = Walking Corpse
+[T5 Bot1.End]
+
+[Expect]
+Bot1.Hand = Craw Wurm; Hill Giant
+Bot1.Battlefield.Memnite#2 = (absent)
+Bot1.Battlefield.Jaxis, the Troublemaker.Power = 2
+Bot1.Battlefield.Jaxis, the Troublemaker.Toughness = 3
