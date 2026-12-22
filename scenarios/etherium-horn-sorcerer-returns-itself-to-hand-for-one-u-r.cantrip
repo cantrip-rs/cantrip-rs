@@ -1,0 +1,60 @@
+# Etherium-Horn Sorcerer resolves from a six-mana cast on turn 3 (its cascade declined, so only the creature is on the battlefield).
+# On turn 5, after Bot1 untaps, it pays {1}{U}{R} from Mox Sapphire (U), Mox Ruby (R) and an Island to return itself to its owner's
+# hand (CR 602.2), so it is in Bot1's hand with power 3 and not on the battlefield.
+
+[Bot1 Deck]
+Etherium-Horn Sorcerer
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Swamp
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Etherium-Horn Sorcerer.Cast
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Etherium-Horn Sorcerer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Etherium-Horn Sorcerer = (absent)
+Bot1.Hand.Etherium-Horn Sorcerer.Power = 3
