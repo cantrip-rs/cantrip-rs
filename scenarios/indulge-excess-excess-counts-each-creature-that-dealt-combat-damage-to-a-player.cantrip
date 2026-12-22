@@ -1,0 +1,70 @@
+# Excess, {1}{R}, from the graveyard after an Indulge the same turn: two Memnites attack and two Citizens join them. Phyrexian Walker
+# blocks the second Memnite, so the first and the Citizens deal combat damage to Bot2: three Treasures. Cuombajj Witches dealt Bot2 1 damage
+# too, but not combat damage. Bot2 kills the first Memnite in response to Excess; it still counts (the ruling). Excess is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Cuombajj Witches
+Memnite
+Memnite
+Mox Ruby
+Mountain
+Indulge // Excess
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cuombajj Witches.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Cuombajj Witches.Activate
+Bot1.Target(Bot2)
+Bot2.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Indulge // Excess.Cast(Ability: Indulge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite#2)
+[T7 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Graveyard.Indulge // Excess.Cast(Ability: Excess)
+? Stack.Excess.ManaValue = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.End]
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Mox Ruby; Cuombajj Witches; Memnite; Citizen Token; Citizen Token; Treasure Token; Treasure Token; Treasure Token
+Exile = Indulge // Excess
