@@ -1,0 +1,77 @@
+# Ramosian Revivalist's "target Rebel permanent card" names a creature type in its text (CR 205.3m, 612.2), so Artificial
+# Evolution may replace it with Elf: the ability then returns "target Elf permanent card with mana value 5 or less". Bot1's
+# Llanowar Elves dies to Bot1's own Nameless Inversion on turn 3; on turn 11 the Revivalist (cast on turn 7) is changed with
+# Mox Sapphire's blue and returns the Elves with its six lands. Read as printed it would have no legal target at all.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Swamp
+Nameless Inversion
+Ramosian Revivalist
+Plains
+Mox Sapphire
+Artificial Evolution
+Plains
+Swamp
+Plains
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Llanowar Elves; Nameless Inversion
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Revivalist.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ramosian Revivalist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rebel)
+Bot1.Modes(Elf)
+? Bot1.Graveyard = Artificial Evolution; Llanowar Elves; Nameless Inversion
+Bot1.Battlefield.Ramosian Revivalist.Activate(Bot1.Graveyard.Llanowar Elves)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Ramosian Revivalist.Tapped = true
+Bot1.Graveyard = Artificial Evolution; Nameless Inversion

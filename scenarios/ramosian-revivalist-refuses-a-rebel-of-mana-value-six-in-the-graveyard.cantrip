@@ -1,0 +1,110 @@
+# Ramosian Revivalist returns a Rebel permanent card with mana value 5 or less (CR 202.3). Jhovall Queen (a 4/7 Cat Rebel, mana value 6) is the
+# only Rebel of mana value 6 in the game. Bot1 casts it on turn 11; Bot2 destroys it with Murder on turn 12, so it is in Bot1's graveyard.
+# On turn 15 the Revivalist's {6}, {T} ability (Bot1 has eight lands) refuses the Queen as its target.
+
+[Bot1 Deck]
+Ramosian Revivalist
+Jhovall Queen
+Plains
+Plains
+Plains
+Plains
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island
+Swamp
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Jhovall Queen.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Jhovall Queen)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ramosian Revivalist.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Ramosian Revivalist.Activate(Bot1.Graveyard.Jhovall Queen)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 15
+Bot1.Graveyard = Jhovall Queen
+Bot1.Battlefield.Ramosian Revivalist.Tapped = false
+Bot1.Battlefield.Jhovall Queen = (absent)

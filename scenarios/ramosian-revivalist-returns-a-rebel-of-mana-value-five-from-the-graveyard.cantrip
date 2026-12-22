@@ -1,0 +1,117 @@
+# Ramosian Revivalist returns a Rebel permanent card with mana value 5 (CR 202.3): the limit is "5 or less", so a card of exactly mana value
+# 5 is a legal target. Jhovall Rider ({4}{W}, a 3/3 Human Rebel, mana value 5) is cast on turn 11 and destroyed by Bot2's Murder on turn
+# 12. On turn 15 the Revivalist's {6}, {T} ability (Bot1 has eight lands) returns it to the battlefield. Murder is cast on the Rider, not
+# on the Revivalist, so the Rider is the only target of the return.
+
+[Bot1 Deck]
+Ramosian Revivalist
+Jhovall Rider
+Plains
+Plains
+Plains
+Plains
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp
+Swamp
+Murder
+Island
+Island
+Island
+Island
+Swamp
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Jhovall Rider.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Jhovall Rider)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ramosian Revivalist.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Ramosian Revivalist.Activate(Bot1.Graveyard.Jhovall Rider)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Jhovall Rider.Tapped = false
+Bot1.Battlefield.Jhovall Rider.Power = 3
+Bot1.Battlefield.Ramosian Revivalist.Tapped = true
