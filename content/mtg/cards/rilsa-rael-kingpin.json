@@ -1,0 +1,11 @@
+{
+  "name": "Rilsa Rael, Kingpin",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Deathtouch\nWhen Rilsa Rael enters, you take the initiative.\nWhenever you attack, target attacking creature gains deathtouch until end of turn. If you've completed a dungeon, that creature also gets +5/+0 and gains first strike and menace until end of turn.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
