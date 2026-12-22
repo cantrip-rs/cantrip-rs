@@ -1,0 +1,55 @@
+# Mindleecher (5/5 flying, mutate {4}{B}) is cast over Memnite on turn 9 with five Swamps. Flying (CR 702.9b): Bot2's Memnite cannot block
+# the merged creature, so the attack is refused as a block and all 5 damage goes through: Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Mindleecher
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Mindleecher.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.BeginCombat]
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Mindleecher > Bot2)
+[T9 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Mindleecher)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

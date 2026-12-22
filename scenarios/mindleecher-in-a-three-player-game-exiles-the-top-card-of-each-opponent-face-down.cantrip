@@ -1,0 +1,73 @@
+# Mindleecher's "each opponent" (CR 102.3): in a three-player game the mutate trigger exiles the top card of Bot2's library and of Bot3's,
+# one each, both face down (CR 406.3). Bot1 mutates Mindleecher over Ornithopter on turn 13 with five Swamps, the same mutate cost as the
+# duel. Bot2 and Bot3 each drew four cards, so one card leaves each library. Both libraries drop by one
+# (22 to 21) and the two cards sit in exile (Exile.Count = 2). Bot1 is the first player in a game of more than two, so it draws on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Mindleecher
+Swamp x20
+
+[Bot2 Deck]
+Island x11
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x11
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot2.Library.Count = 22
+? Bot3.Library.Count = 22
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Mindleecher.Cast(Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Mindleecher.Power = 5
+Bot2.Library.Count = 21
+Bot3.Library.Count = 21
+Exile.Count = 2

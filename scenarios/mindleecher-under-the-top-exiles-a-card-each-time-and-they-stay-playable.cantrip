@@ -1,0 +1,63 @@
+# Mindleecher goes under Memnite, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is Memnite and
+# then the Octopus, but it has Mindleecher's abilities each time (CR 702.140e), and "whenever this creature mutates" triggers
+# for each of the two (CR 702.140d). Each exiles the top card of Bot2's library, a Mountain and then Lightning Bolt. Bot1 plays
+# the Mountain from exile as its land for the turn and casts the Bolt with it (CR 601.3): Bot2 goes to 17. Flying comes from
+# Mindleecher alone.
+
+[Bot1 Deck]
+Memnite
+Mindleecher
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x8
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindleecher.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying; Mutate
+? Bot1.Battlefield.Memnite.Power = 1
+? Exile.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+Bot1.Exile.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 0
+Bot2.Graveyard = Lightning Bolt; Island
+Bot1.Battlefield = Mountain; Sea-Dasher Octopus; Swamp
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate
