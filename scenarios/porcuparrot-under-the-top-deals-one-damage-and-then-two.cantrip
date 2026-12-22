@@ -1,0 +1,51 @@
+# Porcuparrot goes under Ornithopter, which stays on top: Ornithopter has its "{T}: This creature deals X damage" (CR 702.140e)
+# and deals 1 damage to Bot2, X being the number of times it has mutated. Then Sea-Dasher Octopus goes over both, which counts
+# too: on turn 5 the creature deals 2, for 17.
+
+[Bot1 Deck]
+Ornithopter
+Porcuparrot
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Porcuparrot.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Battlefield.Ornithopter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sea-Dasher Octopus.Activate(Bot2)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Sea-Dasher Octopus.Tapped = true
