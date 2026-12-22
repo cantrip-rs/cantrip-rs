@@ -1,0 +1,61 @@
+# Scrapwork Rager's unearth {3}{B} (CR 702.84a): Bolted on turn 2 (Bot1 cast it on turn 1, paid with four Moxen, its ETB drew a
+# Swamp), it is unearthed on turn 3 paid exactly from four Moxen including Mox Jet. It comes back with haste and attacks for 2, its
+# "enters" trigger draws a card again and loses 1 life, and it is exiled at the beginning of the end step, not put in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Scrapwork Rager
+Island
+Island
+Swamp
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scrapwork Rager.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Scrapwork Rager)
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Scrapwork Rager
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Scrapwork Rager.Activate(Ability: Unearth)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Attack(Scrapwork Rager > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 18
+Exile = Scrapwork Rager
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Island; Island; Mountain; Plains; Swamp
