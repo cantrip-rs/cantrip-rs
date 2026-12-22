@@ -1,0 +1,69 @@
+# Bot2's Disenchant may target Privileged Position itself (it does not give itself hexproof), destroying it on turn 4. On turn 6 the
+# Savannah Lions no longer has hexproof and Bot2's Shock kills it (2 damage to a 2/1).
+[Bot1 Deck]
+Privileged Position
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Savannah Lions
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Shock
+Disenchant
+Mountain
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Privileged Position.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Privileged Position)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Privileged Position = (absent)
+
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot1.Battlefield.Privileged Position = (absent)
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 2
