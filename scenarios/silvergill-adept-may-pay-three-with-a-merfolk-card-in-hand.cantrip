@@ -1,0 +1,33 @@
+# Silvergill Adept: "reveal a Merfolk card from your hand or pay {3}" is Bot1's choice (CR 601.2b). With a Merfolk card in hand
+# and five mana, Bot1 pays {3} and reveals nothing; of seven cards four are played and one is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Silvergill Adept
+Merfolk of the Pearl Trident
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Silvergill Adept.Cast
+Bot1.Modes(Pay {3})
+? Bot1.Mana =
+? Bot1.Revealed = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Silvergill Adept
