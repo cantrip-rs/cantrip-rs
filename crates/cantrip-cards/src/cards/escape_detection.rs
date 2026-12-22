@@ -15,8 +15,6 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE], effect),
-    ways: &[cantrip_api::way(Cost::return_to_hand(1, blue_creature), ZoneKind::Hand, "Freerunning\u{2014}Return a blue creature you control to its owner's hand")
-        .condition(freerunning::assassin_dealt_combat_damage)
-        .kind(WayKind::Freerunning)],
+    ways: &[freerunning::way_with_cost(Cost::return_to_hand(1, blue_creature), "Freerunning\u{2014}Return a blue creature you control to its owner's hand")],
     ..oracle::ESCAPE_DETECTION
 };

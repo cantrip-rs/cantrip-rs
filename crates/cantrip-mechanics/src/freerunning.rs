@@ -18,7 +18,7 @@ use cantrip_api::*;
 
 /// Whether a player was dealt combat damage this turn by a creature that was then an Assassin creature its asker controlled
 /// (CR 702.173a).
-pub fn assassin_dealt_combat_damage(q: &dyn Query, asker: &Asker) -> bool {
+fn assassin_dealt_combat_damage(q: &dyn Query, asker: &Asker) -> bool {
     q.history().damage_dealt().any(|d| {
         d.combat && matches!(d.target, Target::Player(_)) && d.controller == asker.controller && {
             let then = d.chars(q);
@@ -30,5 +30,11 @@ pub fn assassin_dealt_combat_damage(q: &dyn Query, asker: &Asker) -> bool {
 /// The alternative cost of freerunning: `cost` rather than the mana cost (CR 118.9), if an Assassin creature you controlled
 /// dealt combat damage to a player this turn. `text` is the keyword as printed ("Freerunning {3}{B}").
 pub const fn way(cost: ManaCost, text: &'static str) -> WayDef {
-    cantrip_api::way(Cost::mana(cost), ZoneKind::Hand, text).condition(assassin_dealt_combat_damage).kind(WayKind::Freerunning)
+    way_with_cost(Cost::mana(cost), text)
+}
+
+/// `way` for a freerunning cost that is not mana: Escape Detection's "Freerunning—Return a blue creature you control to its
+/// owner's hand".
+pub const fn way_with_cost(cost: Cost, text: &'static str) -> WayDef {
+    cantrip_api::way(cost, ZoneKind::Hand, text).condition(assassin_dealt_combat_damage).kind(WayKind::Freerunning)
 }
