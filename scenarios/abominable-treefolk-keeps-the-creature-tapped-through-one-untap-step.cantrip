@@ -1,0 +1,66 @@
+# Abominable Treefolk (CR 611.2a, 502.3): "That creature doesn't untap during its controller's next untap step." Bot1's Treefolk taps Bot2's
+# Grizzly Bears on turn 5 (Bot2's free Ornithopter is the other opponent creature, so the trigger asks for a target). Bot2's untap step on
+# turn 6 leaves the Bears tapped, and its turn-8 untap step, the next one after the effect ends, untaps it. The Treefolk is 3/3 throughout.
+
+[Bot1 Deck]
+Abominable Treefolk
+Forest
+Snow-Covered Island
+Snow-Covered Island
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abominable Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Abominable Treefolk.Power = 3
+Bot2.Battlefield.Grizzly Bears.Tapped = false

@@ -1,0 +1,71 @@
+# Abominable Treefolk (CR 604.3, 613.4a, 611.2a, 502.3): "Trample. Abominable Treefolk's power and toughness are each equal to the number
+# of snow permanents you control. When this creature enters, tap target creature an opponent controls. That creature doesn't untap during
+# its controller's next untap step." On turn 5 Bot1 has two snow lands and the Treefolk, so it is 3/3: the Forest and Mox Pearl are not
+# snow and do not count. Bot2 has two creatures (a free Ornithopter and Grizzly Bears), so the trigger asks for a target: the Treefolk
+# refuses its own creature and Bot2's Forest (not a creature), then taps Bot2's Grizzly Bears, which is still tapped in Bot2's turn-6
+# untap step. The Ornithopter is untouched.
+
+[Bot1 Deck]
+Abominable Treefolk
+Forest
+Snow-Covered Island
+Snow-Covered Island
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abominable Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Abominable Treefolk.Power = 3
+! Bot1.Target(Bot1.Battlefield.Abominable Treefolk)
+! Bot1.Target(Bot2.Battlefield.Forest#1)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Abominable Treefolk.Power = 3
+Bot1.Battlefield.Abominable Treefolk.Toughness = 3
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
