@@ -1,0 +1,47 @@
+# Benthicore: "Tap two untapped Merfolk you control: Untap this creature. It gains shroud until end of turn." After the first
+# activation taps both Merfolk Wizard tokens, a second activation is refused: no two untapped Merfolk remain to pay the cost.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Benthicore
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Benthicore.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Benthicore > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Benthicore.Activate(Ability: Tap two)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Benthicore.Activate(Ability: Tap two; Cost: short)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Bot1.Battlefield.Benthicore.Tapped = false
+Bot1.Battlefield.Benthicore.Keywords = Shroud
