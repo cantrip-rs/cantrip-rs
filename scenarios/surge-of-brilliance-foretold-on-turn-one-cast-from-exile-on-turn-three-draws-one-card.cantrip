@@ -1,0 +1,43 @@
+# Surge of Brilliance, foretold on turn 1 for {2} (Mox Jet and a Mountain, CR 702.143a). On turn 3 Mox Jet and the Mountain are
+# the only sources, and they cannot pay {1}{U}, so the cast from exile is refused. After an Island enters, it pays the U and Mox Jet the rest;
+# the cast from exile counts itself (CR 601.2a): it is the only spell cast from outside the hand this turn, so it draws one card.
+# The hand goes from 4 cards to 5 after the resolution.
+
+[Bot1 Deck]
+Mox Jet
+Surge of Brilliance
+Mountain x5
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Surge of Brilliance.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Exile.Surge of Brilliance.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Surge of Brilliance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Surge of Brilliance
+Bot1.Hand.Count = 5
+Exile =
