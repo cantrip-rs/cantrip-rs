@@ -1,0 +1,59 @@
+# Summoning Trap: "If a creature spell you cast this turn was countered by a spell or ability an opponent controlled, you
+# may pay {0}". Bot2 counters Bot1's Llanowar Elves on turn 3; while the Elves are still on the stack {0} is refused,
+# afterwards it is not. Of the top seven cards any creature card may be put onto the battlefield, one only: a Forest, two
+# creatures, or the Serra Angel eighth from the top are refused. Colossal Dreadmaw enters, and the other six go to the
+# bottom in the order chosen (CR 401.4), the Angel then on top.
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Summoning Trap
+Island x5
+Forest
+Memnite
+Colossal Dreadmaw
+Swamp
+Plains
+Ornithopter
+Mountain
+Serra Angel
+Island x5
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Llanowar Elves)
+Bot2.Pass
+! Bot1.Hand.Summoning Trap.Cast(Ability: Pay {0})
+Bot1.Pass
+? Bot1.Graveyard = Llanowar Elves
+Bot1.Hand.Summoning Trap.Cast(Ability: Pay {0})
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+! Bot1.Choose(Serra Angel)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Colossal Dreadmaw)
+Bot1.Arrange(Ornithopter; Forest; Mountain; Memnite; Plains; Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Colossal Dreadmaw.Tapped = false
+Bot1.Battlefield = Mox Emerald; Colossal Dreadmaw
+Bot1.Library = Serra Angel; Island; Island; Island; Island; Island; Ornithopter; Forest; Mountain; Memnite; Plains; Swamp
+Bot1.Graveyard = Summoning Trap; Llanowar Elves
+Bot1.Shuffles = 0

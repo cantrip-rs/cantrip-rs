@@ -1,0 +1,45 @@
+# Summoning Trap: "a spell or ability": Bot2's Chalice of the Void with one counter counters Bot1's Llanowar Elves by its
+# triggered ability, so {0} is allowed. Bot1's library then holds only four cards, fewer than seven: it looks at all of them
+# (CR 609.3), takes none ("you may"), Memnite included, and puts all four back in the order it chooses.
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Summoning Trap
+Island x5
+Forest
+Memnite
+Swamp
+Plains
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Chalice of the Void
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Chalice of the Void.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Llanowar Elves
+Bot1.Hand.Summoning Trap.Cast(Ability: Pay {0})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Arrange(Plains; Memnite; Forest; Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald
+Bot1.Library = Plains; Memnite; Forest; Swamp
+Bot1.Graveyard = Summoning Trap; Llanowar Elves
