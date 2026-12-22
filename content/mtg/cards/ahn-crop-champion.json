@@ -1,0 +1,8 @@
+{
+  "name": "Ahn-Crop Champion",
+  "manaCost": "{2}{G}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "You may exert this creature as it attacks. When you do, untap all other creatures you control. (An exerted creature won't untap during your next untap step.)"
+}

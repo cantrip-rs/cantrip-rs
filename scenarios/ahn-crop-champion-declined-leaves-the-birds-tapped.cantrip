@@ -1,0 +1,43 @@
+# Declining Ahn-Crop Champion's exert leaves the Birds of Paradise tapped through combat (nothing untaps it), and the Champion deals
+# 4 (20 -> 16). The Champion is not exerted, so it untaps normally in Bot1's next untap step.
+
+[Bot1 Deck]
+Forest
+Plains
+Ahn-Crop Champion
+Birds of Paradise
+Forest x6
+Plains x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Birds of Paradise.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ahn-Crop Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Birds of Paradise.Activate(Color: Green)
+Bot1.Attack(Ahn-Crop Champion > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Birds of Paradise.Tapped = true
+? Bot1.Battlefield.Ahn-Crop Champion.Exerted = (absent)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Ahn-Crop Champion.Tapped = false
+
+[Expect]
+Turn = 9
+Bot2.Life = 16
