@@ -1,0 +1,63 @@
+# Dizzying Swoop (CR 115.1, 601.2c, 701.26b): "Tap up to two target creatures." On turn 5 Bot1 tries three creature targets, and the
+# cast is refused: at most two targets are allowed (CR 601.2c). With two of Bot2's Grizzly Bears chosen, both are tapped, and the
+# Adventure is exiled (CR 716.3d).
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Ardenvale Tactician
+Savannah Lions
+Mox Pearl
+Mox Jet
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ardenvale Tactician.Cast(Ability: Dizzying Swoop)
+! Bot1.Target(Bot1.Battlefield.Savannah Lions; Bot2.Battlefield.Grizzly Bears#1; Bot2.Battlefield.Grizzly Bears#2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears#1; Bot2.Battlefield.Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Ardenvale Tactician
+? Bot2.Battlefield.Grizzly Bears#1.Tapped = true
+? Bot2.Battlefield.Grizzly Bears#2.Tapped = true
+[Expect]
+Turn = 5
+Exile = Ardenvale Tactician
+Bot1.Life = 20
+Bot2.Life = 20
