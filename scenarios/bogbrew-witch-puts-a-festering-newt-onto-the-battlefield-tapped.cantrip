@@ -1,0 +1,49 @@
+# Bogbrew Witch: "{2}, {T}: Search your library for a card named Festering Newt or Bubbling Cauldron, put it onto the battlefield tapped,
+# then shuffle." Cast on turn 1 with Black Lotus and Mox Jet, she can tap on turn 3, where the two Moxen pay exactly {2}. An Ornithopter
+# in the library has neither name and is refused; the Festering Newt enters tapped, and Bot1's library is shuffled.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Ruby
+Bogbrew Witch
+Swamp x3
+Ornithopter
+Festering Newt
+Bubbling Cauldron
+Swamp x9
+
+[Bot2 Deck]
+Festering Newt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bogbrew Witch.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bogbrew Witch.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Bogbrew Witch.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Ornithopter)
+Bot1.Search(Festering Newt)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Festering Newt.Tapped = true
+Bot1.Battlefield.Bubbling Cauldron = (absent)
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 4
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
