@@ -1,0 +1,40 @@
+# Dark Withering discarded to Faithless Looting goes to exile with its madness trigger (CR 702.35a). Bot1 declines the cast,
+# so the card is put into the graveyard and Bot2's Ornithopter survives.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Faithless Looting
+Dark Withering
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Bog Rats
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Dark Withering; Island)
+Bot1.Decline
+
+[Expect]
+Bot2.Battlefield = Bog Rats; Mox Jet; Ornithopter
+Bot1.Graveyard = Dark Withering; Faithless Looting; Island
+Exile.Count = 0
