@@ -1,0 +1,47 @@
+# Lazotep Chancellor triggers once for each card discarded (CR 603.2c), and each payment of {1} amasses Zombies 2: with both of
+# Faithless Looting's discards paid for, one Zombie Army has four counters.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Lazotep Chancellor
+Faithless Looting
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lazotep Chancellor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Triggers(Lazotep Chancellor; Lazotep Chancellor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Zombie Army Token.Power = 4
