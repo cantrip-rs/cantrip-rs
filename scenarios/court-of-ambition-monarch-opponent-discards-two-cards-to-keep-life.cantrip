@@ -1,0 +1,42 @@
+# Bot1 is the monarch, so Bot2 may discard two cards instead of losing 6 life (CR 608.2d): Bot2 discards two Islands and keeps 20 life. Bot2 draws to eight on turn 2 and discards to seven at its cleanup step (CR 514.1).
+[Bot1 Deck]
+Court of Ambition
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Court of Ambition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Accept
+Bot2.Choose(Island; Island)
+
+[Expect]
+Monarch = Bot1
+Bot2.Life = 20
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 3
