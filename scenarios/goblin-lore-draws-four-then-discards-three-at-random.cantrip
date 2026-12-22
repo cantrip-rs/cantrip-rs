@@ -1,0 +1,31 @@
+# Goblin Lore {1}{R}: "Draw four cards, then discard three cards at random." Four cards are in hand after Mox Ruby and Mox Jet are cast
+# (Island, Mountain, Forest, Plains), and four are drawn (Swamp, Mountain, Plains, Island): eight cards, three discarded at random.
+# The assertions are counts, which hold whichever three cards the random choice takes; the graveyard holds Goblin Lore and three cards.
+
+[Bot1 Deck]
+Goblin Lore
+Mox Ruby
+Mox Jet
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Lore.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 4
