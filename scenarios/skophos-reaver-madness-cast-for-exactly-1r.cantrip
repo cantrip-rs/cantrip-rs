@@ -1,0 +1,43 @@
+# Skophos Reaver's madness {1}{R} (CR 702.35a): on turn 3 Mox Ruby, Mox Jet and the Mountain are tapped; Faithless
+# Looting's {R} is paid from the pool and the discarded Skophos Reaver is exiled with two mana left, R and B. Bot1 casts
+# it for exactly {1}{R}, which empties the pool, and it is on the battlefield as a 4/3 on Bot1's turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Faithless Looting
+Skophos Reaver
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Skophos Reaver; Island)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Ruby; Skophos Reaver
+Bot1.Battlefield.Skophos Reaver.Power = 4
+Bot1.Graveyard = Faithless Looting; Island
+Exile.Count = 0
