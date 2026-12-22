@@ -1,0 +1,63 @@
+# Hexgold Halberd (For Mirrodin!): cast for exactly {1}{R} on turn one (Mox Ruby R, Plains W; empty pool after). The trigger makes a
+# 2/2 Rebel and attaches the Halberd. "During your turn, equipped creature has first strike and trample": on turn two (Bot2's
+# turn) the Rebel has no keywords; on turn three (Bot1's turn) it has FirstStrike and Trample, and it attacks for 2 (20 -> 18).
+# Equip {2}{R} is sorcery speed: refused in the declare attackers step with mana untapped. In the second main phase equipping
+# the Ornithopter for exactly three (Mox Ruby R, Mox Jet B, Plains W; empty pool afterwards) gives the Ornithopter first strike and
+# trample on turn three. On turn four (Bot2's turn) the Ornithopter keeps only flying (CR 702.6a, CR 702.7a, CR 702.19a).
+
+[Bot1 Deck]
+Hexgold Halberd
+Ornithopter
+Mox Jet
+Mox Ruby
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hexgold Halberd.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Rebel Token.Power = 2
+? Bot1.Battlefield.Rebel Token.Toughness = 2
+? Bot1.Battlefield.Rebel Token.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Rebel Token.Keywords = FirstStrike; Trample
+Bot1.Pass
+Bot1.Attack(Rebel Token > Bot2)
+! Bot1.Battlefield.Hexgold Halberd.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Hexgold Halberd.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter.Keywords = FirstStrike; Flying; Trample
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Battlefield = Hexgold Halberd; Mox Jet; Mox Ruby; Ornithopter; Plains; Rebel Token
+Bot1.Battlefield.Hexgold Halberd.AttachedTo = Ornithopter
+Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Battlefield.Rebel Token.Toughness = 2
+Bot1.Battlefield.Rebel Token.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
