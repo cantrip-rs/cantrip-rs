@@ -1,0 +1,45 @@
+# With no nonland permanent card in its library Bot1 exiles all of it - a Mountain, Dark Ritual and an Island - and nothing is
+# put anywhere or asked. Illuna, on top, is a 6/6 with flying and trample. The {R/G} of the mutate cost {3}{R/G}{U}{U} is paid
+# with green mana (CR 107.4e).
+
+[Bot1 Deck]
+Ornithopter
+Illuna, Apex of Wishes
+Forest
+Black Lotus
+Black Lotus
+Lightning Bolt
+Brainstorm
+Island
+Mountain
+Dark Ritual
+Island
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Illuna, Apex of Wishes.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Dark Ritual; Island; Mountain
+Bot1.Library.Count = 0
+Bot1.Hand = Brainstorm; Island; Lightning Bolt
+Bot1.Battlefield = Forest; Illuna, Apex of Wishes
+Bot1.Battlefield.Illuna, Apex of Wishes.Power = 6
+Bot1.Battlefield.Illuna, Apex of Wishes.Keywords = Flying; Mutate; Trample
