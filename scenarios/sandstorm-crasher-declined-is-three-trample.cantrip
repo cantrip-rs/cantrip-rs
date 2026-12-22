@@ -1,0 +1,49 @@
+# Declining Sandstorm Crasher's exert makes no token: the 3/4 trampler deals 3 (20 -> 17), and it is untapped on turn 11.
+
+[Bot1 Deck]
+Mountain
+Sandstorm Crasher
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sandstorm Crasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Attack(Sandstorm Crasher > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Sandstorm Crasher.Exerted = (absent)
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Sandstorm Crasher.Tapped = false
+
+[Expect]
+Turn = 11
+Bot2.Life = 17
