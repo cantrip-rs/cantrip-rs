@@ -1,0 +1,49 @@
+# Sludge Titan: "Whenever this creature enters, mill five cards. You may put a creature card and/or a land card from among them into your
+# hand." (CR 701.17a, 608.2c). Bot1 casts it for six from Black Lotus (three black) and three Moxes. The five milled are Ornithopter,
+# Island and three Swamps: Bot1 takes the Ornithopter and the Island, and the three Swamps stay in the graveyard with the Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Sludge Titan
+Swamp
+Swamp
+Ornithopter
+Island
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sludge Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sludge Titan.Power = 6
+Bot1.Hand = Island; Ornithopter; Swamp; Swamp
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 5

@@ -1,0 +1,81 @@
+# Sludge Titan (Trample): "Whenever this creature enters or attacks, mill five cards. You may put a creature card and/or a land card from
+# among them into your hand." Bot1 casts it on turn 1 for six: Black Lotus (three black) and three Moxes. The five milled are Dryad Arbor
+# (a land creature), Grizzly Bears, Forest, Mox Emerald and Swamp. Bot1 takes the Arbor as its creature; the Arbor is then not offered
+# again on the land choice, which takes Forest (CR 608.2c). On turn 3 Sludge attacks over Bot2's Grizzly Bears: trample assigns lethal
+# damage (2) to the blocker and the other 4 to Bot2 (CR 702.19b), so Bot2 goes 20 -> 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Sludge Titan
+Swamp
+Swamp
+Dryad Arbor
+Grizzly Bears
+Forest
+Mox Emerald
+Swamp x11
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sludge Titan.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Dryad Arbor; Grizzly Bears)
+Bot1.Choose(Dryad Arbor)
+! Bot1.Choose(Dryad Arbor)
+! Bot1.Choose(Forest; Swamp)
+Bot1.Choose(Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sludge Titan > Bot2)
+Bot1.Choose()
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Grizzly Bears > Sludge Titan)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sludge Titan.Power = 6
+Bot1.Hand = Dryad Arbor; Forest; Swamp; Swamp; Swamp
+Bot2.Life = 16
