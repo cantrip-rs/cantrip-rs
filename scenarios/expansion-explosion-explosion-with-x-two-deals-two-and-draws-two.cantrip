@@ -1,0 +1,49 @@
+# Explosion cast with X = 2 on turn 11 (cost {2}{U}{U}{R}{R}, six lands): 2 damage to Bot2 (any target), and Bot1, the target player,
+# draws 2 cards. Bot1 plays Island, Mountain, Mountain, Island, Plains, Plains on turns 1-11; the library is 21 - 7 = 14, draws on turns
+# 3, 5, 7, 9 and 11 leave 9, and the two from Explosion leave 7.
+
+[Bot1 Deck]
+Island
+Mountain
+Mountain
+Island
+Plains
+Plains
+Expansion // Explosion
+Forest
+Plains x13
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Expansion // Explosion.Cast(Ability: Explosion; X: 2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 11
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Expansion // Explosion
+Bot1.Library.Count = 7

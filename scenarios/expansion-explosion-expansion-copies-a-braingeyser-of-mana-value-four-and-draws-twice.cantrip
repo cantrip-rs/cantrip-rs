@@ -1,0 +1,59 @@
+# Expansion copies Braingeyser cast with X = 2 (mana value 4, so it is a legal target, CR 202.3, 107.3): Bot1 answers on Bot2's turn
+# 4 with an Island and a Mountain. The copy has X 2 and Bot1 as its target and draws 2 (CR 707.2); the original draws 2 more.
+# Bot1 ends with 14 - 1 (turn 3) - 4 = 9 cards in library.
+
+[Bot1 Deck]
+Island
+Mountain
+Mountain
+Island
+Plains
+Expansion // Explosion
+Forest
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Braingeyser
+Island
+Island
+Swamp x9
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Braingeyser.Cast(Bot1; X: 2)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Expansion // Explosion.Cast(Ability: Expansion; Stack.Braingeyser)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 4
+Bot1.Graveyard = Expansion // Explosion
+Bot2.Graveyard.Count = 2
+Bot1.Library.Count = 9
+Bot2.Life = 20
