@@ -1,0 +1,50 @@
+# Desecrate Reality with three players: "for each opponent, up to one target permanent that player controls". Bot1 takes an Ornithopter from
+# Bot2 and a Memnite from Bot3; a second permanent of Bot2's is not offered for Bot3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sol Ring
+Mana Vault
+Desecrate Reality
+Swamp x10
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x12
+
+[Bot3 Deck]
+Memnite
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Desecrate Reality.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 2
+Bot2.Battlefield = Phyrexian Walker
+Bot3.Battlefield.Count = 0

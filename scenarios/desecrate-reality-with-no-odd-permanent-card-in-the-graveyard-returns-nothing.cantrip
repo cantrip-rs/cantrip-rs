@@ -1,0 +1,60 @@
+# Desecrate Reality with three colorless mana spent: the graveyard holds Entomb (mana value 1, but an instant), Grizzly Bears (2) and
+# Walking Ballista (0), so no card can be returned. The target is still exiled and the spell finishes.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sol Ring
+Mana Vault
+Entomb
+Walking Ballista
+Desecrate Reality
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Elvish Mystic
+Forest x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Desecrate Reality.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Ornithopter
+Bot1.Graveyard = Desecrate Reality; Entomb; Grizzly Bears; Walking Ballista

@@ -1,0 +1,70 @@
+# Desecrate Reality, adamant for colorless: Mana Vault's three and Sol Ring's two are five colorless mana. Bot2's Ornithopter (mana value 0,
+# and zero is even) is exiled; its Elvish Mystic (1) and Bot1's own Mox Jet are not legal targets. Then Bot1 returns a permanent card with
+# an odd mana value: Savannah Lions (1), not Entomb (1, an instant) nor Walking Ballista (0 in a graveyard, CR 202.3e).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sol Ring
+Mana Vault
+Entomb
+Walking Ballista
+Desecrate Reality
+Savannah Lions
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Elvish Mystic
+Forest x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Desecrate Reality.Cast
+! Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Entomb)
+! Bot1.Choose(Walking Ballista)
+! Bot1.Choose()
+Bot1.Choose(Savannah Lions)
+
+[Expect]
+Stack.Count = 0
+Exile = Ornithopter
+Bot2.Battlefield = Forest; Elvish Mystic
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Graveyard = Desecrate Reality; Entomb; Walking Ballista

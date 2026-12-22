@@ -1,0 +1,55 @@
+# Desecrate Reality with three colorless mana spent and Bot2's Lotus Petal as its one target: Bot2 sacrifices it for mana in response, so
+# every target is illegal and the spell does not resolve (CR 608.2b): the Savannah Lions stay in Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sol Ring
+Mana Vault
+Entomb
+Walking Ballista
+Desecrate Reality
+Savannah Lions
+Swamp x10
+
+[Bot2 Deck]
+Lotus Petal
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Savannah Lions)
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Desecrate Reality.Cast
+Bot1.Target(Bot2.Battlefield.Lotus Petal)
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Graveyard = Lotus Petal
+Bot1.Graveyard = Desecrate Reality; Entomb; Savannah Lions; Walking Ballista
