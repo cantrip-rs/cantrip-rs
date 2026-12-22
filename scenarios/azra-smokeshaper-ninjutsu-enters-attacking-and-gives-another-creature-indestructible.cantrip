@@ -1,0 +1,53 @@
+# Azra Smokeshaper's ninjutsu {1}{B} (CR 702.49a): on turn 3 Bot1's first Memnite attacks and is unblocked; ninjutsu is paid exactly
+# with two Swamps (the pool ends empty), returning that Memnite to hand. Azra enters tapped and attacking, and its enters trigger
+# gives indestructible until end of turn to the other creature Bot1 controls (Bot2's Memnite is refused). Azra's 3 combat damage
+# to Bot2 takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Azra Smokeshaper
+Swamp x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Azra Smokeshaper.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Memnite; Swamp; Swamp; Swamp
+Bot1.Battlefield = Azra Smokeshaper; Memnite; Swamp; Swamp
