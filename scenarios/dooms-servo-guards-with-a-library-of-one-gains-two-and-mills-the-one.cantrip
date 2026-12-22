@@ -1,0 +1,32 @@
+# Doom's Servo-Guards: "you gain 2 life and mill two cards" with one card in the library (CR 701.17a). The gain still happens; the mill
+# takes the one card that is there. Bot1 goes 20 -> 22, library 1 -> 0, graveyard 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Doom's Servo-Guards
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doom's Servo-Guards.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 0
