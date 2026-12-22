@@ -1,0 +1,53 @@
+# Thieves' Fortune's prowl {U} asks only that a Rogue dealt combat damage to a player this turn: Bot1 Shocks its own
+# Mountain Bandit after combat and prowl is still open. Refused with one black mana, it leaves {B} once the blue is there.
+# Bot1 takes one of the top four cards, not none or two and with nothing revealed, and puts the rest on the bottom in its
+# order.
+
+[Bot1 Deck]
+Mountain Bandit
+Thieves' Fortune
+Shock
+Gleemox x4
+Memnite
+Time Walk
+Hill Giant
+Craw Wurm
+Serra Angel
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Thieves' Fortune.Cast(Ability: Prowl)
+Bot1.Attack(Mountain Bandit > Bot2)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Mountain Bandit)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain Bandit = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Thieves' Fortune.Cast(Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Thieves' Fortune.Cast(Ability: Prowl)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange( | Craw Wurm; Memnite; Hill Giant; Time Walk)
+! Bot1.Arrange(Time Walk; Memnite | Craw Wurm; Hill Giant)
+Bot1.Arrange(Time Walk | Craw Wurm; Memnite; Hill Giant)
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Hand = Time Walk
+Bot1.Library = Serra Angel; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Craw Wurm; Memnite; Hill Giant

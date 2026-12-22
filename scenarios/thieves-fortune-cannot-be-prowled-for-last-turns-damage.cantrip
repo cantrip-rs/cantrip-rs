@@ -1,0 +1,45 @@
+# On Bot2's turn the Rogue's combat damage of the turn before no longer opens prowl (CR 702.76a). Thieves' Fortune is an
+# instant and is cast for {2}{U}.
+
+[Bot1 Deck]
+Mountain Bandit
+Thieves' Fortune
+Gleemox x4
+Island
+Memnite
+Time Walk
+Hill Giant
+Craw Wurm
+Serra Angel
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mountain Bandit > Bot2)
+[T2 Bot2.Upkeep]
+? Bot2.Life = 19
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Thieves' Fortune.Cast(Ability: Prowl)
+Bot1.Hand.Thieves' Fortune.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Craw Wurm | Memnite; Time Walk; Hill Giant)
+
+[Expect]
+Bot1.Hand = Craw Wurm; Island
+Bot1.Library = Serra Angel; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Memnite; Time Walk; Hill Giant
