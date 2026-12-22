@@ -1,0 +1,11 @@
+{
+  "name": "Bloodhunter Bat",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Bat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, target player loses 2 life and you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
