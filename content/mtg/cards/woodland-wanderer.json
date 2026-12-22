@@ -1,0 +1,12 @@
+{
+  "name": "Woodland Wanderer",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance, trample\nConverge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.",
+  "keywords": [
+    "Vigilance",
+    "Trample"
+  ]
+}
