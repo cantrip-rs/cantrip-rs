@@ -1,0 +1,39 @@
+# Deeproot Elite: "put a +1/+1 counter on target Merfolk you control." When a Merfolk enters under Bot1's control on turn 3,
+# Bot2's Merfolk is refused as the target; the Elite itself is a legal one and becomes 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Deeproot Elite
+Merfolk of the Pearl Trident
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deeproot Elite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Target(Bot1.Battlefield.Deeproot Elite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Deeproot Elite.Power = 2
+Bot1.Battlefield.Deeproot Elite.Toughness = 2
+Bot2.Battlefield.Merfolk of the Pearl Trident.Power = 1
