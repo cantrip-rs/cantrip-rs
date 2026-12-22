@@ -41,6 +41,7 @@ pub mod cast_from_your_graveyard;
 pub mod cipher;
 pub mod chosen_type;
 pub mod hand;
+pub mod party;
 pub mod players;
 pub mod poison;
 pub mod history;
