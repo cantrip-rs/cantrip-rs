@@ -1,0 +1,52 @@
+# Nighthowler bestowed on Llanowar Elves (CR 702.103): Bot2 answers with Lightning Bolt on the Elves, so the bestow spell's target
+# is illegal as it resolves. It is not countered: it resolves as a creature (CR 702.103e), 0/0 with +X/+X for X = creature cards
+# in all graveyards. Two Elves are there (the first Bolted on turn 2 and this one), so X = 2 and the creature is 2/2.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Black Lotus
+Nighthowler
+Swamp
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nighthowler.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Nighthowler.Types = Enchantment; Creature
+Bot1.Battlefield.Nighthowler.Power = 2
+Bot1.Battlefield.Nighthowler.Toughness = 2

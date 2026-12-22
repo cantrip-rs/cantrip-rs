@@ -1,0 +1,56 @@
+# Nighthowler cast for {1}{B}{B}, printed 0/0, gets +X/+X for the creature cards in all graveyards (CR 613.4c). Bot2's Memnite
+# is in Bot2's graveyard and Bot1's Memnite in Bot1's; the Lightning Bolts and the Black Lotus there are no creature cards: X =
+# 2.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Nighthowler
+Black Lotus
+Swamp x18
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nighthowler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nighthowler.Types = Enchantment; Creature
+Bot1.Battlefield.Nighthowler.Power = 2
+Bot1.Battlefield.Nighthowler.Toughness = 2
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 2

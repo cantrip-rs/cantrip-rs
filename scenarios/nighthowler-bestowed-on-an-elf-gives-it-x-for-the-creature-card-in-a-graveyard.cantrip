@@ -1,0 +1,51 @@
+# Nighthowler bestowed for {2}{B}{B} on Llanowar Elves (CR 702.103): the Aura is an enchantment attached to the Elves and is not a
+# creature. "Enchanted creature gets +X/+X" reads X = creature cards in all graveyards, and Bot2's Bolt has put one Elves there:
+# X = 1, so the Elves are 2/2 (1/1 plus 1/1) while the Aura keeps no power or toughness of its own.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Llanowar Elves
+Black Lotus
+Nighthowler
+Swamp
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nighthowler.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Nighthowler.Types = Enchantment
+Bot1.Battlefield.Nighthowler.AttachedTo = Llanowar Elves
