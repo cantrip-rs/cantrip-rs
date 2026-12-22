@@ -1,0 +1,33 @@
+# Partner with Gorm the Great (CR 702.124j): Bot1 targets Bot2, who says yes, cannot take the Memnite there, finds no Gorm
+# the Great there and shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Virtus the Veiled
+Island x18
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Virtus the Veiled.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Memnite)
+Bot2.Search()
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 13
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Battlefield.Virtus the Veiled.Keywords = Deathtouch

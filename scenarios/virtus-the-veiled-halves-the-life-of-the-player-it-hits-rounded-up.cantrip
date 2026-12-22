@@ -1,0 +1,33 @@
+# "Whenever Virtus deals combat damage to a player, that player loses half their life, rounded up." Bot2 is at 10: 1 combat
+# damage makes it 9, then it loses 5 (CR 107.1a): 4. Bot1's life is untouched.
+
+[Life]
+Bot2: 10
+
+[Bot1 Deck]
+Black Lotus
+Virtus the Veiled
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Virtus the Veiled.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Virtus the Veiled > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 9
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 4
+Bot1.Life = 20
