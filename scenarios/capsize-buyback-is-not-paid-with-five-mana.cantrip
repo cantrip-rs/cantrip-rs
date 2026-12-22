@@ -1,0 +1,45 @@
+# Capsize with buyback needs six mana. Five mana (two Islands, Mox Pearl, Mox Jet, Mox Sapphire) cannot pay {1}{U}{U} plus {3},
+# so the kicked cast is taken back (Bot1.Cancel, CR 734.1) and the plain cast goes to the graveyard. No Mox Emerald is in the
+# deck, and the Ornithopters in hand make no mana, so nothing else could pay the buyback.
+
+[Bot1 Deck]
+Capsize
+Island
+Island
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Capsize.Cast(Bot2.Battlefield.Island; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Capsize.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter
+Bot1.Graveyard = Capsize
+Bot2.Battlefield.Island = (absent)
+Bot1.Battlefield = Island; Island; Mox Pearl; Mox Jet; Mox Sapphire
