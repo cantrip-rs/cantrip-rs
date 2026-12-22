@@ -1,0 +1,8 @@
+{
+  "name": "Obsessive Astronomer",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "If it's neither day nor night, it becomes day as this creature enters.\nWhenever day becomes night or night becomes day, discard up to two cards, then draw that many cards."
+}
