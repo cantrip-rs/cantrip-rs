@@ -1,0 +1,41 @@
+# Bot2's only tapped creature is Ornithopter, which attacked on turn 4 and has a power of -2 under Weakness. X is 0, not
+# -2 (CR 107.1b): Impetuous Protege attacks with power 0.
+
+[Bot1 Deck]
+Black Lotus
+Impetuous Protege
+Mox Jet
+Weakness
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Impetuous Protege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = -2
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Attack(Impetuous Protege > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Impetuous Protege.Power = 0
+Bot2.Life = 20
