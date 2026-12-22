@@ -1,0 +1,51 @@
+# Flanking (CR 702.25a) granted by Bot2's Sidewinder Sliver to every Sliver creature under either controller: Bot1's
+# Virulent Sliver (1/1, with no flanking of its own) attacks on turn 5 and Bot2's Grizzly Bears (2/2, no flanking) blocks
+# it. The blocking Bears gets -1/-1 from the flanking trigger (CR 509.3d), a 1/1, so the Virulent's 1 damage kills it and
+# the Bears' 1 damage kills the Virulent. Only Slivers its controller controls would leave the Virulent without flanking,
+# so the Bears would stay 2/2, survive, and the flanking trigger would never go on the stack.
+
+[Bot1 Deck]
+Forest
+Virulent Sliver
+Forest x20
+[Bot2 Deck]
+Plains
+Sidewinder Sliver
+Grizzly Bears
+Forest
+Forest x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sidewinder Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Virulent Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Virulent Sliver > Bot2)
+Bot2.Block(Grizzly Bears > Virulent Sliver)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Virulent Sliver
+Bot2.Life = 20

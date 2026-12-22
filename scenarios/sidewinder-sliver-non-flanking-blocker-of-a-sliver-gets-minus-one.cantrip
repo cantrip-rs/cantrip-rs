@@ -1,0 +1,67 @@
+# Flanking (CR 702.25a) granted by Bot1's Sidewinder Sliver: Bot1's Horned Sliver (2/2, and trample from its own grant)
+# attacks on turn 3. Bot2's Grizzly Bears has no flanking, so blocking triggers flanking (CR 509.3d): the Bears gets -1/-1
+# until end of turn, a 1/1, and it dies to the Horned. The Horned's 2 power tramples 1 over the 1/1 onto Bot2 (life 20 to
+# 19), and the Horned takes 1 from the Bears.
+
+[Bot1 Deck]
+Sidewinder Sliver
+Horned Sliver
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mountain x20
+[Bot2 Deck]
+Grizzly Bears
+Mox Ruby
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sidewinder Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horned Sliver.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Horned Sliver > Bot2)
+Bot2.Block(Grizzly Bears > Horned Sliver)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 19
+Bot1.Battlefield.Horned Sliver.Damage = 1

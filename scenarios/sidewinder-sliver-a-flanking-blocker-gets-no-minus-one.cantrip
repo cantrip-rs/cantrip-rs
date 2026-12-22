@@ -1,0 +1,65 @@
+# Flanking (CR 702.25a): Bot2's Sidewinder Sliver blocks Bot1's Horned Sliver on turn 3. Its flanking comes from Bot1's
+# Sidewinder Sliver (all Sliver creatures, under either controller), so it has flanking as it blocks, and the blocker is
+# not a creature without flanking: no trigger (`? Stack.Count = 0`), and it stays a 1/1. Combat: the Horned's 2 kills the
+# 1/1 Sidewinder, 1 trample goes to Bot2 (life 19), and the Horned takes 1 from the Sidewinder. Had the -1/-1 applied the
+# Sidewinder would be 0/0 before damage and the Horned would take no damage.
+
+[Bot1 Deck]
+Sidewinder Sliver
+Horned Sliver
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mountain x20
+[Bot2 Deck]
+Sidewinder Sliver
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sidewinder Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horned Sliver.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sidewinder Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Horned Sliver > Bot2)
+Bot2.Block(Sidewinder Sliver > Horned Sliver)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Sidewinder Sliver
+Bot2.Life = 19
+Bot1.Battlefield.Horned Sliver.Damage = 1
