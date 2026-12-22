@@ -1,0 +1,29 @@
+# Thassa's Emissary cast for its mana cost {3}{U} (CR 702.103a), not bestowed: a 3/3 Enchantment Creature, not attached to anything.
+# Black Lotus (Blue) adds three mana and one Island the fourth, so the pool is empty after.
+
+[Bot1 Deck]
+Black Lotus
+Thassa's Emissary
+Island
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa's Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Thassa's Emissary.Types = Enchantment; Creature
+Bot1.Battlefield.Thassa's Emissary.Power = 3
+Bot1.Battlefield.Thassa's Emissary.Toughness = 3
+Bot1.Battlefield.Thassa's Emissary.AttachedTo = (absent)

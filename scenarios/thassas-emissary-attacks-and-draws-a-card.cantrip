@@ -1,0 +1,43 @@
+# Thassa's Emissary cast as a creature on turn 1 (CR 603.2): on turn 3 it attacks Bot2 unblocked, and its combat damage to a player
+# (CR 510.2) triggers a draw (CR 121.1). Bot2 goes from 20 to 17 (3 damage). Bot1's hand: 4 after casting, 5 after the turn-3 draw step,
+# 6 after the trigger draws one more.
+
+[Bot1 Deck]
+Black Lotus
+Thassa's Emissary
+Island
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thassa's Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Thassa's Emissary > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Thassa's Emissary.Tapped = true
