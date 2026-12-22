@@ -1,0 +1,50 @@
+# Molten Disaster: "If this spell was kicked, it has split second. Molten Disaster deals X damage to each creature without
+# flying and each player." Kicked with X 2, {2}{R}{R} and {R} is five mana, three of it red. While it is on the stack Bot2 may activate its Mox
+# (a mana ability) but not cast Lightning Bolt (CR 702.61a, 702.61b). Each player is dealt 2, and so is the Wall of Ice; the
+# Phyrexian Walker (0/3) is dealt 2 and lives; the Ornithopter flies and is dealt nothing.
+
+[Bot1 Deck]
+Molten Disaster
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ornithopter
+Phyrexian Walker
+Mountain x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Black Lotus
+Wall of Ice
+Forest x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Molten Disaster.Cast(Kicked: 1; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Battlefield.Mox Ruby.Activate
+? Bot2.Mana = {R}
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 18
+Bot2.Battlefield.Wall of Ice.Damage = 2
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Ornithopter.Damage = 0
