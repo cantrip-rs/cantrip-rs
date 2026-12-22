@@ -1,0 +1,28 @@
+# The Torment of Gollum: the chosen card is the caster's choice. Bot1 takes Lightning Bolt; the Memnite and the Mountains stay in Bot2's hand,
+# and the Orc Army token still gets its two counters.
+
+[Bot1 Deck]
+Black Lotus
+The Torment of Gollum
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Torment of Gollum.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot2.Hand = Memnite; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
