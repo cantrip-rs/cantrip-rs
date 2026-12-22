@@ -1,0 +1,49 @@
+# Tundra Fumarole ({1}{R}{R}, CR 106.3, 601.2h, 107.4h): the same pool as its companion scenario, two Snow-Covered Mountains'
+# {R}, a basic Mountain's {R} and a Snow-Covered Island's {U}. This time the payer names both Snow-Covered Mountains' {R} for the
+# two {R} pips and the Island's {U} for the {1}: three snow mana is spent and the basic Mountain's {R} is left in the pool, so
+# {C}{C}{C} is added (CR 106.3). Memnite (Bot2's, 1/1) dies to the 4 damage.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Mountain
+Mountain
+Snow-Covered Island
+Tundra Fumarole
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Battlefield.Snow-Covered Mountain#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Tundra Fumarole.Cast(Target: Memnite; Spend: R Snow, R Snow, U Snow)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+? Bot1.Mana = {R}{C}{C}{C} lasting {C}{C}{C}
+
+[Expect]
+Bot2.Battlefield.Count = 0

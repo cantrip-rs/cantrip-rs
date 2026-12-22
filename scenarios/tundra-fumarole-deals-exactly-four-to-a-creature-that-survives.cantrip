@@ -1,0 +1,55 @@
+# Tundra Fumarole ({1}{R}{R}, "deals 4 damage to target creature", CR 120.3): it deals 4 damage to Argothian Treefolk, a 3/5
+# that Bot1 controls. The Treefolk survives, so its Damage is exactly 4: a 3 or a 5 would show as a different number, or the Treefolk
+# would be gone. Argothian Treefolk prevents damage from artifact sources only, and Tundra Fumarole is not an artifact. Bot1 pays for
+# the Treefolk on turn 1 with Black Lotus, Mox Emerald and Mox Ruby, and for Tundra Fumarole on turn 7 with two Snow-Covered Mountains
+# and a Mountain drawn on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Argothian Treefolk
+Snow-Covered Mountain
+Snow-Covered Mountain
+Tundra Fumarole
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Argothian Treefolk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Battlefield.Snow-Covered Mountain#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tundra Fumarole.Cast(Target: Argothian Treefolk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Argothian Treefolk.Damage = 4

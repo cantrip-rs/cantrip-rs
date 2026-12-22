@@ -1,0 +1,44 @@
+# Tundra Fumarole ({1}{R}{R}, CR 107.4h, 106.3): paid by a Snow-Covered Mountain's {R}, a basic Mountain's {R} and a Snow-Covered
+# Island's {1}, so exactly two snow mana were spent (the snow Mountain and the snow Island) and {C}{C} is added. The basic Mountain's
+# {R} is the same colour as the snow Mountain's but is not snow, and it must not count (CR 106.3, 107.4h).
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Mountain
+Snow-Covered Island
+Tundra Fumarole
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Tundra Fumarole.Cast(Target: Memnite; Spend: R Snow, R NonSnow, U Snow)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+? Bot1.Mana = {C}{C} lasting {C}{C}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20
