@@ -1,0 +1,59 @@
+# Deathreap Ritual: "Morbid — At the beginning of each end step, if a creature died this turn, you may draw a card." Deathreap is cast on turn 3, when
+# nothing has died, so its turn-3 end step never asks. On turn 4, Bot2's turn, Bot1 Lightning Bolts Bot2's Memnite in Bot2's main phase; Bot2's end
+# step then starts the trigger and Bot1 accepts, so the draw comes from an opponent's end step (CR 603.4, 700.4).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Deathreap Ritual
+Swamp
+Forest
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deathreap Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.End]
+? Bot2.Graveyard = Memnite
+? Bot1.Library.Count = 11
+Bot1.Accept
+? Bot1.Library.Count = 10
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Library.Count = 10
