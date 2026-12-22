@@ -1,0 +1,12 @@
+{
+  "name": "Horn of Valhalla",
+  "manaCost": "{1}{W}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1 for each creature you control.\nEquip {3}",
+  "adventure": {
+    "name": "Ysgard's Call",
+    "manaCost": "{X}{W}{W}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Create X 1/1 white Soldier creature tokens. (Then exile this card. You may cast the artifact later from exile.)"
+  }
+}
