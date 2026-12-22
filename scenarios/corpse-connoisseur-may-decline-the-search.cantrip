@@ -1,0 +1,42 @@
+# Corpse Connoisseur: "you may search your library" (CR 603.2, 701.23): the same cast as the accepting scenario, but Bot1 declines
+# the search. Nothing is put into the graveyard, the library keeps all sixteen cards, and the graveyard holds only the Black Lotus
+# that paid for the cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Corpse Connoisseur
+Island
+Island
+Island
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Corpse Connoisseur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 16

@@ -1,0 +1,46 @@
+# Corpse Connoisseur: "When this creature enters, you may search your library for a creature card, put that card into your
+# graveyard, then shuffle" (CR 603.2, 701.23). Bot1 casts it for {4}{B} with Black Lotus (three black) and Mox Jet and Mox Pearl;
+# its enters trigger asks, and Bot1 accepts. An Island may not be found, being no creature card; Memnite is, and goes into the
+# graveyard. Bot1's graveyard holds the Lotus and Memnite; the library goes from 16 to 15 cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Corpse Connoisseur
+Island
+Island
+Island
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Corpse Connoisseur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Memnite)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Library.Count = 15
+Bot1.Battlefield.Corpse Connoisseur.Power = 3

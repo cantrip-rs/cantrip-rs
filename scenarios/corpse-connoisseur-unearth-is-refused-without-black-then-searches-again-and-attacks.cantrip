@@ -1,0 +1,56 @@
+# Corpse Connoisseur's unearth {3}{B} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. The other four Moxen make
+# four mana, none of it black, so the unearth is refused; with a Swamp for the {B} it is paid with exactly four mana and Mox Sapphire
+# stays untapped. It enters, so Bot1 may search again: Memnite goes into the graveyard. It has haste and attacks for 3, and it is
+# exiled at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Swamp
+Corpse Connoisseur
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Corpse Connoisseur)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Corpse Connoisseur.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Corpse Connoisseur.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Memnite)
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Attack(Corpse Connoisseur > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Exile = Corpse Connoisseur
+Bot1.Graveyard = Memnite; Entomb
