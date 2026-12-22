@@ -1,0 +1,62 @@
+# Tempt with Immortality: Bot1's two Memnites die to two Bolts on turn 1; Bot2's Memnite dies to its own Bolt on turn 2. On turn 3
+# Bot1 returns one Memnite; Bot2 accepts and returns its Memnite; Bot1 returns a second Memnite for the one accepting opponent.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mox Ruby
+Black Lotus
+Tempt with Immortality
+Island x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tempt with Immortality.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite; Mox Ruby; Mountain
+Bot1.Graveyard.Count = 4
+Bot2.Battlefield = Memnite; Mountain
+Bot2.Graveyard = Lightning Bolt
