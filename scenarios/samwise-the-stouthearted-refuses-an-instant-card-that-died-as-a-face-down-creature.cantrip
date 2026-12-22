@@ -1,0 +1,53 @@
+# Samwise the Stouthearted returns a "permanent card". Reality Shift exiles Bot1's own Memnite, so Bot1 manifests Counterspell, the top card
+# of its library (CR 701.40a), and Lightning Bolt kills that face-down 2/2. Counterspell was put into the graveyard from the battlefield this
+# turn, but an instant card is no permanent card (CR 110.4a) and is refused. Black Lotus, sacrificed this turn, is a target and returns.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Black Lotus
+Memnite
+Reality Shift
+Lightning Bolt
+Samwise the Stouthearted
+Counterspell
+Plains x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reality Shift.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Counterspell
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Counterspell; Lightning Bolt; Reality Shift; Black Lotus
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Samwise the Stouthearted.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Counterspell)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Samwise the Stouthearted)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Black Lotus
+Bot1.Graveyard = Counterspell; Lightning Bolt; Reality Shift
+Bot1.Battlefield.Samwise the Stouthearted.RingBearer = true
