@@ -1,0 +1,49 @@
+# Aid from the Cowl: "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, reveal the top
+# card of your library. If it's a permanent card, you may put it onto the battlefield. Otherwise, you may put it on the bottom of your library."
+# Bot1 sacrifices Black Lotus for GGG and casts Aid from the Cowl. At the end step the top card, Lightning Bolt (not a permanent card), is
+# put on the bottom; Memnite is then the top card and is drawn on turn 5, so it can be cast (CR 207.2c, 603.4, 701.20a, 401.4).
+
+[Bot1 Deck]
+Black Lotus
+Aid from the Cowl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Lightning Bolt
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aid from the Cowl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Accept
+? Bot1.Revealed = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Black Lotus
