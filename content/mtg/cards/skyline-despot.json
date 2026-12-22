@@ -1,0 +1,11 @@
+{
+  "name": "Skyline Despot",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, you become the monarch.\nAt the beginning of your upkeep, if you're the monarch, create a 5/5 red Dragon creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
