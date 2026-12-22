@@ -1,0 +1,55 @@
+# {U/R}{U/R}, {Q}, Untap two tapped blue creatures you control: return target creature to its owner's hand. Turn 3: Crackleburr and
+# one Merfolk of the Pearl Trident attacked, the other Merfolk is untapped, and Crackleburr's own untapping is the {Q}, so the cost can't be paid
+# (CR 118.3). Turn 5: both Merfolk and Memnite attacked too; the two blue Merfolk untap, Memnite stays tapped, and Bot2's Ornithopter
+# goes to its owner's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Crackleburr
+Merfolk of the Pearl Trident
+Merfolk of the Pearl Trident
+Memnite
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crackleburr.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Crackleburr; Merfolk of the Pearl Trident#1; Memnite)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Crackleburr.Activate(Ornithopter; Ability: {Q}; Cost: short)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Crackleburr.Activate(Ornithopter; Ability: {Q}; Cost: short)
+Bot1.Attack(Crackleburr; Merfolk of the Pearl Trident#1; Merfolk of the Pearl Trident#2; Memnite)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Crackleburr.Activate(Ornithopter; Ability: {Q})
+Bot1.Choose(Merfolk of the Pearl Trident#1; Merfolk of the Pearl Trident#2)
+? Bot1.Mana =
+? Bot1.Battlefield.Crackleburr.Tapped = false
+? Bot1.Battlefield.Merfolk of the Pearl Trident#1.Tapped = false
+? Bot1.Battlefield.Merfolk of the Pearl Trident#2.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Hand.Ornithopter.Power = 0
