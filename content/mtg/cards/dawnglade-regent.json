@@ -1,0 +1,8 @@
+{
+  "name": "Dawnglade Regent",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Elk",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "When this creature enters, you become the monarch.\nAs long as you're the monarch, permanents you control have hexproof."
+}
