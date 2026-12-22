@@ -1,0 +1,36 @@
+# Selvala's Charge: each player reveals Savannah Lions, so Bot1 creates two 3/3 Elephants and Bot2 none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Forest
+Selvala's Charge
+Savannah Lions x20
+
+[Bot2 Deck]
+Savannah Lions x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Selvala's Charge.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Mox Jet; Forest; Elephant Token; Elephant Token
+Bot1.Battlefield.Elephant Token#1.Power = 3
+Bot1.Battlefield.Elephant Token#2.Power = 3
+Bot1.Graveyard.Count = 1
+Bot2.Battlefield =

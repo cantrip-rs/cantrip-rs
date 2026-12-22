@@ -1,0 +1,40 @@
+# Selvala's Charge ({4}{G}): "Each player reveals the top card of their library. For each nonland card revealed this way, you create a 3/3 green
+# Elephant creature token. Then each player draws a card." Bot1 reveals Savannah Lions and Bot2 an Island: Bot1 creates one Elephant, and
+# each player draws the card they revealed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Forest
+Selvala's Charge
+Savannah Lions x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Selvala's Charge.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Mox Jet; Forest; Elephant Token
+Bot1.Battlefield.Elephant Token.Power = 3
+Bot1.Battlefield.Elephant Token.Toughness = 3
+Bot1.Battlefield.Elephant Token.Colors = Green
+Bot1.Graveyard.Count = 1
+Bot1.Hand = Savannah Lions; Savannah Lions
+Bot2.Library.Count = 12
