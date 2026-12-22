@@ -1,0 +1,51 @@
+# "Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life" (CR 508.1m): Bot2's Ornithopter
+# attacks Bot1, the Decree's controller, so Bot2 loses 1 (19). Bot1 is the monarch from the Decree's ETB, and the attack deals no damage.
+# The attack on Bot1 is the only trigger; Bot1's own Ornithopter in the next scenario shows the other side.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Marchesa's Decree
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Marchesa's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+[T4 Bot2.Main2]
+
+[Expect]
+Monarch = Bot1
+Bot2.Life = 19
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Power = 0

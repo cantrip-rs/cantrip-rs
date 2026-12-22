@@ -1,0 +1,41 @@
+# Bot2's Memnite attacks Bot1, who destroys it with Lightning Bolt while Marchesa's Decree's ability is on the stack.
+# Bot2, its last controller, loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Marchesa's Decree
+Mox Ruby
+Lightning Bolt
+Swamp x2
+Swamp x30
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Marchesa's Decree.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Bot2.Life = 20
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot1.Life = 20
+[T4 Bot2.Main2]
