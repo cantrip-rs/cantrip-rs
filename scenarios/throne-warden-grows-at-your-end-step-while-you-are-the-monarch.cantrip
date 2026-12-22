@@ -1,0 +1,52 @@
+# "At the beginning of your end step, if you're the monarch, put a +1/+1 counter on this creature" (CR 603.4, 726.1): Bot1
+# casts Throne Warden on turn 1 with no monarch, so its first end step does nothing. On turn 3 Bot1 casts Court of Grace
+# and becomes the monarch, so its end step puts the counter on the Warden: 1 counter, not 0 and not 2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Throne Warden
+Court of Grace
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Throne Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Throne Warden.Power = 2
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Pearl#5.Activate
+Bot1.Battlefield.Mox Pearl#6.Activate
+Bot1.Hand.Court of Grace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+Bot1.Pass
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Throne Warden.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Throne Warden.Power = 3
+Bot1.Battlefield.Throne Warden.Toughness = 3

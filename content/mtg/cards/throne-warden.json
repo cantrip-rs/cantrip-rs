@@ -1,0 +1,8 @@
+{
+  "name": "Throne Warden",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your end step, if you're the monarch, put a +1/+1 counter on this creature."
+}
