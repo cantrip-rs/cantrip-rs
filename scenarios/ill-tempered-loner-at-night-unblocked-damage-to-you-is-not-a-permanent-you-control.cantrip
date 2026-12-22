@@ -1,0 +1,68 @@
+# Howlpack Avenger at night ignores damage to a player (CR 120.2, 603.2c): the trigger is "a permanent you control is dealt damage", so damage to
+# Bot1 itself is not a permanent and triggers nothing. Bot2's Grizzly Bears (2/2) attacks and Bot1 does not block: Bot1 takes 2 (20 to 18), and
+# Bot2 stays at 20 because no trigger fires. The Avenger stays at 4/4 and is not dealt damage. On turn 5 (still night: Bot2 cast nothing on
+# turn 4, and Bot1 casts one spell on turn 5) Bot1 pays the Avenger's {1}{R} from Black Lotus's three red: 6/4 until end of turn, one red left.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Ill-Tempered Loner
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ill-Tempered Loner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Howlpack Avenger.Keywords = Nightbound
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Howlpack Avenger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Howlpack Avenger.Power = 6
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 5
+DayNight = Night
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Howlpack Avenger.Power = 6
+Bot1.Battlefield.Howlpack Avenger.Toughness = 4

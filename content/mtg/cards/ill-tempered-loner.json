@@ -1,0 +1,24 @@
+{
+  "name": "Ill-Tempered Loner",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Werewolf",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature is dealt damage, it deals that much damage to any target.\n{1}{R}: This creature gets +2/+0 until end of turn.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Howlpack Avenger",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "Whenever a permanent you control is dealt damage, this creature deals that much damage to any target.\n{1}{R}: This creature gets +2/+0 until end of turn.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Nightbound"
+    ]
+  }
+}

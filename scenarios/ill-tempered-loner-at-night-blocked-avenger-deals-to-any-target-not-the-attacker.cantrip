@@ -1,0 +1,64 @@
+# Ill-Tempered Loner at night is Howlpack Avenger (CR 702.145c, 603.2c, 120.2): Bot1 casts nothing on turn 3, so turn 4 is night and the Loner
+# transforms into Howlpack Avenger (4/4, Nightbound). Bot2's Grizzly Bears (2/2) attacks; Bot1 blocks with the Avenger. The Bears deal 2 to the
+# Avenger, a permanent Bot1 controls, so its trigger deals 2 to Bot2 (20 to 18). The Avenger's 4 damage to the Bears is dealt to Bot2's creature,
+# which is not a permanent Bot1 controls, so it triggers nothing: Bot2 loses 2, not 6, and the Bears die.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Ill-Tempered Loner
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ill-Tempered Loner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Howlpack Avenger.Keywords = Nightbound
+? Bot1.Battlefield.Ill-Tempered Loner = (absent)
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Howlpack Avenger > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Turn = 4
+DayNight = Night
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Howlpack Avenger.Power = 4
+Bot1.Battlefield.Howlpack Avenger.Toughness = 4
+Bot1.Battlefield.Howlpack Avenger.Transformed = true

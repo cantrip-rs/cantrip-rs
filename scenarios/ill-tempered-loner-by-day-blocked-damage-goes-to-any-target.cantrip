@@ -1,0 +1,63 @@
+# Ill-Tempered Loner by day (CR 120.2, 603.2c): "Whenever this creature is dealt damage, it deals that much damage to any target." Bot2 attacks on turn 4 with
+# Grizzly Bears (2/2). Bot1 blocks with the unpumped Loner (3/3). Combat damage: the Loner takes 2 and survives, the Bears take 3 and die. The trigger
+# deals 2 (the amount dealt) to Bot2 (20 to 18); its only target is Bot2.
+# Day holds on turn 4: Bot1 cast a spell on turn 3 (Black Lotus), and Bot2 cast two on turn 2.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Ill-Tempered Loner
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ill-Tempered Loner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Ill-Tempered Loner.Keywords = Daybound
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Ill-Tempered Loner > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Turn = 4
+DayNight = Day
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Ill-Tempered Loner.Power = 3
+Bot1.Battlefield.Ill-Tempered Loner.Toughness = 3

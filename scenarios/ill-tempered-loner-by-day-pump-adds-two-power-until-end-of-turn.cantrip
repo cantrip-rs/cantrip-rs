@@ -1,0 +1,58 @@
+# Ill-Tempered Loner by day: "{1}{R}: This creature gets +2/+0 until end of turn." (CR 602.2, 611.2a). On turn 3, Bot1 pays {1}{R} from
+# Black Lotus's three red mana (the pump spends two; the third stays in the pool and empties at the end of the step); the Loner goes from 3/3 to 5/3, keeps 3 toughness,
+# and is 3/3 again on turn 4.
+# The pump is an activated ability on the stack until both players pass, so the check comes after those passes.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Ill-Tempered Loner
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ill-Tempered Loner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Ill-Tempered Loner.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ill-Tempered Loner.Power = 5
+? Bot1.Battlefield.Ill-Tempered Loner.Toughness = 3
+? Bot1.Mana = {R}
+
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+DayNight = Day
+Bot1.Battlefield.Ill-Tempered Loner.Power = 3
+Bot1.Battlefield.Ill-Tempered Loner.Toughness = 3
+Bot1.Battlefield.Ill-Tempered Loner.Keywords = Daybound
