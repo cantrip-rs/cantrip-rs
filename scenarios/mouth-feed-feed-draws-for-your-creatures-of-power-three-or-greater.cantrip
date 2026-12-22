@@ -1,0 +1,60 @@
+# Feed, {3}{G}, from the graveyard: "Draw a card for each creature you control with power 3 or greater." Bot1's Hippo (power 3) and
+# Leatherback Baloth (4) count, its Savannah Lions (2) and Bot2's Leatherback Baloth don't: the one card in hand becomes three. Feed is
+# exiled (CR 702.127a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mouth // Feed
+Leatherback Baloth
+Savannah Lions
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mouth // Feed.Cast(Ability: Mouth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Leatherback Baloth.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Mouth // Feed.Cast(Ability: Feed)
+? Stack.Feed.ManaValue = 4
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Black Lotus
+Exile = Mouth // Feed
