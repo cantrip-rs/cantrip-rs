@@ -1,0 +1,29 @@
+# Splice onto Arcane (CR 702.47a): Shock is an Instant, not an Arcane spell, so no splice is offered: Bot1 casts Shock at
+# Bot2 and passes straight through, with no splice choice waiting. Shock deals 2 to Bot2 (20 -> 18), and Bot1 is
+# untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Shock
