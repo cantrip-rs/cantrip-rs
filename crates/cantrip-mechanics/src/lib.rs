@@ -164,6 +164,7 @@ pub mod select;
 pub mod soulbond;
 pub mod replicate;
 pub mod retrace;
+pub mod reveal_cost;
 pub mod ripple;
 pub mod replacements;
 pub mod statics;
