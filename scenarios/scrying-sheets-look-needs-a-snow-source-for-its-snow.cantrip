@@ -1,0 +1,33 @@
+# Scrying Sheets' {1}{S} is paid only with mana from a snow source (CR 107.4h): on turn 5 Bot1 has only Islands and the Sheets, so the
+# look is refused with Cost: short (the Islands can pay the {1}, but not the {S}). The Sheets' own {T} is not enough.
+
+[Bot1 Deck]
+Scrying Sheets
+Island
+Island
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Scrying Sheets.Play
+! Bot1.Battlefield.Scrying Sheets.Activate(Ability: {1}{S}, {T}; Cost: short)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Scrying Sheets.Tapped = false
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Hand.Count = 6

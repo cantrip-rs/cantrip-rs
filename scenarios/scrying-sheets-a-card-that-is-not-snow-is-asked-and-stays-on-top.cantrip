@@ -1,0 +1,38 @@
+# Scrying Sheets' look (CR 701.20a): the top card on turn 5 is a Mountain, which is not a snow card. It is still asked (Bot1's yes
+# reveals nothing); the Mountain stays on top, so the hand stays at 6 cards with no snow card added.
+
+[Bot1 Deck]
+Scrying Sheets
+Snow-Covered Island
+Island
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Scrying Sheets.Play
+Bot1.Battlefield.Scrying Sheets.Activate(Ability: {1}{S}, {T})
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Mountain
+Bot1.Accept
+? Bot1.Revealed = (absent)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Scrying Sheets.Tapped = true
