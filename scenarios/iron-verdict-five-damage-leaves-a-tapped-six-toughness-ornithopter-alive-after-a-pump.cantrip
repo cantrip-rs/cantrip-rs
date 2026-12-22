@@ -1,0 +1,70 @@
+# Iron Verdict deals 5 damage to target tapped creature (CR 120.3). Bot2's Ornithopter (0/2) attacks on turn 4, so it is still tapped on
+# turn 5 (Bot2's untap step is turn 6). On turn 5 Bot1's Mammoth Growth (foretold on turn 1 for {2}, cast from exile for {G}) gives it +4/+4
+# until end of turn, making it a 4/6 (CR 611.2a). Iron Verdict's 5 damage marks 5 damage on a 6-toughness creature, so it survives (CR 704.5g).
+# A 6-damage Verdict would destroy it. Iron Verdict was foretold on turn 3 for {2}; it is cast from exile for {W} (Plains).
+
+[Bot1 Deck]
+Iron Verdict
+Mammoth Growth
+Mox Pearl
+Mox Jet
+Plains
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mammoth Growth.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron Verdict.Foretell
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Exile.Mammoth Growth.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Exile.Iron Verdict.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Toughness = 6
+Bot2.Battlefield.Ornithopter.Damage = 5
+Bot1.Graveyard.Count = 2
+Exile =

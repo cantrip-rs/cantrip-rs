@@ -1,0 +1,51 @@
+# Iron Verdict cast from hand for its printed cost {2}{W} (CR 601.2f) on turn 5, paid by Mox Pearl (W), Mox Emerald and a Forest. The
+# target is Bot2's Llanowar Elves, tapped for mana on turn 4, so it is a legal target for "target tapped creature" (CR 115.1). 5 damage
+# kills the Elves, which goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Iron Verdict
+Forest x4
+Plains x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Iron Verdict.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot2.Graveyard = Llanowar Elves
+Bot1.Graveyard = Iron Verdict
