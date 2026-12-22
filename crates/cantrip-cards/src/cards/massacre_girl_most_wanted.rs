@@ -12,13 +12,6 @@ fn damage_and_gain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Whenever an opponent is dealt noncombat damage" (CR 120.3, 603.2c): any source's, to any opponent of the ability's
-/// controller. The noncombat damage one opponent is dealt at once is one trigger, however many sources dealt it; two
-/// opponents dealt damage at once are two (`when_dealt_damage`).
-fn noncombat_damage_to_an_opponent(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
-    !dealt.combat && matches!(dealt.target, Target::Player(player) if q.state().opponents(me.controller).any(|o| o == player))
-}
-
 fn add_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.is_on_battlefield(item.object) {
         g.add_counters(item.object, CounterKind::PlusOne, 1);
@@ -37,7 +30,7 @@ pub static CARD: CardDef = CardDef {
         )
         .targets(&[targets::OPPONENT]),
         triggered(
-            when_dealt_damage(noncombat_damage_to_an_opponent),
+            triggers::AN_OPPONENT_IS_DEALT_NONCOMBAT_DAMAGE,
             add_counter,
             "Whenever an opponent is dealt noncombat damage, put a +1/+1 counter on Massacre Girl.",
         ),
