@@ -1,0 +1,65 @@
+# Grizzly Bears dies while Bot1 is the monarch, and Bot2 becomes the monarch in response to the trigger: being the
+# monarch was part of what triggered it, so Bot1 may still pay. On turn 5 the other Grizzly Bears dies while Bot2 is the
+# monarch, and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Padishah Emperor Shaddam IV
+Swamp x3
+Swamp x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Grizzly Bears
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Forest x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Padishah Emperor Shaddam IV.Cast
+[T3 Bot1.End]
+Bot1.Target(Bot2.Battlefield.Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 19
+? Bot1.Battlefield.Treasure Token.Tapped = false
+[T5 Bot1.End]
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Stack.Count = 0
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+[T6 Bot2.Main1]
