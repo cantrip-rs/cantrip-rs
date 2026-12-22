@@ -1,0 +1,44 @@
+# Mirror March: Bot2 destroys the Hill Giant with the trigger on the stack. The tokens still copy it as it last was on the battlefield (CR 608.2h; the 2019-01-25 ruling).
+
+[Bot1 Deck]
+Mirror March
+Black Lotus
+Black Lotus
+Raging Goblin
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mirror March.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mirror March; Mountain
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mirror March; Mountain; Raging Goblin
+Bot1.Battlefield.Raging Goblin.Token = true
