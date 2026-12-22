@@ -1,0 +1,8 @@
+{
+  "name": "Wild Cantor",
+  "manaCost": "{R/G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "({R/G} can be paid with either {R} or {G}.)\nSacrifice this creature: Add one mana of any color."
+}
