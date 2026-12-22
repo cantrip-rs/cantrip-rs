@@ -1905,7 +1905,8 @@ pub static FAERIE_ROGUE: CardDef = CardDef {
     ..token!(Faerie Rogue)
 };
 
-/// The 1/1 blue Merfolk creature token. Namora, the Sea Queen, Namor, the Sub-Mariner and A Killer Among Us make it.
+/// The 1/1 blue Merfolk creature token. Namora, the Sea Queen, Namor, the Sub-Mariner, A Killer Among Us, Daughter of the Deep,
+/// Emperor Mihail II, Grandmother Goby and Lullmage Mentor make it.
 pub static MERFOLK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -1913,6 +1914,40 @@ pub static MERFOLK: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Merfolk)
 };
+
+/// The 1/1 blue Merfolk creature token with hexproof (CR 702.11): it can't be the target of spells or abilities its
+/// controller's opponents control. Aquatic Incursion, Deeproot Pilgrimage and Deeproot Waters make it.
+pub static MERFOLK_HEXPROOF: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Hexproof]),
+    ..token!(Merfolk)
+};
+
+/// "Create `COUNT` 1/1 blue Merfolk creature tokens with hexproof" as an effect (CR 111.1): `MERFOLK_HEXPROOF`s under the controller
+/// of the resolving spell or ability. Deeproot Waters and Deeproot Pilgrimage (one) and Aquatic Incursion (two) print it.
+pub fn create_hexproof_merfolk<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &MERFOLK_HEXPROOF, COUNT)?;
+    Ok(())
+}
+
+/// The 1/1 blue Merfolk Wizard creature token. Benthicore and Summon the School make it.
+pub static MERFOLK_WIZARD: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Merfolk Wizard)
+};
+
+/// "Create two 1/1 blue Merfolk Wizard creature tokens" as an effect (CR 111.1): `MERFOLK_WIZARD`s under the controller of the
+/// resolving spell or ability. Benthicore and Summon the School print it.
+pub fn create_two_merfolk_wizards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &MERFOLK_WIZARD, 2)?;
+    Ok(())
+}
 
 /// The 1/1 white and blue Merfolk creature token. Silvergill Mentor and Wanderwine Farewell make it.
 pub static MERFOLK_WHITE_BLUE: CardDef = CardDef {

@@ -745,17 +745,32 @@ pub fn connive_n(g: &mut dyn Game, creature: ObjectId, source: ObjectId, count: 
 /// connive") print it.
 pub fn connive_each(g: &mut dyn Game, permanents: &[ObjectId], source: ObjectId) -> Result<(), Suspend> {
     const NEXT: select::Selection = select::Selection::new(select::Count::Exactly(1)).called("creature to connive next");
+    each_in_turn(g, permanents, source, NEXT, |g, next| connive(g, next, source))
+}
+
+/// Several permanents instructed to do the same thing at the same time, one after another in their controllers' order: explore
+/// (CR 701.44d) and connive (CR 701.50c). The first player in APNAP order who controls one or more of those left - or last
+/// controlled, for one no longer on the battlefield - chooses `next` among theirs and it does `act`, then again for the rest until
+/// every one has. A player who controls only one is not asked. `connive_each` and Hakbal of the Surging Soul ("each Merfolk
+/// creature you control explores") use it.
+pub fn each_in_turn(
+    g: &mut dyn Game,
+    permanents: &[ObjectId],
+    source: ObjectId,
+    next: select::Selection,
+    act: impl Fn(&mut dyn Game, ObjectId) -> Result<(), Suspend>,
+) -> Result<(), Suspend> {
     let mut left = permanents.to_vec();
     while let Some(player) = g.state().apnap().find(|&p| left.iter().any(|&c| g.obj(c).controller == p)) {
         let theirs: Vec<ObjectId> = left.iter().copied().filter(|&c| g.obj(c).controller == player).collect();
-        let next = if let [only] = theirs[..] {
+        let one = if let [only] = theirs[..] {
             only
         } else {
-            let Some(&chosen) = choose::select(g, player, source, Purpose::Choose, theirs, NEXT)?.first() else { return Ok(()) };
+            let Some(&chosen) = choose::select(g, player, source, Purpose::Choose, theirs, next.clone())?.first() else { return Ok(()) };
             chosen
         };
-        left.retain(|&c| c != next);
-        connive(g, next, source)?;
+        left.retain(|&c| c != one);
+        act(g, one)?;
     }
     Ok(())
 }
