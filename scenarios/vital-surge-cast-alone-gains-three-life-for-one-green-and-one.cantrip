@@ -1,0 +1,28 @@
+# Vital Surge cast alone (CR 119.3): it costs {1}{G}, paid exactly by a Forest and an Island, and its one sentence gains its controller
+# 3 life (20 -> 23). The pool is empty afterwards, so the cost was paid in full and no more.
+
+[Bot1 Deck]
+Forest
+Vital Surge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Vital Surge.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Graveyard = Vital Surge
