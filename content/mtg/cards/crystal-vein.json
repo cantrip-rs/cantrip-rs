@@ -1,0 +1,5 @@
+{
+  "name": "Crystal Vein",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}, Sacrifice this land: Add {C}{C}."
+}
