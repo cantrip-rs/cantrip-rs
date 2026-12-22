@@ -1,0 +1,62 @@
+# Court of Bounty: as the monarch at Bot1's T5 upkeep the "creature or land" choice still takes a land card: the Plains from hand enters
+# the battlefield untapped.
+[Bot1 Deck]
+Court of Bounty
+Forest
+Forest
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Plains
+Forest x13
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Court of Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Choose(Plains)
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Grizzly Bears = (absent)
