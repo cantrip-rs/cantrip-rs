@@ -1,0 +1,39 @@
+# Dihada's Ploy {1}{U}{B} can't be cast from hand with blue, red and white mana and no black. With black it can. From the
+# graveyard it can't be cast with black, white and green mana and no blue, an Island in hand to discard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Dihada's Ploy
+Mox Jet
+Mox Emerald
+Mox Jet
+Forest
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Dihada's Ploy.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dihada's Ploy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+? Bot1.Hand = Island
+! Bot1.Graveyard.Dihada's Ploy.Cast(Mana: short)
+
+[Expect]
+Bot1.Graveyard = Dihada's Ploy; Forest

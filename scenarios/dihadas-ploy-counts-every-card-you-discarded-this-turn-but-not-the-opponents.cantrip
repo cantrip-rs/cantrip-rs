@@ -1,0 +1,47 @@
+# "You gain life equal to the number of cards you've discarded this turn": Faithless Looting's two discards earlier in the
+# turn and Dihada's Ploy's own make 3 (23). The two cards Hymn to Tourach made the opponent discard are not Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Hymn to Tourach
+Mox Ruby
+Faithless Looting
+Mox Sapphire
+Mox Pearl
+Dihada's Ploy
+Forest
+Plains
+Swamp
+Island
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hymn to Tourach.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 5
+? Bot1.Mana = {B}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Plains)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dihada's Ploy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Hand = Island
