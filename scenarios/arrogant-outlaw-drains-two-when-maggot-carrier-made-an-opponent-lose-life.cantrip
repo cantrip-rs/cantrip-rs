@@ -1,0 +1,49 @@
+# Arrogant Outlaw {2}{B} 3/2: "When this creature enters, if an opponent lost life this turn, each opponent loses 2 life and
+# you gain 2 life" (CR 603.4, 119.3). In a game of three, Maggot Carrier makes each player lose 1 earlier in the turn. Both
+# opponents then go from 19 to 17, and Bot1 gains 2 once, not once for each opponent: 19 to 21.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Maggot Carrier
+Arrogant Outlaw
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maggot Carrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+Bot1.Hand.Arrogant Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 17
+Bot3.Life = 17
