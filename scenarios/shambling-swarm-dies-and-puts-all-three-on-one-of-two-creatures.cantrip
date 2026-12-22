@@ -1,0 +1,70 @@
+# Shambling Swarm dies to Flame Slash on turn 4 with two creatures in play: Bot1's Angelic Wall (0/4) and Bot2's Ornithopter (0/2). Bot1
+# puts all three counters on the wall, choosing that one target alone. Trigger allows one to three targets, so one is legal; the wall
+# carries three -1/-1 counters until the next end step, then they come off.
+
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Black Lotus
+Shambling Swarm
+Plains
+Angelic Wall
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Flame Slash
+Mountain
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shambling Swarm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Angelic Wall.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Shambling Swarm)
+Bot2.Pass
+Bot1.Pass
+Bot1.Divide(Bot1.Battlefield.Angelic Wall: 3)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Angelic Wall.Counters.MinusOneMinusOne = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Angelic Wall.Toughness = 4
+Bot2.Battlefield.Ornithopter.Toughness = 2

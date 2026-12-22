@@ -1,0 +1,59 @@
+# Bot1's Doubling Season doubles the counters put on its own creature: of the three counters one goes to its Phyrexian
+# Walker, which gets two, and two to Bot2's Walker. "For each -1/-1 counter you put on a creature this way" counts those
+# really put (CR 614.1a), so at the next end step two come off each.
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Mox Jet
+Black Lotus
+Mox Pearl
+Shambling Swarm
+Ashnod's Altar
+Doubling Season
+Phyrexian Walker
+Plains x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Shambling Swarm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Doubling Season.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Shambling Swarm)
+Bot1.Divide(Bot1.Battlefield.Phyrexian Walker: 1; Bot2.Battlefield.Phyrexian Walker: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 2
+? Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

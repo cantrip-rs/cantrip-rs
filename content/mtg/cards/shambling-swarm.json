@@ -1,0 +1,8 @@
+{
+  "name": "Shambling Swarm",
+  "manaCost": "{1}{B}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, distribute three -1/-1 counters among one, two, or three target creatures. For each -1/-1 counter you put on a creature this way, remove a -1/-1 counter from that creature at the beginning of the next end step."
+}

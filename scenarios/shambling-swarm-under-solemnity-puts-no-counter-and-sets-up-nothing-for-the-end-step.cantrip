@@ -1,0 +1,52 @@
+# Under Solemnity no -1/-1 counter can be put on Bot1's Phyrexian Walker. No counter was put this way, so there is none to
+# remove later and nothing triggers at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Mox Jet
+Black Lotus
+Mox Pearl
+Shambling Swarm
+Ashnod's Altar
+Solemnity
+Phyrexian Walker
+Plains x14
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Shambling Swarm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Solemnity.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Shambling Swarm)
+Bot1.Divide(Bot1.Battlefield.Phyrexian Walker: 3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = (absent)
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Phyrexian Walker.Toughness = 3
