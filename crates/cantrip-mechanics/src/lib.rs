@@ -690,6 +690,12 @@ pub fn card_types_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
     types.iter().count()
 }
 
+/// How many card types the cards have among them (CR 205.2a), each counted once however many cards have it. Escape counts the
+/// cards it exiles against its number; Polluted Cistern counts the batch of cards put into its controller's graveyard.
+pub fn card_types_among(q: &dyn Query, cards: &[ObjectId]) -> usize {
+    CardType::ALL.iter().filter(|&&kind| cards.iter().any(|&c| q.chars(c).is(kind))).count()
+}
+
 /// "As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature" (CR 601.2b, 118.8): the two ways
 /// of paying it, for a card's `additional_choice`. Deadly Precision and Stir Up Trouble print it.
 pub static PAY_FOUR_OR_SACRIFICE_AN_ARTIFACT_OR_CREATURE: [ExtraCost; 2] = [

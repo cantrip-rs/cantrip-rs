@@ -35,11 +35,6 @@ pub const fn granted(cost: GrantedCost) -> GrantedWay {
     GrantedWay { text: "Escape", cost, kind: WayKind::Escape, ..GrantedWay::CAST }
 }
 
-/// How many card types the cards have among them (CR 205.2a), each counted once however many cards have it.
-fn card_types_among(q: &dyn Query, cards: &[ObjectId]) -> usize {
-    CardType::ALL.iter().filter(|&&kind| cards.iter().any(|&c| q.chars(c).is(kind))).count()
-}
-
 /// "Exile any number of other cards from your graveyard with N or more card types among them" (CR 702.138a, 205.2a), N its
 /// number: as many of the payer's graveyard, the source apart, as they choose as the cost is paid (CR 601.2h), each card's types
 /// read there; a choice with fewer types among it pays nothing, and the cast is taken back (CR 734.1). Card types, not
@@ -51,9 +46,9 @@ static EXILE_BY_TYPES: pay::PayRule = pay::PayRule {
         let rule = select::Selection::new(select::Count::UpTo(u32::try_from(from.len()).unwrap_or(u32::MAX)));
         pay::Take { from, rule, slots: Vec::new() }
     },
-    able: |q, p| card_types_among(q, &p.graveyard(q)) >= p.n.max(1) as usize,
+    able: |q, p| crate::card_types_among(q, &p.graveyard(q)) >= p.n.max(1) as usize,
     pay: |g, p, chosen| {
-        if card_types_among(g, chosen) < p.n.max(1) as usize {
+        if crate::card_types_among(g, chosen) < p.n.max(1) as usize {
             return Ok(None);
         }
         g.exile_all(chosen);

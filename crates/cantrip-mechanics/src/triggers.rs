@@ -378,14 +378,8 @@ pub fn creature_cards_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: 
 /// anywhere else, does not trigger it. "One or more" adds `.once_per_batch()`: one trigger for the cards that arrive
 /// together (a single mill; Colossal Grave-Reaver's ruling).
 fn type_cards_put_into_your_graveyard_from_your_library(q: &dyn Query, me: &Asker, event: &Event, card_type: CardType) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, from, to, .. }
-            if *from == Zone::library(me.controller) && *to == Zone::graveyard(me.controller) && q.chars(*new).is(card_type) =>
-        {
-            Fired::about(Target::Object(*new))
-        }
-        _ => None,
-    }
+    cards_put_into_your_graveyard_from_your_library(q, me, event)
+        .filter(|_| matches!(event, Event::ZoneChange { new, .. } if q.chars(*new).is(card_type)))
 }
 
 /// "Whenever one or more land cards are put into your graveyard from your library": Hedge Shredder prints it; Pedantic
@@ -398,6 +392,17 @@ pub fn land_cards_put_into_your_graveyard_from_your_library(q: &dyn Query, me: &
 /// Tyrant and Unshakable Tail print it.
 pub fn creature_cards_put_into_your_graveyard_from_your_library(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     type_cards_put_into_your_graveyard_from_your_library(q, me, event, CardType::Creature)
+}
+
+/// "Whenever one or more cards are put into your graveyard from your library" (CR 603.2c, 603.10), whatever their types: the
+/// zone change the typed triggers above narrow. Polluted Cistern prints it.
+pub fn cards_put_into_your_graveyard_from_your_library(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, from, to, .. } if *from == Zone::library(me.controller) && *to == Zone::graveyard(me.controller) => {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
 }
 
 /// "Whenever a creature card leaves your graveyard" (CR 603.10a): `cards_leave_your_graveyard`, narrowed to cards that

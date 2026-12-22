@@ -1909,9 +1909,22 @@ pub fn mill_then_return_a_card_to_the_battlefield_tapped(g: &mut dyn Game, item:
     let you = item.controller;
     g.mill(you, count);
     g.end_sentence();
-    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
+    put_a_card_from_your_graveyard_onto_the_battlefield(g, item, rule, true)
+}
+
+/// "Return [`rule`] from your graveyard to the battlefield" (CR 400.7, 608.2d): `return_a_card_from_your_graveyard`, the card put
+/// onto the battlefield untapped under the controller of the spell or ability instead of into their hand. Concoct follows a
+/// surveil with it and Dim Oubliette a mill, each for a creature card.
+pub fn return_a_card_from_your_graveyard_to_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    put_a_card_from_your_graveyard_onto_the_battlefield(g, item, rule, false)
+}
+
+/// The choice and the move of the two functions above: one card `rule` allows, from the graveyard as it stands, tapped or not.
+fn put_a_card_from_your_graveyard_onto_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection, tapped: bool) -> Result<(), Suspend> {
+    let you = item.controller;
+    let graveyard = g.state().graveyard_cards(you).collect();
     if let Some(&card) = crate::choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {
-        g.put_onto_battlefield(card, you, true)?;
+        g.put_onto_battlefield(card, you, tapped)?;
     }
     Ok(())
 }
