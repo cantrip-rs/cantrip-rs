@@ -1,0 +1,6 @@
+{
+  "name": "Tempt with Vengeance",
+  "manaCost": "{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Tempting offer — Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste."
+}

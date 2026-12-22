@@ -1,0 +1,23 @@
+# Tempt with Vengeance {X}{R} with X 2: Black Lotus gives three red, two for X and the red. Bot1 creates two 1/1 red Elemental tokens
+# with haste; Bot2, the only opponent, declines, so it gets none and Bot1 gets no second two.
+
+[Bot1 Deck]
+Black Lotus
+Tempt with Vengeance
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Vengeance.Cast(X: 2)
+Bot2.Decline
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Elemental Token; Elemental Token
+Bot2.Battlefield =
