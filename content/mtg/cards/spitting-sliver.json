@@ -1,0 +1,8 @@
+{
+  "name": "Spitting Sliver",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "All Sliver creatures have first strike."
+}
