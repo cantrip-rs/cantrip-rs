@@ -1,0 +1,33 @@
+# T'Chaka mills Mox Jet, Island and Grizzly Bears. Bot1 may put Mox Jet or Island into its hand, not Grizzly Bears, and
+# takes Mox Jet.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+T'Chaka, Venerable King
+Plains x4
+Mox Jet
+Island
+Grizzly Bears
+Plains x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.T'Chaka, Venerable King.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Mox Jet; Island)
+Bot1.Choose(Mox Jet)
+? Bot1.Hand.Count = 5
+? Bot1.Graveyard = Grizzly Bears; Island
+[T1 Bot1.Main2]
