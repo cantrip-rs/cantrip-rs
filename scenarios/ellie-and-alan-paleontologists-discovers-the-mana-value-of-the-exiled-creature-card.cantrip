@@ -1,0 +1,74 @@
+# Ellie and Alan, Paleontologists: "{T}, Exile a creature card from your graveyard: Discover X, where X is the mana value of the
+# exiled card. Activate only as a sorcery." Bot1's Grizzly Bears (mana value 2) is killed by Bot2's Lightning Bolt on turn 2, then
+# Bot1 casts Ellie on turn 3 and on turn 5 exiles the Bears as the cost and discovers 2 (CR 701.57a, 602.2). Alpine Grizzly (mana value
+# 3) and the land on top are passed over, and a second Grizzly Bears (mana value 2) is cast without paying its mana cost; Mox Ruby stays.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Grizzly Bears
+Plains
+Ellie and Alan, Paleontologists
+Island
+Island
+Alpine Grizzly
+Plains
+Grizzly Bears
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ellie and Alan, Paleontologists.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ellie and Alan, Paleontologists.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile = Grizzly Bears
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Mox Emerald; Plains; Ellie and Alan, Paleontologists; Grizzly Bears
+Bot1.Hand.Count = 2

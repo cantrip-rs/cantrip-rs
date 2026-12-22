@@ -1,0 +1,72 @@
+# Ellie and Alan, Paleontologists: Bot1 exiles its Llanowar Elves (mana value 1) from the graveyard as the cost and discovers 1. The first card
+# that qualifies is the Llanowar Elves in the library; Bot1 declines to cast it, so it goes into Bot1's hand (CR 701.57a) and does not
+# enter the battlefield. Only the Elves exiled as the cost stay in exile.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Plains
+Ellie and Alan, Paleontologists
+Island
+Island
+Island
+Plains
+Llanowar Elves
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ellie and Alan, Paleontologists.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ellie and Alan, Paleontologists.Activate
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile = Llanowar Elves
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Mox Emerald; Plains; Ellie and Alan, Paleontologists
+Bot1.Hand = Island; Island; Llanowar Elves
