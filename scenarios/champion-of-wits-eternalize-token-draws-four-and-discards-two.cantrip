@@ -1,0 +1,61 @@
+# Champion of Wits's eternalize {5}{U}{U} (CR 702.129a, 107.4): discarded to Faithless Looting on turn 1 (Mox Ruby pays {R}), it is
+# eternalized on turn 3 with Mox Ruby, two Mox Sapphires (UU), Mox Jet, Mox Emerald, Mox Pearl and an Island as exactly seven mana. The
+# card is exiled and a 4/4 black Zombie Snake Wizard token copy is made. Its enters trigger reads the token's own power of 4: the
+# player draws four cards (not two), then discards two of the four Islands drawn, leaving two in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Pearl
+Faithless Looting
+Champion of Wits
+Island
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Champion of Wits; Island)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Champion of Wits.Activate(Ability: Eternalize)
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Island; Island)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Exile = Champion of Wits
+Bot1.Battlefield.Champion of Wits.Power = 4
+Bot1.Battlefield.Champion of Wits.Toughness = 4
+Bot1.Battlefield.Champion of Wits.Colors = Black
+Bot1.Battlefield.Champion of Wits.Subtypes = Snake; Wizard; Zombie
+Bot1.Hand.Count = 2

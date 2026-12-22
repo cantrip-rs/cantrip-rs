@@ -1,0 +1,8 @@
+{
+  "name": "Champion of Wits",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Snake Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may draw cards equal to its power. If you do, discard two cards.\nEternalize {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie Snake Wizard with no mana cost. Eternalize only as a sorcery.)"
+}
