@@ -1,0 +1,11 @@
+{
+  "name": "Alphinaud Leveilleur",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Elf Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Partner with Alisaie Leveilleur (When this creature enters, target player may put Alisaie Leveilleur into their hand from their library, then shuffle.)\nVigilance\nEukrasia — Whenever you cast your second spell each turn, draw a card.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
