@@ -1,0 +1,37 @@
+# Slip On the Ring on one of Bot1's two Goblin tokens: the token ceases to exist in exile and does not come back (CR 111.8), and the Ring
+# tempts Bot1, which chooses the other Goblin.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Dragon Fodder
+Slip On the Ring
+Plains x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Slip On the Ring.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Goblin Token)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield = Plains; Plains; Mox Pearl; Mox Ruby; Goblin Token
+Bot1.Battlefield.Goblin Token.RingBearer = true

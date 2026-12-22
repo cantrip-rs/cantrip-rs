@@ -1,0 +1,6 @@
+{
+  "name": "Slip On the Ring",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature you own, then return it to the battlefield under your control. The Ring tempts you."
+}
