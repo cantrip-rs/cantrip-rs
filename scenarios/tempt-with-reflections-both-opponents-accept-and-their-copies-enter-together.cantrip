@@ -1,0 +1,38 @@
+# Tempt with Reflections on Soul Warden ("Whenever another creature enters, you gain 1 life") with three players. Bot1 creates a copy, then
+# Bot2 and Bot3 create theirs at the same time (the ruling), so each of those two sees the other enter, and then Bot1 creates two more.
+# Bot2 and Bot3 gain 3 life each; if Bot3's copy came after Bot2's, Bot3 would gain only 2.
+
+[Bot1 Deck]
+Mox Pearl
+Soul Warden
+Black Lotus
+Island
+Tempt with Reflections
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tempt with Reflections.Cast(Bot1.Battlefield.Soul Warden)
+Bot2.Accept
+Bot3.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Island; Soul Warden; Soul Warden; Soul Warden; Soul Warden
+Bot2.Battlefield = Soul Warden
+Bot2.Battlefield.Soul Warden.Power = 1
+Bot3.Battlefield = Soul Warden
+Bot2.Life = 23
+Bot3.Life = 23
