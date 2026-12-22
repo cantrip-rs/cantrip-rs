@@ -1,0 +1,40 @@
+# Spiteful Returned cast as a creature on turn 1 (CR 603.2): on turn 3 it attacks Bot2, and its attack trigger (CR 508.1m) makes defending
+# player Bot2 lose 2 life (CR 508.5) with no life gained by Bot1. Bot2 has no creatures, so the 1 combat damage also goes through.
+# Bot2 goes from 20 to 17; Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Spiteful Returned
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spiteful Returned.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Spiteful Returned > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Spiteful Returned.Tapped = true

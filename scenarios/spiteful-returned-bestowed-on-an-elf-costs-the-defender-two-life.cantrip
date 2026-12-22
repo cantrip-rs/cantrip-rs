@@ -1,0 +1,47 @@
+# Spiteful Returned bestowed on Bot1's Llanowar Elves (CR 702.103): the Aura gives the Elves +1/+1, so they are 2/2. On turn 3 the enchanted
+# Elves attack (CR 508.1m), and the Aura's attack trigger makes defending player Bot2 lose 2 life (CR 508.5). The Elves deal 2 unblocked: Bot2 goes
+# from 20 to 16. Mana {3}{B}: Black Lotus (Black) adds three, Swamp one.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Spiteful Returned
+Swamp
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spiteful Returned.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Spiteful Returned.Types = Enchantment
+Bot1.Battlefield.Spiteful Returned.AttachedTo = Llanowar Elves
