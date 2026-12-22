@@ -1,0 +1,61 @@
+# Kathari Remnant is cast on turn 3 with Mox Pearl, Mox Sapphire, Mox Jet and an Island, leaving the Swamp untapped. On turn 4 Bot2's
+# Lightning Bolt would destroy it (3 damage on 1 toughness), but Bot1 pays {B} from the Swamp to regenerate it (CR 701.19a): it is
+# tapped, removed from combat and keeps no damage, so it stays on the battlefield and the Bolt goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Kathari Remnant
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Swamp
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kathari Remnant.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kathari Remnant)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Kathari Remnant.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Kathari Remnant.Tapped = true
+Bot1.Battlefield.Kathari Remnant.Damage = 0
+Bot2.Graveyard = Lightning Bolt
