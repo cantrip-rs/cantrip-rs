@@ -1,0 +1,24 @@
+# Brokers Hideout: the basic Island is one of the three types on the list. The sacrifice is forced; the Island found enters tapped and Bot1
+# gains 1 life. A Swamp is in the library and is refused.
+
+[Bot1 Deck]
+Brokers Hideout
+Mountain x6
+Island
+Swamp
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Brokers Hideout.Play
+! Bot1.Search(Swamp)
+! Bot1.Search(Island; Island)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Brokers Hideout
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Life = 21
+Bot1.Shuffles = 1
