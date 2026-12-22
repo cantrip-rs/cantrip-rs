@@ -1,0 +1,54 @@
+# Horsemanship (CR 702.31b): Shu Cavalry (2/2, horsemanship) may block Zhang Fei, Fierce Warrior (4/4). Zhang Fei survives the 2
+# damage, and Shu Cavalry dies. Bot2 pays for Shu Cavalry on turn 2 with two Moxen and a Plains.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Black Lotus
+Zhang Fei, Fierce Warrior
+Swamp x18
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Shu Cavalry
+Plains
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zhang Fei, Fierce Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Shu Cavalry.Cast
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Zhang Fei, Fierce Warrior > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Shu Cavalry > Zhang Fei, Fierce Warrior)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Step = Main1
+Bot2.Graveyard = Shu Cavalry
+Bot1.Battlefield.Zhang Fei, Fierce Warrior.Toughness = 4
