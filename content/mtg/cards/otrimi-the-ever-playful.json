@@ -1,0 +1,11 @@
+{
+  "name": "Otrimi, the Ever-Playful",
+  "manaCost": "{3}{B}{G}{U}",
+  "type": "Legendary Creature — Nightmare Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Mutate {1}{B}{G}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nTrample\nWhenever this creature deals combat damage to a player, return target creature card with mutate from your graveyard to your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}

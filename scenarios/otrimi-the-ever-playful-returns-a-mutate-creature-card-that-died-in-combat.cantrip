@@ -1,0 +1,70 @@
+# Otrimi, the Ever-Playful (6/6 trample, mutate {1}{B}{G}{U}) is cast over Memnite on turn 7 and attacks with Sea-Dasher Octopus (2/2,
+# a creature card with mutate). Bot2's Grizzly Bears blocks Sea-Dasher and both die (CR 510.2), while Otrimi's 6 combat damage is
+# unblocked. "Whenever this creature deals combat damage to a player, return target creature card with mutate from your graveyard to
+# your hand" (CR 510.3a): the trigger returns Sea-Dasher Octopus from Bot1's graveyard to hand. Bot2 goes from 20 to 14.
+
+[Bot1 Deck]
+Memnite
+Sea-Dasher Octopus
+Otrimi, the Ever-Playful
+Island
+Swamp
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Sea-Dasher Octopus.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Otrimi, the Ever-Playful.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+[T7 Bot1.BeginCombat]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Sea-Dasher Octopus > Bot2; Otrimi, the Ever-Playful > Bot2)
+[T7 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Sea-Dasher Octopus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Sea-Dasher Octopus.Power = 2
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 5
