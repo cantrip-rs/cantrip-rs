@@ -1,0 +1,84 @@
+# Charnel Serenade costs {4}{B}{B}, cast on turn eleven with two Swamps and four Plains. Its library has Wind Drake (a creature
+# card that is not an artifact) where the Memnite of the other scenario is; surveil 3 puts the Wind Drake into the graveyard, and
+# the controller returns it to the battlefield with a finality counter on it. Charnel Serenade then exiles itself with three time
+# counters.
+
+[Bot1 Deck]
+Charnel Serenade
+Swamp
+Swamp
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Wind Drake
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Charnel Serenade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains; Plains | Wind Drake)
+Bot1.Choose(Wind Drake)
+? Bot1.Exile.Charnel Serenade.Counters.Time = 3
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Wind Drake.Tapped = false
+Bot1.Battlefield.Wind Drake.Counters.Finality = 1
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,78 @@
+# Charnel Serenade is suspended for {2}{B} on turn five with a Swamp and two Plains, so it has three time counters. Its counters
+# come off at the upkeeps of turns seven, nine and eleven; the last one casts it free at the turn-eleven upkeep. Surveil 3 then
+# sees Plains, Memnite, Plains on top of the library; Memnite goes to the graveyard and is returned to the battlefield with finality.
+# Its resolution exiles Charnel Serenade again with three time counters, so it is in exile after the free cast, as the card says.
+
+[Bot1 Deck]
+Charnel Serenade
+Swamp
+Swamp
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Charnel Serenade.Suspend
+? Bot1.Exile.Charnel Serenade.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains; Plains | Memnite)
+Bot1.Choose(Memnite)
+? Bot1.Exile.Charnel Serenade.Counters.Time = 3
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Memnite.Tapped = false
