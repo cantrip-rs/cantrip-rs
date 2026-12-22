@@ -1,0 +1,29 @@
+# Glinting Creeper: five green mana (Black Lotus's three, a Mox Emerald and a Forest) are one color, so two counters: a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Glinting Creeper
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glinting Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Glinting Creeper.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Glinting Creeper.Power = 2
+Bot1.Battlefield.Glinting Creeper.Toughness = 2
+Bot1.Mana =
