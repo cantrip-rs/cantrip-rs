@@ -1,0 +1,75 @@
+# Cemetery Desecrator: "When this creature enters or dies, exile another card from a graveyard." It enters on turn 1 with
+# every graveyard empty, so nothing is exiled and "when you do" does not trigger (CR 603.12). On turn 3 Bot1 kills it with
+# Murder: the Desecrator in the graveyard is not "another card" and is refused, and Murder (mana value three) is exiled
+# instead: Bot2's Hill Giant (3/3) gets -3/-3 and dies.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Cemetery Desecrator
+Murder
+Swamp
+Swamp x8
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Hill Giant
+Craw Wurm
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cemetery Desecrator.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
+? Exile.Count = 0
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Cemetery Desecrator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Cemetery Desecrator)
+Bot1.Choose(Murder)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Murder
+Bot1.Graveyard = Cemetery Desecrator
+Bot2.Battlefield.Hill Giant = (absent)
