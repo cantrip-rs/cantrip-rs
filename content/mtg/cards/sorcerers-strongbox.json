@@ -1,0 +1,6 @@
+{
+  "name": "Sorcerer's Strongbox",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: Flip a coin. If you win the flip, sacrifice this artifact and draw three cards."
+}

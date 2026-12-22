@@ -1,0 +1,47 @@
+# Sorcerer's Strongbox: Bot2 destroys it with the ability on the stack. The flip is won: there is nothing to sacrifice, and the three
+# cards are drawn all the same (the 2010-08-15 ruling).
+
+[Bot1 Deck]
+Sorcerer's Strongbox
+Black Lotus
+Mountain
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Shatter
+Mox Ruby
+Mountain
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sorcerer's Strongbox.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sorcerer's Strongbox.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Sorcerer's Strongbox)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Sorcerer's Strongbox; Black Lotus
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
