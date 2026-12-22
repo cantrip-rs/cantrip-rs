@@ -1,0 +1,63 @@
+# "At the beginning of your next upkeep" is the upkeep of the player who controlled the dying creature's ability, not the next
+# upkeep of anyone (CR 603.7, 603.7e). Bot2 Bolts the paired Memnite during Bot1's turn 3: the death trigger sets the return up
+# but asks nothing (one stack object, then none). Bot2's turn-4 upkeep passes with Memnite still in the graveyard; at Bot1's
+# turn-5 upkeep Bot1 is asked and accepts, and Memnite returns and pairs again (CR 400.7, 702.95a).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Breathkeeper Seraph
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Breathkeeper Seraph.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.PairedWith = Breathkeeper Seraph
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Memnite; Black Lotus
+[T4 Bot2.Main1]
+? Bot1.Graveyard = Memnite; Black Lotus
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Graveyard = Black Lotus
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Memnite.PairedWith = Breathkeeper Seraph
+Bot2.Graveyard = Lightning Bolt
