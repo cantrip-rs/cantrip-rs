@@ -1,0 +1,51 @@
+# Dust, {3}{W}, from the graveyard: "any number of target creatures that have -1/-1 counters on them". Grind put one on each player's
+# Phyrexian Walker on turn 3. On turn 5 Bot2's Ornithopter, without a counter, is refused as a target; both Walkers are exiled, and so is Dust.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Phyrexian Walker
+Grind // Dust
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Grind // Dust.Cast(Ability: Dust)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grind // Dust.Cast(Ability: Grind)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker; Bot2.Battlefield.Phyrexian Walker)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Grind // Dust.Cast(Ability: Dust)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker; Bot2.Battlefield.Phyrexian Walker)
+? Stack.Dust.ManaValue = 4
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Grind // Dust; Phyrexian Walker; Phyrexian Walker
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard.Count = 0
