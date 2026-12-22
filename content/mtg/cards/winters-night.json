@@ -1,0 +1,6 @@
+{
+  "name": "Winter's Night",
+  "manaCost": "{R}{G}{W}",
+  "type": "World Enchantment",
+  "oracleText": "Whenever a player taps a snow land for mana, that player adds one mana of any type that land produced. That land doesn't untap during its controller's next untap step."
+}

@@ -1,0 +1,59 @@
+# Winter's Night adds "one mana of any type that land produced" (CR 106.12a): Rimefeather Owl's ice counter makes Bot1's Dimir
+# Aqueduct snow on turn 5. On turn 7 the Aqueduct taps for {U}{B}, so Bot1 chooses between {U} and {B}. The
+# Aqueduct made no extra mana on turn 5, before it was snow, and untapped as usual on turn 7; tapped as a snow land, it stays
+# tapped on turn 9.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Winter's Night
+Rimefeather Owl
+Black Lotus
+Dimir Aqueduct
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Winter's Night.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Dimir Aqueduct.Play
+Bot1.Choose(Snow-Covered Island)
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Dimir Aqueduct.Activate
+? Bot1.Mana = {U}{B}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rimefeather Owl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Rimefeather Owl.Activate(Bot1.Battlefield.Dimir Aqueduct)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dimir Aqueduct.Supertypes = Snow
+
+[T7 Bot1.Main1]
+Bot1.Battlefield.Dimir Aqueduct.Activate
+Bot1.Modes({B})
+? Bot1.Mana = {U}{B}{B}
+
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dimir Aqueduct.Tapped = true
