@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, players, select};
+use cantrip_mechanics::{library, players, select, tempting_offer};
 use cantrip_oracle as oracle;
 
 /// What "each opponent may search their library for a land card and put it onto the battlefield" asks.
@@ -42,14 +42,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         searched.push(me);
     }
     g.end_sentence();
-    let opponents: Vec<PlayerId> = g.state().turn_order_from(me).filter(|&p| g.state().opponents(me).any(|o| o == p)).collect();
-    let mut accepted: Vec<PlayerId> = Vec::new();
-    players::each_in_turn(g, &opponents, |g, opponent| {
-        if library::ask_may_search(g, opponent, source, &OFFER)? {
-            accepted.push(opponent);
-        }
-        Ok(())
-    })?;
+    let accepted = tempting_offer::accepting_opponents(g, me, |g, opponent| library::ask_may_search(g, opponent, source, &OFFER))?;
     let mut lands: Vec<(ObjectId, PlayerId, bool)> = Vec::new();
     let searching: Vec<PlayerId> = g.state().apnap().filter(|p| accepted.contains(p)).collect();
     let mut opponents_searched: Vec<PlayerId> = Vec::new();
