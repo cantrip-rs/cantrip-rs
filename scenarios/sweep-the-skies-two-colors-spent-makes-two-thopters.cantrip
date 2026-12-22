@@ -1,0 +1,31 @@
+# Sweep the Skies, converge: Mox Sapphire (U), Island (U) and Mox Pearl (W) pay {1}{U}{U} with X = 1: two colors, so two 1/1 Thopters.
+
+[Bot1 Deck]
+Sweep the Skies
+Mox Sapphire
+Mox Pearl
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sweep the Skies.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Sweep the Skies
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Island; Thopter Token; Thopter Token
+Bot1.Battlefield.Thopter Token#1.Power = 1
+Bot1.Battlefield.Thopter Token#2.Power = 1
