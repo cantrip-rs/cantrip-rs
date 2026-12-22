@@ -1,0 +1,11 @@
+{
+  "name": "Mutalith Vortex Beast",
+  "manaCost": "{4}{U}{R}",
+  "type": "Creature — Mutant Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWarp Vortex — When this creature enters, flip a coin for each opponent you have. For each flip you win, draw a card. For each flip you lose, this creature deals 3 damage to that player.",
+  "keywords": [
+    "Trample"
+  ]
+}

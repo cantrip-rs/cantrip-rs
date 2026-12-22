@@ -1,0 +1,36 @@
+# Mutalith Vortex Beast with two opponents: two coins, the first Bot2's and the second Bot3's. Won for Bot2, a card is drawn; lost for Bot3, who takes the 3 (the 2022-10-07 ruling).
+
+[Bot1 Deck]
+Mutalith Vortex Beast
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mutalith Vortex Beast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 17
