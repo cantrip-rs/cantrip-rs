@@ -1,0 +1,64 @@
+# Rathi Intimidator: "{2}, {T}: Search your library for a Mercenary permanent card with mana value 2 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24). It is cast on turn 5 for its 3 mana, and its ability is activated on turn 7
+# paid by 2 of the 4 lands in play, all untapped. Misshapen Fiend (mana value 2, a Mercenary) is found and enters untapped as printed.
+# Bog Smugglers (mana value 3) and Balduvian Bears (not a Mercenary) are not on offer.
+
+[Bot1 Deck]
+Rathi Intimidator
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Misshapen Fiend
+Bog Smugglers
+Balduvian Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rathi Intimidator.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Rathi Intimidator.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bog Smugglers)
+! Bot1.Search(Balduvian Bears)
+Bot1.Search(Misshapen Fiend)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Rathi Intimidator.Tapped = true
+Bot1.Battlefield.Misshapen Fiend.Tapped = false
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1
