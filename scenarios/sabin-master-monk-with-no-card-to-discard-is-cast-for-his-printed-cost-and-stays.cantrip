@@ -1,0 +1,47 @@
+# With no other card in hand Bot1 cannot pay Sabin, Master Monk's blitz, and Sabin cannot be discarded for himself. Cast for
+# {4}{R} he is a 4/3 with double strike and no haste; he is not sacrificed at the end step, and Bot1 draws nothing when
+# Bot2's Lightning Bolt kills him.
+
+[Bot1 Deck]
+Sabin, Master Monk
+Gleemox x5
+Memnite
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sabin, Master Monk.Cast(Ability: Blitz; Cost: short)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sabin, Master Monk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sabin, Master Monk.Keywords = DoubleStrike
+? Bot1.Battlefield.Sabin, Master Monk.Power = 4
+? Bot1.Battlefield.Sabin, Master Monk.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sabin, Master Monk)
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Graveyard = Sabin, Master Monk
+Bot1.Hand.Count = 0

@@ -1,0 +1,11 @@
+{
+  "name": "Sabin, Master Monk",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Human Noble Monk",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Double strike\nBlitz—{2}{R}{R}, Discard a card. (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)\nYou may cast this card from your graveyard using its blitz ability.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
