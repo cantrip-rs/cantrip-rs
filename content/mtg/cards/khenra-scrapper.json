@@ -1,0 +1,11 @@
+{
+  "name": "Khenra Scrapper",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Jackal Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Menace\nYou may exert this creature as it attacks. When you do, it gets +2/+0 until end of turn. (An exerted creature won't untap during your next untap step.)",
+  "keywords": [
+    "Menace"
+  ]
+}
