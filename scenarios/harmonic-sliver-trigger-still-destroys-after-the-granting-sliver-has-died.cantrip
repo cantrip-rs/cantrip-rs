@@ -1,0 +1,57 @@
+# Harmonic Sliver has its own granted "When this permanent enters, destroy target artifact or enchantment." and takes Bot1's Mox Pearl as it
+# enters. Lancer Sliver then enters with the ability: the Lancer itself, a creature that is no artifact, is refused as a target, Bot2's
+# Memnite (an artifact creature) is not. Bot1's Lightning Bolt kills Harmonic with the trigger on the stack, and the trigger, which exists apart
+# from the permanent that gave it (CR 113.7a), still destroys the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mox Pearl
+Harmonic Sliver
+Lancer Sliver
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Mox Pearl.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Harmonic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mox Pearl; Show and Tell; Black Lotus
+Bot1.Hand.Lancer Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Lancer Sliver)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Harmonic Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Lancer Sliver; Omniscience
