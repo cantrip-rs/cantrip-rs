@@ -1,0 +1,62 @@
+# Ondu Knotmaster: "Whenever another modified creature you control dies, put two +1/+1 counters on this creature." On turn 2 Bot2
+# kills Bot1's Memnite, which is not modified, and on turn 4 its own Memnite, modified by the Holy Strength on it (CR 700.9) but not
+# Bot1's. The Knotmaster stays 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Plains
+Memnite
+Ondu Knotmaster
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Plains
+Memnite
+Holy Strength
+Shock
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ondu Knotmaster.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+? Bot1.Battlefield.Ondu Knotmaster.Power = 2
+
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ondu Knotmaster.Power = 2
+Bot1.Battlefield.Ondu Knotmaster.Toughness = 2
