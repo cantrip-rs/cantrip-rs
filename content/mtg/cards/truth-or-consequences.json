@@ -1,0 +1,6 @@
+{
+  "name": "Truth or Consequences",
+  "manaCost": "{2}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Secret council — Each player secretly votes for truth or consequences, then those votes are revealed. You draw cards equal to the number of truth votes. Then choose an opponent at random. Truth or Consequences deals 3 damage to that player for each consequences vote."
+}
