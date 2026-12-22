@@ -1,0 +1,85 @@
+# Skyway Robber escapes on turn 1, dies to its controller's Lightning Bolt on turn 3 and escapes again on turn 5, exiling
+# five more cards. When it connects on turn 7, only the cards exiled for that last escape may be cast (its ruling): not the
+# Sol Ring or the Shock of the first, but the Lightning Bolt of the second.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Breaking // Entering
+Skyway Robber
+Raging Goblin
+Grizzly Bears
+Sol Ring
+Mountain
+Memnite
+Shock
+Hill Giant
+Lightning Bolt
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 9
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Skyway Robber.Cast(Ability: Escape)
+Bot1.Choose(Grizzly Bears; Memnite; Mountain; Shock; Sol Ring)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Memnite; Mountain; Shock; Sol Ring
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Skyway Robber)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Skyway Robber.Power = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Skyway Robber.Cast(Ability: Escape)
+Bot1.Choose(Breaking // Entering; Black Lotus; Hill Giant; Lightning Bolt; Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 10
+[T7 Bot1.Main1]
+Bot1.Attack(Skyway Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sol Ring)
+! Bot1.Choose(Shock)
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
+Exile.Count = 9

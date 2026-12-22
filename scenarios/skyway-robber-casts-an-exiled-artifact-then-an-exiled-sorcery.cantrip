@@ -1,0 +1,78 @@
+# Skyway Robber, a flier, connects twice after its escape. On turn 3 Bot1 casts the artifact exiled with it, Sol Ring, free;
+# on turn 5 the sorcery, Faithless Looting, though it is the combat damage step (CR 608.2g): it draws two cards and discards
+# two Islands. No mana is made for either.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Breaking // Entering
+Skyway Robber
+Lightning Bolt
+Grizzly Bears
+Sol Ring
+Mountain
+Memnite
+Faithless Looting
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 9
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Skyway Robber.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting; Grizzly Bears; Memnite; Mountain; Sol Ring)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Faithless Looting; Grizzly Bears; Memnite; Mountain; Sol Ring
+? Bot1.Battlefield.Skyway Robber.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Attack(Skyway Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Exile = Faithless Looting; Grizzly Bears; Memnite; Mountain
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 3
+Bot1.Attack(Skyway Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Exile = Grizzly Bears; Memnite; Mountain
+Bot1.Graveyard.Count = 6

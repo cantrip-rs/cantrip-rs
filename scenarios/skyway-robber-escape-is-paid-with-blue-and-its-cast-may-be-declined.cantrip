@@ -1,0 +1,68 @@
+# Skyway Robber's escape cost {3}{U} can't be paid with four mana of other colours. Escaped on turn 5 with an Island for one
+# of them, it connects on turn 7, and Bot1 declines to cast ("you may"): all five cards stay in exile.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Breaking // Entering
+Skyway Robber
+Lightning Bolt
+Grizzly Bears
+Sol Ring
+Mountain
+Memnite
+Shock
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 9
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Skyway Robber.Cast(Ability: Escape; Mana: short)
+? Turn = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Skyway Robber.Cast(Ability: Escape)
+Bot1.Choose(Grizzly Bears; Memnite; Mountain; Shock; Sol Ring)
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Attack(Skyway Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Exile = Grizzly Bears; Memnite; Mountain; Shock; Sol Ring

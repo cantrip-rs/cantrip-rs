@@ -1,0 +1,11 @@
+{
+  "name": "Skyway Robber",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nEscape—{3}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with \"Whenever this creature deals combat damage to a player, you may cast an artifact, instant, or sorcery spell from among cards exiled with this creature without paying its mana cost.\"",
+  "keywords": [
+    "Flying"
+  ]
+}

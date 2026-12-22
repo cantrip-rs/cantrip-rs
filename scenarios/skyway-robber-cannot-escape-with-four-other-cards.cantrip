@@ -1,0 +1,45 @@
+# Skyway Robber's escape exiles five OTHER cards (CR 702.138a). On turn 3 the graveyard holds it and four more, five cards
+# in all, so the escape is refused with its mana in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Faithless Looting
+Lightning Bolt
+Skyway Robber
+Grizzly Bears
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Skyway Robber; Grizzly Bears)
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 5
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Graveyard.Skyway Robber.Cast(Ability: Escape; Cost: short)
+? Turn = 3
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard.Count = 5
+Bot2.Life = 17

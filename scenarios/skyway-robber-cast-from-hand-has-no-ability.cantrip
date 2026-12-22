@@ -1,0 +1,39 @@
+# Cast from hand Skyway Robber did not escape, so it lacks the ability it escapes with (CR 702.138d): its combat damage on
+# turn 3 (20 to 17) puts nothing on the stack.
+
+[Bot1 Deck]
+Skyway Robber
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skyway Robber.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Attack(Skyway Robber > Bot2)
+[T3 Bot1.Damage]
+? Bot2.Life = 17
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
