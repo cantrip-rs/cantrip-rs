@@ -1,0 +1,45 @@
+# Artificial Evolution changes "Merfolk" to "Construct" in the text of Kopala, Warden of Waves (CR 612.2): with one mana Bot2's
+# Lightning Bolt at Bot1's Memnite, a Construct, is short, and at Bot1's Merfolk it costs {R}.
+
+[Bot1 Deck]
+Black Lotus
+Kopala, Warden of Waves
+Merfolk of the Pearl Trident
+Memnite
+Island
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kopala, Warden of Waves.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kopala, Warden of Waves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Merfolk)
+Bot1.Modes(Construct)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Merfolk of the Pearl Trident; Artificial Evolution; Black Lotus

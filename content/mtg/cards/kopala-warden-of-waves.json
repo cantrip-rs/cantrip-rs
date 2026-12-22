@@ -1,0 +1,8 @@
+{
+  "name": "Kopala, Warden of Waves",
+  "manaCost": "{1}{U}{U}",
+  "type": "Legendary Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Spells your opponents cast that target a Merfolk you control cost {2} more to cast.\nAbilities your opponents activate that target a Merfolk you control cost {2} more to activate."
+}
