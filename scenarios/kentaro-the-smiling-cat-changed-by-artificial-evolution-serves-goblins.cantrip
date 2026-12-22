@@ -1,0 +1,42 @@
+# Artificial Evolution changes Samurai to Goblin in Kentaro's text (CR 612.1): "Goblin spells you cast". {U} pays for Raging
+# Goblin ({R}, mana value 1), and Jade Avenger, a Samurai, is not offered for {X} though {U}{U}{U} is there.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Kentaro, the Smiling Cat
+Artificial Evolution
+Raging Goblin
+Jade Avenger
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kentaro, the Smiling Cat.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Kentaro, the Smiling Cat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Samurai)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Jade Avenger.Cast(Ability: Pay {X})
+Bot1.Hand.Raging Goblin.Cast(Ability: Pay {X})
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 1
