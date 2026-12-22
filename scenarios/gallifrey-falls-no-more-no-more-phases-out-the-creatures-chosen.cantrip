@@ -1,0 +1,46 @@
+# No More, {2}{W}: "Any number of target creatures you control phase out." Bot2's Memnite is refused as a target. Bot1 chooses its Ornithopter and Memnite
+# and not its Phyrexian Walker, which stays. The two phase in before Bot1 untaps on its next turn (CR 702.26a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ornithopter
+Memnite
+Phyrexian Walker
+Gallifrey Falls // No More
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gallifrey Falls // No More.Cast(Ability: No More)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot1.Battlefield.Memnite)
+? Stack.No More.ManaValue = 3
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.PhasedOut.Count = 2
+? Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Phyrexian Walker
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Ornithopter; Memnite; Phyrexian Walker
+Bot1.Graveyard = Gallifrey Falls // No More
