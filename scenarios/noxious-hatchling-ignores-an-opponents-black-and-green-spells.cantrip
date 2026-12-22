@@ -1,0 +1,46 @@
+# Noxious Hatchling counts only spells its controller casts (CR 603.2): Bot2 casts the black Diregraf Ghoul and the green Llanowar Elves, and
+# Bot1's Hatchling keeps its four -1/-1 counters.
+[Bot1 Deck]
+Noxious Hatchling
+Black Lotus
+Mox Jet
+Island x20
+[Bot2 Deck]
+Mox Jet
+Diregraf Ghoul
+Mox Emerald
+Llanowar Elves
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Diregraf Ghoul.Power = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 4

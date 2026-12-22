@@ -1,0 +1,11 @@
+{
+  "name": "Noxious Hatchling",
+  "manaCost": "{3}{B/G}",
+  "type": "Creature — Elemental",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "This creature enters with four -1/-1 counters on it.\nWither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever you cast a black spell, remove a -1/-1 counter from this creature.\nWhenever you cast a green spell, remove a -1/-1 counter from this creature.",
+  "keywords": [
+    "Wither"
+  ]
+}
