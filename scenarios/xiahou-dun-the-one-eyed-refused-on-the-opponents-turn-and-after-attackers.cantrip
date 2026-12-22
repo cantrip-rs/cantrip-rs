@@ -1,0 +1,50 @@
+# Xiahou Dun, the One-Eyed ("Activate only during your turn, before attackers are declared."; CR 602.5b, 506.8a): Bot1 has Bog Rats
+# in its graveyard, but the sacrifice is refused on turn 4 (Bot2's turn) and again in turn 5's postcombat main phase, after attackers.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Bog Rats
+Xiahou Dun, the One-Eyed
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Murder
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Bog Rats)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Xiahou Dun, the One-Eyed.Cast
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Xiahou Dun, the One-Eyed.Activate(Bot1.Graveyard.Bog Rats)
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Xiahou Dun, the One-Eyed.Activate(Bot1.Graveyard.Bog Rats)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Xiahou Dun, the One-Eyed.Power = 3
+Bot1.Graveyard = Black Lotus; Bog Rats
