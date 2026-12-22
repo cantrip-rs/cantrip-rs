@@ -1,0 +1,48 @@
+# Overgrown Armasaur (4/4, {3}{G}{G}) cast with Black Lotus (GGG), Mox Emerald and Mox Jet: 5 mana. Shock on turn 2 leaves it alive, and
+# enrage (CR 207.2c) creates a 1/1 green Saproling token (CR 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Overgrown Armasaur
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Overgrown Armasaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overgrown Armasaur.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Overgrown Armasaur)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Overgrown Armasaur.Damage = 2
+? Bot1.Battlefield.Saproling Token.Power = 1
+
+[Expect]
+Bot1.Battlefield.Overgrown Armasaur.Damage = 2
+Bot1.Battlefield.Saproling Token.Power = 1
+Bot1.Battlefield.Saproling Token.Toughness = 1
+Bot1.Battlefield.Saproling Token.Colors = Green
+Bot1.Battlefield.Saproling Token.Subtypes = Saproling
+Bot1.Battlefield.Saproling Token#2 = (absent)
