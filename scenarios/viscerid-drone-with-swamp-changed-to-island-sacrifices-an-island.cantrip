@@ -1,0 +1,51 @@
+# Magical Hack changes Swamp to Island in both abilities of Viscerid Drone (CR 612.2): its first can take Bot1's Island and its second only
+# the Snow-Covered Island, while neither may take a Snow-Covered Swamp.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Viscerid Drone
+Memnite
+Magical Hack
+Snow-Covered Swamp
+Snow-Covered Island
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viscerid Drone.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Viscerid Drone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+! Bot1.Battlefield.Viscerid Drone.Activate(Ability: #2; Target: Ornithopter; Cost: short)
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Viscerid Drone.Activate(Ability: #1; Target: Viscerid Drone)
+Bot1.Choose(Memnite)
+! Bot1.Choose(Snow-Covered Swamp)
+Bot1.Choose(Island)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Snow-Covered Island; Snow-Covered Swamp

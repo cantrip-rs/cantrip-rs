@@ -1,0 +1,46 @@
+# Viscerid Drone: "{T}, Sacrifice a creature and a snow Swamp: Destroy target creature. It can't be regenerated" (CR 602.2b, 115.1). The
+# target may be an artifact creature: Bot2's Ornithopter. Of Bot1's Snow-Covered Island, Swamp and Snow-Covered Swamp only the last is a
+# snow Swamp, so it alone can be sacrificed.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Sapphire
+Viscerid Drone
+Memnite
+Swamp
+Snow-Covered Swamp
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viscerid Drone.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Viscerid Drone.Activate(Ability: #2; Target: Ornithopter)
+Bot1.Choose(Memnite)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Snow-Covered Swamp)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Snow-Covered Island; Swamp; Viscerid Drone
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard.Ornithopter.Toughness = 2

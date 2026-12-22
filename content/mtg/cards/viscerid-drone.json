@@ -1,0 +1,8 @@
+{
+  "name": "Viscerid Drone",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Homarid Drone",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice a creature and a Swamp: Destroy target nonartifact creature. It can't be regenerated.\n{T}, Sacrifice a creature and a snow Swamp: Destroy target creature. It can't be regenerated."
+}
