@@ -1,0 +1,54 @@
+# Blizzard Brawl with three snow permanents (CR 608.2h, 701.14a): the creature its controller controls gets +1/+0 and gains
+# indestructible until end of turn, then the two fight. On turn 5 Bot1 has Snow-Covered Forest, Snow-Covered Island and
+# Snow-Covered Plains, so its Llanowar Elves is 2/1 and kills Bot2's 0/2 Ornithopter. On turn 6 the Elves is 1/1 without
+# indestructible.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Snow-Covered Island
+Snow-Covered Plains
+Llanowar Elves
+Blizzard Brawl
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Blizzard Brawl.Cast
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Indestructible
+? Bot1.Mana =
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot2.Battlefield.Count = 0
