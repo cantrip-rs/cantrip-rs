@@ -1,0 +1,48 @@
+# Krosan Verge: "a Forest card and a Plains card" is one of each. Two Forests are refused, and two Plains. Savannah (a Forest Plains) is both:
+# the first Krosan Verge finds it as the Plains card beside a Forest, the second as the Forest card beside a Plains. All four enter tapped.
+
+[Bot1 Deck]
+Krosan Verge x2
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island
+Mountain x2
+Forest x2
+Plains x2
+Savannah x2
+Mountain x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Krosan Verge.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Krosan Verge.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Krosan Verge.Activate(Ability: {2}, {T}, Sacrifice this land)
+! Bot1.Search(Forest; Forest)
+! Bot1.Search(Plains; Plains)
+Bot1.Search(Savannah; Forest)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Krosan Verge.Activate(Ability: {2}, {T}, Sacrifice this land)
+Bot1.Search(Savannah; Plains)
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Krosan Verge; Krosan Verge
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Savannah#1.Tapped = true
+Bot1.Battlefield.Savannah#2.Tapped = true
+Bot1.Shuffles = 2
