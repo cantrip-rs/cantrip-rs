@@ -1,0 +1,38 @@
+# Consecrate is {1}{W/B}. The hybrid is paid with white here; blue and red mana don't pay it. "Target card from a
+# graveyard" may be any card in any graveyard: Bot2's Memnite.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Consecrate // Consume
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Memnite
+Plains x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Consecrate // Consume.Cast(Bot2.Graveyard.Memnite; Ability: Consecrate; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Consecrate // Consume.Cast(Bot2.Graveyard.Memnite; Ability: Consecrate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Consecrate // Consume; Lightning Bolt
