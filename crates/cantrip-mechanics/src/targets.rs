@@ -1423,6 +1423,12 @@ fn snow_land_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// "Target snow land" (CR 115.1, 205.4g). Avalanche, Balduvian Conjurer, Arcum's Weathervane, Balduvian Frostwaker
 /// and Sculptor of Winter print it.
 pub const SNOW_LAND: TargetSpec = target(snow_land_filter);
+fn snow_land_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    land_you_control_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).supertypes.snow)
+}
+/// "Target snow land you control" (CR 115.1, 205.4g), and "Enchant snow land you control" (CR 303.4a). Avalanche Caller and On Thin
+/// Ice print it.
+pub const SNOW_LAND_YOU_CONTROL: TargetSpec = target(snow_land_you_control_filter);
 /// "Target nonbasic land" (CR 115.1, 205.4a). Wasteland prints it.
 pub const NONBASIC_LAND: TargetSpec = target(nonbasic_land_filter);
 /// "Target nonbasic land an opponent controls" (CR 115.1, 205.4a). Demolition Field and Magmatic Hellkite print it.
