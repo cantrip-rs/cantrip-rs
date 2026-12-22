@@ -1,0 +1,36 @@
+# Dregscape Sliver costs {1}{B}: with enough mana and none of it black it can't be cast; with Mox Jet it is, and the pool is
+# empty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Dregscape Sliver
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Dregscape Sliver.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dregscape Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Dregscape Sliver.Power = 2
+Bot1.Battlefield.Dregscape Sliver.Toughness = 2

@@ -1,0 +1,69 @@
+# "In your graveyard": Bot2's Metallic Sliver card has no unearth, on Bot2's own turn and with {2} in the pool. "Sliver
+# creature card": Bot1's Firdoch Core, a Sliver card but no creature card, has none. Bot1's Metallic Sliver is unearthed, and
+# Unsummon exiles it instead of returning it to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dregscape Sliver
+Faithless Looting
+Metallic Sliver
+Firdoch Core
+Sol Ring
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Faithless Looting
+Metallic Sliver
+Island
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Dregscape Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Metallic Sliver; Firdoch Core)
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Faithless Looting.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Metallic Sliver; Island)
+Bot2.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+! Bot2.Graveyard.Metallic Sliver.Activate(Ability: Unearth)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Graveyard.Firdoch Core.Activate(Ability: Unearth)
+Bot1.Graveyard.Metallic Sliver.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Metallic Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Metallic Sliver
+Bot1.Graveyard = Unsummon; Faithless Looting; Firdoch Core; Show and Tell; Black Lotus
+Bot1.Battlefield = Dregscape Sliver; Omniscience; Sol Ring

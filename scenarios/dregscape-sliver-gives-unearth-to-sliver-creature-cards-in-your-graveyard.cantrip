@@ -1,0 +1,61 @@
+# "Each Sliver creature card in your graveyard has unearth {2}": on turn 3 Sol Ring returns Bot1's Metallic Sliver, which has
+# haste and deals 1. Memnite, no Sliver, in the same graveyard has no unearth. Dregscape Sliver is back in its owner's hand
+# before the end step, and Metallic Sliver is exiled all the same.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dregscape Sliver
+Buried Alive
+Sol Ring
+Unsummon
+Island x3
+Metallic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Dregscape Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Buried Alive.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Metallic Sliver; Memnite)
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Graveyard.Memnite.Activate(Ability: Unearth)
+Bot1.Graveyard.Metallic Sliver.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Metallic Sliver > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Dregscape Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Metallic Sliver.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Exile = Metallic Sliver
+Bot1.Battlefield = Omniscience; Sol Ring
