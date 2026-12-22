@@ -1,0 +1,44 @@
+# Bot1's commander stays in the command zone. Bot2's Grizzly Bears dies in the fight and nothing triggers.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Black Lotus
+Centaur Courser
+Mox Emerald
+Mox Jet
+Fight for the Throne
+Plains x2
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x5
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Centaur Courser.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fight for the Throne.Cast
+Bot1.Target(Bot1.Battlefield.Centaur Courser)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Stack.Count = 0
+? Monarch = (absent)
+[T3 Bot1.Main2]
