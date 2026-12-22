@@ -1,0 +1,11 @@
+{
+  "name": "Scurrilous Sentry",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Knight Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Menace\nWhenever this creature enters or attacks, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+  "keywords": [
+    "Menace"
+  ]
+}
