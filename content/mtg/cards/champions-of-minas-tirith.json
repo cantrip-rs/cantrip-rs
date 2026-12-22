@@ -1,0 +1,8 @@
+{
+  "name": "Champions of Minas Tirith",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "When this creature enters, you become the monarch.\nAt the beginning of combat on each opponent's turn, if you're the monarch, that opponent may pay {X}, where X is the number of cards in their hand. If they don't, they can't attack you this combat."
+}
