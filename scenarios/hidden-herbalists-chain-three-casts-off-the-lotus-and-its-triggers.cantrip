@@ -1,0 +1,40 @@
+# Hidden Herbalists: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, add {G}{G}." With no green land in
+# play, Black Lotus's GGG pays the first Herbalists and each Herbalists trigger's GG pays the next, so all three resolve. A trigger that added only one G
+# would leave the third Herbalists with no mana (CR 207.2c, 603.4, 106.4).
+
+[Bot1 Deck]
+Black Lotus
+Hidden Herbalists
+Hidden Herbalists
+Hidden Herbalists
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hidden Herbalists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hidden Herbalists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hidden Herbalists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Black Lotus

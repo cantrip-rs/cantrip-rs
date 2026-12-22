@@ -1,0 +1,28 @@
+# Hidden Herbalists: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, add {G}{G}." Bot1
+# casts Hidden Herbalists with two Forests and no permanent of Bot1's leaves the battlefield, so the trigger does not go on the stack and no
+# {G}{G} is added; a second Hidden Herbalists cannot be cast (CR 207.2c, 603.4).
+
+[Bot1 Deck]
+Hidden Herbalists
+Hidden Herbalists
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hidden Herbalists.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hidden Herbalists.Cast(Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
