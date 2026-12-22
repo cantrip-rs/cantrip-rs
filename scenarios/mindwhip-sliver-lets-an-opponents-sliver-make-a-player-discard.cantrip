@@ -1,0 +1,50 @@
+# Mindwhip Sliver's granted "{2}, Sacrifice this permanent: Target player discards a card at random. Activate only as a sorcery." is used by Bot2's Metallic
+# Sliver on turn 4, Bot2's own main phase (CR 613.1f). Bot2 pays {2} from two Islands and targets itself ("target player"): Bot2 discards one
+# card at random, its hand going from 5 to 4, and Bot1's five cards stay.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mindwhip Sliver
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindwhip Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Metallic Sliver.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 4
+? Bot2.Graveyard.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 4
+Bot2.Graveyard.Count = 3
