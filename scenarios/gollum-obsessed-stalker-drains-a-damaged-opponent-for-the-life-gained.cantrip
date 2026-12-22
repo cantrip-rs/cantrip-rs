@@ -1,0 +1,66 @@
+# Gollum, Obsessed Stalker hits Bot2 on turn 4 of a three-player game; Grizzly Bears has greater power and is refused as a blocker (CR
+# 702.118b). Bot1 loses 3 to Lightning Bolt and gains 3 from Healing Salve: the 3 gained counts, not the net change. At Bot1's end
+# step Bot2 loses 3 (19 to 16) and Bot3, never dealt damage, loses none. On turn 7 Gollum stays home, but it dealt Bot2 damage "this
+# game", so another 3 gained costs Bot2 3 more (16 to 13).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Gollum, Obsessed Stalker
+Healing Salve
+Healing Salve
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Black Lotus
+Grizzly Bears
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gollum, Obsessed Stalker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot1.Attackers]
+Bot1.Attack(Gollum, Obsessed Stalker > Bot2)
+! Bot2.Block(Grizzly Bears > Gollum, Obsessed Stalker)
+[T5 Bot2.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 16
+? Bot3.Life = 20
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 13
+Bot3.Life = 20
