@@ -1,0 +1,66 @@
+# Market is aftermath (CR 702.127): it is refused from hand (the card's mana is there to pay {2}{U}), and once Farm has resolved
+# and the card is in the graveyard, Market is cast from there, draws two and discards two, and is exiled afterwards (CR 702.127a).
+# Bot1's hand holds four Islands after the Farm cast, so the discard is among them.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Farm // Market
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Farm // Market.Cast(Ability: Market)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Hand.Farm // Market.Cast(Bot2.Battlefield.Ornithopter; Ability: Farm)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Graveyard.Farm // Market.Cast(Ability: Market)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Hand.Count = 4
+Exile = Farm // Market
+Bot1.Graveyard.Count = 2
