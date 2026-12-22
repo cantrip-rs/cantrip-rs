@@ -1,0 +1,55 @@
+# Ardent Plea (mana value 3) is cast from hand on turn 3 off Mox Pearl (W), Mox Sapphire (U) and Mox Jet. Its cascade
+# (CR 702.85a) exiles the Island (a land) and Enlisted Wurm (mana value 6, not less than 3), then Lightning Bolt (mana
+# value 1), which Bot1 casts at Bot2 (20 -> 17). The exiled Island and Enlisted Wurm go to the bottom of the library.
+# Ardent Plea then resolves as an enchantment with exalted (CR 702.83a). Bot1's Ornithopter (0/2) attacks alone, so
+# exalted gives it +1/+1 (1/3) and it deals 1 to Bot2 (17 -> 16).
+
+[Bot1 Deck]
+Ardent Plea
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ornithopter
+Island
+Island
+Island
+Island
+Enlisted Wurm
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ardent Plea.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Ornithopter)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Count = 12
+Exile =
