@@ -1,0 +1,49 @@
+# Backup 1 (CR 702.165a) targeting itself: Golden-Scale Aeronaut gets the +1/+1 counter (2/3 -> 3/4) and nothing is granted,
+# since the target is not another creature. Mother of Runes, on the battlefield, is not given flying: a ground Wall of Wood may block
+# it (Bot2 takes no damage) and Mother has no counter (absent).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Golden-Scale Aeronaut
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Golden-Scale Aeronaut.Cast
+Bot1.Target(Golden-Scale Aeronaut)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Wall of Wood > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Golden-Scale Aeronaut.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Golden-Scale Aeronaut.Power = 3
+Bot1.Battlefield.Golden-Scale Aeronaut.Toughness = 4
+Bot1.Battlefield.Golden-Scale Aeronaut.Keywords = Flying
