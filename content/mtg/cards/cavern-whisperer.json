@@ -1,0 +1,11 @@
+{
+  "name": "Cavern Whisperer",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Nightmare",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Mutate {3}{B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nMenace (This creature can't be blocked except by two or more creatures.)\nWhenever this creature mutates, each opponent discards a card.",
+  "keywords": [
+    "Menace"
+  ]
+}
