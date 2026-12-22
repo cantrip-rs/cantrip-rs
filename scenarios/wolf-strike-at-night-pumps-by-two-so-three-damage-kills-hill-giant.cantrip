@@ -1,0 +1,65 @@
+# Wolf Strike at night (CR 732.2a, 732.2b): Weaver of Blossoms (daybound) makes it day on turn 1. Bot2 casts Hill Giant on turn 2, so turn 3 is day,
+# and Bot1 casts no spell on turn 3 (it plays a land), so turn 4 is night and Weaver turns over.
+# On turn 4 the "if it's night" bonus is read as Wolf Strike resolves: Llanowar Elves (1/1) becomes 3/1 and deals 3 to Hill Giant (3/3), which dies.
+# The damage is the power after the bonus (1 without it would not kill). A first target Bot2 controls is refused, and so is
+# a second target Bot1 controls.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Llanowar Elves
+Wolf Strike
+Weaver of Blossoms
+Forest x19
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Mountain x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Blossom-Clad Werewolf.Transformed = true
+Bot2.Pass
+Bot1.Battlefield.Blossom-Clad Werewolf.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Wolf Strike.Cast
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Blossom-Clad Werewolf)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot2.Graveyard = Hill Giant; Black Lotus
+
+[Expect]
+Turn = 4
+DayNight = Night
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Llanowar Elves.Power = 3
