@@ -1,0 +1,47 @@
+# A player may pay life equal to all they have (CR 119.4): at exactly 4 life Bot1 is offered Slaughter's buyback and pays it, is
+# at 0 life, and loses the next time a player would receive priority (CR 704.5a).
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+Slaughter
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slaughter.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Modes(Buyback—Pay 4 life)
+
+[Expect]
+Bot1.Life = 0
+Bot1.LostTo = Life
+Result = Bot2 won
