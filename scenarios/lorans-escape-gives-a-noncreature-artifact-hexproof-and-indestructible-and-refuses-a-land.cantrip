@@ -1,0 +1,31 @@
+# Loran's Escape, instant {W}: "Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1." Bot1 targets
+# its own Mox Pearl, a noncreature artifact, which is a legal target (CR 115.1). Scry 1 keeps the top Plains on top. Bot1 is refused
+# a Plains, which is neither an artifact nor a creature.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Loran's Escape
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Loran's Escape.Cast(Bot1.Battlefield.Plains)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Loran's Escape.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains |)
+? Bot1.Battlefield.Mox Pearl.Keywords = Hexproof; Indestructible
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl
+Bot1.Battlefield.Mox Pearl.Keywords = Hexproof; Indestructible
+Bot1.Graveyard = Loran's Escape
+Bot1.Library.Count = 12
