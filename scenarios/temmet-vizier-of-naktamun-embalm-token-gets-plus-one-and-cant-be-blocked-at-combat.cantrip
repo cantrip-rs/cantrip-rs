@@ -1,0 +1,69 @@
+# Temmet, Vizier of Naktamun: "At the beginning of combat on your turn, target creature token you control gets +1/+1 until end of turn
+# and can't be blocked this turn" (CR 611.2a, 509.1b) and its embalm {3}{W}{U} (CR 702.128a). Bot1 casts Temmet on turn 1 with Mox Pearl
+# and Mox Sapphire; Bot2's Last Gasp kills it on turn 2 (Mox Jet and an Island pay {1}{B}). On turn 3 Bot1 embalms it from the graveyard
+# with five moxes: the token is a 2/2 white Zombie Human Cleric, and its own beginning-of-combat trigger targets it (the only
+# creature token) on turn 3 and turn 5. On turn 5 it is 3/3 and can't be blocked: Bot2's Memnite may not block it, and it deals 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Temmet, Vizier of Naktamun
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Last Gasp
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Temmet, Vizier of Naktamun.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Temmet, Vizier of Naktamun)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Temmet, Vizier of Naktamun.Activate(Ability: Embalm)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Temmet, Vizier of Naktamun > Bot2)
+! Bot2.Block(Memnite > Temmet, Vizier of Naktamun)
+[Bot1.Main2]
+
+[Expect]
+Exile = Temmet, Vizier of Naktamun
+Bot1.Battlefield.Temmet, Vizier of Naktamun.Power = 3
+Bot1.Battlefield.Temmet, Vizier of Naktamun.Toughness = 3
+Bot2.Life = 17
+Bot1.Battlefield.Temmet, Vizier of Naktamun.Colors = White
+Bot1.Battlefield.Temmet, Vizier of Naktamun.Subtypes = Cleric; Human; Zombie

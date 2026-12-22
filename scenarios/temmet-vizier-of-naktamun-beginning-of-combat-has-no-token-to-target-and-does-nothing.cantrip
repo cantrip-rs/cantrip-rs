@@ -1,0 +1,31 @@
+# Temmet, Vizier of Naktamun: its beginning-of-combat trigger targets a "creature token you control" (CR 115.1, 111.1). Bot1 casts Temmet
+# on turn 1, and it is the only creature on the battlefield and not a token. On turn 3 the trigger has no legal target, so it is removed
+# from the stack (CR 603.3d): Temmet does not pump itself and stays 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Temmet, Vizier of Naktamun
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Temmet, Vizier of Naktamun.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Temmet, Vizier of Naktamun.Power = 2
+Bot1.Battlefield.Temmet, Vizier of Naktamun.Toughness = 2
+Bot2.Life = 20
