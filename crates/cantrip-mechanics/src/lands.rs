@@ -448,6 +448,29 @@ pub const ENTERS_MAY_FETCH_BASIC_TO_HAND: AbilityDef = triggered(
     "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
 );
 
+/// What "you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle" asks.
+const FETCH_BASIC_PLAINS_TO_HAND: Question = Question::new(
+    "SearchLibrary",
+    "search your library for a basic Plains card?",
+    "Reveal it and put it into your hand, then shuffle",
+    "Search",
+    "Don't search",
+);
+
+/// "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then
+/// shuffle." (CR 603.6a, 701.23): asked first, and a declined search shuffles nothing. Ambitious Farmhand and Pilgrim of the
+/// Ages print it.
+pub const ENTERS_MAY_FETCH_BASIC_PLAINS_TO_HAND: AbilityDef = triggered(
+    triggers::THIS_ENTERS,
+    |g, item| {
+        if ask_may_search(g, item.controller, item.object, &FETCH_BASIC_PLAINS_TO_HAND)? {
+            effects::search_for_a_basic_plains_card(g, item)?;
+        }
+        Ok(())
+    },
+    "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
+);
+
 /// What "you may search your library for a basic land card, reveal it, then shuffle and put that card on top" asks.
 pub const FETCH_BASIC_TO_TOP: Question = Question::new(
     "SearchLibrary",

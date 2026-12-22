@@ -2520,6 +2520,17 @@ pub fn return_each_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "Return two target cards from an opponent's graveyard to their hand. Destroy target [permanent]." (CR 608.2b, 608.2c): the
+/// cards of the first two slots go to their owner's hand together, then the permanent of the third is destroyed. Each target
+/// is judged for itself, so one that is gone stops neither of the others. Spurnmage Advocate (attacking creature) and Nullmage
+/// Advocate (artifact or enchantment) print it.
+pub fn return_first_two_targets_to_hand_and_destroy_the_third(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards: Vec<ObjectId> = [0, 1].into_iter().filter_map(|slot| crate::targets::object(g, item, slot)).collect();
+    g.return_to_hand(&cards);
+    crate::destroy_target(g, item, 2);
+    Ok(())
+}
+
 /// "Destroy up to N target [things]" (CR 701.8, 608.2b, 101.4): every object target that is still legal, destroyed together,
 /// so none is gone before another is destroyed. Force of Vigor and Armaggon, Future Shark print it.
 pub fn destroy_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -3238,6 +3249,14 @@ pub fn return_this_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     Ok(())
 }
 
+/// "Put this card from your graveyard into your library [second, third] from the top" (CR 401.7): the ability's own source, with
+/// `ABOVE` cards left on top of it, or on the bottom of a library with fewer. Nothing if it is no longer the object it was by
+/// the time the ability resolves (CR 400.7). Screaming Swarm (second from the top, one above) and Bookwurm (third, two) print it.
+pub fn put_this_into_library_below<const ABOVE: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_into_library(&[item.object], LibraryPlace::FromTop(ABOVE));
+    Ok(())
+}
+
 const MAY_RETURN_THIS_TO_HAND: Question = Question::new("ReturnThis", "return {subject} to its owner's hand?", "", "Return", "Keep");
 
 /// "You may return this [permanent] to its owner's hand" (CR 400.3, 603.5) as the ability resolves: asked only while it is still
@@ -3619,6 +3638,21 @@ pub fn damage_each_creature_with_flying_and_each_player(g: &mut dyn Game, item: 
         .collect();
     hits.extend(g.state().apnap().map(|player| (item.object, Target::Player(player), n)));
     g.damage_together(&hits);
+}
+
+/// "[This] deals N damage to each creature without flying": one damage event for every creature without flying on the
+/// battlefield as the effect is carried out, all dealt together (CR 608.2c, 120.3). Seismic Rupture and Shard Phoenix print it.
+pub fn damage_each_creature_without_flying<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let hits: Vec<(ObjectId, Target, u32)> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| g.chars(id).is(CardType::Creature) && !g.chars(id).keywords.has(Keyword::Flying))
+        .map(|id| (item.object, Target::Object(id), N))
+        .collect();
+    g.damage_together(&hits);
+    Ok(())
 }
 
 /// `damage_each_creature`, answering which creatures were actually dealt damage by it (CR 120.3), for "a creature dealt
