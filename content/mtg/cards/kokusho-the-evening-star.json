@@ -4,7 +4,7 @@
   "type": "Legendary Creature — Dragon Spirit",
   "power": 5,
   "toughness": 5,
-  "oracleText": "Flying\nWhen Kokusho, the Evening Star dies, each opponent loses 5 life. You gain life equal to the life lost this way.",
+  "oracleText": "Flying\nWhen Kokusho dies, each opponent loses 5 life. You gain life equal to the life lost this way.",
   "keywords": [
     "Flying"
   ]
