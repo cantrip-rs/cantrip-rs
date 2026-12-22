@@ -1,0 +1,44 @@
+# Scrapwork Rager: "When this creature enters, you draw a card and you lose 1 life." Cast for {4} from hand, paid with four Moxen
+# (one of them Mox Jet, so the pool is {R}{W}{G}{B} and spent exactly). The eighth card of the library is a Swamp, drawn by the
+# trigger; the pool is empty after the cast, and Bot1 is at 19. The Rager is a 2/2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Scrapwork Rager
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scrapwork Rager.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Scrapwork Rager.Power = 2
+Bot1.Battlefield.Scrapwork Rager.Toughness = 2
+Bot1.Battlefield.Scrapwork Rager.Types = Artifact; Creature
+Bot1.Battlefield.Scrapwork Rager.Subtypes = Horror; Phyrexian
+Bot1.Hand = Island; Island; Swamp
+Bot1.Library.Count = 20

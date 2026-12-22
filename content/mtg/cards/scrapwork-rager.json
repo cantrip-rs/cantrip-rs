@@ -1,0 +1,8 @@
+{
+  "name": "Scrapwork Rager",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Phyrexian Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you draw a card and you lose 1 life.\nUnearth {3}{B} ({3}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+}
