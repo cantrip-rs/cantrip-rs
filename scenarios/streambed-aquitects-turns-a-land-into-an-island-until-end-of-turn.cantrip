@@ -1,0 +1,36 @@
+# Streambed Aquitects: "{T}: Target land becomes an Island until end of turn." Bot2's Forest becomes an Island in place of a
+# Forest (CR 305.7) and taps for {U}; Bot1's Mox Jet, no land, is refused. On turn 4 it is a Forest again and taps for {G} (CR
+# 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Streambed Aquitects
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Streambed Aquitects.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Streambed Aquitects.Activate(Ability: Target land; Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Streambed Aquitects.Activate(Ability: Target land; Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Forest.Subtypes = Island
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {U}
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Forest.Subtypes = Forest
+Bot2.Battlefield.Forest.Activate
+
+[Expect]
+Bot2.Mana = {G}
