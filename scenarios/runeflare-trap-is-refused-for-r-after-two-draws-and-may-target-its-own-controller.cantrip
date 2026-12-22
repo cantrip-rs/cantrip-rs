@@ -1,0 +1,38 @@
+# Runeflare Trap: Bot2 draws two cards on turn 2, its turn draw and Opt's, which is not "three or more": the {R} way is
+# refused with {R}{R}{R} floating. Bot1 then pays the full {4}{R}{R} and targets itself: "damage to target player equal to
+# the number of cards in that player's hand" counts Bot1's 4 cards, not Bot2's 7.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Runeflare Trap
+Mountain x20
+
+[Bot2 Deck]
+Opt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+! Bot1.Hand.Runeflare Trap.Cast(Bot2; Ability: Pay {R})
+? Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Runeflare Trap.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
+Bot1.Life = 16
+Bot2.Life = 20
