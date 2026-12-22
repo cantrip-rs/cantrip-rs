@@ -1,0 +1,53 @@
+# Hellspark Elemental, unearthed for {1}{R} (CR 702.84a): Mox Pearl, Mox Emerald and Mox Sapphire make three mana but no red, so it is
+# refused; a Mountain and Mox Pearl pay it exactly. Turn to Frog then takes away all its abilities until end of turn, "At the
+# beginning of the end step, sacrifice this creature" included. The exile at the end step belongs to the unearth ability that returned
+# it and not to the creature, so it happens anyway.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mountain
+Turn to Frog
+Hellspark Elemental
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hellspark Elemental)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Hellspark Elemental.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Hellspark Elemental.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellspark Elemental.Keywords = Haste; Trample
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Hellspark Elemental)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellspark Elemental.Keywords = (absent)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hellspark Elemental.Power = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Hellspark Elemental
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire

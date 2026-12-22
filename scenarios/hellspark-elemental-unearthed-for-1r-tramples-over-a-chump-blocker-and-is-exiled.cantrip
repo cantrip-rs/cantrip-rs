@@ -1,0 +1,46 @@
+# Hellspark Elemental's unearth costs {1}{R} (CR 702.84a). On turn 1 Bot1 casts it with Mox Ruby and a Mountain and attacks for 3
+# with haste; it is sacrificed at the end step into the graveyard. Bot2 casts Memnite, a 1/1, on turn 2. On turn 3 Bot1 unearths the
+# Elemental with Mox Ruby and the Mountain. Memnite blocks: trample assigns 1 damage to it, and the other 2 go through to Bot2,
+# which goes from 17 to 15. The Elemental dies to the 1 damage and is exiled instead (CR 702.84a).
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Hellspark Elemental
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hellspark Elemental.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hellspark Elemental > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Bot1.Graveyard = Hellspark Elemental
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Hellspark Elemental.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hellspark Elemental > Bot2)
+Bot2.Block(Memnite > Hellspark Elemental)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Exile = Hellspark Elemental
+Bot1.Graveyard.Count = 0
