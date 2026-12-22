@@ -1,0 +1,8 @@
+{
+  "name": "Blightspeaker",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Rebel Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target player loses 1 life.\n{4}, {T}: Search your library for a Rebel permanent card with mana value 3 or less, put it onto the battlefield, then shuffle."
+}

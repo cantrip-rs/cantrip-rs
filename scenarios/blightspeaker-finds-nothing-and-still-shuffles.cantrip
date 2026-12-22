@@ -1,0 +1,65 @@
+# Blightspeaker's search is for a Rebel permanent card with mana value 3 or less (CR 701.23b: the searcher need not find one). This
+# library holds only Mighty Mutanimals (a Rebel of mana value 4) and Bog Smugglers (a Mercenary of mana value 3): neither is on offer.
+# The {4} and {T} are paid as usual, the search finds nothing, and the library is still shuffled (CR 701.24a).
+
+[Bot1 Deck]
+Blightspeaker
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Mighty Mutanimals
+Bog Smugglers
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Blightspeaker.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Blightspeaker.Activate(Ability: Search)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mighty Mutanimals)
+Bot1.Search()
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Blightspeaker.Tapped = true
+Bot1.Battlefield.Mighty Mutanimals = (absent)
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot2.Life = 20
