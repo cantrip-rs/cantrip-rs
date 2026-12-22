@@ -1,0 +1,40 @@
+# Call alone, {4}{W}{U}: four 1/1 white Birds with flying, from a Black Lotus (white), Sol Ring and Mox Sapphire. Beck was not cast,
+# so nothing is drawn: Bot1 keeps the two Islands it had.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Sapphire
+Island
+Beck // Call
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Beck // Call.Cast(Ability: Call)
+? Stack.Call.ManaValue = 6
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield = Island; Mox Sapphire; Sol Ring; Bird Token; Bird Token; Bird Token; Bird Token
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#1.Toughness = 1
+Bot1.Battlefield.Bird Token#1.Colors = White
+Bot1.Battlefield.Bird Token#1.Keywords = Flying
