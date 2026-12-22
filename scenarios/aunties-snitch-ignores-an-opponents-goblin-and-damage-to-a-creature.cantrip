@@ -1,0 +1,53 @@
+# With Auntie's Snitch in Bot1's graveyard, Bot2's Raging Goblin deals combat damage to Bot1: it is not Bot1's Goblin, so
+# nothing triggers. On turn 3 Bot1's own Raging Goblin is blocked by an Ornithopter and deals its damage to that creature,
+# not to a player: again nothing.
+
+[Bot1 Deck]
+Raging Goblin
+Faithless Looting
+Auntie's Snitch
+Gleemox x2
+Island x2
+Hill Giant
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Raging Goblin
+Ornithopter
+Gleemox
+Forest x4
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Auntie's Snitch; Hill Giant)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+[T2 Bot2.CombatDamage]
+? Bot1.Life = 19
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Raging Goblin > Bot2)
+Bot2.Block(Ornithopter > Raging Goblin)
+[T3 Bot1.CombatDamage]
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Auntie's Snitch.Power = 3
+Bot2.Life = 20

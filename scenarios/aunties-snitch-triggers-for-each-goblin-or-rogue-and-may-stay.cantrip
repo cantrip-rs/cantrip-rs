@@ -1,0 +1,46 @@
+# With Auntie's Snitch in the graveyard, a Raging Goblin and a Mountain Bandit both deal combat damage to Bot2: two
+# triggers. Bot1 declines the first and accepts the second.
+
+[Bot1 Deck]
+Mountain Bandit
+Raging Goblin
+Faithless Looting
+Auntie's Snitch
+Gleemox x3
+Hill Giant
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Auntie's Snitch; Hill Giant)
+Bot1.Attack(Mountain Bandit > Bot2; Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard.Auntie's Snitch.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Auntie's Snitch; Craw Wurm
