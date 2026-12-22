@@ -1,0 +1,11 @@
+{
+  "name": "Sandstorm Crasher",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Minotaur Berserker Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Trample\nYou may exert this creature as it attacks. When you do, create a tapped and attacking token that's a copy of target creature you control. Sacrifice the token at the beginning of the next end step. (An exerted creature won't untap during your next untap step.)",
+  "keywords": [
+    "Trample"
+  ]
+}
