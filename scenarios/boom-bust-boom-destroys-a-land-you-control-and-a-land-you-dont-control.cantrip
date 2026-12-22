@@ -1,0 +1,35 @@
+# Boom: "Destroy target land you control and target land you don't control" (CR 608.2b, 701.8a). Turn 1 Bot1 plays Mountain, Bot2 plays
+# Forest on turn 2; on turn 3 Bot1 plays Plains and casts Boom for {1}{R} from Mountain and Plains, targeting its own Plains and Bot2's Forest.
+# Both lands are destroyed: Bot1 keeps Mountain, Bot2 has no lands left, and the split card ends in Bot1's graveyard.
+
+[Bot1 Deck]
+Mountain
+Plains
+Boom // Bust
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boom // Bust.Cast(Ability: Boom)
+Bot1.Target(Bot1.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mountain
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 1
