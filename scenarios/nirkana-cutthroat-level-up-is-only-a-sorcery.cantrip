@@ -1,0 +1,65 @@
+# Nirkana Cutthroat (CR 702.87, level up is sorcery speed): on Bot2's turn 4 Bot1 holds four untapped mana (two Swamps, Mox Jet, Mox Pearl),
+# enough for {2}{B}, yet level up is refused because it is not Bot1's main phase with an empty stack. On Bot1's turn 5 the same ability
+# is offered and the card reaches level 1 (4/3 with deathtouch).
+
+[Bot1 Deck]
+Swamp x2
+Nirkana Cutthroat
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Mountain x7
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nirkana Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nirkana Cutthroat.Power = 3
+? Bot1.Battlefield.Nirkana Cutthroat.Toughness = 2
+? Bot1.Battlefield.Nirkana Cutthroat.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Nirkana Cutthroat.Activate(Ability: Level up)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nirkana Cutthroat.Power = 3
+? Bot1.Battlefield.Nirkana Cutthroat.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nirkana Cutthroat.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nirkana Cutthroat.Counters.Level = 1
+? Bot1.Battlefield.Nirkana Cutthroat.Power = 4
+? Bot1.Battlefield.Nirkana Cutthroat.Toughness = 3
+? Bot1.Battlefield.Nirkana Cutthroat.Keywords = Deathtouch
+
+[Expect]
+Bot1.Battlefield.Nirkana Cutthroat.Counters.Level = 1
+Bot1.Battlefield.Nirkana Cutthroat.Power = 4
