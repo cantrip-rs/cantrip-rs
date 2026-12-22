@@ -1,0 +1,44 @@
+# Hide is {R}{W}: "Put target artifact or enchantment on the bottom of its owner's library." Red and blue mana don't
+# cast it. Bot2's Savannah Lions, neither artifact nor enchantment, are refused; its Sol Ring goes under the last card
+# of its library.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Hide // Seek
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mox Jet
+Sol Ring
+Plains x6
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Hide // Seek.Cast(Bot2.Battlefield.Sol Ring; Ability: Hide; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Hide // Seek.Cast(Bot2.Battlefield.Savannah Lions; Ability: Hide)
+Bot1.Hand.Hide // Seek.Cast(Bot2.Battlefield.Sol Ring; Ability: Hide)
+? Bot1.Mana =
+? Stack.Hide.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library = Plains; Plains; Sol Ring
+Bot2.Battlefield = Mox Jet; Plains; Savannah Lions
+Bot2.Graveyard =

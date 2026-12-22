@@ -1,0 +1,33 @@
+# Hide on Bot2's Crusade, an enchantment: it is put on the bottom of Bot2's library.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Hide // Seek
+Island x15
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Crusade
+Plains x7
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Crusade.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hide // Seek.Cast(Bot2.Battlefield.Crusade; Ability: Hide)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library = Plains; Plains; Crusade
+Bot2.Battlefield = Mox Pearl; Plains
