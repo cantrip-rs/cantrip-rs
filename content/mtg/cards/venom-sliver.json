@@ -1,0 +1,8 @@
+{
+  "name": "Venom Sliver",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sliver creatures you control have deathtouch. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)"
+}
