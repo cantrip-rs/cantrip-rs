@@ -160,6 +160,17 @@ pub fn target_creature_gets_plus_x_x_for_this_power(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// "[Target creature] gets +X/+0 until end of turn, where X is this creature's power" (CR 611.2a, 608.2h): X is worked out once, as the
+/// ability resolves, from the source's power then, or as it last was on the battlefield if it has left (CR 113.7a); a negative power
+/// gives zero (CR 107.1b). With the target illegal the core does not resolve the ability (CR 608.2b). Brambleguard Captain and Gruul
+/// Beastmaster print it.
+pub fn target_creature_gets_plus_x_plus_0_for_this_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let x = crate::targets::power_or_last_known(g, item.object).max(0);
+    crate::pump(g, item.object, creature, x, 0);
+    Ok(())
+}
+
 /// "Until end of turn, target creature gets +`P`/+`T` and gains 'When this creature dies, …'" (CR 611.2a, 613.1f): both are continuous
 /// effects of the resolving spell or ability on its first target, one instruction (CR 608.2b: nothing if it is no longer a legal
 /// target), the granted ability being the card's delayed ability `N`. Fake Your Own Death, Perigee Beckoner and Presumed Dead print it.
@@ -178,6 +189,16 @@ pub fn target_creature_gets_and_gains_dies_trigger<const P: i32, const T: i32, c
 pub fn target_creature_blocks_this_turn_if_able(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
         g.add_effect(item.object, creature, EffectKind::MustBlock, Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// "Target creature doesn't untap during its controller's next untap step" (CR 502.3, 611.2a): the first target stays tapped through the
+/// next untap step of whoever controls it when that step comes, not of the player who controls it as this resolves. Barl's Cage and
+/// Fogwalker print it.
+pub fn target_doesnt_untap_during_its_controllers_next_untap_step(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_effect(item.object, creature, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
     }
     Ok(())
 }
@@ -857,6 +878,14 @@ pub fn plus_one_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
+/// "Draw cards equal to its power" (CR 121.1, 608.2h): the power of the ability's source as the ability resolves, or as it last was on the
+/// battlefield if it has left (CR 113.7a); none for a power of 0 or less (CR 107.1b). Prime Speaker Zegana and Gregor, Shrewd
+/// Magistrate print it.
+pub fn draw_cards_equal_to_this_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards = crate::targets::power_or_last_known(g, item.object).max(0) as u32;
+    draw(g, item, cards)
+}
+
 /// "Put a +1/+1 counter on [this creature] and draw a card" (CR 122.1, 121.1): both, in one effect. The counter goes on only while
 /// the source is still the permanent that triggered (CR 400.7), the card is drawn whatever became of it. Sunstar Lightsmith,
 /// Thought Shucker and Kraum, Violent Cacophony print it.
@@ -1499,6 +1528,20 @@ pub fn may_discard_hand(g: &mut dyn Game, item: &StackItem, question: &'static Q
     Ok(Some(g.discard_hand(player).len() as u32))
 }
 
+const MAY_DISCARD_HAND_TO_DRAW_THAT_MANY: Question =
+    Question::new("Discard", "discard your hand?", "If you do, draw a card for each card discarded this way", "Discard, then draw", "Keep your hand");
+
+/// "You may discard your hand [all the cards in your hand]. If you do, draw a card for each card discarded this way [that many
+/// cards]" (CR 608.2c-d, 701.9, 121.1): asked as the ability resolves; the whole hand goes at once, and how many cards that was is
+/// counted before any is drawn. U.S.S. Enterprise-C, Time-Tossed and Forgotten Creation print it.
+pub fn may_discard_hand_then_draw_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(discarded) = may_discard_hand(g, item, &MAY_DISCARD_HAND_TO_DRAW_THAT_MANY)? {
+        g.draw(item.controller, discarded);
+    }
+    Ok(())
+}
+
+
 /// "Each player discards their hand, then draws seven cards": every player, in turn order from the active player
 /// (CR 101.4), discards together and then draws; nobody is asked, a whole hand leaving nothing to choose. Wheel of Fortune
 /// and Reforge the Soul print it.
@@ -2054,6 +2097,14 @@ pub fn add_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
+/// "Each player discards a card" (CR 701.9, 101.4): each player still in the game chooses in turn order from the active player (APNAP) and
+/// the cards are discarded together; one with no card in hand does not discard. Liliana of the Veil and Stronghold Rats print it.
+pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::each_discards_a_card(g, &players, item.object)?;
+    Ok(())
+}
+
 /// "Each opponent discards a card" (CR 701.9, 101.4): each opponent still in the game chooses in turn order from the active player (APNAP) and the cards are
 /// discarded together; one with no card in hand does not discard. Rank Rat, Aclazotz, Deepest Betrayal and Hopeless Nightmare
 /// print it.
@@ -2189,6 +2240,16 @@ pub fn target_player_discards<const N: u32>(g: &mut dyn Game, item: &StackItem) 
     }
     Ok(())
 }
+
+/// "That player mills that many cards" (CR 701.17a): the player the trigger is about mills the amount it carries, whoever controls
+/// the source. Mindcrank and The Master of Lake-town (the life lost) and The Weaver King (the damage dealt) print it.
+pub fn that_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = item.subject.player() {
+        g.mill(player, item.data[0]);
+    }
+    Ok(())
+}
+
 
 /// "Target player mills N cards" (CR 701.17a): the player the item targeted first, if it is still a legal target as it resolves
 /// (CR 608.2b). Breaking // Entering (eight), Ipnu Rivulet and Restless Reef (four), Masters & Councillors (three) and
@@ -2996,6 +3057,15 @@ pub fn return_this_card_to_battlefield_tapped(g: &mut dyn Game, item: &StackItem
     g.put_onto_battlefield(item.object, item.controller, true)?;
     Ok(())
 }
+
+/// "Put this card from your graveyard onto the battlefield transformed" (CR 712.11a, 400.7): the ability's own source, put onto the
+/// battlefield under its controller with its back face up; nothing if it is no longer the object the ability came from (the core
+/// skips a card that changed zones). Garland, Knight of Cornelia and Startled Awake print it.
+pub fn put_this_card_onto_battlefield_transformed(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.put_onto_battlefield_transformed(item.object, item.controller, false)?;
+    Ok(())
+}
+
 
 /// "Return this [permanent or card] to its owner's hand" (CR 400.3): the ability's own source, from the battlefield or a
 /// graveyard. Nothing if it is no longer the object it was by the time the ability resolves (CR 400.7). Altar of the Wretched
