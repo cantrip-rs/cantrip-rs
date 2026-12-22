@@ -1,0 +1,46 @@
+# Toothy's partner with Pir, Imaginative Rascal (CR 702.124j): Bot1 targets Bot2 with the enters trigger, so Bot2 is asked,
+# finds Pir in its own library, reveals it and shuffles. Toothy is cast on turn 1 for {3}{U} from four Moxen. Bot2's library
+# holds Pir at position 8, below its opening seven Islands.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Toothy, Imaginary Friend
+Island x15
+
+[Bot2 Deck]
+Island x7
+Pir, Imaginative Rascal
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toothy, Imaginary Friend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Pir, Imaginative Rascal)
+? Bot2.Revealed = Pir, Imaginative Rascal
+
+[Expect]
+Bot1.Battlefield.Toothy, Imaginary Friend.Power = 1
+Bot1.Battlefield.Toothy, Imaginary Friend.Toughness = 1
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12

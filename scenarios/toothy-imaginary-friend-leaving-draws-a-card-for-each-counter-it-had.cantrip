@@ -1,0 +1,58 @@
+# Toothy's "When Toothy leaves the battlefield, draw a card for each +1/+1 counter on it" (CR 603.10a, 608.2h): Toothy is
+# cast on turn 1, gets one counter from Bot1's turn-3 draw and one from its turn-5 draw (3/3), then Bot2's Lightning Bolt on
+# turn 6 kills it. Bot1 draws two cards at once from the leave trigger (20 - 7 - 1 - 1 - 2 = 9 cards left). Bot2 has Mox
+# Ruby to pay for the Bolt.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Toothy, Imaginary Friend
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toothy, Imaginary Friend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Toothy, Imaginary Friend)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Toothy, Imaginary Friend = (absent)
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 9
