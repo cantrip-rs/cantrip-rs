@@ -1,0 +1,52 @@
+# Serpent's Gift, instant {2}{G}: "Target creature gains deathtouch until end of turn." Bot1 pays {2}{G} with two Forests and Mox
+# Emerald (the pool is empty after) and gives its Memnite deathtouch in its main phase. Memnite attacks; Bot2's Ornithopter, 0/2,
+# blocks it. One damage is enough to destroy the Ornithopter (CR 702.2b), and it has no power, so Memnite survives.
+# The deathtouch is gone at the next turn.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Memnite
+Serpent's Gift
+Forest
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Serpent's Gift.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Memnite
+Bot1.Graveyard = Serpent's Gift
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20
