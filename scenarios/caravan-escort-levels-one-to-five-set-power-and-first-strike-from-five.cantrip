@@ -1,0 +1,78 @@
+# Caravan Escort (CR 711.2a, CR 702.87): 1/1 at level 0, 2/2 at levels 1-4 (first and last of the band), 5/5 with first strike
+# at level 5 (first of the next band). Level up {2} is paid from moxen and lands. Level 4 keeps no first strike.
+
+[Bot1 Deck]
+Plains
+Caravan Escort
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Caravan Escort.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caravan Escort.Power = 1
+? Bot1.Battlefield.Caravan Escort.Toughness = 1
+? Bot1.Battlefield.Caravan Escort.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Caravan Escort.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caravan Escort.Counters.Level = 1
+? Bot1.Battlefield.Caravan Escort.Power = 2
+? Bot1.Battlefield.Caravan Escort.Toughness = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Caravan Escort.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caravan Escort.Counters.Level = 2
+? Bot1.Battlefield.Caravan Escort.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Caravan Escort.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caravan Escort.Counters.Level = 3
+? Bot1.Battlefield.Caravan Escort.Power = 2
+Bot1.Battlefield.Caravan Escort.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caravan Escort.Counters.Level = 4
+? Bot1.Battlefield.Caravan Escort.Power = 2
+? Bot1.Battlefield.Caravan Escort.Keywords = (absent)
+Bot1.Battlefield.Caravan Escort.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caravan Escort.Counters.Level = 5
+? Bot1.Battlefield.Caravan Escort.Power = 5
+? Bot1.Battlefield.Caravan Escort.Toughness = 5
+? Bot1.Battlefield.Caravan Escort.Keywords = FirstStrike
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Caravan Escort.Counters.Level = 5
+Bot1.Battlefield.Caravan Escort.Power = 5
+Bot1.Battlefield.Caravan Escort.Toughness = 5
+Bot1.Battlefield.Caravan Escort.Keywords = FirstStrike
