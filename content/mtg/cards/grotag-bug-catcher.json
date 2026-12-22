@@ -1,0 +1,11 @@
+{
+  "name": "Grotag Bug-Catcher",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever this creature attacks, it gets +1/+0 until end of turn for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+  "keywords": [
+    "Trample"
+  ]
+}
