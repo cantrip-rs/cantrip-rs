@@ -37,7 +37,7 @@ static EXILE_FOR_LESS: pay::PayRule = pay::PayRule {
 /// artifact, creature and enchantment is allowed, since some X would allow it.
 fn artifact_creature_or_enchantment_with_mana_value_x_or_less(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     targets::artifact_creature_or_enchantment_filter(q, asker, t)
-        && t.object().is_some_and(|id| q.announced_x().is_none_or(|x| q.mana_value(id) <= x))
+        && t.object().is_some_and(|id| targets::mana_value_is_x_or_less(q, id))
 }
 
 pub static CARD: CardDef = CardDef {
