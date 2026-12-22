@@ -1,0 +1,55 @@
+# Círdan the Shipwright: "Whenever Círdan enters or attacks". On turn 1 every vote is for Bot2, and Bot1 and Bot3 put nothing onto the
+# battlefield. On turn 4 Círdan attacks Bot3 and every vote is for Bot1, who draws three cards; Bot2 puts its Forest onto the
+# battlefield, untapped, and Bot3 again puts nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Círdan the Shipwright
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Círdan the Shipwright.Cast
+Bot1.ChoosePlayer(Bot2)
+Bot2.ChoosePlayer(Bot2)
+Bot3.ChoosePlayer(Bot2)
+Bot1.Choose()
+Bot3.Choose()
+? Bot2.Library.Count = 11
+[T4 Bot1.Main1]
+? Bot1.Library.Count = 17
+Bot1.Attack(Círdan the Shipwright > Bot3)
+Bot1.ChoosePlayer(Bot1)
+Bot2.ChoosePlayer(Bot1)
+Bot3.ChoosePlayer(Bot1)
+! Bot2.Choose(Forest; Island)
+Bot2.Choose(Forest)
+Bot3.Choose()
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 14
+Bot2.Battlefield = Forest
+Bot2.Battlefield.Forest.Tapped = false
+Bot3.Battlefield =
+Bot3.Life = 17
