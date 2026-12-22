@@ -1,0 +1,6 @@
+{
+  "name": "Hanna's Custody",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "All artifacts have shroud. (They can't be the targets of spells or abilities.)"
+}
