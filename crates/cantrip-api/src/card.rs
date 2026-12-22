@@ -850,7 +850,8 @@ pub struct TargetSpec {
     /// "If this spell was kicked, instead choose ..." (CR 702.33a, 601.2b-c) or "If this spell was bargained, ..." (CR
     /// 702.166a): the slot's smallest and largest number of targets when the spell was kicked or bargained (its optional
     /// additional cost paid), or the ability's source was kicked, in place of `min` and `max`. The cost is announced before the
-    /// targets are chosen, so the slot is asked once it is known (`TargetSpec::when_paid`).
+    /// targets are chosen, so the slot is asked once it is known (`TargetSpec::when_paid`). A bound of `ANOTHER_EACH` is the
+    /// printed one and one more for each time it was.
     pub if_paid: Option<(u32, u32)>,
     /// "If the gift was promised, instead choose ..." (CR 702.174a, 601.2b-c): the slot's smallest and largest number of
     /// targets when the spell's gift was promised, in place of `min` and `max`. The gift is announced before the targets
@@ -923,6 +924,10 @@ impl TargetSpec {
     /// choose, so the others keep their places (CR 800.4a). Its `min` is 0.
     pub const EACH_OPPONENT: u32 = u32::MAX - 2;
 
+    /// A bound of `if_paid` that is this is the slot's own `min` or `max` and one more for each time the spell was kicked:
+    /// "choose another target for each time this spell was kicked" (CR 702.33d, 601.2c, `another_for_each_kick`).
+    pub const ANOTHER_EACH: u32 = u32::MAX - 1;
+
     /// Whether a legal target must exist to announce at all (CR 601.2c): a counted slot may be of zero.
     pub const fn required(&self) -> bool {
         self.min > 0 && self.min != TargetSpec::COUNTED
@@ -932,8 +937,11 @@ impl TargetSpec {
     /// times kicked, or 1 for a bargain): with the bounds `if_paid` gives when it was (CR 702.33a, 702.166a, 601.2c),
     /// otherwise as printed.
     pub const fn when_paid(self, paid: u32) -> TargetSpec {
+        const fn bound(given: u32, printed: u32, paid: u32) -> u32 {
+            if given == TargetSpec::ANOTHER_EACH { printed.saturating_add(paid) } else { given }
+        }
         match self.if_paid {
-            Some((min, max)) if paid > 0 => TargetSpec { min, max, if_paid: None, ..self },
+            Some((min, max)) if paid > 0 => TargetSpec { min: bound(min, self.min, paid), max: bound(max, self.max, paid), if_paid: None, ..self },
             _ => self,
         }
     }
@@ -2260,11 +2268,13 @@ impl Divide {
 ///
 /// A kicker whose cost is not mana (Kicker - Sacrifice an artifact or creature, CR 702.33a) is announced the same way, but
 /// paying it is being kicked: `cantrip_mechanics::kicker::non_mana` sets `kicked` instead of `paid`, and every rule that reads "if this spell
-/// was kicked" reads it.
+/// was kicked" reads it. On a card that has a `kicker` too it is the second of "Kicker [cost 1] and/or [cost 2]" (CR 702.33b,
+/// `cantrip_mechanics::kicker::and_or`): paying it kicks the spell once more and makes it `paid`, which says which kicker was paid
+/// (CR 702.33f).
 #[derive(Clone, Copy)]
 pub struct OptionalCost {
     pub cost: Cost,
-    /// Paying it kicks the spell (CR 702.33a): the spell is `kicked` once rather than `paid`.
+    /// Paying it kicks the spell (CR 702.33a): the spell is `kicked` once rather than `paid` (both, beside a `kicker`).
     pub kicker: bool,
     /// Paid any number of times (CR 702.56a: replicate's "you may pay [cost] any number of times"): the count is
     /// announced before any target, as a multikicker's is, and the trigger of the ability that offers it fires with how
@@ -7180,6 +7190,17 @@ fn rebound_resolves(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 #[cfg(test)]
 mod tests {
     use super::{read_zone_words as zone_words, ZoneWords};
+
+    /// "Choose any target, then choose another target for each time this spell was kicked" (CR 702.33d, 601.2c): the printed
+    /// number and one more for each kick, at both ends, where a plain `if_paid` gives the numbers themselves.
+    #[test]
+    fn a_slot_has_another_target_for_each_kick() {
+        let bounds = |slot: super::TargetSpec, paid| { let s = slot.when_paid(paid); (s.min, s.max) };
+        let one = crate::target(|_, _, _| true);
+        let each = one.another_for_each_kick();
+        assert_eq!([0, 1, 2, 300].map(|kicks| bounds(each, kicks)), [(1, 1), (2, 2), (3, 3), (301, 301)]);
+        assert_eq!([0, 1, 2].map(|kicks| bounds(one.if_paid(0, 5), kicks)), [(1, 1), (0, 5), (0, 5)]);
+    }
 
     /// The words read from a zone-change trigger condition (`CardTable::new`): only its condition, a list's commas included,
     /// is read, and "from anywhere other than ..." is about leaving the zones it doesn't name.

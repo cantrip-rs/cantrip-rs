@@ -1243,6 +1243,12 @@ impl TargetSpec {
         TargetSpec { if_paid: Some((min, max)), ..self }
     }
 
+    /// "Then choose another target ... for each time this spell was kicked" (CR 702.33d, 601.2c): the slot with as many more
+    /// targets as the times it was kicked, each another one. Comet Storm and Strength of the Tajuru print it.
+    pub const fn another_for_each_kick(self) -> TargetSpec {
+        self.if_paid(TargetSpec::ANOTHER_EACH, TargetSpec::ANOTHER_EACH)
+    }
+
     /// "If the gift was promised, instead choose between `min` and `max` of these targets" (CR 702.174a, 601.2c): Dewdrop
     /// Cure's "up to two target creature cards ... If the gift was promised, instead ... up to three" is
     /// `between(0, 2).if_promised(0, 3)`.

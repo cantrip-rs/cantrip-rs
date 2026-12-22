@@ -115,7 +115,8 @@ pub struct ObjRow {
     pub kicked: u32,
     /// How many times its `optional_cost` (an additional cost that is not kicker: bargain, teamwork, behold, blight,
     /// CR 601.2b) was paid as it was cast, carried from the spell to the permanent it becomes. Kept apart from `kicked`
-    /// so a card with kicker and another optional cost is not ambiguous.
+    /// so a card with kicker and another optional cost is not ambiguous. 1 too for the second of two kickers (CR 702.33b,
+    /// 702.33f), which `kicked` counts with the first.
     pub paid: u32,
     /// The opponent its gift was promised to as it was cast (CR 702.174k), carried from the spell to the permanent it
     /// becomes: "if its gift cost was paid" (CR 702.174b). A copy of the spell has it too (CR 707.10); a permanent
@@ -1614,12 +1615,12 @@ pub struct StackItem {
     pub x: u32,
     /// How many times it was kicked (CR 702.33).
     pub kicked: u32,
-    /// What its target slots' `TargetSpec::COUNTED` read as they were chosen (CR 601.2c, 603.3d): a spell's X, or else the
-    /// times it was kicked; an activated ability's X; a triggered ability's count it was given (`PendingTrigger::count`), or
+    /// What its target slots' `TargetSpec::COUNTED` read as they were chosen (CR 601.2c, 603.3d): a spell's X, or the times it
+    /// was kicked where it has none; an activated ability's X; a triggered ability's count it was given (`PendingTrigger::count`), or
     /// else its source's X or times kicked. Read again as its targets are judged together anew (`TargetSpec::together`, CR
     /// 115.7, 608.2b).
     pub counted: u32,
-    /// How many times its `optional_cost` was paid (CR 601.2b, 707.10: a copy has the same).
+    /// How many times its `optional_cost` was paid (CR 601.2b, 707.10: a copy has the same); 1 for the second of two kickers.
     pub paid: u32,
     /// Which way it was cast (0 for the mana cost, n for the nth alternative cost), or activated.
     pub way: u8,

@@ -409,9 +409,16 @@ pub(crate) fn cast(
         extra = add_extra_totals(extra, optional.cost).ok_or(Stop::Cancel)?;
         cost.mana = cost.mana.plus(&optional.cost.mana);
         if optional.kicker {
-            // Kicker with a cost that is not mana (CR 702.33a): paying it is kicking the spell, once (CR 702.33d).
+            // Kicker with a cost that is not mana (CR 702.33a): paying it is kicking the spell, once (CR 702.33d). Beside a
+            // `kicker` it is the second of the two "kicker [cost 1] and/or [cost 2]" gives (CR 702.33b), and `paid` too, so
+            // "if it was kicked with its [B] kicker" (CR 702.33f) reads which of them was paid.
+            let second = u32::from(def.kicker.is_some());
             item.kicked = 1;
-            cx.st().update_obj(spell, |o| o.kicked = 1);
+            item.paid = second;
+            cx.st().update_obj(spell, |o| {
+                o.kicked = 1;
+                o.paid = second;
+            });
         } else {
             item.paid = 1;
             cx.st().update_obj(spell, |o| o.paid = 1);
@@ -489,9 +496,10 @@ pub(crate) fn cast(
     } + bend.x;
     // A part of an additional cost whose X measures what it takes ("sacrifice X creatures", Immoral Bargain; casualty X's "a
     // creature with power X or greater") announces X with the spell though its mana cost has none (CR 107.3a, 601.2b), up to
-    // what could pay it (`spell_measured_most`). Read from each cost as it stands: the totals leave out the parts that take
-    // permanents chosen (`add_extra_totals`).
-    let measured: Vec<pay::PayPart> = extra_parts.iter().flat_map(|(_, c)| c.parts.iter()).filter(|p| p.measures_x()).collect();
+    // what could pay it (`spell_measured_most`). So does one of the alternative cost it is cast for (CR 118.9): "exile a blue
+    // card with mana value X from your hand rather than pay this spell's mana cost" (Disrupting Shoal). Read from each cost as
+    // it stands: the totals leave out the parts that take permanents chosen (`add_extra_totals`).
+    let measured: Vec<pay::PayPart> = cost.parts.iter().chain(extra_parts.iter().flat_map(|(_, c)| c.parts.iter())).filter(|p| p.measures_x()).collect();
     let measured_x = !measured.is_empty();
     // A part with X as its number other than life's (blight X: Soul Immolation) announces X with the spell though its mana
     // cost has none (CR 107.3a, 601.2b), as far as its text allows (`x_rule`).
@@ -508,24 +516,37 @@ pub(crate) fn cast(
     if !crate::x_rules::defines(def.x_rule) && x_only_zero(def.x_cant_be_zero, def.cost.x, x_symbols) {
         return Err(Stop::Cancel);
     }
-    if x_symbols > 0 || def.kicker.is_some() || extra.pays_x_life() || parts_x || measured_x || crate::x_rules::defines(def.x_rule) {
+    // CR 601.2b: a kicker with no {X} of its own (buyback's, multikicker's) and an X are two announcements, each asked on its
+    // own: how many times it is kicked first, then X, with the kicks in the total it is announced for (CR 601.2f). A kicker
+    // {X} is the one announcement: X is what it is kicked with.
+    let x_too = def.kicker.is_none_or(|k| k.cost.x == 0) && (x_symbols > 0 || extra.pays_x_life() || parts_x || measured_x || crate::x_rules::defines(def.x_rule));
+    // How many times its `kicker` was paid: `kicked` counts a second kicker's too (CR 702.33b, 702.33d).
+    let mut kicks: u32 = 0;
+    for kicker in [def.kicker.map(Some), x_too.then_some(None)].into_iter().flatten() {
+        // Whether this announcement is X's, and so what its text and its costs say of X is said of it.
+        let of_x = kicker.is_none_or(|k| k.cost.x > 0);
+        let measured = if of_x { &measured[..] } else { &[] };
+        let less_each = if of_x { less_each } else { 0 };
+        let x_rule = def.x_rule.filter(|_| of_x);
         // "Spend only black mana on X" (CR 107.3, 601.2h): the X announced, its mana cost's or its kicker's, is generic mana
         // only that mana may pay (`ManaCost::plus_x`).
-        cost.mana = cost.mana.with_x_mana(spell_x_mana(cx, spell, def));
+        if of_x {
+            cost.mana = cost.mana.with_x_mana(spell_x_mana(cx, spell, def));
+        }
         let base = cost.mana;
         // X paid in life is announced up to the life there is (CR 119.4), and X creatures sacrificed up to the creatures there
         // could be once the mana is made (CR 601.2b, 601.2g-h).
-        let cap: u32 = if extra.pays_x_life() {
+        let cap: u32 = if of_x && extra.pays_x_life() {
             payable_life_for(cx, player, Some(CostFor::Spell)).max(0) as u32
-        } else if measured_x {
+        } else if !measured.is_empty() {
             // What could pay it once the mana abilities have had their chance (CR 601.2g-h): as many permanents as there could be
             // then, the most power one could have then; the payment refuses an X what is there can't pay.
             spell_measured_most(cx, spell, player, measured.iter().copied())
-        } else if parts_x {
+        } else if of_x && parts_x {
             // A part's X has no bound of its own ("blight X" puts as many counters as X is, CR 701.68a): what its text says
             // (`x_rule`, below), the payment refusing what can't be paid.
             i32::MAX as u32
-        } else if let Some(more) = def.kicker.and_then(|k| k.extra).filter(|_| def.kicker.is_some_and(|k| k.multi)) {
+        } else if let Some(more) = kicker.and_then(|k| k.extra).filter(|_| kicker.is_some_and(|k| k.multi)) {
             // A multikicker whose cost is more than mana (Squad--Exile four cards from your graveyard): announced as many
             // times as its whole cost could be paid (CR 601.2b, 118.3), the kicker's mana apart, which the payment judges as it
             // does for any multikicker. What could be paid counts what the mana abilities activated before the costs are paid
@@ -540,7 +561,7 @@ pub(crate) fn cast(
             // every total `payable_after_life` tries for n - and no printed multikicker or squad cost has one.
             let paid_with = extra;
             let feed = mana_feed(cx, player);
-            let kicker_mana = def.kicker.map_or(ManaCost::ZERO, |k| k.cost);
+            let kicker_mana = kicker.map_or(ManaCost::ZERO, |k| k.cost);
             let bound = multikick_most(cx, player, spell, &more, &feed, most_x(base.plus(&kicker_mana), kicker_mana.mana_value()));
             let payable = |n: u32| {
                 // Kicks whose parts and the rest's come to more than a cost holds can't be paid (`add_extra_totals`, which
@@ -559,13 +580,13 @@ pub(crate) fn cast(
         } else {
             // X paid in mana, a kicker paid any number of times, or permanents sacrificed for {1} less each: no bound play
             // can reach (CR 107.3, 601.2b), only what the total's 32-bit count holds (`most_x`).
-            let per = match def.kicker {
+            let per = match kicker {
                 Some(k) if k.cost.x > 0 => u32::from(k.cost.x),
                 Some(k) => k.cost.mana_value(),
                 None if less_each > 0 => u32::from(less_each),
                 None => u32::from(x_symbols),
             };
-            let most = most_x(def.kicker.map_or(base, |k| base.plus(&ManaCost { x: 0, ..k.cost })), per);
+            let most = most_x(kicker.map_or(base, |k| base.plus(&ManaCost { x: 0, ..k.cost })), per);
             // A required cast's X paid in mana is no more than all that could pay it (`x_bound`), which no completed payment
             // passes: its search (`required`) has as many X to try as could be paid. One sacrificing permanents for {1} less
             // each is bounded by the permanents (`x_bound` counts them). Where a mana ability does something besides adding mana
@@ -579,16 +600,16 @@ pub(crate) fn cast(
         };
         // An X its text bounds (CR 107.3a: "X can't be greater than ...", Winter's Chill) is announced no higher.
         let x_asker = Asker::spell(spell, player);
-        let cap = cap.min(crate::x_rules::upper(cx, &x_asker, def.x_rule, targets));
+        let cap = cap.min(crate::x_rules::upper(cx, &x_asker, x_rule, targets));
         // An X that can't be 0 starts at 1 (CR 107.3a). A kicker with {X} announces 0 as not kicking it, so a kicked one
         // has X 1 or more as it is.
-        let least = if def.kicker.is_none() && less_each == 0 { u32::from(least_x(def.x_cant_be_zero)) } else { 0 };
+        let least = if kicker.is_none() && less_each == 0 { u32::from(least_x(def.x_cant_be_zero)) } else { 0 };
         // "One or more" (`PayRule::least`) where a part's X measures what it takes.
         let least = measured.iter().fold(least, |least, p| least.max(p.rule.least));
         // An X paid in mana - the {X} of the cost, or a kicker's - and what the total comes to at each X (`x_total`): what
         // the cost is once it is announced, and what the advice of how much X could be paid judges it by, with the
         // targets still to be chosen and the cost changes they may meet (CR 601.2c, 601.2f).
-        let paid = match def.kicker {
+        let paid = match kicker {
             Some(k) if k.cost.x > 0 => Some((Some(ManaCost { x: 0, ..k.cost }), u32::from(k.cost.x))),
             None if x_symbols > 0 && less_each == 0 => Some((None, u32::from(x_symbols))),
             _ => None,
@@ -611,21 +632,22 @@ pub(crate) fn cast(
             bent: bent_generic,
             takes: takes_a_permanent(&cost) || takes_a_permanent(&extra) || extra_parts.iter().any(|(_, c)| takes_a_permanent(c)),
         });
-        let announced = match crate::x_rules::choose(cx, &x_asker, def.x_rule, least, cap, paid.as_ref())? {
+        let announced = match crate::x_rules::choose(cx, &x_asker, x_rule, least, cap, paid.as_ref())? {
             Some(n) => n,
-            None => announce_x(cx, player, spell, base, def.kicker, paid.as_ref(), least, cap, false, less_each,
+            None => announce_x(cx, player, spell, base, kicker, paid.as_ref(), least, cap, false, less_each,
                 // How many "sacrifice any number" takes is captioned by the reduction it buys (`advice::sacrifices_for_reduction`).
-                if less_each > 0 { "" } else { measured.first().copied().or_else(|| extra.parts.iter().find(|p| p.x)).map_or("", |p| p.rule.governs) })?,
+                if less_each > 0 { "" } else { measured.first().copied().or_else(|| extra.parts.iter().find(|p| of_x && p.x)).map_or("", |p| p.rule.governs) })?,
         };
         let n = announced;
-        if let Some(k) = def.kicker {
+        if let Some(k) = kicker {
             if k.cost.x > 0 {
                 // Kicker {X} (CR 702.33a, 107.3): X is the number announced, and kicked when it is not 0.
                 cost.mana = paid.as_ref().map_or_else(|| kicker_total(cost.mana, k, n), |c| Some(x_total(c, n))).ok_or(Stop::Cancel)?;
-                item.kicked = u32::from(n > 0);
+                kicks = u32::from(n > 0);
+                item.kicked += kicks;
                 item.x = n;
                 cx.st().update_obj(spell, |o| {
-                    o.kicked = u32::from(n > 0);
+                    o.kicked = item.kicked;
                     o.x = n;
                 });
             } else {
@@ -639,8 +661,9 @@ pub(crate) fn cast(
                     for i in 0..usize::try_from(n).map_err(|_| Stop::Cancel)? { extra_parts.push((CostOrigin::Kicker(i), more)); }
                     extra = add_extra_totals(extra, kicked).ok_or(Stop::Cancel)?;
                 }
-                item.kicked = n;
-                cx.st().update_obj(spell, |o| o.kicked = n);
+                kicks = n;
+                item.kicked = item.kicked.checked_add(n).ok_or(Stop::Cancel)?;
+                cx.st().update_obj(spell, |o| o.kicked = item.kicked);
             }
         } else if less_each > 0 {
             // "Sacrifice any number of permanents" (Rottenmouth Viper) announces how many, which is no X: the spell's mana
@@ -726,8 +749,8 @@ pub(crate) fn cast(
         cx.st().update_obj(spell, |o| o.gift = Some(to));
     }
     // CR 601.2c: targets slot by slot, where they were not announced with the action; a slot counted by X or by the
-    // times it was kicked is judged by what was announced.
-    item.counted = if item.x > 0 { item.x } else { item.kicked };
+    // times it was kicked is judged by what was announced: X where the spell has one, 0 included (CR 107.3b), else the kicks.
+    item.counted = if item.x > 0 || x_too || def.cost.x > 0 { item.x } else { item.kicked };
     let counted = u32::from(item.counted);
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
@@ -813,7 +836,7 @@ pub(crate) fn cast(
     let x_cost = cost.mana.x > 0
         || bend.x > 0
         || (instead_x && !by.life_for_mana_value)
-        || def.kicker.is_some_and(|k| k.cost.x > 0 && item.kicked > 0);
+        || def.kicker.is_some_and(|k| k.cost.x > 0 && kicks > 0);
     // CR 118.8, 601.2f: an additional cost a static ability applies to the spell ("spells cost an additional 'Sacrifice a
     // Swamp' to cast", Drought) joins the total as one of its own parts, its permanents chosen as it is paid (CR 601.2h); a
     // cast that cannot pay it is taken back.
@@ -870,7 +893,7 @@ pub(crate) fn cast(
     // it may come to (Trinisphere), after every increase and reduction, before the total is locked in and paid.
     cost.mana = at_least(cost.mana, least);
     // CR 701.67b: the tapping pays only the generic mana of the waterbend cost, whatever else the total has.
-    let waterbend = def.kicker.filter(|k| k.waterbend).map_or(0, |k| k.cost.generic * item.kicked)
+    let waterbend = def.kicker.filter(|k| k.waterbend).map_or(0, |k| k.cost.generic * kicks)
         + bend.generic
         + u32::from(bend.x) * u32::from(item.x);
     let life_owed = cost.life() + extra.life() + life + u32::from(x_life);
@@ -890,7 +913,7 @@ pub(crate) fn cast(
     }
     // Each waterbend cost paid is one waterbend (CR 701.67c): the additional costs', a waterbend kicker's each time, and the alternative
     // cost a permission names as a waterbend (Hama, the Bloodbender's) apart from them, its {0} included (CR 118.5).
-    let waterbends = u32::from(bend.generic > bent_generic || bend.x > 0) + u32::from(bent) + if def.kicker.is_some_and(|k| k.waterbend) { item.kicked } else { 0 };
+    let waterbends = u32::from(bend.generic > bent_generic || bend.x > 0) + u32::from(bent) + if def.kicker.is_some_and(|k| k.waterbend) { kicks } else { 0 };
     // What the caster's rules for paying mana costs let be spent on the mana cost's share, asked of the spell as it is paid
     // for (CR 609.4b, 601.2h).
     let mana_cost_any = if any_type_part(&mana_cost_share) {

@@ -249,6 +249,8 @@ mod divided_activation_tests;
 #[cfg(test)]
 mod waterbend_x_tests;
 #[cfg(test)]
+mod x_and_kicks_tests;
+#[cfg(test)]
 mod x_mana_tests;
 #[cfg(test)]
 mod x_paid_tests;

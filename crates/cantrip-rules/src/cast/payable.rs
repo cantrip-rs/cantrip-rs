@@ -803,7 +803,8 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         }
         (deltas_watched(cx, &a.changers, player, costed, None, targets, earlier, Some(watching)), of_targets.map(|_| targets.to_vec()))
     };
-    let counted = if n > 0 { n } else { announced.kicked };
+    // `n` is X, a kicker {X}'s included: what a counted slot of a spell or ability that announces one reads, at 0 too.
+    let counted = n;
     let mut budget = ANNOUNCEMENT_BUDGET;
     // The number an activated ability's text gives as X, where it does (`activate`).
     let counted = ability.and_then(|d| d.counted_by).map_or(counted, |count| count(&view, &asker));

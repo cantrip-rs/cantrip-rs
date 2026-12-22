@@ -655,7 +655,8 @@ mod tests {
     /// A measured cost (`measured`, a part whose X measures what it takes, `PayPart::measures_x`: "Exile X creature cards from
     /// your graveyard", "Sacrifice a creature with mana value X") is announced with an activated ability's own cost (CR 107.3a,
     /// 601.2b by way of 602.2b), or a spell's additional or optional cost ("Sacrifice X creatures", Immoral Bargain; casualty X)
-    /// with the spell's X (`cast`), up to what could pay it (`PayRule::most`), and "collect evidence X", as any other part with X
+    /// or an alternative cost ("exile a blue card with mana value X from your hand", Disrupting Shoal: the only part of X an
+    /// alternative cost has) with the spell's X (`cast`), up to what could pay it (`PayRule::most`), and "collect evidence X", as any other part with X
     /// as its number (`PayParts::one_x`), is chosen only as a resolving payment is paid (CR 107.3f).
     ///
     /// A measured cost is one part of X an activated ability's cost has. Another is a "−X" loyalty cost (`pay::source::LOYALTY_DOWN` with X as its
@@ -681,6 +682,9 @@ mod tests {
             assert!(def.splice.is_none_or(|s| s.cost.mana.x == 0 && !s.cost.parts.has_x()), "{}: a splice cost has an X", def.name);
             for cost in def.additional_cost.iter().chain(def.optional_cost.iter().map(|o| &o.cost)) {
                 assert!(cost.parts.iter().all(|p| !p.x || p.measures_x() || x_life(p) || x_blight(p) || x_bent(p)), "{}: a spell's cost has a part of X that is no measured cost, X life, blight X or waterbend X", def.name);
+            }
+            for way in def.ways {
+                assert!(way.cost.parts.iter().all(|p| !p.x || p.measures_x()), "{}: an alternative cost has a part of X that is no measured cost", def.name);
             }
             for ability in def.abilities.iter().chain(def.delayed.iter()) {
                 if let AbilityDef::Activated(a) = ability {
