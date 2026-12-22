@@ -1,0 +1,44 @@
+# Rotting Rats in a game of three: "each player discards a card" is all three. They choose in turn order (CR 101.4): Bot1 its
+# Swamp, Bot2 its Memnite, Bot3 its Ornithopter, and no card has been discarded while Bot3 still has to choose.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Rotting Rats
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Bot3 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rotting Rats.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Swamp)
+Bot2.Choose(Memnite)
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard.Count = 0
+Bot3.Choose(Ornithopter)
+
+[Expect]
+Bot1.Graveyard = Swamp
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 6

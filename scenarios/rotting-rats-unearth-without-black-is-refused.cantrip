@@ -1,0 +1,42 @@
+# Rotting Rats: unearth {1}{B} (CR 702.84a) needs black, and the mana on turn 5 has none: Mox Ruby, Mox Pearl and an Island. Mox Jet
+# is not in play, so the unearth is refused and the Rats stay in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Rotting Rats
+Mox Pearl
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Rotting Rats; Island)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {W}{U}{R}
+! Bot1.Graveyard.Rotting Rats.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {W}{U}{R}
+[Bot1.End]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Faithless Looting; Island; Rotting Rats
