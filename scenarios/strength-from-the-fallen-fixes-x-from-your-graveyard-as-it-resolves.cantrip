@@ -1,0 +1,77 @@
+# Strength from the Fallen: "target creature gets +X/+X until end of turn, where X is the number of creature cards in your
+# graveyard." Turn 3: Bot1's graveyard holds Memnite and Ornithopter besides Lotuses and Bolts, and Bot2's a Phyrexian Walker,
+# which does not count: X is 2 and Savannah Lions are 4/3. A second Memnite dies afterwards and they stay 4/3, X being fixed as
+# the ability resolved (CR 608.2h). Exploration then triggers it again with X of 3: 7/6. A second one gives Bot2's Memnite
+# +3/+3. On turn 4 the Lions are 2/1.
+
+[Variant]
+Bot1: hand 17; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Memnite x2
+Ornithopter
+Savannah Lions
+Lightning Bolt x4
+Strength from the Fallen
+Exploration x2
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Strength from the Fallen.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Savannah Lions; Strength from the Fallen
+? Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 7
+? Bot1.Battlefield.Savannah Lions.Toughness = 6
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
