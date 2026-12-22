@@ -1,0 +1,6 @@
+{
+  "name": "Erratic Mutation",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Choose target creature. Reveal cards from the top of your library until you reveal a nonland card. That creature gets +X/-X until end of turn, where X is that card's mana value. Put all cards revealed this way on the bottom of your library in any order."
+}
