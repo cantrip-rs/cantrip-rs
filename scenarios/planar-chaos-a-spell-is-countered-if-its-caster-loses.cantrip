@@ -1,0 +1,43 @@
+# Planar Chaos: every player's spells are flipped for (CR 701.6a). Bot2 loses for Memnite, which is countered, and wins for Ornithopter, which resolves. On turn 3 Bot1 wins the upkeep's
+# flip and loses the one for its own Memnite.
+
+[Bot1 Deck]
+Planar Chaos
+Black Lotus
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Dice]
+2; 1; 1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Planar Chaos.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Ornithopter
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Planar Chaos
+Bot1.Graveyard = Memnite; Black Lotus

@@ -1,0 +1,55 @@
+# Planar Chaos: "that player flips a coin": the caster of the spell wins it (CR 705.2). Bot2's Tavern Scoundrel, "Whenever you win a coin flip", gives Bot2 two Treasures for Bot2's Memnite,
+# and nothing for the flip Bot1 wins for a Memnite of its own.
+
+[Bot1 Deck]
+Planar Chaos
+Black Lotus
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Tavern Scoundrel
+Mox Ruby
+Mountain
+Mountain x20
+
+[Dice]
+1; 1; 1; 1; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Planar Chaos.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Tavern Scoundrel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mountain; Mox Ruby; Tavern Scoundrel
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Mountain; Mox Ruby; Tavern Scoundrel
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Planar Chaos
+Bot2.Battlefield = Memnite; Mountain; Mox Ruby; Tavern Scoundrel; Treasure Token; Treasure Token
