@@ -1061,6 +1061,19 @@ pub static ZOMBIE: CardDef = CardDef {
     ..token!(Zombie)
 };
 
+/// The 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target." (CR 111.1, 111.4). Ob Nixilis,
+/// the Adversary, Pugnacious Pugilist and Spiked Corridor make it.
+pub static DEVIL: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    abilities: &[triggered(crate::triggers::THIS_DIES, crate::effects::damage_first_target::<1>, "When this token dies, it deals 1 damage to any target.")
+        .targets(&[crate::targets::ANY])],
+    text: "When this token dies, it deals 1 damage to any target.",
+    ..token!(Devil)
+};
+
 /// The 2/2 blue and black Zombie Rogue creature token (CR 111.1, 111.4). Geralf, the Fleshwright and Outlaw Stitcher make it.
 pub static ZOMBIE_ROGUE: CardDef = CardDef {
     // Blue (bit 1) and black (bit 2).
