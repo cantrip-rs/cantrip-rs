@@ -1,0 +1,47 @@
+# Greater Auramancy gives shroud to the enchanted Savannah Lions (CR 702.18, 613.1f). Shroud forbids targeting by anyone, including the
+# Lions' own controller, so Bot1's second Armor of Faith cannot target the Lions on turn 3 even though Bot1 has the mana for it.
+# A hexproof grant would still let its own controller target, so this refusal is what separates shroud from hexproof.
+[Bot1 Deck]
+Greater Auramancy
+Armor of Faith
+Armor of Faith
+Savannah Lions
+Black Lotus
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Greater Auramancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Armor of Faith.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Armor of Faith.Cast(Bot1.Battlefield.Savannah Lions)
+? Bot1.Battlefield.Greater Auramancy.Types = Enchantment
+
+[Expect]
+Bot1.Battlefield.Greater Auramancy.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Toughness = 2

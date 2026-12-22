@@ -1,0 +1,51 @@
+# Greater Auramancy gives shroud only to other enchantments its controller controls (CR 702.18, 613.1f). Bot2's Parapet is an opponent's
+# enchantment, so Bot1's Disenchant can target it on turn 3 and destroy it. A break that drops the controller check would give the Parapet
+# shroud and refuse the Disenchant.
+[Bot1 Deck]
+Greater Auramancy
+Disenchant
+Black Lotus
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Parapet
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Greater Auramancy.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Parapet.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Parapet.Types = Enchantment
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Parapet)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Parapet = (absent)
+
+[Expect]
+Bot2.Battlefield.Parapet = (absent)
+Bot2.Graveyard = Parapet
+Bot1.Battlefield.Greater Auramancy.Types = Enchantment

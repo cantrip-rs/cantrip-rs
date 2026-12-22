@@ -1,0 +1,57 @@
+# Greater Auramancy gives shroud to other enchantments its controller controls (Armor of Faith on the Lions) and to the enchanted Lions
+# (CR 702.18, 613.1f). Bot2 has the mana for both spells, so each refusal is caused by shroud alone: Shock cannot target the Lions on
+# turn 2 and Disenchant cannot target the Armor on turn 4. The second scenario shows the Auramancy itself can be targeted.
+[Bot1 Deck]
+Greater Auramancy
+Armor of Faith
+Savannah Lions
+Black Lotus
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Shock
+Disenchant
+Mountain
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Greater Auramancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Armor of Faith.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Armor of Faith)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Types = Creature
+Bot1.Battlefield.Armor of Faith.Types = Enchantment
+Bot1.Battlefield.Greater Auramancy.Types = Enchantment
+Bot2.Life = 20
