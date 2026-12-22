@@ -1,0 +1,36 @@
+# Sage of Mysteries: "target player mills two cards", each time an enchantment you control enters. Exploration mills Bot2; a
+# second Exploration mills Bot1 itself.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Sage of Mysteries
+Exploration x2
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage of Mysteries.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Island; Island
+? Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island; Island; Black Lotus; Black Lotus
+Bot2.Graveyard.Count = 2
