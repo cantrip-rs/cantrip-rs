@@ -144,6 +144,19 @@ pub fn this_turn_watching(g: &mut dyn Game, item: &StackItem, watched: ObjectId)
     g.delayed_trigger(DelayedWhen::WatchingThisTurn, item.object, item.controller, AbilityRef::delayed(card, 0), Target::Object(watched));
 }
 
+/// "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn" (CR 603.7b,
+/// 611.2): the body of that delayed ability, listed in the card's `delayed` on `CREATURE_YOU_CONTROL_ENTERS`. The creature that
+/// entered is the trigger's subject (CR 603.6a, 608.2h), not a batch of `event_objects`, which a trigger that is not "one or more"
+/// does not carry. The Naked Time and First Day of Class print it.
+pub fn counter_and_haste_on_entered(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(()) };
+    instruction(g, |g| {
+        g.add_counters(creature, CounterKind::PlusOne, 1);
+        crate::haste_until_end_of_turn(g, item.object, creature);
+    });
+    Ok(())
+}
+
 /// Sets up the card's delayed ability number `ability` to trigger "until your next turn, whenever [that object] [event]"
 /// (CR 603.7b-e, 611.2a): each time its `listens`/`matches` accept an event of `watched`, from now until the resolving
 /// ability's controller's next turn begins, through every other player's turn (`DelayedWhen::WatchingUntilNextTurnOf`).
