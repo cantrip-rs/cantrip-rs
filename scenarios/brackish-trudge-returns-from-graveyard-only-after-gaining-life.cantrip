@@ -1,0 +1,65 @@
+# Brackish Trudge enters tapped (checked right after it is cast). Its "{1}{B}: Return this card from your graveyard to your hand.
+# Activate only if you gained life this turn" is refused on turn 7 before Lightning Helix resolves (no life gained yet, with
+# untapped lands that would pay it), and offered after the Helix gains Bot1 3 life. The ability returns it to hand.
+[Bot1 Deck]
+Brackish Trudge
+Swamp
+Mountain
+Plains
+Lightning Helix
+Swamp
+Swamp
+Swamp x5
+[Bot2 Deck]
+Lightning Bolt
+Mountain x10
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Brackish Trudge.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brackish Trudge.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brackish Trudge)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Brackish Trudge.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Brackish Trudge.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Lightning Helix
+Bot1.Battlefield.Brackish Trudge = (absent)
+Bot1.Hand.Count = 5
