@@ -1,0 +1,94 @@
+# Multani: "Reach, trample. Multani gets +1/+1 for each land you control and each land card in your graveyard." Three land
+# cards among ten in the graveyard and one Forest on the battlefield make the 0/0 a 4/4; Bot2's Mountain and the four Mountain
+# cards in Bot2's graveyard don't count, a second land does. On turn 4 it blocks Ornithopter (reach), and on turn 5 as a 6/6
+# it tramples 5 past Memnite.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus x2
+Multani, Yavimaya's Avatar
+Forest x2
+Bayou
+Island
+Grizzly Bears
+Shock
+Duress
+Sol Ring
+Glorious Anthem
+Forest
+Island
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Memnite
+Ornithopter
+Mountain x3
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Multani, Yavimaya's Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Multani, Yavimaya's Avatar.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+? Bot1.Battlefield.Multani, Yavimaya's Avatar.Power = 4
+? Bot1.Battlefield.Multani, Yavimaya's Avatar.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Multani, Yavimaya's Avatar.Power = 5
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Multani, Yavimaya's Avatar > Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Multani, Yavimaya's Avatar > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Multani, Yavimaya's Avatar)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Multani, Yavimaya's Avatar.Toughness = 6
+Bot2.Battlefield.Ornithopter = (absent)
