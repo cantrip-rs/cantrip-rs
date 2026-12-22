@@ -1,0 +1,28 @@
+# Vantress Paladin, adamant: three blue mana (Black Lotus's, and a Mox Ruby for the generic) gives a +1/+1 counter: a 3/3 with flying.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Vantress Paladin
+Island x10
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vantress Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vantress Paladin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vantress Paladin.Power = 3
+Bot1.Battlefield.Vantress Paladin.Toughness = 3
+Bot1.Battlefield.Vantress Paladin.Keywords = Flying
+Bot1.Mana =
