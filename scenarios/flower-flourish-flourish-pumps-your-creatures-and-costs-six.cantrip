@@ -1,0 +1,65 @@
+# Flourish, {4}{G}{W}: creatures you control get +2/+2 until end of turn (CR 611.2, 611.2c). Bot1's Memnite (1/1) is 3/3 on turn 5 after
+# Flourish is paid by a Forest (G), a Plains (W) and two Sol Rings (four colorless). Turn 3's refusal has 3 untapped mana (the Forest and one Sol Ring),
+# not six. Bot2's Memnite stays 1/1 (it is not Bot1's creature), and Bot1's Memnite is 1/1 again
+# on turn 7 once the effect has ended.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Sol Ring
+Memnite
+Plains
+Island
+Flower // Flourish
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Flower // Flourish.Cast(Ability: Flourish; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Flower // Flourish.Cast(Ability: Flourish)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
