@@ -1,0 +1,59 @@
+# Rotating Fireplace enters tapped with one time counter, so it makes nothing on turn 1 and {C} on turn 3. On turn 5 {4} and
+# tapping it add a time counter to it (three mana are not enough), and on turn 7 it makes {C}{C}. Its time travel can't be
+# activated in Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Rotating Fireplace
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mountain x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rotating Fireplace.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rotating Fireplace.Tapped = true
+? Bot1.Battlefield.Rotating Fireplace.Counters.Time = 1
+! Bot1.Battlefield.Rotating Fireplace.Activate(Ability: Add)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rotating Fireplace.Activate(Ability: Add)
+? Bot1.Mana = {C}
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Rotating Fireplace.Activate(Ability: Time travel)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Rotating Fireplace.Activate(Ability: Time travel; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Rotating Fireplace.Activate(Ability: Time travel)
+? Bot1.Mana =
+? Bot1.Battlefield.Rotating Fireplace.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Rotating Fireplace)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Rotating Fireplace.Activate(Ability: Add)
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Bot1.Battlefield.Rotating Fireplace.Counters.Time = 2

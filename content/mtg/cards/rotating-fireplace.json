@@ -1,0 +1,6 @@
+{
+  "name": "Rotating Fireplace",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped with a time counter on it.\n{T}: Add an amount of {C} equal to the number of time counters on this artifact.\n{4}, {T}: Time travel. Activate only as a sorcery. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)"
+}
