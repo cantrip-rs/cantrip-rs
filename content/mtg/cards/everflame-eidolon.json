@@ -1,0 +1,8 @@
+{
+  "name": "Everflame Eidolon",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Bestow {2}{R} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\n{R}: This creature gets +1/+0 until end of turn. If it's an Aura, enchanted creature gets +1/+0 until end of turn instead.\nEnchanted creature gets +1/+1."
+}
