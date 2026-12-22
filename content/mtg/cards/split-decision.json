@@ -1,0 +1,6 @@
+{
+  "name": "Split Decision",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Will of the council — Choose target instant or sorcery spell. Starting with you, each player votes for denial or duplication. If denial gets more votes, counter the spell. If duplication gets more votes or the vote is tied, copy the spell. You may choose new targets for the copy."
+}

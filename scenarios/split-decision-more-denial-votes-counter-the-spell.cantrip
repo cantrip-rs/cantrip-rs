@@ -1,0 +1,46 @@
+# Split Decision ({1}{U}): "Choose target instant or sorcery spell. ... If denial gets more votes, counter the spell." Bot2's Memnite, a
+# creature spell, can't be chosen. Its Lightning Bolt is, and Bot1 and Bot3 vote denial against Bot2's duplication: the Bolt is countered.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Split Decision
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Split Decision.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Split Decision.Cast(Stack.Lightning Bolt)
+Bot1.Modes(denial)
+Bot2.Modes(duplication)
+Bot3.Modes(denial)
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Split Decision
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Memnite; Mountain
