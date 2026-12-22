@@ -1,0 +1,11 @@
+{
+  "name": "Village Pillagers",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nWhen this creature enters, it deals 1 damage to each creature your opponents control.\nWhenever a creature an opponent controls with a counter on it dies, you create a tapped Treasure token.",
+  "keywords": [
+    "Wither"
+  ]
+}
