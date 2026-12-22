@@ -1,0 +1,61 @@
+# Return (aftermath, {3}{B}), cast from the graveyard, where Faithless Looting put the card, and countered with Counterspell. An aftermath spell
+# is exiled whenever it would leave the stack (CR 702.127a), so Never // Return is not put back into the graveyard. The Island
+# it targeted stays in the graveyard and no Zombie is made.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Faithless Looting
+Never // Return
+Memnite
+Island x22
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Memnite
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Never // Return; Island)
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Never // Return.Cast(Bot1.Graveyard.Island; Ability: Return)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Return)
+Bot2.Pass
+Bot1.Pass
+? Exile = Never // Return
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Island
+Bot1.Battlefield.Zombie Token = (absent)
+Bot2.Graveyard = Counterspell
+Exile = Never // Return

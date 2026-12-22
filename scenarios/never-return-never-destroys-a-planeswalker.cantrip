@@ -1,0 +1,56 @@
+# Never (CR 701.8a): "Destroy target creature or planeswalker." Bot2's Ajani Resolute ({1}{W}, a planeswalker) is cast on T4 and Bot1
+# destroys it on T5 with {1}{B}{B} from Mox Jet and two Swamps. The planeswalker is the target, not a creature, so this shows
+# Never reaches planeswalkers. The split card goes to the graveyard whole, since Never is not aftermath.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Never // Return
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Ajani Resolute
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Never // Return.Cast(Bot2.Battlefield.Ajani Resolute; Ability: Never)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ajani Resolute = (absent)
+Bot2.Graveyard = Ajani Resolute
+Bot1.Graveyard = Never // Return
