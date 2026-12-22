@@ -1,0 +1,8 @@
+{
+  "name": "Drownyard Amalgam",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "When this creature enters, target player mills three cards. (They put the top three cards of their library into their graveyard.)\n{2}{U}: This creature can't be blocked this turn."
+}

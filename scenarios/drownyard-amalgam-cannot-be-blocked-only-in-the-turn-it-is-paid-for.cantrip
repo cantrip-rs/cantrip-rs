@@ -1,0 +1,65 @@
+# Drownyard Amalgam: "{2}{U}: This creature can't be blocked this turn." On turn 3 Bot1 pays exactly {2}{U} and attacks:
+# Bot2's Ornithopter cannot block, and Bot2 takes three (20 -> 17). On turn 5 the ability is not used, the effect of turn 3
+# is over (CR 611.2a), and the same Ornithopter blocks the same attacker: Bot2 stays at 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Drownyard Amalgam
+Island
+Swamp x11
+
+[Bot2 Deck]
+Ornithopter
+Swamp x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drownyard Amalgam.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Drownyard Amalgam.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Drownyard Amalgam > Bot2)
+! Bot2.Block(Ornithopter > Drownyard Amalgam)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Drownyard Amalgam > Bot2)
+Bot2.Block(Ornithopter > Drownyard Amalgam)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter = (absent)
