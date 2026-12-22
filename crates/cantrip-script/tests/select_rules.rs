@@ -55,11 +55,14 @@ static WASTES: CardDef = CardDef {
     supertypes: Supertypes { basic: true, legendary: false, snow: false, world: false },
     ..CardDef::BLANK
 };
+/// A 5/5 and a -2/3, whose power takes away from a total (CR 107.1b).
+static BRUTE: CardDef = CardDef { name: "Probe Brute", types: TypeSet::of(&[CardType::Creature]), power: Some(5), toughness: Some(5), ..CardDef::BLANK };
+static HUSK: CardDef = CardDef { name: "Probe Husk", types: TypeSet::of(&[CardType::Creature]), power: Some(-2), toughness: Some(3), ..CardDef::BLANK };
 static FILLER: CardDef = CardDef { name: "Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 
 fn table() -> &'static CardTable {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    TABLE.get_or_init(|| CardTable::new([&SEEKER, &FIRE, &ICE, &FIRE_ICE, &BEAR, &GOLEM, &ROCK, &WASTES, &FILLER]))
+    TABLE.get_or_init(|| CardTable::new([&SEEKER, &FIRE, &ICE, &FIRE_ICE, &BEAR, &GOLEM, &ROCK, &WASTES, &BRUTE, &HUSK, &FILLER]))
 }
 
 fn card(name: &str) -> CardId {
@@ -170,6 +173,32 @@ fn a_total_mana_value_limits_the_cards_together() {
     assert!(!verdict(&game, &three, &[fire, ice]).0);
     assert!(verdict(&game, &three, &[bear]).0);
     assert_eq!(three.words(&|n| n.to_string()), vec!["with total mana value 3 or less".to_string()]);
+}
+
+/// "With total power N or less" (CR 208.1, 107.1b): 2 and 1 fit in 3, 2 and 5 do not fit in 6. A power of -2 lets the 5 fit in 3, so the 5 may be
+/// chosen before it (an incomplete choice), and not when no such card is there; and the most the rule allows counts it as room: all but the
+/// 5 in 3, all four in 6.
+#[test]
+fn a_total_power_limits_the_cards_together() {
+    use cantrip_api::select::first_targets;
+    let names = ["Probe Bear", "Probe Golem", "Probe Brute", "Probe Husk"];
+    let total = |n| select::cards(select::ANY_NUMBER).with(select::total_power_at_most(n));
+    let plain = game(&names[..3]);
+    let (bear, golem, brute) = (of(&plain, "Probe Bear"), of(&plain, "Probe Golem"), of(&plain, "Probe Brute"));
+    assert!(verdict(&plain, &total(3), &[bear, golem]).0 && !verdict(&plain, &total(2), &[bear, golem]).0);
+    assert!(!verdict(&plain, &total(6), &[bear, brute]).0);
+    assert!(!verdict(&plain, &total(6), &[bear]).1.contains(&"Probe Brute"), "2 and 5 make 7");
+    assert!(!verdict(&plain, &total(3), &[]).1.contains(&"Probe Brute"), "nothing makes room for the 5");
+    let game = game(&names);
+    let (brute, husk) = (of(&game, "Probe Brute"), of(&game, "Probe Husk"));
+    let (complete, addable) = verdict(&game, &total(3), &[brute]);
+    assert!(!complete && addable == vec!["Probe Husk"], "{addable:?}");
+    assert!(verdict(&game, &total(3), &[]).1.contains(&"Probe Brute") && verdict(&game, &total(3), &[brute, husk]).0);
+    assert_eq!(total(3).words(&|n| n.to_string()), vec!["with total power 3 or less".to_string()]);
+    let cards: Vec<Target> = names.iter().map(|n| Target::Object(of(&game, n))).collect();
+    let most = |cards: &[Target], n| (0..=cards.len()).rev().find(|&k| first_targets(&game, Some(&select::total_power_at_most(n)), YOU, ObjectId::NONE, cards, k).is_some());
+    assert_eq!((most(&cards, 3), most(&cards, 6)), (Some(3), Some(4)));
+    assert_eq!(most(&cards[..3], 3), Some(2), "without the -2: 2 and 1");
 }
 
 /// "With different mana values" (CR 202.3): two 2s are refused together, a 2 and a 3 taken, and once a 2 is chosen the
