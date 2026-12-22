@@ -1,0 +1,55 @@
+# Woodland Sleuth, morbid: Bot2's Memnite dies on turn 3, and any creature's death counts. Bot1's Ornithopter, which died on turn
+# 1, is the only creature card in Bot1's graveyard and returns to Bot1's hand; the two Lightning Bolts and Bot2's Memnite do not
+# (CR 603.4, 700.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Woodland Sleuth
+Mox Pearl
+Island x11
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Woodland Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Ornithopter
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Graveyard = Memnite
