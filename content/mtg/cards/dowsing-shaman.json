@@ -1,0 +1,8 @@
+{
+  "name": "Dowsing Shaman",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Centaur Shaman",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{2}{G}, {T}: Return target enchantment card from your graveyard to your hand."
+}
