@@ -1,0 +1,45 @@
+# Chaos ({2}{R}): "Creatures can't block this turn." (CR 509.1b, 611.2c). "Creatures" is every creature, artifact or not:
+# Bot1's Wall of Omens (a non-artifact creature, 0/4 defender) is refused as a blocker after Chaos resolves, so Bot2's
+# Savannah Lions connects for 2. Bot1 casts Wall of Omens on turn 1 with Mox Pearl and Mox Jet, and the moxen untap for Chaos.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Wall of Omens
+Mox Ruby
+Mox Sapphire
+Order // Chaos
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Order // Chaos.Cast(Ability: Chaos)
+! Bot1.Block(Wall of Omens > Savannah Lions)
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Mox Sapphire; Wall of Omens
+Bot1.Graveyard = Order // Chaos
+Bot2.Battlefield = Plains; Savannah Lions
