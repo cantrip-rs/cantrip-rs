@@ -1,0 +1,48 @@
+# Frenzy 1 is granted to every Sliver creature under either controller (CR 613.1f): Bot1's Winged Sliver (1/1, flying, cast
+# on turn 3) attacks Bot2 on turn 5 and is unblocked (Bot2's Frenzy Sliver cannot block a flyer). Bot2's Frenzy Sliver
+# grants it frenzy, so it gets +1/+0 (a 2/1) and Bot2 goes from 20 to 18. Only Slivers its controller controls would leave
+# the Winged Sliver at 1 power and Bot2 at 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Winged Sliver
+Island x20
+[Bot2 Deck]
+Black Lotus
+Swamp
+Frenzy Sliver
+Forest x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Frenzy Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Winged Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Winged Sliver > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Winged Sliver.Power = 2
+? Bot1.Battlefield.Winged Sliver.Toughness = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Winged Sliver.Power = 2
+Bot1.Battlefield.Winged Sliver.Toughness = 1
