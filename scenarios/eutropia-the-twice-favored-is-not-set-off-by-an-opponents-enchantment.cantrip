@@ -1,0 +1,49 @@
+# Eutropia the Twice-Favored: an enchantment Bot2 controls does not trigger it. Turn 1: Bot1 casts Ornithopter and Eutropia as in the other
+# scenario. Turn 2: Bot2 plays an Island and casts Flood; Eutropia stays a 2/2 without flying.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Ornithopter
+Eutropia the Twice-Favored
+Island
+Flood
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island
+Flood
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Eutropia the Twice-Favored.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Eutropia the Twice-Favored.Power = 2
+? Bot1.Battlefield.Eutropia the Twice-Favored.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Eutropia the Twice-Favored.Power = 2
+Bot1.Battlefield.Eutropia the Twice-Favored.Keywords = (absent)
+Bot2.Battlefield.Flood.Types = Enchantment
