@@ -1,0 +1,17 @@
+{
+  "name": "Fae of Wishes",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\n{1}{U}, Discard two cards: Return this creature to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Granted",
+    "manaCost": "{3}{U}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "You may reveal a noncreature card you own from outside the game and put it into your hand."
+  }
+}

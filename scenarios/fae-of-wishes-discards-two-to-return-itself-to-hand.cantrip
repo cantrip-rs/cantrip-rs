@@ -1,0 +1,52 @@
+# Fae of Wishes: "{1}{U}, Discard two cards: Return this creature to its owner's hand." Bot1 casts the Fae on turn 3 and on turn 5 discards
+# Grizzly Bears and Lightning Bolt to return it to hand. The discard is a cost: the two cards land in the graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Fae of Wishes
+Island
+Grizzly Bears
+Lightning Bolt
+Island
+Island
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fae of Wishes.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fae of Wishes.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Fae of Wishes.Activate
+Bot1.Choose(Grizzly Bears; Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fae of Wishes = (absent)
+? Bot1.Graveyard = Lightning Bolt; Grizzly Bears
+
+[Expect]
+Bot1.Battlefield.Fae of Wishes = (absent)
+Bot1.Graveyard = Lightning Bolt; Grizzly Bears
+Bot1.Hand.Fae of Wishes.Power = 1
