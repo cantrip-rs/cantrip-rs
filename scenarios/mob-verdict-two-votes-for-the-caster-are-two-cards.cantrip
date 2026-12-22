@@ -1,0 +1,38 @@
+# Mob Verdict: "For each vote you received, draw a card." Bot2 and Bot3 both vote for Bot1, which draws two cards. Bot1's vote for Bot3
+# is 2 damage to Bot3, and Bot2, with no vote, takes none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mountain
+Mob Verdict
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Library.Count = 17
+Bot1.Hand.Mob Verdict.Cast
+Bot1.ChoosePlayer(Bot3)
+Bot2.ChoosePlayer(Bot1)
+Bot3.ChoosePlayer(Bot1)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 15
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 18

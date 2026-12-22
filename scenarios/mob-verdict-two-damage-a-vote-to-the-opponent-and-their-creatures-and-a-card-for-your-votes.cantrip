@@ -1,0 +1,70 @@
+# Mob Verdict ({2}{R}{R}): "Each player secretly votes for another player ... For each vote an opponent received, Mob Verdict deals 2 damage
+# to that player and each creature that player controls. For each vote you received, draw a card." Bot1 and Bot3 vote for Bot2, which
+# can't vote for itself and votes for Bot1. Bot2 and its Hill Giant (3/3) and Memnite take 4 damage, Bot1 draws one card, and Bot3, with no
+# vote, keeps its life and its Memnite, as Bot1 does.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mountain
+Mob Verdict
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Hill Giant
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Library.Count = 17
+Bot1.Hand.Mob Verdict.Cast
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot2)
+? Bot1.Chose =
+! Bot2.ChoosePlayer(Bot2)
+Bot2.ChoosePlayer(Bot1)
+? Bot2.Chose =
+Bot3.ChoosePlayer(Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Count = 16
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Mountain; Memnite
+Bot2.Life = 16
+Bot2.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby
+Bot3.Life = 20
+Bot3.Battlefield = Memnite
