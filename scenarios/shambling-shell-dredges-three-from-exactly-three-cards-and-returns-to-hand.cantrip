@@ -1,0 +1,33 @@
+# Shambling Shell's "Dredge 3" (CR 702.52a) replaces Bot1's turn 3 draw, accepted with exactly three cards in its library
+# (CR 702.52b). Faithless Looting discards Shambling Shell and a Plains on turn 1. The dredge mills Swamp, Mountain and
+# Forest and returns Shambling Shell to hand instead of drawing.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Shambling Shell
+Plains x4
+Forest
+Island
+Swamp
+Mountain
+Forest
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Shambling Shell; Plains)
+? Bot1.Library.Count = 3
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 0
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Forest; Island; Shambling Shell
+Bot1.Graveyard = Forest; Mountain; Swamp; Faithless Looting; Plains
+Bot1.Library.Count = 0

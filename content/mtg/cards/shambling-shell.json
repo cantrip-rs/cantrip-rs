@@ -1,0 +1,8 @@
+{
+  "name": "Shambling Shell",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Plant Zombie",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Put a +1/+1 counter on target creature.\nDredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)"
+}

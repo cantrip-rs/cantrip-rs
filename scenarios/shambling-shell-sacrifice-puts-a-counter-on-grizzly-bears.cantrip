@@ -1,0 +1,45 @@
+# Shambling Shell's sacrifice ability (CR 602.2, 701.16a) costs only the sacrifice of the Shell, and puts a +1/+1 counter on
+# target creature (CR 122.1a). Grizzly Bears, cast on turn 3, goes from 2/2 to 3/3 on turn 7; the Shell is in the graveyard
+# afterwards.
+
+[Bot1 Deck]
+Forest
+Forest
+Swamp
+Grizzly Bears
+Shambling Shell
+Island
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Shambling Shell.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Shambling Shell.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+
+[Expect]
+Bot1.Graveyard = Shambling Shell
