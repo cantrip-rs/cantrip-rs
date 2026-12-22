@@ -1,0 +1,8 @@
+{
+  "name": "Chakram Retriever",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Elemental Dog",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Partner with Chakram Slinger (When this creature enters, target player may put Chakram Slinger into their hand from their library, then shuffle.)\nWhenever you cast a spell during your turn, untap target creature."
+}
