@@ -1,0 +1,49 @@
+# Shepherd of the Cosmos foretold on turn 1 for {2} (Mox Pearl and Mox Jet), then cast from exile on turn 5 for {3}{W}. Bot1's graveyard is
+# empty, so the enters trigger has no legal target (CR 115.1): nothing returns to the battlefield, and Shepherd stays on it as a 3/3 flyer.
+
+[Bot1 Deck]
+Shepherd of the Cosmos
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shepherd of the Cosmos.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Shepherd of the Cosmos.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Shepherd of the Cosmos.Power = 3
+Bot1.Graveyard.Count = 0
+Exile =

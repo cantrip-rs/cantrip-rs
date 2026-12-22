@@ -1,0 +1,11 @@
+{
+  "name": "Shepherd of the Cosmos",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, return target permanent card with mana value 2 or less from your graveyard to the battlefield.\nForetell {3}{W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+  "keywords": [
+    "Flying"
+  ]
+}
