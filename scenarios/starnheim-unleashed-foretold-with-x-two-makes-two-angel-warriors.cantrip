@@ -1,0 +1,35 @@
+# Starnheim Unleashed, foretold on turn 1 and cast from exile for {X}{X}{W}: its five mana pay for X = 2, which makes two 4/4 white Angel
+# Warriors with flying and vigilance instead of one.
+
+[Bot1 Deck]
+Starnheim Unleashed
+Mox Ruby
+Mox Jet
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Starnheim Unleashed.Foretell
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Exile.Starnheim Unleashed.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Angel Warrior Token; Angel Warrior Token; Mox Jet; Mox Ruby
+Bot1.Battlefield.Angel Warrior Token#2.Power = 4
+Bot1.Battlefield.Angel Warrior Token#2.Toughness = 4
+Bot1.Battlefield.Angel Warrior Token#2.Colors = White
+Bot1.Battlefield.Angel Warrior Token#2.Keywords = Flying; Vigilance

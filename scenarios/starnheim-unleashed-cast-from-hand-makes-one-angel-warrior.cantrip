@@ -1,0 +1,22 @@
+# Cast from hand for {2}{W}{W}, Starnheim Unleashed was not foretold: one Angel Warrior.
+
+[Bot1 Deck]
+Starnheim Unleashed
+Mox Jet
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Starnheim Unleashed.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Angel Warrior Token; Mox Jet
