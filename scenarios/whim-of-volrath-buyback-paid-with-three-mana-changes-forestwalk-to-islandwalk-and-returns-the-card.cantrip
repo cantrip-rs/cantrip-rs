@@ -1,0 +1,55 @@
+# Whim of Volrath with buyback paid: {U} plus buyback {2} is three mana (Island, Mox Sapphire, Mox Ruby). It changes the
+# basic land type Forest to Island in Shanodin Dryads' forestwalk (CR 612.2), so the Dryads have islandwalk. Bot2 controls an
+# Island and no Forest, so Ornithopter can't block it. The card returns to Bot1's hand (CR 702.27a). The word can't be
+# replaced by itself (the second choice refuses Forest), and the change lasts only this turn (CR 514.2).
+# Mox Emerald (green, for the Dryads on turn 1) is the only other source, and it is not needed on turn 3.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Shanodin Dryads
+Whim of Volrath
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Island
+Ornithopter
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shanodin Dryads.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whim of Volrath.Cast(Bot1.Battlefield.Shanodin Dryads; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a basic land type)
+Bot1.Modes(Forest)
+! Bot1.Modes(Forest)
+Bot1.Modes(Island)
+? Bot1.Battlefield.Shanodin Dryads.Keywords = Islandwalk
+Bot1.Attack(Shanodin Dryads > Bot2)
+! Bot2.Block(Ornithopter > Shanodin Dryads)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Shanodin Dryads.Keywords = Forestwalk
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Whim of Volrath
+Bot2.Life = 19
+Stack.Count = 0

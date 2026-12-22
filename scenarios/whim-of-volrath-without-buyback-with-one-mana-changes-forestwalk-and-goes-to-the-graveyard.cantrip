@@ -1,0 +1,48 @@
+# Whim of Volrath cast for {U} alone, without buyback: Mox Sapphire is the only mana paid, and the buyback is not paid, so the
+# card goes to the graveyard as it resolves (CR 608.2n). The same Forest-to-Island change as the buyback scenario makes the
+# Dryads islandwalk for the turn, and Ornithopter can't block it.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Shanodin Dryads
+Whim of Volrath
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Island
+Ornithopter
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shanodin Dryads.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Whim of Volrath.Cast(Bot1.Battlefield.Shanodin Dryads)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a basic land type)
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+? Bot1.Battlefield.Shanodin Dryads.Keywords = Islandwalk
+Bot1.Attack(Shanodin Dryads > Bot2)
+! Bot2.Block(Ornithopter > Shanodin Dryads)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Whim of Volrath
+Bot1.Hand = Island; Mox Ruby; Swamp; Swamp
+Bot2.Life = 19
+Stack.Count = 0
