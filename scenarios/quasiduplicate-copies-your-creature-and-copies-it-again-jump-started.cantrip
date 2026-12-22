@@ -1,0 +1,66 @@
+# Quasiduplicate creates a token that's a copy of target creature you control: a second Savannah Lions, 2/1 without the
+# original's Giant Growth (CR 707.2). With one blue mana among three it can't be cast. Jump-started on turn 5 it can't copy
+# the opponent's Memnite; it makes a third Lions and is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Mox Sapphire
+Mox Emerald
+Mox Sapphire
+Quasiduplicate
+Giant Growth
+Mox Jet
+Island
+Forest x11
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Quasiduplicate.Cast(Bot1.Battlefield.Savannah Lions; Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quasiduplicate.Cast(Bot1.Battlefield.Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions#1.Power = 5
+? Bot1.Battlefield.Savannah Lions#1.Token = (absent)
+? Bot1.Battlefield.Savannah Lions#2.Power = 2
+? Bot1.Battlefield.Savannah Lions#2.Toughness = 1
+? Bot1.Battlefield.Savannah Lions#2.Token = true
+? Bot1.Graveyard = Quasiduplicate; Giant Growth
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Quasiduplicate.Cast(Bot2.Battlefield.Memnite)
+Bot1.Graveyard.Quasiduplicate.Cast(Bot1.Battlefield.Savannah Lions#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Mox Sapphire; Savannah Lions; Savannah Lions; Savannah Lions
+Exile = Quasiduplicate
+Bot1.Graveyard.Count = 2
