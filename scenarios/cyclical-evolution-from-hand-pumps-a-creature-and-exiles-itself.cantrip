@@ -1,0 +1,46 @@
+# Cyclical Evolution ({3}{G}{G}) from hand: "Target creature gets +3/+3 until end of turn" (CR 613.4c), then "Exile Cyclical
+# Evolution with three time counters on it." Bot1 casts it at turn nine on Bot2's Ornithopter, which becomes 3/5, and the card
+# exiles itself with three counters.
+
+[Bot1 Deck]
+Cyclical Evolution
+Forest x19
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.Cyclical Evolution.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Toughness = 5
+Exile.Count = 1
+Bot1.Exile.Cyclical Evolution.Counters.Time = 3
