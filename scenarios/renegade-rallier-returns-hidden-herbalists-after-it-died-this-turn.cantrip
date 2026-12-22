@@ -1,0 +1,59 @@
+# Renegade Rallier: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, return target permanent
+# card with mana value 2 or less from your graveyard to the battlefield." On turn 7 Bot1 casts Hidden Herbalists (mana value 2), Lightning
+# Bolt kills it, and Renegade Rallier is cast the same turn. Hidden Herbalists is the only permanent card in the graveyard with mana value
+# 2 or less, so the trigger returns it. A limit of 1 instead of 2 finds no legal target and leaves it in the graveyard (CR 207.2c, 603.4,
+# 608.2b, 202.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Forest
+Forest
+Plains
+Mountain
+Hidden Herbalists
+Lightning Bolt
+Renegade Rallier
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hidden Herbalists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hidden Herbalists)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Renegade Rallier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hidden Herbalists.Power = 2
+Bot1.Graveyard.Count = 1

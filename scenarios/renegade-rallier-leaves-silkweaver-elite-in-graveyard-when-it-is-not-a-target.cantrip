@@ -1,0 +1,60 @@
+# Renegade Rallier: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, return target permanent
+# card with mana value 2 or less from your graveyard to the battlefield." Silkweaver Elite has mana value 3, so it is not a legal target.
+# On turn 7 Lightning Bolt kills Bot1's own Silkweaver Elite, and Renegade Rallier is cast the same turn: no card in the graveyard is a legal
+# target, so the trigger is removed and Silkweaver Elite stays in the graveyard. A limit of 3 would return it (CR 207.2c, 603.4, 608.2b, 202.3).
+
+[Bot1 Deck]
+Forest
+Forest
+Plains
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Silkweaver Elite
+Lightning Bolt
+Renegade Rallier
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silkweaver Elite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Silkweaver Elite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Renegade Rallier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
