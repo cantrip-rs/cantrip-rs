@@ -1,0 +1,55 @@
+# Tidal Courier: "When this creature enters, reveal the top four cards of your library. Put all Merfolk cards revealed this way into
+# your hand and the rest on the bottom of your library in any order" (CR 701.20a, 401.4). Bot1 casts it on turn 1, so its library
+# top is the four revealed: Coral Merfolk and Merfolk Cave-Diver (both Merfolk) go to the hand with no choice, Grizzly Bears and an
+# Island go to the bottom in the order Bot1 arranges, the Island first. The library's next card, a Mesa Pegasus, is not revealed and
+# stays on top of the rest.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Tidal Courier
+Island
+Island
+Coral Merfolk
+Grizzly Bears
+Merfolk Cave-Diver
+Island
+Mesa Pegasus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tidal Courier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Grizzly Bears)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Coral Merfolk; Merfolk Cave-Diver
+Bot1.Library.Top = Mesa Pegasus
+Bot1.Library.Count = 13
+Bot1.Revealed = Coral Merfolk; Grizzly Bears; Merfolk Cave-Diver; Island

@@ -42,14 +42,6 @@ fn controlled_by_the_slots_opponent(q: &dyn Query, asker: &Asker, t: Target) -> 
 
 const FOR_EACH_OPPONENT: TargetSpec = target(controlled_by_the_slots_opponent).between(0, TargetSpec::EACH_OPPONENT).labelled("Return up to one target artifact or creature {player} controls to its owner's hand");
 
-/// "\u{2212}2: For each opponent, return up to one target artifact or creature that player controls to its owner's
-/// hand." The targets still legal are returned together (CR 608.2b).
-fn bounce(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let objects = targets::legal_objects(g, item);
-    g.return_to_hand(&objects);
-    Ok(())
-}
-
 /// "\u{2212}6: Draw three cards. Then put X +1/+1 counters on each creature you control, where X is the number of cards
 /// in your hand." X is counted after the draw.
 fn ultimate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -64,7 +56,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(when(EventMask::STEP_BEGAN, opponents_draw_step), draw_a_card, "At the beginning of each opponent's draw step, you draw a card."),
         ability(loyalty(1), make_illusion, "+1: Create a 1/1 blue Illusion creature token."),
-        ability(loyalty(-2), bounce, "\u{2212}2: For each opponent, return up to one target artifact or creature that player controls to its owner's hand.")
+        ability(loyalty(-2), cantrip_mechanics::effects::return_each_target_to_hand, "\u{2212}2: For each opponent, return up to one target artifact or creature that player controls to its owner's hand.")
             .targets(&[FOR_EACH_OPPONENT]),
         ability(loyalty(-6), ultimate, "\u{2212}6: Draw three cards. Then put X +1/+1 counters on each creature you control, where X is the number of cards in your hand."),
     ],

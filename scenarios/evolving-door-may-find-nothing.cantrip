@@ -1,0 +1,51 @@
+# Evolving Door: the search is for a creature card with stated qualities, so it may find none (CR 701.23b). Bot1 sacrifices Ornithopter and
+# declines Llanowar Elves: nothing is exiled, Bot1 is not asked to cast anything, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Evolving Door
+Ornithopter
+Island
+Swamp
+Plains
+Llanowar Elves
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evolving Door.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Evolving Door.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+! Bot1.Accept
+
+[Expect]
+Exile.Count = 0
+Bot1.Shuffles = 1
+Bot1.Library.Count = 9

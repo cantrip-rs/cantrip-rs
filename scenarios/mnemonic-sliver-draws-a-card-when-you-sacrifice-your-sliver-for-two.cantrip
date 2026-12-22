@@ -1,0 +1,40 @@
+# Mnemonic Sliver: "All Slivers have "{2}, Sacrifice this permanent: Draw a card."" (CR 613.1f). Bot1's Mnemonic (cast turn 1 for Black Lotus's blue)
+# is sacrificed on turn 3 for {2} from two Islands, and Bot1 draws the card. On turn 1 one Island
+# is too little (the refusal), and Memnite, not a Sliver, has no such ability. Hand: three Islands after turn 1, plus the turn-3 draw, minus the Island
+# played: 3, then the draw from Mnemonic: 4.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mnemonic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mnemonic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mnemonic Sliver.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Memnite.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mnemonic Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2

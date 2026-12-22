@@ -1,0 +1,59 @@
+# Evolving Door: a creature of one color (Llanowar Elves) is sacrificed, so the card searched for has exactly two. Grizzly Bears (one
+# color) is refused, and Watchwolf is exiled. Bot1 declines to cast it, and it may not be cast later: with {G} and {W} untapped it
+# stays in exile (its ruling).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Evolving Door
+Llanowar Elves
+Island
+Forest
+Plains
+Grizzly Bears
+Watchwolf
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evolving Door.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Evolving Door.Activate
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Watchwolf)
+Bot1.Decline
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+! Bot1.Exile.Watchwolf.Cast
+
+[Expect]
+Exile = Watchwolf
+Bot1.Graveyard = Llanowar Elves
+Bot1.Shuffles = 1

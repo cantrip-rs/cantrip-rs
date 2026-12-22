@@ -1,0 +1,6 @@
+{
+  "name": "Journeyer's Kite",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+}

@@ -73,6 +73,8 @@ static FLYER: CardDef = creature("Must Block Test Flyer", Keywords::of(&[Keyword
 static LONE: CardDef = creature("Must Block Test Lone", Keywords::of(&[Keyword::CantBeBlockedByMoreThanOne]));
 static LURE: CardDef = CardDef { block_requirements: &[lures], ..creature("Must Block Test Lure", Keywords::NONE) };
 static RULE_BAIT: CardDef = CardDef { name: "Must Block Test Rule Bait", lasting_rules: &[LastingRule { text: "Creatures must be blocked this turn if able.", rule: LastingRuleKind::MustBeBlocked, applies: affected_creatures }], ..CardDef::BLANK };
+fn affected_others(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool { about != Target::Object(id) && q.chars(id).is(CardType::Creature) }
+static RULE_LURE: CardDef = CardDef { name: "Must Block Test Rule Lure", lasting_rules: &[LastingRule { text: "All creatures able to block target creature this turn do so.", rule: LastingRuleKind::MustBlockTheOneNamed, applies: affected_others }], ..CardDef::BLANK };
 static BAIT: CardDef = CardDef { must_be_blocked: &[must_be_blocked], ..creature("Must Block Test Bait", Keywords::NONE) };
 static MENACE_BAIT: CardDef = CardDef { must_be_blocked: &[must_be_blocked], ..creature("Must Block Test Menace Bait", Keywords::of(&[Keyword::Menace])) };
 static UNBLOCKABLE: CardDef = creature("Must Block Test Unblockable", Keywords::of(&[Keyword::CantBeBlocked]));
@@ -87,7 +89,7 @@ static RESTRICTING: CardDef = CardDef {
 };
 
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&FILLER, &PROVOKE, &BEAR, &TWO_BLOCKS, &ANY_BLOCKS, &DYNAMIC_BLOCKS, &GOBLIN_ATTACKER, &BLOCK_WITNESS, &SHARED_BLOCKS, &GRANT_BLOCKS, &RULE_BLOCKS, &RULE_BAIT, &MENACE, &FLYER, &LONE, &LURE, &BAIT, &MENACE_BAIT, &UNBLOCKABLE, &HASTY, &RESTRICTING])))
+    Box::leak(Box::new(CardTable::new([&FILLER, &PROVOKE, &BEAR, &TWO_BLOCKS, &ANY_BLOCKS, &DYNAMIC_BLOCKS, &GOBLIN_ATTACKER, &BLOCK_WITNESS, &SHARED_BLOCKS, &GRANT_BLOCKS, &RULE_BLOCKS, &RULE_BAIT, &RULE_LURE, &MENACE, &FLYER, &LONE, &LURE, &BAIT, &MENACE_BAIT, &UNBLOCKABLE, &HASTY, &RESTRICTING])))
 }
 
 /// A game of two on turn 1, P0's deck starting with three Provokes, and `permanents` on the battlefield.
@@ -419,6 +421,37 @@ fn a_resolved_rule_that_creatures_must_be_blocked_is_one_requirement_on_each_att
     let card = g.cards.id_of(&RULE_BAIT);
     put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::None });
     assert!(attack(&mut g, &[], &[ids[0]]).is_none());
+}
+
+/// A resolved "all creatures able to block target creature this turn do so" (CR 509.1c, 611.2c,
+/// `LastingRuleKind::MustBlockTheOneNamed`): one requirement for each such effect and each creature able to block the creature
+/// named, one that arrived after the effect began included, and none of a tapped creature or about another attacker. A named
+/// creature nobody can block is required nothing.
+#[test]
+fn a_resolved_rule_that_creatures_block_the_one_named_takes_in_a_creature_that_arrives_later() {
+    for effects in [1usize, 2] {
+        let (mut g, ids) = game(&[(&BEAR, P0), (&BEAR, P0), (&BEAR, P1), (&BEAR, P1)]);
+        let (named, other, x, tapped) = (ids[0], ids[1], ids[2], ids[3]);
+        g.state.update_obj(tapped, |o| o.tapped = true);
+        let card = g.cards.id_of(&RULE_LURE);
+        for _ in 0..effects { put_block_effect(&mut g, named, named, EffectKind::LastingRule { card, index: 0, about: Target::Object(named) }); }
+        let bear = g.cards.id_of(&BEAR);
+        let late = g.state.push_obj(Obj::new(bear, P1, Zone::BATTLEFIELD));
+        g.state.zone_push(Zone::BATTLEFIELD, late);
+        let ask = declare(&mut g, &[], &[named, other]);
+        assert_eq!(rules(&ask).required.len(), 2 * effects);
+        for blocker in [x, late] {
+            let required = RequiredBlock { blocker: Some(blocker), attacker: Some(named) };
+            assert_eq!(rules(&ask).required.iter().filter(|&&r| r == required).count(), effects);
+        }
+        assert!(!legal(&g, &ask, &[]) && !legal(&g, &ask, &[(x, named)]) && !legal(&g, &ask, &[(x, named), (late, other)]));
+        assert!(legal(&g, &ask, &[(x, named), (late, named)]));
+    }
+    let (mut g, ids) = game(&[(&FLYER, P0), (&BEAR, P0), (&BEAR, P1)]);
+    let card = g.cards.id_of(&RULE_LURE);
+    put_block_effect(&mut g, ids[0], ids[0], EffectKind::LastingRule { card, index: 0, about: Target::Object(ids[0]) });
+    let ask = declare(&mut g, &[], &[ids[0], ids[1]]);
+    assert!(rules(&ask).required.is_empty() && legal(&g, &ask, &[]));
 }
 
 fn put_block_effect(g: &mut Game, source: ObjectId, affected: ObjectId, kind: EffectKind) {

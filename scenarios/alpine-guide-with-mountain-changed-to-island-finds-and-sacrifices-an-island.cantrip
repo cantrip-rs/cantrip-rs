@@ -1,0 +1,52 @@
+# Magical Hack changes Mountain to Island in both of Alpine Guide's abilities (CR 612.2). Cast on the Guide while it is a spell, the change
+# stays with the permanent (CR 400.7a): the Guide finds Snow-Covered Island and not Mountain, and as it dies Bot1 sacrifices an Island,
+# keeping its Mountain.
+
+[Bot1 Deck]
+Alpine Guide
+Mox Ruby
+Mana Vault
+Mountain
+Magical Hack
+Mox Sapphire
+Lightning Bolt
+Forest
+Snow-Covered Island
+Forest x20
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Hand.Alpine Guide.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Alpine Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Mountain)
+Bot1.Search(Snow-Covered Island)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Alpine Guide)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mana Vault; Mountain; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Snow-Covered Island; Alpine Guide; Lightning Bolt; Magical Hack

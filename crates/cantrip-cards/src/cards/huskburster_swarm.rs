@@ -5,10 +5,12 @@ use cantrip_oracle as oracle;
 /// counted as the cost is determined. The zones of a player hold the cards they own (CR 404.1, 406.1), whoever controlled
 /// them last. Only the cost of casting it.
 fn less_per_creature_card_you_own_in_exile_and_graveyard(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    let cards = [Zone::graveyard(player), Zone::exile(player)]
-        .into_iter()
-        .flat_map(|zone| q.state().zone(zone).iter())
-        .filter(|&&id| q.chars(id).is(CardType::Creature))
+    let exiled = q.state().zone(Zone::exile(player)).iter().copied().filter(|&id| q.obj(id).is_card());
+    let cards = q
+        .state()
+        .graveyard_cards(player)
+        .chain(exiled)
+        .filter(|&id| q.chars(id).is(CardType::Creature))
         .count();
     CostDelta::less(cards as u32)
 }

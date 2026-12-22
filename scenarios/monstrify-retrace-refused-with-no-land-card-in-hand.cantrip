@@ -1,0 +1,58 @@
+# Monstrify's retrace (CR 702.81a) discards a LAND card in addition to its mana cost. Bot1's library holds only Lightning
+# Bolts after its opening lands, so on turn 9 the hand holds no land card once the third Island is played: the retrace is
+# refused, and the Monstrify stays in the graveyard. (The scenario beside it, with an Island in hand, pays and discards
+# one.)
+
+[Bot1 Deck]
+Forest
+Forest
+Grizzly Bears
+Monstrify
+Island
+Island
+Island
+Lightning Bolt x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Monstrify.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Graveyard.Monstrify.Cast(Bot1.Battlefield.Grizzly Bears; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Graveyard = Monstrify
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Graveyard = Monstrify
+Bot1.Battlefield.Grizzly Bears.Power = 2

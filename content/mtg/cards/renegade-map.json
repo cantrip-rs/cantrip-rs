@@ -1,0 +1,6 @@
+{
+  "name": "Renegade Map",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped.\n{T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+}

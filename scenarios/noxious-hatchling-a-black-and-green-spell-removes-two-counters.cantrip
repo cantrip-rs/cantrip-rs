@@ -1,0 +1,46 @@
+# A spell that is both black and green triggers both of Noxious Hatchling's abilities (the ruling of 2008-08-01): casting a second Hatchling
+# ({B/G} makes it both, CR 202.2d) puts two triggers on the stack above it, and the first goes from four counters to two. The second is
+# not on the battlefield as it is cast, so it enters with its own four.
+[Bot1 Deck]
+Noxious Hatchling
+Noxious Hatchling
+Black Lotus
+Mox Jet
+Black Lotus
+Mox Emerald
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Noxious Hatchling#1.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Noxious Hatchling#2.Counters.MinusOneMinusOne = 4

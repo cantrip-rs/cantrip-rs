@@ -1,0 +1,84 @@
+# Rukarumel, Biologist (chose Sliver): the stack clause makes only creature spells YOU control (or creature cards you own) Slivers. Bot2's
+# Grizzly Bears is Bot2's own creature spell, so Rukarumel does not make it a Sliver and Bot2's Quick Sliver gives it no flash: on Bot1's
+# turn 5, once Bot1 has passed priority to Bot2, Bot2 cannot cast it (plain refusal, Bot2 has mana to spare). Positive control: on Bot2's
+# turn 6 Bot2 casts it normally.
+
+[Bot1 Deck]
+Rukarumel, Biologist
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rukarumel, Biologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+! Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Quick Sliver.Power = 1
+Bot1.Life = 20
+Bot2.Life = 20

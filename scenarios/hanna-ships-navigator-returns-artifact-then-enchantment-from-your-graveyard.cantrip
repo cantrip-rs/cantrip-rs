@@ -1,0 +1,88 @@
+# Hanna's {1}{W}{U}, {T} ability returns an artifact or enchantment card from your graveyard. Each player's creature is
+# killed first: Bot2's Shock kills Bot1's Ornithopter on turn 2, and Bot1's Shock kills Bot2's Ornithopter on turn 5. Bot2's
+# Disenchant destroys Bot1's Ghostly Prison on turn 4. Hanna is cast on turn 5 with Plains, Island and Island, and it is
+# summoning sick until turn 7. Turn 7 returns the artifact (Ornithopter); turn 9 returns the enchantment (Ghostly Prison).
+# Each activation is refused for a card that is the wrong kind or the wrong owner: Bot1's Shock is an instant in your own
+# graveyard, Bot2's Ornithopter is an artifact in an opponent's graveyard, and Bot2's Disenchant is an
+# instant in an opponent's graveyard. The {1}{W}{U} is paid with exactly Plains, Island and Island, leaving the pool empty.
+[Bot1 Deck]
+Hanna, Ship's Navigator
+Ornithopter
+Shock
+Ghostly Prison
+Mox Ruby
+Plains
+Island x5
+[Bot2 Deck]
+Shock
+Ornithopter
+Disenchant
+Mountain x3
+Plains x10
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ghostly Prison.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Ghostly Prison)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Hanna, Ship's Navigator.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Hanna, Ship's Navigator.Activate(Bot1.Graveyard.Shock)
+! Bot1.Battlefield.Hanna, Ship's Navigator.Activate(Bot2.Graveyard.Ornithopter)
+! Bot1.Battlefield.Hanna, Ship's Navigator.Activate(Bot2.Graveyard.Disenchant)
+Bot1.Battlefield.Hanna, Ship's Navigator.Activate(Bot1.Graveyard.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Hanna, Ship's Navigator.Activate(Bot1.Graveyard.Ghostly Prison)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[Expect]
+Bot1.Battlefield.Hanna, Ship's Navigator.Power = 1
+Bot1.Graveyard = Shock
+Bot2.Graveyard = Ornithopter; Disenchant; Shock

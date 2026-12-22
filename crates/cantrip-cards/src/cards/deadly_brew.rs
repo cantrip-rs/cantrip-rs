@@ -18,9 +18,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let itself = g.found_all_after_move(permanent);
     let cards: Vec<ObjectId> = g
         .state()
-        .zone(Zone::graveyard(you))
-        .iter()
-        .copied()
+        .graveyard_cards(you)
         .filter(|card| !itself.contains(card))
         .collect();
     let chosen = choose::select(g, you, item.object, Purpose::ReturnToHand, cards, select::Selection::of(select::up_to(1), &[select::PERMANENT_CARD]).called("permanent"))?;

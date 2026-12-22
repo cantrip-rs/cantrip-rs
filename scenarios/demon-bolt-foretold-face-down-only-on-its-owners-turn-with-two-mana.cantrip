@@ -1,0 +1,45 @@
+# Foretell's special action (CR 702.143a, 116.2h): on turn 1 one mana does not pay its {2}, two do. The Demon Bolt is then face down in exile,
+# hidden from Bot2 (CR 406.3). On Bot2's turn 2 the second Demon Bolt can't be foretold though both Moxen are untapped; on turn 3 the first
+# is cast for {R}.
+
+[Bot1 Deck]
+Demon Bolt
+Demon Bolt
+Mox Ruby
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Demon Bolt.Foretell(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demon Bolt.Foretell
+? Bot1.Mana =
+? Stack.Count = 0
+? Exile.FaceDown = Demon Bolt
+? Bot2.Sees.Bot1.FaceDown =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+! Bot1.Hand.Demon Bolt.Foretell
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Demon Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Graveyard = Demon Bolt
+Exile =

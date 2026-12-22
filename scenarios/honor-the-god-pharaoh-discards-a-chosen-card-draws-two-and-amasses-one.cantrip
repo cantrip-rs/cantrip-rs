@@ -1,0 +1,39 @@
+# Honor the God-Pharaoh {2}{R}: "As an additional cost to cast this spell, discard a card. Draw two cards. Amass Zombies 1." Bot1
+# chooses Shock out of Shock, Memnite and Ornithopter: it is discarded as the spell is cast, before anything resolves (CR 601.2h).
+# The spell then draws two and makes a 1/1 Zombie Army: Memnite, Ornithopter and two new cards are in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Honor the God-Pharaoh
+Shock
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Honor the God-Pharaoh.Cast
+Bot1.Choose(Shock)
+? Bot1.Graveyard = Shock
+? Bot1.Hand = Memnite; Ornithopter
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Honor the God-Pharaoh; Shock
+Bot1.Hand = Island; Island; Memnite; Ornithopter
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Toughness = 1
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie

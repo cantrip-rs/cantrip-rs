@@ -1,0 +1,43 @@
+# Ashnod's Harvester: Faithless Looting on turn 3 (paid by Mox Ruby) discards it. Its unearth {1}{B} (CR 702.84a) needs two mana,
+# but only Mox Jet is untapped: Mox Ruby is tapped, and Swamp and Mox Emerald are still in hand. The unearth is refused, so the
+# Harvester stays in the graveyard and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Ashnod's Harvester
+Mox Jet
+Swamp
+Mox Emerald
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Ashnod's Harvester; Island)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+! Bot1.Graveyard.Ashnod's Harvester.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {B}
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Faithless Looting; Island; Ashnod's Harvester

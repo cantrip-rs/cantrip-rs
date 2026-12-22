@@ -1,0 +1,37 @@
+# Scent of Nightshade, {1}{B} instant (CR 701.20a, 608.2h): Bot1 reveals one black card (Soulshriek) and not the red Lightning Bolt, so
+# X is 1 and Memnite (1/1) gets -1/-1 and dies as a state-based action (CR 704.5f).
+
+[Bot1 Deck]
+Memnite
+Scent of Nightshade
+Soulshriek
+Swamp
+Forest
+Lightning Bolt
+Forest
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scent of Nightshade.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Soulshriek)
+? Bot1.Revealed = Soulshriek
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite; Scent of Nightshade

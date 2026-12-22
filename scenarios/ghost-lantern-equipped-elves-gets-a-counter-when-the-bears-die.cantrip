@@ -1,0 +1,73 @@
+# Ghost Lantern: "Whenever a creature you control dies, put a +1/+1 counter on equipped creature." Llanowar Elves is equipped with
+# Equip {1}. On turn 4 Bot2's own Memnite dies, which is no creature of Bot1's: no counter. On turn 6 Bot1's Grizzly Bears dies to
+# Bot2's Bolt, so the Elves get a +1/+1 counter.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Swamp
+Ghost Lantern
+Grizzly Bears
+Island x2
+Island x2
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghost Lantern.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ghost Lantern.Activate(Ability: Equip; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ghost Lantern.AttachedTo = Llanowar Elves
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Graveyard = Grizzly Bears

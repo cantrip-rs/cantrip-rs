@@ -1,0 +1,54 @@
+# "You may play that card" covers a land, as the turn's land play (CR 305.1, the ruling): on turn 3 Bot1 has played an Island, so the
+# exiled Forest can't be played (CR 305.2); on turn 5, no land played yet, the next exiled Forest is, under Bot1's control.
+# Knacksaw Clique flies: Memnite can't block it (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Knacksaw Clique
+Mox Jet
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x7
+Forest
+Island
+Forest
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knacksaw Clique.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Knacksaw Clique)
+! Bot2.Block(Memnite > Knacksaw Clique)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Knacksaw Clique.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest
+! Bot1.Exile.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Knacksaw Clique)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Knacksaw Clique.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Exile = Forest

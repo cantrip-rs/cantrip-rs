@@ -1,0 +1,12 @@
+{
+  "name": "Bayou Dragonfly",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying; swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)",
+  "keywords": [
+    "Flying",
+    "Swampwalk"
+  ]
+}

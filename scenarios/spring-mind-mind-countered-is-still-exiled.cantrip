@@ -1,0 +1,62 @@
+# Mind (aftermath, CR 702.127a): Bot1 casts Mind from its graveyard on turn 3, and Bot2 answers with Counterspell on the Mind spell
+# (Bot2 pays {U}{U} from Mox Sapphire and an Island). Mind is countered, yet the split card is still exiled rather than returned to the
+# graveyard, since aftermath exiles the card however it leaves the stack.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Spring // Mind
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spring // Mind.Cast(Ability: Spring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Spring // Mind.Cast(Ability: Mind)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Mind)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Spring // Mind.Colors = Blue; Green
+Bot2.Graveyard = Counterspell

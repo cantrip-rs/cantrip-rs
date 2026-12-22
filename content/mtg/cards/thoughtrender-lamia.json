@@ -1,0 +1,8 @@
+{
+  "name": "Thoughtrender Lamia",
+  "manaCost": "{4}{B}{B}",
+  "type": "Enchantment Creature — Lamia",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, each opponent discards a card."
+}

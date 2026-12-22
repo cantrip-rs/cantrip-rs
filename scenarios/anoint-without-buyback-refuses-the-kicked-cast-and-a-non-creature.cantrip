@@ -1,0 +1,62 @@
+# Anoint costs {W}; buyback {3} needs four mana. Plains, Mox Jet and Mox Sapphire give three and no fourth source is on the
+# battlefield, so the kicked cast is refused (Mana: short) and cast plainly instead. A Mox is refused as the creature target.
+# The Ornithopter takes Bot2's Lightning Bolt for 3 and the 3 prevented damage leaves it alive; Anoint goes to the graveyard,
+# not to hand, since buyback was not paid.
+
+[Bot1 Deck]
+Anoint
+Plains
+Mox Jet
+Mox Sapphire
+Ornithopter
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Anoint.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Anoint.Cast(Bot1.Battlefield.Ornithopter; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Anoint.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Anoint
+Bot1.Battlefield = Plains; Mox Jet; Mox Sapphire; Ornithopter
+Bot2.Graveyard = Lightning Bolt
+Stack.Count = 0

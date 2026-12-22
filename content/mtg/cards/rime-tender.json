@@ -1,0 +1,8 @@
+{
+  "name": "Rime Tender",
+  "manaCost": "{1}{G}",
+  "type": "Snow Creature — Human Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Untap another target snow permanent."
+}

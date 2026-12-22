@@ -1,0 +1,86 @@
+# Blue Dragon {5}{U}{U}, 5/5 Flying: "When this creature enters, until your next turn, target creature an opponent controls gets -3/-0,
+# up to one other target creature gets -2/-0, and up to one other target creature gets -1/-0." Target 0 is an opponent creature: Bot1's own
+# Ornithopter is refused (CR 115.1). Elvish Mystic (1/1) gets -3/-0 (power -2, toughness unchanged); being chosen, it is refused for the
+# second target, and Bot2's Ornithopter, chosen second, for the third ("other"). Two creatures for one "up to one" are refused. Bot2's
+# Ornithopter gets -2/-0 (power -2) and Bot1's Ornithopter -1/-0 (power -1). The effects still hold on Bot2's turn 4 (CR 514.2 does not
+# end them) and all three end as Bot1's turn 5 begins (CR 611.2b). Lotus (blue x3) and four Moxen pay the seven mana.
+
+[Bot1 Deck]
+Blue Dragon
+Ornithopter
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blue Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Elvish Mystic)
+! Bot1.Target(Elvish Mystic)
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Ornithopter; Blue Dragon)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = -2
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = -2
+? Bot1.Battlefield.Ornithopter.Power = -1
+? Bot1.Battlefield.Blue Dragon.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = -2
+? Bot2.Battlefield.Ornithopter.Power = -2
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot2.Battlefield.Elvish Mystic.Toughness = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Blue Dragon.Power = 5

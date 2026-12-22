@@ -1,0 +1,11 @@
+{
+  "name": "Vampire Sovereign",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire Noble",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, target opponent loses 3 life and you gain 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

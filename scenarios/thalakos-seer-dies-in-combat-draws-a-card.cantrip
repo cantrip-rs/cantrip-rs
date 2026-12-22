@@ -1,0 +1,46 @@
+# Thalakos Seer (CR 603.10a): "When this creature leaves the battlefield, draw a card." Seer has shadow, so only Bot2's shadow
+# creature can block it: Bot2 casts Dauthi Horror (2/1 shadow) with its own Black Lotus and blocks. Both creatures die in combat
+# damage. Bot1's turn-3 draw is the eighth card (an Island); the leaves trigger then draws the ninth card, Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Thalakos Seer
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island
+Dauthi Horror
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thalakos Seer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Horror.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Thalakos Seer > Bot2)
+Bot2.Block(Dauthi Horror > Thalakos Seer)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Thalakos Seer = (absent)
+Bot1.Graveyard.Thalakos Seer.Power = 1
+Bot2.Battlefield.Dauthi Horror = (absent)
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Count = 6

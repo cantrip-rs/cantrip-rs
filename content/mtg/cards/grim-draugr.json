@@ -1,0 +1,8 @@
+{
+  "name": "Grim Draugr",
+  "manaCost": "{2}{B}",
+  "type": "Snow Creature — Zombie Berserker",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{1}{S}: This creature gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures. {S} can be paid with one mana from a snow source.)"
+}

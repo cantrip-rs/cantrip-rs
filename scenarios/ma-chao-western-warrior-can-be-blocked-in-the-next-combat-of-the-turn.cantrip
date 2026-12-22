@@ -1,0 +1,62 @@
+# "This combat" (CR 511.3): Ma Chao, Western Warrior attacks alone and Shu Cavalry can't block it. Aggravated Assault then gives Bot1
+# a second combat phase in the same turn. Ma Chao attacks with Memnite, not alone, and the first combat's effect is over: Shu
+# Cavalry blocks it. Bot2 takes 3 and then Memnite's 1: 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ma Chao, Western Warrior
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Aggravated Assault
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Shu Cavalry
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ma Chao, Western Warrior.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Shu Cavalry.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aggravated Assault.Cast
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Ma Chao, Western Warrior > Bot2)
+! Bot2.Block(Shu Cavalry > Ma Chao, Western Warrior)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot1.Attack(Ma Chao, Western Warrior > Bot2; Memnite > Bot2)
+Bot2.Block(Shu Cavalry > Ma Chao, Western Warrior)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Shu Cavalry = (absent)

@@ -1,0 +1,56 @@
+# Mindwhip Sliver: "All Slivers have "{2}, Sacrifice this permanent: Target player discards a card at random. Activate only as a sorcery."" (CR 613.1f).
+# Bot1's Mindwhip (cast turn 1 for Black Lotus's black) is refused on Bot2's turn 4 though Bot1 has two untapped Swamps: the sorcery restriction alone
+# refuses it. On turn 5 it is sacrificed for {2} and Bot2 discards one card at random (from 7 to 6; Bot2 plays an Island on turns 2 and 4 so it holds 7).
+# One Swamp on turn 1 is
+# too little (the refusal for its cost), and Bot1's Memnite, not a Sliver, has no such ability.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mindwhip Sliver
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mindwhip Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mindwhip Sliver.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot1.Battlefield.Mindwhip Sliver.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Memnite.Activate(Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mindwhip Sliver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Hand.Count = 6
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot1.Graveyard.Count = 2

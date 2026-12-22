@@ -1,0 +1,11 @@
+{
+  "name": "Howling Banshee",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, each player loses 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

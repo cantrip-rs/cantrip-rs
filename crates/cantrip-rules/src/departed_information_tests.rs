@@ -201,7 +201,7 @@ fn nothing_can_be_done_to_what_a_player_who_has_left_had() {
     let mut cx = cx(&mut g);
     ops::concede(&mut cx, P3);
     let (theirs, hand, buried) = (cx.permanents_of(P3), cx.hand_of(P3).to_vec(), cx.graveyard_of(P3).to_vec());
-    let rows: Vec<Obj> = theirs.iter().map(|&id| *cx.obj(id)).collect();
+    let rows: Vec<Obj> = theirs.iter().map(|&id| cx.obj(id).clone()).collect();
     let events = cx.g.log.len();
     {
         use cantrip_api::Game as _;
@@ -219,7 +219,7 @@ fn nothing_can_be_done_to_what_a_player_who_has_left_had() {
         cx.put_into_graveyard(&hand);
     }
     assert_eq!(cx.g.log[events..].iter().map(|r| r.event).collect::<Vec<_>>(), vec![]);
-    assert_eq!(theirs.iter().map(|&id| *cx.obj(id)).collect::<Vec<_>>(), rows);
+    assert_eq!(theirs.iter().map(|&id| cx.obj(id).clone()).collect::<Vec<_>>(), rows);
     assert_eq!(cx.s().battlefield(), &[stolen, untouched]);
 
     // "Choose a creature that player controls", of P2 - and of the player who left, in whose place another would choose.

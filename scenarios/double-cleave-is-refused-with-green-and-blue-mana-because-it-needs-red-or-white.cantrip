@@ -1,0 +1,27 @@
+# Double Cleave's hybrid symbol {R/W} needs a red or a white mana (CR 107.4e): Bot1 pays with a Forest and an Island, which give
+# G and U, and the cast is refused. Memnite gets no double strike, and the G and U stay in Bot1's pool for the refused cast.
+
+[Bot1 Deck]
+Forest
+Memnite
+Double Cleave
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Double Cleave.Cast(Bot1.Battlefield.Memnite; Cost: short)
+? Bot1.Mana = {U}{G}
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Hand = Double Cleave; Island; Island; Island; Island

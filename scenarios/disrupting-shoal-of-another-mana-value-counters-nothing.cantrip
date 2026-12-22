@@ -1,0 +1,46 @@
+# Disrupting Shoal: "Counter target spell if its mana value is X." Any spell may be its target, and the mana value is asked
+# as it resolves (CR 608.2c): with X 1 (Ancestral Recall exiled) and again with X 5 (Air Elemental exiled) it does nothing to
+# Grizzly Bears, mana value 2, which resolves.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Forest x12
+
+[Bot2 Deck]
+Disrupting Shoal
+Disrupting Shoal
+Ancestral Recall
+Air Elemental
+Storm Crow
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+! Bot2.Hand.Disrupting Shoal.Cast(Bot1.Battlefield.Mox Ruby; X: 1; Ability: exile a blue card)
+Bot2.Hand.Disrupting Shoal.Cast(Stack.Grizzly Bears; X: 1; Ability: exile a blue card)
+Bot2.Choose(Ancestral Recall)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Disrupting Shoal
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Disrupting Shoal.Cast(Stack.Grizzly Bears; X: 5; Ability: exile a blue card)
+Bot2.Choose(Air Elemental)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Ruby
+Bot2.Graveyard = Disrupting Shoal; Disrupting Shoal
+Exile = Ancestral Recall; Air Elemental

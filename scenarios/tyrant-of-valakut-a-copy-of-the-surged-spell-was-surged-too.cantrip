@@ -1,0 +1,61 @@
+# A copy of a spell has the alternative cost paid for the original (CR 707.10): Choreographed Sparks copies Tyrant of Valakut
+# cast for its surge cost, and the token's entry trigger deals 3 damage as the card's own does. Bot2 goes to 14.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Memnite
+Tyrant of Valakut
+Choreographed Sparks
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tyrant of Valakut.Cast(Ability: Surge)
+Bot1.Hand.Choreographed Sparks.Cast
+Bot1.Modes(2)
+Bot1.Target(Stack.Tyrant of Valakut)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Tyrant of Valakut#2.Power = 5

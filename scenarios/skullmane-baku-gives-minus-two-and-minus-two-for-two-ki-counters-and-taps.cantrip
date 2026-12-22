@@ -1,0 +1,79 @@
+# Two ki counters from Bot1's Spirit spells, none from Bot2's. Removed with {1} and {T}, they make Yoked Ox -2/2 until
+# end of turn; the Phyrexian Walker is not touched. The turn over, the Ox is a 0/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Skullmane Baku
+Mox Jet
+Wandering Ones
+Will-o'-the-Wisp
+Swamp
+Swamp x25
+
+[Bot2 Deck]
+Island
+Wandering Ones
+Phyrexian Walker
+Mox Pearl
+Yoked Ox
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skullmane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skullmane Baku.Counters.Ki = 2
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Skullmane Baku.Activate(X: 2; Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Yoked Ox.Power = -2
+? Bot2.Battlefield.Yoked Ox.Toughness = 2
+? Bot1.Battlefield.Skullmane Baku.Tapped = true
+? Bot1.Battlefield.Skullmane Baku.Counters.Ki = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Power = 0
+Bot2.Battlefield.Yoked Ox.Toughness = 4
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

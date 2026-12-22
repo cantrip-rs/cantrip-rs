@@ -1,0 +1,57 @@
+# Root Cage's "Mercenaries" is a creature-type word of its text (CR 205.3m, 612.2), so Artificial Evolution may replace it with
+# Elf: the Cage then reads "Elves don't untap during their controllers' untap steps". On turn 3 Llanowar Elves taps for the Cage's
+# green and Hired Claw (a Lizard Mercenary) attacks (its own trigger and its 1 damage put Bot2 to 18); once the Cage is changed, in
+# turn 5's untap step the Elves stay tapped and the Claw untaps. A Cage read as printed would do the opposite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Llanowar Elves
+Hired Claw
+Root Cage
+Artificial Evolution
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hired Claw.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Root Cage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Root Cage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mercenary)
+Bot1.Modes(Elf)
+? Bot1.Graveyard = Artificial Evolution
+Bot1.Attack(Hired Claw > Bot2)
+? Bot1.Battlefield.Hired Claw.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Hired Claw.Tapped = false

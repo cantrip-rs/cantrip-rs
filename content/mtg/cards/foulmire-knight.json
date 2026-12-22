@@ -1,0 +1,17 @@
+{
+  "name": "Foulmire Knight",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch",
+  "keywords": [
+    "Deathtouch"
+  ],
+  "adventure": {
+    "name": "Profane Insight",
+    "manaCost": "{2}{B}",
+    "type": "Instant — Adventure",
+    "oracleText": "You draw a card and you lose 1 life. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

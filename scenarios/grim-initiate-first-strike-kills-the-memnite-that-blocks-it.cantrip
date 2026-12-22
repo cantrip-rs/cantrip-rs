@@ -1,0 +1,33 @@
+# Grim Initiate has first strike (CR 702.7): on turn 3 it attacks, and Bot2's 1/1 Memnite blocks. Grim deals its 1 damage in the first-strike
+# step, killing Memnite before it deals damage, so Grim takes none and survives. Without first strike both would die.
+
+[Bot1 Deck]
+Mountain
+Grim Initiate
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grim Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grim Initiate > Bot2)
+Bot2.Block(Memnite > Bot1.Battlefield.Grim Initiate)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Grim Initiate.Damage = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Grim Initiate; Mountain

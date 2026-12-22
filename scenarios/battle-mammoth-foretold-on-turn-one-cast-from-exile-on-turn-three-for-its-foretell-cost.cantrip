@@ -1,0 +1,45 @@
+# Battle Mammoth foretold on turn 1 for {2} (the foretell special action, CR 702.143a: Mox Jet and Mox Ruby), then cast from
+# exile on turn 3 for its foretell cost {2}{G}{G} (CR 702.143a: Mox Emerald and Forest for GG, Forest and Mox Sapphire for the
+# rest). No opponent targeting: the 6/5 trample sits on the battlefield and Exile is empty.
+
+[Bot1 Deck]
+Battle Mammoth
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest#1.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Battle Mammoth.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#2.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Battle Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Battle Mammoth.Power = 6
+Bot1.Battlefield.Battle Mammoth.Toughness = 5
+Bot1.Battlefield.Battle Mammoth.Keywords = Trample
+Exile =

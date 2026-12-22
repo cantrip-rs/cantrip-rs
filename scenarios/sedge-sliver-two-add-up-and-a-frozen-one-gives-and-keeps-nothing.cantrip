@@ -1,0 +1,53 @@
+# Two Sedge Slivers under Bot1, who controls a Swamp: each has the bonus twice, once from each (CR 613.1f, 613.4c), so 2/2 is
+# 4/4. Bot2's Frozen in Ice then takes every ability from one of them: that one is 2/2 with neither its own bonus nor the
+# other's, which it had before the Aura came (CR 613.7), and the other is left with its own bonus alone, 3/3.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Sedge Sliver
+Sedge Sliver
+Swamp x19
+
+[Bot2 Deck]
+Island
+Black Lotus
+Frozen in Ice
+Island x21
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sedge Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sedge Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sedge Sliver#1.Power = 4
+? Bot1.Battlefield.Sedge Sliver#2.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Sedge Sliver#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Sedge Sliver#1.Power = 2
+Bot1.Battlefield.Sedge Sliver#1.Toughness = 2
+Bot1.Battlefield.Sedge Sliver#2.Power = 3
+Bot1.Battlefield.Sedge Sliver#2.Toughness = 3

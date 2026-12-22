@@ -1,0 +1,66 @@
+# Merfolk Sovereign's {T} ability on turn 5, once it is no longer summoning sick. Aimed at Bot1's Llanowar Elves (an Elf, not a
+# Merfolk) it is refused. Aimed at Bot1's Coral Merfolk (a Merfolk creature) it is accepted and taps the Sovereign. The unblockable
+# Coral Merfolk is 3/2 with the pump and Bot2's Ornithopter may not block it, so Bot2 takes 3 and stays at 17. Bot2's Ornithopter
+# survives.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Coral Merfolk
+Merfolk Sovereign
+Llanowar Elves
+Island
+Island x13
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Coral Merfolk
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk Sovereign.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Merfolk Sovereign.Activate(Ability: can't be blocked; Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Merfolk Sovereign.Activate(Ability: can't be blocked; Bot1.Battlefield.Coral Merfolk)
+? Bot1.Battlefield.Merfolk Sovereign.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Coral Merfolk > Bot2)
+! Bot2.Block(Ornithopter > Coral Merfolk)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Merfolk Sovereign.Tapped = true

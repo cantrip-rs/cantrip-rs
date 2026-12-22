@@ -1,0 +1,62 @@
+# Harvestguard Alseids: "prevent all damage that would be dealt to target creature this turn." Turn 3: the Alseids entering
+# target Memnite, which attacks and is blocked by Grizzly Bears. The Bears' 2 damage to it is prevented and its own 1 damage to
+# the Bears is not. Exploration, cast after combat, may target Bot2's Bears. The Alseids are not protected and a Lightning Bolt
+# kills them. On turn 4 the shield is gone and Bot2's Bolt kills Memnite.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Harvestguard Alseids
+Lightning Bolt
+Mox Emerald
+Exploration
+Island x30
+
+[Bot2 Deck]
+Black Lotus x2
+Grizzly Bears
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Harvestguard Alseids.Cast
+Bot1.Target(Memnite)
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Damage = 0
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Prevented = 2 Grizzly Bears > Memnite by Harvestguard Alseids
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Harvestguard Alseids)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Exploration; Memnite; Mox Emerald
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Exploration; Mox Emerald

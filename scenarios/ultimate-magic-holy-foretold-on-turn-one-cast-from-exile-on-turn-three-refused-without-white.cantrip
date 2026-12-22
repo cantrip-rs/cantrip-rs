@@ -1,0 +1,43 @@
+# Ultimate Magic: Holy, foretold on turn 1 for {2} with Mox Emerald and Mox Sapphire. Mox Jet stays untapped, so on turn 3 three
+# sources (green, blue, black) can make three mana but no white. The cast from exile for {2}{W} (CR 702.143a) is refused. After a
+# Plains enters, Plains pays the W and the cast is exact.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Ultimate Magic: Holy
+Plains x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ultimate Magic: Holy.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Exile.Ultimate Magic: Holy.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Ultimate Magic: Holy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Ultimate Magic: Holy
+Exile =

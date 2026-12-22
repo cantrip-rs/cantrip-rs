@@ -1,0 +1,61 @@
+# Infestation Expert at night (CR 702.145c, 603.1): Bot2 casts no spell on turn 2, so turn 3 is night. The Expert turns over into Infested
+# Werewolf (4/5, Nightbound) and the front is gone. Its attack trigger makes two 1/1 Insects. With the enter insect from turn 1 Bot1 has three
+# Insects, and the 4/5 deals 4 to Bot2 (20 to 16).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Infestation Expert
+Forest
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Infestation Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Infested Werewolf.Power = 4
+? Bot1.Battlefield.Infested Werewolf.Toughness = 5
+? Bot1.Battlefield.Infested Werewolf.Keywords = Nightbound
+? Bot1.Battlefield.Infested Werewolf.Transformed = true
+? Bot1.Battlefield.Infestation Expert = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Infested Werewolf > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot2.Life = 16
+Bot1.Battlefield.Infested Werewolf.Power = 4
+Bot1.Battlefield.Infested Werewolf.Transformed = true
+Bot1.Battlefield.Insect Token#1.Power = 1
+Bot1.Battlefield.Insect Token#2.Power = 1
+Bot1.Battlefield.Insect Token#3.Power = 1
+Bot1.Battlefield.Insect Token#3.Colors = Green
+Bot1.Battlefield.Insect Token#4 = (absent)

@@ -1,0 +1,76 @@
+# Shard Phoenix. "Sacrifice this creature: It deals 2 damage to each creature without flying": Bot2's Omega Myr (1/2) and
+# Bot1's own Memnite die, Phyrexian Walker (0/3) keeps 2 damage, and Ornithopter (0/2, flying) takes none. "{R}{R}{R}: Return
+# this card from your graveyard to your hand. Activate only during your upkeep": with three red sources untapped it is refused
+# in Bot1's main phase and in Bot2's upkeep, and allowed in Bot1's next upkeep.
+
+[Bot1 Deck]
+Black Lotus x2
+Shard Phoenix
+Memnite
+Mox Ruby
+Mountain
+Lotus Petal
+Mountain x21
+
+[Bot2 Deck]
+Sol Ring
+Mountain
+Omega Myr
+Phyrexian Walker
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shard Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Omega Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Shard Phoenix.Activate
+? Bot1.Battlefield.Shard Phoenix = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+? Bot2.Battlefield.Ornithopter.Damage = 0
+? Bot2.Graveyard = Omega Myr
+? Bot1.Graveyard.Memnite.Colors.Count = 0
+! Bot1.Graveyard.Shard Phoenix.Activate
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Graveyard.Shard Phoenix.Activate
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Shard Phoenix.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Lotus Petal; Shard Phoenix

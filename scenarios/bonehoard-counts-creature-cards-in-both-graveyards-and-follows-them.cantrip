@@ -1,0 +1,74 @@
+# Bonehoard: "+X/+X, where X is the number of creature cards in all graveyards." With one of Bot1's Memnites and Bot2's
+# Ornithopter in graveyards the Germ is 2/2: Black Lotus and the Bolts there are no creature cards, and the creature
+# cards in Bot1's hand don't count. Equip {2} is paid exactly, for Bot1's Ornithopter only and not Bot2's Walker; the
+# Ornithopter becomes 2/4 and the Germ dies, a token and no card. On turn 4 another Memnite dies and it is 3/5 at once;
+# equip is refused then (sorcery speed).
+
+[Bot1 Deck]
+Memnite
+Memnite
+Ornithopter
+Bonehoard
+Black Lotus
+Black Lotus
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonehoard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 2
+! Bot1.Battlefield.Bonehoard.Activate(Bot2.Battlefield.Phyrexian Walker; Ability: Equip)
+Bot1.Battlefield.Bonehoard.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Bonehoard.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Ornithopter.Toughness = 5
+Bot2.Battlefield.Phyrexian Walker.Power = 0

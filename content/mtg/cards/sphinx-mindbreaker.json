@@ -1,0 +1,11 @@
+{
+  "name": "Sphinx Mindbreaker",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nWhen this creature enters, each opponent mills ten cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

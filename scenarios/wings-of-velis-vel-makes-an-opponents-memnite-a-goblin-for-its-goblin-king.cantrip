@@ -1,0 +1,41 @@
+# "Gains all creature types": Bot2's Goblin King gives other Goblins +1/+1 and mountainwalk. Its Memnite is a Construct and gets nothing,
+# until Bot1's Wings of Velis Vel makes it a Goblin among everything else: 4/4 base and +1/+1 is 5/5 (CR 613.4b-c). On the next turn
+# it is a 1/1 that is no Goblin again. With the mana ready Bot1 is refused its Mox Pearl, a noncreature artifact.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Wings of Velis Vel
+Island x16
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Goblin King
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin King.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Wings of Velis Vel.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Wings of Velis Vel.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 5
+? Bot2.Battlefield.Memnite.Toughness = 5
+? Bot2.Battlefield.Goblin King.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Wings of Velis Vel

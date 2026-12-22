@@ -1,0 +1,6 @@
+{
+  "name": "Fatal Frenzy",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature you control gains trample and gets +X/+0, where X is its power. Sacrifice it at the beginning of the next end step."
+}

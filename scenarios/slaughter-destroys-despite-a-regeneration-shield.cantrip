@@ -1,0 +1,54 @@
+# Slaughter says "It can't be regenerated" (CR 701.19c): Bot2 responds by regenerating Llanowar Elves with Yavimaya Hollow, but the Elves are
+# still destroyed. Bot1 paid 4 life as the buyback cost, so the card returns to hand and life is 16.
+
+[Bot1 Deck]
+Slaughter
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Yavimaya Hollow
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Yavimaya Hollow.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slaughter.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Modes(Buyback—Pay 4 life)
+Bot2.Battlefield.Yavimaya Hollow.Activate(Bot2.Battlefield.Llanowar Elves; Ability: Regenerate)
+Bot2.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Hand = Island; Slaughter; Swamp; Swamp
+Bot1.Life = 16

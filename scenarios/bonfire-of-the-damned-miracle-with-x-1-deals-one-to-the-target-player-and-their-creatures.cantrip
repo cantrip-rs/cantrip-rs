@@ -1,0 +1,46 @@
+# Bonfire of the Damned is the first card Bot1 draws on turn 3, so its miracle {X}{R} is cast with X = 1 (CR 702.94a, 107.3a): paid
+# with Mox Ruby (R) and an Island. Bot2's Llanowar Elves dies to the 1 damage that also hits Bot2 (19 life).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Island
+Island
+Island
+Island
+Island
+Bonfire of the Damned
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Accept
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Accept(X: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Graveyard = Bonfire of the Damned

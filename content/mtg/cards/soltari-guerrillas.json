@@ -1,0 +1,11 @@
+{
+  "name": "Soltari Guerrillas",
+  "manaCost": "{2}{R}{W}",
+  "type": "Creature — Soltari Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\n{0}: The next time this creature would deal combat damage to an opponent this turn, it deals that damage to target creature instead.",
+  "keywords": [
+    "Shadow"
+  ]
+}

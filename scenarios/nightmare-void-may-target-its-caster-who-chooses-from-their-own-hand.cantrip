@@ -1,0 +1,35 @@
+# "Target player" may be the caster (CR 115.1): Bot1 reveals its own hand, chooses the Memnite in it and discards it. Bot2
+# loses nothing.
+
+[Bot1 Deck]
+Nightmare Void
+Swamp
+Black Lotus
+Memnite
+Hill Giant
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nightmare Void.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Turn = 1
+
+[Expect]
+Bot1.Hand = Hill Giant; Island; Island
+Bot1.Graveyard = Nightmare Void; Memnite; Black Lotus
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0

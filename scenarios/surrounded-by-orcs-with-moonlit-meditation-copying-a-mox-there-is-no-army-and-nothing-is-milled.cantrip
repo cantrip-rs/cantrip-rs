@@ -1,0 +1,47 @@
+# Surrounded by Orcs with Moonlit Meditation on Mox Jet ("The first time you would create one or more tokens each turn, you may
+# instead create that many tokens that are copies of enchanted permanent."): Bot1 takes a second Mox Jet instead of the Orc Army
+# token, so there is no Army to amass, X is 0 and Bot2 mills no card.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Moonlit Meditation
+Island
+Surrounded by Orcs
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Moonlit Meditation.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Surrounded by Orcs.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Surrounded by Orcs
+Bot1.Battlefield = Island; Island; Mox Sapphire; Mox Jet; Mox Jet; Moonlit Meditation
+Bot2.Graveyard.Count = 0

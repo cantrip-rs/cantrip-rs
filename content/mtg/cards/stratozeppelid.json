@@ -1,0 +1,11 @@
+{
+  "name": "Stratozeppelid",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

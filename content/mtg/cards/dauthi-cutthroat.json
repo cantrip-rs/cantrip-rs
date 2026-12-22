@@ -1,0 +1,11 @@
+{
+  "name": "Dauthi Cutthroat",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Dauthi Minion",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\n{1}{B}, {T}: Destroy target creature with shadow.",
+  "keywords": [
+    "Shadow"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Vivien's Jaguar",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Cat Spirit",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Reach (This creature can block creatures with flying.)\n{2}{G}: Return this card from your graveyard to your hand. Activate only if you control a Vivien planeswalker.",
+  "keywords": [
+    "Reach"
+  ]
+}

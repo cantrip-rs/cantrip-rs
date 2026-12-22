@@ -1,0 +1,61 @@
+# Suspicious Stowaway at night, blocker refused (CR 702.145c, 509.1b, 732.1): Bot2's Llanowar Elves is on the battlefield from turn 2, so
+# Bot2 has a creature that could block. On turn 3 Bot1 casts no spell, so turn 4 is night (CR 702.145c). Seafaring Werewolf (2/1) attacks on
+# turn 5: the Elves may not block it (refused), and it deals 2 to Bot2 (20 to 18). The draw is only a draw, so the graveyard holds Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Suspicious Stowaway
+Island
+Island
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Suspicious Stowaway.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Seafaring Werewolf.Power = 2
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Seafaring Werewolf.Keywords = CantBeBlocked; Nightbound
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Seafaring Werewolf > Bot2)
+[T5 Bot1.Blockers]
+! Bot2.Block(Llanowar Elves > Seafaring Werewolf)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+DayNight = Night
+Bot2.Life = 18
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield.Llanowar Elves.Power = 1

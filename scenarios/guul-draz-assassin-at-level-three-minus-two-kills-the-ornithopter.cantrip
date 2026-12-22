@@ -1,0 +1,92 @@
+# Guul Draz Assassin at level 3 (CR 711.2a, CR 702.87): the "{B}, {T}: Target creature gets -2/-2" ability is still granted in the band
+# 2-3, so at level 3 it kills Bot2's only Ornithopter (0/2) and the -4/-4 ability is refused. Level up {1}{B} is paid from Mox Jet and
+# Mox Ruby; the -2/-2 costs {B} from a Swamp plus tapping the Assassin.
+
+[Bot1 Deck]
+Swamp x2
+Guul Draz Assassin
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter x2
+Mountain x5
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Guul Draz Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guul Draz Assassin.Power = 1
+? Bot1.Battlefield.Guul Draz Assassin.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 1
+! Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: gets -2/-2; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 2
+? Bot1.Battlefield.Guul Draz Assassin.Power = 2
+? Bot1.Battlefield.Guul Draz Assassin.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 3
+? Bot1.Battlefield.Guul Draz Assassin.Power = 2
+? Bot1.Battlefield.Guul Draz Assassin.Toughness = 2
+! Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: gets -4/-4; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: gets -2/-2; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 3
+Bot2.Graveyard.Count = 1

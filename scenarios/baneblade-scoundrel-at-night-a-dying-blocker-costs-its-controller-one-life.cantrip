@@ -1,0 +1,67 @@
+# Baneclaw Marauder, "Whenever a creature blocking this creature dies, that creature's controller loses 1 life.": on turn 5 Wall of Stone and
+# Memnite block. The -1/-1 kills the Memnite, and Bot2 goes to 19. Lightning Bolt then kills Ornithopter, which is not blocking, and Bot2
+# stays at 19.
+
+[Bot1 Deck]
+Black Lotus
+Baneblade Scoundrel
+Lightning Bolt
+Mountain
+Swamp x24
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Memnite
+Ornithopter
+Mountain x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Baneblade Scoundrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Baneclaw Marauder.Power = 5
+? Bot1.Battlefield.Baneclaw Marauder.Toughness = 4
+Bot1.Hand.Mountain.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Baneclaw Marauder > Bot2)
+Bot2.Block(Wall of Stone > Baneclaw Marauder; Memnite > Baneclaw Marauder)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Toughness = 7
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Life = 20
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter = (absent)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 19

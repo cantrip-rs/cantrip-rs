@@ -1,0 +1,8 @@
+{
+  "name": "Acidic Sliver",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Slivers have \"{2}, Sacrifice this permanent: This permanent deals 2 damage to any target.\""
+}

@@ -1,0 +1,50 @@
+# Infestation Expert by day (CR 603.1, 702.145d): Bot1 pays {4}{G} on turn 1 with Forest plus two Black Lotus (3 + 3 + 1 = 7 mana; 5 spent),
+# so the Expert is cast with 2 mana left over. Its enter trigger makes one 1/1 green Insect token. The front is a 3/4 Daybound creature.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Infestation Expert
+Forest
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Black Lotus
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Infestation Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Infestation Expert.Power = 3
+? Bot1.Battlefield.Infestation Expert.Toughness = 4
+? Bot1.Battlefield.Infestation Expert.Keywords = Daybound
+? Bot1.Battlefield.Insect Token.Power = 1
+? Bot1.Battlefield.Insect Token.Toughness = 1
+? Bot1.Battlefield.Insect Token#2 = (absent)
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Infestation Expert.Power = 3
+Bot1.Battlefield.Infestation Expert.Toughness = 4
+Bot1.Battlefield.Insect Token.Power = 1
+Bot1.Battlefield.Insect Token#2 = (absent)

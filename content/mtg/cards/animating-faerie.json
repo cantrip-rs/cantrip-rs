@@ -1,0 +1,17 @@
+{
+  "name": "Animating Faerie",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Faerie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Bring to Life",
+    "manaCost": "{2}{U}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it."
+  }
+}

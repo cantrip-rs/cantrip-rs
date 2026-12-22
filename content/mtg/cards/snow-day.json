@@ -1,0 +1,6 @@
+{
+  "name": "Snow Day",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.\nDraw two cards, then discard a card."
+}

@@ -1,0 +1,62 @@
+# The trigger is any creatures attacking (the ruling), and the +2/+0 goes to those attacking Bot1's opponents, whoever controls them. In a
+# three-player game Bot2 attacks Bot3 with Memnite and Bot1 with Savannah Lions: Bot1 pays, and Memnite is a 3/1 while the
+# Lions stays a 2/1.
+
+[Bot1 Deck]
+Black Lotus
+Roar of Resistance
+Mountain
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Memnite
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roar of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot3; Savannah Lions > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.PayCost
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Savannah Lions.Power = 2
+[T5 Bot2.Main2]
+
+[Expect]
+Bot3.Life = 17
+Bot1.Life = 18

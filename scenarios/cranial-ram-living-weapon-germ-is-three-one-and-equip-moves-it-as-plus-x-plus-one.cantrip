@@ -1,0 +1,51 @@
+# Cranial Ram (living weapon): cast for exactly {B}{R} on turn one (Mox Jet B, Mox Ruby R; empty pool after). The Germ is 0/0 plus
+# X/+1, X = artifacts you control: Cranial Ram, Mox Jet and Mox Ruby are artifacts, so the Germ is a 3/1 on turn two (Germ tokens
+# are not artifacts; the Germ is the creature, so it does not count). On turn three the Ornithopter enters and the Germ attacks as a 4/1 (20 -> 16);
+# equip is refused in the declare attackers step (sorcery speed). In the second main phase equipping the Ornithopter for
+# exactly {2} (two Plains, empty pool afterwards) moves the Ram: the Germ dies as a 0/0 with no equipment, and the Ornithopter is
+# 0/2 plus X/+1 with X = 4 (Ram, two Moxen, Ornithopter), so it is a 4/3.
+
+[Bot1 Deck]
+Cranial Ram
+Ornithopter
+Mox Jet
+Mox Ruby
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cranial Ram.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 3
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+! Bot1.Battlefield.Cranial Ram.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Cranial Ram.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Battlefield.Cranial Ram.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Phyrexian Germ Token = (absent)

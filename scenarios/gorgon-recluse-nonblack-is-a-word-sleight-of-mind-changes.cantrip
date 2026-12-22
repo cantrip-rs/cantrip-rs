@@ -1,0 +1,46 @@
+# "Nonblack" on Gorgon Recluse holds a color word (CR 612.1): once Sleight of Mind makes it "nonblue", blue Kraken Hatchling can block the
+# Recluse and live, with the 2 combat damage on it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Gorgon Recluse
+Mox Sapphire
+Sleight of Mind
+Swamp x18
+
+[Bot2 Deck]
+Mox Sapphire
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorgon Recluse.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Gorgon Recluse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gorgon Recluse > Bot2)
+Bot2.Block(Kraken Hatchling > Gorgon Recluse)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Kraken Hatchling.Damage = 2
+
+[Expect]
+Bot2.Battlefield = Kraken Hatchling; Mox Sapphire

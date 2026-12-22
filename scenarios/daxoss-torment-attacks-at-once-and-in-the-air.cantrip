@@ -1,0 +1,60 @@
+# Daxos's Torment: "this enchantment becomes a 5/5 Demon creature with flying and haste in addition to its other types until end
+# of turn." It enters on turn 1 and, with haste, attacks at once. On turn 3 it is an enchantment only until Exploration enters:
+# again a black 5/5 Demon, still an enchantment. Grizzly Bears can't block it (flying); Ornithopter could, and does not.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Daxos's Torment
+Exploration
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Daxos's Torment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Daxos's Torment > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 15
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Daxos's Torment.Types = Enchantment
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Daxos's Torment.Types = Enchantment; Creature
+? Bot1.Battlefield.Daxos's Torment.Subtypes = Demon
+? Bot1.Battlefield.Daxos's Torment.Colors = Black
+? Bot1.Battlefield.Daxos's Torment.Power = 5
+? Bot1.Battlefield.Daxos's Torment.Toughness = 5
+? Bot1.Battlefield.Daxos's Torment.Keywords = Flying; Haste
+Bot1.Attack(Daxos's Torment > Bot2)
+! Bot2.Block(Grizzly Bears > Daxos's Torment)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10

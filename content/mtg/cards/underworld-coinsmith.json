@@ -1,0 +1,8 @@
+{
+  "name": "Underworld Coinsmith",
+  "manaCost": "{W}{B}",
+  "type": "Enchantment Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, you gain 1 life.\n{W}{B}, Pay 1 life: Each opponent loses 1 life."
+}

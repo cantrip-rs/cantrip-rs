@@ -1,0 +1,27 @@
+# Evermind has no mana cost ("Nonexistent mana costs can't be paid"), so it cannot be cast (CR 118.6); it is only ever
+# revealed from the hand and spliced (CR 702.47a). Bot1 has a Forest and a Mox Sapphire untapped, so the refusal is about
+# the missing cost, not about mana. Nothing is drawn.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Evermind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Hand.Evermind.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Battlefield = Forest; Mox Sapphire

@@ -1,0 +1,53 @@
+# Heidar's ability needs four snow permanents YOU control (CR 602.5b). It is cast on turn 5 with three snow lands and two Moxen,
+# so on turn 7 it has three snow permanents and the activation is refused even though Bot2 has two snow lands. On turn 9 Bot1
+# has four: the activation pays {2} with the Moxen and returns Bot2's Snow-Covered Island to its owner's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Heidar, Rimewind Master
+Snow-Covered Island x4
+Island x12
+
+[Bot2 Deck]
+Snow-Covered Island x4
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Heidar, Rimewind Master.Cast
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Snow-Covered Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Heidar, Rimewind Master.Activate(Bot2.Battlefield.Snow-Covered Island#1)
+[T9 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Heidar, Rimewind Master.Activate(Bot2.Battlefield.Snow-Covered Island#1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield = Snow-Covered Island
+Bot1.Battlefield.Heidar, Rimewind Master.Tapped = true
+Bot1.Mana =

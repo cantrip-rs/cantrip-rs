@@ -1,0 +1,62 @@
+# Prepare // Fight, Fight half (CR 702.127a, aftermath): Prepare is cast on T3 and the card goes to the graveyard. On T5 Bot1 casts Fight from the
+# graveyard for {3}{G}: its Llanowar Elves (1/1 again) fights Bot2's Grizzly Bears. The Elves deal 1, the Bears deal 2 and the Elves die; the
+# Bears survives with 1 damage. Fight is exiled afterwards.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Prepare // Fight
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prepare // Fight.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Prepare)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Prepare // Fight.Cast(Ability: Fight)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Exile = Prepare // Fight

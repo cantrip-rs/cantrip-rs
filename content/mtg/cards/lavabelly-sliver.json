@@ -1,0 +1,8 @@
+{
+  "name": "Lavabelly Sliver",
+  "manaCost": "{1}{R}{W}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sliver creatures you control have \"When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.\""
+}

@@ -1,0 +1,62 @@
+# Comparative Analysis (CR 702.117a surge {2}{U}): on turn 4 Bot1 casts Mox Pearl as the other spell and has three mana (two Plains and
+# Mox Pearl), enough for {2}{U} by count, but no blue source, so surge is refused with Mana: short. On turn 7 Bot1 plays an Island and
+# casts Mox Jet as another spell, then surge is paid exactly: Island for the blue pip, two Plains for the generic. Mox Pearl and
+# Mox Jet stay untapped and the pool ends empty; Bot1 draws two cards for its own target.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Mox Pearl
+Island
+Mox Jet
+Comparative Analysis
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Comparative Analysis.Cast(Bot1; Ability: Surge; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Comparative Analysis.Cast(Bot1; Ability: Surge)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 5
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Island.Tapped = true

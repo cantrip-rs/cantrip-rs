@@ -18,12 +18,6 @@ fn twenty_growth_counters(q: &dyn Query, asker: &Asker) -> bool {
     q.state().obj(asker.source).counters(CounterKind::Growth) >= 20
 }
 
-/// "You win the game." (CR 104.2b).
-fn win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.win_game(item.controller);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(cost("{1}{G}{U}"), effects::plus_one_counter_on_target, "{1}{G}{U}: Put a +1/+1 counter on target creature you control.")
@@ -36,7 +30,7 @@ pub static CARD: CardDef = CardDef {
         .sums_per_subject(),
         triggered(
             YOUR_UPKEEP,
-            win_the_game,
+            effects::you_win_the_game,
             "At the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the game.",
         )
         .condition(twenty_growth_counters),

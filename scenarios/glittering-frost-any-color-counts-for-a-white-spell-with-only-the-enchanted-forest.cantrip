@@ -1,0 +1,45 @@
+# Glittering Frost: the extra mana is "of any color", so a cast can count it before the land is tapped: the Forest alone pays for
+# City Pigeon ({W}), whose white comes only from the Aura's trigger, chosen as the trigger resolves. Turn 3: Bot1 pays {2}{G}
+# with Mox Ruby, a Mountain and the Forest, then enchants the Forest. The Mox and the Mountain make only red, so the white must
+# come from the enchanted Forest. Turn 5: Bot1 casts City Pigeon before any land is tapped and chooses white; the pool has {W}
+# and {G}, and the white pays for the creature (CR 605.1b). The trigger's declared yield is "one of any color", not green.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Glittering Frost
+City Pigeon
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glittering Frost.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glittering Frost.AttachedTo = Forest
+[T5 Bot1.Main1]
+Bot1.Hand.City Pigeon.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Colors(White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.City Pigeon.Power = 1
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.City Pigeon.Power = 1

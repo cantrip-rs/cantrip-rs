@@ -1,0 +1,67 @@
+# Soltari Guerrillas' ability changes only combat damage to an opponent. On turn 3 the 1 damage it deals Bot2 with Quicksilver Dagger is not
+# combat damage: Bot2 goes to 19 and Wall of Stone, the target, has none. On turn 5 Dauthi Horror, which has shadow, blocks it: its 3
+# combat damage goes to the Horror, a creature, and the Wall again has none.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Soltari Guerrillas
+Black Lotus
+Island
+Quicksilver Dagger
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Mox Jet
+Swamp
+Dauthi Horror
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Guerrillas.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dauthi Horror.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Quicksilver Dagger.Cast(Bot1.Battlefield.Soltari Guerrillas)
+Bot1.Pass
+Bot1.Battlefield.Soltari Guerrillas.Activate(Ability: The next time; Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot1.Battlefield.Soltari Guerrillas.Activate(Ability: This creature deals; Bot2)
+Bot1.Pass
+[T5 Bot1.Attackers]
+? Bot2.Life = 19
+? Bot2.Battlefield.Wall of Stone.Damage = 0
+Bot1.Attack(Soltari Guerrillas > Bot2)
+Bot1.Battlefield.Soltari Guerrillas.Activate(Ability: The next time; Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Block(Dauthi Horror > Soltari Guerrillas)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Wall of Stone.Damage = 0
+Bot2.Battlefield.Dauthi Horror = (absent)

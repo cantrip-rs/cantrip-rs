@@ -1,0 +1,48 @@
+# Nyxborn Unicorn cast as a creature on turn 1 (CR 702.103 does not apply): on turn 5 it attacks with Bot1's Llanowar Elves (power 1, less
+# than the Unicorn's 2). Its printed mentor (CR 702.134a) puts a +1/+1 counter on the Elves, so they are 2/2 and deal 2. Bot2 takes 2 + 2 = 4.
+
+[Bot1 Deck]
+Black Lotus
+Nyxborn Unicorn
+Forest
+Llanowar Elves
+Plains
+Plains
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nyxborn Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Nyxborn Unicorn > Bot2; Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Nyxborn Unicorn.Power = 2

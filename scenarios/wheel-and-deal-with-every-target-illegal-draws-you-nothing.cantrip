@@ -1,0 +1,36 @@
+# Bot2, the only target, answers with Veil of Summer and is an illegal target (hexproof from blue): the spell doesn't resolve, so Bot1
+# doesn't draw either (CR 608.2b).
+
+[Bot1 Deck]
+Wheel and Deal
+Black Lotus
+Mox Pearl
+Forest x4
+Forest
+Plains x10
+
+[Bot2 Deck]
+Mox Emerald
+Veil of Summer
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wheel and Deal.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Veil of Summer.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest
+Bot1.Library.Count = 10
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Veil of Summer

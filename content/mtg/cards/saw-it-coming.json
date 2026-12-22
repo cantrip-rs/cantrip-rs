@@ -1,0 +1,6 @@
+{
+  "name": "Saw It Coming",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nForetell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}

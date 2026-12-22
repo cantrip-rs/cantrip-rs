@@ -1,0 +1,45 @@
+# Forcemage Advocate: "{T}: Return target card from an opponent's graveyard to their hand. Put a +1/+1 counter on target
+# creature." Black Lotus in Bot1's own graveyard is refused, as is Bot2's Mox Ruby as the creature. Bot2's Lotus Petal goes
+# back to Bot2's hand and Bot2's Memnite becomes a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Forcemage Advocate
+Plains x20
+
+[Bot2 Deck]
+Lotus Petal
+Memnite
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forcemage Advocate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forcemage Advocate.Activate
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Lotus Petal)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Forcemage Advocate.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand = Lotus Petal; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Forcemage Advocate.Power = 2

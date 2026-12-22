@@ -1,0 +1,8 @@
+{
+  "name": "Sibsig Host",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 6,
+  "oracleText": "When this creature enters, each player mills three cards."
+}

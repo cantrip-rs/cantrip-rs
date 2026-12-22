@@ -1,0 +1,17 @@
+{
+  "name": "Ettercap",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Spider Beast",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Reach",
+  "keywords": [
+    "Reach"
+  ],
+  "adventure": {
+    "name": "Web Shot",
+    "manaCost": "{2}{G}",
+    "type": "Instant — Adventure",
+    "oracleText": "Destroy target creature with flying. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

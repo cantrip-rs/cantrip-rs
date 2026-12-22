@@ -1,0 +1,6 @@
+{
+  "name": "Gravitational Shift",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Creatures with flying get +2/+0.\nCreatures without flying get -2/-0."
+}

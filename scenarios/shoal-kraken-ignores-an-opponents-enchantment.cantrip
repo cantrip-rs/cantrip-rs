@@ -1,0 +1,50 @@
+# Shoal Kraken: "an enchantment you control" — Bot2's Flood entering does not trigger it. Turn 1: Bot1 casts Shoal Kraken as in the
+# other scenarios. Turn 2: Bot2 plays an Island and casts Flood; Bot1 is offered nothing, so the stack stays empty and Bot1's hand is
+# unchanged.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Shoal Kraken
+Flood
+Grizzly Bears
+Plains
+Island
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island
+Flood
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shoal Kraken.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Flood.Types = Enchantment
+
+[Expect]
+Bot1.Hand = Plains; Flood; Grizzly Bears
+Bot2.Battlefield.Flood.Types = Enchantment

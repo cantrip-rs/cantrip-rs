@@ -1,0 +1,57 @@
+# Sabin, Master Monk's blitz costs {2}{R}{R} and a discarded card: with one red among the first four mana it is refused, and
+# {U} is left once the second is there. His double strike deals 8. At the end step he is sacrificed and Bot1 draws. Next
+# turn he is cast from the graveyard for the same cost, and Bot1 chooses which card to discard.
+
+[Bot1 Deck]
+Sabin, Master Monk
+Gleemox x5
+Hill Giant
+Walking Corpse
+Fugitive Wizard
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Sabin, Master Monk.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sabin, Master Monk.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Hill Giant
+? Bot1.Battlefield.Sabin, Master Monk.Keywords = DoubleStrike; Haste
+Bot1.Attack(Sabin, Master Monk > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 12
+[T3 Bot1.Main1]
+? Bot1.Hand = Fugitive Wizard; Walking Corpse
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Sabin, Master Monk.Cast(Ability: Blitz)
+Bot1.Choose(Walking Corpse)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Walking Corpse; Hill Giant
+Bot1.Attack(Sabin, Master Monk > Bot2)
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 4
+Bot1.Hand = Craw Wurm; Fugitive Wizard
+Bot1.Graveyard = Sabin, Master Monk; Walking Corpse; Hill Giant

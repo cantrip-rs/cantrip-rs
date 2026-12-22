@@ -1,0 +1,53 @@
+# Four Moxes on turn 1 make four mana, so spectacle {2}{B}{R} would be payable, but no opponent has lost life this turn and the
+# spectacle way is refused. The normal cost {1}{R} is paid with Mox Ruby and Mox Jet. On its enter trigger Rix discards one
+# chosen Island and draws one card, so three cards are in hand afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Rix Maadi Reveler
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+! Bot1.Hand.Rix Maadi Reveler.Cast(Ability: Spectacle)
+Bot1.Hand.Rix Maadi Reveler.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Count = 5
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 1
+Bot2.Life = 20

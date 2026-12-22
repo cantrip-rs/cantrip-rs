@@ -1,0 +1,71 @@
+# Zagras, Thief of Heartbeats has haste and costs five with Cabal Evangel as its party of one. It attacks Bot2's Narset, Parter of Veils
+# (loyalty 5). Zagras's 4 combat damage alone would leave Narset at 1, so Narset survives unless "destroy that planeswalker" removes it.
+# Bot2 casts Narset ({1}{U}{U}) from Island, Mox Sapphire and Mox Jet. Bot2 keeps its life total, since the damage went to the
+# planeswalker and not to Bot2.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Cabal Evangel
+Mountain
+Zagras, Thief of Heartbeats
+Island x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Narset, Parter of Veils
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Narset, Parter of Veils.Cast
+? Bot2.Mana =
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zagras, Thief of Heartbeats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zagras, Thief of Heartbeats > Narset, Parter of Veils)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Narset, Parter of Veils = (absent)

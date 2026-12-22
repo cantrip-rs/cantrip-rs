@@ -1,0 +1,62 @@
+# {S}: Chilling Shade gets +1/+1 until end of turn, with no once-a-turn limit (CR 611.2a, 514.2). Turn 3 Bot1 casts it with Swamp,
+# Mox Jet and a Snow-Covered Swamp, all pooled, with the pool empty after. Turn 5 a second Snow-Covered Swamp pays {S} twice on
+# the Shade: 3/3 after both. On turn 7 it is 1/1 again.
+
+[Bot1 Deck]
+Mox Jet
+Snow-Covered Swamp
+Chilling Shade
+Snow-Covered Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Hand.Chilling Shade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Chilling Shade.Power = 1
+
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp#1.Activate
+Bot1.Battlefield.Chilling Shade.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Swamp#2.Activate
+Bot1.Battlefield.Chilling Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Chilling Shade.Power = 3
+? Bot1.Battlefield.Chilling Shade.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+
+[T6 Bot2.Main1]
+Bot2.Pass
+
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Chilling Shade.Power = 1
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Chilling Shade.Power = 1
+Bot1.Battlefield.Chilling Shade.Toughness = 1
+Bot1.Battlefield.Chilling Shade.Keywords = Flying

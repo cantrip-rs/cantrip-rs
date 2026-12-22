@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Gargantua",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Phyrexian Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you draw two cards and you lose 2 life."
+}

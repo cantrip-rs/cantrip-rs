@@ -1,0 +1,78 @@
+# Petty Larceny's normal cost {3}{B} (CR 601.2f) on turn 1 targets Bot3, not Bot2 and not Bot1 (refused). Before Mox Jet
+# is out, four non-black Moxen cannot pay it: refused. With Jet, the cost is paid exactly (four of five Moxen, pool empty).
+# The top two cards of Bot3's library, Lightning Bolt and Plains, are exiled face down and Bot2's library is untouched.
+# On turn 4 Bot1 casts the exiled Lightning Bolt for {R} with Mox Jet's black mana (any type, CR 609.4b), and the Plains stays.
+# Bot3 draws its turn-3 card from what is left of its library.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Petty Larceny
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x7
+Lightning Bolt
+Plains
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Petty Larceny.Cast(Bot3; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Petty Larceny.Cast(Bot1)
+Bot1.Hand.Petty Larceny.Cast(Bot3)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 2
+? Bot3.Library.Count = 11
+[T4 Bot1.Main1]
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 20
+Bot2.Library.Count = 12
+Bot3.Library.Count = 10
+Bot1.Graveyard = Petty Larceny
+Exile.FaceDown = Plains
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = false

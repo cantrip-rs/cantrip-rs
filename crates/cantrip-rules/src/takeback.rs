@@ -828,7 +828,7 @@ fn left_behind(cx: &mut Cx, records: &[Record]) {
     let combat = combat.chain(s.blockers.iter().copied()).chain(s.blocks.iter().flat_map(|b| [b.blocker, b.attacker]));
     let left: Vec<ObjectId> = combat.filter(|&id| !s.obj(id).zone.is(ZoneKind::Battlefield)).collect();
     ops::remove_from_combat(cx, &left);
-    let said = |id: ObjectId, host: ObjectId| records.iter().any(|r| r.event == Event::Unattached { attachment: id, from: host });
+    let said = |id: ObjectId, host: ObjectId| records.iter().any(|r| matches!(r.event, Event::Unattached { attachment, from, .. } if attachment == id && from == host));
     for r in records {
         let Event::ZoneChange { old: host, from, part: false, .. } = r.event else { continue };
         if !from.is(ZoneKind::Battlefield) {
@@ -837,7 +837,8 @@ fn left_behind(cx: &mut Cx, records: &[Record]) {
         let attached = |&id: &ObjectId| cx.s().obj(id).attached_to == Some(host) && !said(id, host);
         let attached: Vec<ObjectId> = cx.s().battlefield().iter().copied().filter(attached).collect();
         for attachment in attached {
-            cx.emit(Event::Unattached { attachment, from: host });
+            let equipped_left = cx.chars(attachment).has_subtype(Subtype::Equipment);
+            cx.emit(Event::Unattached { attachment, from: host, equipped_left });
         }
     }
 }

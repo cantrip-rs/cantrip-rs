@@ -1,0 +1,32 @@
+# Control of the Court cast with an empty hand: four Islands are drawn and three are discarded at random, leaving one card.
+# Every other card was cast before it as a Mox or Black Lotus.
+
+[Bot1 Deck]
+Control of the Court
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.Control of the Court.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 4

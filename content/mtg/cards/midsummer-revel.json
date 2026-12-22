@@ -1,0 +1,6 @@
+{
+  "name": "Midsummer Revel",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{G}, Sacrifice this enchantment: Create X 3/3 green Beast creature tokens, where X is the number of verse counters on this enchantment."
+}

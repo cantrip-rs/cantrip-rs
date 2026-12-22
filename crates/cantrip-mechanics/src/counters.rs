@@ -1,7 +1,14 @@
-//! Putting counters on a creature its controller chooses as an effect resolves.
+//! Putting counters on a creature its controller chooses as an effect resolves, and counting those on a permanent.
 
 use crate::{choose, select};
 use cantrip_api::*;
+
+/// "Where X is the number of [kind] counters on this permanent" (CR 107.3i, 122.1), `KIND` being `CounterKind::X as usize`: read for
+/// `counted_by`, the number of targets an activated ability may have, and for what it divides (CR 601.2c-d), as the ability is
+/// announced, before a cost that sacrifices the permanent is paid. Vile Requiem, Recantation and Serra's Hymn print it.
+pub fn on_this<const KIND: usize>(q: &dyn Query, asker: &Asker) -> u32 {
+    q.obj(asker.source).counters(CounterKind::ALL[KIND]).max(0) as u32
+}
 
 /// "Unless that player puts a counter on a creature they control" (Thelon's Chant and Tourach's Chant, CR 118.12a).
 /// The caller supplies the printed population; this recipe asks whether to pay and which one receives the counters.
@@ -66,7 +73,7 @@ pub fn distribute(g: &mut dyn Game, controller: PlayerId, source: ObjectId, amon
 /// time, not targeting, a lone creature taken without a question; nothing is put. One entry for each creature that gets any, with
 /// its count, ready for one simultaneous placement (`Game::add_counters_together`). The question is asked in this one place for every card that has a
 /// player divide counters among creatures as its effect resolves: `distribute` puts them (Crashing Wave, Feast of the Victorious
-/// Dead, Blessing of Frost), and Forgotten Ancient moves them off itself (CR 122.5: "you choose how many ... and onto which
+/// Dead, Blessing of Frost), Vastwood Hydra puts one for each it had, and Forgotten Ancient moves them off itself (CR 122.5: "you choose how many ... and onto which
 /// creatures as the ability resolves", its ruling).
 pub fn choose_shares(
     g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u32,
@@ -96,6 +103,18 @@ fn player_puts_subtype_onto_battlefield<const SUBTYPE: u16>(q: &dyn Query, asker
         return Fired::about(Target::Player(*put_by));
     }
     None
+}
+
+/// "Move a counter from target [permanent] onto a second target [permanent]" (CR 122.5, 608.2d): the kind is chosen as the
+/// ability resolves, among the kinds on the first (the rulings), and one counter of it is removed from the first and put onto
+/// the second. If either target is illegal by now, no counter is removed or put (the rulings, CR 608.2b); a first permanent
+/// with no counters has nothing to move. Which permanents the two targets may be is the card's own. Nesting Grounds and Leech
+/// Bonder print it.
+pub fn move_a_counter_from_first_target_onto_second(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let (Some(from), Some(onto)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind(item.controller, item.object, from)? else { return Ok(()) };
+    g.move_counters(from, onto, kind, 1);
+    Ok(())
 }
 
 fn damage_player_unless_minus_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

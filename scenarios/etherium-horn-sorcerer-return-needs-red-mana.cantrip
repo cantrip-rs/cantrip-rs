@@ -1,0 +1,52 @@
+# Etherium-Horn Sorcerer's ability costs {1}{U}{R}. On turn 3 Bot1 has three mana, {W}{U}{U}, and no red source, so the activation is
+# refused; with a Mountain played and tapped it is paid, and the Sorcerer returns to its owner's hand.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Etherium-Horn Sorcerer
+Island
+Island
+Ornithopter
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Etherium-Horn Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{U}
+! Bot1.Battlefield.Etherium-Horn Sorcerer.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Etherium-Horn Sorcerer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Ornithopter; Mountain
+Bot1.Hand = Etherium-Horn Sorcerer; Island; Island

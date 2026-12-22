@@ -1,0 +1,41 @@
+# Moldervine Cloak on an opponent's creature: Bot1 (on the play, two Forests and Islands) casts the Cloak on turn 5 onto
+# Bot2's Elvish Mystic, which becomes a 4/4. Bot2's Forest, a land, is refused first as the target. Bot2 controls the
+# Mystic, so the +3/+3 goes to the opponent's creature (CR 303.4d).
+
+[Bot1 Deck]
+Forest
+Forest
+Moldervine Cloak
+Island x23
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Hand.Moldervine Cloak.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Moldervine Cloak.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 4
+Bot2.Battlefield.Elvish Mystic.Toughness = 4

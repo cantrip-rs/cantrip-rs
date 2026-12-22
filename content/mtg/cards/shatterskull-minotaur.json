@@ -1,0 +1,11 @@
+{
+  "name": "Shatterskull Minotaur",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "This spell costs {1} less to cast for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)\nHaste",
+  "keywords": [
+    "Haste"
+  ]
+}

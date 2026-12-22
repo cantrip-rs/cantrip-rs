@@ -1,0 +1,51 @@
+# Seafloor Stalker alone is its controller's party of one (a Rogue), so its ability costs {3}{U}: four mana. Three mana from Island,
+# Mox Sapphire and Mox Jet is refused, and the fourth, from Swamp, pays it exactly. The Stalker becomes a 3/3.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Seafloor Stalker
+Swamp
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Seafloor Stalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Seafloor Stalker.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Seafloor Stalker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Seafloor Stalker.Power = 3
+Bot1.Battlefield.Seafloor Stalker.Toughness = 3

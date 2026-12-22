@@ -1,0 +1,58 @@
+# Dictate of Heliod, {3}{W}{W} enchantment with flash: "Creatures you control get +2/+2." Turn 1: Savannah Lions is cast (a 2/1). Turn 2, on Bot2's turn,
+# Bot1 casts the Dictate at instant speed (CR 702.8) with Black Lotus (WWW), Mox Pearl and Mox Jet: the Lions becomes a 4/3 (CR 613.4c, 611.3a).
+# Turn 3: the second Lions, cast after the Dictate, is a 4/3 at once. Bot2's Llanowar Elves, which Bot1 does not control, stays a 1/1 (CR 109.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Plains
+Savannah Lions
+Dictate of Heliod
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dictate of Heliod.Cast
+? Turn = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Dictate of Heliod.Types = Enchantment
+Bot1.Battlefield.Savannah Lions#1.Power = 4
+Bot1.Battlefield.Savannah Lions#1.Toughness = 3
+Bot1.Battlefield.Savannah Lions#2.Power = 4
+Bot1.Battlefield.Savannah Lions#2.Toughness = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

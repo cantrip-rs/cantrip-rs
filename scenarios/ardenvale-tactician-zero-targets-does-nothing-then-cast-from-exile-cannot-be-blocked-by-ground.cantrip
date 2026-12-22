@@ -1,0 +1,72 @@
+# Dizzying Swoop with no target chosen ("up to two"): it resolves and does nothing, Bot2's Grizzly Bears stays untapped, and the card
+# is exiled (CR 716.3d). On turn 5 Bot1 casts the creature from exile for {1}{W}{W}. On turn 7 the 2/3 Flying Tactician attacks and
+# Bot2's ground Grizzly Bears cannot block it (CR 702.9): the block is refused and two damage goes through.
+
+[Bot1 Deck]
+Ardenvale Tactician
+Savannah Lions
+Mox Pearl
+Mox Jet
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ardenvale Tactician.Cast(Ability: Dizzying Swoop)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Ardenvale Tactician
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Ardenvale Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Ardenvale Tactician > Bot2)
+! Bot2.Block(Grizzly Bears > Ardenvale Tactician)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 18
+Exile.Count = 0
+Bot1.Battlefield.Ardenvale Tactician.Power = 2

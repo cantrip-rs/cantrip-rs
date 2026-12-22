@@ -1,0 +1,36 @@
+# Deeproot Historian: "Merfolk and Druid cards in your graveyard have retrace." Bot2 discards a Merfolk card to Faithless
+# Looting; with Bot1's Historian out, an untapped Island and land cards in hand, Bot2 can't cast it from its graveyard (CR
+# 109.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Deeproot Historian
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deeproot Historian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Merfolk of the Pearl Trident; Island)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+! Bot2.Graveyard.Merfolk of the Pearl Trident.Cast
+
+[Expect]
+Bot1.Battlefield = Deeproot Historian; Mox Emerald
+Bot2.Graveyard = Faithless Looting; Island; Merfolk of the Pearl Trident

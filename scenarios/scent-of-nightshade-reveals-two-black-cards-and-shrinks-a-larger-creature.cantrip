@@ -1,0 +1,42 @@
+# Scent of Nightshade, {1}{B} instant (CR 701.20a, 608.2d, 608.2h): the red Lightning Bolt can't be revealed. Of the three black cards in its
+# hand Bot1 reveals two, so Bot2's Leatherback Baloth (4/5) gets -2/-2: a 2/3 until end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Scent of Nightshade
+Soulshriek
+Dark Ritual
+Black Knight
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Scent of Nightshade.Cast(Bot2.Battlefield.Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Soulshriek; Black Knight)
+? Bot1.Revealed = Soulshriek; Black Knight
+? Bot2.Battlefield.Leatherback Baloth.Power = 2
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5

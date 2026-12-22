@@ -1,0 +1,6 @@
+{
+  "name": "Warped Physique",
+  "manaCost": "{U}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +X/-X until end of turn, where X is the number of cards in your hand."
+}

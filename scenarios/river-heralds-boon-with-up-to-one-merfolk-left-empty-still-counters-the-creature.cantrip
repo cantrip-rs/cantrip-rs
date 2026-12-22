@@ -1,0 +1,41 @@
+# River Heralds' Boon with "up to one target Merfolk" chosen as none (CR 601.2c): on turn three Bot1 targets only its Mindspring
+# Merfolk for the creature slot and chooses no target for the Merfolk slot. The one legal target gets its counter alone, so the
+# Mindspring Merfolk is 2/2 and not 3/3.
+
+[Bot1 Deck]
+Mox Emerald
+Island
+Mindspring Merfolk
+River Heralds' Boon
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.River Heralds' Boon.Cast
+Bot1.Target(Bot1.Battlefield.Mindspring Merfolk)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mindspring Merfolk.Power = 2
+Bot1.Battlefield.Mindspring Merfolk.Toughness = 2

@@ -1,0 +1,26 @@
+{
+  "name": "Avabruck Caretaker",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Human Werewolf",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Hexproof\nAt the beginning of combat on your turn, put two +1/+1 counters on another target creature you control.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Hexproof",
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Hollowhenge Huntmaster",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 6,
+    "toughness": 6,
+    "oracleText": "Hexproof\nOther permanents you control have hexproof.\nAt the beginning of combat on your turn, put two +1/+1 counters on each creature you control.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Hexproof",
+      "Nightbound"
+    ]
+  }
+}

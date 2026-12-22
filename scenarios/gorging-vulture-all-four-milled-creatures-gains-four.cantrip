@@ -1,0 +1,43 @@
+# Gorging Vulture: all four cards milled are creature cards (Ornithopter x4), so Bot1 gains 4 life (20 -> 24).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Gorging Vulture
+Swamp
+Swamp
+Swamp
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorging Vulture.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 7

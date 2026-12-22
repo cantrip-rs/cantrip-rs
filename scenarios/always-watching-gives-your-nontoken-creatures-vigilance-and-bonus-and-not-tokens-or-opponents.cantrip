@@ -1,0 +1,96 @@
+# Always Watching: "Nontoken creatures you control get +1/+1 and have vigilance." Turn 1: Bot1 casts Black Lotus and Mox Pearl, and pays Savannah Lions with Mox Pearl.
+# Turn 3: Bot1 plays its second Plains, pays {1}{W}{W} for Always Watching with Mox Pearl and both Plains, and then pays {2}{W} for Lingering Souls with Black Lotus (WWW).
+# The Spirit tokens enter after the Watching and are not nontoken, so they stay 1/1 flyers (CR 111.1). Bot1's Lions attacks unblocked and is a 3/2 with vigilance (it stays
+# untapped). Turn 4: Bot2 plays a second Plains and casts its own Savannah Lions, which is not Bot1's creature (CR 109.5). Turn 5: Bot1 draws and casts a second
+# Savannah Lions, a nontoken creature entering after the Watching, and it is a 3/2 with vigilance.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Savannah Lions
+Black Lotus
+Lingering Souls
+Always Watching
+Plains
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Always Watching.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot1.Battlefield.Spirit Token#1.Power = 1
+? Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T4 Bot2.Main2]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Always Watching.Types = Enchantment
+Bot1.Battlefield.Savannah Lions#1.Power = 3
+Bot1.Battlefield.Savannah Lions#1.Toughness = 2
+Bot1.Battlefield.Savannah Lions#1.Keywords = Vigilance
+Bot1.Battlefield.Savannah Lions#2.Power = 3
+Bot1.Battlefield.Savannah Lions#2.Toughness = 2
+Bot1.Battlefield.Savannah Lions#2.Keywords = Vigilance
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Toughness = 1
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#2.Toughness = 1
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Life = 17

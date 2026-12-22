@@ -1,0 +1,52 @@
+# It of the Horrid Swarm: "Emerge {6}{G}" (CR 702.119a) sacrificing a creature, the total coming down by its mana value. Grizzly
+# Bears has mana value 2, so the emerge cost is {4}{G}, five mana rather than seven. On turn 7 Bot1 has four Forests, one short:
+# emerge is refused. On turn 9 it has five and emerges; the cast trigger ("When you cast this spell") makes two 1/1 Insects, and
+# it resolves before It itself enters. The Bears is the creature sacrificed.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+It of the Horrid Swarm
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.It of the Horrid Swarm.Cast(Ability: Emerge; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.It of the Horrid Swarm.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Forest; It of the Horrid Swarm; Insect Token; Insect Token
+Bot1.Mana =
+Stack.Count = 0

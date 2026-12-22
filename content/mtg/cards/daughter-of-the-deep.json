@@ -1,0 +1,8 @@
+{
+  "name": "Daughter of the Deep",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Noble",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you draw your second card each turn, create a 1/1 blue Merfolk creature token.\n{U}, {T}: Target Merfolk can't be blocked this turn."
+}

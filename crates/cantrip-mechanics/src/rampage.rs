@@ -3,7 +3,8 @@
 
 use cantrip_api::*;
 
-fn this_becomes_blocked(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+/// "Whenever this creature becomes blocked" (CR 509.3c): once, however many creatures block it. Rampage and afflict trigger on it.
+pub fn this_becomes_blocked(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::BecameBlocked { attacker } if *attacker == source => Fired::PLAIN,
         _ => None,

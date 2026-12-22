@@ -1,0 +1,29 @@
+# Rime Tender's target is "another" snow permanent (CR 115.1, 205.4g): the Tender is itself a snow creature, but it can't target itself,
+# and the Forest is not snow. Both activations are refused on turn 5; the Tender stays untapped.
+
+[Bot1 Deck]
+Rime Tender
+Forest
+Snow-Covered Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Rime Tender.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Rime Tender.Activate(Bot1.Battlefield.Rime Tender)
+! Bot1.Battlefield.Rime Tender.Activate(Bot1.Battlefield.Forest)
+
+[Expect]
+Bot1.Battlefield.Rime Tender.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false

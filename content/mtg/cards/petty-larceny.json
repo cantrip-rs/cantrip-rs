@@ -1,0 +1,6 @@
+{
+  "name": "Petty Larceny",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Freerunning {1}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nLook at the top two cards of target opponent's library and exile those cards face down. You may play those cards for as long as they remain exiled, and mana of any type can be spent to cast them. Create a Treasure token."
+}

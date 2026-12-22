@@ -28,13 +28,7 @@ const BLACK_OR_RED: GrantedPreventionDef = GrantedPreventionDef {
 /// "You and permanents you control gain hexproof until end of turn." The permanents are those you control as it resolves,
 /// fixed then (CR 611.2c). "Prevent all damage ..." is a second sentence (CR 608.2c).
 fn surge(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let permanents = g.permanents_of(item.controller);
-    instruction(g, |g| {
-        g.add_effect(item.object, item.object, EffectKind::PlayerHexproof, Duration::EndOfTurn);
-        for permanent in permanents {
-            effects::gain_until_end_of_turn(g, item.object, permanent, Keyword::Hexproof);
-        }
-    });
+    effects::you_and_permanents_gain_hexproof_until_end_of_turn(g, item);
     g.end_sentence();
     prevention::this_turn(g, item, Target::None, 0, Shield::All);
     Ok(())

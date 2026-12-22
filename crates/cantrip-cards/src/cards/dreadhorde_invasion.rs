@@ -1,22 +1,14 @@
 use cantrip_api::*;
-use cantrip_mechanics::amass::amass;
+use cantrip_mechanics::amass::amass_zombies;
 use cantrip_mechanics::effects;
+use cantrip_mechanics::tokens;
 use cantrip_mechanics::triggers::{self, YOUR_UPKEEP};
 use cantrip_oracle as oracle;
-
-/// The 0/0 black Zombie Army creature token amass Zombies makes when its controller has no Army (CR 701.47a).
-pub static ZOMBIE_ARMY: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(0),
-    toughness: Some(0),
-    ..token!(Zombie Army)
-};
 
 /// "At the beginning of your upkeep, you lose 1 life and amass Zombies 1."
 fn lose_and_amass(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.lose_life(item.controller, 1);
-    amass(g, item.controller, item.object, &ZOMBIE_ARMY, Subtype::Zombie, 1)
+    amass_zombies::<1>(g, item)
 }
 
 /// "Whenever a Zombie token you control with power 6 or greater attacks" (CR 603.2, 508.3a): a creature its controller has
@@ -40,7 +32,7 @@ fn gain_lifelink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-pub static EXTRA: &[&CardDef] = &[&ZOMBIE_ARMY];
+pub static EXTRA: &[&CardDef] = &[&tokens::ZOMBIE_ARMY];
 
 pub static CARD: CardDef = CardDef {
     abilities: &[

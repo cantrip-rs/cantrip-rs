@@ -1,20 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::{casualty, effects, players, targets, tokens};
-use cantrip_mechanics::triggers::THIS_DIES;
 use cantrip_oracle as oracle;
 
 const DISCARD: Question = Question::new("DiscardInsteadOfLosingLife", "discard a card instead of losing 2 life?", "Otherwise you lose 2 life", "Discard a card", "Lose 2 life");
-
-/// The 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
-pub static DEVIL: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Red)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    abilities: &[triggered(THIS_DIES, effects::damage_first_target::<1>, "When this token dies, it deals 1 damage to any target.").targets(&[targets::ANY])],
-    text: "When this token dies, it deals 1 damage to any target.",
-    ..token!(Devil)
-};
 
 /// "The copy isn't legendary and has starting loyalty X" (CR 707.9b, 707.10f): the copy of the spell, a token as it resolves,
 /// with X as announced for this spell.
@@ -48,7 +36,7 @@ fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 /// \-2: "Create a 1/1 red Devil creature token with ..."
 fn minus_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &DEVIL, 1)?;
+    tokens::create(g, item.controller, &tokens::DEVIL, 1)?;
     Ok(())
 }
 
@@ -73,4 +61,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::OB_NIXILIS_THE_ADVERSARY
 };
 
-pub static EXTRA: &[&CardDef] = &[&DEVIL];
+pub static EXTRA: &[&CardDef] = &[&tokens::DEVIL];

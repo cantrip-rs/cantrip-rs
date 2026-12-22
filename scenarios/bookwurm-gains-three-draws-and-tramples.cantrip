@@ -1,0 +1,47 @@
+# Bookwurm: "Trample. When this creature enters, you gain 3 life and draw a card." The 7/7 then attacks and tramples 6 past a
+# blocking Memnite.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Mox Jet
+Bookwurm
+Plains x2
+Shock
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bookwurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Hand = Plains; Plains; Shock
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bookwurm > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite > Bookwurm)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14

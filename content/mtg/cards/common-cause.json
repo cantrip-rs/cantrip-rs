@@ -1,0 +1,6 @@
+{
+  "name": "Common Cause",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Nonartifact creatures get +2/+2 as long as they all share a color."
+}

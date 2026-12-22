@@ -1,0 +1,52 @@
+# Necrotic Sliver's "{3}, Sacrifice this permanent: Destroy target permanent." belongs to the Sliver that has it: Bot1 pays {3} and sacrifices
+# Metallic Sliver, not Necrotic, aimed at Bot2's Island. With the ability on the stack Bot1's Lightning Bolt kills Necrotic: the
+# ability exists apart from its source and from the permanent that granted it (CR 113.7a), and the Island is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Necrotic Sliver
+Metallic Sliver
+Lightning Bolt
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Necrotic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Metallic Sliver.Activate(Bot2.Battlefield.Island)
+? Bot1.Battlefield = Necrotic Sliver; Omniscience
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Necrotic Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience
+? Bot2.Battlefield = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard = Island
+Bot1.Battlefield = Omniscience

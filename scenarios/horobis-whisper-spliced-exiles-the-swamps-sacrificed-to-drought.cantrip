@@ -1,0 +1,57 @@
+# Horobi's Whisper: "Splice onto Arcane—Exile four cards from your graveyard." The costs of a cast are paid in any order (CR
+# 601.2h), so cards another of its costs puts into the graveyard may be among the four. Bot1 has two cards there and casts
+# Hideous Laughter ({2}{B}{B}) with Bot2's Drought out, which adds "Sacrifice a Swamp" twice (CR 118.8): the Whisper is
+# offered (CR 702.47a), and the two Swamps are sacrificed and exiled with the two Lotus Petals.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Ruby
+Lotus Petal
+Lotus Petal
+Hideous Laughter
+Horobi's Whisper
+Island x20
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Drought
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Drought.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Graveyard = Lotus Petal; Lotus Petal
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hideous Laughter.Cast
+Bot1.Choose(Horobi's Whisper)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lotus Petal; Lotus Petal; Swamp; Swamp
+Bot1.Graveyard = Hideous Laughter
+Bot1.Hand.Horobi's Whisper.Colors = Black

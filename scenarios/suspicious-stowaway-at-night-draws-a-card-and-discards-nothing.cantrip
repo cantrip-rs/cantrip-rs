@@ -1,0 +1,54 @@
+# Suspicious Stowaway at night (CR 702.145c, 509.1b, 603.1): Bot2 casts no spell on turn 2, so turn 3 is night. The Stowaway turns over into
+# Seafaring Werewolf (2/1, Nightbound) and the front is gone. Seafaring Werewolf deals 2 combat damage to Bot2 (20 to 18). Its trigger is
+# "draw a card" only: no discard, so the graveyard still holds only Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Suspicious Stowaway
+Island
+Island
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Suspicious Stowaway.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Seafaring Werewolf.Power = 2
+? Bot1.Battlefield.Seafaring Werewolf.Toughness = 1
+? Bot1.Battlefield.Seafaring Werewolf.Keywords = CantBeBlocked; Nightbound
+? Bot1.Battlefield.Seafaring Werewolf.Transformed = true
+? Bot1.Battlefield.Suspicious Stowaway = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Seafaring Werewolf > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot2.Life = 18
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Seafaring Werewolf.Power = 2
+Bot1.Battlefield.Seafaring Werewolf.Transformed = true
+Bot1.Hand.Count = 6

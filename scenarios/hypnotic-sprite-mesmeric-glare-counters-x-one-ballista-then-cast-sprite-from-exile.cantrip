@@ -1,0 +1,57 @@
+# Mesmeric Glare (CR 115.1, 202.3e): on turn 4 Bot2 casts Walking Ballista for X = 1, a spell with mana value 2 on the stack, and Bot1
+# counters it with the Adventure. The Glare is then exiled (CR 716.3d), and on turn 5 Bot1 casts Hypnotic Sprite from exile for {U}{U}.
+
+[Bot1 Deck]
+Hypnotic Sprite
+Mox Sapphire
+Island x24
+
+[Bot2 Deck]
+Walking Ballista
+Forest x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Hypnotic Sprite.Cast(Stack.Walking Ballista; Ability: Mesmeric Glare)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Exile.Hypnotic Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Walking Ballista
+Bot1.Battlefield.Hypnotic Sprite.Power = 2
+Bot1.Battlefield.Hypnotic Sprite.Toughness = 1
+Exile.Count = 0

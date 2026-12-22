@@ -1,0 +1,43 @@
+# Syphon Life's retrace (CR 702.81a) needs a land card in hand to discard as well as {1}{B}{B}. Bot1 cast Syphon Life from
+# hand on turn 5 (Bot2 20 -> 18, Bot1 20 -> 22), and on turn 7 its hand holds only Lightning Bolts (the drawn cards are
+# Bolts), with three Swamps untapped. The retrace is refused for want of a land card, and nothing changes.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Syphon Life
+Lightning Bolt x6
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Syphon Life.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+! Bot1.Graveyard.Syphon Life.Cast(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Graveyard = Syphon Life

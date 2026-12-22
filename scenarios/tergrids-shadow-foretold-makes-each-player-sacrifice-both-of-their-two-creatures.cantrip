@@ -1,0 +1,55 @@
+# Tergrid's Shadow, foretold on turn 1 for {2} (Mox Jet and Mox Pearl), cast from exile on turn 3 for {2}{B}{B} (Mox Jet and Swamp make BB).
+# "Each player sacrifices two creatures" (CR 701.21a): each player has exactly two Ornithopters, so all four are sacrificed. Bot1's Shadow goes
+# to Bot1's graveyard after resolving (CR 608.2n).
+
+[Bot1 Deck]
+Tergrid's Shadow
+Mox Jet
+Mox Pearl
+Ornithopter
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tergrid's Shadow.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Exile.Tergrid's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 2
+Exile =

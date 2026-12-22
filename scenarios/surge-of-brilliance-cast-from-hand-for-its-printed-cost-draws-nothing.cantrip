@@ -1,0 +1,26 @@
+# Surge of Brilliance cast from hand on turn 1 for its printed cost {1}{U}, paid by Mox Sapphire and an Island. Its one spell cast this
+# turn was from Bot1's hand, so it is not counted: it draws no card, and the hand is 4 cards after the cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Surge of Brilliance
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Surge of Brilliance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Surge of Brilliance
+Bot1.Hand.Count = 4

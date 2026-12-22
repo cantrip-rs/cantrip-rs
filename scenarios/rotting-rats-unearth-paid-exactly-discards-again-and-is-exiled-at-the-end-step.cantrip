@@ -1,0 +1,57 @@
+# Rotting Rats: unearth {1}{B} (CR 702.84a) is paid exactly by Mox Jet and Mox Pearl on turn 5. The Rats return with haste and enter,
+# so the enter trigger makes each player discard again (Bot1 a Swamp, Bot2 its Memnite). At the end step the Rats are exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Rotting Rats
+Mox Jet
+Mox Pearl
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Rotting Rats; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}
+Bot1.Graveyard.Rotting Rats.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rotting Rats.Power = 1
+Bot1.Choose(Swamp)
+Bot2.Choose(Memnite)
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Rotting Rats
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 3
+Bot2.Hand.Count = 6

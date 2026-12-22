@@ -1,8 +1,11 @@
-//! The rows the state is made of. Every one is `Copy`: plain data that names everything else by id.
+//! The rows the state is made of: plain data that names everything else by id. Every one is `Copy` but `Obj`, whose counters may
+//! be of more kinds than it has room for in place (`counters`).
 
 mod carry;
+mod counters;
 
 use crate::vocab::*;
+use counters::Counters;
 
 /// Whether a token, or a copy of a card or spell, is double-faced (CR 707.8a, 707.10g, 712.1), fixed as it is created,
 /// whatever copy effect later applies to it (`Obj::represented_double_faced`).
@@ -20,8 +23,37 @@ pub enum TokenFaces {
 ///
 /// Characteristics are not stored here beyond the card it is: they are computed from the card, the copy effect it
 /// entered with and the continuous effects that apply to it (CR 613), when asked.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+///
+/// Two parts, so that copying one copies the first as so many bytes: a state copies all its objects, and field by field that
+/// takes twice as long (measured).
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Obj {
+    row: ObjRow,
+    /// The counters on it (CR 122). Private: they are read through `counters` and `counter_kinds`, taken off through
+    /// `remove_counters`, and put on only by the put path, `cantrip_rules::counters`, which names the player who puts them
+    /// (CR 122.6a) and lets the replacement effects of counters being put apply (CR 614.1a).
+    counters: Counters,
+}
+
+impl std::ops::Deref for Obj {
+    type Target = ObjRow;
+
+    #[inline]
+    fn deref(&self) -> &ObjRow {
+        &self.row
+    }
+}
+
+impl std::ops::DerefMut for Obj {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut ObjRow {
+        &mut self.row
+    }
+}
+
+/// All there is of an object but its counters: read and written as the object's own fields (`Obj`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct ObjRow {
     pub card: CardId,
     pub owner: PlayerId,
     /// Who controls it. A move to another zone makes a new object (CR 400.7) and leaves this row as it was, so the row of
@@ -43,14 +75,6 @@ pub struct Obj {
     pub damage: u32,
     /// Dealt damage by a source with deathtouch since the last state-based action check (CR 704.5h).
     pub deathtouched: bool,
-    /// The counters on it (CR 122). Private: they are read through `counters` and `counter_array`, taken off through
-    /// `remove_counters`, and put on only by the put path, `cantrip_rules::counters`, which names the player who puts them
-    /// (CR 122.6a) and lets the replacement effects of counters being put apply (CR 614.1a). Kept in place: boxed, a state
-    /// copy allocates for every object with a counter and costs more than the bytes it saves (measured).
-    counters: [i32; CounterKind::COUNT],
-    /// Whether the current counter array is nonempty. Kept by the same private put/remove/clear paths so that the
-    /// layers' common no-counter guard does not scan every counter kind on every object.
-    any_counters: bool,
     /// When it entered its zone (CR 613.7d), for ordering and for layer timestamps.
     pub timestamp: u32,
     /// The start of its current uninterrupted interval as a World permanent (CR 704.5k), zero while it is not one.
@@ -91,7 +115,8 @@ pub struct Obj {
     pub kicked: u32,
     /// How many times its `optional_cost` (an additional cost that is not kicker: bargain, teamwork, behold, blight,
     /// CR 601.2b) was paid as it was cast, carried from the spell to the permanent it becomes. Kept apart from `kicked`
-    /// so a card with kicker and another optional cost is not ambiguous.
+    /// so a card with kicker and another optional cost is not ambiguous. 1 too for the second of two kickers (CR 702.33b,
+    /// 702.33f), which `kicked` counts with the first.
     pub paid: u32,
     /// The opponent its gift was promised to as it was cast (CR 702.174k), carried from the spell to the permanent it
     /// becomes: "if its gift cost was paid" (CR 702.174b). A copy of the spell has it too (CR 707.10); a permanent
@@ -704,14 +729,15 @@ impl ExileLink {
         self.by == ability.object && self.text == ability.text && self.acquired == ability.acquired
     }
 
-    /// Whether it was exiled by `ability` (`is_by`), or while paying the cost of the permanent spell that became the object
-    /// `ability` is of (CR 607.2q): the spell is the object that became it as it resolved, a permanent that left and came
-    /// back being none (CR 400.7).
+    /// Whether it was exiled by `ability` (`is_by`), or by the object that became the one `ability` is of as that entered the
+    /// battlefield: while paying the cost of the permanent spell (CR 607.2q), or as part of how it enters (CR 614.1c), when
+    /// the card is still the object it was in the zone it is put there from: Sutured Ghoul returned from a graveyard. A
+    /// permanent that left and came back is none (CR 400.7).
     pub fn is_by_in(&self, s: &crate::GameState, ability: Linked) -> bool {
         self.is_by(ability)
             || (self.text == ability.text
                 && self.acquired == ability.acquired
-                && s.obj(self.by).zone.is(ZoneKind::Stack)
+                && !s.obj(self.by).zone.is(ZoneKind::Battlefield)
                 && s.obj(self.by).became == Some(ability.object))
     }
 
@@ -722,12 +748,18 @@ impl ExileLink {
 }
 
 impl Obj {
+    /// Whether it is a card (CR 108.2): not a token (CR 108.2b), nor a copy of a card. Either stays where it was put until the
+    /// state-based actions end it (CR 111.7), and what counts or chooses cards there passes it over.
+    pub fn is_card(&self) -> bool {
+        !self.token && !self.card_copy
+    }
+
     /// Whether its record names another object: what it became, what it was prepared from, what it is attached to, what it
     /// entered with, what exiled it, what it is phased out until. Every field is named here, with no rest pattern, so a field
-    /// added to `Obj` or `Marks` must be sorted into a link or not before the crate compiles (the announcement search in
+    /// added to `ObjRow` or `Marks` must be sorted into a link or not before the crate compiles (the announcement search in
     /// `cantrip-rules` relies on it to know a card's record tells it of no other object).
     pub fn links_an_object(&self) -> bool {
-        let Obj {
+        let ObjRow {
             card: _,
             owner: _,
             controller: _,
@@ -740,8 +772,6 @@ impl Obj {
             controlled_since: _,
             damage: _,
             deathtouched: _,
-            counters: _,
-            any_counters: _,
             timestamp: _,
             world_since: _,
             copy: _,
@@ -773,7 +803,7 @@ impl Obj {
             exiled,
             face_down: _,
             seen_by: _,
-        } = *self;
+        } = self.row;
         let Marks {
             doors: _,
             exerted_by: _,
@@ -811,7 +841,7 @@ impl Obj {
     /// A fresh object in `zone`, with nothing about it set: the rules' own source for an ability that has none (the
     /// monarch's, rad counters'), which is in no zone's list, as well as any new object its caller puts in one.
     pub fn new(card: CardId, owner: PlayerId, zone: Zone) -> Obj {
-        Obj {
+        let row = ObjRow {
             card,
             owner,
             controller: owner,
@@ -824,8 +854,6 @@ impl Obj {
             controlled_since: 0,
             damage: 0,
             deathtouched: false,
-            counters: [0; CounterKind::COUNT],
-            any_counters: false,
             timestamp: 0,
             world_since: 0,
             copy: None,
@@ -857,10 +885,11 @@ impl Obj {
             exiled: None,
             face_down: false,
             seen_by: 0,
-        }
+        };
+        Obj { row, counters: Counters::NONE }
     }
     pub fn counters(&self, kind: CounterKind) -> i32 {
-        self.counters[kind as usize]
+        self.counters.of(kind)
     }
 
     /// A face-down card in a zone other than the battlefield and the stack (a card exiled face down): it has no
@@ -919,34 +948,38 @@ impl Obj {
 
     /// Whether it has any counter on it.
     pub fn has_counters(&self) -> bool {
-        self.any_counters
+        !self.counters.is_empty()
     }
 
-    /// Every kind of counter on it, by `CounterKind` number.
+    /// How many of every kind there is, by `CounterKind` number, as counters to be put are given. Mostly noughts: what asks
+    /// which counters are on it asks `counter_kinds`.
     pub fn counter_array(&self) -> [i32; CounterKind::COUNT] {
-        self.counters
+        let mut counts = [0; CounterKind::COUNT];
+        for (kind, n) in self.counter_kinds() {
+            counts[kind as usize] = n;
+        }
+        counts
     }
 
     /// The kinds of counter on it, with how many of each, in `CounterKind` order.
     pub fn counter_kinds(&self) -> impl Iterator<Item = (CounterKind, i32)> + '_ {
-        self.any_counters.then_some(&self.counters).into_iter().flat_map(|c| c.iter().enumerate().filter(|(_, n)| **n != 0).map(|(k, &n)| (CounterKind::ALL[k], n)))
+        self.counters.as_slice().iter().copied()
+    }
+
+    /// How many counters are on it, of every kind together.
+    pub fn counters_in_all(&self) -> i32 {
+        self.counter_kinds().map(|(_, n)| n).sum()
     }
 
     /// Takes up to `n` counters of one kind off it (CR 122.1), never below none. Taking counters off is not putting
     /// them on, so anything may do it.
     pub fn remove_counters(&mut self, kind: CounterKind, n: i32) {
-        let c = &mut self.counters[kind as usize];
-        let had = *c != 0;
-        *c = (*c - n.max(0)).max(0);
-        if had && *c == 0 {
-            self.any_counters = self.counters.iter().any(|&n| n != 0);
-        }
+        self.counters.set(kind, self.counters.of(kind) - n.max(0));
     }
 
     /// Takes every counter off it: an object made into a normal form, for comparing positions (`cantrip_rules::loops`).
     pub fn clear_counters(&mut self) {
-        self.counters = [0; CounterKind::COUNT];
-        self.any_counters = false;
+        self.counters = Counters::NONE;
     }
 
     /// The write of the put path. Only `cantrip_rules::counters` calls this, once it has named the player putting the
@@ -954,13 +987,9 @@ impl Obj {
     /// `only_the_put_path_puts_counters`, fails the build of any other caller. Negative counts are ignored.
     #[doc(hidden)]
     pub fn put_path_add(&mut self, counts: &[i32; CounterKind::COUNT]) {
-        if !counts.iter().any(|&add| add > 0) {
-            return;
-        }
-        for (n, &add) in self.counters.iter_mut().zip(counts) {
+        for (kind, &add) in CounterKind::ALL.into_iter().zip(counts) {
             if add > 0 {
-                *n += add;
-                self.any_counters = true;
+                self.counters.set(kind, self.counters.of(kind) + add);
             }
         }
     }
@@ -1593,12 +1622,12 @@ pub struct StackItem {
     pub x: u32,
     /// How many times it was kicked (CR 702.33).
     pub kicked: u32,
-    /// What its target slots' `TargetSpec::COUNTED` read as they were chosen (CR 601.2c, 603.3d): a spell's X, or else the
-    /// times it was kicked; an activated ability's X; a triggered ability's count it was given (`PendingTrigger::count`), or
+    /// What its target slots' `TargetSpec::COUNTED` read as they were chosen (CR 601.2c, 603.3d): a spell's X, or the times it
+    /// was kicked where it has none; an activated ability's X; a triggered ability's count it was given (`PendingTrigger::count`), or
     /// else its source's X or times kicked. Read again as its targets are judged together anew (`TargetSpec::together`, CR
     /// 115.7, 608.2b).
     pub counted: u32,
-    /// How many times its `optional_cost` was paid (CR 601.2b, 707.10: a copy has the same).
+    /// How many times its `optional_cost` was paid (CR 601.2b, 707.10: a copy has the same); 1 for the second of two kickers.
     pub paid: u32,
     /// Which way it was cast (0 for the mana cost, n for the nth alternative cost), or activated.
     pub way: u8,
@@ -3309,6 +3338,10 @@ pub enum ManaRestriction {
     /// it is on the stack while the mana is spent (CR 601.2h), the subtypes read through the source's words as the mana is
     /// added (CR 612.2, `restriction_from`) and kept with the mana.
     SubtypeGainsHaste(SubtypeSet),
+    /// "If that mana is spent on an instant or sorcery spell, that spell can't be countered" (CR 106.6, 701.6a; Boseiju,
+    /// Who Shelters All): it may be spent on anything, as `GainsHaste`'s may, and does that only to a spell that is an instant
+    /// or a sorcery as it is on the stack while the mana is spent (CR 601.2h).
+    InstantOrSorceryUncounterable,
     /// "Spend this mana only to cast a legendary spell, and that spell can't be countered" (CR 106.6, 701.6; Delighted
     /// Halfling): a limit and an effect, each independent of the other, carried by the mana itself.
     LegendaryUncounterable,
@@ -3720,11 +3753,12 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 30] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 31] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
         (ManaRestriction::GainsHaste, "GainsHaste"),
+        (ManaRestriction::InstantOrSorceryUncounterable, "InstantOrSorcerySpellsCantBeCountered"),
         (ManaRestriction::LegendaryUncounterable, "LegendarySpells, CantBeCountered"),
         (ManaRestriction::LegendarySpells, "LegendarySpells"),
         (ManaRestriction::YourCommander, "YourCommander"),
@@ -3759,6 +3793,7 @@ impl ManaRestriction {
             | (ManaRestriction::CumulativeUpkeep, ManaRestriction::CumulativeUpkeep)
             | (ManaRestriction::XCosts, ManaRestriction::XCosts)
             | (ManaRestriction::GainsHaste, ManaRestriction::GainsHaste)
+            | (ManaRestriction::InstantOrSorceryUncounterable, ManaRestriction::InstantOrSorceryUncounterable)
             | (ManaRestriction::LegendaryUncounterable, ManaRestriction::LegendaryUncounterable)
             | (ManaRestriction::LegendarySpells, ManaRestriction::LegendarySpells)
             | (ManaRestriction::YourCommander, ManaRestriction::YourCommander)
@@ -3850,9 +3885,9 @@ impl ManaRestriction {
     }
 
     /// Whether it limits what the mana may be spent on at all: mana that only does something to what it pays for, and may
-    /// pay for anything (`GainsHaste`, `SubtypeGainsHaste`), is spent as ordinary mana is (CR 106.6).
+    /// pay for anything (`GainsHaste`, `SubtypeGainsHaste`, `InstantOrSorceryUncounterable`), is spent as ordinary mana is (CR 106.6).
     pub fn limits(self) -> bool {
-        !matches!(self, ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_))
+        !matches!(self, ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
     }
 
     /// The card it limits mana to (`Card`), whose spell is the only one it pays for.
@@ -3896,7 +3931,7 @@ impl ManaRestriction {
             // "Can't be spent to cast spells from your hand": everything but casting a spell from the hand.
             (ManaRestriction::NotSpellsFrom(zone), ManaPayment::Spell { from, .. }) => from != zone,
             (ManaRestriction::NotSpellsFrom(_), _) => true,
-            (ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_), _) => true,
+            (ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable, _) => true,
             (ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells, ManaPayment::Spell { legendary, .. }) => legendary,
             (ManaRestriction::YourCommander, ManaPayment::Spell { commander, .. }) => commander,
             (ManaRestriction::Card(only), ManaPayment::Spell { card, .. }) => only != ObjectId::NONE && card == only,
@@ -3928,7 +3963,7 @@ impl ManaRestriction {
     pub fn effects(self) -> u8 {
         match self {
             ManaRestriction::GainsHaste | ManaRestriction::SubtypeGainsHaste(_) => MANA_GIVES_HASTE,
-            ManaRestriction::LegendaryUncounterable => MANA_MAKES_UNCOUNTERABLE,
+            ManaRestriction::LegendaryUncounterable | ManaRestriction::InstantOrSorceryUncounterable => MANA_MAKES_UNCOUNTERABLE,
             ManaRestriction::Subtypes(s) if s.uncounterable => MANA_MAKES_UNCOUNTERABLE,
             _ => 0,
         }
@@ -3936,20 +3971,27 @@ impl ManaRestriction {
 
     /// What spending this mana on `payment` does to it (CR 106.6): `effects`, but for `SubtypeGainsHaste` haste only for a
     /// creature spell with one of its subtypes, as it is on the stack (CR 601.2h) - `payment`'s subtypes filled
-    /// (`effects_ask_payment`) - and nothing for anything else.
+    /// (`effects_ask_payment`) - and for `InstantOrSorceryUncounterable` only what it does to an instant or sorcery spell; nothing
+    /// for anything else.
     pub fn effects_on(self, payment: &ManaPayment) -> u8 {
         match (self, payment) {
             (ManaRestriction::SubtypeGainsHaste(wanted), ManaPayment::Spell { types, subtypes, .. }) => {
                 if types.has(CardType::Creature) && wanted.intersects(*subtypes) { MANA_GIVES_HASTE } else { 0 }
             }
             (ManaRestriction::SubtypeGainsHaste(_), _) => 0,
+            (ManaRestriction::InstantOrSorceryUncounterable, ManaPayment::Spell { types, .. })
+                if types.has(CardType::Instant) || types.has(CardType::Sorcery) =>
+            {
+                MANA_MAKES_UNCOUNTERABLE
+            }
+            (ManaRestriction::InstantOrSorceryUncounterable, _) => 0,
             _ => self.effects(),
         }
     }
 
     /// Whether what it does depends on what it is spent on (`effects_on`), which is then worked out.
     pub fn effects_ask_payment(self) -> bool {
-        matches!(self, ManaRestriction::SubtypeGainsHaste(_))
+        matches!(self, ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
     }
 
     /// The name a scenario's `Spend:` and the state dump write it by: the limit and the effect, as the C# engine does.
@@ -4442,7 +4484,7 @@ mod tests {
     fn ordered_subtypes_are_typed_linked_and_do_not_enlarge_choices() {
         assert_eq!(std::mem::size_of::<Kept>(), 8);
         assert_eq!(std::mem::size_of::<Choices>(), 88);
-        assert_eq!(std::mem::size_of::<Obj>(), 1008);
+        assert_eq!(std::mem::size_of::<Obj>(), 576);
         let text = CardId(4);
         let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
         let pair = [Subtype::Forest, Subtype::Island];

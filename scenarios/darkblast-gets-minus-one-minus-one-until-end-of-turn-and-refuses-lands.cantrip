@@ -1,0 +1,51 @@
+# Darkblast (CR 611.2a): "Target creature gets -1/-1 until end of turn." Bot1 casts it on turn 5 onto Bot2's Grizzly Bears
+# (2/2, 1/1 on turn 5, checked). Two lands are refused first: Bot1's own Swamp and Bot2's Forest, neither a creature. On
+# turn 6 the Bears is back to 2/2, as the effect ended at cleanup. The Darkblast is then in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Darkblast
+Island x4
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x22
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Darkblast.Cast(Bot1.Battlefield.Swamp#2)
+! Bot1.Hand.Darkblast.Cast(Bot2.Battlefield.Forest#1)
+Bot1.Hand.Darkblast.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Darkblast

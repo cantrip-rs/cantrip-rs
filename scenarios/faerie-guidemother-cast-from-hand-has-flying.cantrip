@@ -1,0 +1,23 @@
+# Faerie Guidemother (CR 702.9): a 1/1 creature with flying, cast from hand for {W} on turn 1. Flying is a keyword from the content
+# JSON, so it is on the creature as it resolves, with no ability of its own.
+
+[Bot1 Deck]
+Faerie Guidemother
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Faerie Guidemother.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Faerie Guidemother.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Faerie Guidemother.Power = 1
+Bot1.Battlefield.Faerie Guidemother.Toughness = 1

@@ -1,0 +1,34 @@
+# Shagrat, Loot Bearer: "up to one target Equipment" may be none although Paradise Mantle is legal. The Mantle stays unattached
+# and X is 0: the 0/0 Orc Army is put into the graveyard at once (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Paradise Mantle
+Shagrat, Loot Bearer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shagrat, Loot Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Shagrat, Loot Bearer > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Paradise Mantle.AttachedTo = (absent)
+Bot1.Battlefield = Mox Ruby; Paradise Mantle; Shagrat, Loot Bearer
+Bot2.Life = 16

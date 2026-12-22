@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// activation, judged again on resolution (CR 608.2b); before it is announced any artifact card is a possible target.
 fn artifact_card_in_your_graveyard_with_mana_value_x_or_less(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     targets::card_in_your_graveyard(q, asker, t, &[CardType::Artifact])
-        && matches!(t, Target::Object(id) if q.announced_x().is_none_or(|x| q.mana_value(id) <= x))
+        && matches!(t, Target::Object(id) if targets::mana_value_is_x_or_less(q, id))
 }
 
 pub static CARD: CardDef = CardDef {

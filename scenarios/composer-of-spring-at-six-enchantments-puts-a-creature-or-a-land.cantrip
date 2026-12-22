@@ -1,0 +1,48 @@
+# Composer of Spring: "If you control six or more enchantments, instead you may put a creature or land card from your hand onto
+# the battlefield tapped." With the fifth Exploration the Bears are refused and the land is declined; the sixth, counted as the
+# trigger resolves (CR 608.2c), lets Grizzly Bears enter tapped, and with the seventh a land card is still a legal choice.
+
+[Variant]
+Bot1: hand 13; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Composer of Spring
+Exploration x7
+Grizzly Bears
+Forest
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Composer of Spring.Cast
+Bot1.Hand.Exploration.Cast
+Bot1.Choose()
+Bot1.Hand.Exploration.Cast
+Bot1.Choose()
+Bot1.Hand.Exploration.Cast
+Bot1.Choose()
+Bot1.Hand.Exploration.Cast
+Bot1.Choose()
+Bot1.Hand.Exploration.Cast
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose()
+Bot1.Hand.Exploration.Cast
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Hand = Exploration; Forest
+Bot1.Hand.Exploration.Cast
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand.Count = 0

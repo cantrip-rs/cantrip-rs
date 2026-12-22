@@ -1,0 +1,53 @@
+# "Other creature cards in your graveyard" leaves out creature tokens (CR 108.2b), also while they are still there, until the
+# state-based actions end them (CR 111.7). Lich-Knights' Conquest sacrifices two Goblin tokens and returns Boneyard Mycodrax
+# and Memnite, leaving one creature card, Ornithopter. Mycodrax enters as a 1/1, so Elemental Bond ("a creature you control
+# with power 3 or greater enters") draws nothing. With the Goblins counted it would enter as a 3/3 and Bot1 would draw.
+# Buried Alive shuffles the library, so all that is left in it is Black Lotuses.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Elemental Bond
+Dragon Fodder
+Buried Alive
+Lich-Knights' Conquest
+Boneyard Mycodrax
+Memnite
+Ornithopter
+Black Lotus x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Elemental Bond.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Buried Alive.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot1.Search(Boneyard Mycodrax; Memnite; Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Hand.Count = 1
+Bot1.Hand.Lich-Knights' Conquest.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot1.Choose(Goblin Token; Goblin Token#2)
+Bot1.Choose(Boneyard Mycodrax; Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Elemental Bond; Boneyard Mycodrax; Memnite
+Bot1.Battlefield.Boneyard Mycodrax.Power = 1
+Bot1.Battlefield.Boneyard Mycodrax.Toughness = 1
+Bot1.Hand.Count = 0

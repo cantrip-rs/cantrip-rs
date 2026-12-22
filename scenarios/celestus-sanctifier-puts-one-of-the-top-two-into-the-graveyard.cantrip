@@ -1,0 +1,49 @@
+# Celestus Sanctifier makes it day as it enters. As night falls on turn 3 Bot1 looks at the top two cards, Plains and
+# Swamp, and must put one of them, not both or neither and not the Forest below, into its graveyard: it chooses the
+# second, so the Plains is still on top of the library (the card's ruling) and is drawn in the draw step. Bot2's
+# graveyard holds only the card it discarded at the end of turn 2 (CR 514.1).
+
+[Bot1 Deck]
+Black Lotus
+Celestus Sanctifier
+Island
+Island
+Island
+Island
+Island
+Plains
+Swamp
+Forest
+Mountain x15
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Celestus Sanctifier.Cast
+? Bot1.Mana =
+? DayNight = (absent)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Plains; Swamp)
+! Bot1.Choose(Forest)
+Bot1.Choose(Swamp)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Plains
+Bot1.Graveyard = Swamp; Black Lotus
+Bot1.Library.Count = 16
+Bot2.Graveyard = Mountain
+Bot2.Library.Count = 17
+Bot1.Battlefield.Celestus Sanctifier.Power = 3
+Bot1.Battlefield.Celestus Sanctifier.Toughness = 2

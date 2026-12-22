@@ -1,0 +1,41 @@
+# Frenzy 1 is granted only to Sliver creatures (CR 613.1f): Bot1's Grizzly Bears, cast on turn 3, attacks unblocked on turn
+# 5 and stays a 2/2 (power 2, not 3), so Bot2 takes 2 (life 18). Frenzy Sliver stays home.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Frenzy Sliver
+Grizzly Bears
+Forest
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Frenzy Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 2

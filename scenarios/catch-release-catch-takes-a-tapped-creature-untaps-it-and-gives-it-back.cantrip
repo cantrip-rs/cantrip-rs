@@ -1,0 +1,50 @@
+# Catch, {1}{U}{R}: Bot2's Leatherback Baloth attacked on turn 4 and is tapped on turn 5. Bot1 takes it, it untaps, and with haste it attacks: 4 to
+# Bot2. At end of turn it is Bot2's again, without haste.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mountain
+Catch // Release
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Leatherback Baloth > Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 16
+? Bot2.Battlefield.Leatherback Baloth.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Catch // Release.Cast(Bot2.Battlefield.Leatherback Baloth; Ability: Catch)
+? Stack.Catch.ManaValue = 3
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leatherback Baloth.Tapped = false
+? Bot1.Battlefield.Leatherback Baloth.Keywords = Haste
+Bot1.Attack(Leatherback Baloth > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Keywords = (absent)
+Bot1.Graveyard = Catch // Release

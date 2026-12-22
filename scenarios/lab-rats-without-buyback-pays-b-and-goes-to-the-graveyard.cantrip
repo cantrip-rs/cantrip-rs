@@ -1,0 +1,27 @@
+# Lab Rats cast without buyback pays only {B}: one Mox Jet makes it, so the card is not kicked, BUYBACK does not apply, and
+# the card goes to the graveyard as it resolves (CR 608.2n). The Rat token is still made.
+
+[Bot1 Deck]
+Lab Rats
+Mox Jet
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lab Rats.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot1.Graveyard = Lab Rats
+Bot1.Battlefield = Mox Jet; Rat Token

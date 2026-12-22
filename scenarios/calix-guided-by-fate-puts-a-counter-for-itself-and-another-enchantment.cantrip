@@ -1,0 +1,51 @@
+# Calix, Guided by Fate: "Whenever Calix or another enchantment you control enters, put a +1/+1 counter on target creature." It
+# triggers for itself (the counter goes on Memnite), for Fang of Shigeki, an enchantment that is also a creature (on Calix), not
+# for Ornithopter, and not for the Exploration Bot2 casts on turn 2. The counters are still there on turn 2.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Calix, Guided by Fate
+Memnite
+Fang of Shigeki
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Exploration
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Calix, Guided by Fate.Cast
+Bot1.Target(Memnite)
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Target(Calix, Guided by Fate)
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Exploration.Cast
+! Bot1.Target
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Calix, Guided by Fate.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Calix, Guided by Fate.Power = 3
+Bot1.Battlefield.Fang of Shigeki.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0

@@ -1,0 +1,76 @@
+# Boseiju, Who Shelters All enters tapped, so on turn 1 its ability is refused. Its {C}, for {T} and 2 life, shelters an instant or sorcery spell
+# it is spent on (CR 106.6). Turn 5: Lightning Strike, paid with it and a Mountain, is the target of Counterspell, which resolves and does
+# nothing: Bot2 takes 3. Turn 7: so with the sorcery Pyroclasm. The control: a Lightning Strike paid with two Mountains is countered.
+[Bot1 Deck]
+Boseiju, Who Shelters All
+Mountain
+Lightning Strike x2
+Pyroclasm
+Mountain x15
+
+[Bot2 Deck]
+Mox Sapphire x3
+Counterspell x3
+Island x15
+
+[Actions]
+Bot1.Hand.Boseiju, Who Shelters All.Play
+? Bot1.Battlefield.Boseiju, Who Shelters All.Tapped = true
+! Bot1.Battlefield.Boseiju, Who Shelters All.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Boseiju, Who Shelters All.Activate
+? Bot1.Life = 18
+? Bot1.Mana = {C} (InstantOrSorcerySpellsCantBeCountered)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Strike)
+Bot2.Pass
+Bot1.Pass
+? Stack = Lightning Strike
+? Bot2.Graveyard = Counterspell
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Boseiju, Who Shelters All.Activate
+? Bot1.Life = 16
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Pyroclasm)
+Bot2.Pass
+Bot1.Pass
+? Stack = Pyroclasm
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Strike)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Life = 17

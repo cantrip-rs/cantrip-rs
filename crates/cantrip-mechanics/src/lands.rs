@@ -59,6 +59,20 @@ pub fn controls_snow_land(q: &dyn Query, player: PlayerId) -> bool {
     q.state().battlefield().iter().any(|&id| q.controller(id) == player && q.chars(id).supertypes.snow && q.chars(id).is(CardType::Land))
 }
 
+/// "Put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it"
+/// (CR 122.1, 305.7, 611.2b), the land the ability's first target: the land type is added in layer 4 and keeps the land's others; an
+/// Island has "{T}: Add {U}" (CR 305.6). It lasts as long as the counter does, whatever becomes of the source (the rulings), and
+/// never begins if no flood counter is on it once the counter is put (a replacement that keeps it off, CR 614.1a). Nothing happens
+/// if the land is no longer a legal target (CR 608.2b). "Island" is read through the source's words (CR 612.2). Eluge, the
+/// Shoreless Sea and Aquitect's Will print it.
+pub fn flood_target_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(land) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.add_counters(land, CounterKind::Flood, 1);
+    let island = g.words(item.object).subtype(Subtype::Island);
+    g.add_effect(item.object, land, EffectKind::AddSubtype(island), Duration::WhileCounter(CounterKind::Flood));
+    Ok(())
+}
+
 /// "This creature can't attack unless defending player controls a [land type]" (CR 508.5, 509.1b): the attack rule of the creature
 /// itself, the defending player (including a battle's protector) read through the layers and the creature's words (CR 612.2).
 /// `LAND` is `sub(Subtype::Island)` for Island Fish Jasconius, Merchant Ship, Pirate Ship, Dandân and Sea Serpent, and
@@ -434,6 +448,29 @@ pub const ENTERS_MAY_FETCH_BASIC_TO_HAND: AbilityDef = triggered(
     "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
 );
 
+/// What "you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle" asks.
+const FETCH_BASIC_PLAINS_TO_HAND: Question = Question::new(
+    "SearchLibrary",
+    "search your library for a basic Plains card?",
+    "Reveal it and put it into your hand, then shuffle",
+    "Search",
+    "Don't search",
+);
+
+/// "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then
+/// shuffle." (CR 603.6a, 701.23): asked first, and a declined search shuffles nothing. Ambitious Farmhand and Pilgrim of the
+/// Ages print it.
+pub const ENTERS_MAY_FETCH_BASIC_PLAINS_TO_HAND: AbilityDef = triggered(
+    triggers::THIS_ENTERS,
+    |g, item| {
+        if ask_may_search(g, item.controller, item.object, &FETCH_BASIC_PLAINS_TO_HAND)? {
+            effects::search_for_a_basic_plains_card(g, item)?;
+        }
+        Ok(())
+    },
+    "When this creature enters, you may search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.",
+);
+
 /// What "you may search your library for a basic land card, reveal it, then shuffle and put that card on top" asks.
 pub const FETCH_BASIC_TO_TOP: Question = Question::new(
     "SearchLibrary",
@@ -559,6 +596,14 @@ pub const fn fetch_land<const A: u16, const B2: u16>(text: &'static str) -> Abil
     ability(TAP.and(life(1)).and(SACRIFICE_THIS), fetch_two_types::<A, B2>, text)
 }
 
+/// A slow fetch land's ability (CR 701.23): "{T}, Sacrifice this land: Search your library for a [type A] or [type B] card, put it
+/// onto the battlefield, then shuffle." `text` is the full text. It is `fetch_land` with no life to pay, on a land that enters
+/// tapped (`enters: Some(mana::enters_tapped)`); the card found enters untapped. Bad River, Flood Plain and Grasslands print it, as
+/// do Mountain Valley and Rocky Tar Pit.
+pub const fn slow_fetch_land<const A: u16, const B2: u16>(text: &'static str) -> AbilityDef {
+    ability(TAP.and(SACRIFICE_THIS), fetch_two_types::<A, B2>, text)
+}
+
 fn fetch_basic(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     search_basic_land_to_battlefield(g, item.controller, item.object, false)
 }
@@ -581,6 +626,13 @@ pub const fn fetch_three_basic_types<const A: u16, const B2: u16, const C: u16>(
     ability(TAP.and(SACRIFICE_THIS), search_three_basic_types::<A, B2, C>, text)
 }
 
+/// A panorama's search ability (CR 701.23): "{1}, {T}, Sacrifice this land: Search your library for a basic [type A], [type B], or
+/// [type C] card, put it onto the battlefield tapped, then shuffle." `text` is the full text. It is `fetch_three_basic_types` for {1}
+/// more. Bant Panorama and Esper Panorama print it, as do Grixis, Jund and Naya Panorama.
+pub const fn panorama<const A: u16, const B2: u16, const C: u16>(text: &'static str) -> AbilityDef {
+    ability(cost("{1}, {T}").and(SACRIFICE_THIS), search_three_basic_types::<A, B2, C>, text)
+}
+
 /// A fetch land that finds any basic land: "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land
 /// card, put it onto the battlefield, then shuffle." Prismatic Vista prints it, and so does every land that borrows its
 /// text.
@@ -600,11 +652,6 @@ pub const fn sacrifice_for_two_counters(cost_text: &'static str, target: &'stati
 /// triome. Raffine's Tower and Savai Triome print it.
 pub const TRIOME_CYCLING: AbilityDef = triggers::cycling(mana("{3}"), "Cycling {3} ({3}, Discard this card: Draw a card.)");
 
-fn discover_4(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    crate::discover::discover(g, item.controller, 4)?;
-    Ok(())
-}
-
 /// A Hidden land's two abilities, mana ability first (CR 605.1a, 602.5d, 701.57a): "{T}: Add {A}." (`mana_text` is its full
 /// text) and "{4}{A}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery." (`text` is its full text, `cost_text` "{4}{A}, {T}"
 /// with its mana and the tap, the sacrifice added here). With `enters: Some(mana::enters_tapped)` it is Hidden Cataract, Hidden Courtyard, Hidden Necropolis, Hidden
@@ -612,7 +659,7 @@ fn discover_4(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub const fn discover_land(a: Mana, mana_text: &'static str, cost_text: &'static str, text: &'static str) -> [AbilityDef; 2] {
     [
         mana_ability(TAP, add(a), mana_text),
-        ability(cost(cost_text).and(SACRIFICE_THIS), discover_4, text).sorcery_speed(),
+        ability(cost(cost_text).and(SACRIFICE_THIS), crate::discover::discover_n::<4>, text).sorcery_speed(),
     ]
 }
 
@@ -634,6 +681,10 @@ pub const SCRY_LAND: AbilityDef = triggered(triggers::THIS_ENTERS, |g, item| eff
 /// "{1}, {T}: Add one mana of any color." (CR 605.1a): the filter ability of Crystal Grotto, Giant's Boulder, Capital City and
 /// Conduit Pylons, beside their "{T}: Add {C}.".
 pub const ANY_COLOR_FOR_ONE: AbilityDef = mana_ability(cost("{1}, {T}"), add_any_color(1), "{1}, {T}: Add one mana of any color.");
+
+/// "{2}, {T}: Add one mana of any color." (CR 605.1a): the filter ability of Henge of Ramos and School of the Unseen, beside
+/// their "{T}: Add {C}.". It is a mana ability: it doesn't target and adds mana when it resolves.
+pub const ANY_COLOR_FOR_TWO: AbilityDef = mana_ability(cost("{2}, {T}"), add_any_color(1), "{2}, {T}: Add one mana of any color.");
 
 /// A horizon land's mana ability: "{T}, Pay 1 life: Add {A} or {B}." (`text` is its full text), the color named as it is
 /// activated (CR 106.5). Horizon Canopy and Fiery Islet print it.
@@ -883,9 +934,7 @@ pub fn return_target_land_card_from_graveyard_tapped(g: &mut dyn Game, item: &St
 pub fn return_all_land_cards_from_graveyard_tapped(g: &mut dyn Game, player: PlayerId) -> Result<(), Suspend> {
     let lands: Vec<(ObjectId, PlayerId, bool)> = g
         .state()
-        .zone(Zone::graveyard(player))
-        .iter()
-        .copied()
+        .graveyard_cards(player)
         .filter(|&card| g.chars(card).is(CardType::Land))
         .map(|card| (card, player, true))
         .collect();

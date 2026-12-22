@@ -1134,7 +1134,7 @@ fn control_a_reversed_sacrifice_had_ended_does_not_change() {
     let die = put(&mut g, &DIE, Zone::BATTLEFIELD);
     g.state.statics_seen = true;
     cast(&mut g, titan);
-    let (yours, since) = (*g.state.obj(giant), g.log.len());
+    let (yours, since) = (g.state.obj(giant).clone(), g.log.len());
     sacrifice(&mut g, altar, usurper);
     assert_eq!((yours.controller, g.state.obj(giant).controller), (YOU, PlayerId(1)), "yours until the Usurper goes");
     tap(&mut g, die);

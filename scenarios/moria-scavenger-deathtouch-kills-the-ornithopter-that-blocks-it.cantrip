@@ -1,0 +1,39 @@
+# Moria Scavenger has deathtouch (CR 702.2): it is a 1/4, so 1 damage would not kill a 0/2 Ornithopter without deathtouch. Bot1 attacks on
+# turn 3 and Bot2's Ornithopter blocks: deathtouch kills it, and the Scavenger takes no damage (the Ornithopter has no power).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Moria Scavenger
+Mountain
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moria Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Moria Scavenger > Bot2)
+Bot2.Block(Ornithopter > Bot1.Battlefield.Moria Scavenger)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Moria Scavenger.Damage = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Moria Scavenger.Damage = 0

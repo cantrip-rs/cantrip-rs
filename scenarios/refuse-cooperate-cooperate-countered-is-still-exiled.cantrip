@@ -1,0 +1,71 @@
+# Cooperate (aftermath, CR 702.127a): as in the scenario where it copies a spell, Refuse goes first from hand on turn 1 and leaves the split card in Bot1's
+# graveyard. In Bot2's turn-4 window Bot2 casts its second Lightning Bolt at Bot1, and Bot1 casts Cooperate from the graveyard to copy it. Bot2
+# answers with Counterspell paid by Mox Sapphire and an Island, so Cooperate is countered: the copy never exists, Bot1 takes only the Bolt's 3
+# (17 - 3 = 14), and the split card is exiled rather than returned to the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Refuse // Cooperate
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Sapphire
+Counterspell
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Refuse // Cooperate.Cast(Stack.Lightning Bolt; Ability: Refuse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Refuse // Cooperate.Cast(Stack.Lightning Bolt; Ability: Cooperate)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Cooperate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot1.Graveyard.Count = 0
+Bot1.Exile.Refuse // Cooperate.Colors = Blue; Red

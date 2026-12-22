@@ -1,0 +1,54 @@
+# Thermopod's "Sacrifice a creature: Add {R}" (CR 605.1a, 118.12) is a mana ability whose sacrifice is paid as it is activated: on turn 5
+# Bot1 sacrifices Thermopod itself (the only creature it controls) to add {R}, which is spent at once on Shock for 2 (Bot2 from 20 to 18).
+# The pool is empty afterwards, and Thermopod is in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Thermopod
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thermopod.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Thermopod.Activate(Ability: #2; Sacrifice: Thermopod)
+? Bot1.Mana = {R}
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Graveyard = Shock; Thermopod
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Graveyard = Shock; Thermopod

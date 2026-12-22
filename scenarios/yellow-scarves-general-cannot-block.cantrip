@@ -1,0 +1,44 @@
+# Yellow Scarves General can't block. Bot2's Memnite attacks on turn 4 and the General, cast on turn 3, is refused as a blocker,
+# so Bot1 takes 1 damage and goes to 19.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Yellow Scarves General
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Yellow Scarves General.Cast
+Bot1.Battlefield.Mountain.Activate
+[T4 Bot2.Main1]
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Yellow Scarves General > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot1.Battlefield.Yellow Scarves General.Power = 2

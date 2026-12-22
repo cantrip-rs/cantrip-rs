@@ -1,0 +1,51 @@
+# Jugan is sacrificed to Ashnod's Altar with three other creatures in play. "Any number of target creatures" takes creatures
+# of either player: four counters in all are refused, five are divided as two on Bot1's Ornithopter and three on Bot2's, with
+# nothing for Bot2's Memnite. Bot1 accepts as the ability resolves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Sol Ring
+Jugan, the Rising Star
+Ashnod's Altar
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Jugan, the Rising Star.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Jugan, the Rising Star)
+! Bot1.Divide(Bot1.Battlefield.Ornithopter: 2; Bot2.Battlefield.Ornithopter: 2)
+Bot1.Divide(Bot1.Battlefield.Ornithopter: 2; Bot2.Battlefield.Ornithopter: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

@@ -1,15 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, mana};
 use cantrip_oracle as oracle;
 
 /// Add one mana of any color. If there are no mining counters on this land, sacrifice it (CR 605.3a): as the ability
 /// resolves, so the mana is added either way.
 fn add_one_of_any_color(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
     g.add_mana(asker.controller, color.unwrap_or(Color::White).mana(), 1);
-    let land = asker.source;
-    if g.is_on_battlefield(land) && g.obj(land).counters(CounterKind::Mining) == 0 {
-        g.sacrifice(asker.controller, &[land]);
-    }
+    mana::sacrifice_if_no_counters(g, asker, CounterKind::Mining);
     Ok(())
 }
 

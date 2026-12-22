@@ -1,0 +1,54 @@
+# Champion of Wits's enters trigger draws by its power as it last was (CR 113.7a, 608.2h), and a power below 0 draws none (CR 107.1b). On
+# turn 3 Bot2 answers the trigger with Moment of Craving (-2/-2, gain 2 life), so the 2/1 Champion dies with power 0. Bot1 may still use
+# the ability: it accepts, draws nothing, and discards two cards however many it drew (the ruling, CR 118.12), its last two Islands.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Pearl
+Champion of Wits
+Island x17
+
+[Bot2 Deck]
+Mox Jet
+Mana Crypt
+Moment of Craving
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mana Crypt.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Champion of Wits.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mana Crypt.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Champion of Wits)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Life = 22
+Bot1.Graveyard = Island; Island; Champion of Wits
+Bot1.Hand.Count = 0

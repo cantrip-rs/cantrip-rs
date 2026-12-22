@@ -1,0 +1,6 @@
+{
+  "name": "Accelerated Mutation",
+  "manaCost": "{3}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control."
+}

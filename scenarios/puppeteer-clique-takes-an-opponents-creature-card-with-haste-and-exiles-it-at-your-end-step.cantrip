@@ -1,0 +1,50 @@
+# Puppeteer Clique's enters trigger puts Bot2's Ornithopter (a creature card in Bot2's graveyard, put there on turn 2 by Bot2's
+# own Lightning Bolt) onto the battlefield under Bot1's control. The Ornithopter has haste and flying, and it is exiled at the
+# beginning of Bot1's next end step, the turn-3 end step, when the Clique was cast.
+
+[Bot1 Deck]
+Black Lotus
+Puppeteer Clique
+Swamp x2
+Island x17
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Puppeteer Clique.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Puppeteer Clique.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T3 Bot1.End]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Puppeteer Clique.Power = 3
+Bot2.Graveyard = Lightning Bolt
+Exile = Ornithopter

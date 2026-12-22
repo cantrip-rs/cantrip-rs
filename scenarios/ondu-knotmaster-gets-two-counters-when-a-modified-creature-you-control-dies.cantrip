@@ -1,0 +1,94 @@
+# Ondu Knotmaster (CR 603.10a, 700.9): my Grizzly Bears with two counters (modified, 4/4) dies to Chop Down on turn 9, so the
+# Knotmaster's trigger puts two +1/+1 counters on it (4/4). The Adventure's counters came first on turn 5, the Knotmaster was cast from exile on turn 7.
+
+[Bot1 Deck]
+Forest
+Plains
+Swamp
+Plains
+Grizzly Bears
+Ondu Knotmaster
+Giant Killer
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ondu Knotmaster.Cast(Ability: Throw a Line)
+Bot1.Divide(Bot1.Battlefield.Grizzly Bears: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Ondu Knotmaster
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Exile.Ondu Knotmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Giant Killer.Cast(Ability: Chop Down; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ondu Knotmaster.Power = 4
+Bot1.Battlefield.Ondu Knotmaster.Toughness = 4
+Bot1.Graveyard = Grizzly Bears
+Exile = Giant Killer

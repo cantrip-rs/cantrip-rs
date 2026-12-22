@@ -1,0 +1,55 @@
+# Splice onto Arcane (CR 702.47a, 702.47c): Bot1 casts Into the Fray ({R}) at Bot2's Ornithopter and splices Hideous Laughter, paying
+# {R} plus {3}{B}{B} exactly with Mox Ruby, Mox Jet, Mox Sapphire, Mox Pearl, the Forest and the Swamp drawn on turn 3. Hideous Laughter
+# gives every creature -2/-2, so the Ornithopter dies. Hideous Laughter has no target, so Into the Fray's target is its only one. The
+# spliced card stays in hand: Hideous Laughter is the only card left there.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Into the Fray
+Hideous Laughter
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Into the Fray.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Hideous Laughter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Into the Fray
+Bot1.Hand.Count = 1

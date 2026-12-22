@@ -1,0 +1,57 @@
+# Battle Mammoth cast from hand for {3}{G}{G} on turn 3 (Mox Emerald and Forest for GG, Moxen Jet, Ruby and Sapphire for the rest).
+# On turn 4 Bot2's Lightning Bolt targets it, a creature you control: the trigger asks Bot1 "you may draw a card" and Bot1 accepts.
+# The draw happens before the Bolt resolves, so the Stack still holds the Bolt (CR 603.3). Bot1's hand: Mammoth and a Forest
+# after turn 1, the turn-3 draw, one Forest played, then the Mammoth cast, leaving one card; the accepted draw makes two.
+
+[Bot1 Deck]
+Battle Mammoth
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x2
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest#1.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain#1.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#2.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Battle Mammoth.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Battle Mammoth)
+? Stack.Count = 2
+Bot1.Accept
+? Bot1.Hand.Count = 2
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Battle Mammoth.Power = 6
+Bot1.Battlefield.Battle Mammoth.Toughness = 5
+Bot1.Battlefield.Battle Mammoth.Keywords = Trample

@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// "Creatures you control with counters on them have trample." Counters of every kind count (CR 613.1f, 702.19).
 fn your_creatures_with_any_counters(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     statics::your_creatures(q, source, affected, so_far)
-        && CounterKind::ALL.into_iter().any(|kind| q.state().obj(affected).counters(kind) > 0)
+        && q.state().obj(affected).has_counters()
 }
 
 pub static CARD: CardDef = CardDef {

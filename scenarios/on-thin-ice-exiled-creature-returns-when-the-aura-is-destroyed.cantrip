@@ -1,0 +1,54 @@
+# On Thin Ice's exile lasts "until this Aura leaves the battlefield" (CR 610.3): Bot2's Disenchant destroys the Aura on turn 4,
+# so Action News Crew, exiled by the enters ability on turn 3, returns to the battlefield under its owner's control, a new object.
+
+[Bot1 Deck]
+Snow-Covered Plains
+On Thin Ice
+Plains
+Featherbrained Filcher
+Mox Pearl x2
+Plains x13
+
+[Bot2 Deck]
+Mox Pearl x2
+Action News Crew
+Ornithopter
+Disenchant
+Snow-Covered Island
+Island x14
+
+[Actions]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Featherbrained Filcher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Action News Crew.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.On Thin Ice.Cast(Bot1.Battlefield.Snow-Covered Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Action News Crew)
+Bot1.Pass
+Bot2.Pass
+? Exile = Action News Crew
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Disenchant.Cast(On Thin Ice)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 0

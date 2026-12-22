@@ -25,9 +25,9 @@ pub fn enters(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> 
     Ok(())
 }
 
-/// Only while it has a +1/+1 counter on it, whatever put it there (CR 613.1f, asked again whenever characteristics are
-/// computed).
-fn itself_with_a_plus_counter(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+/// "... as long as it has a +1/+1 counter on it" (CR 613.1f, asked again whenever characteristics are computed): only the source
+/// itself, while it has a +1/+1 counter on it, whatever put it there. The `CANT_BLOCK` line and Chaos Imps' trample line use it.
+pub fn itself_with_a_plus_counter(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     itself(q, source, affected, so_far) && q.state().obj(source).counters(CounterKind::PlusOne) > 0
 }
 

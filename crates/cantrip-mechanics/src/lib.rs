@@ -4,6 +4,7 @@
 
 pub mod adapt;
 pub mod affinity;
+pub mod afflict;
 pub mod amass;
 pub mod assist;
 pub mod assimilate;
@@ -12,6 +13,7 @@ pub mod bargain;
 pub mod banding;
 pub mod behold;
 pub mod blight;
+pub mod blitz;
 pub mod bestow;
 pub mod boast;
 pub mod battle_cry;
@@ -28,6 +30,7 @@ pub mod conspire;
 pub mod copy;
 pub mod counters;
 pub mod cumulative_upkeep;
+pub mod day_night;
 pub mod cycling;
 pub mod cost_reduction;
 pub mod channel;
@@ -38,8 +41,10 @@ pub mod cast_from_your_graveyard;
 pub mod cipher;
 pub mod chosen_type;
 pub mod hand;
+pub mod party;
 pub mod players;
 pub mod poison;
+pub mod snow;
 pub mod history;
 pub mod library;
 pub mod impending;
@@ -58,6 +63,7 @@ pub mod harness;
 pub mod hexproof_from;
 pub mod keep_creatures;
 pub mod job_select;
+pub mod jump_start;
 pub mod hideaway_play;
 pub mod play_during_resolution;
 pub mod cleave;
@@ -97,6 +103,7 @@ pub mod delayed;
 pub mod effects;
 pub mod foretell;
 pub mod freerunning;
+pub mod frenzy;
 pub mod kicker;
 pub mod learn;
 pub mod level_up;
@@ -112,6 +119,7 @@ pub mod cloak;
 pub mod disguise;
 pub mod megamorph;
 pub mod morph;
+pub mod madness;
 pub mod mayhem;
 pub mod max_speed;
 pub mod miracle;
@@ -123,6 +131,7 @@ pub mod extort;
 pub mod evolve;
 pub mod mobilize;
 pub mod next_creature_counter;
+pub mod night;
 pub mod ninjutsu;
 pub mod offspring;
 pub mod outlaw;
@@ -141,13 +150,17 @@ pub mod paradigm;
 pub mod parley;
 pub mod plot;
 pub mod power_up;
+pub mod poisonous;
 pub mod prepare;
 pub mod prototype;
 pub mod prevention;
+pub mod absorb;
 pub mod protection;
+pub mod prowl;
 pub mod rad;
 pub mod raid;
 pub mod ravenous;
+pub mod recover;
 pub mod recruit;
 pub mod reconfigure;
 pub mod regenerate;
@@ -157,6 +170,7 @@ pub mod select;
 pub mod soulbond;
 pub mod replicate;
 pub mod retrace;
+pub mod reveal_cost;
 pub mod ripple;
 pub mod replacements;
 pub mod statics;
@@ -283,6 +297,12 @@ pub fn you_have_delirium(q: &dyn Query, asker: &Asker) -> bool {
     delirium(q, asker.controller)
 }
 
+/// "This creature has a +1/+1 counter on it" (CR 122.1, 602.5b, 603.4) as an ability's condition, whatever put the counter there.
+/// Skarrgan Hellkite may activate only then, and Ingenious Prodigy's upkeep trigger asks it.
+pub fn this_has_a_plus_one_counter(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).counters(CounterKind::PlusOne) > 0
+}
+
 /// "Activate only during your upkeep" (CR 602.5b): the ability's controller is the active player and the step is the
 /// upkeep. Life Chisel and Life Matrix print it.
 pub fn your_upkeep(q: &dyn Query, asker: &Asker) -> bool {
@@ -313,8 +333,9 @@ pub fn choose_from_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, co
     choose::cards(g, player, source, Purpose::Discard, hand, count, false)
 }
 
-/// "Each [of these players] discards a card" (CR 701.9, 101.4): `each_discards_cards` of one. The cards discarded. Liliana of the
-/// Veil (each player) and Aclazotz, Deepest Betrayal (each opponent) print it.
+/// "Each [of these players] discards a card" (CR 701.9, 101.4): `each_discards_cards` of one. The cards discarded.
+/// `effects::each_player_discards_a_card` and `effects::each_opponent_discards_a_card` are this for every player and for each
+/// opponent; Fanatic of the Harrowing and Kefka, Court Mage read which cards went.
 pub fn each_discards_a_card(g: &mut dyn Game, players: &[PlayerId], source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
     each_discards_cards(g, players, source, 1)
 }
@@ -466,6 +487,19 @@ pub fn each_player_sacrifices(
 ) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     sacrifice_together(g, &players, source, count, kind)
+}
+
+/// "[Those players] each sacrifice `count` [kind] of their choice" (CR 701.21a, 101.4): as `each_opponent_sacrifices` but for
+/// the players the card names, given in turn order from the active player (`GameState::apnap`): Priest of Forgotten Gods' "any
+/// number of target players". Returns who chose what (the old objects).
+pub fn each_of_players_sacrifices(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    source: ObjectId,
+    count: u32,
+    kind: fn(&dyn Query, ObjectId) -> bool,
+) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
+    sacrifice_together(g, players, source, count, kind)
 }
 
 /// "Each opponent chooses [one permanent of each of `kinds`] from among the [`among`] permanents they control, then
@@ -650,7 +684,7 @@ pub fn subtype_cards_in_graveyard(q: &dyn Query, player: PlayerId, subtype: Subt
 /// more card types among cards in your graveyard" reads it again against six as its ability resolves.
 pub fn card_types_in_graveyard(q: &dyn Query, player: PlayerId) -> usize {
     let mut types = TypeSet::NONE;
-    for &id in q.graveyard_of(player) {
+    for id in q.graveyard_of(player) {
         for t in q.chars(id).types.iter() {
             types = types.with(t);
         }
@@ -741,17 +775,32 @@ pub fn connive_n(g: &mut dyn Game, creature: ObjectId, source: ObjectId, count: 
 /// connive") print it.
 pub fn connive_each(g: &mut dyn Game, permanents: &[ObjectId], source: ObjectId) -> Result<(), Suspend> {
     const NEXT: select::Selection = select::Selection::new(select::Count::Exactly(1)).called("creature to connive next");
+    each_in_turn(g, permanents, source, NEXT, |g, next| connive(g, next, source))
+}
+
+/// Several permanents instructed to do the same thing at the same time, one after another in their controllers' order: explore
+/// (CR 701.44d) and connive (CR 701.50c). The first player in APNAP order who controls one or more of those left - or last
+/// controlled, for one no longer on the battlefield - chooses `next` among theirs and it does `act`, then again for the rest until
+/// every one has. A player who controls only one is not asked. `connive_each` and Hakbal of the Surging Soul ("each Merfolk
+/// creature you control explores") use it.
+pub fn each_in_turn(
+    g: &mut dyn Game,
+    permanents: &[ObjectId],
+    source: ObjectId,
+    next: select::Selection,
+    act: impl Fn(&mut dyn Game, ObjectId) -> Result<(), Suspend>,
+) -> Result<(), Suspend> {
     let mut left = permanents.to_vec();
     while let Some(player) = g.state().apnap().find(|&p| left.iter().any(|&c| g.obj(c).controller == p)) {
         let theirs: Vec<ObjectId> = left.iter().copied().filter(|&c| g.obj(c).controller == player).collect();
-        let next = if let [only] = theirs[..] {
+        let one = if let [only] = theirs[..] {
             only
         } else {
-            let Some(&chosen) = choose::select(g, player, source, Purpose::Choose, theirs, NEXT)?.first() else { return Ok(()) };
+            let Some(&chosen) = choose::select(g, player, source, Purpose::Choose, theirs, next.clone())?.first() else { return Ok(()) };
             chosen
         };
-        left.retain(|&c| c != next);
-        connive(g, next, source)?;
+        left.retain(|&c| c != one);
+        act(g, one)?;
     }
     Ok(())
 }
@@ -985,7 +1034,7 @@ pub fn airbend_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 pub fn airbend_all(g: &mut dyn Game, player: PlayerId, objects: &[ObjectId]) {
     let exiled = g.exile_all(objects);
     for &object in &exiled {
-        let obj = *g.obj(object);
+        let obj = g.obj(object).clone();
         if obj.zone.is(ZoneKind::Exile) && !obj.token && !obj.card_copy {
             g.allow_play(object, obj.owner, PlayGrant { instead: Some(mana("{2}")), ..PlayGrant::CAST });
         }
@@ -999,6 +1048,12 @@ pub fn airbend_all(g: &mut dyn Game, player: PlayerId, objects: &[ObjectId]) {
 /// "The cards in a player's hand" (CR 402.1). Beza, the Bounding Spring and Robber of the Rich compare it.
 pub fn cards_in_hand(q: &dyn Query, player: PlayerId) -> usize {
     q.hand_of(player).len()
+}
+
+/// "If you have no cards in hand" (CR 402.1, 109.5), as a condition: the hand of the asking ability's controller is empty. Bloodhall
+/// Priest, Case of the Crimson Pulse, Captain James T. Kirk and Gibbering Descent print it.
+pub fn you_have_no_cards_in_hand(q: &dyn Query, asker: &Asker) -> bool {
+    cards_in_hand(q, asker.controller) == 0
 }
 
 /// The zone a spell is cast from while its cost is worked out (CR 601.2f): the zone the card is in before it is cast,
@@ -1086,6 +1141,17 @@ pub fn is_mount_or_vehicle(q: &dyn Query, source: ObjectId, id: ObjectId) -> boo
 /// Bounding Spring, Consult the Star Charts, Fabled Passage, Pillage the Bog and Emeritus of Abundance count it exactly so.
 pub fn lands_you_control(q: &dyn Query, player: PlayerId) -> usize {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Land)).count()
+}
+
+/// "The number of nonbasic lands [player] controls": the lands they control with no basic supertype (CR 205.4a), as the layers
+/// have them now, so counted as the effect that asks is applied (CR 608.2h). Anathemancer, Sunspine Lynx and Omega, Heartless
+/// Evolution count it.
+pub fn nonbasic_lands_controlled(q: &dyn Query, player: PlayerId) -> usize {
+    let nonbasic_land = |id: ObjectId| {
+        let c = q.chars(id);
+        c.is(CardType::Land) && !c.supertypes.basic
+    };
+    q.permanents_of(player).into_iter().filter(|&id| nonbasic_land(id)).count()
 }
 
 /// "If an opponent controls more lands than you" (CR 603.4, 109.4): the intervening "if" of an ability, true while some
@@ -1244,7 +1310,7 @@ pub fn top_of_library(g: &dyn Query, player: PlayerId, count: usize) -> Vec<Obje
 }
 
 /// "Half their library, rounded up" (CR 107.1a): the number of cards, counted as the ability or spell resolves. Ulamog, the Defiler
-/// exiles that many from the top and Kitsune's Technique mills them.
+/// exiles that many from the top; Kitsune's Technique and Terisian Mindbreaker mill them.
 pub fn half_of_library_rounded_up(g: &dyn Query, player: PlayerId) -> u32 {
     g.state().zone(Zone::library(player)).len().div_ceil(2) as u32
 }
@@ -1501,7 +1567,7 @@ fn look_for_one(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usi
 pub fn shuffle_hands_and_graveyards_in_and_draw_seven(g: &mut dyn Game, players: &[PlayerId]) {
     let mut cards: Vec<ObjectId> = Vec::new();
     for &p in players {
-        cards.extend(g.state().zone(Zone::hand(p)).iter().chain(g.state().zone(Zone::graveyard(p)).iter()).copied());
+        cards.extend(g.state().zone(Zone::hand(p)).iter().copied().chain(g.state().graveyard_cards(p)));
     }
     g.put_into_library(&cards, LibraryPlace::Top);
     for &p in players {

@@ -1,0 +1,40 @@
+# Banishing Stroke is cast from hand for its mana cost {5}{W} (Black Lotus, Mox Jet, two Plains). Bot2's Mountain is not an artifact, a
+# creature or an enchantment, so it is refused as the target (CR 115.1); Bot2's Sol Ring, an artifact that is no creature, is taken
+# and goes to the bottom of Bot2's library.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Jet
+Banishing Stroke
+Plains x15
+[Bot2 Deck]
+Mountain
+Sol Ring
+Mountain x6
+Swamp
+Forest
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Banishing Stroke.Cast(Bot2.Battlefield.Mountain)
+Bot1.Hand.Banishing Stroke.Cast(Bot2.Battlefield.Sol Ring)
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library = Swamp; Forest; Sol Ring
+Bot2.Battlefield = Mountain
+Bot1.Graveyard = Banishing Stroke; Black Lotus

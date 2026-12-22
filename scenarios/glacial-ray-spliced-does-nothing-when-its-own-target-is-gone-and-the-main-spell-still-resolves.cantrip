@@ -1,0 +1,52 @@
+# CR 702.47d, 608.2b: Kodama's Might at Bot1's Memnite, with Glacial Ray spliced onto it at Bot2's Memnite. Bot2 kills its
+# own Memnite with Shock in response. The Might's target is still legal, so the spell resolves: Bot1's Memnite is 3/3, and
+# the Ray, whose target is gone, deals no damage to it or to anyone.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Memnite
+Kodama's Might
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Shock
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Kodama's Might

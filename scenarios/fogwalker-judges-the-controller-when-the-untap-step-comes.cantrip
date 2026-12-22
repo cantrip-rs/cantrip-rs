@@ -1,0 +1,38 @@
+# "Its controller's next untap step" (CR 502.3): Memnite is tapped from attacking when Fogwalker enters and targets it, and Bot1 then takes it
+# with Control Magic. The untap step it misses is Bot1's, on turn 7; on turn 9 it untaps.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fogwalker
+Control Magic
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fogwalker.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Tapped = true
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false

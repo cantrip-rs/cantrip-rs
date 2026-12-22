@@ -1,0 +1,61 @@
+# Thoughtrender Lamia: an enchantment entering under Bot1's control triggers it. Turn 5: Bot1 casts Thoughtrender Lamia as in the other
+# scenario, and Bot2 discards an Island. Turn 7: Bot1 plays Island and casts Flood; Bot2 discards another Island. Bot2 also discards at its
+# turn-2 and turn-4 cleanups, so its graveyard holds four and its library ten (20 minus 7 in hand, minus draws on turns 2, 4 and 6).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Swamp
+Thoughtrender Lamia
+Flood
+Island
+Swamp
+Island
+Island
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtrender Lamia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Thoughtrender Lamia.Power = 5
+Bot2.Graveyard.Count = 4
+Bot2.Library.Count = 10

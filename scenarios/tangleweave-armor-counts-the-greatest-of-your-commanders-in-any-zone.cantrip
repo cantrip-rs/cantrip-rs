@@ -1,0 +1,68 @@
+# Tangleweave Armor: "+X/+X, where X is the greatest mana value among your commanders", in whichever zone they are.
+# Bot1's are Llanowar Elves (1) and Grizzly Bears (2), Bot2's is Hill Giant (4). With both in the command zone the Germ
+# is 2/2: the greatest, not the sum, and not Bot2's. With the Bears cast it stays 2/2. Equip {4} takes exactly four of
+# six mana and moves it to Memnite (3/3), and the Germ dies.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Llanowar Elves
+Grizzly Bears
+
+[Bot2 Commander]
+Hill Giant
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Tangleweave Armor
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tangleweave Armor.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Command.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Tangleweave Armor.Activate(Bot2.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Battlefield.Tangleweave Armor.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Phyrexian Germ Token = (absent)

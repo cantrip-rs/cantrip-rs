@@ -1,0 +1,63 @@
+# Acidic Sliver: granted "{2}, Sacrifice this permanent: deals 2 damage to any target." Bot2's Quick Sliver pays {2} from two
+# Forests on turn 4 and sacrifices itself to deal 2 to Bot1's Acidic Sliver (2/2 dies).
+
+[Bot1 Deck]
+Acidic Sliver
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Acidic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Quick Sliver.Activate(Bot1.Battlefield.Acidic Sliver)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Quick Sliver = (absent)
+Bot1.Battlefield.Acidic Sliver = (absent)
+Bot1.Life = 20

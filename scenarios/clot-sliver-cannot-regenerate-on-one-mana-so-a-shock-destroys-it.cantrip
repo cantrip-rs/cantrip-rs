@@ -1,0 +1,41 @@
+# Clot Sliver's "{2}: Regenerate this permanent." needs two mana (CR 602.2b). With only the turn-1 Swamp untapped on turn 4 (no second land),
+# the regeneration is refused for the mana alone (the line is judged payable with mana to spare), and Bot2's Shock kills the Clot (CR 704.5g).
+# Turn 4 is Bot2's, so Bot1 is asked only for its response.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Clot Sliver
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Clot Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Clot Sliver)
+Bot2.Pass
+! Bot1.Battlefield.Clot Sliver.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot1.Graveyard.Count = 2

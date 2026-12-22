@@ -1,13 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_DIES;
+use cantrip_mechanics::triggers::{THIS_DIES, this_has_counters};
 use cantrip_mechanics::{increment, tokens};
 use cantrip_oracle as oracle;
-
-/// The intervening "if it had one or more counters on it" (CR 603.4, 603.10a): the creature as it last was on the battlefield,
-/// counters of every kind.
-fn had_counters(q: &dyn Query, asker: &Asker) -> bool {
-    CounterKind::ALL.iter().any(|&kind| q.obj(asker.source).counters(kind) > 0)
-}
 
 /// "Create a 0/0 green and blue Fractal creature token, then put this creature's counters on that token": two instructions
 /// (CR 608.2c). The counters are those it had as it last existed (CR 608.2h), each kind in its exact number, put on every
@@ -30,7 +24,7 @@ pub static CARD: CardDef = CardDef {
             pass_counters,
             "When this creature dies, if it had one or more counters on it, create a 0/0 green and blue Fractal creature token, then put this creature's counters on that token.",
         )
-        .condition(had_counters),
+        .condition(this_has_counters),
     ],
     ..oracle::AMBITIOUS_AUGMENTER
 };

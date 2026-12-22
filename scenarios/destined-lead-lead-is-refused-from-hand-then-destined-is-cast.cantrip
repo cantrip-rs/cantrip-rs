@@ -1,0 +1,50 @@
+# Destined // Lead, aftermath refusal (CR 702.127a): on T3 Bot1 has four mana (Swamp, Mox Jet, Mox Emerald, Forest), enough for Lead's {3}{G}, but
+# the card is in hand, so Lead is refused. Destined, the other half, is cast from hand with the same mana (positive control). The whole card
+# goes to the graveyard, and Lead is never cast from it.
+
+[Bot1 Deck]
+Swamp
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Destined // Lead
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Lead)
+Bot1.Hand.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Destined)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Graveyard = Destined // Lead

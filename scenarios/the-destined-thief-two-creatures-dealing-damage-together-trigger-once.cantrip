@@ -1,0 +1,38 @@
+# The Destined Thief: "Whenever one or more creatures you control deal combat damage to one or more players" is one trigger for damage
+# dealt at once (CR 603.2c). Memnite and Universal Automaton both hit Bot2 on turn 3: Bot1 draws one card and
+# discards one, the Swamp. A trigger for each attacker would draw and discard two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Memnite
+The Destined Thief
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.The Destined Thief.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Universal Automaton > Bot2)
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Swamp; Black Lotus
+Bot1.Hand.Count = 3

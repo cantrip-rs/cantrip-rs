@@ -1,0 +1,8 @@
+{
+  "name": "Crypt Sliver",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Slivers have \"{T}: Regenerate target Sliver.\""
+}

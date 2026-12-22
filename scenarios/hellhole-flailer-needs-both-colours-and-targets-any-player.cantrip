@@ -1,0 +1,60 @@
+# Hellhole Flailer's {2}{B}{R}, with Mox Ruby tapped in upkeep: four black mana can't pay it for want of {R}, and four red can't for
+# want of {B} (CR 118.3). With both, Bot1 sacrifices the 3/2 and in a three-player game chooses Bot1 itself, who takes 3; the others
+# take none.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Hellhole Flailer
+Black Lotus
+Black Lotus
+Swamp
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hellhole Flailer.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Hand.Swamp.Play
+[T4 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Hellhole Flailer.Activate(Bot3; Mana: short)
+[T4 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Hellhole Flailer.Activate(Bot3; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hellhole Flailer.Activate(Bot1)
+Bot1.Pass
+
+[Expect]
+Bot3.Life = 20
+Bot2.Life = 20
+Bot1.Life = 17
+Bot1.Battlefield.Hellhole Flailer = (absent)

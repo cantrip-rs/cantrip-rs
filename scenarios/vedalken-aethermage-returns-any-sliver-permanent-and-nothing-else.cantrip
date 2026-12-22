@@ -1,0 +1,58 @@
+# "Target Sliver", creature or not and anyone's: the first Vedalken Aethermage can't target Memnite or itself, and returns
+# Bot1's Firdoch Core; the second returns Bot2's Metallic Sliver rather than Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Firdoch Core
+Metallic Sliver
+Vedalken Aethermage
+Vedalken Aethermage
+Island x20
+
+[Bot2 Deck]
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Metallic Sliver)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vedalken Aethermage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Vedalken Aethermage)
+Bot1.Target(Bot1.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Firdoch Core
+[T3 Bot1.Main1]
+Bot1.Hand.Vedalken Aethermage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Metallic Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Memnite; Metallic Sliver; Omniscience; Vedalken Aethermage; Vedalken Aethermage

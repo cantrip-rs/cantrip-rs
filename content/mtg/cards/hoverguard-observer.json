@@ -1,0 +1,11 @@
+{
+  "name": "Hoverguard Observer",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Drone",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

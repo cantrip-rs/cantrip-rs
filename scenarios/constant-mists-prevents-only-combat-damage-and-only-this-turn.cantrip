@@ -1,0 +1,57 @@
+# Constant Mists prevents all combat damage that would be dealt this turn (CR 615.1, 611.2a). Lightning Bolt is not combat damage, so Bot2's
+# Bolt still deals 3 to Bot1 (17). On Bot2's next turn, Grizzly Bears' combat damage is no longer prevented: Bot1 goes to 15.
+
+[Bot1 Deck]
+Constant Mists
+Forest
+Mox Sapphire
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Constant Mists.Cast
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Constant Mists

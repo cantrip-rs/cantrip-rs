@@ -1,0 +1,33 @@
+# Ironclad Revolutionary, paid for with Black Lotus and three Lotus Petals, all sacrificed for the mana: Bot1 has no
+# artifact left, so nothing is sacrificed, no counter is put on it and Bot2 loses no life (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal x3
+Ironclad Revolutionary
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Hand.Ironclad Revolutionary.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Ironclad Revolutionary
+Bot1.Battlefield.Ironclad Revolutionary.Power = 4
+Bot2.Life = 20

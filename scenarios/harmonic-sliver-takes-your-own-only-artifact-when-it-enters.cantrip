@@ -1,0 +1,41 @@
+# Harmonic Sliver gives Bot1's own Lancer Sliver its "When this permanent enters, destroy target artifact or enchantment." The
+# trigger has no "may": with only Bot1's own Mox Ruby as an artifact or enchantment on the battlefield, it must take that one.
+# Harmonic enters first with no artifact to take, so its own trigger has no target.
+
+[Bot1 Deck]
+Black Lotus
+Harmonic Sliver
+Mox Ruby
+Lancer Sliver
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harmonic Sliver.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Lancer Sliver.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mox Ruby; Black Lotus
+Bot1.Battlefield.Lancer Sliver.Tapped = false

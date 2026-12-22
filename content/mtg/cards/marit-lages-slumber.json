@@ -1,0 +1,6 @@
+{
+  "name": "Marit Lage's Slumber",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Snow Enchantment",
+  "oracleText": "Whenever Marit Lage's Slumber or another snow permanent you control enters, scry 1.\nAt the beginning of your upkeep, if you control ten or more snow permanents, sacrifice Marit Lage's Slumber. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible."
+}

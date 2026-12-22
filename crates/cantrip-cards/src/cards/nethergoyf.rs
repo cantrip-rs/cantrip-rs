@@ -9,7 +9,7 @@ fn size(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let state = q.state();
     let obj = state.obj(source);
     let mut seen = TypeSet::NONE;
-    for &card in state.zone(Zone::graveyard(obj.controller)) {
+    for card in state.graveyard_cards(obj.controller) {
         for t in q.chars(card).types.iter() {
             seen = seen.with(t);
         }

@@ -1,0 +1,40 @@
+# Living Plane makes lands 1/1 creatures. A Forest has its intrinsic mana ability (CR 305.6), so it is no creature with no abilities
+# (the ruling) and stays a 1/1, while Memnite is a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Muraganda Petroglyphs
+Memnite
+Black Lotus
+Mox Emerald
+Living Plane
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Muraganda Petroglyphs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Living Plane.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Forest.Power = 1
+Bot1.Battlefield.Forest.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 3

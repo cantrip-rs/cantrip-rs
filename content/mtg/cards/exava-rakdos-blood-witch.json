@@ -1,0 +1,12 @@
+{
+  "name": "Exava, Rakdos Blood Witch",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike, haste\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\nEach other creature you control with a +1/+1 counter on it has haste.",
+  "keywords": [
+    "FirstStrike",
+    "Haste"
+  ]
+}

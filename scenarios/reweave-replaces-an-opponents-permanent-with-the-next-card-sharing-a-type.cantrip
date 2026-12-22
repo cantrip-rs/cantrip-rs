@@ -1,0 +1,55 @@
+# Reweave, {5}{U}, on Bot2's Memnite, an artifact creature; Bot2 is refused as a target. Bot2 sacrifices it (CR 701.21a)
+# and reveals Shock, Forest, then Mox Ruby, the first permanent card that shares a type with it (artifact), which enters
+# under Bot2's control. Shock and Forest go back into the library in the shuffle: it has one card fewer.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Reweave
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Shock
+Forest
+Mox Ruby
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 14
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Reweave.Cast(Bot2)
+Bot1.Hand.Reweave.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Mox Ruby
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot2.Graveyard = Memnite
+Bot2.Shuffles = 1
+Bot2.Library.Count = 13
+Bot2.Hand.Count = 7

@@ -1,0 +1,44 @@
+# Gavony Dawnguard's ward {1} (CR 702.21a): Bot2's first Lightning Bolt is countered as Bot2 has no mana left to pay
+# with; the second resolves, {1} paid with a Mountain, and its 3 damage kills the 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Gavony Dawnguard
+Plains x23
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gavony Dawnguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gavony Dawnguard)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield.Gavony Dawnguard.Damage = 0
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gavony Dawnguard)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard = Gavony Dawnguard; Black Lotus

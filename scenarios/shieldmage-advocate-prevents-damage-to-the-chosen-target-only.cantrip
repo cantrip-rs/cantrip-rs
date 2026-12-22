@@ -1,0 +1,54 @@
+# Shieldmage Advocate: "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be
+# dealt to any target this turn by a source of your choice." The second target is Phyrexian Walker, not Bot1: the Walker
+# blocks Goblin Piker, the chosen source, and takes no damage from it, while Memnite's 1 damage to Bot1 is not prevented.
+
+[Bot1 Deck]
+Black Lotus
+Shieldmage Advocate
+Phyrexian Walker
+Plains x20
+
+[Bot2 Deck]
+Lotus Petal
+Goblin Piker
+Memnite
+Mountain x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shieldmage Advocate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1; Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Shieldmage Advocate.Activate
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot2.Graveyard.Lotus Petal)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Battlefield.Shieldmage Advocate.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Piker)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Phyrexian Walker > Goblin Piker)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Phyrexian Walker.Damage = 0

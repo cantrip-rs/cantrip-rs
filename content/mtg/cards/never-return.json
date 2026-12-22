@@ -1,0 +1,19 @@
+{
+  "name": "Never // Return",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Never",
+      "manaCost": "{1}{B}{B}",
+      "type": "Sorcery",
+      "oracleText": "Destroy target creature or planeswalker."
+    },
+    {
+      "name": "Return",
+      "manaCost": "{3}{B}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nExile target card from a graveyard. Create a 2/2 black Zombie creature token.",
+      "aftermath": true
+    }
+  ]
+}

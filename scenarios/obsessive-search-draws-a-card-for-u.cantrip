@@ -1,0 +1,32 @@
+# Obsessive Search (CR 121.1): an instant "Draw a card." for {U}. Bot1 casts it on its own turn with Mox Sapphire's {U}; the
+# drawn card reaches the hand and Obsessive Search goes to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Obsessive Search
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Bot3 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot1.Library.Count = 13
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Obsessive Search.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Library.Count = 12
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Obsessive Search
+Bot1.Battlefield = Mox Sapphire

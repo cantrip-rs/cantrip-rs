@@ -1,0 +1,8 @@
+{
+  "name": "Rasputin, the Oneiromancer",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "When Rasputin enters, put a dream counter on it for each opponent you have. Each opponent creates a 1/1 red Goblin creature token.\n{T}, Remove one or more dream counters from Rasputin: Add that much {C}.\n{T}, Remove a dream counter from Rasputin: Create a 2/2 white Knight creature token with protection from red."
+}

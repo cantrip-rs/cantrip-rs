@@ -1,0 +1,53 @@
+# Bot2 takes Wave of Rats with Act of Treason, deals 4 combat damage to Bot1 with it and Shocks it. It returns under its
+# owner's control: Bot1's.
+
+[Bot1 Deck]
+Wave of Rats
+Gleemox x4
+Island x2
+Island x12
+
+[Bot2 Deck]
+Act of Treason
+Shock
+Gleemox x4
+Forest
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wave of Rats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Wave of Rats)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wave of Rats.Keywords = Haste; Trample
+Bot2.Attack(Wave of Rats > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Life = 16
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Wave of Rats)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Wave of Rats.Keywords = Trample
+Bot2.Battlefield.Wave of Rats = (absent)
+Bot1.Graveyard.Count = 0

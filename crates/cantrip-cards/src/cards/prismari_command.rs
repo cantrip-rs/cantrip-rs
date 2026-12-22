@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "Target player draws two cards, then discards two cards."
 fn loot_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::target_player_draws_then_discards(g, item, 0, 2)
+    effects::target_player_draws_then_discards(g, item, 0, 2, 2)
 }
 
 /// "Target player creates a Treasure token."

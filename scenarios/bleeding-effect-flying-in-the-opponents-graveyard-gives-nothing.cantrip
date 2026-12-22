@@ -1,0 +1,69 @@
+# Bleeding Effect: "if a creature card in your graveyard has flying" (CR 404.1, 603.2): only your own graveyard counts. On turn 4 Bot2 casts
+# its Aven Skirmisher (flying) and Shocks it, so Bot2's graveyard holds a flying creature card. On turn 5 Bot1's Memnite gets nothing at the
+# beginning of combat, because Bot1's graveyard holds no creature card with flying (Bot1's Memnite has no keywords).
+
+[Bot1 Deck]
+Plains
+Memnite
+Black Lotus
+Bleeding Effect
+Plains
+Plains
+Savannah Lions
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Aven Skirmisher
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bleeding Effect.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bleeding Effect.Types = Enchantment
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Aven Skirmisher.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Aven Skirmisher)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Aven Skirmisher; Shock
+
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.BeginCombat]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Graveyard = Aven Skirmisher; Shock

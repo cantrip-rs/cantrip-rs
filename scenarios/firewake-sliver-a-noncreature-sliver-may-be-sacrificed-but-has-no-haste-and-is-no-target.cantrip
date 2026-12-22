@@ -1,0 +1,58 @@
+# Firewake Sliver: Firdoch Core is a Sliver that is no creature. "All Sliver creatures" passes over it, so it has no haste; "All
+# Slivers" does not, so it has the sacrifice ability. The target must be a Sliver creature: the Core is no creature and
+# Ornithopter no Sliver, so both are refused. The Core pays {1} with its own mana and is sacrificed: Firewake is 3/3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Sol Ring
+Mox Ruby
+Firewake Sliver
+Firdoch Core
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firewake Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firewake Sliver.Keywords = Haste
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling
+Bot1.Battlefield.Firdoch Core.Activate(Ability: any color; Color: Blue)
+! Bot1.Battlefield.Firdoch Core.Activate(Ability: Sacrifice; Bot1.Battlefield.Firdoch Core)
+! Bot1.Battlefield.Firdoch Core.Activate(Ability: Sacrifice; Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Firdoch Core.Activate(Ability: Sacrifice; Bot1.Battlefield.Firewake Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Firdoch Core; Black Lotus
+Bot1.Battlefield.Firewake Sliver.Power = 3
+Bot1.Battlefield.Firewake Sliver.Toughness = 3

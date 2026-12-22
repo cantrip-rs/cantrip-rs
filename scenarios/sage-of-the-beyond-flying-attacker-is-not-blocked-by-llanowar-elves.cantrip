@@ -1,0 +1,57 @@
+# Sage of the Beyond, foretold on turn 1 for {2} (Mox Sapphire and Mox Pearl), cast from exile on turn 3 for {4}{U}. It has flying (its printed
+# keyword), so on turn 5 Bot2's Llanowar Elves cannot block it (CR 509.1b): the refused block is illegal and Bot2 declines. Bot2 takes 5: 20 -> 15.
+
+[Bot1 Deck]
+Sage of the Beyond
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Island x2
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sage of the Beyond.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Sage of the Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sage of the Beyond > Bot2)
+! Bot2.Block(Llanowar Elves > Sage of the Beyond)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Battlefield.Sage of the Beyond.Power = 5
+Exile =

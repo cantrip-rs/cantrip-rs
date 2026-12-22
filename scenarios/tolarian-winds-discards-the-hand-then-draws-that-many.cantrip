@@ -1,0 +1,30 @@
+# Tolarian Winds {1}{U}: "Discard all the cards in your hand, then draw that many cards." The hand holds four cards when Winds
+# resolves (Island, Mountain, Forest, Plains), so all four are discarded and four are drawn (Swamp, Mountain, Plains, Island).
+
+[Bot1 Deck]
+Mox Sapphire
+Tolarian Winds
+Mox Pearl
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tolarian Winds.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Mountain; Plains; Swamp
+Bot1.Graveyard.Count = 5

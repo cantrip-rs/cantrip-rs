@@ -1,0 +1,55 @@
+# Forceful Denial is cast as in its other scenario, but Bot1 declines the cascade. Every card it exiled (an Island, Enlisted Wurm,
+# an Island and Lightning Bolt) goes to the bottom, so the library keeps its fourteen cards, Bot2 keeps 20 life, and the
+# Ornithopter is still countered.
+
+[Bot1 Deck]
+Forceful Denial
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Island
+Island
+Island
+Enlisted Wurm
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Hand.Forceful Denial.Cast(Stack.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Count = 3
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Forceful Denial
+Bot1.Library.Count = 14
+Exile =

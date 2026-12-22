@@ -1,0 +1,52 @@
+# Noise Marine (cascade and Sonic Blaster): cast on turn 3 for {4}{R} from five sources. Cascade exiles down to Ornithopter (mana
+# value 0), which is cast free, so two spells have been cast this turn: Noise Marine and the cascaded Ornithopter. Sonic Blaster
+# deals damage equal to that count, 2, to Bot2 (20 to 18). The cascaded spell was cast before the Marine entered, so it counts too.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Noise Marine
+Plains
+Plains
+Ornithopter
+Plains x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noise Marine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Noise Marine.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Count = 2

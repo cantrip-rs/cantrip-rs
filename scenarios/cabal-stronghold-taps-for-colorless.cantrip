@@ -1,0 +1,18 @@
+# Cabal Stronghold: "{T}: Add {C}." (CR 605.1a). On turn 3, with no basic Swamp, the Stronghold taps for one C.
+[Bot1 Deck]
+Cabal Stronghold
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cabal Stronghold.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cabal Stronghold.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Cabal Stronghold.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Cabal Stronghold.Tapped = true

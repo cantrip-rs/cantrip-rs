@@ -1,0 +1,55 @@
+# Knighthood: "Creatures you control have first strike." Turn 1: Bot1 pays {2}{W} with Black Lotus (WWW) for the Knighthood. Turn 3: Bot1 casts Savannah Lions,
+# which has first strike. Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and destroys the Knighthood with Disenchant: the Lions loses first strike and the
+# Knighthood is in Bot1's graveyard, next to the Lotus that was sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Knighthood
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Knighthood.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = FirstStrike
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Knighthood)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Knighthood = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1

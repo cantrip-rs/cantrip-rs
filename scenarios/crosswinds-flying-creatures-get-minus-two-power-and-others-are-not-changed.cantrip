@@ -1,0 +1,54 @@
+# Crosswinds gives every flying creature -2/-0, whoever controls it, and leaves the non-flying Savannah Lions and Memnite unchanged (CR 613.4c, 702.9).
+[Bot1 Deck]
+Crosswinds
+Savannah Lions
+Ornithopter
+Black Lotus
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crosswinds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Power = -2
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Memnite.Power = 1
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -2
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = -2
+Bot2.Battlefield.Ornithopter.Power = -2
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Crosswinds.Types = Enchantment

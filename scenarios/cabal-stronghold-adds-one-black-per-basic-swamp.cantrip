@@ -1,0 +1,29 @@
+# Cabal Stronghold: "{3}, {T}: Add {B} for each basic Swamp you control." (CR 605.1a, 106.4, 205.4a). On turn 7 Bot1 has three basic Swamps
+# beside the Stronghold: their {B}{B}{B} pays the {3}, and the Stronghold adds one B per Swamp, so {B}{B}{B}.
+[Bot1 Deck]
+Cabal Stronghold
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cabal Stronghold.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Cabal Stronghold.Activate(Ability: #2; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}{B}{B}
+Bot1.Battlefield.Cabal Stronghold.Activate(Ability: #2)
+? Bot1.Mana = {B}{B}{B}
+? Bot1.Battlefield.Cabal Stronghold.Tapped = true
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Cabal Stronghold.Tapped = true

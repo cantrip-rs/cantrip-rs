@@ -1,0 +1,8 @@
+{
+  "name": "Gargantuan Gorilla",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Creature — Ape",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "At the beginning of your upkeep, you may sacrifice a Forest. If you sacrifice a snow Forest this way, this creature gains trample until end of turn. If you don't sacrifice a Forest, sacrifice this creature and it deals 7 damage to you.\n{T}: This creature deals damage equal to its power to another target creature. That creature deals damage equal to its power to this creature."
+}

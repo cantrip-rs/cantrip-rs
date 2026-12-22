@@ -1,0 +1,68 @@
+# Flaxen Intruder // Welcome Home (CR 716). Turn 5: Welcome Home ({5}{G}{G}) with seven sources makes three 2/2 green Bears, and the
+# card is exiled. Turn 7: Flaxen Intruder is cast from exile for {G} as a 1/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest
+Flaxen Intruder
+Forest
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Flaxen Intruder.Cast(Ability: Welcome Home)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Flaxen Intruder
+? Bot1.Battlefield.Bear Token#3.Power = 2
+? Bot1.Battlefield.Bear Token#3.Colors = Green
+? Bot1.Battlefield.Bear Token#4 = (absent)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Exile.Flaxen Intruder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+? Bot1.Battlefield.Flaxen Intruder.Power = 1
+? Bot1.Battlefield.Flaxen Intruder.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Flaxen Intruder.Power = 1
+Bot1.Battlefield.Bear Token#3.Power = 2

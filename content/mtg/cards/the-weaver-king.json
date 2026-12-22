@@ -1,0 +1,11 @@
+{
+  "name": "The Weaver King",
+  "manaCost": "{4}{U}{B}",
+  "type": "Legendary Creature — Horror Wizard",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever The Weaver King deals combat damage to a player, they mill that many cards. Then for each opponent, put a creature card from that player's graveyard that was put there from their library this turn onto the battlefield under your control.",
+  "keywords": [
+    "Shadow"
+  ]
+}

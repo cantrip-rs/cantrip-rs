@@ -1,0 +1,19 @@
+# Crystal Vein: "{T}, Sacrifice this land: Add {C}{C}." (CR 605.1a, 602.2) is a mana ability: it adds both mana when it resolves, and the
+# land is then in the graveyard.
+[Bot1 Deck]
+Crystal Vein
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crystal Vein.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Crystal Vein.Activate(Ability: #2)
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Crystal Vein = (absent)
+Bot1.Graveyard = Crystal Vein

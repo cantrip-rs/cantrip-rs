@@ -1,0 +1,35 @@
+# Servant of the Scale dies with no creature of Bot1's; Bot2's Ornithopter is the only creature on the battlefield. Its "target creature
+# you control" has no legal target, so nothing is put on the Ornithopter (it stays 0/2).
+
+[Bot1 Deck]
+Forest
+Servant of the Scale
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Ornithopter
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Servant of the Scale)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Servant of the Scale
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

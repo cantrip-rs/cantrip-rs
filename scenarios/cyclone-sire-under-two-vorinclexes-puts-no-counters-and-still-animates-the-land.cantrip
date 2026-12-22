@@ -1,0 +1,61 @@
+# Two opponents each control Vorinclex, Monstrous Raider, which halves the counters Bot1 puts, rounded down: 3, 1, 0. Bot1 chose
+# to put them, so "If you do" is met all the same (CR 118.11, 118.12): the Island becomes a 0/0 Elemental creature and is put into
+# the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Cyclone Sire
+Ashnod's Altar
+Island
+Plains
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Vorinclex, Monstrous Raider
+Forest x18
+
+[Bot3 Deck]
+Black Lotus
+Black Lotus
+Vorinclex, Monstrous Raider
+Forest x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Vorinclex, Monstrous Raider.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus#1.Cast
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Vorinclex, Monstrous Raider.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cyclone Sire.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cyclone Sire)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Island = (absent)
+Bot1.Graveyard = Island; Cyclone Sire; Black Lotus; Black Lotus; Black Lotus; Plains

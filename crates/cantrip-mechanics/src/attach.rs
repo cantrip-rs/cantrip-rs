@@ -157,9 +157,28 @@ pub fn attach_together(g: &mut dyn Game, attachments: &[ObjectId], host: ObjectI
 }
 
 /// The Equipment attached to `creature` (CR 301.5a, 301.5c), through the layers, whoever controls them: those permanents on the
-/// battlefield that are Equipment and attached to it. Whiplash counts them; Cloud, Midgar Mercenary asks whether there are any.
+/// battlefield that are Equipment and attached to it. Light of Judgment chooses among them. An ability that asks it of a permanent
+/// that may have left by then asks `equipment_last_attached_to`.
 pub fn equipment_attached_to(q: &dyn Query, creature: ObjectId) -> Vec<ObjectId> {
     q.state().battlefield().iter().copied().filter(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment)).collect()
+}
+
+/// The Equipment attached to `permanent` as an ability about it asks when it resolves (CR 608.2h, 113.7a): those attached now
+/// while it is on the battlefield, or, once it has left, those that were as it last was there, wherever they have gone since:
+/// the ones that left with it included, one that had moved or left before it not (`Event::Unattached::equipped_left`). A
+/// permanent that is phased out does not exist (CR 702.26b), so nothing is seen attached to it. Shagrat, Loot Bearer and
+/// Whiplash count them, Cloud, Midgar Mercenary asks whether there were any, and Zack Fair attaches one that is still there.
+pub fn equipment_last_attached_to(q: &dyn Query, permanent: ObjectId) -> Vec<ObjectId> {
+    if is_live(q, permanent) {
+        return equipment_attached_to(q, permanent);
+    }
+    let unattached = q.history().select(EventQuery::kind(EventMask::UNATTACHED).object(permanent));
+    unattached
+        .filter_map(|r| match r.event {
+            Event::Unattached { attachment, from, equipped_left: true } if from == permanent => Some(attachment),
+            _ => None,
+        })
+        .collect()
 }
 
 /// "The number of other creatures you control with a [subtype] attached to them" (CR 301.5, 205.3g): `controller`'s creatures
@@ -187,8 +206,8 @@ pub fn auras_and_equipment_attached_to(view: &dyn LayerQuery, host: ObjectId) ->
         .count()
 }
 
-/// "Equipped" (CR 301.5a): an Equipment is attached to `creature`. Whiplash, Swordsman, Sharp Scoundrel and Cloud, Midgar Mercenary
-/// ask it.
+/// "Equipped" (CR 301.5a): an Equipment is attached to `creature`, on the battlefield now. Swordsman, Sharp Scoundrel, Barret
+/// Wallace and Item Shopkeep ask it.
 pub fn is_equipped(q: &dyn Query, creature: ObjectId) -> bool {
     q.state().battlefield().iter().any(|&id| q.attached_to(id) == Some(creature) && q.chars(id).has_subtype(Subtype::Equipment))
 }
@@ -275,13 +294,13 @@ pub fn exile_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<()
 }
 
 /// "Enchanted creature" / "equipped creature" as a rule of the source's own that is no ability of the creature (CR 113.1a,
-/// 301.5, 303.4): the `CardDef::untap_bans`, `cant_become_untapped`, `sacrifice_bans`, `face_up_bans`, `suspect_bans` and
-/// `attacks_despite_defender` of an Aura or Equipment, true of exactly the permanent the source is attached to. It is no
+/// 301.5, 303.4): the `CardDef::untap_bans`, `cant_become_untapped`, `sacrifice_bans`, `face_up_bans`, `suspect_bans`,
+/// `attack_requirements` and `attacks_despite_defender` of an Aura or Equipment, true of exactly the permanent the source is attached to. It is no
 /// ability of that permanent, so the permanent
 /// losing all its abilities leaves the rule in force (CR 613.1f). Infinite Coursework's and Enchanted River's Grasp's
 /// "doesn't untap" (CR 502.3), Frozen in Ice's "can't become untapped" and Unable to Scream's "can't be turned face up"
-/// (CR 708.7), Animate Wall's "enchanted Wall can attack as though it didn't have defender" (CR 702.3b), and Airtight Alibi's
-/// "can't become suspected" (CR 701.60), print it.
+/// (CR 708.7), Animate Wall's "enchanted Wall can attack as though it didn't have defender" (CR 702.3b), Airtight Alibi's
+/// "can't become suspected" (CR 701.60) and Mogis's Warhound's "attacks each combat if able" (CR 508.1d), print it.
 pub fn attached_to_it(q: &dyn Query, asker: &Asker, affected: ObjectId) -> bool {
     q.obj(asker.source).attached_to == Some(affected)
 }
@@ -412,9 +431,9 @@ pub fn upkeep_player_may_pay_to_untap_enchanted(g: &mut dyn Game, item: &StackIt
 }
 
 /// Living weapon (CR 702.92a): create a 0/0 black Phyrexian Germ creature token, then attach this Equipment to it.
-/// The Equipment attaches only if it is still on the battlefield and the token was made (CR 701.3b). Nettlecyst and
-/// Kaldra Compleat print it.
-pub fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+/// The Equipment attaches only if it is still on the battlefield and the token was made (CR 701.3b).
+/// `LIVING_WEAPON` is the ability.
+fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let germ = g.card_id(&crate::tokens::GERM);
     // The Germ is the keyword's (CR 702.92a), whatever the card's text says now.
     let made = g.create_tokens_worded(&[(germ, item.controller)], false, None, Words::NONE)?;
@@ -428,6 +447,14 @@ pub fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     }
     Ok(())
 }
+
+/// Living weapon (CR 702.92a), the whole triggered ability: a card with it lists this among its `abilities` and
+/// `tokens::GERM` among its `EXTRA` definitions. Batterskull, Kaldra Compleat, Mortarpod and Nettlecyst print it.
+pub const LIVING_WEAPON: AbilityDef = triggered(
+    crate::triggers::THIS_ENTERS,
+    living_weapon,
+    "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)",
+);
 
 /// "Create [a token], then attach this Equipment to it" (CR 701.3a, 701.3b, 608.2c): the token is made first, then the Equipment
 /// attaches to it if it is still on the battlefield as this resolves and the token is still there. Dwarven Shortsword (a 2/2 red

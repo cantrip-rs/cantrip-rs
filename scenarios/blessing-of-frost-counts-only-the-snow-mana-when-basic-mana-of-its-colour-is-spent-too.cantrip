@@ -1,0 +1,47 @@
+# Blessing of Frost ({3}{G}, CR 107.3, 601.2h): paid by a Snow-Covered Forest's {G}, a basic Forest's {G}, a Snow-Covered Island's {U}
+# and Mox Pearl's {W}, so exactly two {S} were spent (the snow Forest and the snow Island) and X is 2. Memnite is Bot1's only creature,
+# so both counters go on it without a choice: a 1/1 becomes a 3/3. The basic Forest's {G} is the same colour as the snow Forest's but
+# is not snow, and it must not count (CR 106.3, 107.4h).
+
+[Bot1 Deck]
+Snow-Covered Forest
+Mox Pearl
+Memnite
+Forest
+Snow-Covered Island
+Blessing of Frost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blessing of Frost.Cast(Spend: G Snow, U Snow, W, G NonSnow)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2

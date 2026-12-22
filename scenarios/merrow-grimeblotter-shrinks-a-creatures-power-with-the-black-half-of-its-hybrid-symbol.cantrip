@@ -1,0 +1,58 @@
+# {1}{U/B}, {Q}: Target creature gets -2/-0 until end of turn. On turn 3 the untapped Merrow Grimeblotter is refused (CR 118.3);
+# once it has attacked, black mana pays {U/B} (CR 107.4e) and Bot2's 1/1 Memnite is -1/1 for the turn, still on the battlefield, and
+# 1/1 on the next. Turn 5: blue mana pays, and its controller's own Ornithopter is a target too: -2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Merrow Grimeblotter
+Ornithopter
+Mox Sapphire
+Island
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Merrow Grimeblotter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Merrow Grimeblotter.Activate(Memnite; Cost: short)
+Bot1.Attack(Merrow Grimeblotter)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Merrow Grimeblotter.Activate(Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Merrow Grimeblotter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Attack(Merrow Grimeblotter)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Merrow Grimeblotter.Activate(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = -2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1

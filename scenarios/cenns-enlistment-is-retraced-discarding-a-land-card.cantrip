@@ -1,0 +1,56 @@
+# Retrace (CR 702.81a): Cenn's Enlistment is cast from hand on turn 7 for {3}{W}, then on turn 9 from the graveyard for the
+# same cost with an Island discarded from hand as well (CR 118.8). Each cast makes two 1/1 white Kithkin Soldier tokens,
+# and it goes back to the graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Mountain
+Cenn's Enlistment
+Island
+Island
+Island
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Cenn's Enlistment.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Count = 6
+Bot1.Graveyard.Cenn's Enlistment.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Kithkin Soldier Token#4.Power = 1
+Bot1.Battlefield.Kithkin Soldier Token#4.Toughness = 1
+Bot1.Battlefield.Kithkin Soldier Token#4.Colors = White

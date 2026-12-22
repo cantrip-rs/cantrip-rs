@@ -1,0 +1,60 @@
+# Ramosian Lieutenant's ability costs 4 generic mana beyond its tap. On turn 7, 4 lands are in play; all but 3 are tapped
+# for mana in the main phase, so the pool empties before combat and the ability is refused with "Mana: short" (CR 605.3, 117.6).
+# Deepcavern Imp, which the ability would otherwise find, stays in the library.
+
+[Bot1 Deck]
+Ramosian Lieutenant
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Deepcavern Imp
+Mighty Mutanimals
+Bog Smugglers
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Lieutenant.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ramosian Lieutenant.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Ramosian Lieutenant.Tapped = false
+Bot1.Battlefield.Deepcavern Imp = (absent)
+Bot1.Library.Count = 10
+Bot1.Shuffles = 0

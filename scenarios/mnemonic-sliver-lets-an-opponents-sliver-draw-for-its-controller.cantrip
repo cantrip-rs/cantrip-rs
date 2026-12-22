@@ -1,0 +1,49 @@
+# Mnemonic Sliver's granted "{2}, Sacrifice this permanent: Draw a card." is used by Bot2's Metallic Sliver (CR 613.1f). Bot2 pays {2} from two
+# Islands on turn 4 and draws, so its hand goes from 5 to 6 after the draw; Bot1's own Mnemonic stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mnemonic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mnemonic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Metallic Sliver.Activate
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Hand.Count = 6
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Mnemonic Sliver.Power = 2
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Mnemonic Sliver.Power = 2

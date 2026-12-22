@@ -1,0 +1,38 @@
+# "Sacrifice a token named Wood": Clone copies the Wood token, name included (CR 707.2), but is no token itself (CR 111.1). The one
+# activation takes the token, and with only the Clone named Wood left the ability can't be activated.
+
+[Bot1 Deck]
+4 Black Lotus
+Jungle Patrol
+Clone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jungle Patrol.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Jungle Patrol.Activate(Ability: Create a 0/1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Wood)
+? Bot1.Battlefield = Jungle Patrol; Wood; Wood
+[T3 Bot1.Main2]
+Bot1.Battlefield.Jungle Patrol.Activate(Ability: Sacrifice)
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Jungle Patrol.Activate(Ability: Sacrifice)
+
+[Expect]
+Bot1.Battlefield = Jungle Patrol; Wood
+Bot1.Graveyard = Black Lotus; Black Lotus; Black Lotus; Black Lotus

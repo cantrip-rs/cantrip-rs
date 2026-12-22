@@ -1,0 +1,52 @@
+# Bone Pit Brute {4}{R}{R}: "Menace. When this creature enters, target creature gets +4/+0 until end of turn." Black Lotus (red) and three
+# moxen pay six. Bot2's Ornithopter is the allowed target and becomes 4/2 until end of turn (CR 611.2a); a Mox is refused, since
+# "creature" is a type (CR 115.1). The Ornithopter is back to 0/2 on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Bone Pit Brute
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bone Pit Brute.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Jet)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 4
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Bone Pit Brute.Keywords = Menace

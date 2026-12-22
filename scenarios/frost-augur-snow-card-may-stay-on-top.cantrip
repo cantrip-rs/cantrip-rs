@@ -1,0 +1,39 @@
+# Frost Augur's look (CR 701.20a): the top card is a snow card and Bot1 declines the reveal, so it is not revealed or put into hand and
+# stays on top. Bot1's turn-5 draw takes it, which is why the hand is 6 (a reveal would make it 7, and a bottom would draw an Island).
+
+[Bot1 Deck]
+Frost Augur
+Island
+Snow-Covered Island
+Snow-Covered Island
+Island
+Island
+Island
+Mountain
+Snow-Covered Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Frost Augur.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Frost Augur.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Snow-Covered Island
+Bot1.Decline
+? Bot1.Revealed = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Frost Augur.Tapped = false

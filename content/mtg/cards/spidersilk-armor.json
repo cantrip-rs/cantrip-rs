@@ -1,0 +1,6 @@
+{
+  "name": "Spidersilk Armor",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +0/+1 and have reach. (They can block creatures with flying.)"
+}

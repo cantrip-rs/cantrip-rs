@@ -1,0 +1,9 @@
+{
+  "name": "Overwhelming Denial",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Surge {U}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nThis spell can't be countered.\nCounter target spell.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

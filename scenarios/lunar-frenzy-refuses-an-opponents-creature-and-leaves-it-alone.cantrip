@@ -1,0 +1,51 @@
+# Lunar Frenzy, {X}{R} instant: "Target creature you control" (CR 115.1, 107.3a). Bot2's Llanowar Elves is a creature, but not
+# one Bot1 controls: the cast is refused for that target, with the mana to pay for it in play. The real cast on Bot1's Grizzly Bears with
+# X = 1 makes it a 3/2 with first strike and trample; Bot2's Llanowar Elves stays a 1/1 with no keywords.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Lunar Frenzy
+Mountain x12
+Forest x9
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Lunar Frenzy.Cast(Bot2.Battlefield.Llanowar Elves; X: 1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lunar Frenzy.Cast(Bot1.Battlefield.Grizzly Bears; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike; Trample
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)

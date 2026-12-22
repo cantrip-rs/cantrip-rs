@@ -1,0 +1,49 @@
+# Glamerdye's retrace (CR 702.81a) needs a land card in hand to discard as well as {1}{U}. On turn 3 Glamerdye changes White
+# Knight from Black to Red. On turn 5 the hand holds only Lightning Bolts after the land drop, with two Islands untapped:
+# the retrace is refused for want of a land card, and the Knight still has protection from Red.
+
+[Bot1 Deck]
+Island
+Island
+Glamerdye
+Lightning Bolt x5
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+White Knight
+Plains x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Glamerdye.Cast(Bot2.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Graveyard.Glamerdye.Cast(Bot2.Battlefield.White Knight; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.White Knight.ProtectionFrom = Red
+Bot1.Graveyard = Glamerdye

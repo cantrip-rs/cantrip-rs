@@ -1,0 +1,76 @@
+# Rathi Assassin: "{1}{B}{B}, {T}: Destroy target tapped nonblack creature" (CR 115.1, 608.2b). Lin Sivvi, Defiant Hero (a white 1/3) is
+# tapped by its own {X}, {T} ability with X = 0, which costs no mana and finds nothing. Rathi (cast on turn 7) first refuses the
+# untapped Lin Sivvi, then destroys the tapped Lin Sivvi on turn 9, paid by two Swamps and an Island.
+
+[Bot1 Deck]
+Plains
+Plains
+Swamp
+Swamp
+Lin Sivvi, Defiant Hero
+Rathi Assassin
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Lin Sivvi, Defiant Hero.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rathi Assassin.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Rathi Assassin.Activate(Bot1.Battlefield.Lin Sivvi, Defiant Hero; Ability: Destroy)
+Bot1.Battlefield.Lin Sivvi, Defiant Hero.Activate(X: 0; Ability: Search)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+Bot1.Battlefield.Rathi Assassin.Activate(Bot1.Battlefield.Lin Sivvi, Defiant Hero; Ability: Destroy)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Lin Sivvi, Defiant Hero = (absent)
+Bot1.Battlefield.Rathi Assassin.Tapped = true
+Bot1.Graveyard = Lin Sivvi, Defiant Hero

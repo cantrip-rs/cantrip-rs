@@ -1,0 +1,53 @@
+# Singer of Swift Rivers: with it out, its controller may cast a Merfolk spell in an opponent's turn (CR 601.3b, 702.8a).
+# On turn 5 Bot1 casts the Singer, whose enters trigger puts a shield counter on Bot1's only other creature, Mindspring Merfolk.
+# On turn 6, in Bot2's turn, Bot1 flashes in a second Mindspring Merfolk but cannot cast its Ornithopter, which is not a Merfolk.
+# The Ornithopter would be castable on Bot1's own turn, so the refusal is caused by the Merfolk limit alone.
+
+[Bot1 Deck]
+Island
+Forest
+Plains
+Black Lotus
+Mindspring Merfolk
+Singer of Swift Rivers
+Ornithopter
+Mindspring Merfolk
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Singer of Swift Rivers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mindspring Merfolk.Counters.Shield = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Island; Mindspring Merfolk; Mindspring Merfolk; Plains; Singer of Swift Rivers
+Bot1.Hand = Ornithopter; Island

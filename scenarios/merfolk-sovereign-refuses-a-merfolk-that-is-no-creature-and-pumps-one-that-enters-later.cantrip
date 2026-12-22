@@ -1,0 +1,46 @@
+# Merfolk Sovereign: "{T}: Target Merfolk creature can't be blocked this turn." Merrow Commerce, a Kindred Enchantment, is a
+# Merfolk permanent and no creature, so it is refused (CR 308.2, 109.2). "Other Merfolk creatures you control get +1/+1": a
+# Merfolk cast after the Sovereign is 2/2, and Bot2's is 1/1 (CR 611.3a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Merfolk Sovereign
+Merrow Commerce
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Merfolk Sovereign.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Merrow Commerce.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Merfolk Sovereign.Activate(Bot1.Battlefield.Merrow Commerce)
+Bot1.Battlefield.Merfolk Sovereign.Activate(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk of the Pearl Trident.CantBeBlocked = true
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 2
+Bot1.Battlefield.Merfolk of the Pearl Trident.Toughness = 2
+Bot2.Battlefield.Merfolk of the Pearl Trident.Power = 1

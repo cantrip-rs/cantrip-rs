@@ -1,0 +1,54 @@
+# Svella's "{3}, {T}: Create a colorless snow artifact token named Icy Manalith" (CR 701.7, 111.4). Bot1 casts Svella on turn 1.
+# On turn 3 the ability makes one token and Svella is tapped, so a second activation is refused. The token taps for one mana of
+# any color at once, here {U}.
+
+[Bot1 Deck]
+Svella, Ice Shaper
+Forest
+Mox Ruby
+Mox Emerald
+Mountain
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Svella, Ice Shaper.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Svella, Ice Shaper.Activate(Ability: Create)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Svella, Ice Shaper.Tapped = true
+! Bot1.Battlefield.Svella, Ice Shaper.Activate(Ability: Create; Cost: short)
+
+Bot1.Battlefield.Icy Manalith.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Svella, Ice Shaper.Tapped = true
+Bot1.Battlefield.Icy Manalith.Tapped = true
+Bot1.Battlefield.Icy Manalith.Types = Artifact
+Bot1.Battlefield.Icy Manalith.Supertypes = Snow
+Bot1.Battlefield.Icy Manalith.Token = true
+Bot1.Battlefield.Mountain.Tapped = false

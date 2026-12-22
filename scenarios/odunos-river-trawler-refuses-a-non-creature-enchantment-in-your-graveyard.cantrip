@@ -1,0 +1,60 @@
+# Odunos River Trawler's {W}, sacrifice ability names an enchantment creature card in your graveyard. Ghostly Prison is an enchantment
+# but not a creature card, so the ability is refused for it even though {W} is payable. Bot2's Disenchant destroys the Prison on turn 6;
+# on turn 7 Bot1 casts Odunos with two Swamps and a Plains, keeping one Plains untapped for {W}.
+[Bot1 Deck]
+Ghostly Prison
+Odunos River Trawler
+Plains
+Plains
+Swamp x23
+[Bot2 Deck]
+Disenchant
+Plains x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ghostly Prison.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Ghostly Prison)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Odunos River Trawler.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+! Bot1.Battlefield.Odunos River Trawler.Activate(Target: Ghostly Prison)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Odunos River Trawler.Power = 2
+Bot1.Graveyard = Ghostly Prison

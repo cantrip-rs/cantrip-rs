@@ -1,0 +1,11 @@
+{
+  "name": "Consuming Aetherborn",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Aetherborn Vampire",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nLifelink",
+  "keywords": [
+    "Lifelink"
+  ]
+}

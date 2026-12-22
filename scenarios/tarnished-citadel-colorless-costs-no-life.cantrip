@@ -1,0 +1,18 @@
+# Tarnished Citadel: "{T}: Add {C}." (CR 605.1a) costs no life: the damage is only on its any-color ability.
+[Bot1 Deck]
+Tarnished Citadel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tarnished Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tarnished Citadel.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Life = 20
+
+[Expect]
+Turn = 3
+Bot1.Life = 20

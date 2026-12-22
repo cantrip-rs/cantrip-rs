@@ -1,0 +1,5 @@
+{
+  "name": "Timberland Ruins",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {G}.\n{T}, Sacrifice this land: Add one mana of any color."
+}

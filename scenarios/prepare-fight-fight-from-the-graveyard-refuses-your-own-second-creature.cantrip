@@ -1,0 +1,70 @@
+# Prepare // Fight, Fight half from the graveyard (CR 702.127a, 115.3, 608.2b): "Target creature you control fights target creature an opponent
+# controls." On T3 Bot1 casts Grizzly Bears ({1}{G}) and then Prepare ({1}{W}, Llanowar Elves becomes 3/3 lifelink). Prepare goes to the graveyard,
+# and on T5 Bot1's Bears (2/2) fights Bot2's Bears (2/2): both die. The second-target question refuses Bot1's own Elves (Bot2 also has an
+# Ornithopter, so the question is asked). Prepare's +2/+2 ended with its turn, so the Elves are 1/1 on T5.
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Prepare // Fight
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Prepare // Fight.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Prepare)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Prepare // Fight.Cast(Ability: Fight)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Exile = Prepare // Fight

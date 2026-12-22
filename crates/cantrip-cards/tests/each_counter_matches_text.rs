@@ -66,10 +66,11 @@ fn begins(words: &[&str], pattern: &str) -> bool {
 /// - a counter that only describes an object or a state ("a creature with a +1/+1 counter on it dies", "there are four or
 ///   more tide counters on this creature", "the number of charge counters") with no counter put or removed - no counter
 ///   event at all;
+/// - "counters" the verb ("a spell or ability you control counters a spell", CR 701.6a): no counter is put or removed - none;
 /// - no counter in the condition, or no "when"/"whenever" (an "at" condition, a chapter, a keyword's cost) - none either.
 fn single_counter(condition: &str) -> Option<bool> {
     let words: Vec<&str> = condition.split(' ').collect();
-    if !begins(&words, "when|whenever") || !condition.contains("counter") {
+    if !begins(&words, "when|whenever") || !condition.contains("counter") || condition.contains(" counters a spell") {
         return Some(false);
     }
     if begins(&words, "when|whenever a|an|another KIND counter is put|removed")
@@ -125,6 +126,8 @@ fn the_reader_reads_the_printed_forms() {
         ("When this creature enters, put a +1/+1 counter on target creature.", Some(false)),
         ("Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)", Some(false)),
         ("At the beginning of your upkeep, remove a time counter from this permanent.", Some(false)),
+        // "Counters" the verb (CR 701.6a).
+        ("Whenever a spell or ability you control counters a spell, you may create a 1/1 blue Merfolk creature token.", Some(false)),
         // A wording the reader was never taught is a person's to decide.
         ("Whenever a creature you control with a counter on it has a +1/+1 counter put on it, draw a card.", None),
         ("Whenever counters are put on this creature, draw a card.", None),

@@ -1,0 +1,49 @@
+# Resilient Khenra's eternalize {4}{G}{G} (CR 702.129a, 107.4): discarded to Faithless Looting on turn 1 (Mox Ruby pays {R}). On turn 3 there
+# are six mana in all (Mox Ruby, Mox Emerald, Mox Jet, Mox Sapphire, Mox Pearl and an Island) but only one green source, Mox Emerald.
+# Mox Pearl's {W} can't stand in for a green pip, so the eternalize is refused for want of a second green mana. The card stays in
+# the graveyard and nothing is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Faithless Looting
+Resilient Khenra
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Resilient Khenra; Island)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Graveyard.Resilient Khenra.Activate(Ability: Eternalize; Mana: short)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Graveyard = Faithless Looting; Island; Resilient Khenra

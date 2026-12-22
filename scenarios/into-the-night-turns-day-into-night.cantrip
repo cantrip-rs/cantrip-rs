@@ -1,0 +1,35 @@
+# Into the Night, "It becomes night." (CR 732.1): Fangblade Brigand made it day, and Bot1 casts Into the Night in the same main phase. It is
+# night at once and the Brigand is Fangblade Eviscerator (CR 702.145c). Bot1 discards its last card, a Mountain, and draws two.
+
+[Bot1 Deck]
+Black Lotus x3
+Fangblade Brigand
+Into the Night
+Mountain x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fangblade Brigand.Cast
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Into the Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+
+[Expect]
+Turn = 1
+DayNight = Night
+Bot1.Battlefield.Fangblade Eviscerator.Power = 4
+Bot1.Hand.Count = 2

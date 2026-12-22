@@ -1,0 +1,54 @@
+# Return is aftermath (CR 702.127): a second copy in hand is refused for {3}{B} with four mana to spare, and the copy in the
+# graveyard is cast for it. Return exiles Bot2's Ornithopter from its graveyard, makes a 2/2 black Zombie for Bot1, and is
+# itself exiled afterwards (CR 702.127a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Never // Return
+Never // Return
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Never // Return.Cast(Bot2.Battlefield.Ornithopter; Ability: Never)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Never // Return.Cast(Bot2.Graveyard.Ornithopter; Ability: Return)
+Bot1.Graveyard.Never // Return.Cast(Bot2.Graveyard.Ornithopter; Ability: Return)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard =
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Exile.Count = 2

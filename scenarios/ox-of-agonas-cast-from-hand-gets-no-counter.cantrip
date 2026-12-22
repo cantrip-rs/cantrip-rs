@@ -1,0 +1,34 @@
+# "This creature escapes with a +1/+1 counter on it" (CR 702.138c) adds the counter only when it escaped. Cast from hand for
+# {3}{R}{R}, the Ox enters as the printed 4/2 with no counter: Black Lotus (RRR) and Mox Ruby (R) pay four of the five mana,
+# the Mountain the last. Its ETB discards the three Islands in hand and draws three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Ox of Agonas
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ox of Agonas.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ox of Agonas.Power = 4
+Bot1.Battlefield.Ox of Agonas.Toughness = 2
+Bot1.Battlefield.Ox of Agonas.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 4

@@ -1,0 +1,65 @@
+# Cautery Sliver: "All Slivers have '{1}, Sacrifice this permanent: Prevent the next 1 damage that would be dealt to target player,
+# planeswalker, or Sliver creature this turn.'" Bot1's Cautery Sliver (cast turn 1) sacrifices itself on turn 4 to prevent the next
+# 1 damage to Bot1. Bot2's Bladeback Sliver (2/2, cast turn 2) attacks unblocked for 2, so Bot1 takes 1 (20 -> 19).
+
+[Bot1 Deck]
+Cautery Sliver
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Bladeback Sliver
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cautery Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Bladeback Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Bladeback Sliver > Bot1)
+Bot1.Battlefield.Cautery Sliver.Activate(Bot1; Ability: Prevent)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Cautery Sliver = (absent)

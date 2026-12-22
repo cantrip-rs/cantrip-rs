@@ -1,0 +1,11 @@
+{
+  "name": "Kathari Remnant",
+  "manaCost": "{2}{U}{B}",
+  "type": "Creature — Bird Skeleton",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\n{B}: Regenerate this creature.\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+  "keywords": [
+    "Flying"
+  ]
+}

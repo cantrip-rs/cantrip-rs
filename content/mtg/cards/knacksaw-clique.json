@@ -1,0 +1,11 @@
+{
+  "name": "Knacksaw Clique",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\n{1}{U}, {Q}: Target opponent exiles the top card of their library. Until end of turn, you may play that card. ({Q} is the untap symbol.)",
+  "keywords": [
+    "Flying"
+  ]
+}

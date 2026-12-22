@@ -1,25 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, select};
+use cantrip_mechanics::{choose, select, targets};
 use cantrip_oracle as oracle;
-
-/// "This enchantment can't be the target of white spells or abilities from white sources. Sacrifice an Orc: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player." (CR 604.1).
-fn player_tap_any_number_untapped_rule_on(
-    _: &dyn LayerQuery,
-    source: ObjectId,
-    subject: ObjectId,
-) -> bool {
-    subject == source
-}
-
-/// "This enchantment can't be the target of white spells or abilities from white sources. Sacrifice an Orc: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player." (CR 604.1).
-fn player_tap_any_number_untapped_rule_by(
-    q: &dyn LayerQuery,
-    source: ObjectId,
-    _by: &Asker,
-    by_source: &Chars,
-) -> bool {
-    (*by_source).colors.has(q.words(source).color(Color::White))
-}
 
 /// The color is captured from the resolving ability's text, including text changes before activation (CR 113.7a).
 fn untapped_creature_of_color(q: &dyn Query, choice: &cantrip_api::select::Choice, color: u32) -> cantrip_api::select::Verdict {
@@ -90,11 +71,6 @@ pub static CARD: CardDef = CardDef {
             "Sacrifice an Orc: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player.",
         ),
     ],
-    targeting_rules: &[
-        TargetingRule {
-            kind: TargetingRuleKind::Forbid(player_tap_any_number_untapped_rule_by),
-            applies: player_tap_any_number_untapped_rule_on,
-        },
-    ],
+    targeting_rules: &[targets::cant_be_target_of_color_from_sources_of_it::<{ Color::White as u8 }>()],
     ..oracle::RAIDING_PARTY
 };

@@ -1,0 +1,30 @@
+# Cybermat attacks with Ornithopter, another attacking artifact creature (0 power, flying), unblocked: X = 2, so Cybermat
+# is 4/1 and deals 4 (CR 608.2, 509.1h). Ornithopter deals 0. Bot2 goes 20 to 16.
+
+[Bot1 Deck]
+Black Lotus
+Cybermat
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Cybermat.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cybermat > Bot2; Ornithopter > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Cybermat.Power = 4
+? Bot1.Battlefield.Cybermat.Toughness = 1
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16

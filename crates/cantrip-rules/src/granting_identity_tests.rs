@@ -7,7 +7,7 @@ use crate::given_words_tests::{cx, game_with, koh_with, nothing, put, real, to_p
 use crate::{layers, ops, phasing, Game, StateCheck};
 use cantrip_api::*;
 use cantrip_mechanics::attach::attached_object;
-use cantrip_mechanics::statics::{has_delayed_ability, itself, your_creatures, your_creatures_during_your_turn};
+use cantrip_mechanics::statics::{base_pt, has_delayed_ability, itself, plus_pt, your_creatures, your_creatures_during_your_turn};
 
 const GIVEN: &[AbilityDef] = &[
     ability(TAP, nothing, "{T}: Exile a card. Then nothing."),
@@ -139,8 +139,33 @@ fn lent_by_itself(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     chars.grant_ability_from(AbilityRef::delayed(view.state().obj(source).card, 0), source);
 }
 
+/// "Creatures you control have 'This creature gets +1/+1.'", itself among them.
+static SWELLING: CardDef = CardDef {
+    name: "Granting Swelling",
+    statics: &[static_ability(Layer::Ability, your_creatures, has_delayed_ability::<0>, "Creatures you control have \"This creature gets +1/+1.\"")],
+    delayed: &[granted_static_ability(Layer::PtModify, itself, plus_pt::<1, 1>, "This creature gets +1/+1.")],
+    ..BEAR
+};
+/// "This creature has 'This creature has base power and toughness 5/5.'"
+static SHAPED: CardDef = CardDef {
+    name: "Granting Shaped",
+    statics: &[static_ability(Layer::Ability, itself, has_delayed_ability::<0>, "This creature has \"This creature has base power and toughness 5/5.\"")],
+    delayed: &[granted_static(Layer::PtSet, base_pt::<5, 5>, "This creature has base power and toughness 5/5.")],
+    ..BEAR
+};
+/// "This creature has 'This creature gets +2/+2 as long as its power is 3 or greater.'"
+static STRONG: CardDef = CardDef {
+    name: "Granting Strong",
+    statics: &[static_ability(Layer::Ability, itself, has_delayed_ability::<0>, "This creature has \"This creature gets +2/+2 as long as its power is 3 or greater.\"")],
+    delayed: &[granted_static_ability(Layer::PtModify, itself_with_power_three, plus_pt::<2, 2>, "This creature gets +2/+2 as long as its power is 3 or greater.")],
+    ..BEAR
+};
+fn itself_with_power_three(_: &dyn LayerQuery, source: ObjectId, id: ObjectId, chars: &Chars) -> bool {
+    source == id && chars.power.is_some_and(|power| power >= 3)
+}
+
 fn game() -> Game {
-    game_with(&[&EVEN, &MORNING, &LAMP, &LOCUS, &DAYLIGHT, &LORD, &AURA, &BANNER, &LORDS_FRONT, &LORDS_BACK, &PLAIN, &PLAIN_BACK, &TEACHER, &PAIRED, &SELF, &STRAP, &LEFT_DOOR, &RIGHT_DOOR, &ROOM, &LANTERN, &PROTOTYPE])
+    game_with(&[&SWELLING, &SHAPED, &STRONG, &EVEN, &MORNING, &LAMP, &LOCUS, &DAYLIGHT, &LORD, &AURA, &BANNER, &LORDS_FRONT, &LORDS_BACK, &PLAIN, &PLAIN_BACK, &TEACHER, &PAIRED, &SELF, &STRAP, &LEFT_DOOR, &RIGHT_DOOR, &ROOM, &LANTERN, &PROTOTYPE])
 }
 
 /// The abilities `id` has that were given it, each as linked abilities know it and as an instance, as a trigger's and as an
@@ -990,4 +1015,63 @@ fn each_time_it_is_had_is_another_and_the_list_grows_no_longer() {
         assert_eq!(Query::exiled_with(&cx(&mut g), by).len(), 0);
         assert_eq!(Query::exiled_with(&cx(&mut g), other).len(), 5);
     }
+}
+
+fn power_and_toughness(g: &mut Game, id: ObjectId) -> (Option<i32>, Option<i32>) {
+    let chars = cx(g).chars(id);
+    (chars.power, chars.toughness)
+}
+
+/// A static ability a permanent's own static ability gives it applies as one another permanent's gives it does (CR 613.1f, 613.4c):
+/// once for each that gives it, while it has it, and for a permanent that has the giving text as a copy too.
+#[test]
+fn a_static_ability_a_permanent_gives_itself_applies() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR);
+    let first = put(&mut g, &SWELLING);
+    for id in [bear, first] {
+        assert_eq!(power_and_toughness(&mut g, id), (Some(3), Some(3)));
+    }
+    let second = put(&mut g, &SWELLING);
+    for id in [bear, first, second] {
+        assert_eq!(power_and_toughness(&mut g, id), (Some(4), Some(4)));
+    }
+    // What came before the effect that takes its abilities is lost, its own and the other's (CR 613.7)...
+    lose_all(&mut g, first);
+    assert_eq!(power_and_toughness(&mut g, first), (Some(2), Some(2)));
+    for id in [bear, second] {
+        assert_eq!(power_and_toughness(&mut g, id), (Some(3), Some(3)));
+    }
+    // ... and what is given after it is not: the other's under a new timestamp, but not its own, which is gone with its giver.
+    g.state.give_new_timestamp(second);
+    g.state.give_new_timestamp(first);
+    assert_eq!(power_and_toughness(&mut g, first), (Some(3), Some(3)));
+    end_of_turn(&mut g);
+    assert_eq!(power_and_toughness(&mut g, first), (Some(4), Some(4)));
+    become_copy_of(&mut g, bear, &SWELLING, Duration::EndOfTurn);
+    for id in [bear, first, second] {
+        assert_eq!(power_and_toughness(&mut g, id), (Some(5), Some(5)));
+    }
+}
+
+/// It has its permanent's timestamp (CR 613.7a), and a new one with it (CR 613.7e-g).
+#[test]
+fn a_static_ability_a_permanent_gives_itself_has_its_timestamp() {
+    let mut g = game();
+    let shaped = put(&mut g, &SHAPED);
+    assert_eq!(power_and_toughness(&mut g, shaped), (Some(5), Some(5)));
+    cantrip_api::Game::add_effect(&mut cx(&mut g), shaped, shaped, EffectKind::SetPt(1, 1), Duration::EndOfTurn);
+    assert_eq!(power_and_toughness(&mut g, shaped), (Some(1), Some(1)));
+    g.state.give_new_timestamp(shaped);
+    assert_eq!(power_and_toughness(&mut g, shaped), (Some(5), Some(5)));
+}
+
+/// It waits for what it depends on (CR 613.8): a later +1/+1 that makes its condition true applies first.
+#[test]
+fn a_static_ability_a_permanent_gives_itself_waits_for_what_it_depends_on() {
+    let mut g = game();
+    let strong = put(&mut g, &STRONG);
+    assert_eq!(power_and_toughness(&mut g, strong), (Some(2), Some(2)));
+    put(&mut g, &SWELLING);
+    assert_eq!(power_and_toughness(&mut g, strong), (Some(5), Some(5)));
 }

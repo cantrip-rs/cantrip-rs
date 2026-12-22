@@ -1,0 +1,60 @@
+# Dampening Pulse: "Creatures your opponents control get -1/-0." Turn 1: Bot1 pays {3}{U} with Black Lotus (UUU) and Island. Turn 2: Bot2 casts Savannah Lions,
+# a 1/1 under the Pulse (CR 109.5). Turn 3: Bot1 casts its own Lions. Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and destroys the Pulse with Disenchant:
+# Bot2's Lions is a 2/1 again and the Pulse is in Bot1's graveyard, next to the Lotus that was sacrificed.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Dampening Pulse
+Plains
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Disenchant
+Mox Pearl
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dampening Pulse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 1
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Dampening Pulse)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Dampening Pulse = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1

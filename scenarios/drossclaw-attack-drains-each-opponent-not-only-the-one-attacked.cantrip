@@ -1,0 +1,30 @@
+# Drossclaw: "Whenever equipped creature attacks, each opponent loses 1 life". In a three-player game the Germ (1/1)
+# attacks Bot2: Bot2 loses 1 and takes 1 combat damage (18), Bot3, which isn't attacked, loses 1 (19), and Bot1 loses
+# nothing (20).
+
+[Bot1 Deck]
+Drossclaw
+Mox Jet
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drossclaw.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 19

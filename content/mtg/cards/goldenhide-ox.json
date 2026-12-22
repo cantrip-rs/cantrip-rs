@@ -1,0 +1,8 @@
+{
+  "name": "Goldenhide Ox",
+  "manaCost": "{5}{G}",
+  "type": "Enchantment Creature — Ox",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, target creature must be blocked this turn if able."
+}

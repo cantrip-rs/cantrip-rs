@@ -1,0 +1,48 @@
+# Screeching Sliver's granted "{T}: Target player mills a card." is unpayable while the Sliver is summoning sick (CR 302.6): Bot1's Screeching
+# on turn 1 and Bot2's Metallic on turn 2 both refuse their tap ("Cost: short": the {T} is the part that cannot be paid). Bot1's Memnite, not a
+# Sliver, has no such ability. Bot1's Screeching taps on turn 3 once it is no longer sick.
+
+[Bot1 Deck]
+Island
+Screeching Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Screeching Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Screeching Sliver.Activate(Bot2; Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Metallic Sliver.Activate(Bot1; Cost: short)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Memnite.Activate(Bot2)
+Bot1.Battlefield.Screeching Sliver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Screeching Sliver.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Screeching Sliver.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false

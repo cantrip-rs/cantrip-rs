@@ -74,6 +74,15 @@ pub fn power_and_toughness(g: &mut dyn Game, source: ObjectId, creature: ObjectI
     g.add_effect(source, creature, EffectKind::Pump(power, toughness), Duration::EndOfTurn);
 }
 
+/// "Double target creature's power and toughness until end of turn" (CR 701.10a-c): `power_and_toughness` of the first target, as it
+/// is when the spell or ability resolves; nothing if it is no longer legal (CR 608.2b). Epic Fight, Tifa's Limit Break (Meteor
+/// Strikes) and Nylea's Colossus print it.
+pub fn target_creatures_power_and_toughness(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    power_and_toughness(g, item.object, creature);
+    Ok(())
+}
+
 /// "Double the power of each [creature]" until end of turn over `creatures` (CR 701.10b-c), one instruction (CR 608.2c): every
 /// creature's power is read before any is doubled (CR 608.2h) and each gets +X/+0 for its own X. Thrakkus the Butcher and
 /// Double Trouble print it.

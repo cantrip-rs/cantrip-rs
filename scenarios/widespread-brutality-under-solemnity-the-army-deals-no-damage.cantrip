@@ -1,0 +1,50 @@
+# Widespread Brutality with Solemnity ("Counters can't be put on artifacts, creatures, enchantments, or lands."): the new Zombie
+# Army is the Army amassed without its counters (CR 701.47c), a 0/0, so its power is 0 and the Phyrexian Walkers of both players
+# have no damage. The Army then dies (CR 704.5f).
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Jet
+Solemnity
+Mountain
+Widespread Brutality
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Widespread Brutality.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Widespread Brutality
+Bot1.Battlefield = Plains; Mountain; Mox Ruby; Mox Jet; Solemnity; Phyrexian Walker
+Bot1.Battlefield.Phyrexian Walker.Damage = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 0

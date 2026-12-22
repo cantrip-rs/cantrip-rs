@@ -1,0 +1,17 @@
+{
+  "name": "Blessed Hippogriff",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Hippogriff",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, target attacking creature without flying gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Tyr's Blessing",
+    "manaCost": "{W}",
+    "type": "Instant — Adventure",
+    "oracleText": "Target creature gains indestructible until end of turn. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

@@ -1,0 +1,81 @@
+# Sutured Ghoul's power and toughness come from a characteristic-defining ability (CR 604.3, 613.4a), and with no exiled card it is 0/0.
+# Turn 1 Mire Triton mills two Grizzly Bears and Bot1 gains 2. Turn 3 Sutured Ghoul exiles both Bears as it enters: 4/4. Turn 5 Glorious
+# Anthem adds +1/+1 (CR 613.4c): 5/5. Turn 7 Dress Down makes creatures lose all abilities (CR 613.1f), which removes the ability; the
+# lost 0/0 base stays and the anthem alone leaves it 1/1.
+
+[Bot1 Deck]
+Mire Triton
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Sutured Ghoul
+Grizzly Bears
+Grizzly Bears
+Plains
+Glorious Anthem
+Dress Down
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sutured Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Grizzly Bears)
+? Bot1.Battlefield.Sutured Ghoul.Power = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sutured Ghoul.Power = 5
+? Bot1.Battlefield.Sutured Ghoul.Toughness = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sutured Ghoul.Power = 1
+? Bot1.Battlefield.Sutured Ghoul.Toughness = 1
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sutured Ghoul.Power = 1
+Bot1.Battlefield.Sutured Ghoul.Toughness = 1
+Exile.Count = 2

@@ -1,0 +1,40 @@
+# Illuminate unkicked: X 6 ({6}{R}) is seven mana all the same. It deals 6 to the Wall of Ice, and neither kicker's effect
+# happens.
+
+[Bot1 Deck]
+Illuminate
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Ornithopter
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Forest x14
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illuminate.Cast(Wall of Ice; Kicked: 0; X: 6)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Ice.Damage = 6
+Bot2.Life = 20
+Bot1.Hand.Count = 2

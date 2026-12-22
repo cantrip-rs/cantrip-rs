@@ -1,0 +1,73 @@
+# Seahunter: "{3}, {T}: Search your library for a Merfolk permanent card, put it onto the battlefield, then shuffle." Bot1 casts
+# Seahunter on turn 1 (Sapphire and the Island make the two blue; no Mox is needed for a second). On turn 3 Bot1 pays {3} with three
+# Moxes and taps Seahunter. The library holds Grizzly Bears (not a Merfolk) and Wanderwine Farewell (a Merfolk sorcery, not a permanent card), both refused, above Coral Merfolk,
+# so Bot1 searches for Coral Merfolk and it comes in untapped. The turn-3 draw is an Island, so the hand is two Islands.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Seahunter
+Island
+Island
+Island
+Grizzly Bears
+Wanderwine Farewell
+Coral Merfolk
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Seahunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Seahunter.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Wanderwine Farewell)
+Bot1.Search(Coral Merfolk)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Coral Merfolk.Tapped = false
+Bot1.Battlefield.Coral Merfolk.Power = 2
+Bot1.Battlefield.Seahunter.Tapped = true
+Bot1.Battlefield.Count = 7
+Bot1.Library.Count = 12
+Bot1.Hand = Island; Island

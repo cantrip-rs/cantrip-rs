@@ -1,0 +1,48 @@
+# Splice onto Arcane, Return a blue creature you control to its owner's hand: Bot1 casts Kodama's Might ({G}) on Memnite
+# and splices Veil of Secrecy, at the Ornithopter. Of Bot1's creatures only Flying Men is blue, and it is returned;
+# Bot2's Flying Men is not Bot1's. Memnite is 3/3 without shroud, the Ornithopter 0/2 with it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Memnite
+Ornithopter
+Flying Men
+Kodama's Might
+Veil of Secrecy
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Flying Men
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Flying Men.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Flying Men.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Veil of Secrecy)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Sapphire; Ornithopter
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Shroud
+Bot2.Battlefield = Flying Men; Mox Sapphire
+Bot1.Hand = Flying Men; Island; Veil of Secrecy

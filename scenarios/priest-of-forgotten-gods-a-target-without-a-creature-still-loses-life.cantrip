@@ -1,0 +1,34 @@
+# A player who can't sacrifice a creature may be targeted and still loses 2 life (its ruling). Bot2's only permanent, a Mox Jet, is no
+# creature and stays; Bot1, not targeted, loses nothing and keeps the Priest.
+
+[Bot1 Deck]
+Black Lotus
+Priest of Forgotten Gods
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Priest of Forgotten Gods.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Priest of Forgotten Gods.Activate
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Mox Jet
+Bot1.Battlefield = Priest of Forgotten Gods

@@ -1,0 +1,47 @@
+# Marit Lage's Slumber (CR 603.6a, 205.4g): "Whenever Marit Lage's Slumber or another snow permanent you control enters, scry 1."
+# The Slumber itself enters on turn 3 and Bot1 puts the Mountain on top of its library on the bottom. Bot2's Snow-Covered Island
+# on turn 4 and Bot1's own Mountain on turn 5 make it scry nothing.
+
+[Bot1 Deck]
+Snow-Covered Island
+Marit Lage's Slumber
+Mountain
+Mountain
+Island
+Island
+Island
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Island
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Marit Lage's Slumber.Cast
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Mountain)
+? Bot1.Library.Top = Island
+[T4 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+? Stack.Count = 0
+
+[T5 Bot1.Main1]
+? Bot1.Library.Top = Island
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+? Bot1.Library.Top = Island
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Battlefield.Count = 4

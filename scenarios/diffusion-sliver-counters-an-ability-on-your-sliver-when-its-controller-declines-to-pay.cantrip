@@ -1,0 +1,75 @@
+# Diffusion Sliver also counters an ability that targets Bot1's Sliver: Bot2's Telekinetic Sliver (cast T6, not sick on T8) taps Lancer
+# with its ability; Bot2 declines to pay {2}, so the ability is countered and Lancer stays untapped.
+
+[Bot1 Deck]
+Diffusion Sliver
+Mox Sapphire
+Mox Jet
+Lancer Sliver
+Plains
+Plains
+Plains
+Memnite
+Lightning Bolt
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island
+Island
+Island
+Island
+Telekinetic Sliver
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Diffusion Sliver.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Lancer Sliver.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Telekinetic Sliver.Cast
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Telekinetic Sliver.Activate(Bot1.Battlefield.Lancer Sliver)
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lancer Sliver.Tapped = false
+Bot2.Battlefield.Telekinetic Sliver.Tapped = true

@@ -1,0 +1,51 @@
+# Icebind Pillar's {S} is paid only with mana from a snow source (CR 107.4h). With three untapped Islands the ability is refused
+# (Cost: short). Once Bot1 plays a Snow-Covered Island, that land pays {S} and the Islands stay untapped.
+
+[Bot1 Deck]
+Icebind Pillar
+Island x3
+Snow-Covered Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Island x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Icebind Pillar.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Icebind Pillar.Activate(Bot2.Battlefield.Mox Pearl; Cost: short)
+? Bot2.Battlefield.Mox Pearl.Tapped = false
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Icebind Pillar.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+? Bot1.Battlefield.Snow-Covered Island.Tapped = true
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Icebind Pillar.Tapped = true
+Bot1.Mana =
+Bot1.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Battlefield.Island#1.Tapped = false

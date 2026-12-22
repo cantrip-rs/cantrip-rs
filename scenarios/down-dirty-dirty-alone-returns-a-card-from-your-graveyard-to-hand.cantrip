@@ -1,0 +1,55 @@
+# Dirty (Sorcery, {2}{G}, CR 400.7): "Return target card from your graveyard to your hand." Only the Dirty half is cast, from hand.
+# Bot2's two Lightning Bolts kill both of Bot1's Ornithopters (turns 2 and 4), so two cards sit in Bot1's graveyard, a legal choice
+# for Dirty. Bot2's Lightning Bolt in Bot2's graveyard is refused, since Dirty takes only a card from your own graveyard. The
+# Dirty half returns the first Ornithopter to hand; the second stays. Mox Emerald supplies the green.
+# The split card goes to the graveyard whole: mana value 7 and colours black and green, both halves together.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Ornithopter
+Ornithopter
+Down // Dirty
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Down // Dirty.Cast(Bot2.Graveyard.Lightning Bolt#1; Ability: Dirty)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Down // Dirty.Cast(Bot1.Graveyard.Ornithopter#1; Ability: Dirty)
+? Stack.Dirty.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Ornithopter
+Bot1.Graveyard = Down // Dirty; Ornithopter
+Bot1.Graveyard.Down // Dirty.Colors = Black; Green
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

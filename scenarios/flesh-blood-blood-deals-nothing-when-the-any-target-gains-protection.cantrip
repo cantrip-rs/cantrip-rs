@@ -1,0 +1,66 @@
+# Blood with one target no longer legal (CR 608.2b): Bot1's Grizzly Bears should deal 2 to Bot2's Grizzly Bears. In response Bot2's
+# Mother of Runes gives them protection from red. Blood is red and green, so they are an illegal target now (CR 702.16b) and
+# are dealt nothing. The source of the damage would be the green Bears, so protection from red would not prevent it: only the
+# target being illegal keeps Bot2's Bears alive.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Mountain
+Flesh // Blood
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Mother of Runes
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Mother of Runes.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flesh // Blood.Cast(Ability: Blood)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mother of Runes.Activate(Grizzly Bears)
+Bot2.Colors(Red)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Mother of Runes.Tapped = true
+Bot2.Graveyard =
+Bot1.Graveyard = Flesh // Blood

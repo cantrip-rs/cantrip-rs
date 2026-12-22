@@ -1,0 +1,35 @@
+# Search for Glory paid with three Moxes, no snow mana: the search takes Krang, Master Mind, a legendary card that isn't snow,
+# and Bot1 gains no life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Search for Glory
+Mountain
+Island
+Forest
+Krang, Master Mind
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Search for Glory.Cast
+Bot1.Pass
+Bot1.Search(Krang, Master Mind)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand = Mountain; Island; Forest; Krang, Master Mind
+Bot1.Library.Count = 10

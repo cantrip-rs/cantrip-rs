@@ -1,0 +1,8 @@
+{
+  "name": "Agent of Erebos",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, exile target player's graveyard."
+}

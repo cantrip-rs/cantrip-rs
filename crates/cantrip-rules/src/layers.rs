@@ -2490,7 +2490,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
                 }
             }
         }
-        // The static abilities a static ability gave a permanent (CR 613.1f), each at the later of the permanent's
+        // The static abilities a static ability, its own or another's, gave a permanent (CR 613.1f), each at the later of the permanent's
         // timestamp and its giver's (CR 613.7a): found among the abilities each permanent has once layer 6 is done, where
         // some static ability could give abilities.
         if static_grants_present(cards, state) {
@@ -2516,10 +2516,13 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
                         continue;
                     }
                     let givers = *givers.get_or_insert_with(|| givers_in(cx, holder));
-                    if givers[slot].object == ObjectId::NONE {
+                    // The permanent's own static ability gives as another's does: `from`, as `object` is none for what it gives
+                    // out of its own text (CR 607.1a). One no entry gave is none of these.
+                    let from = givers[slot].from;
+                    if from == ObjectId::NONE {
                         continue;
                     }
-                    let timestamp = state.obj(holder).timestamp.max(state.obj(givers[slot].object).timestamp);
+                    let timestamp = state.obj(holder).timestamp.max(state.obj(from).timestamp);
                     let by = given_ability(cards, state, holder, ability, givers[slot]);
                     let words = given_text(cards, state, holder, ability, givers[slot]);
                     let since = givers[slot].by.stamp;
@@ -3679,6 +3682,12 @@ pub(crate) fn ways_given_possible(cards: &CardTable, state: &GameState) -> bool 
     cards.any_granted_ways && given_possible(cards, state, &cards.grants_ways, |a| matches!(a, AbilityDef::GrantedWay(_)))
 }
 
+/// Whether an object could now have absorb (`AbilityDef::Absorb`, CR 613.1f, 702.64a). The guard of `replace::absorbs`' look at
+/// what the damaged creature has.
+pub(crate) fn absorb_given_possible(cards: &CardTable, state: &GameState) -> bool {
+    given_possible(cards, state, &cards.grants_absorb, |a| matches!(a, AbilityDef::Absorb(_)))
+}
+
 /// Whether an ability in the game could now trigger on an event of the kind `of` is about (CR 603.2): the guard of an event few
 /// cards listen for, so a game with none (nearly every one) doesn't look for what it triggers - a triggered ability being put
 /// on the stack (`Event::TriggerOnStack`, CR 603.3b), which is recorded too only while one could, and a spell or ability
@@ -3742,7 +3751,7 @@ fn listener_given_possible(cards: &CardTable, state: &GameState, of: &Listeners,
 }
 
 /// Whether an object could now have one of the abilities of kind `kind` that only a card's list to give has (`CardDef::delayed`,
-/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, none of which a card prints among its
+/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, none of which a card prints among its
 /// `abilities`: a resolved effect gave one, or a static ability whose card (`grants`) lists one to give functions, or a granted
 /// static ability could give one. A static ability that lends another object's abilities lends activated and triggered ones
 /// (Koh, the Face Stealer, Marvin, Murderous Mimic), never one of these; a triggered one is `listened`'s.

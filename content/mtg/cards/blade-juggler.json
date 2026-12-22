@@ -1,0 +1,8 @@
+{
+  "name": "Blade Juggler",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Spectacle {2}{B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nWhen this creature enters, it deals 1 damage to you and you draw a card."
+}

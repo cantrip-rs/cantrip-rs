@@ -1,0 +1,57 @@
+# Necrogoyf's "at the beginning of each player's upkeep, that player discards a card" (CR 503.1a, 701.9a): cast on turn 3, it makes Bot2
+# discard a card of its choice at Bot2's turn-4 upkeep, and Bot1 at its own turn-5 upkeep. Bot2 emptied two cards onto the battlefield on
+# turn 2, so it is under seven cards and nothing is discarded at its cleanup step: each graveyard holds exactly the upkeep's card.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Necrogoyf
+Swamp
+Forest
+Island x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necrogoyf.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Shock)
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Shock
+? Bot1.Graveyard.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Forest
+Bot2.Graveyard = Shock

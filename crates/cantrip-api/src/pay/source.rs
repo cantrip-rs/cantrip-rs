@@ -1,6 +1,6 @@
 //! The parts that take the object whose cost it is (`What::Source`), never chosen: "Sacrifice this permanent", "Exile this
 //! card", "Return this permanent to its owner's hand", "Discard this card", "Put this card on the bottom of its owner's
-//! library", "Unattach this Equipment", "{T}", "Exert this permanent", the counters put on it or removed from it, and its
+//! library", "Unattach this Equipment", "{T}", "{Q}", "Exert this permanent", the counters put on it or removed from it, and its
 //! loyalty (CR 606.4). Each says what it does and to which, and the core pays it as any part: what the rules
 //! forbid it to take - a sacrifice a ban reaches, a discard a resolving spell can't cause - is the core's to judge, from
 //! `does` (`cantrip_rules`' `pay::bans`), and nothing is asked for it. Cards write the constants of `cantrip_api::ability`
@@ -210,6 +210,26 @@ pub static TAP: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
+/// "{Q}" (CR 107.6): the source, while it is a tapped permanent nothing keeps from becoming untapped (`Query::can_untap`: "A
+/// permanent that's already untapped can't be untapped again to pay the cost"), untapped as one event of its own, which what
+/// waits on a permanent becoming untapped sees. What else limits it is the core's, from `does` (`Does::is_source_symbol`): summoning
+/// sickness, as {T} (CR 302.6). An effect that keeps it tapped only through its controller's untap step ("doesn't untap during
+/// your untap step") says nothing of a cost; and one with a stun counter has one removed in its place, which pays the cost all
+/// the same (CR 118.11, 122.1d).
+pub static UNTAP: PayRule = PayRule {
+    does: Does::new(Act::Untap, Zones::BATTLEFIELD, Zones::NONE).to(What::Source),
+    takes: |q, p| Take::given(permanent(q, p).filter(|&s| q.can_untap(s))),
+    pay: |g, _, given| {
+        if !given.iter().all(|&s| g.can_untap(s)) {
+            return Ok(None);
+        }
+        g.untap_together(given);
+        Ok(Some(given.to_vec()))
+    },
+    words: |q, p| words(q, p, "Untap", ""),
+    ..PayRule::NOTHING
+};
+
 /// "Exert this permanent" (CR 701.43a): the source, while it is on the battlefield. It won't untap during its controller's next
 /// untap step.
 pub static EXERT: PayRule = PayRule {
@@ -268,6 +288,10 @@ pub static REMOVE_X_COUNTERS: PayRule = PayRule {
     ..REMOVE_COUNTERS
 };
 
+/// "Remove one or more [kind] counters from this permanent" with the number the activation announces as its X (Rasputin, the
+/// Oneiromancer): `REMOVE_X_COUNTERS` with X one at least (`PayRule::least`), so a source with no counter can't pay it.
+pub static REMOVE_X_COUNTERS_ONE_OR_MORE: PayRule = PayRule { least: 1, ..REMOVE_X_COUNTERS };
+
 /// "Put N [kind] counters on this permanent" as a cost (CR 118.3, 602.2b): Mazemind Tome's page counter. Put by the payer, so the
 /// replacement effects of counters being put apply (CR 614.1a), but not those of counters an effect puts. Where counters of the
 /// kind can't be put on the source, it can't be paid (CR 101.2: Solemnity's ruling), which the core judges (`does`).
@@ -290,7 +314,7 @@ pub static PUT_COUNTERS: PayRule = PayRule {
 pub static REMOVE_A_COUNTER: PayRule = PayRule {
     does: Does::new(Act::RemoveCounters, Zones::NONE, Zones::NONE).to(What::Source),
     takes: |q, p| Take::given(source(q, p)),
-    able: |q, p| source(q, p).is_some_and(|s| q.obj(s).counter_array().iter().any(|&n| n > 0)),
+    able: |q, p| source(q, p).is_some_and(|s| q.obj(s).has_counters()),
     pay: |g, p, given| {
         for &it in given {
             let Some(kind) = g.choose_counter_kind_to_pay(p.payer(), p.asker.source, it)? else { return Ok(None) };

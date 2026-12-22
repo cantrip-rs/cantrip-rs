@@ -1,0 +1,6 @@
+{
+  "name": "Banishing Stroke",
+  "manaCost": "{5}{W}",
+  "type": "Instant",
+  "oracleText": "Put target artifact, creature, or enchantment on the bottom of its owner's library.\nMiracle {W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)"
+}

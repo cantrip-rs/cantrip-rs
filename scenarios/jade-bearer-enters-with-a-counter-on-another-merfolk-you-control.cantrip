@@ -1,0 +1,61 @@
+# Jade Bearer: "When this creature enters, put a +1/+1 counter on another target Merfolk you control." Turn 3, Bot1 controls a Coral
+# Merfolk (2/1) and a Mindspring Merfolk (1/1) besides the Bearer. The Bearer itself is refused by the word "another", so the trigger
+# offers the two others and the Coral Merfolk is chosen: 3/2. The Mindspring Merfolk stays 1/1 and the Bearer stays 1/1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Coral Merfolk
+Mindspring Merfolk
+Island
+Jade Bearer
+Island x13
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Coral Merfolk
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jade Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Jade Bearer)
+Bot1.Target(Bot1.Battlefield.Coral Merfolk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coral Merfolk.Power = 3
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Coral Merfolk.Power = 3
+Bot1.Battlefield.Coral Merfolk.Toughness = 2
+Bot1.Battlefield.Mindspring Merfolk.Power = 1
+Bot1.Battlefield.Jade Bearer.Power = 1
+Bot2.Battlefield.Coral Merfolk.Power = 2

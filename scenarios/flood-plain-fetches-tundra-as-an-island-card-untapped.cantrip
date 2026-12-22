@@ -1,0 +1,30 @@
+# Flood Plain: Tundra is a Plains Island card, so it is a "Plains or Island card" and is found. It enters untapped. A Forest is in the
+# library and is refused.
+
+[Bot1 Deck]
+Flood Plain
+Forest x3
+Mountain x2
+Swamp
+Mountain
+Tundra
+Forest x2
+Mountain x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Flood Plain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Flood Plain.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+Bot1.Search(Tundra)
+
+[Expect]
+Bot1.Graveyard = Flood Plain
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Tundra.Tapped = false
+Bot1.Shuffles = 1

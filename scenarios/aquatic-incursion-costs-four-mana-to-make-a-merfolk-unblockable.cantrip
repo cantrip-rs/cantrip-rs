@@ -1,0 +1,41 @@
+# Aquatic Incursion: "{3}{U}: Target Merfolk can't be blocked this turn." On turn 3 Bot1's three mana, one of them blue, are too
+# few; on turn 5 four are enough.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Aquatic Incursion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aquatic Incursion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Aquatic Incursion.Activate(Bot1.Battlefield.Merfolk Token#1; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Aquatic Incursion.Activate(Bot1.Battlefield.Merfolk Token#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk Token#1.CantBeBlocked = true
+Bot1.Battlefield.Merfolk Token#2.CantBeBlocked = (absent)

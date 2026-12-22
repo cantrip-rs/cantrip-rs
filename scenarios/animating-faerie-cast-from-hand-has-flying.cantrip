@@ -1,0 +1,51 @@
+# Animating Faerie cast straight from hand for {2}{U} on turn 3 (CR 601.2): Mox Sapphire and two Islands are three mana. The 2/2 Faerie
+# has flying (CR 702.9): on turn 5 it attacks, and Bot2's ground Grizzly Bears cannot block it, so the block is refused and two damage goes through.
+
+[Bot1 Deck]
+Mox Sapphire
+Animating Faerie
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Animating Faerie.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Animating Faerie > Bot2)
+! Bot2.Block(Grizzly Bears > Animating Faerie)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Animating Faerie.Power = 2
+Bot1.Battlefield.Animating Faerie.Toughness = 2

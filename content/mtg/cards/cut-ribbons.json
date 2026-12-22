@@ -1,0 +1,19 @@
+{
+  "name": "Cut // Ribbons",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Cut",
+      "manaCost": "{1}{R}",
+      "type": "Sorcery",
+      "oracleText": "Cut deals 4 damage to target creature."
+    },
+    {
+      "name": "Ribbons",
+      "manaCost": "{X}{B}{B}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nEach opponent loses X life.",
+      "aftermath": true
+    }
+  ]
+}

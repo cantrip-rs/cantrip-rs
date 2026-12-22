@@ -1,0 +1,14 @@
+{
+  "name": "Colossal Badger",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Badger",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you gain 3 life.",
+  "adventure": {
+    "name": "Dig Deep",
+    "manaCost": "{1}{G}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Choose target creature. Mill four cards, then put a +1/+1 counter on that creature for each creature card milled this way."
+  }
+}

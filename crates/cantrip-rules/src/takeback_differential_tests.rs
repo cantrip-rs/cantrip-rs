@@ -259,7 +259,7 @@ impl Board {
         let s = &self.g.state;
         let mut lines: Vec<String> = s.zones.iter().enumerate().map(|(slot, zone)| format!("zone {slot}: {zone:?}")).collect();
         for &id in s.zones.iter().flatten() {
-            let mut o = *s.obj(id);
+            let mut o = s.obj(id).clone();
             // A new object's timestamp is later where more came before it.
             if id.index() >= self.objects {
                 o.timestamp = 0;
@@ -282,7 +282,7 @@ impl Board {
             said.push(self.plain(&format!("event {} {cause:?} {:?}", r.serial, r.event), &mut named));
             if let Event::GameLost { had: Some(had), .. } = r.event {
                 for (what, span) in [("permanents", had.permanents()), ("hand", had.hand()), ("graveyard", had.graveyard())] {
-                    let mut had: Vec<Obj> = s.members(span).iter().map(|&id| *s.obj(id)).collect();
+                    let mut had: Vec<Obj> = s.members(span).iter().map(|&id| s.obj(id).clone()).collect();
                     had.iter_mut().for_each(|o| o.timestamp = 0);
                     said.push(self.plain(&format!("had {what}: {had:?}"), &mut named));
                 }

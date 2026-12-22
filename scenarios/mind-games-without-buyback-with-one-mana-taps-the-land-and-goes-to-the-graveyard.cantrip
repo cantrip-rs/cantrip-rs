@@ -1,0 +1,29 @@
+# Mind Games cast for {U} alone, without buyback: one Island pays it, and the card goes to the graveyard as it resolves (CR 608.2n).
+# Bot1 targets Bot2's Island, a land, which becomes tapped (CR 701.26a).
+
+[Bot1 Deck]
+Island
+Mind Games
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mind Games.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Mind Games
+Bot2.Battlefield.Island.Tapped = true

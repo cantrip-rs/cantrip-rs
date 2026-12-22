@@ -1,0 +1,44 @@
+# Blessings of Nature's miracle {G} (CR 702.94a): it is the first card Bot1 draws on turn 3, so Bot1 reveals it and casts it
+# for {G}: with Mox Jet's {B} in the pool the cast still owes {G}, which Forest pays. Distribute four +1/+1 counters (CR 601.2d):
+# three on Bot1's Ornithopter and one on Bot2's Llanowar Elves.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Mox Jet
+Plains x4
+Blessings of Nature
+Plains x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Blessings of Nature
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept
+Bot1.Divide(Ornithopter: 3; Bot2.Battlefield.Llanowar Elves: 1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Blessings of Nature
+Bot1.Hand.Count = 4

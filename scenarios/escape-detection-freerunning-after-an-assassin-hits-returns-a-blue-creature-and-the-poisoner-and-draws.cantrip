@@ -1,0 +1,59 @@
+# Mox Jet pays {B} for Hired Poisoner on turn 1. On turn 4 Spectral Sailor ({U}) is cast with the Island, and freerunning is
+# refused before the Poisoner hits Bot2. After the hit, freerunning returns Spectral Sailor (the blue creature) as its cost,
+# the Poisoner is returned to hand as the target, and one card is drawn. Three permanents remain: Mox Jet, Swamp and Island.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Island
+Spectral Sailor
+Hired Poisoner
+Escape Detection
+Lightning Bolt
+Plains
+Plains
+Island
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Escape Detection.Cast(Bot1.Battlefield.Hired Poisoner; Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Escape Detection.Cast(Bot1.Battlefield.Hired Poisoner; Ability: Freerunning)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Library.Count = 7
+Bot2.Life = 19

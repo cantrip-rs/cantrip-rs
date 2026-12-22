@@ -1,0 +1,43 @@
+# Rimewind Taskmage's ability can also untap: on turn 7 Bot1 has four snow lands. Snow-Covered Island #2 is tapped for {U} into the pool,
+# then the ability targets that same land and Bot1 chooses Untap, so the land is untapped when the ability resolves. Its {U} pays
+# the {1}; Snow-Covered Island #1 then taps for {U} as well, and that unit of mana is still in the pool afterwards.
+
+[Bot1 Deck]
+Rimewind Taskmage
+Snow-Covered Island x4
+Island x12
+
+[Bot2 Deck]
+Snow-Covered Island x4
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Rimewind Taskmage.Cast
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Rimewind Taskmage.Activate(Bot1.Battlefield.Snow-Covered Island#2)
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Island#2.Tapped = false
+Bot1.Battlefield.Rimewind Taskmage.Tapped = true
+Bot1.Mana = {U}

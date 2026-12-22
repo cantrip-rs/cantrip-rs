@@ -1,0 +1,19 @@
+# Sliver Hive's "{T}: Add one mana of any color. Spend this mana only to cast a Sliver spell" (CR 106.6, 605.1a) adds
+# exactly one mana. The Hive is played and tapped for blue on turn 1, and the pool then holds exactly {U}. A break that
+# adds two mana would show {U}{U} here.
+
+[Bot1 Deck]
+Sliver Hive
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sliver Hive.Play
+Bot1.Battlefield.Sliver Hive.Activate(Ability: Spend; Color: Blue)
+? Bot1.Mana = {U} (SliverSpells)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 1

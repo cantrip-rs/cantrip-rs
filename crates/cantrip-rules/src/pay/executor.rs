@@ -207,6 +207,7 @@ fn source_label(cx: &Cx, scope: PaymentScope, permission: Option<Grant>, name: &
             CostOrigin::Optional => format!("optional cost of {name}"),
             CostOrigin::Kicker(_) => format!("kicker cost of {name}"),
             CostOrigin::Modal(_) => format!("escalate cost of {name}"),
+            CostOrigin::Splice(card) => format!("splice cost of {}", cx.chars(card).name),
             CostOrigin::Imposed(by) => format!("additional cost from {}", cx.chars(by).name),
             _ => format!("cost of {name}"),
         },
@@ -475,6 +476,8 @@ fn footprint(cx: &Cx, player: PlayerId, spell: ObjectId, scope: PaymentScope, ta
             let act = match does.act {
                 pay::Act::Nothing | pay::Act::Unattach => Act::Nothing,
                 pay::Act::Tap => Act::Tap,
+                // Untapping takes only what is tapped, which another part may tap first (`Act::TakesTapped`).
+                pay::Act::Untap => Act::TakesTapped,
                 pay::Act::PutCounters | pay::Act::RemoveCounters => Act::Counters,
                 pay::Act::Exert => Act::Nothing,
                 // One that takes only tapped objects reads what another taps (`Act::TakesTapped`).
@@ -818,7 +821,7 @@ fn exile_this_place(cost: &Cost) -> Option<usize> {
     cost.parts.iter().position(|p| p.rule.does.is(pay::What::Source, pay::Act::Remove, pay::Zones::EXILE))
 }
 
-/// Whether a part that does this is done to the source itself and leaves it where it is: it taps it, unattaches it, puts
+/// Whether a part that does this is done to the source itself and leaves it where it is: it taps it, untaps it, unattaches it, puts
 /// counters on it. Paid before the other steps where their order cannot matter (`SpellPayment::self_first`).
 fn keeps_source(does: &pay::Does) -> bool {
     does.what == pay::What::Source && does.act != pay::Act::Remove
@@ -836,6 +839,8 @@ pub(crate) fn part_kind(rule: &pay::PayRule) -> (CostPaymentKind, Purpose) {
         pay::Act::Nothing => (CostPaymentKind::Choose, Purpose::Choose),
         pay::Act::Unattach => (CostPaymentKind::Unattach, Purpose::Choose),
         pay::Act::Tap => (CostPaymentKind::Tap, Purpose::TapToPay),
+        // Told as a choice, whose words say "Untap" (`PayRule::words`).
+        pay::Act::Untap => (CostPaymentKind::Choose, Purpose::Choose),
         pay::Act::PutCounters | pay::Act::RemoveCounters => (CostPaymentKind::Counters, Purpose::Choose),
         pay::Act::Exert => (CostPaymentKind::Exert, Purpose::Choose),
         pay::Act::Remove if does.to == Zones::HAND => (CostPaymentKind::Return, Purpose::ReturnToHand),
@@ -1076,9 +1081,9 @@ pub(crate) fn pay_scheduled_costs(cx: &mut Cx, bill: &Bill, later: &mut Deferred
                 // Sacrificed, the source can't then pay its own {T} (CR 400.7): a mana ability pays its tap first.
                 let blocks_own_tap = matches!(scope, PaymentScope::ManaAbility { .. }) && source_tap_pending
                     && does.what == pay::What::Source && does.act == pay::Act::Remove;
-                // What taps or exerts the source, leaving it where it is, is its controller's to do but where an ability is
+                // What taps, untaps or exerts the source, leaving it where it is, is its controller's to do but where an ability is
                 // activated, which may be another's (CR 602.2).
-                let kept_by_another = does.what == pay::What::Source && matches!(does.act, pay::Act::Tap | pay::Act::Exert) && !source_usable();
+                let kept_by_another = does.what == pay::What::Source && matches!(does.act, pay::Act::Tap | pay::Act::Untap | pay::Act::Exert) && !source_usable();
                 // Permanents chosen before the payment began that another step still to pay taps (enlist's creature, CR
                 // 702.154a) are taken away only once it has: that step goes first.
                 let conflicts = !objects.is_empty() && does.act != pay::Act::Tap && remaining.iter().any(|other| matches!(other,
@@ -1423,6 +1428,14 @@ pub(crate) fn pay_permanents(cx: &mut Cx, player: PlayerId, how: PermanentAction
         }
         let moved = match how {
             PermanentAction::Tap => return ops::tap_together_with(cx, &mut Vec::new(), chosen, player),
+            // Each untapped, or a stun counter removed from it in its place, which pays all the same (CR 118.11, 122.1d).
+            PermanentAction::Untap => {
+                if !chosen.iter().all(|&id| ops::can_untap(cx, cx.cards(), id)) {
+                    return Vec::new();
+                }
+                ops::untap_together(cx, chosen);
+                return chosen.to_vec();
+            }
             PermanentAction::ReturnToHand => ops::move_toward_hand(cx, chosen, false),
             PermanentAction::Sacrifice => ops::sacrifice(cx, player, chosen),
             PermanentAction::Exile => match by {

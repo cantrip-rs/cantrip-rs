@@ -99,6 +99,9 @@ fn cost_text_of(cost: &Cost, name: &str) -> String {
     if cost.taps() {
         parts.push("{T}".to_string());
     }
+    if cost.untaps() {
+        parts.push("{Q}".to_string());
+    }
     if cost.energy() > 0 {
         parts.push(format!("Pay {}", "{E}".repeat(cost.energy() as usize)));
     }
@@ -1287,7 +1290,9 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
         }),
         RequestKind::PayCosts { source, total, remaining, options, mana_abilities, announcing, x, most, least, loyalty, attackers, blockers, life, governs, assist, x_cost } => {
             let def = game.cards.get(game.state.obj(*source).card);
-            let kicker = def.kicker;
+            // A spell with a kicker and an X announces the kicks, then X (CR 601.2b): the kicker is not what X's question asks for.
+            let asks_x = *announcing && (x_cost.as_deref().is_some_and(|paid| paid.kicker.is_none()) || !governs.is_empty());
+            let kicker = def.kicker.filter(|_| !asks_x);
             let spends_no_mana = game.chars(*source).has(Keyword::CantSpendManaToCast);
             // "You may sacrifice any number of ... This spell costs {1} less for each" (CR 601.2b): what the number announced is.
             let sacrifices = if *announcing { sacrifices_for_reduction(&advice, *source, request.player) } else { None };

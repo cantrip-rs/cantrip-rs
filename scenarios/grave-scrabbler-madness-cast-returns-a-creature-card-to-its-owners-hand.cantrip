@@ -1,0 +1,55 @@
+# Grave Scrabbler cast for exactly its madness cost {1}{B} (CR 702.35a, 603.4): discarded to Faithless Looting (paid with a Mox
+# Ruby) with Mox Pearl and Mox Jet's {W}{B} in the pool, it enters and its trigger may return a creature card from any graveyard.
+# Lightning Bolt, no creature card, is refused; Bot2's Memnite goes to Bot2's hand, its owner's.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Lightning Bolt
+Faithless Looting
+Grave Scrabbler
+Mountain
+Forest x3
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x22
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Grave Scrabbler; Memnite)
+Bot1.Accept
+? Bot1.Mana = 
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Hand.Memnite.Colors = 
+? Bot2.Graveyard = Island
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Grave Scrabbler.Power = 2
+Bot1.Graveyard.Memnite.Colors = 

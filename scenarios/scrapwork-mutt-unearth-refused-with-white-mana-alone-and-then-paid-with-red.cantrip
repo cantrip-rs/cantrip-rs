@@ -1,0 +1,66 @@
+# Scrapwork Mutt's unearth costs {1}{R}. On turn 3 Mox Ruby is spent on Lightning Bolt to Bot2's face, so Mox Pearl and an Island
+# are left: two mana, no red, and the unearth is refused. Then Mountain is played, and Mountain (R) with Mox Pearl (W) pays the cost
+# exactly; the Mutt returns with haste, attacks for 2, and is exiled at the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Scrapwork Mutt
+Lightning Bolt
+Mountain
+Island
+Plains
+Swamp
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scrapwork Mutt.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Scrapwork Mutt)
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Scrapwork Mutt
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+! Bot1.Graveyard.Scrapwork Mutt.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Scrapwork Mutt.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Attack(Scrapwork Mutt > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 15
+Exile = Scrapwork Mutt
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mountain; Island
+Bot1.Hand = Plains; Swamp

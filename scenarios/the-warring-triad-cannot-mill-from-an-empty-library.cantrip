@@ -1,0 +1,22 @@
+# "The player can't pay a cost that includes milling a number of cards greater than the number of cards in their library" (CR 701.17b):
+# Bot1's whole deck is its opening hand, so The Warring Triad's ability can't be activated though it is untapped.
+
+[Bot1 Deck]
+Black Lotus
+The Warring Triad
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Warring Triad.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Warring Triad.Tapped = false
+! Bot1.Battlefield.The Warring Triad.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot1.Graveyard = Black Lotus

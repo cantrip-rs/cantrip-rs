@@ -1,0 +1,8 @@
+{
+  "name": "Brokers Veteran",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, put a shield counter on target creature you control. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)"
+}

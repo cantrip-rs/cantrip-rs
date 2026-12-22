@@ -1,0 +1,41 @@
+# Protection from red (CR 702.16b): Oversoul of Dusk can't be the target of Shock, a red spell. Bot2's Shock is refused as it
+# targets the Oversoul, and then it targets Bot1 the player, which is allowed: Bot1 goes from 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Oversoul of Dusk
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oversoul of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Oversoul of Dusk)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Shock
+Bot1.Battlefield.Oversoul of Dusk.Power = 5

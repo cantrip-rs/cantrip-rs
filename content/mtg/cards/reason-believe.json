@@ -1,0 +1,19 @@
+{
+  "name": "Reason // Believe",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Reason",
+      "manaCost": "{U}",
+      "type": "Sorcery",
+      "oracleText": "Scry 3."
+    },
+    {
+      "name": "Believe",
+      "manaCost": "{4}{G}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nLook at the top card of your library. You may put it onto the battlefield if it's a creature card. If you don't, put it into your hand.",
+      "aftermath": true
+    }
+  ]
+}

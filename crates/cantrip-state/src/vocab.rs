@@ -81,6 +81,10 @@ pub const WAY_PROTOTYPE: u8 = 248;
 /// Illusionary Mask's "cast that card face down as a 2/2 creature spell", as a way number.
 pub const WAY_FACE_DOWN: u8 = 247;
 
+/// The text of a card spliced onto a spell (CR 702.47a) as the resolving spell carries it out, as a way number: no way of casting
+/// anything, but what tells that text's view of the stack item from the spell's own (`StackItem::way`).
+pub const WAY_SPLICED: u8 = 246;
+
 /// What made an action possible beyond the rules every player has (CR 601.3, 305.1, 118.9, 113.6): the object, and
 /// which of its abilities. A permanent's static ability (Lurrus of the Dream-Den's way from the graveyard, Bolas's Citadel's
 /// and Mystic Forge's rules for the top of the library, Primal Prayers' alternative cost), the spell or ability whose effect
@@ -2483,11 +2487,12 @@ impl fmt::Debug for Keywords {
     }
 }
 
-/// Counters an object can have (CR 122), by kind: one line each - the kind, its index in an object's dense counter array,
-/// its name as Oracle text writes it (CR 122.1), and the token the scenario dump names it by (`Counters.PlusOnePlusOne`).
-/// A power/toughness counter also names its signed deltas (CR 122.1a), applied in layer 7c. Armor Thrull's +1/+2 and
-/// Clockwork Avian's +1/+0 use the same rule. A kind a new card prints is one more line at the end: the host's view and events, proliferate, "remove all counters"
-/// and the client's pills all walk `CounterKind::ALL` and name the kind, so nothing else changes.
+/// Counters an object can have (CR 122), by kind: one line each - the kind, its number (its place in `CounterKind::ALL`, and in an
+/// array of counts by kind), its name as Oracle text writes it (CR 122.1), and the token the scenario dump names it by
+/// (`Counters.PlusOnePlusOne`). A power/toughness counter also names its signed deltas (CR 122.1a), applied in layer 7c. Armor
+/// Thrull's +1/+2 and Clockwork Avian's +1/+0 use the same rule. A kind a new card prints is one more line at the end: the host's
+/// view and events, proliferate, "remove all counters" and the client's pills all walk `CounterKind::ALL` or the kinds on the
+/// object and name the kind, so nothing else changes, and an object is no larger for it (`object::counters`).
 macro_rules! counter_kinds {
     ($($kind:ident = $n:literal, $name:literal, $token:literal $(, ($power:literal, $toughness:literal))?;)*) => {
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -2648,6 +2653,120 @@ counter_kinds! {
     Bait = 115, "bait", "Bait";
     Gold = 116, "gold", "Gold";
     Bloodline = 117, "bloodline", "Bloodline";
+    Acorn = 118, "acorn", "Acorn";
+    Aegis = 119, "aegis", "Aegis";
+    Aim = 120, "aim", "Aim";
+    Arrow = 121, "arrow", "Arrow";
+    Arrowhead = 122, "arrowhead", "Arrowhead";
+    Awakening = 123, "awakening", "Awakening";
+    Blaze = 124, "blaze", "Blaze";
+    Blessing = 125, "blessing", "Blessing";
+    Blood = 126, "blood", "Blood";
+    Book = 127, "book", "Book";
+    Brain = 128, "brain", "Brain";
+    Bribery = 129, "bribery", "Bribery";
+    Brick = 130, "brick", "Brick";
+    Cage = 131, "cage", "Cage";
+    Cell = 132, "cell", "Cell";
+    Collection = 133, "collection", "Collection";
+    Component = 134, "component", "Component";
+    Contested = 135, "contested", "Contested";
+    Corruption = 136, "corruption", "Corruption";
+    Croak = 137, "croak", "Croak";
+    Crystal = 138, "crystal", "Crystal";
+    Currency = 139, "currency", "Currency";
+    Death = 140, "death", "Death";
+    Delay = 141, "delay", "Delay";
+    Descent = 142, "descent", "Descent";
+    Despair = 143, "despair", "Despair";
+    Devotion = 144, "devotion", "Devotion";
+    Discovery = 145, "discovery", "Discovery";
+    Duty = 146, "duty", "Duty";
+    Echo = 147, "echo", "Echo";
+    Egg = 148, "egg", "Egg";
+    Elixir = 149, "elixir", "Elixir";
+    Eon = 150, "eon", "Eon";
+    Everything = 151, "everything", "Everything";
+    Eyeball = 152, "eyeball", "Eyeball";
+    Fate = 153, "fate", "Fate";
+    Feather = 154, "feather", "Feather";
+    Feeding = 155, "feeding", "Feeding";
+    Fetch = 156, "fetch", "Fetch";
+    Filibuster = 157, "filibuster", "Filibuster";
+    Flame = 158, "flame", "Flame";
+    Foreshadow = 159, "foreshadow", "Foreshadow";
+    Fungus = 160, "fungus", "Fungus";
+    Fury = 161, "fury", "Fury";
+    Fuse = 162, "fuse", "Fuse";
+    Gem = 163, "gem", "Gem";
+    Ghostform = 164, "ghostform", "Ghostform";
+    Harmony = 165, "harmony", "Harmony";
+    Hatching = 166, "hatching", "Hatching";
+    Hit = 167, "hit", "Hit";
+    Hoofprint = 168, "hoofprint", "Hoofprint";
+    Hour = 169, "hour", "Hour";
+    Hourglass = 170, "hourglass", "Hourglass";
+    Incarnation = 171, "incarnation", "Incarnation";
+    Infection = 172, "infection", "Infection";
+    Ingredient = 173, "ingredient", "Ingredient";
+    Intel = 174, "intel", "Intel";
+    Isolation = 175, "isolation", "Isolation";
+    Judgment = 176, "judgment", "Judgment";
+    Ki = 177, "ki", "Ki";
+    Kick = 178, "kick", "Kick";
+    Knowledge = 179, "knowledge", "Knowledge";
+    Magnet = 180, "magnet", "Magnet";
+    Manifestation = 181, "manifestation", "Manifestation";
+    Mannequin = 182, "mannequin", "Mannequin";
+    Memory = 183, "memory", "Memory";
+    Midway = 184, "midway", "Midway";
+    Mine = 185, "mine", "Mine";
+    Muster = 186, "muster", "Muster";
+    Necrodermis = 187, "necrodermis", "Necrodermis";
+    Night = 188, "night", "Night";
+    Odor = 189, "odor", "Odor";
+    Omen = 190, "omen", "Omen";
+    Ore = 191, "ore", "Ore";
+    Pain = 192, "pain", "Pain";
+    Palliation = 193, "palliation", "Palliation";
+    Petal = 194, "petal", "Petal";
+    Petrification = 195, "petrification", "Petrification";
+    Phylactery = 196, "phylactery", "Phylactery";
+    Phyresis = 197, "phyresis", "Phyresis";
+    Plague = 198, "plague", "Plague";
+    Plot = 199, "plot", "Plot";
+    Polyp = 200, "polyp", "Polyp";
+    Pressure = 201, "pressure", "Pressure";
+    Prey = 202, "prey", "Prey";
+    Rally = 203, "rally", "Rally";
+    Refine = 204, "refine", "Refine";
+    Rejection = 205, "rejection", "Rejection";
+    Reprieve = 206, "reprieve", "Reprieve";
+    Ritual = 207, "ritual", "Ritual";
+    Rope = 208, "rope", "Rope";
+    Rust = 209, "rust", "Rust";
+    Saurian = 210, "saurian", "Saurian";
+    Shell = 211, "shell", "Shell";
+    Shred = 212, "shred", "Shred";
+    Slime = 213, "slime", "Slime";
+    Slumber = 214, "slumber", "Slumber";
+    Soot = 215, "soot", "Soot";
+    Spite = 216, "spite", "Spite";
+    Strife = 217, "strife", "Strife";
+    Study = 218, "study", "Study";
+    Takeover = 219, "takeover", "Takeover";
+    Task = 220, "task", "Task";
+    Tower = 221, "tower", "Tower";
+    Training = 222, "training", "Training";
+    Trap = 223, "trap", "Trap";
+    Treasure = 224, "treasure", "Treasure";
+    Unity = 225, "unity", "Unity";
+    Velocity = 226, "velocity", "Velocity";
+    Verse = 227, "verse", "Verse";
+    Vortex = 228, "vortex", "Vortex";
+    Voyage = 229, "voyage", "Voyage";
+    Wage = 230, "wage", "Wage";
+    Winch = 231, "winch", "Winch";
 }
 
 impl CounterKind {
@@ -3724,7 +3843,10 @@ mod carrion_counter_tests {
         assert_eq!(CounterKind::Bait as usize, 115);
         assert_eq!(CounterKind::Gold as usize, 116);
         assert_eq!(CounterKind::Bloodline as usize, 117);
-        assert_eq!(CounterKind::COUNT, 118);
+        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231)] {
+            assert_eq!(kind as usize, id);
+        }
+        assert_eq!(CounterKind::COUNT, 232);
         assert!(!CounterKind::POWER_TOUGHNESS.iter().any(|(kind, _, _)| *kind == carrion));
     }
     #[test]

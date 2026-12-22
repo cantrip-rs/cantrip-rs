@@ -1,0 +1,70 @@
+# Enigma Thief's prowl {3}{U} after a Rogue's combat damage, in a three-player game: refused with four black mana, and {B}
+# is left once the blue is there. For each opponent Bot1 names one nonland permanent of theirs: Bot2's Forest is refused,
+# then Memnite and Bot3's Sol Ring go to their owners' hands.
+
+[Bot1 Deck]
+Mountain Bandit
+Enigma Thief
+Gleemox x5
+Island x12
+
+[Bot2 Deck]
+Forest
+Memnite
+Ornithopter
+Forest x4
+Forest x12
+
+[Bot3 Deck]
+Ornithopter
+Sol Ring
+Gleemox
+Plains x4
+Plains x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Hand.Sol Ring.Cast
+[T4 Bot1.Main1]
+! Bot1.Hand.Enigma Thief.Cast(Ability: Prowl)
+Bot1.Attack(Mountain Bandit > Bot2)
+[T4 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Enigma Thief.Cast(Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Enigma Thief.Cast(Ability: Prowl)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot3.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.End]
+
+[Expect]
+Bot2.Battlefield = Forest; Ornithopter
+Bot3.Battlefield = Gleemox; Ornithopter
+Bot2.Hand.Memnite.Power = 1
+Bot3.Hand.Sol Ring.Colors =
+Bot1.Battlefield.Enigma Thief.Keywords = Flying

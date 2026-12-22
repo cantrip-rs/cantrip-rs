@@ -1,0 +1,61 @@
+# Memnite dies to a Lightning Bolt from Mox Ruby, so one creature under Bot1's control died this turn. No opponent lost life, so
+# spectacle {B} is refused, and Body Count is cast for its normal cost {2}{B}, paid by Mox Jet, Mox Pearl and the Mountain.
+# It draws one card.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Lightning Bolt
+Body Count
+Mountain
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Body Count.Cast(Ability: Spectacle)
+Bot1.Hand.Body Count.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20

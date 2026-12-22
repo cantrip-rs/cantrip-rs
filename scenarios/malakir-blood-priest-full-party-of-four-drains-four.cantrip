@@ -1,0 +1,63 @@
+# Malakir Blood-Priest with a full party (CR 700.8c): Samut, Hazoret's Champion (Warrior Cleric) takes the Warrior role, Swashbuckler
+# Extraordinaire (Dragon Rogue Warrior) the Rogue, Fugitive Wizard the Wizard, and Malakir the Cleric: four, so each opponent loses 4
+# and Bot1 gains 4 (Bot1 24, Bot2 16). The Swashbuckler's Treasure is not a creature and adds nothing. Samut and Swashbuckler are cast
+# before Malakir, so the count is made as Malakir's ability resolves with all four on the battlefield. Opponent's creatures: none.
+
+[Bot1 Deck]
+Samut, Hazoret's Champion
+Swashbuckler Extraordinaire
+Fugitive Wizard
+Malakir Blood-Priest
+Mox Jet
+Mox Pearl
+Mountain
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Samut, Hazoret's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swashbuckler Extraordinaire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malakir Blood-Priest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16

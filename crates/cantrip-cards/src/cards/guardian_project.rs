@@ -11,8 +11,8 @@ use cantrip_oracle as oracle;
 fn shares_its_name(q: &dyn Query, player: PlayerId, id: ObjectId) -> bool {
     let other_creatures = q.permanents_of(player).into_iter()
         .any(|other| other != id && q.chars(other).is(CardType::Creature) && same_name(q, id, other));
-    let graveyard_cards = q.state().zone(Zone::graveyard(player)).iter()
-        .any(|&card| q.chars(card).is(CardType::Creature) && same_name(q, id, card));
+    let graveyard_cards = q.state().graveyard_cards(player)
+        .any(|card| q.chars(card).is(CardType::Creature) && same_name(q, id, card));
     other_creatures || graveyard_cards
 }
 

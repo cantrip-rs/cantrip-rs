@@ -1,0 +1,64 @@
+# Sword Coast Serpent // Capsizing Wave (CR 716): on turn 3 Capsizing Wave returns Bot2's Grizzly Bears to hand; Bot2's Mox Emerald,
+# no creature, is refused as its target. The Serpent waits in exile and is cast from there on turn 7 for {5}{U}{U}.
+
+[Bot1 Deck]
+Island x3
+Mox Ruby
+Mox Jet
+Mox Emerald
+Sword Coast Serpent
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Sword Coast Serpent.Cast(Ability: Capsizing Wave; Bot2.Battlefield.Mox Emerald)
+Bot1.Hand.Sword Coast Serpent.Cast(Ability: Capsizing Wave; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Sword Coast Serpent
+? Bot2.Hand = Grizzly Bears; Island; Island; Island; Island; Island
+
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Sword Coast Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Mana =
+Bot1.Battlefield.Sword Coast Serpent.Power = 6

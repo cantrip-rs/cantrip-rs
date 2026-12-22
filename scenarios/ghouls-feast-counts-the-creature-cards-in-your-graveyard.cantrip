@@ -1,0 +1,55 @@
+# Ghoul's Feast, {1}{B} instant (CR 608.2h, 109.5): Bot1's graveyard holds two creature cards, put there by Buried Alive, and three cards of
+# other types; Bot2's holds a third creature card, Memnite. X is 2, so Bot2's Leatherback Baloth (4/5) is a 6/5 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Buried Alive
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Ghoul's Feast
+Swamp x2
+Elvish Mystic
+Craw Wurm
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Leatherback Baloth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elvish Mystic; Craw Wurm)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghoul's Feast.Cast(Bot2.Battlefield.Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 6
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 5
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5

@@ -1,0 +1,56 @@
+# Warbeast of Gorgoroth: "another creature you control". Bot1's Bolt and Shock kill Bot2's Bonebreaker Giant (4/4), power 4 but
+# Bot2's: nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Mountain
+Lightning Bolt
+Shock
+Warbeast of Gorgoroth
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Bonebreaker Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Warbeast of Gorgoroth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Bonebreaker Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Bonebreaker Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Bonebreaker Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Bonebreaker Giant; Black Lotus
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Warbeast of Gorgoroth

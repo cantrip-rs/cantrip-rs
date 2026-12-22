@@ -1,0 +1,40 @@
+# Night Clubber cast for {1}{B}{B} is a 2/2 without haste that stays past the end step; when Bot2's Shock kills it, Bot1
+# draws nothing.
+
+[Bot1 Deck]
+Night Clubber
+Gleemox x3
+Island x3
+Island x12
+
+[Bot2 Deck]
+Shock
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Night Clubber.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Night Clubber.Keywords = (absent)
+? Bot1.Battlefield.Night Clubber.Power = 2
+? Bot1.Battlefield.Night Clubber.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Night Clubber)
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Graveyard = Night Clubber
+Bot1.Hand.Count = 3

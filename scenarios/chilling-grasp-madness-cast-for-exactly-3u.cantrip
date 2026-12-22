@@ -1,0 +1,57 @@
+# Chilling Grasp's madness {3}{U} (CR 702.35a): on turn 3 all five mana is in the pool (Mox Sapphire U, Mox Jet, Mox
+# Ruby, Mox Emerald, the Mountain). Faithless Looting's {R} is paid, and the discarded Chilling Grasp is exiled with
+# exactly four mana left, the blue one among them. Bot1 casts it for exactly {3}{U} on Bot2's Llanowar Elves, the only
+# creature in play, which ends up tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mountain
+Faithless Looting
+Chilling Grasp
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Chilling Grasp; Island)
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Chilling Grasp; Faithless Looting; Island
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Exile.Count = 0

@@ -1,0 +1,36 @@
+# Thassa's Devourer: "target player mills two cards", and you are a player. Exploration, another enchantment, triggers it on
+# turn 3 and Bot1 mills two of its own cards; Bot2, milled as the Devourer entered, loses no more.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Thassa's Devourer
+Exploration
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thassa's Devourer.Cast
+Bot1.Target(Bot2)
+[T3 Bot1.Main1]
+? Bot2.Graveyard.Count = 2
+? Bot1.Graveyard.Count = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island; Island; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard.Count = 2

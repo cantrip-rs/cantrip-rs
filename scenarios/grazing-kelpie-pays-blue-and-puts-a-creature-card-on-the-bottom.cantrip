@@ -1,0 +1,49 @@
+# Grazing Kelpie's {G/U} can be paid with blue mana (CR 107.4e), and its target can be a creature card as well as any other: Bot1 taps an
+# Island and picks Memnite over the Lightning Bolt beside it in Bot2's graveyard.
+[Bot1 Deck]
+Grazing Kelpie
+Black Lotus
+Mox Emerald
+Island x20
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grazing Kelpie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+Bot1.Battlefield.Grazing Kelpie.Activate(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Grazing Kelpie.Counters.MinusOneMinusOne = 1

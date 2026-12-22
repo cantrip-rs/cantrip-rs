@@ -1,0 +1,65 @@
+# Chain Assassination: "If another creature died this turn, draw a card." On turn 3 Bot1 kills Bot2's first Memnite with Shock
+# (R from Mox Ruby). Shock resolves, then in the same main phase Black Lotus (BBB) and Mox Jet (B) pay {2}{B}{B} for Chain
+# Assassination, which destroys the second Memnite; a creature died this turn, so Bot1 draws. Bot1's hand: the turn's drawn
+# Mountain + the Chain draw = 2 cards. Freerunning (CR 702.173a) is refused with the mana for it ready: no Assassin has dealt combat
+# damage this turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Shock
+Chain Assassination
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x21
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Chain Assassination.Cast(Bot2.Battlefield.Memnite#1; Ability: Freerunning)
+Bot1.Hand.Chain Assassination.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Life = 20
+Stack.Count = 0

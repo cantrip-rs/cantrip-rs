@@ -1,0 +1,43 @@
+# Blessings of Nature is cast from hand for its mana cost {4}{G} (Black Lotus, Forest, Mox Jet). The four counters must all be given out and
+# each target must get at least one (CR 601.2d): three in all, and four with none for the second target, are refused. Bot1 gives
+# the Memnite three and the Ornithopter one. Bot2 then kills the Memnite with Shock: its three counters are lost (CR 608.2b).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Memnite
+Ornithopter
+Blessings of Nature
+Plains x14
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Blessings of Nature.Cast
+! Bot1.Divide(Memnite: 2; Ornithopter: 1)
+! Bot1.Divide(Memnite: 4; Ornithopter: 0)
+Bot1.Divide(Memnite: 3; Ornithopter: 1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield = Forest; Mox Jet; Ornithopter
+Bot1.Graveyard = Blessings of Nature; Memnite; Black Lotus

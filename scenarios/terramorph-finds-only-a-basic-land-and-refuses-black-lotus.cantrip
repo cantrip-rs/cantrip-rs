@@ -1,0 +1,43 @@
+# Terramorph (CR 701.23a, 701.24a): the search is for a basic land card, so Black Lotus (no land) and Volcanic Island (a land that isn't
+# basic) are refused, and the Island below them is what Bot1 takes. Bot1's library drops from 21 to 20 cards and is shuffled once.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Terramorph
+Forest
+Island
+Black Lotus
+Volcanic Island
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Terramorph.Cast
+! Bot1.Search(Black Lotus)
+! Bot1.Search(Volcanic Island)
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+? Exile.Count = 1
+
+[Expect]
+Turn = 1
+Bot1.Library.Count = 20
+Bot1.Shuffles = 1
+Bot1.Graveyard.Count = 0
+Exile.Count = 1

@@ -1,0 +1,25 @@
+# Aysen Abbey: "{2}, {T}: Add {G} or {U}." (CR 605.1a, 107.4). On turn 5 two Plains tap into the pool for {W}{W}, which pays the {2}; Bot1
+# chooses Blue and the Abbey adds one U. Pins the Blue option, which the Green scenario does not reach.
+[Bot1 Deck]
+Aysen Abbey
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Aysen Abbey.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{W}
+Bot1.Battlefield.Aysen Abbey.Activate(Ability: #3; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Aysen Abbey.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Aysen Abbey.Tapped = true

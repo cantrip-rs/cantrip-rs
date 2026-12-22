@@ -1,0 +1,47 @@
+# Heavyweight Demolisher: "tap this creature unless you pay {3}" (CR 118.12a, 701.26a). Cast on turn 1 with two Black Lotuses and
+# Mox Pearl, a third Black Lotus unused. On turn 3 Bot1 taps that for three mana in upkeep and pays the {3}. The Demolisher is not
+# tapped and attacks for 8.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Heavyweight Demolisher
+Island x2
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heavyweight Demolisher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.PayCost
+? Bot1.Mana =
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Heavyweight Demolisher.Tapped = false
+Bot1.Attack(Heavyweight Demolisher > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield.Heavyweight Demolisher.Power = 8

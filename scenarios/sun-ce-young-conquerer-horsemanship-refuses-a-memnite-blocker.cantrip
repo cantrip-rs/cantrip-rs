@@ -1,0 +1,42 @@
+# Sun Ce has horsemanship (CR 702.31b): it can't be blocked except by creatures with horsemanship. Bot1 declines the enters ability, so
+# Bot2's Memnite stays on the battlefield; on turn 5 the attacking Sun Ce is refused a Memnite blocker, and deals 3 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Sun Ce, Young Conquerer
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sun Ce, Young Conquerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+[T5 Bot1.Attackers]
+Bot1.Attack(Sun Ce, Young Conquerer > Bot2)
+! Bot2.Block(Memnite > Sun Ce, Young Conquerer)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,61 @@
+# Platoon Dispenser: "At the beginning of your end step, if you control two or more other creatures, draw a card" (CR 603.4). At the
+# end of turn 3 Bot1 controls the Dispenser, one Soldier and four Moxen, and Bot2 two creatures: only one other creature is Bot1's,
+# so nothing is drawn. On turn 5 a second Soldier is made and Bot1 draws at its end step. Bot2's end step on turn 6 draws nothing.
+# The library is 20 cards, one fewer for each of turns 3 and 5 and for the one draw.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Plains
+Platoon Dispenser
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Platoon Dispenser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Platoon Dispenser.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Library.Count = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Platoon Dispenser.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Library.Count = 17
+[T7 Bot1.Upkeep]
+
+[Expect]
+Bot1.Library.Count = 17

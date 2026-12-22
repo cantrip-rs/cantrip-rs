@@ -1,0 +1,58 @@
+# Two black mana and a blue one don't cast Garza's Assassin {B}{B}{B}. Sleight of Mind changes its "nonblack" to "nonwhite"
+# (CR 612.1): the white Savannah Lions are no target any more, and Black Knight is.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Garza's Assassin
+Mox Jet
+Sleight of Mind
+Forest
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Black Lotus
+Black Knight
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Garza's Assassin.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Garza's Assassin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Garza's Assassin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+! Bot1.Battlefield.Garza's Assassin.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Garza's Assassin.Activate(Bot2.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Ornithopter; Savannah Lions
+Bot2.Graveyard = Black Knight; Black Lotus

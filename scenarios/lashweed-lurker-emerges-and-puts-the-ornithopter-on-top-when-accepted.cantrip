@@ -1,0 +1,66 @@
+# Lashweed Lurker: "Emerge {5}{G}{U}" (CR 702.119a) sacrificing Grizzly Bears (mana value 2) makes the total {3}{G}{U}:
+# five lands. Bot2's Ornithopter and Memnite are nonland permanents it may target; Bot2's Island is refused. On turn 7
+# Bot1 has four lands, one short, so emerge is refused. On turn 9 it has five and emerges; the cast trigger's "may" is
+# answered by Accept: the Ornithopter goes on top of Bot2's library. The trigger resolves while Lashweed Lurker is still
+# on the stack (CR 601.2i, 603.3).
+
+[Bot1 Deck]
+Forest x3
+Island x2
+Grizzly Bears
+Lashweed Lurker
+Forest x4
+Island x4
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Lashweed Lurker.Cast(Ability: Emerge; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Lashweed Lurker.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Lashweed Lurker = (absent)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot2.Battlefield = Memnite; Island
+Bot2.Library.Top = Ornithopter
+Bot1.Battlefield.Lashweed Lurker.Power = 5
+Bot1.Mana =
+Stack.Count = 0

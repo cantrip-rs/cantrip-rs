@@ -1,0 +1,36 @@
+# Treetop Ambusher's dash {1}{G} (CR 702.109a): cast on turn 1 for its dash cost, paid exactly by a Forest's {G} and Mox Pearl's generic
+# (the pool ends empty), it has haste. Its attack trigger targets a creature you control, and the only one is itself: it gets +1/+1
+# (3/2) and deals 3. It returns to its owner's hand at the beginning of the next end step. No red source is in play, so a {R} in
+# place of the {G} could not be paid. With one Forest alone the dash cast is refused.
+
+[Bot1 Deck]
+Treetop Ambusher
+Forest
+Mox Pearl
+Island x4
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Treetop Ambusher.Cast(Ability: Dash; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Treetop Ambusher.Cast(Ability: Dash)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Attack(Treetop Ambusher > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treetop Ambusher.Power = 3
+? Bot1.Battlefield.Treetop Ambusher.Toughness = 2
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Forest; Mox Pearl
+Bot1.Hand = Treetop Ambusher; Island; Island; Island; Island

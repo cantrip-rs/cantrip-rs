@@ -1,0 +1,41 @@
+# Viashino Firstblade {1}{R}{W}: "Haste. When this creature enters, it gets +2/+2 until end of turn." Three moxen pay the cost on turn 1
+# (CR 601.2h): it enters a 4/4 with haste (CR 702.10), and on turn 2 its +2/+2 has ended (CR 514.2), so it is the printed 2/2.
+
+[Bot1 Deck]
+Viashino Firstblade
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Viashino Firstblade.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Firstblade.Power = 4
+? Bot1.Battlefield.Viashino Firstblade.Toughness = 4
+? Bot1.Battlefield.Viashino Firstblade.Keywords = Haste
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Viashino Firstblade.Power = 2
+? Bot1.Battlefield.Viashino Firstblade.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Viashino Firstblade.Power = 2
+Bot1.Battlefield.Viashino Firstblade.Toughness = 2
+Bot1.Battlefield.Viashino Firstblade.Keywords = Haste

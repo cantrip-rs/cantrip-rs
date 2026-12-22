@@ -1,0 +1,51 @@
+# Splice onto Arcane (CR 702.47a, 702.47c): Bot1 casts We Say Thee Nay! against Bot2's Lightning Bolt and splices Evermind, paying the
+# splice cost {1}{U} with the second Mox Sapphire. Total {1}{U}{1}{U} is paid exactly by two Mox Sapphires, the Forest and Mox Ruby, and
+# Mox Jet stays untapped. Bot2 cannot pay {2}, so the Bolt is countered and Bot1 draws one card (library 20 -> 19). Evermind stays in hand.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+We Say Thee Nay!
+Evermind
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Evermind)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = We Say Thee Nay!

@@ -1,0 +1,6 @@
+{
+  "name": "Barren Glory",
+  "manaCost": "{4}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, if you control no permanents other than this enchantment and have no cards in hand, you win the game."
+}

@@ -1,0 +1,57 @@
+# Believe (Sorcery, aftermath, {4}{G}, CR 701.20a): "Look at the top card of your library. You may put it onto the battlefield if it's a
+# creature card. If you don't, put it into your hand." Turn 1 is as in the Reason scenario, keeping Island, Ornithopter, Island on top. On
+# turn 3 Bot1 draws the Island and casts Believe from the graveyard, paid by four Moxen and two Islands (green from Mox Emerald). The top
+# card is the Ornithopter, a creature; Bot1 says yes and it enters the battlefield, so Bot1's hand keeps only the drawn Island.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Reason // Believe
+Island
+Island
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reason // Believe.Cast(Ability: Reason)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Ornithopter; Island | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Reason // Believe.Cast(Ability: Believe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 0
+Bot1.Exile.Reason // Believe.Colors = Blue; Green

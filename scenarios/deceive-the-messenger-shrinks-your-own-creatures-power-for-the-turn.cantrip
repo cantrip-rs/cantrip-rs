@@ -1,0 +1,41 @@
+# Deceive the Messenger {U}: "Target creature gets -3/-0 until end of turn. Amass Orcs 1." The target may be Bot1's own Centaur
+# Courser (3/3), chosen over Bot2's Ornithopter: it is 0/3, and 3/3 again on turn 4. A lasting counter stays on the Orc Army.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Forest
+Centaur Courser
+Island
+Deceive the Messenger
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Centaur Courser.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deceive the Messenger.Cast(Bot1.Battlefield.Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Centaur Courser.Power = 0
+? Bot1.Battlefield.Centaur Courser.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Centaur Courser.Power = 3
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1

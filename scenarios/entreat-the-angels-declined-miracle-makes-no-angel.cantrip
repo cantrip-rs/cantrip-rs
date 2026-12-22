@@ -1,0 +1,29 @@
+# Entreat the Angels' miracle is declined when it is drawn first on turn 3 (CR 702.94a): no Angel token is created.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Island
+Island
+Island
+Island
+Entreat the Angels
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Decline
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Angel Token = (absent)

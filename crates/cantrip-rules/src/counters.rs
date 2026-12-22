@@ -120,9 +120,11 @@ pub(crate) fn put_mixed_together(cx: &mut Cx, placements: &[Placement], players:
 
 fn place_mixed(cx: &mut Cx, placements: &[Placement], players: &[PlayerPlacement], how: How) -> Vec<Event> {
     let mut batch = Batch { pending: placements.to_vec(), player_pending: players.to_vec(), ..Default::default() };
-    while let Some(player) = batch.next_player(cx, |_| false) {
-        batch.prepare_next(cx, player, how);
-    }
+    cx.at_once(|cx| {
+        while let Some(player) = batch.next_player(cx, |_| false) {
+            batch.prepare_next(cx, player, how);
+        }
+    });
     batch.retain_allowed(cx);
     batch.place(cx)
 }
@@ -333,9 +335,7 @@ pub fn mv(cx: &mut Cx, from: ObjectId, to: ObjectId, kind: CounterKind, n: i32) 
 /// "Move all counters from `from` onto `to`" (CR 122.5): `move_among` with a move of each kind `from` has, all of it - one
 /// instruction, so what moves is one placement on `to`. How many came off `from`, every kind together.
 pub fn move_all(cx: &mut Cx, from: ObjectId, to: ObjectId) -> i32 {
-    let on = cx.s().obj(from).counter_array();
-    let moves: Vec<(ObjectId, ObjectId, CounterKind, i32)> =
-        CounterKind::ALL.into_iter().filter(|&kind| on[kind as usize] > 0).map(|kind| (from, to, kind, on[kind as usize])).collect();
+    let moves: Vec<(ObjectId, ObjectId, CounterKind, i32)> = cx.s().obj(from).counter_kinds().map(|(kind, n)| (from, to, kind, n)).collect();
     move_among(cx, &moves)
 }
 
@@ -410,6 +410,11 @@ pub fn move_among(cx: &mut Cx, moves: &[(ObjectId, ObjectId, CounterKind, i32)])
     moved
 }
 
+/// The counters on `id` a player chooses among to take some off, a pool of each kind.
+fn pools_on(s: &GameState, id: ObjectId) -> impl Iterator<Item = CounterPool> + '_ {
+    s.obj(id).counter_kinds().map(move |(kind, count)| CounterPool { object: id, kind, count: count as u32 })
+}
+
 /// "Remove up to `maximum` counters from target creature" as an effect resolves (CR 608.2d, 122.1): `player` chooses
 /// which of the counters on `id`, of any kinds and how many of each, from none to `maximum` in all, and they come off
 /// together. Nothing is asked of an object that has changed zones (CR 400.7) or that has no counters. How many came off:
@@ -418,14 +423,7 @@ pub fn remove_up_to(cx: &mut Cx, player: PlayerId, source: ObjectId, id: ObjectI
     if maximum == 0 || !live(cx.s(), id) || cx.s().obj(id).zone.is(ZoneKind::PhasedOut) {
         return Ok(0);
     }
-    let obj = cx.s().obj(id);
-    let pools: Vec<CounterPool> = CounterKind::ALL
-        .into_iter()
-        .filter_map(|kind| {
-            let count = obj.counters(kind);
-            (count > 0).then_some(CounterPool { object: id, kind, count: count as u32 })
-        })
-        .collect();
+    let pools: Vec<CounterPool> = pools_on(cx.s(), id).collect();
     if pools.is_empty() {
         return Ok(0);
     }
@@ -451,11 +449,7 @@ pub fn remove_to_pay(cx: &mut Cx, player: PlayerId, source: ObjectId, permanents
         if !live(cx.s(), id) || !cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
             continue;
         }
-        let obj = cx.s().obj(id);
-        pools.extend(CounterKind::ALL.into_iter().filter(|&k| kind.is_none_or(|kind| kind == k)).filter_map(|k| {
-            let count = obj.counters(k);
-            (count > 0).then_some(CounterPool { object: id, kind: k, count: count as u32 })
-        }));
+        pools.extend(pools_on(cx.s(), id).filter(|pool| kind.is_none_or(|kind| kind == pool.kind)));
     }
     if pools.iter().map(|p| p.count).sum::<u32>() < total {
         return Err(crate::Stop::Cancel);
@@ -482,11 +476,7 @@ pub fn remove_one_from_among(cx: &mut Cx, player: PlayerId, source: ObjectId, pe
         if !live(cx.s(), id) || cx.s().obj(id).zone.is(ZoneKind::PhasedOut) {
             continue;
         }
-        let obj = cx.s().obj(id);
-        pools.extend(CounterKind::ALL.into_iter().filter_map(|kind| {
-            let count = obj.counters(kind);
-            (count > 0).then_some(CounterPool { object: id, kind, count: count as u32 })
-        }));
+        pools.extend(pools_on(cx.s(), id));
     }
     if pools.is_empty() {
         return Ok(false);
@@ -508,7 +498,7 @@ pub fn remove_one_from_among(cx: &mut Cx, player: PlayerId, source: ObjectId, pe
 /// the question can't be cancelled. For a cost that removes "a counter of any kind" from its source (CR 118.3, 601.2b),
 /// `cost` true: the question is asked as part of the cost, and the player may back out of it (`Stop::Cancel`).
 pub fn choose_kind(cx: &mut Cx, player: PlayerId, source: ObjectId, object: ObjectId, cost: bool) -> crate::R<Option<CounterKind>> {
-    let kinds: Vec<CounterKind> = CounterKind::ALL.into_iter().filter(|&kind| cx.s().obj(object).counters(kind) > 0).collect();
+    let kinds: Vec<CounterKind> = cx.s().obj(object).counter_kinds().map(|(kind, _)| kind).collect();
     if kinds.len() <= 1 {
         return Ok(kinds.first().copied());
     }
@@ -979,6 +969,65 @@ mod tests {
         assert!(game.state.obj(bear).zone.is(ZoneKind::PhasedOut));
         assert_eq!(game.state.obj(bear).counters(CounterKind::PlusOne), 0);
         assert!(!game.log.iter().any(|r| matches!(r.event, Event::CountersPut { .. })));
+    }
+
+    /// Which counters are on an object is all that is compared, hashed and listed (CR 122.1): neither the order they were put
+    /// on in nor what has come off since, with few kinds and with more than a row has room for (`cantrip_state`'s `Counters`).
+    #[test]
+    fn the_same_counters_are_the_same_however_they_came_to_be_there() {
+        use std::hash::{BuildHasher, BuildHasherDefault, DefaultHasher};
+        const KINDS: [CounterKind; 6] =
+            [CounterKind::Charge, CounterKind::PlusOne, CounterKind::Bloodline, CounterKind::Stun, CounterKind::Lore, CounterKind::MinusOne];
+        let hash = |o: &Obj| BuildHasherDefault::<DefaultHasher>::default().hash_one(o);
+        let bear = || Obj::new(CardId(1), YOU, Zone::BATTLEFIELD);
+        for n in 0..=KINDS.len() {
+            let (mut one, mut other) = (bear(), bear());
+            for (i, &kind) in KINDS[..n].iter().enumerate() {
+                one.put_path_add(&ops::entry_counters(&[(kind, i as i32 + 1)]));
+            }
+            // The other had every kind, put on the other way round, and is left with the same ones.
+            for (i, &kind) in KINDS.iter().enumerate().rev() {
+                other.put_path_add(&ops::entry_counters(&[(kind, i as i32 + 3)]));
+            }
+            for (i, &kind) in KINDS.iter().enumerate() {
+                other.remove_counters(kind, if i < n { 2 } else { i as i32 + 3 });
+            }
+            assert_eq!(one, other, "{n} kinds");
+            assert_eq!(hash(&one), hash(&other), "{n} kinds");
+            let mut expected: Vec<(CounterKind, i32)> = KINDS[..n].iter().enumerate().map(|(i, &kind)| (kind, i as i32 + 1)).collect();
+            expected.sort_by_key(|&(kind, _)| kind as usize);
+            assert_eq!(one.counter_kinds().collect::<Vec<_>>(), expected);
+            assert_eq!(other.counter_kinds().collect::<Vec<_>>(), expected);
+            assert_eq!((one.has_counters(), one.counters_in_all()), (n > 0, (n * (n + 1) / 2) as i32));
+            for kind in CounterKind::ALL {
+                let on = expected.iter().find(|e| e.0 == kind).map_or(0, |e| e.1);
+                assert_eq!((one.counters(kind), one.counter_array()[kind as usize]), (on, on));
+            }
+            // One more of a kind, or one of another, is another object.
+            let mut more = one.clone();
+            more.put_path_add(&ops::entry_counters(&[(CounterKind::Quest, 1)]));
+            assert_ne!(one, more);
+            more.clear_counters();
+            assert_eq!(more, bear());
+        }
+    }
+
+    /// Taking off more than there are leaves none, taking off a kind it hasn't does nothing, and a count of none, or a negative
+    /// one, neither puts any nor takes any.
+    #[test]
+    fn an_object_never_has_fewer_than_no_counters() {
+        let bare = Obj::new(CardId(1), YOU, Zone::BATTLEFIELD);
+        let mut o = bare.clone();
+        o.put_path_add(&ops::entry_counters(&[(CounterKind::Charge, 0)]));
+        o.put_path_add(&ops::entry_counters(&[(CounterKind::Charge, -2)]));
+        assert_eq!(o, bare);
+        o.put_path_add(&ops::entry_counters(&[(CounterKind::Charge, 2)]));
+        o.put_path_add(&ops::entry_counters(&[(CounterKind::Charge, -1)]));
+        o.remove_counters(CounterKind::Stun, 1);
+        o.remove_counters(CounterKind::Charge, -1);
+        assert_eq!(o.counter_kinds().collect::<Vec<_>>(), [(CounterKind::Charge, 2)]);
+        o.remove_counters(CounterKind::Charge, 5);
+        assert_eq!(o, bare);
     }
 
     /// The counter storage's adder is called from the put path alone: any other caller would put counters with no

@@ -1,0 +1,55 @@
+# Vadrik gets a +1/+1 counter as night falls on turn 3 and another as day breaks on turn 4, after Bot1's two spells on
+# turn 3 (CR 732.2b), and a third as night falls again on turn 5, Bot2 having cast nothing. With power 4, Lightning
+# Strike still costs {R}: only the generic mana is reduced (CR 118.7a), so the Mox Sapphire's {U} can't pay for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Vadrik, Astral Archmage
+Lightning Strike
+Mox Jet
+Mox Pearl
+Mountain
+Mountain x18
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vadrik, Astral Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.Upkeep]
+? DayNight = Day
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Vadrik, Astral Archmage.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Lightning Strike.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Vadrik, Astral Archmage.Power = 4
+Bot1.Battlefield.Vadrik, Astral Archmage.Toughness = 5

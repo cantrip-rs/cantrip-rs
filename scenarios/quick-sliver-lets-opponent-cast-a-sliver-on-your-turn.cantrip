@@ -1,0 +1,56 @@
+# Quick Sliver: "Any player may cast Sliver spells as though they had flash." Predatory Sliver has no flash of its own, so Bot2
+# casts it in Bot1's turn-3 main phase, with Bot2's Forest and Mox Emerald untapped since turn 2. Rampant Growth, a sorcery that
+# is not a Sliver, is refused in the same window though Bot2 can pay for it. Predatory's +1/+1 reaches only Bot2's own Slivers.
+
+[Bot1 Deck]
+Quick Sliver
+Mox Emerald
+Mox Pearl
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Predatory Sliver
+Rampant Growth
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Hand.Rampant Growth.Cast
+Bot2.Hand.Predatory Sliver.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Quick Sliver.Power = 1
+Bot1.Battlefield.Quick Sliver.Toughness = 1
+Bot2.Battlefield.Predatory Sliver.Power = 2
+Bot2.Battlefield.Predatory Sliver.Toughness = 2

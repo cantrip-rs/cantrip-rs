@@ -1,0 +1,70 @@
+# Aquatic Ingress (CR 611.2a, 509.1b): on turn 5 Bot1 casts the Adventure with two targets, its own Grizzly Bears and Bot2's Grizzly Bears.
+# Both get +1/+0 and the Adventure resolves. Bot1's Bears attacks as a 3/2 and Bot2 cannot block it (CR 509.1b), so 3 damage goes through.
+
+[Bot1 Deck]
+Sea Hag
+Grizzly Bears
+Forest
+Island x24
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sea Hag.Cast(Ability: Aquatic Ingress)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.Grizzly Bears > Bot2)
+! Bot2.Block(Grizzly Bears > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot2.Life = 17
+Exile = Sea Hag
+Bot2.Battlefield.Grizzly Bears.Power = 3

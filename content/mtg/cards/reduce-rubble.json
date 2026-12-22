@@ -1,0 +1,19 @@
+{
+  "name": "Reduce // Rubble",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Reduce",
+      "manaCost": "{2}{U}",
+      "type": "Instant",
+      "oracleText": "Counter target spell unless its controller pays {3}."
+    },
+    {
+      "name": "Rubble",
+      "manaCost": "{2}{R}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nUp to three target lands don't untap during their controller's next untap step.",
+      "aftermath": true
+    }
+  ]
+}

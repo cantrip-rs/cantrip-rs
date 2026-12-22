@@ -1,0 +1,8 @@
+{
+  "name": "Kabira Outrider",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, target creature gets +1/+1 until end of turn for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)"
+}

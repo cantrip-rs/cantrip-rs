@@ -1,0 +1,11 @@
+{
+  "name": "Black Dragon",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAcid Breath — When this creature enters, target creature an opponent controls gets -3/-3 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

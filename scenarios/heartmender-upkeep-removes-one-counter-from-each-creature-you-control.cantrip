@@ -1,0 +1,77 @@
+# Heartmender's upkeep trigger removes one -1/-1 counter from each creature its controller controls (CR 122.1). On turn 3 Bot1 casts two
+# Noxious Hatchlings: each enters with four, and casting the second, a black and green spell, takes two off the first. At Bot1's turn-5
+# upkeep they go from 2 and 4 to 1 and 3. Heartmender, with none, is unchanged, and Bot2's Hatchling keeps its four.
+[Bot1 Deck]
+Heartmender
+Black Lotus
+Mox Emerald
+Black Lotus
+Black Lotus
+Noxious Hatchling
+Noxious Hatchling
+Mox Jet
+Island x20
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Noxious Hatchling
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Heartmender.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Noxious Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Noxious Hatchling#1.Counters.MinusOneMinusOne = 2
+? Bot1.Battlefield.Noxious Hatchling#2.Counters.MinusOneMinusOne = 4
+[T5 Bot1.Main1]
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Noxious Hatchling#1.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Noxious Hatchling#2.Counters.MinusOneMinusOne = 3
+Bot1.Battlefield.Heartmender.Power = 2
+Bot1.Battlefield.Heartmender.Toughness = 2
+Bot2.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 4

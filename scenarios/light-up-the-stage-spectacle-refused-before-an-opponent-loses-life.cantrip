@@ -1,0 +1,41 @@
+# Light Up the Stage has spectacle {R} (CR 702.137a), but no opponent has lost life this turn, so the spectacle cast is refused
+# even though {R} is in the pool from Mox Ruby. The normal cost {2}{R} is then paid with the three Moxen: the pool is empty
+# afterwards and the top two cards, Lightning Bolt and an Island, are exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Light Up the Stage
+Swamp
+Island
+Island
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Light Up the Stage.Cast(Ability: Spectacle)
+Bot1.Hand.Light Up the Stage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt; Island
+? Bot1.Library.Count = 14
+
+[Expect]
+Turn = 1
+Exile = Lightning Bolt; Island
+Bot1.Hand = Swamp; Island; Island
+Bot1.Graveyard = Light Up the Stage

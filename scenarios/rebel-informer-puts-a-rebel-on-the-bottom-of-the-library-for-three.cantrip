@@ -1,0 +1,54 @@
+# Rebel Informer {2}{B} (a 1/2 Human Mercenary Rebel): "{3}: Put target nontoken Rebel on the bottom of its owner's library"
+# (CR 400.7). Blightspeaker ({1}{B}, a nontoken Rebel, cast on turn 3) is put on the bottom on turn 7, paid by three of the
+# four lands. Nothing is shuffled (the bottom is not a search). The Informer was cast on turn 5; its ability has no {T}.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Blightspeaker
+Rebel Informer
+Swamp
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Blightspeaker.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rebel Informer.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Rebel Informer.Activate(Bot1.Battlefield.Blightspeaker)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Blightspeaker = (absent)
+Bot1.Battlefield.Rebel Informer.Tapped = false
+Bot1.Library.Count = 11
+Bot1.Shuffles = 0

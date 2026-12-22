@@ -1,0 +1,60 @@
+# Defiant Vanguard {2}{W} (2/2): "When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn"
+# (CR 603.7, 511.2, 701.8a). On Bot2's turn 4 two Armored Armadillos (0/4) attack; the Vanguard blocks Armored Armadillo#1. Combat
+# damage kills nothing (2 to a 0/4, 0 to the Vanguard), so at end of combat it is the delayed trigger that destroys the Vanguard
+# and the Armadillo it blocked, while the unblocked Armored Armadillo#2 survives. Bot1 takes no damage from 0-power attackers.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Defiant Vanguard
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Armored Armadillo
+Armored Armadillo
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defiant Vanguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Armored Armadillo.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Armored Armadillo.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 4
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Armored Armadillo#1 > Bot1; Armored Armadillo#2 > Bot1)
+Bot1.Block(Defiant Vanguard > Armored Armadillo#1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Defiant Vanguard = (absent)
+Bot1.Graveyard = Defiant Vanguard
+Bot2.Graveyard = Armored Armadillo
+Bot2.Battlefield.Armored Armadillo.Tapped = true

@@ -1,0 +1,74 @@
+# Thundering Sparkmage with a party of three (CR 700.8a): Samut, Hazoret's Champion takes the Cleric role, Swashbuckler Extraordinaire
+# (Dragon Rogue Warrior) the Rogue, and the Sparkmage the Wizard. The Warrior role has no creature left to fill it, so the party is three,
+# and 3 damage is dealt to Bot2's Dune Beetle (1/4): it survives with three damage marked. A count of four would kill it.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Samut, Hazoret's Champion
+Swashbuckler Extraordinaire
+Thundering Sparkmage
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Swamp
+Dune Beetle
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Samut, Hazoret's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swashbuckler Extraordinaire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Dune Beetle.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thundering Sparkmage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Dune Beetle)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Dune Beetle.Damage = 3
+Bot1.Life = 20

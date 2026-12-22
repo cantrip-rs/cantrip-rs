@@ -1,0 +1,69 @@
+# Hypnotic Siren bestowed on Bot2's Llanowar Elves, which Bot1 then controls. Bot1's Blue Ward gives the Elves protection from
+# blue, so the blue Siren is no longer attached (CR 702.16c, 704.5m) and is a creature instead (CR 702.103f). The control effect
+# ends with that: the Elves are Bot2's again, 1/1 without flying, and the Siren is Bot1's.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Black Lotus
+Hypnotic Siren
+Mox Pearl
+Blue Ward
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hypnotic Siren.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = Flying
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blue Ward.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Battlefield.Hypnotic Siren.Types = Enchantment; Creature
+Bot1.Battlefield.Hypnotic Siren.Power = 1
+Bot1.Battlefield.Hypnotic Siren.AttachedTo = (absent)

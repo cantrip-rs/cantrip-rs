@@ -30,7 +30,7 @@ pub(crate) fn producible_types_in(game: &crate::Game, permanent: ObjectId) -> (C
 
 /// A rules query over a read-only state, as target and cost checks outside a frame read it.
 pub(crate) fn producible_types_on(cards: &'static CardTable, state: &GameState, events: &[Record], permanent: ObjectId) -> (ColorSet, bool) {
-    let mut copy = crate::Game { state: state.clone(), log: events.to_vec(), tree: crate::tree::Tree::new(), at: crate::tree::NodeId::ROOT, cards, verify: false, max_events: crate::MAX_GAME_EVENTS, history_end: None, check: crate::StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: false, casting: None, asking_anew: None, one_event: crate::OneEvent::NONE };
+    let mut copy = crate::Game { state: state.clone(), log: events.to_vec(), tree: crate::tree::Tree::new(), at: crate::tree::NodeId::ROOT, cards, verify: false, max_events: crate::MAX_GAME_EVENTS, history_end: None, check: crate::StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, asking_anew: None, one_event: crate::OneEvent::NONE };
     let cx = Cx { g: &mut copy, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     producible_types(&cx, permanent)
 }
@@ -324,7 +324,7 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
             } else {
                 cap
             };
-            least_x(def.x_cant_be_zero)..=cap
+            least_x(def.x_cant_be_zero).max(def.cost.parts.least_x())..=cap
         } else {
             0..=0
         }
@@ -435,7 +435,7 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
                                 item.acquired = acquired;
                                 item.words = words;
                                 item.x = x;
-                                item.counted = x;
+                                item.counted = def.counted_by.map_or(x, |count| count(&*run, &asker));
                                 run.as_ability(id, words, |run| -> R<()> {
                                     if let Some(modal) = def.modal {
                                         item.modes = hypothetical_modes(run, &asker, ability, modal, x)?;
@@ -443,12 +443,12 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
                                     run.st().stack_push(item);
                                     if let Some(modal) = def.modal {
                                         let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), &mode_specs(modal, item.modes),
-                                            x, 0, announced_x(&item), by)?;
+                                            item.counted, 0, announced_x(&item), by)?;
                                         set_item_targets(run, &targets, &of);
                                     } else if let Some(divide) = def.divide.filter(|_| !def.targets.is_empty()) {
                                         announce_divided(run, player, id, false, divide, def.targets, &item, x, by)?;
                                     } else {
-                                        let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, x, 0, announced_x(&item), by)?;
+                                        let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, item.counted, 0, announced_x(&item), by)?;
                                         set_item_targets(run, &targets, &of);
                                     }
                                     Ok(())

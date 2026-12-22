@@ -1,0 +1,11 @@
+{
+  "name": "Fogwalker",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Skulk (This creature can't be blocked by creatures with greater power.)\nWhen this creature enters, target creature an opponent controls doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Skulk"
+  ]
+}

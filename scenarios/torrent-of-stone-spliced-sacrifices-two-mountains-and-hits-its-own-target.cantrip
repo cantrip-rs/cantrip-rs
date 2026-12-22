@@ -1,0 +1,49 @@
+# Splice onto Arcane, Sacrifice two Mountains (CR 702.47a, 601.2h): Kodama's Might ({G}) on Bot1's Ornithopter with
+# Torrent of Stone spliced onto it, at Bot2's Yoked Ox (0/4). The cost is Bot1's two Mountains and no mana: the Island
+# is no Mountain and stays. The Ox takes 4 and dies, the Ornithopter is 2/4, and Torrent of Stone stays in hand.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Island
+Mox Emerald
+Ornithopter
+Kodama's Might
+Torrent of Stone
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Torrent of Stone)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Yoked Ox
+Bot1.Battlefield = Island; Mox Emerald; Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Graveyard = Kodama's Might; Mountain; Mountain
+Bot1.Hand = Island; Island; Torrent of Stone

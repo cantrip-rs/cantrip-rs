@@ -1,0 +1,8 @@
+{
+  "name": "Protean Thaumaturge",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Constellation — Whenever an enchantment you control enters, you may have this creature become a copy of another target creature, except it has this ability."
+}

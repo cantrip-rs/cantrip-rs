@@ -1,0 +1,43 @@
+# Treacherous Pit-Dweller (4/3) is cast by Bot1 with Black Lotus mana on turn 1: it comes from
+# the stack, so nothing triggers and Bot1 keeps it. Bot2's Lightning Bolt kills it with no +1/+1
+# counter on it, so undying returns it to the battlefield under Bot1's control with a +1/+1 counter (5/4). The return is an
+# enters-from-a-graveyard event, so the trigger makes the target opponent, Bot2, its controller. The Pit-Dweller is then Bot2's
+# and nothing of Bot1's remains on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Treacherous Pit-Dweller
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Pit-Dweller.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treacherous Pit-Dweller.Power = 4
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Treacherous Pit-Dweller)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Treacherous Pit-Dweller.Power = 5
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Treacherous Pit-Dweller.Power = 5
+Bot2.Battlefield.Treacherous Pit-Dweller.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Lightning Bolt

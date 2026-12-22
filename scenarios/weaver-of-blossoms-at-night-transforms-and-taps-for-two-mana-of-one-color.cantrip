@@ -1,0 +1,41 @@
+# Weaver of Blossoms turns over at night (CR 702.145c): Bot2 casts no spell on turn 2, so the untap step of turn 3 makes it
+# night and Weaver becomes Blossom-Clad Werewolf, 3/4 with nightbound. Its "{T}: Add two mana of any one color." gives {G}{G}
+# and the front face's one mana is gone: the pool holds exactly two.
+
+[Bot1 Deck]
+Black Lotus
+Weaver of Blossoms
+Forest x24
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Blossom-Clad Werewolf.Power = 3
+? Bot1.Battlefield.Blossom-Clad Werewolf.Toughness = 4
+? Bot1.Battlefield.Blossom-Clad Werewolf.Keywords = Nightbound
+? Bot1.Battlefield.Blossom-Clad Werewolf.Colors = Green
+? Bot1.Battlefield.Blossom-Clad Werewolf.Transformed = true
+Bot1.Battlefield.Blossom-Clad Werewolf.Activate(Color: Green)
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Blossom-Clad Werewolf.Power = 3
+Bot1.Battlefield.Blossom-Clad Werewolf.Toughness = 4
+Bot1.Battlefield.Blossom-Clad Werewolf.Keywords = Nightbound
+Bot1.Battlefield.Blossom-Clad Werewolf.Transformed = true
+Bot1.Mana = {G}{G}

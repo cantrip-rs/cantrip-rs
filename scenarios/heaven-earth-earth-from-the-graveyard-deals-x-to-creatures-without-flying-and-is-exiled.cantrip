@@ -1,0 +1,61 @@
+# Earth (Sorcery, aftermath, {X}{R}{R}, CR 702.127a): "Earth deals X damage to each creature without flying." Turn 1 Heaven is cast with X = 0
+# (paid by Mox Emerald), which puts the split card in the graveyard, and Earth is refused from hand. On turn 3 Earth is cast from the graveyard
+# with X = 4, paid by four Moxen, Mountain and Swamp. Bot2's Acridian (2/4, no flying) dies while its Ornithopter (flying) survives, and the split card is exiled, colours green and red.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Swamp
+Heaven // Earth
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Acridian
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Heaven // Earth.Cast(X: 1; Ability: Earth)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Heaven // Earth.Cast(X: 0; Ability: Heaven)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Acridian.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Heaven // Earth.Cast(X: 4; Ability: Earth)
+Bot1.Choose(Confirm X)
+? Stack.Earth.ManaValue = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Acridian = (absent)
+Bot2.Graveyard = Acridian
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Exile.Heaven // Earth.Colors = Green; Red

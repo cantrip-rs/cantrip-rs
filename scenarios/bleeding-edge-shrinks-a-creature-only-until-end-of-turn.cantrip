@@ -1,0 +1,42 @@
+# Bleeding Edge {1}{B}{B}: "Up to one target creature gets -2/-2 until end of turn. Amass Zombies 2." Bot1's own Felhide Minotaur
+# (2/3) becomes 0/1 and survives, and on turn 4 it is 2/3 again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Felhide Minotaur
+Bleeding Edge
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Felhide Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bleeding Edge.Cast(Bot1.Battlefield.Felhide Minotaur)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Felhide Minotaur.Power = 0
+? Bot1.Battlefield.Felhide Minotaur.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Felhide Minotaur.Power = 2
+Bot1.Battlefield.Felhide Minotaur.Toughness = 3
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2

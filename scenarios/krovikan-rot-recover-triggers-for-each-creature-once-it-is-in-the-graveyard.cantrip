@@ -1,0 +1,61 @@
+# Krovikan Rot kills Bot1's own Memnite while still on the stack, so its recover, which works from the graveyard, doesn't
+# trigger. Wrath of God then puts two creatures into Bot1's graveyard and it triggers twice. Bot1 pays {1}{B}{B} for the
+# first and Krovikan Rot returns to hand; not paying for the second exiles nothing, the card being gone from the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Krovikan Rot
+Memnite
+Ornithopter
+Phyrexian Walker
+Forest
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Wrath of God
+Island x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Krovikan Rot.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Krovikan Rot; Memnite
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.PayCost
+? Bot1.Mana =
+? Bot1.Hand = Forest; Krovikan Rot
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Hand = Forest; Krovikan Rot
+Exile =
+Bot1.Graveyard.Count = 3

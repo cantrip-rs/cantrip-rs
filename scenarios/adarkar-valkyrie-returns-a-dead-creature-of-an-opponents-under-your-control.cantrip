@@ -1,0 +1,65 @@
+# Adarkar Valkyrie: "{T}: When target creature other than this creature dies this turn, return that card to the battlefield under your
+# control" (CR 603.7a). The Valkyrie may not name itself. Bot1 names Bot2's Memnite and kills it with Shock: it returns under Bot1's
+# control. The ability triggers once and the returned Memnite is a new object (CR 603.7b, 400.7): a second Shock puts it in Bot2's
+# graveyard for good.
+
+[Bot1 Deck]
+Mox Pearl
+Mana Vault
+Black Lotus
+Adarkar Valkyrie
+Mox Ruby
+Shock
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Adarkar Valkyrie.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Adarkar Valkyrie.Activate(Bot1.Battlefield.Adarkar Valkyrie)
+Bot1.Battlefield.Adarkar Valkyrie.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Stack = Adarkar Valkyrie
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Graveyard =
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Adarkar Valkyrie; Mana Vault; Mountain; Mox Pearl; Mox Ruby
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite

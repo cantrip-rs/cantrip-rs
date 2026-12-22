@@ -1,0 +1,63 @@
+# Flesh (CR 608.2c, 608.2h): "Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is the power of
+# the card you exiled." Bot2's Ornithopter (power 0) is killed by Bot1's Blood on T3 (Grizzly Bears deals 2 to its
+# 0/2 body). On T5 Flesh exiles that Ornithopter card from Bot2's graveyard and puts no counter on Bot1's Grizzly Bears, which
+# stays on the battlefield at power 2. Blood is cast from the first copy; the second copy is drawn on T3 and cast as Flesh.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Mountain
+Flesh // Blood
+Swamp
+Flesh // Blood
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flesh // Blood.Cast(Ability: Blood)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flesh // Blood.Cast(Ability: Flesh)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Ornithopter
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Flesh // Blood; Flesh // Blood

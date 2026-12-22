@@ -1,0 +1,50 @@
+# Appeal, {G}: X is the number of creatures Bot1 controls as it resolves, two (Bot2's don't count), so Memnite is a 3/3 with trample. A
+# third creature cast afterwards changes nothing (CR 611.2a, the ruling). Blocked by the 0/2 Ornithopter, Memnite deals 1 to Bot2. Next turn it is a
+# 1/1 without trample.
+
+[Bot1 Deck]
+Mox Emerald
+Memnite
+Ornithopter
+Phyrexian Walker
+Appeal // Authority
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Appeal // Authority.Cast(Bot1.Battlefield.Memnite; Ability: Appeal)
+? Stack.Appeal.ManaValue = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)

@@ -1,0 +1,40 @@
+# Sand Augury (CR 701.22, 121.1): "Scry 1, then draw a card." On turn 1 Bot1 casts the Adventure for {1}{U} (Mox Sapphire and an
+# Island) and the scry looks at exactly one card, the Forest on top of the library. Bot1 puts it on the bottom (CR 701.22a), then
+# draws the Mountain (CR 121.1). The next top card is an Island. Hand: 7 opening (Young Blue Dragon, Sapphire, Jet, Island x4);
+# Island played, Sapphire and Jet cast, Adventure cast: Island x3; draw: Mountain = 4. Library 23 - 7 - 1 = 15.
+
+[Bot1 Deck]
+Young Blue Dragon
+Mox Sapphire
+Mox Jet
+Island x4
+Forest
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Young Blue Dragon.Cast(Ability: Sand Augury)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Young Blue Dragon
+? Bot1.Library.Top = Island
+
+[Expect]
+Turn = 1
+Exile = Young Blue Dragon
+Bot1.Library.Count = 15
+Bot1.Hand.Count = 4

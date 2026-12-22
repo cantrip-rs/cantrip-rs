@@ -1,0 +1,83 @@
+# Odunos River Trawler's enters-the-battlefield trigger returns target enchantment creature card from Bot1's graveyard. Bot2's
+# Shock kills Bot1's Ornithopter (an artifact creature, not an enchantment) and then two Appendage Amalgams (enchantment creatures).
+# With two Amalgams to choose from, the trigger's target prompt is offered; it refuses the Ornithopter card and returns one Amalgam.
+# Its {W}, sacrifice ability is refused for the Ornithopter.
+[Bot1 Deck]
+Appendage Amalgam
+Appendage Amalgam
+Ornithopter
+Odunos River Trawler
+Swamp x4
+Plains
+Swamp x20
+[Bot2 Deck]
+Shock
+Shock
+Shock
+Mountain x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Appendage Amalgam.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Appendage Amalgam)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Appendage Amalgam.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Appendage Amalgam)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Odunos River Trawler.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Ornithopter)
+Bot1.Target(Appendage Amalgam)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Odunos River Trawler.Activate(Target: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Appendage Amalgam; Ornithopter

@@ -1,0 +1,46 @@
+# Retrieve Prey: "Until the end of your next turn, you may cast that card." It resolves on turn 3 and Bot1 does not cast the Elves on turn 5.
+# On turn 7 it may no longer cast them.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Tlincalli Hunter
+Mox Emerald
+Forest
+Island x9
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tlincalli Hunter.Cast(Ability: Retrieve Prey; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Exile = Llanowar Elves; Tlincalli Hunter
+
+[T7 Bot1.Main1]
+! Bot1.Exile.Llanowar Elves.Cast
+
+[Expect]
+Turn = 7
+Exile = Llanowar Elves; Tlincalli Hunter

@@ -1,0 +1,45 @@
+# Chronomancer: "{1}, {T}, Sacrifice another artifact: Draw a card." Cast on turn 3, it is used on turn 5. The sacrifice may be
+# neither Chronomancer itself, an artifact but not another one, nor Mountain, which is no artifact; Memnite is sacrificed. Mox Pearl
+# pays the {1}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Chronomancer
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chronomancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Chronomancer.Activate
+! Bot1.Choose(Chronomancer)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Chronomancer
+Bot1.Battlefield.Chronomancer.Tapped = true
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 17

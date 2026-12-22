@@ -1,0 +1,30 @@
+# Glacial Ray: "deals 2 damage to any target" (CR 120.3), cast alone at Bot2. Bot1 pays {1}{R} from exactly a Mox Ruby and a
+# Mox Sapphire: the pool is empty straight after paying, so the cost is exact. Bot2 goes from 20 to 18 and nothing else moves.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glacial Ray.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Glacial Ray
+Bot1.Battlefield = Mox Ruby; Mox Sapphire

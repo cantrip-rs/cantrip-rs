@@ -1,0 +1,6 @@
+{
+  "name": "Ticked Off",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)"
+}

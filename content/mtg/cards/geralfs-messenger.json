@@ -1,0 +1,8 @@
+{
+  "name": "Geralf's Messenger",
+  "manaCost": "{B}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature enters tapped.\nWhen this creature enters, target opponent loses 2 life.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)"
+}

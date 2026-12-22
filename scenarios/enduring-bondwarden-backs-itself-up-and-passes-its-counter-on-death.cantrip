@@ -1,0 +1,55 @@
+# Backup 1 (CR 702.165a) on itself: Enduring Bondwarden is 1/2 with its counter, and keeps its printed dies trigger. Bot2 Bolts it on
+# turn 4; the trigger may go on Mother of Runes or
+# Memnite but not on Bot2's Wall of Wood ("creature you control"). Bot1 puts the counter on Mother; Memnite and the Wall get none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mother of Runes
+Enduring Bondwarden
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Mountain
+Lightning Bolt
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Enduring Bondwarden.Cast
+Bot1.Target(Enduring Bondwarden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Enduring Bondwarden)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Wall of Wood)
+Bot1.Target(Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Enduring Bondwarden
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mother of Runes.Power = 2
+Bot2.Battlefield.Wall of Wood.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

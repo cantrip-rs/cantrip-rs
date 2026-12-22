@@ -1,0 +1,45 @@
+# Muck Drubb's madness cost is {2}{B} (CR 702.35a). On turn 1 Bot1 casts Mox Jet, Mox Sapphire and Mox Pearl, then casts
+# Faithless Looting with Mountain's red. Looting draws two Forests, and Bot1 discards Muck Drubb and a Forest. Muck
+# Drubb's madness trigger is paid from the pool of Mox Jet (B), Mox Sapphire (U) and Mox Pearl (W): exactly {2}{B}. The
+# pool is empty afterwards, and Muck Drubb enters the battlefield with no spell to target.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Muck Drubb
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Muck Drubb; Forest)
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Sapphire; Muck Drubb
+Bot1.Graveyard = Faithless Looting; Forest
+Bot1.Hand.Count = 2
+Exile.Count = 0

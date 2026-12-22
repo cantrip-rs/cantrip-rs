@@ -1,0 +1,31 @@
+# Poisonous 1 gives a counter only for combat damage dealt to a player (CR 702.70a): Bot2's Ornithopter (0/2, flying)
+# blocks Bot1's Virulent Sliver on turn 3. The Sliver's 1 damage goes to the creature, so Bot2 gets no poison and stays at
+# 20 life.
+
+[Bot1 Deck]
+Virulent Sliver
+Forest
+Forest x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Virulent Sliver.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Virulent Sliver > Bot2)
+Bot2.Block(Ornithopter > Virulent Sliver)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Poison = 0
+Bot1.Poison = 0

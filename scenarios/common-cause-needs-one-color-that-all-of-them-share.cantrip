@@ -1,0 +1,58 @@
+# Common Cause asks for one color that all the nonartifact creatures are. Green and white Watchwolf and white and blue Talon Trooper
+# share white. Green and blue Gaea's Skyfolk shares a color with each of the two, but no color is common to the three, so all of them
+# lose the +2/+2.
+
+[Bot1 Deck]
+Black Lotus
+Common Cause
+Mox Pearl
+Mox Emerald
+Watchwolf
+Black Lotus
+Talon Trooper
+Mox Sapphire
+Gaea's Skyfolk
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Common Cause.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Talon Trooper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watchwolf.Power = 5
+? Bot1.Battlefield.Talon Trooper.Power = 4
+? Bot1.Battlefield.Talon Trooper.Toughness = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gaea's Skyfolk.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Watchwolf.Power = 3
+Bot1.Battlefield.Watchwolf.Toughness = 3
+Bot1.Battlefield.Talon Trooper.Power = 2
+Bot1.Battlefield.Gaea's Skyfolk.Power = 2
+Bot1.Battlefield.Gaea's Skyfolk.Toughness = 2

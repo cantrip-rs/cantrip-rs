@@ -1,0 +1,48 @@
+# Splice onto Arcane (CR 702.47c-d): Bot1 casts We Say Thee Nay! (Arcane) against Bot2's Lightning Bolt and splices
+# Glacial Ray. We Say Thee Nay!'s target is the Bolt; Glacial Ray's is chosen after it, so its 2 goes to Bot2 (20 -> 18)
+# and not to the Bolt. Bot2 cannot pay {2} to save the Bolt, so it is countered. The total {2}{U}{R} is paid exactly from
+# four sources (the pool is empty after paying); Glacial Ray stays in Bot1's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+We Say Thee Nay!
+Glacial Ray
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+? Bot1.Mana =
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = We Say Thee Nay!
+Bot1.Hand = Glacial Ray; Island; Island

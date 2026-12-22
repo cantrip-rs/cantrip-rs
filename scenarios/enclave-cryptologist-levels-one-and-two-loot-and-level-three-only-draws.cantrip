@@ -1,0 +1,89 @@
+# Enclave Cryptologist (CR 711.2a): at level 1 (first of band) and level 2 (last of band) its {T} is "draw a card, then discard a
+# card" (a loot: hand unchanged, graveyard +1); at level 3 (first of next band) it only draws. Level up {1}{U}, only as a sorcery.
+
+[Bot1 Deck]
+Island x4
+Enclave Cryptologist
+Mox Pearl
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Enclave Cryptologist.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Draw a card, then discard)
+Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Enclave Cryptologist.Counters.Level = 1
+? Bot1.Battlefield.Enclave Cryptologist.Toughness = 1
+Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Draw a card, then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Bot1.Graveyard.Count = 1
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Enclave Cryptologist.Counters.Level = 2
+! Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Draw a card.)
+Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Draw a card, then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Bot1.Graveyard.Count = 2
+? Bot1.Hand.Count = 3
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Enclave Cryptologist.Counters.Level = 3
+! Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Draw a card, then discard)
+Bot1.Battlefield.Enclave Cryptologist.Activate(Ability: Draw a card.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Enclave Cryptologist.Counters.Level = 3
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2

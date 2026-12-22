@@ -1,0 +1,59 @@
+# X is the life Bot1 gained this turn (CR 119.9), not the change in its total: Healing Salve gains 3, Shock costs 2, and the Treefolk are 3/3. The 3
+# life Bot2 gains does not count.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Assemble the Entmoot
+Plains
+Healing Salve
+Mox Ruby
+Shock
+Island x15
+
+[Bot2 Deck]
+Plains
+Healing Salve
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Assemble the Entmoot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+Bot1.Battlefield.Assemble the Entmoot.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treefolk Token#1.Power = 3
+Bot1.Battlefield.Treefolk Token#1.Toughness = 3
+Bot1.Battlefield.Treefolk Token#3.Power = 3
+Bot1.Battlefield.Treefolk Token#1.Tapped = true

@@ -1,0 +1,59 @@
+# In a three-player game a Rogue, Mountain Bandit, opens Earwig Squad's prowl. Its trigger targets an opponent, not Bot1,
+# and takes three cards from Bot3, whom the Bandit did not hit. Ephemerate then returns the Squad as a new object (CR 400.7)
+# whose prowl cost was not paid: no second search.
+
+[Bot1 Deck]
+Mountain Bandit
+Earwig Squad
+Ephemerate
+Black Lotus
+Gleemox x2
+Island
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Bot3 Deck]
+Plains x7
+Time Walk
+Lightning Bolt
+Memnite
+Plains x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Mountain Bandit > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Earwig Squad.Cast(Ability: Prowl)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Time Walk; Lightning Bolt; Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Earwig Squad)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Earwig Squad.SummoningSick = true
+[T1 Bot1.End]
+
+[Expect]
+Bot3.Shuffles = 1
+Bot2.Shuffles = 0
+Exile = Ephemerate; Lightning Bolt; Memnite; Time Walk

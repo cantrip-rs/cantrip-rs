@@ -1,0 +1,64 @@
+# Sleep of the Dead's escape (CR 702.138a, 601.2): it needs three OTHER cards in the graveyard, and the card itself is not
+# one of them. Turns 3 to 7 as in the escape scenario, with only two Lightning Bolts cast (Bot2 to 14). Sleep plus two Bolts
+# is three cards, but two others: on turn 9 with {2}{U} available (Island, Island, Mountain) the escape is refused. Nothing
+# is exiled.
+
+[Bot1 Deck]
+Island x2
+Mountain x2
+Sleep of the Dead
+Lightning Bolt x3
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sleep of the Dead.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.Graveyard.Sleep of the Dead.Cast(Bot2.Battlefield.Elvish Mystic; Ability: Escape; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Life = 14
+? Bot1.Life = 20
+? Exile.Count = 0
+? Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Sleep of the Dead
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Sleep of the Dead

@@ -1,0 +1,43 @@
+# Thermal Flux: "Target nonsnow permanent becomes snow until end of turn" (CR 205.4b, 115.1) and "Draw a card at the beginning of the next
+# turn's upkeep" (CR 603.7). Icehide Golem, snow already, is no target for the first mode. Memnite becomes snow; in turn 2 it no longer
+# is, and Bot1 has drawn one card in Bot2's upkeep.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Sapphire
+Icehide Golem
+Memnite
+Thermal Flux
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thermal Flux.Cast
+Bot1.Modes(becomes snow)
+! Bot1.Target(Icehide Golem)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Supertypes = Snow
+? Bot1.Hand.Count = 2
+
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 3
+
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Supertypes = (absent)
+Bot1.Hand.Count = 4

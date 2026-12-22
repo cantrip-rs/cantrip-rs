@@ -2,17 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{compleated::COMPLEATED, cost_reduction, effects, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// "+1: Tap up to one target artifact or creature. It doesn't untap during its controller's next untap step." (CR 701.26a,
-/// 502.3, 611.2a): two sentences, so two instructions (CR 608.2c). "Its controller" is whoever controls it as that untap step
-/// comes, and the effect holds a permanent already tapped as much as one this taps. None chosen, nothing happens but the cost.
-fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
-    g.tap(permanent);
-    g.end_sentence();
-    g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
-    Ok(())
-}
-
 /// "Target nonland permanent card with mana value X from your graveyard" (CR 115.1, 110.4a, 202.3, 107.3a): X is the one
 /// announced for the loyalty cost, before the target is chosen (CR 601.2b-c by way of 602.2b), and the card is judged again
 /// as the ability resolves (CR 608.2b).
@@ -55,7 +44,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             loyalty(1),
-            tap_and_keep_tapped,
+            effects::tap_and_keep_tapped,
             "+1: Tap up to one target artifact or creature. It doesn't untap during its controller's next untap step.",
         )
         .targets(&[up_to_one(targets::artifact_or_creature_filter)]),

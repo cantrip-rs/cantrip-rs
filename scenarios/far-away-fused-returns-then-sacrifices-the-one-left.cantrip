@@ -1,0 +1,49 @@
+# Far // Away fused (CR 702.102a, 702.102d): both costs paid, {1}{U} and {2}{B}, five Moxen exactly. Both target sets chosen
+# on cast: Far's creature is Bot2's first Ornithopter and Away's player is Bot2. Far is the left half, so it resolves first
+# and returns that Ornithopter; then Away makes Bot2 sacrifice the only creature left, its second Ornithopter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Far // Away
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Far // Away.Cast(Ability: Fuse)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Target(Bot2)
+? Stack.Far // Away.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Far // Away

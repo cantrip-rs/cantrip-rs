@@ -1,0 +1,58 @@
+# Gyruda, Doom of Depths: "each player mills four cards. Put a creature card with an even mana value from among the milled
+# cards onto the battlefield under your control" (CR 701.17a, 110.2a). Three players mill four each. Hill Giant (four,
+# Bot2's) and Craw Wurm (six, Bot3's) are even creature cards. Refused: Wind Drake (three, odd), Counterspell (two, no
+# creature), both even creatures together, and none at all, since it is no "may". The Hill Giant enters under Bot1's control.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Black Lotus
+Gyruda, Doom of Depths
+Swamp x2
+Swamp
+Wind Drake
+Swamp x12
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Counterspell
+Island x10
+
+[Bot3 Deck]
+Island x7
+Craw Wurm
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gyruda, Doom of Depths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+! Bot1.Choose(Wind Drake)
+! Bot1.Choose(Counterspell)
+! Bot1.Choose(Hill Giant; Craw Wurm)
+! Bot1.Choose()
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Gyruda, Doom of Depths; Hill Giant; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Hill Giant.Tapped = false
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield =
+Bot3.Graveyard.Count = 4

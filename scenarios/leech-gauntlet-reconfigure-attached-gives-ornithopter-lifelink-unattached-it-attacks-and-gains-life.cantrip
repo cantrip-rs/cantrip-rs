@@ -1,0 +1,74 @@
+# Leech Gauntlet: a 2/2 lifelink artifact creature with reconfigure {4}. Cast on turn three for {1}{B} (two Swamps; empty pool after).
+# On turn five it is refused attaching to itself (mana untapped: another creature only) and refused in the declare attackers step
+# (sorcery speed). Attached to the Ornithopter in the second main phase for {4} (Sol Ring and two Swamps) it is no longer a creature
+# (Types = Artifact), and the Ornithopter gains lifelink ("equipped creature" line; it stays 0/2 flying). On turn seven it is
+# unattached for {4} and attacks as a 2/2 lifelink creature (its own printed lifelink): Bot1 gains 2 (20 -> 22) and Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Sol Ring
+Ornithopter
+Leech Gauntlet
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Leech Gauntlet.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Leech Gauntlet.Types = Artifact; Creature
+? Bot1.Battlefield.Leech Gauntlet.Keywords = Lifelink
+? Bot1.Battlefield.Leech Gauntlet.Power = 2
+? Bot1.Battlefield.Leech Gauntlet.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Leech Gauntlet.Activate(Leech Gauntlet; Ability: Attach)
+Bot1.Pass
+Bot1.Attack(Ornithopter > Bot2)
+! Bot1.Battlefield.Leech Gauntlet.Activate(Bot1.Battlefield.Ornithopter; Ability: Attach)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Leech Gauntlet.Activate(Bot1.Battlefield.Ornithopter; Ability: Attach)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Leech Gauntlet.Types = Artifact
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Lifelink
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Leech Gauntlet.Activate(Ability: Unattach)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Leech Gauntlet.Types = Artifact; Creature
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Pass
+Bot1.Attack(Leech Gauntlet > Bot2)
+
+[T7 Bot1.Main2]
+[Expect]
+Turn = 7
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Leech Gauntlet.Power = 2
+Bot1.Battlefield.Leech Gauntlet.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying

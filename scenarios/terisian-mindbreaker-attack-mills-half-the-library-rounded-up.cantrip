@@ -1,0 +1,56 @@
+# Terisian Mindbreaker: "Whenever this creature attacks, defending player mills half their library, rounded up" (CR 701.17a, 107.1a).
+# Black Lotus and four Moxen pay the {7} on turn 1, so the 6/4 attacks on turn 3. Bot2 has 15 cards in library then (it discarded
+# one to hand size at the end of turn 2), so the trigger mills 8 (half of 15, rounded up). Bot2's graveyard is 1 + 8 = 9; Bot2 takes 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Terisian Mindbreaker
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Terisian Mindbreaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Library.Count = 15
+Bot1.Attack(Terisian Mindbreaker > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 9
+? Bot2.Life = 14
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot2.Graveyard.Count = 9
+Bot1.Battlefield.Terisian Mindbreaker.Power = 6
+Bot1.Battlefield.Terisian Mindbreaker.Toughness = 4

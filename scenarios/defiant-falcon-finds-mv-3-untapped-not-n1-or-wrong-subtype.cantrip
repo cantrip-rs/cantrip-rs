@@ -1,0 +1,65 @@
+# Defiant Falcon: "{4}, {T}: Search your library for a Rebel permanent card with mana value 3 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24). It is cast on turn 3 for its 2 mana, and its ability is activated on turn 7
+# paid by 4 of the 4 lands in play, all untapped. Thermal Glider (mana value 3, a Rebel) is found and enters untapped as printed.
+# Mighty Mutanimals (mana value 4) and Misshapen Fiend (not a Rebel) are not on offer.
+
+[Bot1 Deck]
+Defiant Falcon
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Thermal Glider
+Mighty Mutanimals
+Misshapen Fiend
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Defiant Falcon.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Defiant Falcon.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mighty Mutanimals)
+! Bot1.Search(Misshapen Fiend)
+Bot1.Search(Thermal Glider)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Defiant Falcon.Tapped = true
+Bot1.Battlefield.Thermal Glider.Tapped = false
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1

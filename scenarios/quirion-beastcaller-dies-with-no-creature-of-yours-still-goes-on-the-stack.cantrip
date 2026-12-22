@@ -1,0 +1,62 @@
+# Quirion Beastcaller gets a +1/+1 counter when Bot1 casts its Ornithopter (X = 1). Flame Slash #1 kills Bot1's Ornithopter,
+# then Flame Slash #2 kills Quirion. "Distribute X +1/+1 counters among any number of target creatures you control" allows no
+# targets, so its trigger still goes on the stack with none (Stack.Count = 1); it resolves and puts nothing anywhere.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Quirion Beastcaller
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Mountain
+Flame Slash
+Flame Slash
+Ornithopter
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quirion Beastcaller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quirion Beastcaller.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Quirion Beastcaller)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

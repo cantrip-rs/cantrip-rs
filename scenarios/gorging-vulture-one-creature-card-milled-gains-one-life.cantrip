@@ -1,0 +1,45 @@
+# Gorging Vulture: "When this creature enters, mill four cards. You gain 1 life for each creature card milled this way." Bot1 casts it
+# for {2}{B} from three Moxes on turn 1. The top four of the library are Ornithopter, Swamp, Swamp, Swamp: exactly one creature card is
+# milled, so Bot1 gains 1 (20 -> 21), not 0 and not 2. Library 10 -> 6, graveyard 4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Gorging Vulture
+Swamp
+Swamp
+Swamp
+Ornithopter
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorging Vulture.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Gorging Vulture.Power = 2
+Bot1.Life = 21
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 6

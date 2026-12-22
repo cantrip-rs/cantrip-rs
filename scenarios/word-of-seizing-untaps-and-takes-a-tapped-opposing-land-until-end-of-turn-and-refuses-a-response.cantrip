@@ -1,0 +1,47 @@
+# Word of Seizing untaps the target permanent and gives its caster control of it until end of turn (CR 613.1b, 611.2a).
+# Bot2 taps its Island on its own turn; Bot1 casts Word on it, and Bot1 now controls an untapped Island. Bot2's Lightning
+# Bolt, castable with its untapped Mountain at a legal target, is refused while Word is on the stack (CR 702.61a). At the
+# next turn the Island is Bot2's again (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Word of Seizing
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Word of Seizing.Cast(Bot2.Battlefield.Island)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Island.Tapped = false
+? Bot2.Battlefield = Mountain
+[T5 Bot1.Main1]
+? Bot2.Battlefield = Island; Mountain
+? Bot1.Battlefield = Mountain; Mox Ruby
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

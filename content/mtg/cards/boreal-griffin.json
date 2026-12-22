@@ -1,0 +1,11 @@
+{
+  "name": "Boreal Griffin",
+  "manaCost": "{3}{W}{W}",
+  "type": "Snow Creature — Griffin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\n{S}: This creature gains first strike until end of turn. ({S} can be paid with one mana from a snow source.)",
+  "keywords": [
+    "Flying"
+  ]
+}

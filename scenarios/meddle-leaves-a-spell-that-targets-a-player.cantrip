@@ -1,0 +1,39 @@
+# Meddle: "that target is a creature" is judged as it resolves, so a Lightning Bolt aimed at Bot1 may be targeted and is left alone, though two
+# creatures are in play that it could be moved to: Bot1 goes to 17.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Meddle
+Memnite
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meddle.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Battlefield = Island; Mox Sapphire; Memnite; Ornithopter
+Bot1.Graveyard = Meddle

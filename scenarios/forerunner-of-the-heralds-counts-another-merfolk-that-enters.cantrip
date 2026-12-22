@@ -1,0 +1,59 @@
+# Forerunner of the Heralds: "Whenever another Merfolk you control enters, put a +1/+1 counter on this creature." Forerunner
+# entering (turn 1) adds nothing to itself: "another". Turn 3 Bot1 casts Coral Merfolk, found and put on top on turn 1, and it
+# enters: one counter, a 4/3 Forerunner (CR 603.2, 603.6a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Forerunner of the Heralds
+Island
+Island
+Merfolk Cave-Diver
+Island x4
+Coral Merfolk
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forerunner of the Heralds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Coral Merfolk)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forerunner of the Heralds.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Forerunner of the Heralds.Power = 4
+Bot1.Battlefield.Forerunner of the Heralds.Toughness = 3
+Bot1.Battlefield.Forerunner of the Heralds.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Coral Merfolk.Power = 2

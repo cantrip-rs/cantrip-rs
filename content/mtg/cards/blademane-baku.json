@@ -1,0 +1,8 @@
+{
+  "name": "Blademane Baku",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this creature.\n{1}, Remove X ki counters from this creature: For each counter removed, this creature gets +2/+0 until end of turn."
+}

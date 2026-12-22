@@ -1,0 +1,46 @@
+# Exiling the top card of your library is part of the cost of both abilities of Storm Elemental: with no card there it can't be paid (CR
+# 118.3). In turn 3 Bot1's library holds one card; it pays for one activation, and with {U} in the pool neither ability may be activated
+# again.
+
+[Bot1 Deck]
+Mox Sapphire
+Mana Vault
+Black Lotus
+Storm Elemental
+Island
+Ornithopter
+Island
+Island
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Storm Elemental.Cast
+Bot1.Hand.Island.Play
+
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Storm Elemental.Activate(Ability: If the exiled card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 0
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Storm Elemental.Activate(Ability: If the exiled card; Cost: short)
+! Bot1.Battlefield.Storm Elemental.Activate(Ability: Tap target creature; Cost: short)
+
+[Expect]
+Exile = Plains
+Bot1.Battlefield.Storm Elemental.Power = 3

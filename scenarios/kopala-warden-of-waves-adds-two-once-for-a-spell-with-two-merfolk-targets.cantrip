@@ -1,0 +1,43 @@
+# Kopala, Warden of Waves: a spell that targets two Merfolk you control costs {2} more, not {4}. On turn 4 Bot2's Twin Bolt
+# ({1}{R}) at Kopala and Bot1's other Merfolk is paid with exactly four mana (CR 601.2f).
+
+[Bot1 Deck]
+Black Lotus
+Kopala, Warden of Waves
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Twin Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kopala, Warden of Waves.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Twin Bolt.Cast
+Bot2.Divide(Kopala, Warden of Waves: 1; Merfolk of the Pearl Trident: 1)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Merfolk of the Pearl Trident; Black Lotus
+Bot1.Battlefield.Kopala, Warden of Waves.Damage = 1

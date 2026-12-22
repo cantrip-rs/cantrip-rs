@@ -1,0 +1,71 @@
+# Colossal Dreadmask (living weapon): cast on turn three for exactly {4}{G}{G} (Forest from turn one, Forest from turn three, Sol Ring CC,
+# Mox Jet B, Mox Pearl W; empty pool afterwards). The Germ is a 6/6 with trample (+6/+6 and trample; 0/0 base). On turn five the 6/6
+# Germ attacks for 6 (20 -> 14); equip is refused in the declare attackers step (sorcery speed). In the second main phase equipping the Ornithopter for exactly {3}{G}{G} (three Forests and Sol Ring)
+# leaves the pool empty at once (a cost one less would leave mana behind), the Ornithopter becomes 6/8 with trample, and the 0/0 Germ
+# dies (living weapon CR 702.92a, equip CR 702.6a, trample CR 702.19a).
+
+[Bot1 Deck]
+Colossal Dreadmask
+Sol Ring
+Mox Jet
+Mox Pearl
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Colossal Dreadmask.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 6
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 6
+? Bot1.Battlefield.Phyrexian Germ Token.Keywords = Trample
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+! Bot1.Battlefield.Colossal Dreadmask.Activate(Ornithopter; Ability: Equip)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Colossal Dreadmask.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Colossal Dreadmask.AttachedTo = Ornithopter
+? Bot1.Battlefield.Ornithopter.Power = 6
+? Bot1.Battlefield.Ornithopter.Toughness = 8
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Battlefield.Colossal Dreadmask.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 6
+Bot1.Battlefield.Ornithopter.Toughness = 8
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+Bot1.Battlefield.Phyrexian Germ Token = (absent)

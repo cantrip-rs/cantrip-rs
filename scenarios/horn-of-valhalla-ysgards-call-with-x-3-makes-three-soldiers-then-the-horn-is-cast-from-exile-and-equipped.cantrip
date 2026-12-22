@@ -1,0 +1,63 @@
+# Horn of Valhalla // Ysgard's Call (CR 716). Turn 1: Ysgard's Call with X=3 ({3}{W}{W}) makes three 1/1 white Soldiers, and the Horn is
+# exiled. Turn 3: the Horn is cast from exile for {1}{W} and equipped to Soldier Token#1 for {3}; three creatures are counted, so the
+# equipped Soldier is 4/4 and the others stay 1/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Horn of Valhalla
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Horn of Valhalla.Cast(Ability: Ysgard's Call; X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Horn of Valhalla
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot1.Battlefield.Soldier Token#3.Colors = White
+? Bot1.Battlefield.Soldier Token#4 = (absent)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Horn of Valhalla.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horn of Valhalla.Subtypes = Equipment
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Horn of Valhalla.Activate(Ability: Equip {3}; Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+? Bot1.Battlefield.Soldier Token#1.Power = 4
+? Bot1.Battlefield.Soldier Token#1.Toughness = 4
+? Bot1.Battlefield.Soldier Token#2.Power = 1
+? Bot1.Battlefield.Soldier Token#3.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 4
+Bot1.Battlefield.Soldier Token#2.Power = 1

@@ -1,0 +1,70 @@
+# "Whenever a Sliver deals combat damage to a player, its controller may draw a card" (CR 510.2, 121.3, 603.2): Bot1's
+# Winged Sliver has power 1, and a 1-damage hit is still combat damage to a player, so the trigger fires for Bot1 (the
+# Winged Sliver's controller): Bot1 is asked and accepts. Bot1 draws on turn 3 and turn 5 and casts Mox Sapphire, an Island
+# and the Winged Sliver on turn 3: hand 7 at the end, after the accepted draw. A break that triggers only on combat damage
+# of more than one never asks Bot1, so the script fails.
+
+[Bot1 Deck]
+Mox Sapphire
+Winged Sliver
+Island x20
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Synapse Sliver
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Synapse Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Winged Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Winged Sliver > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 7

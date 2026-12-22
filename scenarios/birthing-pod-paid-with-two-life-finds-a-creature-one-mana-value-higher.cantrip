@@ -1,0 +1,63 @@
+# Birthing Pod: the {G/P} is paid with 2 life when no green source is there to pay it (CR 107.4f, 601.2b), both when the Pod is cast
+# and when its ability is activated. With no Mox Emerald in the deck, Bot1 casts the Pod with three moxen and 2 life (Life 18), then on
+# turn 3 pays {1} from Island and 2 life (Life 16), sacrificing Ornithopter (mana value 0) to find a mana value 1 creature: Brass Man.
+# The one-past-the-limit creature, Grizzly Bears (mana value 2), is refused; the search is for a creature card only.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Birthing Pod
+Ornithopter
+Island
+Island
+Island
+Brass Man
+Grizzly Bears
+Sol Ring
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Birthing Pod.Cast
+Bot1.Modes(1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Life = 18
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Birthing Pod.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Island.Activate
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+? Bot1.Life = 16
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Brass Man)
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Brass Man.Tapped = false
+Bot1.Battlefield.Birthing Pod.Tapped = true
+Bot1.Life = 16
+Bot1.Library.Count = 11

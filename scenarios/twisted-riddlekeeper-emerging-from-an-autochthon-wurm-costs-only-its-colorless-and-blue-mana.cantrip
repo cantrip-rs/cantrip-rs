@@ -1,0 +1,65 @@
+# Emerge {5}{C}{U} (CR 702.119a) takes only generic mana off, and no more than there is (CR 118.7a): Autochthon Wurm, mana
+# value 15, put onto the battlefield by Show and Tell on turn 1, is worth more than Twisted Riddlekeeper's whole emerge cost,
+# and {C}{U} is still to pay. Four blue mana on turn 3 are refused, for {C} is paid with colorless mana only (CR 107.4c); on
+# turn 5 a Wastes and four green are refused for want of blue, and with one blue added it is cast for {C}{U}, four green left
+# over.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Autochthon Wurm
+Twisted Riddlekeeper
+Wastes
+Gleemox
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Twisted Riddlekeeper.Cast(Ability: Emerge; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Twisted Riddlekeeper.Cast(Ability: Emerge; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Twisted Riddlekeeper.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+Bot1.Target()
+? Bot1.Mana = {G}{G}{G}{G}
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Autochthon Wurm; Show and Tell
+Bot1.Battlefield.Twisted Riddlekeeper.Tapped = false

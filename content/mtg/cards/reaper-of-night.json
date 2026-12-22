@@ -1,0 +1,14 @@
+{
+  "name": "Reaper of Night",
+  "manaCost": "{5}{B}{B}",
+  "type": "Creature — Specter",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Whenever this creature attacks, if defending player has two or fewer cards in hand, it gains flying until end of turn.",
+  "adventure": {
+    "name": "Harvest Fear",
+    "manaCost": "{3}{B}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Target opponent discards two cards. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

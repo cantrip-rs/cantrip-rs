@@ -1,0 +1,68 @@
+# Abominable Treefolk has trample (CR 702.19b): on turn 7 its 3 power (two snow lands and itself) assigns 2 to Bot2's 0/2 Ornithopter, the
+# lethal damage for it, and the other 1 tramples over to Bot2 (20 to 19). Bot2's Grizzly Bears is still tapped from the turn-5 trigger on
+# turn 7 (it untaps on turn 8), so the Ornithopter is the only creature that can block.
+
+[Bot1 Deck]
+Abominable Treefolk
+Forest
+Snow-Covered Island
+Snow-Covered Island
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abominable Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Abominable Treefolk > Bot2)
+Bot2.Block(Ornithopter > Abominable Treefolk)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Grizzly Bears.Tapped = true

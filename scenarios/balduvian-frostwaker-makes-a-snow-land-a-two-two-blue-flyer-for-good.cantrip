@@ -1,0 +1,47 @@
+# Balduvian Frostwaker: "Target snow land becomes a 2/2 blue Elemental creature with flying. It's still a land." No duration is stated, so
+# the change lasts (CR 611.2a; the 2006-07-15 ruling). In turn 3 Bot1's Snow-Covered Island becomes a creature; in turn 5 it still is one
+# and attacks for 2.
+
+[Bot1 Deck]
+Snow-Covered Island
+Balduvian Frostwaker
+Mox Sapphire
+Mana Vault
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Balduvian Frostwaker.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Balduvian Frostwaker.Activate(Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balduvian Frostwaker.Tapped = true
+? Bot1.Battlefield.Snow-Covered Island.Colors = Blue
+? Bot1.Battlefield.Snow-Covered Island.Keywords = Flying
+
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Snow-Covered Island.Types = Land; Creature
+? Bot1.Battlefield.Snow-Covered Island.Subtypes = Elemental; Island
+Bot1.Attack(Snow-Covered Island > Bot2)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Snow-Covered Island.Power = 2
+Bot1.Battlefield.Snow-Covered Island.Toughness = 2

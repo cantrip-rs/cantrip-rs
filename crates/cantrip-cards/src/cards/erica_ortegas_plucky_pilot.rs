@@ -2,13 +2,14 @@ use cantrip_api::*;
 use cantrip_mechanics::{hand, lands, triggers};
 use cantrip_oracle as oracle;
 
-/// "You may put a land card from your hand onto the battlefield. If you do" (CR 608.2c, 608.2d): only an actual entry
-/// creates the delayed ability, controlled by the player who controlled this triggered ability as it resolved (CR 603.7e).
+/// "You may put a land card from your hand onto the battlefield. If you do" (CR 608.2c, 608.2d): choosing to creates
+/// the delayed ability, whatever a replacement then made of the entry (CR 118.12), controlled by the player who controlled this
+/// triggered ability as it resolved (CR 603.7e).
 fn put_land_and_return_one_later(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(entered) = hand::may_put_onto_battlefield(g, item.controller, item.object, |c| c.is(CardType::Land))? else {
+    let Some(land) = hand::may_put_onto_battlefield(g, item.controller, item.object, |c| c.is(CardType::Land))? else {
         return Ok(());
     };
-    if !g.is_on_battlefield(entered) {
+    if g.obj(land).zone.is(ZoneKind::Hand) {
         return Ok(());
     }
     g.end_sentence();

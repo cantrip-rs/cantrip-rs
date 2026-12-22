@@ -1,0 +1,52 @@
+# Guan Yu, Sainted Warrior (Horsemanship: it can't be blocked except by creatures with horsemanship): Bot2's Bog Rats has no
+# horsemanship, so it is refused as a blocker of Guan Yu on turn 5. Guan Yu's 3 damage goes through and Bot2 goes to 17.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Guan Yu, Sainted Warrior
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Bog Rats
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Guan Yu, Sainted Warrior.Cast
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+[T5 Bot1.Attackers]
+Bot1.Attack(Guan Yu, Sainted Warrior > Bot2)
+! Bot2.Block(Bog Rats > Guan Yu, Sainted Warrior)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Guan Yu, Sainted Warrior.Power = 3
+Bot2.Battlefield.Bog Rats.Power = 1

@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "As long as this creature has three or more counters on it" (CR 122.1): counters of any kind, added up.
 fn has_three_or_more_counters(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
-    source == affected && q.state().obj(source).counter_array().iter().map(|&n| n.max(0) as i32).sum::<i32>() >= 3
+    source == affected && q.state().obj(source).counters_in_all() >= 3
 }
 
 /// "Put a +1/+1 counter on this creature. Scry 1." The counter goes only on this creature while it is still on the

@@ -1,0 +1,51 @@
+# Ashaya's Enduring Bond is a legendary sorcery: "A player can't cast a legendary sorcery spell unless that player controls a
+# legendary creature or a legendary planeswalker" (CR 205.4e). On turn 3 Bot1 has {R}{R}{G} in its pool for the {1}{R}{G} and controls
+# a creature that is not legendary (Grizzly Bears); the legendary creature on the battlefield (Zurgo Stormrender) is Bot2's. The cast
+# is refused though the mana is there.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Ashaya's Enduring Bond
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Zurgo Stormrender
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Zurgo Stormrender.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{R}{G}
+! Bot1.Hand.Ashaya's Enduring Bond.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Emerald; Grizzly Bears
+Bot2.Battlefield.Zurgo Stormrender.Power = 3
+Bot1.Hand = Ashaya's Enduring Bond; Island; Island; Island

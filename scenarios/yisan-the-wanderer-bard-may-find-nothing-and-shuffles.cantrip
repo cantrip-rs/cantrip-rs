@@ -1,0 +1,47 @@
+# A search for a card with a stated quality may fail to find (CR 701.23b): Bot1 finds nothing though Willow Elf is in
+# the library, which is shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Yisan, the Wanderer Bard
+Forest
+Forest
+Mox Emerald
+Forest
+Forest
+Forest
+Willow Elf
+Memnite
+Forest x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Yisan, the Wanderer Bard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Yisan, the Wanderer Bard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Yisan, the Wanderer Bard
+Bot1.Shuffles = 1

@@ -1,0 +1,28 @@
+# Bot1 controls no creature as it casts Lifestream's Blessing, though Bot2 does: X is 0 and Bot1 draws nothing.
+
+[Bot1 Deck]
+Lifestream's Blessing
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lifestream's Blessing.Cast
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 5

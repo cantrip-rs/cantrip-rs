@@ -1,0 +1,56 @@
+# Hivestone costs {2}: one mana is short, two pay it exactly. "Creatures you control are Slivers in addition to their other
+# creature types" (CR 205.1b): Bot1's Memnite is a Construct and a Sliver, and Talon Sliver gives it first strike. Hivestone
+# itself, no creature, Bot2's Memnite, and Bot1's Memnite spell on the stack are not Slivers.
+
+[Bot1 Deck]
+Mox Pearl
+Hivestone
+Mox Jet
+Memnite
+Talon Sliver
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hivestone.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hivestone.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+? Stack.Memnite.Subtypes = Construct
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Sliver
+? Bot1.Battlefield.Hivestone.Subtypes = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Subtypes = Construct
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Talon Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Hivestone; Memnite; Mox Jet; Mox Pearl; Talon Sliver
+Bot2.Graveyard = Memnite

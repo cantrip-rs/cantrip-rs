@@ -53,7 +53,7 @@ const TURN: Words = Words {
 };
 
 /// An object about to receive a timestamp with others.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub(crate) struct Receiving {
     pub object: ObjectId,
     /// Its controller, or its owner where it has none.
@@ -76,14 +76,14 @@ pub(crate) struct Receiving {
 impl Receiving {
     /// The permanent `entering` makes.
     pub fn entering(cx: &Cx, entering: &Entering) -> Receiving {
-        let mut row = *cx.s().obj(entering.object);
+        let mut row = cx.s().obj(entering.object).clone();
         // What turned it face down is on the object it still is, not among what it enters with (`ops::arrive`).
         let face_down = crate::ops::turned_face_down(cx, &row).is_some();
         row.copy = entering.copy;
         row.transformed = entering.transformed;
         // Only what a bestowed spell becomes is bestowed (CR 702.103b, 400.7).
         row.bestowed &= cantrip_api::enters_as_spell(cx.s(), entering.object);
-        let mut one = Receiving::of(cx, entering.object, entering.controller, row, entering.attach, face_down);
+        let mut one = Receiving::of(cx, entering.object, entering.controller, &row, entering.attach, face_down);
         one.entering = Some(Entering { object: ObjectId::NONE, ..*entering });
         // The keyword counters it enters with have its timestamp (CR 613.7c), and hone counters act on what it is attached to
         // (CR 122.1j).
@@ -98,7 +98,7 @@ impl Receiving {
 
     /// The card `object` put into `zone`, its owner's: what its static abilities do that function there (CR 113.6b).
     pub fn put(cx: &Cx, object: ObjectId, zone: ZoneKind) -> Receiving {
-        let row = *cx.s().obj(object);
+        let row = cx.s().obj(object);
         let cards = cx.cards();
         let mut one = Receiving::blank(object, row.owner, row);
         one.idle = !(matches!(zone, ZoneKind::Graveyard | ZoneKind::Exile | ZoneKind::Command) && cards.statics[row.card.0 as usize]);
@@ -108,24 +108,24 @@ impl Receiving {
         one
     }
 
-    fn blank(object: ObjectId, player: PlayerId, row: Obj) -> Receiving {
-        Receiving { object, player, does: Footprint::NONE, lends: Footprint::NONE, host: None, changes_itself: false, face_down: false, row, entering: None, idle: false }
+    fn blank(object: ObjectId, player: PlayerId, row: &Obj) -> Receiving {
+        Receiving { object, player, does: Footprint::NONE, lends: Footprint::NONE, host: None, changes_itself: false, face_down: false, row: row.clone(), entering: None, idle: false }
     }
 
-    fn of(cx: &Cx, object: ObjectId, player: PlayerId, row: Obj, host: Option<ObjectId>, face_down: bool) -> Receiving {
+    fn of(cx: &Cx, object: ObjectId, player: PlayerId, row: &Obj, host: Option<ObjectId>, face_down: bool) -> Receiving {
         let cards = cx.cards();
         let mut one = Receiving::blank(object, player, row);
         one.host = host;
         one.face_down = face_down;
         // A face-down permanent has no static ability, and turned face up it has a new timestamp (CR 708.2a, 613.7f).
         if !face_down {
-            for text in cards.texts(cx.s(), &row) {
+            for text in cards.texts(cx.s(), row) {
                 one.does = one.does.union(footprint(cards, text));
                 one.lends = one.lends.union(cards.lent[text.0 as usize]);
                 one.changes_itself |= cards.becoming[text.0 as usize].itself;
             }
             // A Room's doors are unlocked later, and it keeps its timestamp (CR 709.5).
-            if let Some((left, right)) = cards.halves[cards.current(&row).0 as usize] {
+            if let Some((left, right)) = cards.halves[cards.current(row).0 as usize] {
                 one.does = one.does.union(footprint(cards, left)).union(footprint(cards, right));
             }
         }
@@ -216,12 +216,12 @@ fn around(cx: &Cx, receiving: &[Receiving]) -> Around {
 
 /// Whether `a` and `b` are the same but for which object each is.
 fn alike(a: &Receiving, b: &Receiving) -> bool {
-    let (x, mut y) = (a.row, b.row);
+    let (x, mut y) = (&a.row, b.row.clone());
     y.timestamp = x.timestamp;
     y.controlled_since = x.controlled_since;
     y.spent = x.spent;
     y.zone = x.zone;
-    a.player == b.player && a.host == b.host && a.entering == b.entering && x == y
+    a.player == b.player && a.host == b.host && a.entering == b.entering && *x == y
 }
 
 /// The places of `receiving` in the order their timestamps have (CR 613.7m), earliest first: the active player's first, then each
@@ -236,6 +236,11 @@ fn chosen_in(cx: &mut Cx, receiving: &[Receiving], words: Words) -> R<Vec<usize>
     if receiving.len() < 2 {
         return Ok((0..receiving.len()).collect());
     }
+    cx.at_once(|cx| each_chosen(cx, receiving, words))
+}
+
+/// `chosen_in`'s questions, each player's known to the next (CR 101.4b, `Cx::at_once`).
+fn each_chosen(cx: &mut Cx, receiving: &[Receiving], words: Words) -> R<Vec<usize>> {
     let players: Vec<PlayerId> = cx.s().apnap().collect();
     let seat = |p: PlayerId| players.iter().position(|&q| q == p).unwrap_or(players.len());
     let mut order: Vec<usize> = (0..receiving.len()).collect();
@@ -322,7 +327,7 @@ pub(crate) fn on_the_battlefield(cx: &mut Cx, objects: &[ObjectId], gaining: New
     let receiving: Vec<Receiving> = objects
         .iter()
         .map(|&id| {
-            let mut row = *cx.s().obj(id);
+            let mut row = cx.s().obj(id).clone();
             let player = row.controller;
             let (gets_one, host) = match gaining {
                 NewTimestamp::Attached(host) => (crate::ops::attachable(cx, id, host), Some(host)),
@@ -336,7 +341,7 @@ pub(crate) fn on_the_battlefield(cx: &mut Cx, objects: &[ObjectId], gaining: New
                     (true, row.attached_to)
                 }
             };
-            let mut one = Receiving::of(cx, id, player, row, host, row.face_down);
+            let mut one = Receiving::of(cx, id, player, &row, host, row.face_down);
             // What an effect did to it tells it apart from another. Its keyword counters keep their own timestamps (CR 613.7c).
             if cx.s().effects.iter().any(|e| e.affected == id) {
                 one.row.timestamp = id.0;

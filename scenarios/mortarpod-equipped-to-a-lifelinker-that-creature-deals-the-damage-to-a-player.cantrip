@@ -1,0 +1,49 @@
+# Mortarpod, Equip {2}: exactly two of three mana move it to Vampire of the Dire Moon (1/1 lifelink -> 1/2), and the
+# Germ, 0/0 again, dies. Bot2's Ornithopter is refused as the target, and in Bot2's upkeep so is any equip (sorcery
+# speed). The Vampire has the ability now and is sacrificed: the creature itself, not Mortarpod, deals 1 damage to Bot2
+# (20 -> 19), so its lifelink gains Bot1 1 (20 -> 21, CR 702.15b).
+
+[Bot1 Deck]
+Mortarpod
+Black Lotus
+Memnite
+Vampire of the Dire Moon
+Mox Jet
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mortarpod.Cast
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Mortarpod.Activate(Bot2.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Battlefield.Mortarpod.Activate(Vampire of the Dire Moon; Ability: Equip)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token = (absent)
+? Bot1.Battlefield.Vampire of the Dire Moon.Power = 1
+? Bot1.Battlefield.Vampire of the Dire Moon.Toughness = 2
+[T4 Bot2.Upkeep]
+! Bot1.Battlefield.Mortarpod.Activate(Memnite; Ability: Equip)
+Bot1.Battlefield.Vampire of the Dire Moon.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Vampire of the Dire Moon = (absent)
+Bot1.Battlefield.Mortarpod.AttachedTo = (absent)

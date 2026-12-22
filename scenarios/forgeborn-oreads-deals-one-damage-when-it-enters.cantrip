@@ -1,0 +1,37 @@
+# Forgeborn Oreads: "Constellation — Whenever this creature or another enchantment you control enters, this creature deals 1 damage to any
+# target." Turn 1: Bot1 plays Mountain, casts Black Lotus, then spends Lotus (RRR) and Mountain (R) on Forgeborn Oreads ({2}{R}{R}); its trigger
+# deals 1 damage to Bot2, which goes to 19.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Forgeborn Oreads
+Flood
+Island
+Mountain
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forgeborn Oreads.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Battlefield.Forgeborn Oreads.Power = 4
+Bot1.Battlefield.Forgeborn Oreads.Toughness = 2
+Bot2.Life = 19

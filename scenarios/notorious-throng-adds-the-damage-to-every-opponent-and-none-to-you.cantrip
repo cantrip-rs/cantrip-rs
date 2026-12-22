@@ -1,0 +1,50 @@
+# In a three-player game Bot1 deals 3 damage to Bot2, 2 to Bot3 and 2 to itself. Notorious Throng counts the damage dealt to
+# its opponents: five tokens.
+
+[Bot1 Deck]
+Notorious Throng
+Lightning Bolt
+Shock x2
+Black Lotus x2
+Gleemox
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Bot3 Deck]
+Plains x7
+Plains x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Shock.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Notorious Throng.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 17
+Bot3.Life = 18
+Bot1.Battlefield.Faerie Rogue Token#5.Power = 1
+Bot1.Battlefield.Faerie Rogue Token#6 = (absent)

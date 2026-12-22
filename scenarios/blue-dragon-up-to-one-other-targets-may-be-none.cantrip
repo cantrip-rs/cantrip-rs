@@ -1,0 +1,69 @@
+# Blue Dragon {5}{U}{U}: "up to one other target creature gets -2/-0" and "up to one other target creature gets -1/-0" may both be none
+# (CR 115.1, CR 601.2c). Only the opponent's Elvish Mystic is chosen for -3/-0; Bot2's Ornithopter and Bot1's Ornithopter stay 0/2 and 0/2.
+# The Mystic is -2/1 on turn 3 and back to 1/1 on turn 5 (until your next turn, CR 611.2b).
+
+[Bot1 Deck]
+Blue Dragon
+Ornithopter
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blue Dragon.Cast
+Bot1.Pass
+Bot1.Target(Elvish Mystic)
+Bot1.Target()
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = -2
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = -2
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Power = 0

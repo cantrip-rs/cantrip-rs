@@ -1,0 +1,73 @@
+# An Arcane spell's counter is taken, the next Spirit spell's declined, the one after taken: two. One removed is +2/+0
+# and one stays; removed later in the turn, it is +2/+0 again.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Blademane Baku
+Mox Jet
+Wandering Ones
+Will-o'-the-Wisp
+Hex Magic
+Mountain x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blademane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blademane Baku.Counters.Ki = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hex Magic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blademane Baku.Counters.Ki = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Blademane Baku.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blademane Baku.Power = 3
+? Bot1.Battlefield.Blademane Baku.Counters.Ki = 1
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Blademane Baku.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blademane Baku.Power = 5
+
+[Expect]
+Bot1.Battlefield.Blademane Baku.Counters.Ki = (absent)
+Bot1.Battlefield.Blademane Baku.Toughness = 1

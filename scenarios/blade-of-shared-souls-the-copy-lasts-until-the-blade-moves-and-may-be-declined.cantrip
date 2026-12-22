@@ -1,0 +1,65 @@
+# Blade of Shared Souls: For Mirrodin! makes a Rebel (2/2) and attaches the Blade, which triggers. The target is another
+# creature you control, so not the Rebel itself; Bot1 has it become a copy of Hill Giant (3/3). On turn 3 exactly {2}
+# moves the Blade to Ornithopter: the first creature is a 2/2 Rebel again (CR 611.2b). Bot2's Walker can't be the new
+# trigger's target, and Bot1 declines the copy, so the Ornithopter stays an Ornithopter.
+
+[Bot1 Deck]
+Blade of Shared Souls
+Black Lotus
+Black Lotus
+Mox Ruby
+Hill Giant
+Ornithopter
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Blade of Shared Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Rebel Token)
+Bot1.Target(Hill Giant)
+? Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Rebel Token = (absent)
+? Bot1.Battlefield.Hill Giant#2.Power = 3
+? Bot1.Battlefield.Blade of Shared Souls.AttachedTo = Hill Giant
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Blade of Shared Souls.Activate(Ornithopter; Ability: Equip)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rebel Token.Power = 2
+? Bot1.Battlefield.Rebel Token.Toughness = 2
+! Bot1.Target(Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Rebel Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Blade of Shared Souls; Hill Giant; Mox Ruby; Ornithopter; Rebel Token
+Bot1.Battlefield.Blade of Shared Souls.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Toughness = 2

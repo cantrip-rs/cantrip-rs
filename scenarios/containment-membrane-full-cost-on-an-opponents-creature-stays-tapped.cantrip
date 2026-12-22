@@ -1,0 +1,49 @@
+# Containment Membrane's full cost {2}{U} (no other spell cast this turn, so no surge) with three Islands, paid exactly, pool
+# empty. "Enchant creature": a land is refused, Bot2's Ornithopter is accepted. Bot2's Ornithopter attacks on turn 4, so it
+# is tapped when the Aura is cast on turn 5, and it is still tapped through Bot2's turn-6 untap step (CR 502.3).
+# On turn 3 with only two Islands, the full cost is refused.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Containment Membrane
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Containment Membrane.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Attack(Ornithopter > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Containment Membrane.Cast(Bot1.Battlefield.Island)
+Bot1.Hand.Containment Membrane.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true

@@ -1,0 +1,46 @@
+# Gorging Vulture: "for each creature card milled this way" leaves out the creature cards that were in the graveyard before.
+# Turn 1: Mire Triton mills two Ornithopters and gains Bot1 2 (20 -> 22). Turn 3: the Vulture mills Grizzly Bears and three
+# Swamps, so Bot1 gains 1 (22 -> 23), with three creature cards in its graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mire Triton
+Gorging Vulture
+Swamp x2
+Ornithopter x2
+Swamp
+Grizzly Bears
+Swamp x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorging Vulture.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot1.Graveyard = Swamp; Swamp; Swamp; Grizzly Bears; Ornithopter; Ornithopter

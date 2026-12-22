@@ -1,0 +1,8 @@
+{
+  "name": "Vodalian Zombie",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Merfolk Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from green"
+}

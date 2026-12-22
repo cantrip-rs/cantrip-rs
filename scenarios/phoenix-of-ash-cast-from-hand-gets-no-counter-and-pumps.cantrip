@@ -1,0 +1,46 @@
+# Phoenix of Ash cast from hand for {1}{R}{R} is a 2/2 with no counter (CR 702.138c applies only to an escape). Three
+# Mountains, played on turns 1, 3 and 5, pay for it on turn 5. On turn 7 a Mountain and Sol Ring pay "{2}{R}: This creature
+# gets +2/+0 until end of turn", so Phoenix is a 4/2 until the end of the turn.
+
+[Bot1 Deck]
+Phoenix of Ash
+Mountain
+Mountain
+Mountain
+Sol Ring
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Phoenix of Ash.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Phoenix of Ash.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phoenix of Ash.Power = 4
+Bot1.Battlefield.Phoenix of Ash.Toughness = 2
+Bot1.Battlefield.Phoenix of Ash.Counters.PlusOnePlusOne = (absent)

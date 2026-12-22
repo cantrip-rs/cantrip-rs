@@ -1,0 +1,61 @@
+# Hexgold Hoverwings: the equipped Rebel (2/2) has flying and, like every creature you control that is equipped, gets
+# +1/+0: 3/2. Bot1's Memnite with Shadowspear (+1/+1) is 3/2 without flying, its bare Ornithopter stays 0/2, and Bot2's
+# Phyrexian Walker (0/3) with a Shadowspear is 1/4: it is equipped, but Bot1 doesn't control it.
+
+[Bot1 Deck]
+Hexgold Hoverwings
+Black Lotus
+Mox Pearl
+Memnite
+Ornithopter
+Black Lotus
+Shadowspear
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Shadowspear
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hexgold Hoverwings.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Shadowspear.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Shadowspear.Activate(Bot2.Battlefield.Phyrexian Walker; Ability: Equip)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shadowspear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shadowspear.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hexgold Hoverwings.AttachedTo = Rebel Token
+Bot1.Battlefield.Rebel Token.Keywords = Flying
+Bot1.Battlefield.Rebel Token.Power = 3
+Bot1.Battlefield.Rebel Token.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Lifelink; Trample
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Power = 1
+Bot2.Battlefield.Phyrexian Walker.Toughness = 4

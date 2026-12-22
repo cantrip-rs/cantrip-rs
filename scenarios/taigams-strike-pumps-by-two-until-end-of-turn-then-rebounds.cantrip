@@ -1,0 +1,63 @@
+# Taigam's Strike (CR 702.88a, 611.2a, 509.1b): "Target creature gets +2/+0 until end of turn and can't be blocked this turn." Cast from
+# the hand it is exiled as it resolves; at Bot1's next upkeep it may be cast from exile for nothing, with a new target.
+# Turn 3: Bot1 pays {3}{U} with three Moxen and an Island and pumps its Ornithopter (0/2) to power 2. The Ornithopter and a Memnite (1/1)
+# attack: Bot2's Ornithopter may not block the pumped one but may block the Memnite, so Bot2 takes 2 (20 to 18). The power is
+# back to 0 on turn 4. Turn 5's rebound pumps the Ornithopter to power 2 again, and the Strike goes to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Ornithopter
+Memnite
+Taigam's Strike
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Taigam's Strike.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Exile.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2; Memnite > Bot2)
+! Bot2.Block(Ornithopter > Ornithopter)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Exile.Count = 0
+? Bot1.Graveyard = Taigam's Strike
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Graveyard = Taigam's Strike
+Bot1.Battlefield.Ornithopter.Power = 2

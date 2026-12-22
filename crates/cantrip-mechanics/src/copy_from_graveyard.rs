@@ -5,7 +5,7 @@
 use cantrip_api::*;
 
 /// The ability, `make_token` its effect: it makes the token from the card as it was in the graveyard, whose copiable values
-/// are read from the object that was exiled to pay (CR 608.2h).
-pub(crate) const fn ability(cost: ManaCost, make_token: Effect, text: &'static str) -> AbilityDef {
-    cantrip_api::ability(Cost::mana(cost).and(EXILE_THIS), make_token, text).sorcery_speed().from(ZoneKind::Graveyard)
+/// are read from the object that was exiled to pay (CR 608.2h). `cost` is what is paid besides exiling this card.
+pub(crate) const fn ability(cost: Cost, make_token: Effect, text: &'static str) -> AbilityDef {
+    cantrip_api::ability(cost.and(EXILE_THIS), make_token, text).sorcery_speed().from(ZoneKind::Graveyard)
 }

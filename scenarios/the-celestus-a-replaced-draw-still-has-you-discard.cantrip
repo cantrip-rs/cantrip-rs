@@ -1,0 +1,45 @@
+# The Celestus: "if you do" asks whether Bot1 chose to draw (CR 118.12), so when Abundance replaces the draw it chose,
+# putting the Lightning Bolt into its hand without a card being drawn, Bot1 still discards a card (the card's ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+The Celestus
+Abundance
+Plains
+Plains
+Swamp
+Lightning Bolt
+Forest
+Island x15
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abundance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Celestus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Modes(Nonland)
+Bot1.Choose(Plains)
+? Bot1.Life = 21
+? Bot1.Hand = Lightning Bolt; Plains
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Plains
+Bot1.Graveyard = Plains; Black Lotus; Black Lotus

@@ -1,0 +1,47 @@
+# Mogis's Warhound bestowed on Memnite, then Turn to Frog on it: "Enchanted creature gets +2/+2 and attacks each combat if able" gives
+# Memnite no ability (CR 613.11, 508.1d), so the Frog, 1/1 with +2/+2, that lost all its abilities (CR 613.1f) must still attack: an
+# attack with no creatures is refused, and it deals 3.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mogis's Warhound
+Mox Sapphire
+Turn to Frog
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mogis's Warhound.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

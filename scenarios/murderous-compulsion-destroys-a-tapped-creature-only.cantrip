@@ -1,0 +1,43 @@
+# Murderous Compulsion (CR 701.8): "Destroy target tapped creature." Bot2's Bog Rats attacks on turn 4 and is still tapped on turn 5
+# (Bot2 untaps only in its own untap step). Bot2's untapped Ornithopter is refused as a target, and Bog Rats is destroyed for {1}{B}
+# paid with Mox Jet and Swamp, the pool empty afterwards.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Murderous Compulsion
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Bog Rats
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Bog Rats > Bot1)
+[T5 Bot1.Main1]
+! Bot1.Hand.Murderous Compulsion.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murderous Compulsion.Cast(Bot2.Battlefield.Bog Rats)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Ornithopter
+Bot2.Graveyard = Bog Rats
+Bot1.Graveyard = Murderous Compulsion

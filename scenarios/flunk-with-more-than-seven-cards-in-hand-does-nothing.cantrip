@@ -1,0 +1,33 @@
+# Flunk, {1}{B} instant (CR 107.1b, 608.2h): cast in Bot2's fourth turn, when Bot2 holds 8 cards. 7 minus 8 is no negative X: Bot2's Memnite
+# gets -0/-0, not +1/+1, and stays a 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Flunk
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flunk.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Flunk

@@ -1,0 +1,29 @@
+# Temporal Mastery is drawn first on turn 3 and its miracle is declined (CR 702.94a): it stays in Bot1's hand, no extra turn is
+# taken, and nothing is exiled. Bot1 has six cards then (five Islands from the opening hand and the drawn Temporal Mastery).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Island
+Temporal Mastery
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Draw]
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Hand.Count = 6

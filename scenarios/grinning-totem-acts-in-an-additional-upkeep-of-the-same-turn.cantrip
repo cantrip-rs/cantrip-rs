@@ -1,0 +1,63 @@
+# Grinning Totem: "at the beginning of your next upkeep" is the next one to begin, whichever turn it is in (CR 603.7). On turn 3 Bot1
+# exiles Lightning Bolt from Bot2's library in its main phase, then Obeka, Splitter of Seconds deals 2 combat damage and gives Bot1 two
+# additional upkeep steps after the combat phase. In the first of them the Bolt can't be played any more and the ability triggers: the
+# Bolt goes to Bot2's graveyard, and is gone from exile by the second main phase of the same turn. The Island beside it is
+# Bot2's discard at its turn 2 cleanup.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Obeka, Splitter of Seconds
+Grinning Totem
+Island
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+Lightning Bolt
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Obeka, Splitter of Seconds.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grinning Totem.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Grinning Totem.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt)
+? Exile.Count = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Obeka, Splitter of Seconds)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Stack.Count = 1
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T3 Bot1.Main2]
+? Exile.Count = 0
+
+[Expect]
+Bot1.Graveyard = Grinning Totem
+Bot2.Graveyard = Lightning Bolt; Island

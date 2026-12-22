@@ -1,0 +1,71 @@
+# Skyway Robber escapes for {3}{U} and five other cards, and has its ability because it escaped (CR 702.138d). It deals
+# combat damage to Bot2 (20 to 17), and Bot1 may cast one of the cards exiled to pay for it (CR 607.2q) free: not Grizzly
+# Bears, a creature card, nor the land, nor the Lightning Bolt left in the graveyard; Bot1 casts Shock at Bot2 (17 to 15),
+# and no second one.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Breaking // Entering
+Skyway Robber
+Lightning Bolt
+Grizzly Bears
+Sol Ring
+Mountain
+Memnite
+Shock
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 9
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Skyway Robber.Cast(Ability: Escape)
+Bot1.Choose(Grizzly Bears; Memnite; Mountain; Shock; Sol Ring)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Memnite; Mountain; Shock; Sol Ring
+[T3 Bot1.Main1]
+Bot1.Attack(Skyway Robber > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Mountain)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Shock)
+Bot1.Target(Bot2)
+! Bot1.Choose
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 15
+Exile = Grizzly Bears; Memnite; Mountain; Sol Ring
+Bot1.Graveyard.Count = 4

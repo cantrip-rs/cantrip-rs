@@ -1,0 +1,11 @@
+{
+  "name": "Fallaji Vanguard",
+  "manaCost": "{2}{R}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "First strike\nWhenever this creature or another creature you control enters, target creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

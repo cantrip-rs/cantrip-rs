@@ -1,0 +1,51 @@
+# Kithkin Spellduster: "{1}{W}, Sacrifice this creature: Destroy target enchantment." Turn one Black Lotus (white), Mox Pearl and Mox Sapphire pay for the Spellduster. Bot2 casts Authority of the Consuls on turn two. Turn three Bot1 taps two Plains for {1}{W} and sacrifices the Spellduster to destroy the Authority; persist returns it with a -1/-1 counter (CR 702.79).
+
+[Bot1 Deck]
+Kithkin Spellduster
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Plains x2
+Island x20
+
+[Bot2 Deck]
+Authority of the Consuls
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kithkin Spellduster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Kithkin Spellduster.Activate(Bot2.Battlefield.Authority of the Consuls)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Authority of the Consuls = (absent)
+Bot2.Graveyard = Authority of the Consuls
+Bot1.Battlefield.Kithkin Spellduster.Power = 1
+Bot1.Battlefield.Kithkin Spellduster.Toughness = 2
+Bot1.Battlefield.Kithkin Spellduster.Counters.MinusOneMinusOne = 1
