@@ -1,0 +1,61 @@
+# Siege Smash, second mode: "Target creature gets +3/+2 and gains trample until end of turn." (CR 611.2a, 613.1f). Grizzly Bears
+# becomes 5/4 with trample while the turn lasts; Mox Sapphire (an artifact, not a creature) is refused in this mode and Bot2 as a
+# player is refused too. Lightning Bolt is refused while Siege Smash is on the stack, then castable after it resolves; Bears is back to 2/2 on turn 5.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mountain
+Siege Smash
+Mountain x3
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Forest x2
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Siege Smash.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack = Siege Smash
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Power = 5
+? Bot2.Battlefield.Grizzly Bears.Toughness = 4
+? Bot2.Battlefield.Grizzly Bears.Keywords = Trample
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
