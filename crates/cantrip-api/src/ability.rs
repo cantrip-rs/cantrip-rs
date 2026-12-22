@@ -100,6 +100,12 @@ pub const fn remove_any_number_of_counters(kind: CounterKind) -> Cost {
     Cost { parts: crate::pay::PayParts::one_x_of(&crate::pay::source::REMOVE_X_COUNTERS, kind), ..Cost::NONE }
 }
 
+/// "Remove one or more [kind] counters from this permanent": `remove_any_number_of_counters` with an X of one at least
+/// (`pay::source::REMOVE_X_COUNTERS_ONE_OR_MORE`), announced as an ability is activated.
+pub const fn remove_one_or_more_counters(kind: CounterKind) -> Cost {
+    Cost { parts: crate::pay::PayParts::one_x_of(&crate::pay::source::REMOVE_X_COUNTERS_ONE_OR_MORE, kind), ..Cost::NONE }
+}
+
 /// "Discard one or more [kind of] cards" with nothing announced: as many as the payer chooses as the cost is paid, one at least
 /// (`pay::chosen::DISCARD_ONE_OR_MORE`: Loamcrafter Faun's).
 pub const fn discard_one_or_more(filter: ObjectFilter) -> Cost {

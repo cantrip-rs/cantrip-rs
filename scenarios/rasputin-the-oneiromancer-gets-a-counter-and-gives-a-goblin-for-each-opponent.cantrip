@@ -1,5 +1,5 @@
 # Rasputin enters against two opponents: two dream counters go on it, and Bot2 and Bot3 each create a 1/1 red Goblin, Bot1 none. On Bot1's
-# next turn "{T}, Remove one or more dream counters from Rasputin: Add that much {C}" removes both, one and the one more that X says, for {C}{C}.
+# next turn "{T}, Remove one or more dream counters from Rasputin: Add that much {C}" removes both (X is 2, the number removed) for {C}{C}. X can't be 0.
 
 [Bot1 Deck]
 Black Lotus
@@ -28,7 +28,8 @@ Bot1.Hand.Rasputin, the Oneiromancer.Cast
 ? Bot2.Battlefield.Goblin Token.Toughness = 1
 ? Bot2.Battlefield.Goblin Token.Colors = Red
 [T4 Bot1.Main1]
-Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Add that much; X: 1)
+Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Add that much; X: 2)
+! Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Add that much; X: 0)
 Bot1.Pass
 ? Bot1.Mana = {C}{C}
 ? Stack.Count = 0

@@ -417,10 +417,10 @@ fn parts_payable(cx: &Cx, asker: &Asker, parts: &PayParts, paid: Option<CostFor>
         }
         // One whose X measures what it takes ("Sacrifice a creature with mana value X") is announced with the activation (CR 107.3a,
         // 601.2b by way of 602.2b): payable where some X is (`PayRule::most`), a count's X = 0 always; one of a hand where a mana
-        // ability could put a card there.
+        // ability could put a card there. "One or more" needs an X that is not 0 (`PayRule::least`).
         if part.measures_x() {
             let one = Payment::of(*asker, None, &part, &[]).given_by(giver_of(asker));
-            return measured_most_now(cx, paid, &one, part.rule).is_some() || part.rule.does.from.meets(Zones::HAND) && fed().hand_may_grow();
+            return measured_most_now(cx, paid, &one, part.rule).is_some_and(|most| most >= part.rule.least) || part.rule.does.from.meets(Zones::HAND) && fed().hand_may_grow();
         }
         // Two parts of one rule take their objects apart (CR 118.3), and so do two that take objects of one zone away: judged
         // once, for what they ask between them.
@@ -922,7 +922,8 @@ pub(crate) fn mana_ability_payable(cx: &Cx, asker: &Asker, def: &ActivatedDef, c
 /// The largest X a source-counter payment can take (CR 118.3), shared by Tetravus's resolving payment and the
 /// storage lands' activations. Fixed removals consume their counters first; repeated variable parts share X.
 /// A departed incarnation or phased-out source supplies no counters. No mana-X picker limit applies to this count.
-/// `None` when the fixed removals alone take more counters than the source has: no X at all is payable (CR 118.3).
+/// `None` when the fixed removals alone take more counters than the source has, or leave fewer than the least X ("one or more",
+/// `PayRule::least`): no X at all is payable (CR 118.3).
 pub(crate) fn source_counter_x_limit(cx: &Cx, source: ObjectId, kind: CounterKind, cost: &Cost) -> Option<u32> {
     let obj = cx.s().obj(source);
     // A count of counters is never below none (`Obj::remove_counters` stops there; the put path adds no negative count).
@@ -941,7 +942,8 @@ pub(crate) fn source_counter_x_limit(cx: &Cx, source: ObjectId, kind: CounterKin
     }
     // A cost made of parts whose removal of X is only the whole's still removes X once.
     let copies = if copies == 0 { 1 } else { copies };
-    Some((available - fixed) / copies)
+    let most = (available - fixed) / copies;
+    (most >= cost.parts.least_x()).then_some(most)
 }
 
 /// `source_counter_x_limit` for a cost with a part that removes X counters from its source (`Cost::removes_x_counters`,

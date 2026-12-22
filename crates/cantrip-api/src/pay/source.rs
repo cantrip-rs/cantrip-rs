@@ -288,6 +288,10 @@ pub static REMOVE_X_COUNTERS: PayRule = PayRule {
     ..REMOVE_COUNTERS
 };
 
+/// "Remove one or more [kind] counters from this permanent" with the number the activation announces as its X (Rasputin, the
+/// Oneiromancer): `REMOVE_X_COUNTERS` with X one at least (`PayRule::least`), so a source with no counter can't pay it.
+pub static REMOVE_X_COUNTERS_ONE_OR_MORE: PayRule = PayRule { least: 1, ..REMOVE_X_COUNTERS };
+
 /// "Put N [kind] counters on this permanent" as a cost (CR 118.3, 602.2b): Mazemind Tome's page counter. Put by the payer, so the
 /// replacement effects of counters being put apply (CR 614.1a), but not those of counters an effect puts. Where counters of the
 /// kind can't be put on the source, it can't be paid (CR 101.2: Solemnity's ruling), which the core judges (`does`).

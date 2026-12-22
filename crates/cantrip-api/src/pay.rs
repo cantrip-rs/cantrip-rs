@@ -408,7 +408,8 @@ pub struct PayRule {
     /// blight X puts as many counters as X is on the one creature it takes, X life is life.
     pub most: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> Option<u32>>,
     /// Where X measures what it takes (`most`), the least X may be announced as: "Sacrifice one or more artifacts" (Radiant
-    /// Lotus), whose number the activation announces as its X, takes 1 at least. 0 for any other.
+    /// Lotus), "Remove one or more dream counters" (Rasputin, the Oneiromancer), whose number the activation announces as its X, takes 1
+    /// at least. 0 for any other.
     pub least: u32,
     /// What it takes off the total cost, where it does (`Less`): chosen before the total is determined (CR 601.2b, 601.2f).
     pub less: Option<Less>,
@@ -777,6 +778,12 @@ impl PayParts {
             i += 1;
         }
         false
+    }
+
+    /// The least X they let be announced (`PayRule::least`), X being one for all of them (CR 107.3i): 1 where one of them takes
+    /// "one or more", 0 otherwise.
+    pub fn least_x(&self) -> u32 {
+        self.iter().filter(PayPart::measures_x).map(|part| part.rule.least).max().unwrap_or(0)
     }
 
     /// Whether every one of them that has X as its number measuring what it takes removes counters from the source

@@ -23,9 +23,9 @@ fn dream(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Add that much {C}": the one counter its cost always removes and the number announced beyond it (CR 107.3a).
+/// "Add that much {C}": as many as the counters removed, the X announced with the activation (CR 107.3a).
 fn add_that_much(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    g.add_mana(asker.controller, Mana::C, 1 + g.mana_ability_x().unwrap_or(0));
+    g.add_mana(asker.controller, Mana::C, g.mana_ability_x().unwrap_or(0));
     Ok(())
 }
 
@@ -41,9 +41,8 @@ pub static CARD: CardDef = CardDef {
             dream,
             "When Rasputin enters, put a dream counter on it for each opponent you have. Each opponent creates a 1/1 red Goblin creature token.",
         ),
-        // "One or more" is one, and any number beyond it, which the activation announces as its X.
         mana_ability(
-            TAP.and(remove_counters(CounterKind::Dream, 1)).and(remove_any_number_of_counters(CounterKind::Dream)),
+            TAP.and(remove_one_or_more_counters(CounterKind::Dream)),
             add_by(add_that_much),
             "{T}, Remove one or more dream counters from Rasputin: Add that much {C}.",
         )

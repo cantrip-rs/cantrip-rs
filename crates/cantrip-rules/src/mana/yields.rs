@@ -324,7 +324,7 @@ pub(super) fn effect_productions_as(cx: &Cx, id: ObjectId, player: PlayerId, def
             } else {
                 cap
             };
-            least_x(def.x_cant_be_zero)..=cap
+            least_x(def.x_cant_be_zero).max(def.cost.parts.least_x())..=cap
         } else {
             0..=0
         }

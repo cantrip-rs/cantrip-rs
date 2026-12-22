@@ -42,6 +42,10 @@ static FIXED: CardDef = CardDef {
     name: "Mana counter fixed", abilities: &[mana_ability(COUNTER_COST.and(remove_counters(CounterKind::Charge, 2)), add_by(add_x), "Remove two charge counters and any number more: Add that much {G}.").x_is_mana_amount()],
     ..BATTERY
 };
+static ONE_OR_MORE: CardDef = CardDef {
+    name: "Mana counter one or more", abilities: &[mana_ability(TAP.and(remove_one_or_more_counters(CounterKind::Charge)), add_by(add_x), "{T}, Remove one or more charge counters: Add that much {G}.").x_is_mana_amount()],
+    ..BATTERY
+};
 fn two_mana_from_a_land(q: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ManaProduction(p) if p.total() >= 2 && q.chars(p.permanent).is(CardType::Land))
 }
@@ -75,7 +79,7 @@ static SPELL: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&FILLER, &STORE, &BATTERY, &REPEAT, &SACRIFICE, &EXILE, &FIXED, &SPHERE, &PAID, &MANA_X, &COLORS, &SPELL, &SPLIT_MANA, &SPLIT_ABILITY])));
+    let table = Box::leak(Box::new(CardTable::new([&FILLER, &STORE, &BATTERY, &REPEAT, &SACRIFICE, &EXILE, &FIXED, &ONE_OR_MORE, &SPHERE, &PAID, &MANA_X, &COLORS, &SPELL, &SPLIT_MANA, &SPLIT_ABILITY])));
     let deck = vec![table.id_of(&FILLER); 20];
     let mut game = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     game.verify = true;
@@ -282,6 +286,24 @@ fn fixed_and_variable_removal_cannot_spend_the_same_counters_twice() {
     act(&mut game, source); announce(&mut game, 3, 3);
     assert_eq!(game.state.obj(source).counters(CounterKind::Charge), 0);
     assert_eq!(game.state.player(YOU).pool.get(Mana::G), 3);
+}
+
+/// "One or more" (`PayRule::least`): X = 0 is refused, and with no counter the ability can't be activated (CR 118.3).
+#[test]
+fn one_or_more_counters_is_never_none() {
+    let mut game = game(); let source = put(&mut game, &ONE_OR_MORE, Zone::BATTLEFIELD);
+    act(&mut game, source); let request = game.pending().cloned().unwrap();
+    assert!(game.answer(request.id, request.player, Answer::Announce(0)).is_err());
+    announce(&mut game, 1, 5);
+    assert_eq!(game.state.obj(source).counters(CounterKind::Charge), 4);
+    assert_eq!(game.state.player(YOU).pool.get(Mana::G), 1);
+
+    let mut game = self::game(); let source = put(&mut game, &ONE_OR_MORE, Zone::BATTLEFIELD);
+    game.state.update_obj(source, |o| o.remove_counters(CounterKind::Charge, 5));
+    match next(&mut game).kind {
+        RequestKind::Priority { options } => assert!(options.iter().all(|o| o.source != Some(source))),
+        other => panic!("expected priority: {other:?}"),
+    }
 }
 
 #[test]
