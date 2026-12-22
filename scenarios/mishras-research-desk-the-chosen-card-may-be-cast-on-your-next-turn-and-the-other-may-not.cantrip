@@ -1,0 +1,45 @@
+# Mishra's Research Desk: "{1}, {T}, Sacrifice this artifact: Exile the top two cards of your library. Choose one of them. Until the
+# end of your next turn, you may play that card." On turn 1 Lightning Bolt and Mountain are exiled, and Bot1 chooses the Bolt. The
+# Mountain may not be played although the turn's land play is unused. On turn 3, Bot1's next turn, the Bolt is cast from exile for {R}.
+
+[Bot1 Deck]
+Mishra's Research Desk
+Mox Ruby
+Mox Pearl
+Island x4
+Lightning Bolt
+Mountain
+Island x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mishra's Research Desk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mishra's Research Desk.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Exile = Lightning Bolt; Mountain
+? Bot1.Graveyard = Mishra's Research Desk
+! Bot1.Exile.Mountain.Play
+[T3 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile = Mountain
+Bot1.Graveyard = Lightning Bolt; Mishra's Research Desk
+Bot1.Library.Count = 17

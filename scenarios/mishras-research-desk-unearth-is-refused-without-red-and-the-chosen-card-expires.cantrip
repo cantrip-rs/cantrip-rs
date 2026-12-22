@@ -1,0 +1,52 @@
+# Mishra's Research Desk's unearth {1}{R} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. Mox Pearl and Mox
+# Emerald make two mana, neither red, so the unearth is refused; a Mountain and Mox Pearl pay it exactly. Mox Emerald then pays for
+# its own ability: sacrificed as a cost, the unearthed Desk is exiled instead of going to the graveyard, beside the two Lightning
+# Bolts from the library. The chosen Bolt may be played only until the end of Bot1's next turn, turn 3, so on turn 5 neither Bolt
+# can be cast.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Pearl
+Mox Emerald
+Mountain
+Swamp
+Swamp
+Mishra's Research Desk
+Lightning Bolt x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mishra's Research Desk)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Mishra's Research Desk.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Mishra's Research Desk.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mishra's Research Desk.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Bot1.Graveyard = Entomb
+[T5 Bot1.Main1]
+! Bot1.Exile.Lightning Bolt#1.Cast(Bot2)
+! Bot1.Exile.Lightning Bolt#2.Cast(Bot2)
+
+[Expect]
+Exile = Lightning Bolt; Lightning Bolt; Mishra's Research Desk
+Bot2.Life = 20

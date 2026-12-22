@@ -1,0 +1,38 @@
+# Mishra's Research Desk, unearthed for {1}{R} (CR 702.84a) and not used: it is an artifact and not a creature, and it is exiled at the
+# beginning of the end step like any unearthed permanent.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Pearl
+Mountain
+Swamp
+Swamp
+Swamp
+Mishra's Research Desk
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mishra's Research Desk)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Mishra's Research Desk.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mishra's Research Desk
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Mishra's Research Desk
+Bot1.Graveyard = Entomb
