@@ -1,0 +1,40 @@
+# Infused Arrows: "{T}, Remove X charge counters from this artifact: Target creature gets -X/-X until end of turn." With four counters, on
+# turn 3 it removes three (X = 3) to give Bot2's Phyrexian Walker (0/3) -3/-3: the Walker dies and the Arrows keep one counter, tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Infused Arrows
+Forest x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Infused Arrows.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Infused Arrows.Activate(Bot2.Battlefield.Phyrexian Walker; X: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker = (absent)
+Bot1.Battlefield.Infused Arrows.Tapped = true
+Bot1.Battlefield.Infused Arrows.Counters.Charge = 1
