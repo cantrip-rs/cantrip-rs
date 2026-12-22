@@ -1,0 +1,65 @@
+# Charred Graverobber escapes for {3}{B}{B} and exiles four *other* cards (CR 702.138a), then "escapes with a +1/+1 counter"
+# (CR 702.138c). Turn 1: Swamp, Mox Jet and Black Lotus (RRR) pay two Faithless Lootings. Looting one discards the
+# Graverobber and Agate-Blade Assassin, an outlaw; Looting two discards Lightning Bolt and an Island. The graveyard then
+# holds the outlaw and five others. Turn 5: Swamp, Mox Jet, two Islands and Mox Sapphire pay {3}{B}{B}; the escape exiles
+# four non-outlaws, and the enters trigger returns the Assassin to hand (it is the only outlaw card in the graveyard, so the
+# engine chooses it without a prompt). The Graverobber returns as a 4/2 with one counter.
+
+[Bot1 Deck]
+Charred Graverobber
+Faithless Looting
+Faithless Looting
+Lightning Bolt
+Black Lotus
+Mox Jet
+Swamp
+Agate-Blade Assassin
+Island
+Island
+Island
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Charred Graverobber; Agate-Blade Assassin)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Lightning Bolt; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Charred Graverobber.Cast(Ability: Escape)
+Bot1.Choose(Black Lotus; Faithless Looting#1; Faithless Looting#2; Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Charred Graverobber.Power = 4
+Bot1.Battlefield.Charred Graverobber.Toughness = 2
+Bot1.Battlefield.Charred Graverobber.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 1
+Exile.Count = 4
+Bot2.Life = 20
