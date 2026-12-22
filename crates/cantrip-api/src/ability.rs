@@ -22,6 +22,9 @@ use crate::replace::{GrantedApplies, GrantedApply, GrantedDamage, GrantedReplace
 /// The tap symbol, {T} (CR 107.5): a part of its own (`pay::source::TAP`).
 pub const TAP: Cost = part(&crate::pay::source::TAP, 1);
 
+/// The untap symbol, {Q} (CR 107.6): a part of its own (`pay::source::UNTAP`).
+pub const UNTAP: Cost = part(&crate::pay::source::UNTAP, 1);
+
 /// "Sacrifice this permanent" (CR 701.21): a part of its own (`pay::source::SACRIFICE`).
 pub const SACRIFICE_THIS: Cost = part(&crate::pay::source::SACRIFICE, 1);
 
@@ -127,6 +130,11 @@ pub const fn tap_untapped(n: u32, filter: ObjectFilter) -> Cost {
     Cost::tap_untapped(n, filter)
 }
 
+/// "Untap N tapped [permanents] you control" (CR 118.3, 701.26b): not the {Q} symbol.
+pub const fn untap_tapped(n: u32, filter: ObjectFilter) -> Cost {
+    Cost::untap_tapped(n, filter)
+}
+
 /// "Tap X untapped [permanents] you control" (CR 118.3, 107.3a): X announced as the ability is activated, then that many
 /// permanents that pass the filter tapped (`pay::chosen::TAP` with X as its number, `measured`). The ability's effect reads X as
 /// `StackItem::x`.
@@ -214,17 +222,18 @@ pub const fn part(rule: &'static crate::pay::PayRule, n: u32) -> Cost {
 }
 
 /// A cost written in mana symbols as printed: `cost("{2}{G}")`, `cost("{X}{R}")`, `cost("{W/U}")`, `cost("{G/P}")`,
-/// `cost("{1}, {T}")`. Read as the card is compiled: a symbol it doesn't know fails the build.
+/// `cost("{1}, {T}")`, `cost("{2}, {Q}")`. Read as the card is compiled: a symbol it doesn't know fails the build.
 pub const fn cost(symbols: &str) -> Cost {
-    let (mana, tap) = parse_symbols(symbols);
-    Cost { mana, ..if tap { TAP } else { Cost::NONE } }
+    let (mana, tap, untap) = parse_symbols(symbols);
+    assert!(!(tap && untap), "the tap symbol and the untap symbol in one cost: write it as TAP.and(UNTAP)");
+    Cost { mana, ..if tap { TAP } else if untap { UNTAP } else { Cost::NONE } }
 }
 
 /// A mana cost written in its symbols as printed: `mana("{2}{G}")`, `mana("{X}{R}")`, `mana("{W/U}")`, `mana("{G/P}")`.
 /// Read as the card is compiled: a symbol it doesn't know fails the build.
 pub const fn mana(symbols: &str) -> ManaCost {
-    let (mana, tap) = parse_symbols(symbols);
-    assert!(!tap, "the tap symbol is not mana: write it in cost()");
+    let (mana, tap, untap) = parse_symbols(symbols);
+    assert!(!tap && !untap, "the tap and untap symbols are not mana: write them in cost()");
     mana
 }
 
@@ -233,10 +242,11 @@ pub const fn generic(n: u32) -> ManaCost {
     ManaCost { generic: n, ..ManaCost::ZERO }
 }
 
-const fn parse_symbols(symbols: &str) -> (ManaCost, bool) {
+/// The mana of `symbols`, and whether {T} and {Q} are among them.
+const fn parse_symbols(symbols: &str) -> (ManaCost, bool, bool) {
     let b = symbols.as_bytes();
     let mut c = ManaCost::ZERO;
-    let mut tap = false;
+    let (mut tap, mut untap) = (false, false);
     let mut i = 0;
     while i < b.len() {
         match b[i] {
@@ -256,6 +266,7 @@ const fn parse_symbols(symbols: &str) -> (ManaCost, bool) {
         match inner.1 - inner.0 {
             1 => match b[inner.0] {
                 b'T' => tap = true,
+                b'Q' => untap = true,
                 b'X' => c.x += 1,
                 b'S' => c.snow += 1,
                 b'0'..=b'9' => c.generic += (b[inner.0] - b'0') as u32,
@@ -295,7 +306,7 @@ const fn parse_symbols(symbols: &str) -> (ManaCost, bool) {
         }
         i = j + 1;
     }
-    (c, tap)
+    (c, tap, untap)
 }
 
 const fn mana_of(symbol: u8) -> Mana {
@@ -1772,7 +1783,9 @@ mod tests {
         assert_eq!(cost("{C}").mana.symbols, [0, 0, 0, 0, 0, 1]);
         assert_eq!(mana("{2}{G}"), cost("{2}{G}").mana);
         let c = cost("{1}, {T}");
-        assert!(c.taps() && c.mana == generic(1));
+        assert!(c.taps() && !c.untaps() && c.mana == generic(1));
+        let c = cost("{2}, {Q}");
+        assert!(c.untaps() && !c.taps() && c.mana == generic(2));
     }
 
     /// Devotion's measure (CR 700.5): each symbol that is one of the colors once - hybrid of two of them, Phyrexian and {2/C}

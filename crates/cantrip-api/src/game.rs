@@ -2167,7 +2167,8 @@ pub trait Game: Query {
     fn tap_together_by(&mut self, by: PlayerId, permanents: &[ObjectId]);
     /// Pays a part of a cost with the permanents `player` chose for it (CR 601.2h, 118.3; `pay::chosen`), as one event, all of
     /// them or none: sacrifices them (CR 701.21a), returns them to their owners' hands - each returned though a replacement
-    /// sends it elsewhere (CR 118.11) -, exiles them - with `by` where the cost links them (CR 607.2a, 607.2q) - or taps them.
+    /// sends it elsewhere (CR 118.11) -, exiles them - with `by` where the cost links them (CR 607.2a, 607.2q) -, taps them or
+    /// untaps them (one with a stun counter pays by having one removed, CR 118.11, 122.1d).
     /// Nothing is done unless `player` still controls every one of them; where a player leaves the game at a question of it, it
     /// is made whole by what `player` still controls, or not at all (CR 800.4a, 800.4f). Whether each was paid.
     fn pay_with_permanents(&mut self, player: PlayerId, how: crate::PermanentAction, chosen: &[ObjectId], by: Option<Linked>) -> bool;

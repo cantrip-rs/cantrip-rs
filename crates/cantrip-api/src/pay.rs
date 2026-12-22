@@ -24,6 +24,8 @@ pub enum Act {
     Nothing,
     /// Taps them.
     Tap,
+    /// Untaps them (CR 701.26b).
+    Untap,
     /// Puts counters on them, of the part's kind (`Payment::kind`).
     PutCounters,
     /// Removes counters from them, of the part's kind, or of a kind the payer names where the part has none.
@@ -178,13 +180,13 @@ impl Does {
         Does { tapped: true, ..self }
     }
 
-    /// Whether it takes permanents chosen from the battlefield and taps them or takes them away: "Sacrifice a creature", "Tap an
-    /// untapped creature you control", "Return a land you control to its owner's hand", "Exile a creature you control".
+    /// Whether it takes permanents chosen from the battlefield and taps them, untaps them or takes them away: "Sacrifice a
+    /// creature", "Tap an untapped creature you control", "Untap two tapped blue creatures you control", "Return a land you control to its owner's hand", "Exile a creature you control".
     pub const fn chooses_permanents(&self) -> bool {
         self.counts
             && self.what as u8 == What::Chosen as u8
             && self.from.0 == Zones::BATTLEFIELD.0
-            && matches!(self.act, Act::Tap | Act::Remove)
+            && matches!(self.act, Act::Tap | Act::Untap | Act::Remove)
     }
 
     /// Whether it only chooses objects of a zone and does nothing to them, showing nothing hidden: "choose a creature you control"
@@ -202,10 +204,11 @@ impl Does {
     }
 
     /// What a part that takes permanents chosen (`chooses_permanents`) does to them, as a word that names them follows: "Tap",
-    /// "Return to hand", "Exile", "Sacrifice".
+    /// "Untap", "Return to hand", "Exile", "Sacrifice".
     pub const fn chosen_verb(&self) -> &'static str {
         match self.act {
             Act::Tap => "Tap",
+            Act::Untap => "Untap",
             Act::Remove if self.to.0 == Zones::HAND.0 => "Return to hand",
             Act::Remove if self.to.0 == Zones::EXILE.0 => "Exile",
             _ => "Sacrifice",
@@ -220,6 +223,16 @@ impl Does {
     /// Whether it taps what it is given as its source: the {T} symbol (CR 107.5), what summoning sickness limits (CR 302.6).
     pub const fn taps_source(&self) -> bool {
         self.what as u8 == What::Source as u8 && self.act as u8 == Act::Tap as u8
+    }
+
+    /// Whether it untaps what it is given as its source: the {Q} symbol (CR 107.6).
+    pub const fn untaps_source(&self) -> bool {
+        self.what as u8 == What::Source as u8 && self.act as u8 == Act::Untap as u8
+    }
+
+    /// Whether it is {T} or {Q}, the two symbols a summoning-sick creature can't pay (CR 302.6).
+    pub const fn is_source_symbol(&self) -> bool {
+        self.taps_source() || self.untaps_source()
     }
 
     /// It does this to what it is given (`What`), not to objects chosen.
@@ -885,7 +898,7 @@ impl PayParts {
     }
 
     /// Whether one of them does `act` to objects chosen from the battlefield: `Act::Tap` for "tap an untapped creature you
-    /// control", `Act::Remove` for a sacrifice, a return or an exile of them.
+    /// control", `Act::Untap` for "untap a tapped creature you control", `Act::Remove` for a sacrifice, a return or an exile of them.
     pub const fn chooses_permanents_to(&self, act: Act) -> bool {
         let mut i = 0;
         while i < PayParts::MOST {

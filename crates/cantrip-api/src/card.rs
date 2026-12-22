@@ -1001,6 +1001,8 @@ pub enum PermanentAction {
     Exile,
     /// "Tap N untapped [permanents] you control" (CR 118.3, 701.26a).
     Tap,
+    /// "Untap N tapped [permanents] you control" (CR 118.3, 701.26b).
+    Untap,
 }
 
 impl Cost {
@@ -1043,6 +1045,12 @@ impl Cost {
     /// This cost without its {T}: what is left of it to judge where the tap is judged apart.
     pub fn without_tap(self) -> Cost {
         Cost { parts: self.parts.retain(|p| !p.rule.does.taps_source()), ..self }
+    }
+
+    /// Whether it has {Q} (CR 107.6): a part untaps its source (`pay::source::UNTAP`). It is no {T}: what is tapped for mana, or
+    /// kept for its {T}, is not (CR 106.12).
+    pub const fn untaps(&self) -> bool {
+        self.parts.any(crate::pay::What::Source, crate::pay::Act::Untap, crate::pay::Zones::NONE)
     }
 
     /// Whether a part exerts the cost's source: "Exert this permanent" (CR 701.43a, `pay::source::EXERT`).
@@ -1343,6 +1351,11 @@ impl Cost {
     /// Tap `count` untapped permanents you control that pass the filter, as a cost (CR 118.3): `pay::chosen::TAP`.
     pub const fn tap_untapped(count: u32, filter: ObjectFilter) -> Cost {
         Cost::chosen(&crate::pay::chosen::TAP, count, filter)
+    }
+
+    /// Untap `count` tapped permanents you control that pass the filter, as a cost (CR 118.3): `pay::chosen::UNTAP`.
+    pub const fn untap_tapped(count: u32, filter: ObjectFilter) -> Cost {
+        Cost::chosen(&crate::pay::chosen::UNTAP, count, filter)
     }
 
     /// Return `count` permanents you control that pass the filter to their owners' hands: `pay::chosen::RETURN`.

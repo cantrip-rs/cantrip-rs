@@ -1229,8 +1229,9 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                     takes.by_effect.push(id);
                 }
             }
-            // A yield not stated, a cost in mana paid in a way announced (Phyrexian, {2/W}), or a cost of tapped permanents
-            // (chosen once its mana is paid, and paid again for each, CR 601.2g-h), is not judged.
+            // A yield not stated, a cost in mana paid in a way announced (Phyrexian, {2/W}), {Q} that a mana ability lets be
+            // paid again, or a cost of tapped permanents (chosen once its mana is paid, and paid again for each, CR 601.2g-h), is
+            // not judged.
             // Its mana of one color named: so many (`Adds::any`), the power of its source (`ManaCapability::CurrentPowerOneColor`), or by
             // the permanent it takes, which each of those says where that is all its cost is (`ByTaken::ManaValue`).
             let one_color = match def.mana_capability {
@@ -1253,6 +1254,8 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             leaves |= !symbol_life.is_none()
                 && (def.mana.is_some() || takes_a_permanent(&def.cost) || def.cost_choice.iter().any(|way| takes_a_permanent(&way.cost)));
             let cost_untold = cost.mana.has_phyrexian()
+                // {Q}, where a mana ability could tap its source again: paid as often as both can be (`tapped_by_mana_abilities`).
+                || cost.untaps() && tapped_by_mana_abilities(cx, player, id)
                 || cost.mana.twobrid != [0; 5]
                 // A symbol of its cost that may be paid with life rather than mana (CR 601.2h, K'rrik's), as a Phyrexian one.
                 || symbol_life.reaches(&cost.mana)
@@ -1817,8 +1820,9 @@ fn hand_sources(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
 /// activation being one. Every ability printed so is limited to once each turn (Vivi Ornitier's {0}, Wall of Roots's counter),
 /// but a cost is the cost as changed, and one of {1} may be nothing (Farrelite Priest's, a Forest by Maskwood Nexus and Life and
 /// Limb, with Blossoming Tortoise). Any other is paid once: it exiles or returns its source (Grinning Ignus), which nothing does
-/// twice. ({Q} can be paid again and again beside something that taps the permanent, CR 107.6: it is counted here with the first
-/// card that has it, Pili-Pala, beside Grand Architect.) Those that tap or sacrifice another permanent are counted apart (`Repeat`, `Gang`).
+/// twice; or it untaps it (Pili-Pala's "{2}, {Q}"), which can be paid again only once something has tapped it again (CR 107.6),
+/// and where a mana ability could, the yield is not judged at all (`tapped_by_mana_abilities`). Those that
+/// tap or sacrifice another permanent are counted apart (`Repeat`, `Gang`).
 ///
 /// One that removes X of them ("{1}, Remove X ki counters": Petalmane Baku's) may split them between activations, each of its own
 /// color: as many as there are counters, since one that removes none makes nothing. What each could make is worked out for every
@@ -1839,6 +1843,23 @@ fn activations_paid(cx: &Cx, id: ObjectId, def: &ActivatedDef, cost: &Cost, life
     let by_x = cost.removes_x_counters().map(|kind| cx.s().obj(id).counters(kind).max(0) as u32);
     let unending = cost.mana.is_zero().then_some(crate::MAX_GAME_EVENTS as u32);
     by_life.into_iter().chain(by_counters).chain(by_x).chain(unending).min()
+}
+
+/// Whether a mana ability of `player`'s could tap `id` as its cost is paid: one of its own with {T} (Paradise Mantle's), or one
+/// that taps permanents chosen of which it may be one (Urza, Lord High Artificer's "Tap an untapped artifact you control").
+/// Beside such a one a mana ability of `id`'s whose cost has {Q} (CR 107.6) could be activated again and again, each time with
+/// the mana of a tap between (CR 605.3a). Asked whether or not either could be activated now, so never less than there is.
+fn tapped_by_mana_abilities(cx: &Cx, player: PlayerId, id: ObjectId) -> bool {
+    cx.permanents_of(player).into_iter().any(|source| {
+        cx.chars(source).abilities().enumerate().any(|(index, ability)| {
+            let Some(def) = activated(cx, ability).filter(|def| def.is_mana_ability()) else { return false };
+            let _text = ability_text(cx, source, index);
+            let asker = cx.ability_asker(source, player, index as u8);
+            source == id && def.cost.taps()
+                || def.cost.parts.iter().any(|p| p.rule.does.chooses_permanents() && p.rule.does.act == pay::Act::Tap
+                    && pays_permanents(cx, def.cost.taps(), &p, &asker, id, Some(CostFor::ManaAbility)))
+        })
+    })
 }
 
 /// How many times `each` life could be paid out of `life`: no more than a game records events (`MAX_GAME_EVENTS`, RX-1), each

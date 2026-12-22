@@ -1,6 +1,6 @@
 //! The parts that take the object whose cost it is (`What::Source`), never chosen: "Sacrifice this permanent", "Exile this
 //! card", "Return this permanent to its owner's hand", "Discard this card", "Put this card on the bottom of its owner's
-//! library", "Unattach this Equipment", "{T}", "Exert this permanent", the counters put on it or removed from it, and its
+//! library", "Unattach this Equipment", "{T}", "{Q}", "Exert this permanent", the counters put on it or removed from it, and its
 //! loyalty (CR 606.4). Each says what it does and to which, and the core pays it as any part: what the rules
 //! forbid it to take - a sacrifice a ban reaches, a discard a resolving spell can't cause - is the core's to judge, from
 //! `does` (`cantrip_rules`' `pay::bans`), and nothing is asked for it. Cards write the constants of `cantrip_api::ability`
@@ -207,6 +207,26 @@ pub static TAP: PayRule = PayRule {
     takes: |q, p| Take::given(permanent(q, p).filter(|&s| !q.obj(s).tapped)),
     pay: |g, p, given| Ok(given.iter().all(|&s| g.tap_to_pay(p.payer(), s)).then(|| given.to_vec())),
     words: |q, p| words(q, p, "Tap", ""),
+    ..PayRule::NOTHING
+};
+
+/// "{Q}" (CR 107.6): the source, while it is a tapped permanent nothing keeps from becoming untapped (`Query::can_untap`: "A
+/// permanent that's already untapped can't be untapped again to pay the cost"), untapped as one event of its own, which what
+/// waits on a permanent becoming untapped sees. What else limits it is the core's, from `does` (`Does::is_source_symbol`): summoning
+/// sickness, as {T} (CR 302.6). An effect that keeps it tapped only through its controller's untap step ("doesn't untap during
+/// your untap step") says nothing of a cost; and one with a stun counter has one removed in its place, which pays the cost all
+/// the same (CR 118.11, 122.1d).
+pub static UNTAP: PayRule = PayRule {
+    does: Does::new(Act::Untap, Zones::BATTLEFIELD, Zones::NONE).to(What::Source),
+    takes: |q, p| Take::given(permanent(q, p).filter(|&s| q.can_untap(s))),
+    pay: |g, _, given| {
+        if !given.iter().all(|&s| g.can_untap(s)) {
+            return Ok(None);
+        }
+        g.untap_together(given);
+        Ok(Some(given.to_vec()))
+    },
+    words: |q, p| words(q, p, "Untap", ""),
     ..PayRule::NOTHING
 };
 
