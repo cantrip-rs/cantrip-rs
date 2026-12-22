@@ -1,0 +1,59 @@
+# Stronghold Overseer's {B}{B} ability (CR 611.2c): the Overseer has shadow, so it gets +1/+0 and becomes 6/5; Bot2's Ornithopter has no shadow,
+# so it gets -1/-0 and becomes -1/2. The Overseer attacks and Bot2's Ornithopter cannot block it (CR 702.28b), so Bot2 goes from 20 to 14.
+# The pump lasts until end of turn (CR 514.2): on Bot1's next turn the Overseer is 5/5 and the Ornithopter is 0/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Stronghold Overseer
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stronghold Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stronghold Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stronghold Overseer.Power = 6
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot1.Battlefield.Stronghold Overseer.Toughness = 5
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Attack(Stronghold Overseer > Bot2)
+! Bot2.Block(Ornithopter > Stronghold Overseer)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Stronghold Overseer.Power = 5
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Stronghold Overseer.Power = 5

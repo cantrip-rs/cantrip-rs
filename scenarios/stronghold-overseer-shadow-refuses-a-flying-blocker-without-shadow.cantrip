@@ -1,0 +1,43 @@
+# Shadow (CR 702.28b): Bot2's Ornithopter has flying, so flying alone would let it block the 5/5 Stronghold Overseer, but it has no shadow,
+# so it cannot block a creature with shadow. The Overseer is unblocked and takes Bot2 from 20 to 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Stronghold Overseer
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stronghold Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Stronghold Overseer > Bot2)
+! Bot2.Block(Ornithopter > Stronghold Overseer)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15
