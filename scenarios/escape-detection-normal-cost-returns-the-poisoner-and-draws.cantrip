@@ -1,0 +1,57 @@
+# Normal cost {1}{U}{U} is paid with two Islands and a Swamp on turn 7, and the Hired Poisoner is returned to hand and one card
+# is drawn. No assassin has hit, so freerunning is not offered, and the four permanents left are Mox Jet, Swamp and two Islands.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Island
+Spectral Sailor
+Hired Poisoner
+Escape Detection
+Lightning Bolt
+Plains
+Plains
+Island
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Escape Detection.Cast(Bot1.Battlefield.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 6
+Bot2.Life = 20
