@@ -1,0 +1,55 @@
+# Eerie Soultender: its graveyard ability needs another creature card in Bot1's graveyard. Bot2's Overwhelmed Apprentice mills Bot1 two:
+# Eerie Soultender and a Swamp, so no other creature card is there, and the Swamp cannot be the target. The activation is refused and
+# the Soultender stays in the graveyard (no exile).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp x3
+Eerie Soultender
+Swamp
+Swamp x7
+
+[Bot2 Deck]
+Overwhelmed Apprentice
+Island
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Overwhelmed Apprentice.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Eerie Soultender.Activate(Bot1.Graveyard.Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Graveyard.Count = 2
