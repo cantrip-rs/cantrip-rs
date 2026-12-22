@@ -1,0 +1,18 @@
+{
+  "name": "Double Jump // Flying Kick",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Double Jump",
+      "manaCost": "{1}{U}",
+      "type": "Instant",
+      "oracleText": "Put a flying counter on target creature you control. Until end of turn, it has base power and toughness 5/5.\nFuse (You may cast one or both halves of this card from your hand.)"
+    },
+    {
+      "name": "Flying Kick",
+      "manaCost": "{1}{R}",
+      "type": "Instant",
+      "oracleText": "Target creature you control deals damage equal to its power to target creature an opponent controls.\nFuse (You may cast one or both halves of this card from your hand.)"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Double Jump (CR 611.2a, 514.2): the base 5/5 lasts until end of turn only. Bot1's Grizzly Bears is 5/5 flying on T5 (Double Jump cast
+# that turn); on Bot1's next turn (T7) it is back to its printed 2/2, still flying: the flying counter is permanent.
+
+[Bot1 Deck]
+Forest
+Island
+Grizzly Bears
+Double Jump // Flying Kick
+Forest
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Double Jump // Flying Kick.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Double Jump)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+Bot1.Graveyard = Double Jump // Flying Kick
