@@ -1,0 +1,44 @@
+# Cloudpiercer (5/4, mutate {3}{R}) is cast over Memnite on turn 7 with four Mountains. "you may discard a card. If you do, draw
+# a card" (CR 603.5): Bot1 accepts, discards a Mountain to the graveyard and draws one, so the hand stays at 3.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Cloudpiercer
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Cloudpiercer.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,51 @@
+# Cloudpiercer goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Cloudpiercer's abilities each time (CR 702.140e), and "whenever this creature
+# mutates" triggers for each of the two (CR 702.140d). The first time Bot1 discards its Mountain and draws a card, the Forest;
+# the second time it declines, and neither discards nor draws (CR 603.5, 608.2d). The creature has Cloudpiercer's reach.
+
+[Bot1 Deck]
+Ornithopter
+Cloudpiercer
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Mountain
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Cloudpiercer.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot1.Choose(Mountain)
+? Bot1.Hand = Forest; Sea-Dasher Octopus
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand = Forest
+Bot1.Graveyard = Black Lotus; Mountain; Black Lotus
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate; Reach
