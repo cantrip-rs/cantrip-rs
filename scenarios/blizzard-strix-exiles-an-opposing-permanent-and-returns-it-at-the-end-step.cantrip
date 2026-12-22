@@ -1,0 +1,59 @@
+# Blizzard Strix (CR 603.4, 603.7, 205.4g): Bot1 controls a Snow-Covered Island, another snow permanent, as the Strix enters on
+# turn 3, so it exiles target permanent other than itself: the Strix is refused as the target, and Bot2's Ornithopter is exiled.
+# The card is still in exile in Bot1's second main phase and is back under Bot2's control after turn 3's end step began.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Snow-Covered Island
+Blizzard Strix
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Blizzard Strix.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Blizzard Strix)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T3 Bot1.Main2]
+? Exile = Ornithopter
+[T4 Bot2.Main1]
+? Exile.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Blizzard Strix.Power = 3
+Bot1.Battlefield.Count = 6

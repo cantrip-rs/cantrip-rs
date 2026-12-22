@@ -1,0 +1,12 @@
+{
+  "name": "Blizzard Strix",
+  "manaCost": "{4}{U}",
+  "type": "Snow Creature — Bird",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, if you control another snow permanent, exile target permanent other than this creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

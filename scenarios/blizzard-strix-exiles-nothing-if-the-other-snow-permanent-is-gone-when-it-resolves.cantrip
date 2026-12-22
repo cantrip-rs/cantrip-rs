@@ -1,0 +1,51 @@
+# Blizzard Strix's "if you control another snow permanent" is checked again as the ability resolves (CR 603.4). It triggers on
+# turn 3 with Bot1's Snow-Covered Island on the battlefield and targets Bot2's Ornithopter; Bot2 answers with Strip Mine on that
+# Island, so the Ornithopter isn't exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Snow-Covered Island
+Blizzard Strix
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Blizzard Strix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Snow-Covered Island; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Snow-Covered Island
+? Stack = Blizzard Strix
+
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Ornithopter

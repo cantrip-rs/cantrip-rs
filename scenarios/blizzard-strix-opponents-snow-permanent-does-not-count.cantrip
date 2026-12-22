@@ -1,0 +1,52 @@
+# Blizzard Strix (CR 603.4, 205.4g): "if you control another snow permanent" - a snow permanent the opponent controls does not count.
+# Bot2 has a Snow-Covered Island and an Ornithopter on turn 2; Bot1 has only non-snow lands and Moxen when it casts Strix on turn 3.
+# The enters trigger's "if" is false, so no target is asked for and Bot2's Snow-Covered Island is not exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Blizzard Strix
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blizzard Strix.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Snow-Covered Island.Tapped = false

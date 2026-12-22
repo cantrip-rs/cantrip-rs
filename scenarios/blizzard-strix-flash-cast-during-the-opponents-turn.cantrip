@@ -1,0 +1,50 @@
+# Blizzard Strix (CR 702.8a): "Flash" means "You may play this card any time you could cast an instant." Bot1 casts Strix in
+# Bot2's first main phase, after Bot2 passes priority, with four Moxen and an Island (five mana). Without flash a creature spell
+# could not be cast on Bot2's turn, so the cast is accepted only because of flash. There is no other snow permanent, so the
+# enters trigger does nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Blizzard Strix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blizzard Strix.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Blizzard Strix.Power = 3
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 1

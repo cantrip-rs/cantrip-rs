@@ -1,0 +1,45 @@
+# Blizzard Strix (CR 603.4, 205.4g): "if you control another snow permanent" - Strix is itself a snow permanent, so "another" excludes
+# it. Bot1 casts Strix on turn 1 with four Moxen and an Island (no other snow permanent anywhere), so the enters trigger's "if" is
+# false and it does not trigger: no target is asked for, and nothing is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Blizzard Strix
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blizzard Strix.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Blizzard Strix.Power = 3
