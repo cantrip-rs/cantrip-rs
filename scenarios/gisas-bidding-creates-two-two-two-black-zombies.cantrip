@@ -1,0 +1,42 @@
+# Gisa's Bidding {2}{B}{B} (CR 111.1): on turn 3 Bot1 pays it with Swamp and Mox Jet's black, Mox Sapphire's blue and the
+# Mountain's red, which empties the pool, and two 2/2 black Zombie tokens come under Bot1's control. Bot2's board is untouched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Swamp
+Mountain
+Gisa's Bidding
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Gisa's Bidding.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token#1.Power = 2
+? Bot1.Battlefield.Zombie Token#2.Toughness = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Jet; Mox Sapphire; Swamp; Zombie Token; Zombie Token
+Bot1.Battlefield.Zombie Token#1.Colors = Black
+Bot1.Battlefield.Zombie Token#2.Colors = Black
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#2.Toughness = 2
+Bot2.Battlefield =
+Bot1.Graveyard = Gisa's Bidding
+Exile.Count = 0

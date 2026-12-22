@@ -1,0 +1,40 @@
+# Gisa's Bidding's madness {2}{B} (CR 702.35a): on turn 3 Mox Jet, Mox Sapphire, the Swamp and the Mountain are tapped;
+# Faithless Looting's {R} is paid from the Mountain, and the discarded Gisa's Bidding is exiled with B, U and B left in
+# the pool. Bot1 casts it for exactly {2}{B}, which empties the pool, and two 2/2 black Zombie tokens come under Bot1's
+# control.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mountain
+Faithless Looting
+Gisa's Bidding
+Swamp
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Gisa's Bidding; Island)
+Bot1.Accept
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Mountain; Swamp; Zombie Token; Zombie Token
+Bot1.Graveyard = Gisa's Bidding; Faithless Looting; Island
+Exile.Count = 0
