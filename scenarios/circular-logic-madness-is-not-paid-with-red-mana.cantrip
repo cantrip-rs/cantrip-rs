@@ -1,0 +1,64 @@
+# Circular Logic's madness cost is {U} (CR 702.35a): discarded to Hell Mongrel's ability with Bot2's Mox Pearl on the
+# stack to counter, and Mox Ruby's {R} in the pool, as much mana as the cost but no blue, it can't be paid for: the cast
+# is cancelled and the card goes to its owner's graveyard. Mox Pearl resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Hell Mongrel
+Circular Logic
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hell Mongrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hell Mongrel.Activate
+Bot1.Choose(Forest)
+Bot1.Battlefield.Hell Mongrel.Activate
+Bot1.Choose(Circular Logic)
+Bot1.Accept
+Bot1.Target(Stack.Mox Pearl)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Hell Mongrel; Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Circular Logic; Forest
+Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby
+Exile.Count = 0
