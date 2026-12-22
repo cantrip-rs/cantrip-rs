@@ -34,7 +34,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when(EventMask::SPELL_CAST, a_player_casts_a_spell),
-            effects::may_put_a_plus_one_counter_on_this,
+            effects::may_put_a_counter_on_this::<{ CounterKind::PlusOne as usize }>,
             "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.",
         ),
         triggered(

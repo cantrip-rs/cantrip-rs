@@ -1,7 +1,14 @@
-//! Putting counters on a creature its controller chooses as an effect resolves.
+//! Putting counters on a creature its controller chooses as an effect resolves, and counting those on a permanent.
 
 use crate::{choose, select};
 use cantrip_api::*;
+
+/// "Where X is the number of [kind] counters on this permanent" (CR 107.3i, 122.1), `KIND` being `CounterKind::X as usize`: read for
+/// `counted_by`, the number of targets an activated ability may have, and for what it divides (CR 601.2c-d), as the ability is
+/// announced, before a cost that sacrifices the permanent is paid. Vile Requiem, Recantation and Serra's Hymn print it.
+pub fn on_this<const KIND: usize>(q: &dyn Query, asker: &Asker) -> u32 {
+    q.obj(asker.source).counters(CounterKind::ALL[KIND]).max(0) as u32
+}
 
 /// "Unless that player puts a counter on a creature they control" (Thelon's Chant and Tourach's Chant, CR 118.12a).
 /// The caller supplies the printed population; this recipe asks whether to pay and which one receives the counters.
