@@ -1,0 +1,8 @@
+{
+  "name": "Terisian Mindbreaker",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Juggernaut",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, defending player mills half their library, rounded up.\nUnearth {1}{U}{U}{U} ({1}{U}{U}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+}
