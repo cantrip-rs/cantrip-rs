@@ -1,0 +1,19 @@
+{
+  "name": "Struggle // Survive",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Struggle",
+      "manaCost": "{2}{R}",
+      "type": "Instant",
+      "oracleText": "Struggle deals damage to target creature equal to the number of lands you control."
+    },
+    {
+      "name": "Survive",
+      "manaCost": "{1}{G}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nEach player shuffles their graveyard into their library.",
+      "aftermath": true
+    }
+  ]
+}
