@@ -1,0 +1,53 @@
+# Rise is {U}{B}: "Return target creature card from a graveyard and target creature on the battlefield to their owners'
+# hands." Blue and red mana don't cast it. Bot2's Memnite died to Lightning Bolt: it goes from Bot2's graveyard to
+# Bot2's hand, and Bot1's own Ornithopter to Bot1's. Lightning Bolt in a graveyard is no creature card and is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Rise // Fall
+Mox Jet
+Island
+Island x14
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+! Bot1.Hand.Rise // Fall.Cast(Ability: Rise; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rise // Fall.Cast(Ability: Rise)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+? Stack.Rise.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Ornithopter
+Bot2.Hand.Count = 7
+Bot2.Hand.Memnite.Power = 1
+Bot2.Graveyard =
+Bot1.Graveyard = Rise // Fall; Lightning Bolt
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire

@@ -1,0 +1,31 @@
+# Bot2's hand is Shock, Savannah Lions, Memnite and four Plains. The dice show the first two of the three nonland cards:
+# exactly two cards are revealed, and both are discarded. Memnite, not revealed, stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Rise // Fall
+Island x16
+
+[Bot2 Deck]
+Shock
+Savannah Lions
+Memnite
+Plains x20
+
+[Dice]
+1; 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rise // Fall.Cast(Bot2; Ability: Fall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Revealed = Savannah Lions; Shock
+Bot2.Graveyard.Count = 2
+Bot2.Hand = Memnite; Plains; Plains; Plains; Plains

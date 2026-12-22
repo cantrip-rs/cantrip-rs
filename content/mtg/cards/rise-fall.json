@@ -1,0 +1,3 @@
+{"name": "Rise // Fall", "oracleText": "", "halves": [
+{"name": "Rise", "manaCost": "{U}{B}", "type": "Sorcery", "oracleText": "Return target creature card from a graveyard and target creature on the battlefield to their owners' hands."},
+{"name": "Fall", "manaCost": "{B}{R}", "type": "Sorcery", "oracleText": "Target player reveals two cards at random from their hand, then discards each nonland card revealed this way."}]}

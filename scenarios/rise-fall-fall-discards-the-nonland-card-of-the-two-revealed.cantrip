@@ -1,0 +1,38 @@
+# Fall is {B}{R}: "Target player reveals two cards at random from their hand, then discards each nonland card revealed
+# this way." Black and blue mana don't cast it. Bot2's hand is Shock and six Plains; the dice show Shock and a Plains.
+# Both are revealed and only Shock is discarded.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Rise // Fall
+Mox Ruby
+Island x16
+
+[Bot2 Deck]
+Shock
+Plains x20
+
+[Dice]
+1; 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Rise // Fall.Cast(Bot2; Ability: Fall; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rise // Fall.Cast(Bot2; Ability: Fall)
+? Bot1.Mana =
+? Stack.Fall.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Revealed = Plains; Shock
+Bot2.Graveyard = Shock
+Bot2.Hand = Plains; Plains; Plains; Plains; Plains; Plains
+Bot1.Hand.Count = 3
