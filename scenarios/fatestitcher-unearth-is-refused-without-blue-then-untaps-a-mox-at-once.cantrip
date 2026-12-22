@@ -1,0 +1,49 @@
+# Fatestitcher's unearth {U} (CR 702.84a) and "{T}: You may tap or untap another target permanent". Entomb, paid with Mox Jet, puts it
+# into the graveyard. Mox Ruby is one mana but not blue, so the unearth is refused; an Island pays it and Mox Ruby stays untapped. It
+# has haste, so its {T} ability can be activated at once: it may not target itself ("another"), and it untaps Bot1's own Mox Jet. It is
+# exiled at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Island
+Swamp
+Swamp
+Swamp
+Fatestitcher
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Fatestitcher)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Fatestitcher.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Fatestitcher.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Mox Jet.Tapped = true
+! Bot1.Battlefield.Fatestitcher.Activate(Bot1.Battlefield.Fatestitcher)
+Bot1.Battlefield.Fatestitcher.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Mox Jet.Tapped = false
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Fatestitcher
+Bot1.Graveyard = Entomb

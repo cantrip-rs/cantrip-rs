@@ -1,0 +1,49 @@
+# Fatestitcher: "{T}: You may tap or untap another target permanent." Cast on turn 1 for {3}{U}. On turn 3 it taps Bot2's Mountain,
+# the choice made as the ability resolves (CR 608.2d). On turn 5 Bot1 targets the Mountain again and does neither, so it stays
+# untapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Fatestitcher
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Fatestitcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fatestitcher.Activate(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Mountain.Tapped = true
+? Bot1.Battlefield.Fatestitcher.Tapped = true
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Fatestitcher.Activate(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+
+[Expect]
+Bot2.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Fatestitcher.Tapped = true
