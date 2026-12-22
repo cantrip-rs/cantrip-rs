@@ -1,0 +1,40 @@
+# Gibbering Descent (CR 614.10, 500.11): Bot1 begins its turn 3 with no cards in hand and skips its upkeep step: no life is
+# lost, nothing triggers, and it draws in its draw step. On turn 5 it holds that card, has its upkeep, loses 1 and discards it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Pearl
+Gibbering Descent
+Memnite
+Ornithopter
+Forest x16
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gibbering Descent.Cast
+Bot1.Pass
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Hand = Forest
+? Bot1.Graveyard = Black Lotus
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Graveyard = Forest; Black Lotus
+
+[Expect]
+Bot2.Life = 18
