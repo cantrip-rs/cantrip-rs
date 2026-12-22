@@ -1,0 +1,68 @@
+# Pouncing Shoreshark goes under Memnite, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Memnite and then the Octopus, but it has Pouncing Shoreshark's abilities each time (CR 702.140e), and "whenever this creature
+# mutates" triggers for each of the two (CR 702.140d). Bot2 controls its own Memnite and, with Control Magic, Bot1's
+# Ornithopter. Bot1's own Memnite is no creature an opponent controls. The first returns the Ornithopter to the hand of its
+# owner, Bot1 (CR 108.3), and Control Magic goes to the graveyard; the second returns Bot2's Memnite to Bot2's hand.
+
+[Bot1 Deck]
+Memnite
+Pouncing Shoreshark
+Sea-Dasher Octopus
+Island
+Ornithopter
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Memnite
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Control Magic; Island; Memnite; Ornithopter
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pouncing Shoreshark.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand = Island; Ornithopter; Sea-Dasher Octopus
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Graveyard = Control Magic; Black Lotus
+Bot1.Hand = Island; Ornithopter
+Bot1.Battlefield.Sea-Dasher Octopus.Power = 2

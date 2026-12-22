@@ -1,0 +1,11 @@
+{
+  "name": "Pouncing Shoreshark",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Shark Beast",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Mutate {3}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nFlash\nWhenever this creature mutates, you may return target creature an opponent controls to its owner's hand.",
+  "keywords": [
+    "Flash"
+  ]
+}
