@@ -1,0 +1,31 @@
+# Hanweir Lancer enters with no other creature, so it is unpaired and has no first strike (CR 702.95a). When Memnite enters
+# after it, the Lancer's soulbond pairs the two (CR 702.95a), and both have first strike from then on (CR 702.95b).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Hanweir Lancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hanweir Lancer.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hanweir Lancer.PairedWith = (absent)
+? Bot1.Battlefield.Hanweir Lancer.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Hanweir Lancer.PairedWith = Memnite
+? Bot1.Battlefield.Hanweir Lancer.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Hanweir Lancer.PairedWith = Memnite
+Bot1.Battlefield.Memnite.Keywords = FirstStrike
