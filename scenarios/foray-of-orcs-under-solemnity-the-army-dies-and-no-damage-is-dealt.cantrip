@@ -1,0 +1,51 @@
+# Foray of Orcs with Solemnity ("Counters can't be put on artifacts, creatures, enchantments, or lands."): the new 0/0 Orc Army
+# gets no counters, and is still the amassed Army (CR 701.47c). It dies, "when you do" still triggers (CR 701.47b), and its last
+# power, 0, is the damage: Bot2's Phyrexian Walker, chosen over its Memnite, has none.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Jet
+Solemnity
+Mountain
+Foray of Orcs
+Mountain
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Foray of Orcs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+? Stack.Count = 1
+? Bot1.Battlefield = Plains; Mountain; Mox Ruby; Mox Jet; Solemnity
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 0

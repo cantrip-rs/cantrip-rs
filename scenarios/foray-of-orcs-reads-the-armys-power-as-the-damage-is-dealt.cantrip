@@ -1,0 +1,48 @@
+# Foray of Orcs' X is the amassed Army's power as the second ability resolves (CR 608.2h): Bot1 casts Giant Growth on the 2/2 Orc
+# Army with that ability on the stack, and Bot2's Canyon Crab (0/5) takes 5 and dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Giant Growth
+Foray of Orcs
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Canyon Crab
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Canyon Crab.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Foray of Orcs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Canyon Crab)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Orc Army Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Canyon Crab
+Bot1.Battlefield.Orc Army Token.Power = 5
