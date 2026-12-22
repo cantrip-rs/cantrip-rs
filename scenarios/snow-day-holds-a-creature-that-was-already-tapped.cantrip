@@ -1,0 +1,45 @@
+# An already tapped creature may be a target and is held all the same (the 2021-04-16 ruling). Bot2's Memnite attacks on turn 4 and is
+# tapped when Snow Day resolves after combat; it stays tapped through Bot2's turn 6 untap step and untaps on turn 8.
+
+[Bot1 Deck]
+Snow Day
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Forest x3
+Swamp
+Plains
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.End]
+? Bot1.Life = 19
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Snow Day.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false

@@ -1,0 +1,57 @@
+# Snow Day {4}{U}{U} on turn 3 targets Bot2's Ornithopter and Memnite (cast on turn 2). Both are tapped, and they don't untap during Bot2's
+# next untap step (turn 4): still tapped in Bot2's turn 4 main phase. Then Snow Day draws two (Swamp, Plains) and discards a card:
+# Mountain. A third target, Phyrexian Walker, is refused. Mana: Black Lotus (Blue) with Mox Sapphire, Mox Pearl, Mox Jet and the turn-1 Island.
+
+[Bot1 Deck]
+Snow Day
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Mountain
+Forest
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Snow Day.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Memnite; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = true
+[Bot1.End]
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Count = 3
+Bot1.Hand = Forest; Plains; Swamp
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,52 @@
+# "Their controller's next untap step" is that of whoever controls the creature by then. Snow Day taps Bot2's Ornithopter in Bot2's
+# turn 2, and on turn 3 Bot1 takes it with Control Magic. Bot2's turn 4 untap step isn't its controller's, so it is Bot1's turn 5
+# untap step that leaves it tapped, and it untaps on turn 7. Snow Day's six mana: Black Lotus (Blue), both Moxen and the Island.
+
+[Bot1 Deck]
+Snow Day
+Control Magic
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island
+Island
+Swamp
+Plains
+Forest
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.End]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Snow Day.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Ornithopter)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
