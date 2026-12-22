@@ -3027,7 +3027,7 @@ impl<'a> Cx<'a> {
             FrameKind::BeginStep | FrameKind::Opening | FrameKind::EmptyMana => Cause::Turn,
             FrameKind::Resolve { .. } => match self.resolving() {
                 Some(item) if item.kind == StackKind::Spell => Cause::Spell(item.object),
-                Some(item) => Cause::Ability { source: item.object, ability: item.ability },
+                Some(item) => Cause::Ability { source: item.object, ability: item.ability, controller: item.controller },
                 None => Cause::Rules,
             },
             _ => Cause::Rules,

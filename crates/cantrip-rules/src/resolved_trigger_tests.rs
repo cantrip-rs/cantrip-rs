@@ -651,7 +651,23 @@ fn nothing_is_looked_for_without_a_listener_and_the_record_is_the_same() {
     let (loud, with, _, _) = play(&SPELL_WITNESS);
     assert_eq!((quiet, loud), (false, true));
     assert!(log == with, "a chapter is no spell and triggers nothing: the same history");
-    assert!(matches!(cause, Cause::Ability { source, ability } if source == saga && ability.index == 1));
+    assert!(matches!(cause, Cause::Ability { source, ability, .. } if source == saga && ability.index == 1));
+}
+
+/// What an ability did stays its controller's (CR 113.8), whoever controls its source by the time the history is read: "by a
+/// spell or ability an opponent controlled". What the turn did is nobody's.
+#[test]
+fn a_cause_names_who_controlled_the_ability_not_who_controls_its_source_now() {
+    let mut g = game();
+    let saga = saga_at(&mut g, &SAGA, 0);
+    reach_then(&mut g, saga, 1, |cx| {
+        cantrip_api::Game::add_effect(cx, saga, saga, EffectKind::Control(THEM), Duration::Indefinite);
+    });
+    resolve_all(&mut g);
+    let cause = g.log.iter().find(|r| matches!(r.event, Event::Resolved { .. })).expect("it resolved").cause;
+    let q = cx(&mut g);
+    assert_eq!((cause.controller(&q), Query::controller(&q, saga)), (Some(YOU), THEM));
+    assert_eq!((Cause::Turn.controller(&q), Cause::Player(YOU).controller(&q)), (None, None));
 }
 
 /// A listener counts wherever its ability came from: a copy effect, or a resolved effect that gave it (CR 613.1a, 613.1f).

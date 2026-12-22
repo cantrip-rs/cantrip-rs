@@ -192,8 +192,21 @@ pub enum Cause {
     Player(PlayerId),
     /// A spell resolving.
     Spell(ObjectId),
-    /// An activated or triggered ability resolving.
-    Ability { source: ObjectId, ability: AbilityRef },
+    /// An activated or triggered ability resolving, and who controls it (CR 113.8, 603.7d): its source may be another player's
+    /// by the time the history is read, or never have been that player's.
+    Ability { source: ObjectId, ability: AbilityRef, controller: PlayerId },
+}
+
+impl Cause {
+    /// The controller of the spell or ability that did it: "by a spell or ability an opponent controlled" (Cobra Trap). A spell
+    /// is asked as it last existed on the stack (CR 608.2h). None for what a player, the turn or the rules did.
+    pub fn controller(self, q: &dyn crate::Query) -> Option<PlayerId> {
+        match self {
+            Cause::Spell(spell) => Some(q.controller(spell)),
+            Cause::Ability { controller, .. } => Some(controller),
+            Cause::Rules | Cause::Turn | Cause::Player(_) => None,
+        }
+    }
 }
 
 /// One thing that happened, as the history keeps it.
