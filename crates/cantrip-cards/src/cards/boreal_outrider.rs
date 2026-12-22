@@ -12,8 +12,7 @@ fn snow_mana_of_its_colors_was_spent(q: &dyn Query, spell: ObjectId) -> bool {
     })
 }
 
-/// "Whenever you cast a creature spell, if {S} of any of that spell's colors was spent to cast it" (CR 603.4): about that spell. The
-/// payment is over before the trigger, so the "if" asked as it triggers holds as it resolves.
+/// "Whenever you cast a creature spell, if {S} of any of that spell's colors was spent to cast it" (CR 603.4): about that spell.
 fn you_cast_a_creature_spell_with_snow_mana_of_its_colors(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match *event {
         Event::SpellCast { spell, player, .. }
@@ -25,10 +24,18 @@ fn you_cast_a_creature_spell_with_snow_mana_of_its_colors(q: &dyn Query, me: &As
     }
 }
 
+/// The "if" again as the ability resolves (CR 603.4): the payment is over, but "that spell's colors" may have changed since.
+fn give_the_counter_if_still_so(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    match item.subject {
+        Target::Object(spell) if snow_mana_of_its_colors_was_spent(g, spell) => give_the_spell_a_counter(g, item),
+        _ => Ok(()),
+    }
+}
+
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when_asked(EventMask::SPELL_CAST, you_cast_a_creature_spell_with_snow_mana_of_its_colors),
-        give_the_spell_a_counter,
+        give_the_counter_if_still_so,
         "Whenever you cast a creature spell, if {S} of any of that spell's colors was spent to cast it, that creature enters with an additional +1/+1 counter on it.",
     )],
     granted_replacements: &[ENTERS_WITH_A_COUNTER.text("that creature enters with an additional +1/+1 counter on it.")],
