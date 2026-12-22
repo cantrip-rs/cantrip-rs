@@ -2627,6 +2627,16 @@ pub fn creature_you_control_with_power_at_least_enters<const N: i32>(q: &dyn Que
     if q.chars(*new).power.is_some_and(|p| p >= N) { Fired::PLAIN } else { None }
 }
 
+/// "Whenever a creature you control with mana value `N` or greater enters" (CR 603.6a): any creature, this one included, under your
+/// control as it entered, its mana value judged as it is on the battlefield (X is 0, CR 107.3; a token copy has the copied card's,
+/// CR 707.2). The entering creature is the trigger's subject, "it". Doc Ock's Tentacles prints it with 5 and Faramir, Steward of
+/// Gondor with 4 (its legendary check is Faramir's own).
+pub fn creature_you_control_with_mana_value_at_least<const N: u32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = creature_you_control_enters(q, me, event)?;
+    let Target::Object(creature) = fired.subject else { return None };
+    (q.mana_value(creature) >= N).then_some(fired)
+}
+
 /// "Whenever another creature you control with power `MIN` or greater and `MAX` or less enters" (CR 603.6a): a creature other than this
 /// permanent, under your control as it entered, whose power as it is on the battlefield is within the bounds (inclusive). The static
 /// abilities that apply to it, the counters it entered with and what it entered as a copy of all count, and once triggered a later

@@ -1,23 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{self, attached_object, equip};
+use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
-
-/// "Whenever a creature you control with mana value 5 or greater enters" (CR 603.6a): the creature under your control as it
-/// entered, its mana value judged as it is on the battlefield (X is 0, CR 107.3; a token copy has the copied card's,
-/// CR 707.2). The entering creature is the trigger's subject, "it".
-fn big_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, to, .. }
-            if to.is(ZoneKind::Battlefield)
-                && q.controller(*new) == me.controller
-                && q.chars(*new).is(CardType::Creature)
-                && q.mana_value(*new) >= 5 =>
-        {
-            Fired::about(Target::Object(*new))
-        }
-        _ => None,
-    }
-}
 
 /// "You may attach this Equipment to it" (CR 701.3a): the entering creature is the trigger's subject. An Equipment already
 /// attached elsewhere moves to it (CR 701.3c).
@@ -29,7 +13,7 @@ fn may_attach_to_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::ZONE_CHANGE, big_creature_you_control_enters),
+            when_asked(EventMask::ZONE_CHANGE, triggers::creature_you_control_with_mana_value_at_least::<5>),
             may_attach_to_it,
             "Whenever a creature you control with mana value 5 or greater enters, you may attach this Equipment to it.",
         ),
