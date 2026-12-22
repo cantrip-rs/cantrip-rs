@@ -1,0 +1,23 @@
+# Aysen Abbey: "{1}, {T}: Add {W}." (CR 605.1a, 107.4). On turn 3 Bot1 taps a Plains into the pool, and that {W} pays the {1}; the
+# Abbey then adds one W, leaving the pool at {W}. One mana does not pay for the {2} ability, which is refused.
+[Bot1 Deck]
+Aysen Abbey
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Aysen Abbey.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Aysen Abbey.Activate(Ability: #3; Color: Green; Mana: short)
+Bot1.Battlefield.Aysen Abbey.Activate(Ability: #2)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Aysen Abbey.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Aysen Abbey.Tapped = true
