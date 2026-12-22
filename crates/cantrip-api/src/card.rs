@@ -5469,6 +5469,9 @@ pub struct CardTable {
     /// Definitions whose own activated abilities name different activators. Checked on live source texts; an ability
     /// acquired from another source is checked separately through the layers' acquisition guard.
     pub other_activators: Vec<bool>,
+    /// Which cards have an activated ability of their own that functions while they are exiled (CR 113.6b): the offer looks
+    /// in exile only for these, and for the cards an effect gave an ability.
+    pub exile_activated: Vec<bool>,
     /// Printed Worlds and definitions that can change the world supertype in layer 4, including abilities they grant.
     /// Checked on live game sources, never as a global card-table guard.
     pub world_sensitive: Vec<bool>,
@@ -6313,6 +6316,8 @@ impl CardTable {
         let control_statics: Vec<bool> = cards.iter().map(|c| c.statics.iter().any(|s| s.layer == Layer::Control)).collect();
         let other_activators = cards.iter().map(|c| c.abilities.iter()
             .any(|a| matches!(a, AbilityDef::Activated(d) if d.activators.is_some()))).collect();
+        let exile_activated = cards.iter().map(|c| c.abilities.iter()
+            .any(|a| matches!(a, AbilityDef::Activated(d) if d.functions_from(ZoneKind::Exile)))).collect();
         // A World card, or one with a static ability that can make something a World (a given static ability never
         // applies in layer 4, as `new` asserts above).
         let world_sensitive = cards.iter().map(|c| c.supertypes.world || c.statics.iter().any(|s| s.makes_world)).collect();
@@ -6545,6 +6550,7 @@ impl CardTable {
             mana_told_apart,
             control_statics,
             other_activators,
+            exile_activated,
             world_sensitive,
             look_back,
             zone_words,
