@@ -1,0 +1,40 @@
+# Torpor Orb keeps Queen Marchesa's first ability from triggering, so there is no monarch. In Bot1's upkeep on turn 3 no
+# opponent is the monarch and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Torpor Orb
+Mox Ruby
+Mox Pearl
+Mox Jet
+Queen Marchesa
+Swamp
+Swamp x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Torpor Orb.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Queen Marchesa.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Monarch = (absent)
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Monarch = (absent)
+? Bot1.Battlefield.Assassin Token = (absent)
+
+[Expect]
+Bot1.Battlefield.Queen Marchesa.Power = 3
