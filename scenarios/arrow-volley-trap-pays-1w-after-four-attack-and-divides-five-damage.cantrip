@@ -1,0 +1,39 @@
+# Arrow Volley Trap: "If four or more creatures are attacking, you may pay {1}{W} rather than pay this spell's mana cost." Bot2
+# attacks with four Memnites on turn 4. Bot1 pays {1}{W} with two Mox Pearls and divides 5 damage as 2, 1, 1, 1: all four
+# Memnites die before combat damage, so Bot1 stays at 20 and Bot2 has no creatures left.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Arrow Volley Trap
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1; Memnite#4 > Bot1)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Arrow Volley Trap.Cast(Ability: Pay {1}{W})
+Bot1.Divide(Bot2.Battlefield.Memnite#1: 2; Bot2.Battlefield.Memnite#2: 1; Bot2.Battlefield.Memnite#3: 1; Bot2.Battlefield.Memnite#4: 1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Count = 0

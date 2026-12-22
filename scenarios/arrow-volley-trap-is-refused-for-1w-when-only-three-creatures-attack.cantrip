@@ -1,0 +1,37 @@
+# Arrow Volley Trap: three creatures attacking is not "four or more", so the {1}{W} alternative is refused. The three attackers
+# are Bot1's own Ornithopters on turn 3 (Bot2 has none); Bot1 has only two mana, so the full {3}{W}{W} is short as well. The
+# Ornithopters have no power, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Pearl
+Mox Pearl
+Arrow Volley Trap
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot2; Ornithopter#3 > Bot2)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Arrow Volley Trap.Cast(Ability: Pay {1}{W})
+? Bot1.Mana = {W}{W}
+! Bot1.Hand.Arrow Volley Trap.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 5

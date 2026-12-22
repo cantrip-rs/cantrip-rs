@@ -1,0 +1,53 @@
+# Arrow Volley Trap: "5 damage divided as you choose among any number of target attacking creatures" (CR 601.2d). Of Bot2's
+# four attackers, Indomitable Ancients (2/10) takes all 5; the Ornithopter that stayed home is no attacking creature and is
+# refused, as is a division of only 4. The Ancients live with 5 damage and everything still connects: Bot1 goes from 20 to
+# 15.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Arrow Volley Trap
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Ornithopter
+Black Lotus
+Mox Pearl
+Indomitable Ancients
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Indomitable Ancients.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1; Memnite#3 > Bot1; Indomitable Ancients > Bot1)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Arrow Volley Trap.Cast(Ability: Pay {1}{W})
+! Bot1.Divide(Bot2.Battlefield.Ornithopter: 5)
+! Bot1.Divide(Bot2.Battlefield.Indomitable Ancients: 4)
+Bot1.Divide(Bot2.Battlefield.Indomitable Ancients: 5)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Indomitable Ancients.Damage = 5
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Battlefield.Indomitable Ancients.Damage = 5
+Bot2.Battlefield.Count = 6
+Bot1.Graveyard = Arrow Volley Trap

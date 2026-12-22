@@ -1,0 +1,6 @@
+{
+  "name": "Arrow Volley Trap",
+  "manaCost": "{3}{W}{W}",
+  "type": "Instant — Trap",
+  "oracleText": "If four or more creatures are attacking, you may pay {1}{W} rather than pay this spell's mana cost.\nArrow Volley Trap deals 5 damage divided as you choose among any number of target attacking creatures."
+}
