@@ -1,0 +1,6 @@
+{
+  "name": "Sweep the Skies",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Converge — Create a 1/1 colorless Thopter artifact creature token with flying for each color of mana spent to cast this spell."
+}
