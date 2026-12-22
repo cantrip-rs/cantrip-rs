@@ -3594,6 +3594,19 @@ pub fn you_win_a_flip(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
     }
 }
 
+/// "Whenever a player wins a coin flip" (CR 705.2, 603.2): a flip any player wins, whoever flipped the coin and whatever the
+/// effect that made them win it; a flip that cares only about heads is won by no one (CR 705.2), so it does not trigger.
+/// The ability's controller is the one who has it, not the winner: Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos print it.
+pub fn a_player_wins_a_flip(_: &dyn Query, _me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::CoinFlipped { result, .. } if result.won() => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// The trigger event of "Whenever a player wins a coin flip" (CR 705.2): `a_player_wins_a_flip`.
+pub const A_PLAYER_WINS_A_FLIP: Trigger = when_asked(EventMask::COIN_FLIPPED, a_player_wins_a_flip);
+
 /// "Whenever you roll a die" (CR 706.2): a die its controller rolls, whatever its sides.
 pub fn you_roll_a_die(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
