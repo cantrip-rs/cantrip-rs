@@ -1,0 +1,11 @@
+{
+  "name": "Sawtusk Demolisher",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Beast",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Mutate {3}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nTrample\nWhenever this creature mutates, destroy target noncreature permanent. Its controller creates a 3/3 green Beast creature token.",
+  "keywords": [
+    "Trample"
+  ]
+}

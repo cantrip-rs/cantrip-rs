@@ -1,0 +1,62 @@
+# Sawtusk Demolisher goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Sawtusk Demolisher's abilities each time (CR 702.140e), and "whenever this
+# creature mutates" triggers for each of the two (CR 702.140d). Bot1 may target any noncreature permanent, but not Bot2's
+# Memnite, an artifact that is a creature. The first destroys Bot2's Mox Pearl, and Bot2, its controller, gets the Beast; the
+# second destroys Bot1's own Forest, and Bot1 gets one.
+
+[Bot1 Deck]
+Ornithopter
+Sawtusk Demolisher
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sawtusk Demolisher.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Beast Token; Memnite
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Forest#1)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Beast Token; Black Lotus; Forest; Sea-Dasher Octopus
+Bot2.Battlefield = Beast Token; Memnite
+Bot2.Graveyard = Mox Pearl
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate; Trample
