@@ -1,0 +1,32 @@
+# Plea for Power: "If knowledge gets more votes or the vote is tied, draw three cards." Bot1 votes time and Bot2 knowledge, a tie, so
+# Bot1 draws three cards and Bot2 takes the next turn as usual.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plea for Power
+Island x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plea for Power.Cast
+Bot1.Modes(time)
+Bot2.Modes(knowledge)
+? Bot1.Library.Count = 17
+? Bot2.Library.Count = 13
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 5
