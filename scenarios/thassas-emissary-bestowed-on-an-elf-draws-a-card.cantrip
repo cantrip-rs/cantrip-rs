@@ -1,0 +1,56 @@
+# Thassa's Emissary bestowed on Bot1's Llanowar Elves (CR 702.103): the Aura gives the 1/1 Elves +3/+3, so they are 4/4. On turn 5 the enchanted
+# Elves attack unblocked and deal 4 combat damage to Bot2 (CR 510.2): Bot2 goes from 20 to 16. The Aura's damage trigger draws Bot1 one card
+# (CR 603.2, 121.1). Bot1's hand is 4 at the end: 3 after casting, plus the draw. Mana {5}{U}: Black Lotus (Blue) adds three, Forest, Island
+# and Mountain one each.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Thassa's Emissary
+Island
+Mountain
+Forest
+Mountain x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thassa's Emissary.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Llanowar Elves.Power = 4
+Bot1.Battlefield.Llanowar Elves.Toughness = 4
+Bot1.Battlefield.Thassa's Emissary.Types = Enchantment
+Bot1.Battlefield.Thassa's Emissary.AttachedTo = Llanowar Elves

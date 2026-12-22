@@ -1,0 +1,8 @@
+{
+  "name": "Thassa's Emissary",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment Creature — Crab",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bestow {5}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nWhenever this creature or enchanted creature deals combat damage to a player, draw a card.\nEnchanted creature gets +3/+3."
+}
