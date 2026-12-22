@@ -1280,7 +1280,8 @@ pub fn create_a_mutant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
-/// The 1/1 green Insect creature token. Ant-Man, Colony Commander, The Astonishing Ant-Man and Springheart Nantuko make it.
+/// The 1/1 green Insect creature token. Aatchik, Emerald Radian, Ant-Man, Colony Commander, The Astonishing Ant-Man, Infestation
+/// Expert, Scute Swarm and Springheart Nantuko make it.
 pub static INSECT: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -1289,8 +1290,8 @@ pub static INSECT: CardDef = CardDef {
     ..token!(Insect)
 };
 
-/// "Create [COUNT] 1/1 green Insect creature tokens" (CR 111.1): every token is made at once, under the ability's controller. It of
-/// the Horrid Swarm makes two when it is cast; Ant-Man, Colony Commander, Scute Swarm and Springheart Nantuko make one.
+/// "Create [COUNT] 1/1 green Insect creature tokens" (CR 111.1, 111.2): all made at once, under the ability's controller.
+/// Ant-Man, Colony Commander (one) and Infestation Expert (one, its other face two) print it.
 pub fn create_insects<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &INSECT, COUNT)?;
     Ok(())
