@@ -1,0 +1,51 @@
+# Constricting Sliver, the 2014-07-18 ruling: "If the Sliver leaves the battlefield before its triggered ability resolves, the target creature
+# won't be exiled." (CR 610.3b). Lancer Sliver's trigger targets Bot2's Memnite and Bot1's own Lightning Bolt kills the Lancer in
+# response: the trigger resolves without a question and the Memnite stays, though Constricting itself is still on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Constricting Sliver
+Lancer Sliver
+Lightning Bolt
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Constricting Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Lancer Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lancer Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Constricting Sliver; Omniscience
