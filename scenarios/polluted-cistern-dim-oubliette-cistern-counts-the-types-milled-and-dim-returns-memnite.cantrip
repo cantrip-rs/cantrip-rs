@@ -1,0 +1,56 @@
+# Polluted Cistern // Dim Oubliette: the left door, Polluted Cistern, is cast on turn 1, and the right door, Dim Oubliette, is
+# unlocked on turn 3 for {4}{B} (CR 709.5e, 709.5f). Dim's "when you unlock this door" trigger mills three cards: Mountain,
+# Memnite and Lightning Bolt, which are a land, an artifact creature and an instant, so the batch has four card types
+# (Land, Artifact, Creature, Instant) and Cistern's trigger makes Bot2 lose 4 (CR 205.2a). Dim then returns Memnite, the
+# creature card in Bot1's graveyard, to the battlefield (CR 608.2d). Black Lotus, sacrificed for mana, is the third card
+# in Bot1's graveyard with the two milled cards that stay there.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Ruby
+Polluted Cistern // Dim Oubliette
+Black Lotus
+Island
+Island
+Mountain
+Memnite
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Polluted Cistern // Dim Oubliette.Cast(Ability: Polluted Cistern)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Polluted Cistern.Activate(Ability: right door)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Polluted Cistern // Dim Oubliette.Doors = Polluted Cistern; Dim Oubliette
+Bot1.Graveyard.Count = 3

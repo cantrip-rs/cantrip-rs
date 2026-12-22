@@ -1,0 +1,51 @@
+# Polluted Cistern // Dim Oubliette cast as its right door, Dim Oubliette, on turn 3 for {4}{B}: the Room enters with that door
+# unlocked and "when you unlock this door" triggers (CR 709.5f). Dim mills three Islands, and no creature card is in Bot1's
+# graveyard (Black Lotus, sacrificed for mana, is not one), so nothing returns to the battlefield (CR 608.2d). Polluted Cistern
+# is not on the battlefield, so Bot2 loses no life.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Black Lotus
+Polluted Cistern // Dim Oubliette
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Polluted Cistern // Dim Oubliette.Cast(Ability: Dim Oubliette)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose()
+? Stack.Count = 0
+? Bot1.Battlefield.Dim Oubliette.Doors = Dim Oubliette
+? Bot1.Graveyard.Count = 4
+? Bot1.Library.Count = 10
+
+[Expect]
+Bot2.Life = 20

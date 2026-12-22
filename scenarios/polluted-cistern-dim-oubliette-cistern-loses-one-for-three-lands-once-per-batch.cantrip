@@ -1,0 +1,55 @@
+# Polluted Cistern on the battlefield from turn 1, then Dim Oubliette's door unlocked on turn 3 for {4}{B}. Dim mills three
+# Islands, one batch of three cards with a single card type, Land (CR 205.2a). Polluted Cistern's trigger is one trigger for
+# the batch (CR 603.2c, "one or more"), so Bot2 loses 1 life, not 3 for the three cards.
+# No creature card is in Bot1's graveyard, so Dim returns nothing.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Ruby
+Polluted Cistern // Dim Oubliette
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Polluted Cistern // Dim Oubliette.Cast(Ability: Polluted Cistern)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Polluted Cistern.Activate(Ability: right door)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Polluted Cistern // Dim Oubliette.Doors = Polluted Cistern; Dim Oubliette
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 17
