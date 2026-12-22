@@ -1,0 +1,36 @@
+# Partner with Blaring Recruiter (CR 702.124j): Blaring Captain enters, Bot1 targets itself, cannot take a second Blaring
+# Captain, reveals the Recruiter and puts it into its hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Blaring Captain
+Island x4
+Blaring Captain
+Blaring Recruiter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blaring Captain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Blaring Captain)
+Bot1.Search(Blaring Recruiter)
+? Bot1.Revealed = Blaring Recruiter
+
+[Expect]
+Bot1.Hand = Blaring Recruiter; Island; Island; Island; Island
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
