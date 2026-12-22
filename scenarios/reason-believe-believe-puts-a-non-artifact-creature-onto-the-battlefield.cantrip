@@ -1,0 +1,55 @@
+# Believe with a creature that is not an artifact (CR 701.20a, 205.2a): the turn-3 sequence of the creature scenario, but the top card is
+# Angelic Wall, a 0/4 Defender creature that is not an artifact. Bot1 answers yes, and the Wall enters the battlefield, so Bot1's hand keeps
+# only the drawn Island. Ornithopter is an artifact creature and would pass an artifact check, so this scenario catches a creature-for-artifact break.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Reason // Believe
+Island
+Island
+Angelic Wall
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reason // Believe.Cast(Ability: Reason)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Angelic Wall; Island | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Reason // Believe.Cast(Ability: Believe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Angelic Wall.Toughness = 4
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 0
+Bot1.Exile.Reason // Believe.Colors = Blue; Green
