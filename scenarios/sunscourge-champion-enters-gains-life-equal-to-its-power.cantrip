@@ -1,0 +1,34 @@
+# Sunscourge Champion's enters trigger (CR 603.1, 119.3): cast from hand on turn 3 with Mox Pearl x2 and Plains as exactly three mana.
+# It enters as a 2/3, so its enters trigger gains its power of 2: Bot1 goes from 20 to 22 life.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Plains
+Sunscourge Champion
+Island x17
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sunscourge Champion.Cast
+Bot1.Pass
+Bot1.Pass
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot1.Battlefield.Sunscourge Champion.Power = 2
+Bot1.Battlefield.Sunscourge Champion.Toughness = 3
+Bot1.Battlefield.Sunscourge Champion.Types = Creature
