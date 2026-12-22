@@ -1,0 +1,56 @@
+# Icehide Troll's {S}{S}: it gets +2/+0 and gains indestructible until end of turn, then it is tapped (CR 611.2a, 702.12b,
+# 701.26a). Two Snow-Covered Forests pay {S}{S} on turn 5: the 2/3 becomes 4/3 with indestructible and is tapped. On turn 6 it is
+# 2/3 without indestructible and is still tapped.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Mox Emerald
+Mox Jet
+Icehide Troll
+Snow-Covered Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Icehide Troll.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Snow-Covered Forest#2.Activate
+Bot1.Battlefield.Icehide Troll.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Icehide Troll.Power = 4
+? Bot1.Battlefield.Icehide Troll.Toughness = 3
+? Bot1.Battlefield.Icehide Troll.Keywords = Indestructible
+? Bot1.Battlefield.Icehide Troll.Tapped = true
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Icehide Troll.Power = 2
+Bot1.Battlefield.Icehide Troll.Keywords = (absent)
+Bot1.Battlefield.Icehide Troll.Tapped = true
