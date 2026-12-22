@@ -1,0 +1,19 @@
+# Aysen Abbey: "{T}: Add {C}." (CR 605.1a). The {1} and {2} abilities need mana from elsewhere: alone on turn 3 with no other
+# land, the {1}, {T} ability is refused for want of mana, and the colourless tap still works.
+[Bot1 Deck]
+Aysen Abbey
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Aysen Abbey.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Aysen Abbey.Activate(Ability: #2; Mana: short)
+Bot1.Battlefield.Aysen Abbey.Activate(Ability: #1)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Aysen Abbey.Tapped = true
