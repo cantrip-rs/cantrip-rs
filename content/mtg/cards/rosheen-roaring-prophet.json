@@ -1,0 +1,8 @@
+{
+  "name": "Rosheen, Roaring Prophet",
+  "manaCost": "{2}{R}{G}",
+  "type": "Legendary Creature — Giant Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Rosheen enters, mill six cards. You may put a card with {X} in its mana cost from among them into your hand.\n{T}: Reveal any number of cards with {X} in their mana cost in your hand. Add {C}{C} for each card revealed this way. Spend this mana only on costs that contain {X}."
+}

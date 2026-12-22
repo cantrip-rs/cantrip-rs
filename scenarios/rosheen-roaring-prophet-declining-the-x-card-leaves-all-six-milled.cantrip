@@ -1,0 +1,48 @@
+# Rosheen, Roaring Prophet, declining: Bot1 mills six and is offered only Braingeyser, the card with {X} in its mana cost, and chooses
+# nothing. All six milled cards stay in the graveyard, and the hand keeps the two Islands it had.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Rosheen, Roaring Prophet
+Island
+Island
+Braingeyser
+Swamp
+Island
+Mountain
+Plains
+Forest
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rosheen, Roaring Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rosheen, Roaring Prophet.Power = 4
+Bot1.Hand = Island; Island
+Bot1.Graveyard.Count = 6
+Bot1.Library.Count = 10

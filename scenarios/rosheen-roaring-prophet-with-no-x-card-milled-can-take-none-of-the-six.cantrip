@@ -1,0 +1,43 @@
+# Rosheen, Roaring Prophet: no card with {X} in its mana cost is among the six milled. Grizzly Bears cannot be taken, and all
+# six stay in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Rosheen, Roaring Prophet
+Island x2
+Grizzly Bears
+Swamp
+Island
+Mountain
+Plains
+Forest
+Braingeyser
+Swamp x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rosheen, Roaring Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose()
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island
+Bot1.Graveyard = Forest; Plains; Mountain; Island; Swamp; Grizzly Bears
