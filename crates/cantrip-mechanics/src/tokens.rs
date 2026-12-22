@@ -2559,6 +2559,31 @@ pub static GLIMMER: CardDef = CardDef {
     ..token!(Glimmer)
 };
 
+/// Marit Lage, the legendary 20/20 black Avatar creature token with flying and indestructible (CR 111.4, 205.4a), named by the
+/// effect that makes it. Dark Depths and Marit Lage's Slumber make it.
+pub static MARIT_LAGE: CardDef = CardDef {
+    name: "Marit Lage",
+    has_cost: false,
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    supertypes: Supertypes { basic: false, legendary: true, snow: false, world: false },
+    subtypes: SubtypeSet::of(&[Subtype::Avatar]),
+    power: Some(20),
+    toughness: Some(20),
+    keywords: Keywords::of(&[Keyword::Flying, Keyword::Indestructible]),
+    ..CardDef::BLANK
+};
+
+/// "Sacrifice [this]. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible"
+/// (CR 608.2c, 111.4): one that has left the battlefield is a new object (CR 400.7), so nothing is sacrificed and no token is made.
+/// Dark Depths and Marit Lage's Slumber print it, each listing `MARIT_LAGE` in its `EXTRA`.
+pub fn sacrifice_this_for_marit_lage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if !g.sacrifice(item.controller, &[item.object]).is_empty() {
+        create(g, item.controller, &MARIT_LAGE, 1)?;
+    }
+    Ok(())
+}
+
 /// The 1/1 red Gremlin creature token (CR 111.4). Razorkin Hordecaller, Gremlin Tamer, Midnight Mayhem and Scurry of Gremlins
 /// make it.
 pub static GREMLIN: CardDef = CardDef {
