@@ -1121,15 +1121,16 @@ built, and refused as any such join is.
 
 Play cannot reach it. A printed cost has three parts at most (the fetch lands' "{T}, Pay 1 life, Sacrifice this land"; a
 card's test holds every printed cost to four, `printed_costs_hold_their_parts`), and a join, permanents chosen apart (which
-each cost keeps on its own), comes to three at most for every card implemented, cast every way any permission allows
+each cost keeps on its own), comes to four at most for every card implemented, cast every way any permission allows
 (counted 2026-12-15, behold, forage, blight, craft and counters from among counted as the parts they become). The same test
 proves it on the whole card table (`every_join_a_cast_or_an_activation_makes_holds_all_its_parts`): each card's additional cost
 joined with what every permission in the table adds, escalate's, each of its ways of paying, its optional cost, its kicker's
 (each paid once and paid again: multikicker, replicate and escalate pay one cost so many times, `Cost::times`, never one more
 part for each) and the cost its targets define, and each activated ability's cost with each of its ways of paying it - more
-than any game allows: two at most today, held to three. The costs of the cards spliced onto a
-spell (`CardDef::splice`) come on top of these, two parts between them however many are spliced. A copy
-pays no cost (CR 707.10).
+than any game allows. The costs of the cards spliced onto a spell (`CardDef::splice`) are joined with these, all of them at
+once, two parts between them however many are spliced. That makes four at most today, all a cost holds: We Say Thee Nay!,
+an Arcane, cast with teamwork by a permission that asks a part (jump-start, retrace), every splice card spliced onto it. A
+copy pays no cost (CR 707.10).
 
 **Scenarios.** None: no printed card reaches it. Unit tests: `costs_joined_past_what_a_cost_holds_are_refused_without_a_panic`
 (`cantrip-api`), `a_cast_whose_costs_join_past_what_a_cost_holds_is_taken_back` and

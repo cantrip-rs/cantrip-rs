@@ -26,6 +26,6 @@ pub static CARD: CardDef = CardDef {
         |q, asker, _, proposal| replacements::double_that_damage(q, asker, proposal),
         "deals double that damage instead",
     )
-    .text("Each time this permanent would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.")],
+    .text("Each time target permanent would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead.")],
     ..oracle::OVERBLAZE
 };
