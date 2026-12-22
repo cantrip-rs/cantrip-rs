@@ -1,0 +1,49 @@
+# Custodi Squire with three players: Wheel of Fortune has put Crusade, an enchantment card, into Bot1's graveyard, and Black Lotus was
+# sacrificed for mana. Bot1 and Bot3 vote for Crusade and Bot2 for Black Lotus, so only Crusade returns. Lightning Bolt and Wheel of
+# Fortune, an instant and a sorcery card, can't be voted for.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Mana Vault
+Wheel of Fortune
+Crusade
+Lightning Bolt
+Custodi Squire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Custodi Squire.Cast
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Wheel of Fortune)
+Bot1.Choose(Crusade)
+? Bot1.Chose = Crusade
+Bot2.Choose(Black Lotus)
+Bot3.Choose(Crusade)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Crusade; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard.Count = 3
