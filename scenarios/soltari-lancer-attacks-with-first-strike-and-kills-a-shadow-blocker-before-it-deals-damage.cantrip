@@ -1,0 +1,38 @@
+# Soltari Lancer (2/2, shadow, "has first strike as long as it's attacking", CR 508.1k, 604.1, 702.7): Bot1 casts it on turn 1 with
+# Black Lotus's white. On turn 3 it attacks with shadow and first strike, so Bot2's Soltari Foot Soldier (1/1, shadow, cast on turn 2)
+# may block it. First-strike damage kills the Foot Soldier before it strikes back: the Lancer takes no damage (a 2/2 with ordinary
+# damage would take 1), and no damage reaches Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Soltari Lancer
+Plains x21
+
+[Bot2 Deck]
+Plains
+Soltari Foot Soldier
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soltari Lancer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Soltari Foot Soldier.Cast
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Soltari Lancer > Bot2)
+? Bot1.Battlefield.Soltari Lancer.Keywords = FirstStrike; Shadow
+[T3 Bot1.Blockers]
+Bot2.Block(Soltari Foot Soldier > Soltari Lancer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Soltari Foot Soldier
+Bot1.Battlefield.Soltari Lancer.Damage = 0
+Bot1.Battlefield.Soltari Lancer.Power = 2
