@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{discover, targets, triggers};
+use cantrip_mechanics::{discover, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 fn in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
@@ -22,13 +22,6 @@ fn largest_in_one_graveyard(q: &dyn Query, choice: &Choice, _: u32) -> Vec<Objec
 /// "In a single graveyard" (CR 404.1, 115.1c): every card chosen lies in the same player's graveyard.
 const IN_A_SINGLE_GRAVEYARD: Part = select::set_part(&(in_one_graveyard as SelectFn), &(largest_in_one_graveyard as cantrip_api::select::LargestFn), 0, "in a single graveyard");
 
-/// "Exile up to four target cards from a single graveyard." (CR 701.13): the targets still in their graveyard are exiled
-/// together; one that became illegal is left alone (CR 608.2b).
-fn exile_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.exile_all(&targets::legal_objects(g, item));
-    Ok(())
-}
-
 const PAY_TO_DISCOVER: Question = Question::new("Pay", "pay {cost} to discover 4?", "", "Pay {cost}", "Decline");
 
 /// "When this creature dies, you may pay {4}. If you do, discover 4." (CR 608.2d, 118.12, 701.57a)
@@ -41,7 +34,7 @@ fn may_pay_to_discover_4(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        ability(SACRIFICE_THIS, exile_them, "Sacrifice this creature: Exile up to four target cards from a single graveyard. Activate only as a sorcery.")
+        ability(SACRIFICE_THIS, effects::exile_targets, "Sacrifice this creature: Exile up to four target cards from a single graveyard. Activate only as a sorcery.")
             .targets(&[targets::CARD_IN_A_GRAVEYARD.between(0, 4).together(IN_A_SINGLE_GRAVEYARD)])
             .sorcery_speed(),
         triggered(triggers::THIS_DIES, may_pay_to_discover_4, "When this creature dies, you may pay {4}. If you do, discover 4."),

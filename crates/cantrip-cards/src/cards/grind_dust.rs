@@ -18,13 +18,7 @@ fn creature_with_a_minus_one_counter(q: &dyn Query, asker: &Asker, t: Target) ->
     targets::creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).counters(CounterKind::MinusOne) > 0)
 }
 
-/// "Exile any number of target creatures that have -1/-1 counters on them." (CR 701.13a, 608.2b): those still legal, together.
-fn dust(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.exile_all(&targets::legal_objects(g, item));
-    Ok(())
-}
-
-pub static DUST: CardDef = CardDef { spell: spell(&[up_to(TargetSpec::ANY_NUMBER, creature_with_a_minus_one_counter)], dust), ..oracle::DUST };
+pub static DUST: CardDef = CardDef { spell: spell(&[up_to(TargetSpec::ANY_NUMBER, creature_with_a_minus_one_counter)], effects::exile_targets), ..oracle::DUST };
 
 pub static CARD: CardDef = CardDef { split: Some((&GRIND, &DUST)), ..oracle::GRIND_DUST };
 

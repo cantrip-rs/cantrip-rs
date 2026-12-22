@@ -3482,6 +3482,14 @@ pub fn exile_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// "Exile [up to N] target [objects]" (CR 701.13a, 608.2b): the targets still legal as it resolves are exiled together, and one
+/// that became illegal is left alone. Chancellor Gorkon, Dust to Dust and Ulamog, the Ceaseless Hunger print it of permanents,
+/// Arashin Sunshield and Skullsnatcher of cards in a graveyard.
+pub fn exile_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.exile_all(&crate::targets::legal_objects(g, item));
+    Ok(())
+}
+
 /// "Exile target [object]. Scry N" (CR 701.13a, 701.22, 608.2c): the exile, then the scry in the same effect. A spell whose only target is
 /// illegal on resolution does neither (CR 608.2b). Devout Decree and Ray of Ruin print it.
 pub fn exile_first_target_then_scry<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
