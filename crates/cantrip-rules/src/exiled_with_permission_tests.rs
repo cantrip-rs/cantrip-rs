@@ -239,3 +239,52 @@ fn a_spell_cast_by_a_card_uses_it_up() {
         assert_eq!(game.state.permissions.is_empty(), one);
     }
 }
+
+fn upkeep(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    if matches!(event, Event::StepBegan { step: Step::Upkeep }) { Fired::PLAIN } else { None }
+}
+
+/// "Exile [your one spell card]. You may play that card. You may cast a spell from among cards exiled with this without paying
+/// its mana cost."
+fn exile_and_give_two(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let with_this = g.linked(item);
+    let spells: Vec<ObjectId> = g.state().zone(Zone::graveyard(YOU)).iter().copied().filter(|&id| !g.chars(id).is(CardType::Land)).collect();
+    for card in g.exile_with(&spells, with_this, false) {
+        g.allow_play(card, YOU, PlayGrant::CAST);
+        g.allow_play_exiled_with(with_this, YOU, PlayGrant { instead: Some(ManaCost::ZERO), expiry: Expiry::EndOfTurn, ..PlayGrant::CAST }, true);
+    }
+    Ok(())
+}
+
+static COURT: CardDef = CardDef { name: "Exiled With Test Court", abilities: &[triggered(when_asked(EventMask::STEP_BEGAN, upkeep), exile_and_give_two, "")], ..TURTLE };
+static DEAR: CardDef = CardDef { name: "Exiled With Test Dear Spell", cost: cost("{5}").mana, ..SPELL };
+
+/// One ability's permission for a card and its permission for one of the cards exiled with its source are two ways of casting that
+/// card (CR 601.3), and the caster chooses which (CR 601.2b): with no mana, the one that asks for none.
+#[test]
+fn a_permission_for_one_card_stands_beside_the_same_abilitys_for_the_cards_exiled_with_it() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&COURT, &LAND, &DEAR])));
+    let filler = table.id_of(&LAND);
+    let mut game = Game::new(table, &Setup { decks: vec![vec![filler; 30], vec![filler; 30]], ..Default::default() });
+    for (def, zone) in [(&COURT, Zone::BATTLEFIELD), (&DEAR, Zone::graveyard(YOU))] {
+        let id = game.state.push_obj(Obj::new(table.id_of(def), YOU, zone));
+        game.state.zone_push(zone, id);
+    }
+    for _ in 0..200 {
+        game.run();
+        let r = game.pending().cloned().expect("a question");
+        let RequestKind::Priority { options } = &r.kind else { panic!("{:?}", r.kind) };
+        if r.player == YOU && game.state.turn.active == YOU && game.state.turn.step() == Step::PrecombatMain {
+            let casts: Vec<_> = options.iter().filter(|o| o.kind == ActionKind::CastSpell).collect();
+            assert_eq!(casts.len(), 2);
+            assert_ne!(casts[0].granted_by, casts[1].granted_by);
+            let free = casts.iter().find(|o| o.granted_by.is_some_and(|g| g.ability == AbilityRef::among_exiled(table.id_of(&COURT)))).expect("the free cast offered");
+            game.answer(r.id, r.player, Answer::Act(Action::of(free))).unwrap();
+            game.run();
+            assert_eq!(game.state.stack.len(), 1);
+            return;
+        }
+        game.answer(r.id, r.player, Answer::Pass).unwrap();
+    }
+    panic!("your main phase never came");
+}

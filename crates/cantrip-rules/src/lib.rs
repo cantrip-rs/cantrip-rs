@@ -3593,6 +3593,11 @@ impl Cx<'_> {
             Cause::Ability { source, ability, .. } => Grant { object: source, ability },
             _ => Grant { object: fallback, ability: AbilityRef::spell(self.g.state.obj(fallback).card) },
         };
+        // Named apart from the permission the same ability gives for one card: the two may differ in what they let be paid.
+        let by = match what {
+            Playable::ExiledWith { .. } => Grant { ability: AbilityRef::among_exiled(by.ability.card), ..by },
+            Playable::Card(_) => by,
+        };
         let permission = PlayPermission { what, player, grant, by, turn };
         // "Until you exile another card with [this]": this card is that other card, so the holder's last one from the same
         // object ends (CR 611.2a).
