@@ -1,0 +1,26 @@
+# Pain: "Target player" may be the caster (CR 115.1). Bot1 casts Pain on itself on turn 1: Bot1 discards one card from its own
+# hand (7, minus Swamp and Pain, minus one = 4), Bot2 keeps its opening seven.
+
+[Bot1 Deck]
+Swamp
+Pain // Suffering
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pain // Suffering.Cast(Bot1; Ability: Pain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0

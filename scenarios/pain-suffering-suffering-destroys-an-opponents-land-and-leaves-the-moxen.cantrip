@@ -1,0 +1,40 @@
+# Suffering: "Destroy target land" (CR 701.8a). Bot1 casts four Moxen on turn 1 (no mana cost); Bot2 plays a Forest on turn 2.
+# On turn 3 Bot1 taps the four Moxen for {3}{R} and casts Suffering targeting Bot2's Forest: the Forest is destroyed, and the four
+# Moxen, which are not lands, stay on the battlefield. Pain is not cast.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Pain // Suffering
+Island x15
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pain // Suffering.Cast(Bot2.Battlefield.Forest; Ability: Suffering)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Forest = (absent)
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 1

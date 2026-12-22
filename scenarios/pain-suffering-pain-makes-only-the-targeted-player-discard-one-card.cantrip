@@ -1,0 +1,32 @@
+# Pain: "Target player discards a card" (CR 701.9). On turn 1 Bot1 plays a Swamp, casts Ornithopter, and casts Pain for {B} targeting Bot2.
+# First an Ornithopter (a creature, so a legal target for "any target") is refused as the target. Bot2 discards exactly one card
+# (7 to 6) and Bot1 keeps its hand of four.
+
+[Bot1 Deck]
+Swamp
+Pain // Suffering
+Ornithopter
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Pain // Suffering.Cast(Bot1.Battlefield.Ornithopter; Ability: Pain)
+Bot1.Hand.Pain // Suffering.Cast(Bot2; Ability: Pain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 1
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 1
