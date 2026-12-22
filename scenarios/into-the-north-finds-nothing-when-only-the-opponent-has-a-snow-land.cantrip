@@ -1,0 +1,33 @@
+# Into the North: "may find nothing" (Find ONE, CR 701.23b). Bot1's library has no snow land, only Islands and a Lightning Bolt;
+# Bot2's library has Snow-Covered Forests, which Bot1's search can't reach. Search() finds nothing, nothing enters, and Bot2's
+# library is untouched (13 with a 7-card hand).
+[Bot1 Deck]
+Mox Pearl
+Forest
+Into the North
+Mountain
+Plains
+Island
+Mountain
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Snow-Covered Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Into the North.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot1.Search()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Forest = (absent)
+Bot1.Library.Count = 11
+Bot2.Library.Count = 13
+Bot2.Hand.Count = 7

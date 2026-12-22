@@ -1,0 +1,35 @@
+# Into the North (CR 701.23, 305.4): "Search your library for a snow land card, put it onto the battlefield tapped, then
+# shuffle." Cast on turn 1 with Mox Pearl (W) for the generic and the Forest (G). The Snow-Covered Forest is fetched and enters
+# tapped (so it cannot tap for mana now); the library shrinks by one (12 to 11).
+[Bot1 Deck]
+Mox Pearl
+Forest
+Into the North
+Mountain
+Plains
+Island
+Mountain
+Snow-Covered Forest
+Lightning Bolt
+Snow-Covered Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Into the North.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot1.Search(Snow-Covered Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Forest.Tapped = true
+Bot1.Library.Count = 11
+Bot1.Hand.Count = 4
+Bot2.Library.Count = 13
