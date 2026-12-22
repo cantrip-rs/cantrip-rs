@@ -1,0 +1,8 @@
+{
+  "name": "Sinew Sliver",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Sliver creatures get +1/+1."
+}
