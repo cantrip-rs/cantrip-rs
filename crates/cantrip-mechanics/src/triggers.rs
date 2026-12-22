@@ -2792,6 +2792,17 @@ pub fn dying(q: &dyn Query, source: ObjectId, which: Which, event: &Event, of_ki
     }
 }
 
+/// `dying` for "put into your graveyard from the battlefield" (CR 603.10a, 400.3): the permanent as it last was on the battlefield, when
+/// it went to the graveyard of the ability's controller. A permanent goes to its owner's graveyard, so one the controller only had
+/// control of is not put into theirs, and one of theirs an opponent controlled is. Enduring Renewal, Guan Yu, Sainted Warrior and
+/// Nether Traitor print it.
+pub fn dying_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event, of_kind: impl FnOnce(&dyn Query, ObjectId) -> bool) -> Option<ObjectId> {
+    match event {
+        Event::ZoneChange { to, .. } if *to == Zone::graveyard(me.controller) => dying(q, me.source, Which::A, event, of_kind),
+        _ => None,
+    }
+}
+
 /// Whether `id` has one of the card types in `TYPES` (`types`), as it is or as it last existed.
 fn has_types<const TYPES: u16>(q: &dyn Query, id: ObjectId) -> bool {
     q.chars(id).types.0 & TYPES != 0
@@ -3289,6 +3300,22 @@ pub fn you_discard(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
 }
 
 pub const YOU_DISCARD: Trigger = when_asked(EventMask::DISCARDED, you_discard);
+
+/// "Whenever you discard a creature card" (CR 701.9a, 701.9c, 603.2): each card of a discard is its own event, and the card is a creature
+/// card as it is where it went (a madness card in exile, a card in the graveyard); one a replacement put into a hidden zone unrevealed
+/// has no characteristics, so no type (`hand::discarded_card`). The trigger is about that card (`StackItem::subject`). Hashaton,
+/// Scarab's Fist and Wharf Infiltrator print it.
+pub fn you_discard_a_creature_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match (event, crate::hand::discarded_card(q, event)) {
+        (Event::Discarded { player, card, .. }, Some((_, Some(chars)))) if *player == me.controller && chars.is(CardType::Creature) => {
+            Fired::about(Target::Object(*card))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you discard a creature card" as a trigger condition: `triggered(YOU_DISCARD_A_CREATURE_CARD, ..)`.
+pub const YOU_DISCARD_A_CREATURE_CARD: Trigger = when_asked(EventMask::DISCARDED, you_discard_a_creature_card);
 
 /// "Whenever this creature saddles a Mount or crews a Vehicle during your main phase" (CR 702.171, 702.122, 603.2): the
 /// source itself is the creature that tapped to saddle or crew (`Event::Saddled`, `Event::Crewed`), in a main phase of a turn of
