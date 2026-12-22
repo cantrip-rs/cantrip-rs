@@ -1,0 +1,48 @@
+# Star Athlete blitzed for {3}{R}: refused with four black mana, and {B} is left once the red is there. Its attack trigger
+# may target Bot1's own Ornithopter; Bot1, its controller, sacrifices it and is dealt no damage. The Athlete is sacrificed
+# at the end step and draws a card.
+
+[Bot1 Deck]
+Star Athlete
+Gleemox x5
+Ornithopter
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Star Athlete.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Star Athlete.Cast(Ability: Blitz)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Star Athlete.Keywords = Haste; Menace
+Bot1.Attack(Star Athlete > Bot2)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Graveyard = Ornithopter
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Graveyard = Star Athlete; Ornithopter
+Bot1.Hand = Craw Wurm
