@@ -1,0 +1,51 @@
+# Riveteers Decoy's blitz (CR 702.152a): five mana with no green among the first four is refused for {3}{G}, and {U} is left
+# once the green is there. It has haste and attacks the turn it is cast. Bot2, with two creatures able to block, may not
+# declare no block; one blocker is enough. At the end step the Decoy is sacrificed and Bot1 draws a card.
+
+[Bot1 Deck]
+Riveteers Decoy
+Gleemox x5
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Riveteers Decoy.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Riveteers Decoy.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riveteers Decoy.Keywords = Haste
+? Bot1.Hand.Count = 2
+Bot1.Attack(Riveteers Decoy > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Ornithopter > Riveteers Decoy)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+? Bot1.Battlefield.Riveteers Decoy.Power = 3
+? Bot1.Battlefield.Riveteers Decoy.Toughness = 1
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Graveyard = Riveteers Decoy
+Bot1.Hand.Count = 3
+Delayed.Count = 0
+Bot2.Life = 20
