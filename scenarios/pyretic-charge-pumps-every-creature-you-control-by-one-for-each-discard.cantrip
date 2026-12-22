@@ -1,0 +1,41 @@
+# Pyretic Charge cast on turn 1 with one card in hand (Island) after Mountain is played as the land drop. That one discard gives +1/+0 to
+# every creature Bot1 controls until end of turn: Ornithopter 0/2 becomes 1/2 and Memnite 1/1 becomes 2/1. Four cards are drawn.
+# Black Lotus (Red), Mox Ruby and Mountain pay {4}{R}.
+
+[Bot1 Deck]
+Pyretic Charge
+Black Lotus
+Mox Ruby
+Ornithopter
+Memnite
+Island
+Mountain
+Swamp
+Plains
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyretic Charge.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Forest; Plains; Swamp; Swamp
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Toughness = 1
