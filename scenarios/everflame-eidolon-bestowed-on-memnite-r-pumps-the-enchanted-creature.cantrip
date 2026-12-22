@@ -1,0 +1,43 @@
+# Everflame Eidolon bestowed for {2}{R} (CR 702.103) on Bot1's Memnite (turn 3: Black Lotus for three Red, the Mountain stays untapped).
+# As an Aura it gives the enchanted Memnite +1/+1 (CR 613.4c): 2/2. Its {R} ability (CR 602.2) gives +1/+0 until end of turn (CR 611.2a)
+# to the enchanted Memnite, because the Eidolon is an Aura: 3/2. The Aura itself is not a creature and stays without power.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Memnite
+Everflame Eidolon
+Memnite
+Mountain x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Everflame Eidolon.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Everflame Eidolon.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Everflame Eidolon.AttachedTo = Memnite

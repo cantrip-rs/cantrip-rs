@@ -1,0 +1,45 @@
+# Everflame Eidolon cast for {1}{R} as a creature (turn 3: two Mountains) is a 1/1 Spirit with no Aura to enchant. Its {R} ability gives
+# this creature +1/+0 until end of turn (CR 611.2a) when it is not an Aura: 2/1 after Bot1's Mountain on turn 5 pays the {R} (CR 602.2).
+# The +1/+1 static (enchanted creature) does nothing to the creature itself.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Everflame Eidolon
+Mountain x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Everflame Eidolon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Everflame Eidolon.Power = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Everflame Eidolon.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Everflame Eidolon.Power = 2
+
+[Expect]
+Bot1.Battlefield.Everflame Eidolon.Power = 2
+Bot1.Battlefield.Everflame Eidolon.Toughness = 1
