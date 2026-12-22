@@ -1,0 +1,60 @@
+# Celestial Crusader (flash, CR 702.8a; split second, CR 702.61a; "Other white creatures get +1/+1", CR 613.4c): Bot1 flashes it in
+# on Bot2's turn 2 with four mana (two of them white). While it is on the stack Bot2's Lightning Bolt is refused at Bot1 (Bot2 has
+# Mox Ruby untapped and Bot1 is a legal target). Bot2's white Alpine Watchdog (2/2) becomes 3/3 (the "other" white creature of
+# either player); the Crusader itself stays 2/2 and is flying (the printed keyword). After it resolves Bot2's Bolt goes to Bot1 for 3.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Celestial Crusader
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Alpine Watchdog
+Lightning Bolt
+Plains x2
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Alpine Watchdog.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Alpine Watchdog.Power = 2
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Celestial Crusader.Cast
+? Stack = Celestial Crusader
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Alpine Watchdog.Power = 3
+? Bot2.Battlefield.Alpine Watchdog.Toughness = 3
+? Bot1.Battlefield.Celestial Crusader.Power = 2
+? Bot1.Battlefield.Celestial Crusader.Toughness = 2
+? Bot1.Battlefield.Celestial Crusader.Keywords = Flash; Flying; SplitSecond
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17
