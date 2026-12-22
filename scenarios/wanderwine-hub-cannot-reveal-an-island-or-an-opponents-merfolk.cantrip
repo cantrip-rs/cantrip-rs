@@ -1,0 +1,23 @@
+# Wanderwine Hub: only a Merfolk card in Bot1's own hand can be revealed (CR 701.20a). Bot1's hand holds an Island, which is not a
+# Merfolk card (nor is Llanowar Elves, an Elf), and Bot2's hand holds Coral Merfolk, which is not in Bot1's hand. Neither can be chosen, so the Hub enters tapped.
+
+[Bot1 Deck]
+Wanderwine Hub
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Coral Merfolk
+Island x19
+
+[Actions]
+Bot1.Hand.Wanderwine Hub.Play
+Bot1.Accept
+? Bot1.Battlefield.Wanderwine Hub.Tapped = true
+? Bot2.Revealed = (absent)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Wanderwine Hub.Tapped = true
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
