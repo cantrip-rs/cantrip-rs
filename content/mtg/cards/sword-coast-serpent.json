@@ -1,0 +1,14 @@
+{
+  "name": "Sword Coast Serpent",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Serpent Dragon",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "This creature can't be blocked as long as you've cast a noncreature spell this turn.",
+  "adventure": {
+    "name": "Capsizing Wave",
+    "manaCost": "{1}{U}",
+    "type": "Instant — Adventure",
+    "oracleText": "Return target creature to its owner's hand. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

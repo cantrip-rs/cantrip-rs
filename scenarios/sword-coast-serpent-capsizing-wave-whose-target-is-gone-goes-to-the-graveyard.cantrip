@@ -1,0 +1,47 @@
+# Capsizing Wave does not resolve when its only target is gone (CR 608.2b): Bot2 returns its own Grizzly Bears with Unsummon in
+# response. The Serpent goes to the graveyard, not into exile (CR 716.3d), so it cannot be cast later.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sword Coast Serpent
+Island x16
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Unsummon
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sword Coast Serpent.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Capsizing Wave)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Stack.Count = 0
+Bot1.Graveyard = Sword Coast Serpent
