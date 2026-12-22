@@ -1,0 +1,43 @@
+# Dodgy Jalopy (CDA: power = greatest mana value among creatures you control; crew 3): cast on turn 1 with Mox Emerald and Mana
+# Crypt, it is not a creature and has no power of its own beyond 0. Three Memnites (mana value 0, power 1 each, total power 3)
+# crew it, and once it is a creature its own mana value 3 is the greatest among your creatures, so its power is 3. The
+# three Memnites are tapped for the crew cost.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Dodgy Jalopy
+Memnite
+Memnite
+Memnite
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Dodgy Jalopy.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Battlefield.Dodgy Jalopy.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dodgy Jalopy.Types = Artifact; Creature
+
+[Expect]
+Bot1.Battlefield.Dodgy Jalopy.Power = 3
+Bot1.Battlefield.Dodgy Jalopy.Toughness = 5
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Memnite#3.Tapped = true
+Bot1.Battlefield.Dodgy Jalopy.Tapped = false

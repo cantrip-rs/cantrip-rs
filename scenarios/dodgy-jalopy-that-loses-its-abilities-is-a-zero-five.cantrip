@@ -1,0 +1,72 @@
+# Dodgy Jalopy's */5: with its abilities lost it has no ability to set its power, so the * is 0 and the toughness stays 5 (CR 208.2a). On
+# turn 3 Bot1 crews it with Golgari Decoy and Memnite, and its power would be 4, the Decoy's mana value. Bot2 then enchants it with Stop
+# Cold ("Enchanted permanent loses all abilities"), and it is a 0/5 creature for the rest of the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Mox Jet
+Golgari Decoy
+Dodgy Jalopy
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Stop Cold
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Golgari Decoy.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Golgari Decoy.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Dodgy Jalopy.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dodgy Jalopy.Activate(Ability: Crew)
+Bot1.Choose(Golgari Decoy; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Stop Cold.Cast(Bot1.Battlefield.Dodgy Jalopy)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dodgy Jalopy.Power = 0
+Bot1.Battlefield.Dodgy Jalopy.Toughness = 5
