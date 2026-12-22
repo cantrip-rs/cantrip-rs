@@ -1,0 +1,45 @@
+# Fateful Tempest ({2}{R}): "You mill a card for each past vote, then Fateful Tempest deals damage to each opponent equal to the total
+# mana value of cards milled this way. Exile the top card of your library for each present vote. Until the end of your next turn, you
+# may play the exiled cards." Two past votes mill Juggernaut (4) and Savannah Lions (1): 5 damage to Bot2 and to Bot3, none to Bot1.
+# The one present vote exiles Memnite, which Bot1 casts on turn 4, its next turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Fateful Tempest
+Island x4
+Juggernaut
+Savannah Lions
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fateful Tempest.Cast
+Bot1.Modes(past)
+? Bot1.Chose = past
+Bot2.Modes(present)
+Bot3.Modes(past)
+? Exile = Memnite
+[T4 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Memnite
+Bot1.Graveyard.Count = 3
+Bot1.Life = 20
+Bot2.Life = 15
+Bot3.Life = 15
