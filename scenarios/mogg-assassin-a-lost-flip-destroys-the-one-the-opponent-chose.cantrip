@@ -1,0 +1,32 @@
+# Mogg Assassin: the flip is lost, and the creature Bot2 chose, Mogg Assassin itself, dies. Bot2's Ornithopter lives.
+
+[Bot1 Deck]
+Mogg Assassin
+Memnite
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mogg Assassin.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mogg Assassin.Activate
+Bot1.Target(Ornithopter)
+Bot2.Target(Mogg Assassin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite
+Bot2.Battlefield = Ornithopter

@@ -1,0 +1,44 @@
+# Mogg Assassin: Bot1 takes the Ornithopter it chose with Ray of Command in response, so that one is no longer a creature an opponent controls. The creature Bot2 chose is a legal target
+# still (CR 608.2b), so the lost flip destroys Memnite.
+
+[Bot1 Deck]
+Mogg Assassin
+Memnite
+Black Lotus
+Black Lotus
+Ray of Command
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mogg Assassin.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mogg Assassin.Activate
+Bot1.Target(Ornithopter)
+Bot2.Target(Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ray of Command.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Mogg Assassin; Mountain; Ornithopter
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mogg Assassin; Mountain; Ornithopter
