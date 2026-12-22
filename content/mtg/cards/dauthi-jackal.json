@@ -1,0 +1,11 @@
+{
+  "name": "Dauthi Jackal",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Dauthi Jackal",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\n{B}{B}, Sacrifice this creature: Destroy target blocking creature.",
+  "keywords": [
+    "Shadow"
+  ]
+}
