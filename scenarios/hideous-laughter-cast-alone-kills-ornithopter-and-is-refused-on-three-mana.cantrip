@@ -1,0 +1,45 @@
+# Hideous Laughter cast alone ({2}{B}{B}, paid exactly by Mox Jet, Swamp, Forest and Mox Sapphire): all creatures get
+# -2/-2, so Bot2's Ornithopter (0/2) dies (CR 704.5f). Before the Swamp is played, Forest, Mox Jet and Mox Sapphire make
+# three mana with one black, so the cast is refused (CR 601.2h).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Sapphire
+Hideous Laughter
+Swamp x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Hideous Laughter.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Hideous Laughter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Hideous Laughter
