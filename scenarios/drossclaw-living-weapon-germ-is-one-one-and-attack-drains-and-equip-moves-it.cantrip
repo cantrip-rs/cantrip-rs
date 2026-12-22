@@ -1,0 +1,51 @@
+# Drossclaw (living weapon): cast for exactly {1}{B} on turn one (Mox Jet B, Plains W for the generic; empty pool after). The Germ is a 1/1.
+# On turn three the Germ attacks: the attack trigger makes Bot2 lose 1 (20 -> 19), then 1 combat damage (19 -> 18).
+# Equip is refused in the declare attackers step once that trigger has resolved (sorcery speed). In the second main phase
+# equipping the Ornithopter for exactly {2} (two Plains, empty pool afterwards) kills the Germ and leaves the Ornithopter a 1/3.
+
+[Bot1 Deck]
+Drossclaw
+Ornithopter
+Mox Jet
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Drossclaw.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+! Bot1.Battlefield.Drossclaw.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Drossclaw.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Drossclaw.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Phyrexian Germ Token = (absent)
