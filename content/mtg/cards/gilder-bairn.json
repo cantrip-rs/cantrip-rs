@@ -1,0 +1,8 @@
+{
+  "name": "Gilder Bairn",
+  "manaCost": "{1}{G/U}{G/U}",
+  "type": "Creature — Ouphe",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{G/U}, {Q}: Double the number of each kind of counter on target permanent. ({Q} is the untap symbol.)"
+}

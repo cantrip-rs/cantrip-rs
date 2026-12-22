@@ -1,0 +1,58 @@
+# Any player's permanent is a target. Untapped, Gilder Bairn is refused (CR 118.3); after attacking, blue mana pays {G/U}
+# (CR 107.4e) and the three +1/+1 counters on Bot2's Walking Ballista become six. Turn 5: a permanent without counters, Memnite, is a legal
+# target too, and doubling nothing leaves nothing (CR 701.10e).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gilder Bairn
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gilder Bairn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Walking Ballista.Cast(X: 3)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Gilder Bairn.Activate(Walking Ballista; Cost: short)
+Bot1.Attack(Gilder Bairn)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gilder Bairn.Activate(Walking Ballista)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 6
+[T5 Bot1.Main1]
+Bot1.Attack(Gilder Bairn)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gilder Bairn.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 6
