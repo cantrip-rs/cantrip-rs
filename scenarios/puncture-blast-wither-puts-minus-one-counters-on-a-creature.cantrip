@@ -1,0 +1,41 @@
+# Wither on an instant (ruling 2008-08-01): the 3 damage to Angelic Wall (0/4) is 3 -1/-1 counters, leaving a 1-toughness wall with no damage marked (CR 702.80a).
+[Bot1 Deck]
+Puncture Blast
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Swamp x20
+[Bot2 Deck]
+Angelic Wall
+Mox Pearl
+Plains x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Angelic Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Puncture Blast.Cast(Bot2.Battlefield.Angelic Wall)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Angelic Wall.Toughness = 1
+Bot2.Battlefield.Angelic Wall.Counters.MinusOneMinusOne = 3
+Bot2.Battlefield.Angelic Wall.Damage = 0
+Bot2.Life = 20
