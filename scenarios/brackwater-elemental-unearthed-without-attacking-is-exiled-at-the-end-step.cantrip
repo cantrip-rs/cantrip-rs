@@ -1,0 +1,40 @@
+# Brackwater Elemental, unearthed (CR 702.84a) and kept home: it neither attacks nor blocks, so its own sacrifice is never set up, and
+# the unearth exile alone removes it at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Island
+Swamp
+Swamp
+Brackwater Elemental
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Brackwater Elemental)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Brackwater Elemental.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Brackwater Elemental.Power = 4
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Exile = Brackwater Elemental

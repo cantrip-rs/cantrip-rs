@@ -1,0 +1,40 @@
+# Brackwater Elemental: "When this creature attacks or blocks, sacrifice it at the beginning of the next end step" (CR 603.7). Cast
+# on turn 3 with Mox Sapphire, Island and Island#1 (three mana), it stays through two end steps without attacking or blocking, then
+# attacks on turn 5 for 4 (Bot2 has no creature) and is sacrificed at the turn 5 end step, so it is in the graveyard by turn 6.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Brackwater Elemental
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brackwater Elemental.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Brackwater Elemental > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Brackwater Elemental
