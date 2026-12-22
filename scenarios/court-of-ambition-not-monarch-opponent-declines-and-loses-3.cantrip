@@ -1,0 +1,63 @@
+# Bot2 casts Court of Grace on turn 2 and becomes the monarch, so on turn 3 Bot1's Court of Ambition is not "instead": Bot2 declines to
+# discard a card and loses 3 life, not 6 (CR 608.2d).
+[Bot1 Deck]
+Court of Ambition
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Court of Grace
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Court of Ambition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Court of Grace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Monarch = Bot2
+Bot2.Life = 17
+Bot1.Life = 20

@@ -1,0 +1,36 @@
+# Bot1 is the monarch. Its abilities can't cause Bot2, who controls Tamiyo, Collector of Tales, to discard cards, so
+# Bot2 loses 6 life without being asked, with five cards in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Court of Ambition
+Swamp x4
+Swamp x30
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Tamiyo, Collector of Tales
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Court of Ambition.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tamiyo, Collector of Tales.Cast
+[T3 Bot1.Upkeep]
+? Monarch = Bot1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot2.Hand.Count = 5
+[T3 Bot1.Main1]
