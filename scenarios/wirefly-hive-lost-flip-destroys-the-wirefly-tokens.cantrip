@@ -1,0 +1,55 @@
+# Wirefly Hive's losing flip (face 2) at turn 5 destroys every permanent named Wirefly (CR 705.1, 701.8a). Turn 3 won and made a
+# Wirefly token (dice 1); turn 5 lost (dice 2), so the token is destroyed and the Hive itself, not named Wirefly, stays.
+[Bot1 Deck]
+Black Lotus
+Wirefly Hive
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1
+2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wirefly Hive.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wirefly Hive.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Wirefly Hive.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Wirefly Hive; Mox Ruby; Mox Pearl; Mox Jet
+Bot1.Battlefield.Count = 4

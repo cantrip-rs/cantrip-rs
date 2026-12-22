@@ -1,0 +1,63 @@
+# Wirefly Hive: Bot1 and Bot2 each have a Hive and win a flip for a colorless Wirefly. Bot1's next flip is lost: all permanents named
+# Wirefly are destroyed, Bot2's among them, and neither Hive.
+
+[Bot1 Deck]
+Wirefly Hive
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Wirefly Hive
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain x20
+
+[Dice]
+1; 1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wirefly Hive.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wirefly Hive.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wirefly Hive.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wirefly.Colors = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Wirefly Hive.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mountain; Mox Pearl; Mox Ruby; Wirefly; Wirefly Hive
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wirefly Hive.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Pearl; Mox Ruby; Wirefly Hive
+Bot2.Battlefield = Mountain; Mox Pearl; Mox Ruby; Wirefly Hive
