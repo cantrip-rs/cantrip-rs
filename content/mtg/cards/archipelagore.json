@@ -1,0 +1,8 @@
+{
+  "name": "Archipelagore",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Leviathan",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Mutate {5}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nWhenever this creature mutates, tap up to X target creatures, where X is the number of times this creature has mutated. Those creatures don't untap during their controller's next untap step."
+}
