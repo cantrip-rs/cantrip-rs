@@ -1,0 +1,47 @@
+# Notorious Throng cast for {3}{U}: Monastery Swiftspear, no Rogue, does not open its prowl. Its 1 combat damage and a
+# Lightning Bolt's 3 make four tokens. The next turn is Bot2's.
+
+[Bot1 Deck]
+Monastery Swiftspear
+Notorious Throng
+Lightning Bolt
+Black Lotus
+Gleemox x3
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Monastery Swiftspear > Bot2)
+[T1 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Notorious Throng.Cast(Ability: Prowl)
+Bot1.Hand.Notorious Throng.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Faerie Rogue Token#4.Power = 1
+Bot1.Battlefield.Faerie Rogue Token#5 = (absent)
