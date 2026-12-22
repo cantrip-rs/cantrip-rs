@@ -1,0 +1,69 @@
+# Glimpse of Tomorrow: "permanents you own" are Bot1's cards, not what it controls. The Ornithopter given to Bot2 with
+# Harmless Offering is shuffled into Bot1's library and enters under Bot1's control; Bot2's Memnite, which Bot1 took with
+# Control Magic, is not Bot1's and stays on the battlefield, back under Bot2's control once Control Magic has left. As Control
+# Magic enters again it enchants the Ornithopter or the Memnite: Bot1 chooses the Memnite.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Glimpse of Tomorrow
+Ornithopter
+Black Lotus
+Control Magic
+Harmless Offering
+Mountain
+Mox Sapphire
+
+[Bot2 Deck]
+Memnite
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glimpse of Tomorrow.Suspend
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Ornithopter
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Ornithopter
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield = Control Magic; Memnite; Mountain; Mountain; Mox Ruby; Mox Sapphire; Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Library.Count = 0

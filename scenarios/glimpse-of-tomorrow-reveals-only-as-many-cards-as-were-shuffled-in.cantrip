@@ -1,0 +1,30 @@
+# Glimpse of Tomorrow: Bot1 owns a Mox Ruby and a Mountain on turn 7, so two cards are revealed. Its whole library is lands
+# and that Mox, so exactly two permanents enter.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Glimpse of Tomorrow
+Mountain x17
+
+[Bot2 Deck]
+Memnite
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Glimpse of Tomorrow.Suspend
+[T7 Bot1.Upkeep]
+? Bot1.Library.Count = 11
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Library.Count = 11

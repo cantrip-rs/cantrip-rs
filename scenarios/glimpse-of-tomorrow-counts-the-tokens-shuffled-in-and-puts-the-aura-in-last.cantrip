@@ -1,0 +1,67 @@
+# Glimpse of Tomorrow (Suspend 3-{R}{R}): on turn 7 Bot1 owns a Mountain, two Moxen, an Ornithopter with Rancor and two Goblin
+# tokens, and its library is one Lightning Bolt. All seven are shuffled in; the tokens cease to exist but are counted (the
+# ruling), so the whole library is revealed. The non-Aura permanents enter, then Rancor, attached to the Ornithopter that is
+# already there. The Bolt goes back to the library.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Glimpse of Tomorrow
+Ornithopter
+Mox Emerald
+Rancor
+Dragon Fodder
+Mountain
+Mountain
+Lightning Bolt
+
+[Bot2 Deck]
+Memnite
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Glimpse of Tomorrow.Suspend(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Glimpse of Tomorrow.Cast
+Bot1.Hand.Glimpse of Tomorrow.Suspend
+? Bot1.Mana =
+? Bot1.Exile.Glimpse of Tomorrow.Counters.Time = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Ruby; Ornithopter; Rancor
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.SummoningSick = true
+Bot1.Library = Lightning Bolt
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Glimpse of Tomorrow; Dragon Fodder
