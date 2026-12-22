@@ -1,0 +1,38 @@
+# Goblin Kaboomist: Bot2 kills it with the upkeep trigger on the stack. The Land Mine is made and the coin flipped all the same; the
+# damage of a lost flip has nothing left to be dealt to.
+
+[Bot1 Deck]
+Goblin Kaboomist
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Kaboomist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Goblin Kaboomist)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Land Mine; Mountain; Mox Ruby
+Bot1.Graveyard = Goblin Kaboomist

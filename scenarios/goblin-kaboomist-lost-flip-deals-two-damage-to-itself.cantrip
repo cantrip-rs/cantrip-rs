@@ -1,0 +1,42 @@
+# Goblin Kaboomist's upkeep trigger makes a Land Mine token, then the flip is lost: the 1/2 Kaboomist deals 2 damage to itself and
+# dies. The Land Mine token stays.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Kaboomist
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Goblin Piker
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Kaboomist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Goblin Kaboomist; Black Lotus
