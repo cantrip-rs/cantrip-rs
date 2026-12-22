@@ -1,0 +1,61 @@
+# Eerie Soultender: "{4}{B}, Exile this card from your graveyard: Return another target creature card from your graveyard to your hand."
+# The same setup as the return scenario: Bot2's Overwhelmed Apprentice mills Eerie Soultender and Grizzly Bears into Bot1's graveyard. On
+# turn 3 Bot1 has four Moxes (four mana, one of them black): one short of {4}{B}, so the ability is refused. Then Bot1 plays a Swamp
+# and pays exactly five, the pool empty afterwards (CR 602.2b, 601.2h). The four-mana refusal has everything else in place.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp x3
+Eerie Soultender
+Grizzly Bears
+Swamp x8
+
+[Bot2 Deck]
+Overwhelmed Apprentice
+Island
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Overwhelmed Apprentice.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Eerie Soultender.Activate(Bot1.Graveyard.Grizzly Bears; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Eerie Soultender.Activate(Bot1.Graveyard.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard =
+Exile = Eerie Soultender
+Bot1.Hand = Grizzly Bears; Swamp; Swamp; Swamp
