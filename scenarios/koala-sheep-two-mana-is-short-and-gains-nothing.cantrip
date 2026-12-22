@@ -1,0 +1,34 @@
+# Koala-Sheep costs {2}{W}. Turn 1: Plains; turn 3: Plains. Two mana is short of three, so the cast is refused (Mana: short), the Sheep stays in hand,
+# and Bot1 gains no life.
+
+[Bot1 Deck]
+Koala-Sheep
+Plains
+Plains
+Island
+Forest
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Koala-Sheep.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Koala-Sheep.Power = 3
+Bot1.Battlefield.Count = 2

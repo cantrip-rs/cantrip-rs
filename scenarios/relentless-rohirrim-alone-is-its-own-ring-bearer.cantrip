@@ -1,0 +1,42 @@
+# Relentless Rohirrim ring tempts on entering. With no other creature on Bot1's side, the Rohirrim is the only legal Ring-bearer:
+# Bot1 chooses it, so RingTempted 1 and the Rohirrim carries the Ring. Cast on turn 1 with four moxen.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Relentless Rohirrim
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Relentless Rohirrim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Relentless Rohirrim)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Battlefield.Relentless Rohirrim.RingBearer = true

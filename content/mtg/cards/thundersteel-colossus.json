@@ -1,0 +1,12 @@
+{
+  "name": "Thundersteel Colossus",
+  "manaCost": "{7}",
+  "type": "Artifact — Vehicle",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample, haste\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

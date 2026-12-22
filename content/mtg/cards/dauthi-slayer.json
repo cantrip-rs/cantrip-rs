@@ -1,0 +1,11 @@
+{
+  "name": "Dauthi Slayer",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Dauthi Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Shadow"
+  ]
+}

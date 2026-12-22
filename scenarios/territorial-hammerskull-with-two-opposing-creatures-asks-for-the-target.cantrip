@@ -1,0 +1,45 @@
+# Territorial Hammerskull's attack trigger with TWO opposing creatures (Grizzly Bears and Memnite) needs a target: Bot1 picks the Bears
+# (Target line). The untapped Memnite blocks the attacker and dies to 2 damage; the Hammerskull (2/3) takes 1 and survives.
+
+[Bot1 Deck]
+Black Lotus
+Territorial Hammerskull
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Territorial Hammerskull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Territorial Hammerskull > Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot2.Block(Bot2.Battlefield.Memnite > Bot1.Battlefield.Territorial Hammerskull)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Territorial Hammerskull.Toughness = 3

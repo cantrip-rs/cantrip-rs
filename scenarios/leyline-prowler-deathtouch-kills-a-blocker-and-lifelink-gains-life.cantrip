@@ -1,0 +1,59 @@
+# Leyline Prowler {1}{B}{G}, 2/3: deathtouch and lifelink. Turn 1: Forest and Black Lotus. Turn 2: Bot2 Forest and Black Lotus. Turn 3: Swamp; Black Lotus gives BBB and
+# Forest pays {G}, casting the Prowler. Turn 4: Bot2's Black Lotus gives GGG and its Forest pays the last {G} for Wild Leotau, a 5/4.
+# Turn 5: the Prowler attacks; Wild Leotau blocks. The Leotau takes 2 deathtouch damage and dies. The Prowler takes 5 and dies too.
+# Lifelink gains Bot1 the 2 damage it dealt to the Leotau (20 to 22); Bot2 is at 20.
+
+[Bot1 Deck]
+Black Lotus
+Leyline Prowler
+Forest
+Swamp
+Swamp
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wild Leotau
+Forest
+Forest
+Island
+Mountain
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Leyline Prowler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wild Leotau.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Leyline Prowler > Bot2)
+Bot2.Block(Wild Leotau > Leyline Prowler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Graveyard = Leyline Prowler; Black Lotus
+Bot2.Graveyard = Wild Leotau; Black Lotus

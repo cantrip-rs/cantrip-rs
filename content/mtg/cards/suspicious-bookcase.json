@@ -1,0 +1,11 @@
+{
+  "name": "Suspicious Bookcase",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\n{3}, {T}: Target creature can't be blocked this turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

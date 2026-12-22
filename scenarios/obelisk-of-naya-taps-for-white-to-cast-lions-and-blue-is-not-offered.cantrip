@@ -1,0 +1,34 @@
+# Obelisk of Naya adds {R}, {G} or {W} (no blue): cast on turn 1 with Black Lotus (blue). On turn 3 asking for blue is refused, and
+# tapping it for {W} (Color: White) pays Savannah Lions ({W}), a 2/1 on the battlefield; the Obelisk is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Obelisk of Naya
+Savannah Lions
+Island x4
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Obelisk of Naya.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Obelisk of Naya.Activate(Color: Blue)
+Bot1.Battlefield.Obelisk of Naya.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Obelisk of Naya.Tapped = true

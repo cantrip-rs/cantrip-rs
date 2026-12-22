@@ -1,0 +1,44 @@
+# Llanowar Visionary, {2}{G} 2/2: "When this creature enters, draw a card." and "{T}: Add {G}." Cast turn 1 with Mox Emerald (G) and two
+# Moxen, the top card (Ornithopter) is drawn. It is summoning sick on turn 1 so its mana ability is refused; on turn 3 it taps for {G}.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Llanowar Visionary
+Island
+Island
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Llanowar Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Llanowar Visionary.Activate
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Visionary.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Ornithopter
+Bot1.Battlefield.Llanowar Visionary.Power = 2
+Bot1.Battlefield.Llanowar Visionary.Tapped = true

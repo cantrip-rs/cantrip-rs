@@ -1,0 +1,11 @@
+{
+  "name": "Aven of Enduring Hope",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Bird Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, you gain 3 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

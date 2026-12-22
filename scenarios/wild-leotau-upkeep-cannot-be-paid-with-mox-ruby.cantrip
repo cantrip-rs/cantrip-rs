@@ -1,0 +1,43 @@
+# Wild Leotau {2}{G}{G} 5/4: "At the beginning of your upkeep, sacrifice this creature unless you pay {G}." Bot1's only green mana is the Black Lotus,
+# spent on turn 3 (Mox Ruby pays the fourth mana). On turn 5 the upkeep trigger asks for {G}: the only mana left is Mox Ruby's red, which cannot pay it
+# (CR 107.4), so the payment is refused and the Wild Leotau is sacrificed (CR 701.21a). The turn-4 check shows it is not sacrificed on Bot2's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Wild Leotau
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wild Leotau.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Wild Leotau.Power = 5
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wild Leotau; Black Lotus

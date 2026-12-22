@@ -1,0 +1,11 @@
+{
+  "name": "Tormod's Cryptkeeper",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Vigilance\n{T}, Sacrifice this creature: Exile target player's graveyard.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

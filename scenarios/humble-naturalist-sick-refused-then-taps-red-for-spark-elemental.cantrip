@@ -1,0 +1,37 @@
+# Humble Naturalist {1}{G} 1/3: its {T} mana ability is refused on the turn it enters (summoning sickness), then on turn 3 it taps for red to cast
+# Spark Elemental ({R}), a creature spell, which is allowed.
+
+[Bot1 Deck]
+Black Lotus
+Humble Naturalist
+Spark Elemental
+Forest
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Humble Naturalist.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Humble Naturalist.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Humble Naturalist.Activate(Color: Red)
+Bot1.Hand.Spark Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spark Elemental.Power = 3
+Bot1.Battlefield.Humble Naturalist.Tapped = true

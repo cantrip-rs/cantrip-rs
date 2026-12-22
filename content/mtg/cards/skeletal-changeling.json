@@ -1,0 +1,11 @@
+{
+  "name": "Skeletal Changeling",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Changeling (This card is every creature type.)\n{1}{B}: Regenerate this creature.",
+  "keywords": [
+    "Changeling"
+  ]
+}

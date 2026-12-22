@@ -1,0 +1,31 @@
+# Honed Khopesh: Equip {1} needs one mana. Mox Pearl pays the cast, the Islands stay in hand (no mana), so the equip is refused and
+# Memnite stays 1/1 (CR 602.2, 301.5).
+
+[Bot1 Deck]
+Mox Pearl
+Honed Khopesh
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honed Khopesh.Cast
+Bot1.Pass
+! Bot1.Battlefield.Honed Khopesh.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Cost: short)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Hand = Island; Island; Island; Island

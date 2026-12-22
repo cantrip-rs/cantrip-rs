@@ -1,0 +1,27 @@
+# Scion of the Swarm ({3}{B}{B}): the sources tapped make 4 mana including the coloured mana, one fewer than the cost, so the cast is refused (Mana: short, CR 601.2f, 118.3);
+# after a Black Lotus is added and tapped for black it is cast and goes on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scion of the Swarm
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Scion of the Swarm.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scion of the Swarm.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Scion of the Swarm = (absent)

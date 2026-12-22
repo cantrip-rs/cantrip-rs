@@ -1,0 +1,81 @@
+# Reconnaissance Mission triggers only on combat damage to a player (CR 510.2). Bot2's Grizzly Bears (cast turn 4) blocks Memnite on turn 7: Memnite deals
+# its damage to the Bears, not a player, so no "may draw" trigger. Bot1 has drawn on turns 3, 5 and 7: library 20. Expect: library 20, Bears alive at 2 power,
+# Memnite (1/1) in Bot1's graveyard, Bot2 life 20.
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Reconnaissance Mission
+Memnite
+Counterspell
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Reconnaissance Mission.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 20
+Bot1.Graveyard = Memnite
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 20

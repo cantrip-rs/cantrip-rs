@@ -1,0 +1,53 @@
+# D'Avenant Healer, "{T}: This creature deals 1 damage to target attacking or blocking creature." Bot1's Memnite (1/1) attacks on turn 3 and
+# Bot2 blocks with its Ornithopter (0/2, flying: it can block a ground creature). The Healer taps to deal 1 to the blocker, so the Ornithopter
+# has 1 damage marked before combat damage (CR 120.3, 510.1). Combat damage from the Memnite adds 1 more: total 2 = toughness, so the
+# Ornithopter dies (CR 704.5g). The Memnite is blocked, so Bot2 takes nothing.
+# Turn 1 mana: Lotus (W x3) casts the Healer, and three Moxen (3) cast the Memnite. Bot2 casts its Ornithopter for {0} on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+D'Avenant Healer
+Memnite
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains x5
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.D'Avenant Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+Bot1.Battlefield.D'Avenant Healer.Activate(Bot2.Battlefield.Ornithopter; Ability: deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.D'Avenant Healer.Tapped = true

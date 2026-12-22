@@ -1,0 +1,6 @@
+{
+  "name": "Berserkers' Onslaught",
+  "manaCost": "{3}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Attacking creatures you control have double strike."
+}

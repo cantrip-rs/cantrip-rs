@@ -1,0 +1,8 @@
+{
+  "name": "Disciple of Malice",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Protection from white\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

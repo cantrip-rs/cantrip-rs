@@ -1,0 +1,28 @@
+# Heronblade Elite has vigilance (CR 702.20b): attacking does not cause it to tap. Black Lotus casts it on turn 1; on turn 3 it attacks Bot2
+# (no blockers, 20 -> 19) and is still untapped afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Heronblade Elite
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Heronblade Elite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Heronblade Elite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Heronblade Elite.Tapped = false
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Heronblade Elite.Tapped = false

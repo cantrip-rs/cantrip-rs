@@ -1,0 +1,6 @@
+{
+  "name": "Moonlit Wake",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature dies, you gain 1 life."
+}

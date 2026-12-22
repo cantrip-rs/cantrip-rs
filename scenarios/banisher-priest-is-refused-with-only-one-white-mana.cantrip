@@ -1,0 +1,25 @@
+# Banisher Priest costs {1}{W}{W}: 3 mana, with 2 white pips. On turn 1 Bot1 has 3 mana but only 1 of it is white (Mox Pearl, Mox Sapphire and Mox Sapphire),
+# so the cast is refused (Mana: short): the second white is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Banisher Priest
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Banisher Priest.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

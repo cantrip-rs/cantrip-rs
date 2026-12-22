@@ -1,0 +1,12 @@
+{
+  "name": "Ruins Recluse",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Spider",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Reach, deathtouch\n{3}{G}: Put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Reach",
+    "Deathtouch"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Sphinx of Jwar Isle",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nShroud (This creature can't be the target of spells or abilities.)\nYou may look at the top card of your library any time.",
+  "keywords": [
+    "Flying",
+    "Shroud"
+  ]
+}

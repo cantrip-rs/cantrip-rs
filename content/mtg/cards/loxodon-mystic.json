@@ -1,0 +1,8 @@
+{
+  "name": "Loxodon Mystic",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Elephant Cleric",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{W}, {T}: Tap target creature."
+}

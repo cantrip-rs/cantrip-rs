@@ -1,0 +1,37 @@
+# Overbeing of Myth ({G/U} x5, */*, "power and toughness each equal the number of cards in your hand", "At the beginning of your draw step, draw an
+# additional card."): paid with Mox Emerald (G), Mox Sapphire (U) and Black Lotus (three Green). With three Mountains left in hand it is 3/3. On
+# turn 3 its draw step draws two (Mountains), so the hand is five and Overbeing is 5/5 and hits for 5: Bot2 20 -> 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Overbeing of Myth
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Overbeing of Myth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overbeing of Myth.Power = 3
+? Bot1.Battlefield.Overbeing of Myth.Toughness = 3
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Overbeing of Myth.Power = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Overbeing of Myth > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Overbeing of Myth.Power = 5

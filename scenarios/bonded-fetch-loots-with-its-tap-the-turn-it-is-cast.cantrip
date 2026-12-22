@@ -1,0 +1,34 @@
+# Bonded Fetch ({2}{U}, defender, haste): cast on turn 1 with haste, its {T} loot draws the Island on top of the library and then
+# discards a Plains (Bot1's choice). Bonded Fetch is tapped afterwards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Bonded Fetch
+Plains
+Plains
+Island
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonded Fetch.Cast
+Bot1.Battlefield.Bonded Fetch.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bonded Fetch.Tapped = true
+Bot1.Graveyard = Plains

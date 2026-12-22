@@ -1,0 +1,67 @@
+# Steam Spitter: "Reach (This creature can block creatures with flying.)" Bot2 casts Steam Spitter on turn 2 (Black Lotus green, Mox Emerald, Forest = 5 mana
+# for {4}{G}). On turn 3 Bot1's Muse Drake (1/3 flying) attacks and Bot2 blocks it with the Spitter: the Spitter deals 1 and Muse Drake survives as 1/3.
+# Bot2 takes no damage and stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Muse Drake
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Steam Spitter
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Muse Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Steam Spitter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Muse Drake > Bot2)
+Bot2.Block(Steam Spitter > Muse Drake)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Muse Drake.Power = 1
+Bot2.Battlefield.Steam Spitter.Power = 1

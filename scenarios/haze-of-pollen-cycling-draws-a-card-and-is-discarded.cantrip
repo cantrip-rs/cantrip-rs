@@ -1,0 +1,40 @@
+# Haze of Pollen's cycling {3} (CR 702.29a): paying {3} discards it from hand and draws a card, with no effect on combat. Bot2 has one
+# Forest (one mana) when it tries to cycle, so that is refused. Then Black Lotus adds {G}{G}{G}, which pays the {3}. The cycling draw is
+# Bot2's ninth card (Grizzly Bears); its turn-2 draw is the eighth (an Island).
+
+[Bot1 Deck]
+Island x20
+
+[Bot2 Deck]
+Haze of Pollen
+Black Lotus
+Forest
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+! Bot2.Hand.Haze of Pollen.Activate(Ability: Cycling; Mana: short)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Haze of Pollen.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Haze of Pollen; Black Lotus
+Bot2.Hand.Count = 6
+Bot2.Hand.Grizzly Bears.Power = 2

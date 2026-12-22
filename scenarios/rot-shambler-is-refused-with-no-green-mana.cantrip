@@ -1,0 +1,28 @@
+# Rot Shambler ({1}{G}): with Mox Pearl, Mox Sapphire (2 mana, but no green mana) the cast is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Rot Shambler
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Rot Shambler.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Rot Shambler = (absent)

@@ -1,0 +1,44 @@
+# Phantom Beast (4/5) survives: Bot2's Giant Growth targets Bot1's Memnite, so the Beast's trigger never goes on the stack.
+# Four mana is paid by Black Lotus (three) and an Island (one); the Beast stays 4/5 and Memnite becomes 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Phantom Beast
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Phantom Beast.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Phantom Beast.Power = 4
+Bot1.Battlefield.Phantom Beast.Toughness = 5
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Giant Growth

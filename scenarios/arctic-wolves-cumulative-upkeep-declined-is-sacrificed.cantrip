@@ -1,0 +1,47 @@
+# Arctic Wolves (4/5, {3}{G}{G}): ETB draw a card (hand 3 -> 4 on turn 1). Cumulative upkeep {2}: on turn 3 the first age counter
+# is added and Bot1 is asked to pay {2}. Bot1 declines (Decline), so the Wolves are sacrificed (CR 702.24a) and go to the
+# graveyard with the Black Lotus used to cast them.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Arctic Wolves
+Island x3
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arctic Wolves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2

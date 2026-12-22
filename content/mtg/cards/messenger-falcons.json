@@ -1,0 +1,11 @@
+{
+  "name": "Messenger Falcons",
+  "manaCost": "{2}{G/U}{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

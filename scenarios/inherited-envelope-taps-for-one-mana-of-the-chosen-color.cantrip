@@ -1,0 +1,44 @@
+# Inherited Envelope's "{T}: Add one mana of any color": on turn 3 it taps for Red and the {R} pays for a Mox-free Ruby-less spell:
+# the pool shows exactly {R}, and a second activation in the same turn is refused because it is tapped.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Inherited Envelope
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Inherited Envelope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Inherited Envelope.Activate(Color: Red)
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Inherited Envelope.Activate
+
+[Expect]
+Bot1.Battlefield.Inherited Envelope.Tapped = true
+Bot1.Hand = Island; Island; Island; Island

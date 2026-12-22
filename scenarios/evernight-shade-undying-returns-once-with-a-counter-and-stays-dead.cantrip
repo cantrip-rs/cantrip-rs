@@ -1,0 +1,55 @@
+# Evernight Shade (1/1, {3}{B}): undying (CR 702.93a). Bot1 casts it on turn 1 with Black Lotus and Mox Jet and does not pump it.
+# Bot2 Bolts it on turn 2: it had no +1/+1 counter, so it returns as a new object (CR 400.7) with one, a 2/2. Bolted again on
+# turn 4 with that counter on it, it stays in the graveyard (undying checks the counter it had, CR 702.93a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Evernight Shade
+Island x21
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evernight Shade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Evernight Shade.Power = 1
+? Bot1.Battlefield.Evernight Shade.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Evernight Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Evernight Shade.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Evernight Shade.Power = 2
+? Bot1.Battlefield.Evernight Shade.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Evernight Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Evernight Shade = (absent)
+Stack.Count = 0

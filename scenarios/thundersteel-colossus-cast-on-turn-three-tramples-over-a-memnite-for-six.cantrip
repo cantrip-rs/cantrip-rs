@@ -1,0 +1,67 @@
+# Thundersteel Colossus ({7} vehicle 7/7, trample, haste, crew 2). Turn 1: four Moxen, the Lotus and a Memnite are cast; turn 2 Bot2 casts a Memnite; turn 3 the second Memnite is drawn and cast. The Colossus is cast with the four Moxen and the Lotus (7 mana), crewed by the two Memnites, and attacks at once. Bot2's Memnite blocks; 1 damage is lethal to it, the other 6 trample over (CR 702.19b): Bot2 20 -> 14, Memnite dead.
+
+[Bot1 Deck]
+Thundersteel Colossus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Thundersteel Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Thundersteel Colossus.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thundersteel Colossus > Bot2)
+Bot2.Block(Memnite > Thundersteel Colossus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Memnite = (absent)

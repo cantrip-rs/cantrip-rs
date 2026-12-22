@@ -1,0 +1,44 @@
+# Cinderbones ({2}{B}, 1/1 Wither, {1}{B}: Regenerate this creature): cast on turn 1 for three Moxen (Jet for B). On turn 3 Bot1 pays {1}{B} for the
+# shield before combat. Bot2's Memnite blocks: wither puts a -1/-1 counter on the Memnite (dies), and Cinderbones takes lethal damage, is regenerated,
+# and stays on the battlefield, tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Cinderbones
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cinderbones.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Cinderbones.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cinderbones > Bot2)
+Bot2.Block(Memnite > Cinderbones)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cinderbones.Tapped = true
+Bot2.Graveyard = Memnite
+Bot2.Life = 20

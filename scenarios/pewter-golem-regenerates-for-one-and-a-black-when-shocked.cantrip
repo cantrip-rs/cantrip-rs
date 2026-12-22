@@ -1,0 +1,61 @@
+# Pewter Golem (4/2, {1}{B}: regenerate). Turn 1: five Moxen pay {5} for it. Turn 3 a Swamp is played and two untapped Swamps are left
+# for turn 4. Bot2's Shock (2 damage) would destroy it, but Bot1 regenerates in response: the Golem survives, tapped (CR 701.15b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Pewter Golem
+Swamp
+Swamp
+Plains x14
+
+[Bot2 Deck]
+Shock
+Mountain x4
+Mountain x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pewter Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Pewter Golem)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Battlefield.Pewter Golem.Activate(Ability: Regenerate)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pewter Golem.Tapped = true
+Bot1.Battlefield.Pewter Golem.Power = 4

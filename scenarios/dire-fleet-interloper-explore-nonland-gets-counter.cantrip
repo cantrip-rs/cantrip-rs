@@ -1,0 +1,44 @@
+# Dire Fleet Interloper, {3}{B} 2/2: explore on entry reveals Lightning Bolt, a nonland, so the Interloper gets a +1/+1 counter
+# and Bot1 sends the Bolt to its graveyard, which the Interloper's explore lets it do.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Dire Fleet Interloper
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dire Fleet Interloper.Cast
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dire Fleet Interloper.Power = 3
+Bot1.Battlefield.Dire Fleet Interloper.Toughness = 3
+Bot1.Battlefield.Dire Fleet Interloper.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Lightning Bolt

@@ -1,0 +1,40 @@
+# Basalt Gargoyle's "{R}: This creature gets +0/+1 until end of turn." On turn 1 Mox Ruby and two moxen pay {2}{R} for the Gargoyle (3/2);
+# a Mountain played as the land drop supplies the {R} for the pump: toughness 2 -> 3 for the turn, power unchanged.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mountain
+Basalt Gargoyle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Basalt Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+? Bot1.Battlefield.Basalt Gargoyle.Toughness = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Basalt Gargoyle.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Basalt Gargoyle.Power = 3
+Bot1.Battlefield.Basalt Gargoyle.Toughness = 3

@@ -1,0 +1,28 @@
+# Steward of Valeron's {T}: add {G} (CR 605.1a) is a mana ability that works once the Steward is no longer summoning sick. On turn 3 it taps for {G}, which pays for a Llanowar Elves, so the Elves enters as a 1/1 and the Steward is left tapped.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Steward of Valeron
+Llanowar Elves
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steward of Valeron.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Steward of Valeron.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Steward of Valeron.Tapped = true

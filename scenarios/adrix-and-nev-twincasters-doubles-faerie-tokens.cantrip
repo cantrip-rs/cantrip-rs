@@ -1,0 +1,75 @@
+# Adrix and Nev: "If one or more tokens would be created under your control, twice that many of those tokens are created instead." Adrix is cast on turn 7;
+# Faebloom Trick ({2}{U}, "Create two 1/1 blue Faerie creature tokens with flying") is cast on turn 9. Its two tokens become four. Bot2 has no creature, so the
+# reflexive tap trigger has no target. Expect: four Faeries on Bot1's battlefield.
+[Bot1 Deck]
+Forest
+Island
+Forest
+Island
+Adrix and Nev, Twincasters
+Faebloom Trick
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Adrix and Nev, Twincasters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Faebloom Trick.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Faerie Token#2.Power = 1
+Bot1.Battlefield.Faerie Token#4.Power = 1

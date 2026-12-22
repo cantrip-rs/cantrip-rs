@@ -1,0 +1,39 @@
+# Liliana's Elite's "+1/+1 for each creature card in your graveyard" is a static ability of the Elite alone (CR 613.4c): one Ornithopter dies to
+# Bot2's Shock, so the Elite is a 2/2 and Bot1's other Ornithopter stays a 0/2.
+[Bot1 Deck]
+Black Lotus
+Liliana's Elite
+Ornithopter x2
+Island x20
+
+[Bot2 Deck]
+Shock
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Elite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Ornithopter
+Bot1.Battlefield.Liliana's Elite.Power = 2
+Bot1.Battlefield.Liliana's Elite.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

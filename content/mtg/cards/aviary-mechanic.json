@@ -1,0 +1,8 @@
+{
+  "name": "Aviary Mechanic",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dwarf Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may return another permanent you control to its owner's hand."
+}

@@ -1,0 +1,49 @@
+# Soltari Crusader {2}{W} 2/1 Shadow: "{1}{W}: This creature gets +1/+0 until end of turn." (CR 613.4c, 611.2a). On turn 3 it attacks;
+# Bot1 pays {1}{W} once with Mox Pearl and Mox Jet, so it is a 3/1 and deals 3: Bot2 goes 20 -> 17. The Ornithopter cannot block it
+# (CR 702.28b shadow): see the sibling scenario.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Soltari Crusader
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soltari Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soltari Crusader > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Soltari Crusader.Activate(Ability: {1}{W})
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Soltari Crusader.Power = 3
+Bot1.Battlefield.Soltari Crusader.Toughness = 1

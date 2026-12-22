@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Visionary",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card.\n{T}: Add {G}."
+}

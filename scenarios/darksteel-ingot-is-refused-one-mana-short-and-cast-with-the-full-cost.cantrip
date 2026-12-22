@@ -1,0 +1,26 @@
+# Darksteel Ingot ({3}): the sources tapped make 2 mana, one fewer than the cost, so the cast is refused (Mana: short, CR 601.2f, 118.3);
+# after a Black Lotus is added and tapped for white it is cast and goes on the stack.
+
+[Bot1 Deck]
+Mox Jet x2
+Darksteel Ingot
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+! Bot1.Hand.Darksteel Ingot.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Darksteel Ingot.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Darksteel Ingot = (absent)

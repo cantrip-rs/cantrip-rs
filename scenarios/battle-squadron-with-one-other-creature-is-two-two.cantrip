@@ -1,0 +1,32 @@
+# Battle Squadron counts the creatures its controller has: with only Ornithopter beside it, it is 2/2 and flies (Black Lotus's red and two
+# Mountains pay for it on turn 3).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Battle Squadron
+Ornithopter
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Battle Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Battle Squadron.Power = 2
+Bot1.Battlefield.Battle Squadron.Toughness = 2

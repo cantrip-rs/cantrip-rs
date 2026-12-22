@@ -1,0 +1,12 @@
+{
+  "name": "Tuktuk Rubblefort",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender, reach\nCreatures you control have haste.",
+  "keywords": [
+    "Defender",
+    "Reach"
+  ]
+}

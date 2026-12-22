@@ -1,0 +1,40 @@
+# Darkslick Drake has flying (CR 702.9b): Bot2's Memnite, a ground creature with no flying or reach, cannot block it, so the refusal
+# is offered as ! and the attack goes unblocked for two (Bot2 to 18). The Drake is not destroyed: it is still on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Darkslick Drake
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Darkslick Drake.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Darkslick Drake > Bot2)
+! Bot2.Block(Memnite > Darkslick Drake)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Darkslick Drake.Tapped = true
+Bot1.Battlefield.Count = 3

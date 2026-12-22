@@ -1,0 +1,38 @@
+# Cloudkin Seer {2}{U} (2/1 flier) draws a card when it enters: Black Lotus (blue) pays its cost on turn 1, and the enter trigger
+# takes Bot1's hand from 5 back up to 6. Bot2's Grizzly Bears cannot block the flier, so it hits for 2 on turn 3 (Bot2 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Cloudkin Seer
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cloudkin Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cloudkin Seer > Bot2)
+! Bot2.Block(Grizzly Bears > Cloudkin Seer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Cloudkin Seer.Power = 2

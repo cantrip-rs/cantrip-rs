@@ -1,0 +1,44 @@
+# Akroan Mastiff ({3}{W} 2/2; {W}, {T}: Tap target creature). Cast on turn 1 with Black Lotus (white) and the Plains, so Mox Pearl stays untapped
+# and could pay {W}: the tap ability is refused only because the Mastiff is summoning sick (CR 302.6). On turn 3 the Plains pays {W} and the
+# ability taps Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Akroan Mastiff
+Mox Pearl
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akroan Mastiff.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Akroan Mastiff.Activate(Bot1.Battlefield.Akroan Mastiff; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Akroan Mastiff.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Akroan Mastiff.Tapped = true
+Bot2.Life = 20

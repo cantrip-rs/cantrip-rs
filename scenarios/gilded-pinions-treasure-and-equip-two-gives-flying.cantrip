@@ -1,0 +1,49 @@
+# Gilded Pinions {2} equipment: its enter trigger creates one Treasure (CR 111.10a), and "Equipped creature has flying" (CR 613.1f) with
+# equip {2}. Turn 1 Black Lotus pays the Pinions (2); the Treasure is made. Turn 3 Bot1 plays an Island and taps it with the Treasure
+# for the equip {2} onto Memnite in the same main phase. Bot2's Memnite is ground, so it cannot block the flying Memnite (refused with !):
+# Bot2 takes one on turn 3 (19).
+
+[Bot1 Deck]
+Black Lotus
+Gilded Pinions
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gilded Pinions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue)
+Bot1.Battlefield.Gilded Pinions.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gilded Pinions.AttachedTo = Memnite
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Gilded Pinions.AttachedTo = Memnite
+Bot1.Battlefield = Gilded Pinions; Memnite; Island

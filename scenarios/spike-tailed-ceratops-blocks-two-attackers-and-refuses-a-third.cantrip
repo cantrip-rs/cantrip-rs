@@ -1,0 +1,52 @@
+# Spike-Tailed Ceratops: "can block an additional creature each combat" (CR 509.1a). Bot2 attacks with Memnite and two Phyrexian
+# Walkers; the Ceratops may block Memnite and one Walker, and a third block by the same creature is refused.
+
+[Bot1 Deck]
+Spike-Tailed Ceratops
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spike-Tailed Ceratops.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Phyrexian Walker#1; Phyrexian Walker#2)
+! Bot1.Block(Spike-Tailed Ceratops > Memnite; Spike-Tailed Ceratops > Phyrexian Walker#1; Spike-Tailed Ceratops > Phyrexian Walker#2)
+Bot1.Block(Spike-Tailed Ceratops > Memnite; Spike-Tailed Ceratops > Phyrexian Walker#1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker; Memnite
+Bot1.Battlefield.Spike-Tailed Ceratops.Damage = 1
+Bot1.Life = 20

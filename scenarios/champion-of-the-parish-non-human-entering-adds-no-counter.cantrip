@@ -1,0 +1,34 @@
+# Champion of the Parish: "another Human you control". Turn 1: Plains and Champion. Turn 3: Memnite, an Artifact Creature - Construct (not a Human), is cast for {0}
+# and enters. The trigger does not happen, so the Champion stays a 1/1 with no counter.
+
+[Bot1 Deck]
+Champion of the Parish
+Memnite
+Plains
+Forest
+Island
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Champion of the Parish.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Champion of the Parish.Power = 1
+Bot1.Battlefield.Champion of the Parish.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Power = 1

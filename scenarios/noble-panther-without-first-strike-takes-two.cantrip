@@ -1,0 +1,50 @@
+# Noble Panther (3/3) attacks, Grizzly Bears (2/2) blocks, and Bot1 does NOT pay {1} for first strike: both deal damage in the
+# regular damage step (CR 510.2). The Bears die (3 damage) and the Panther survives as a 3/3 with 2 damage (Damage 2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Noble Panther
+Forest
+Island x21
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noble Panther.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Noble Panther > Bot2)
+Bot2.Block(Grizzly Bears > Noble Panther)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Noble Panther.Damage = 2
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Noble Panther.Damage = 2
+Bot2.Life = 20

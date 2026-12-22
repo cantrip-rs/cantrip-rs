@@ -1,0 +1,5 @@
+{
+  "name": "Holdout Settlement",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}. ({C} represents colorless mana.)\n{T}, Tap an untapped creature you control: Add one mana of any color."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Verdant Automaton",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{3}{G}: Put a +1/+1 counter on this creature."
+}

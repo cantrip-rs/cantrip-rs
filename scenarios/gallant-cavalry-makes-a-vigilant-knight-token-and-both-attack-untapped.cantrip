@@ -1,0 +1,41 @@
+# Gallant Cavalry ({3}{W}, 2/2, Vigilance; "When this creature enters, create a 2/2 white Knight creature token with vigilance."): cast on turn 1
+# for four Moxen (W from Mox Pearl). On turn 3 the Cavalry and its Knight Token both attack for 2 + 2: Bot2 20 -> 16, and both stay untapped
+# because of vigilance.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Gallant Cavalry
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gallant Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Knight Token.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gallant Cavalry > Bot2; Knight Token > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Gallant Cavalry.Tapped = false
+Bot1.Battlefield.Knight Token.Tapped = false

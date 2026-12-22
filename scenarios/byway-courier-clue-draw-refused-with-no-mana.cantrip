@@ -1,0 +1,33 @@
+# The Clue from Byway Courier costs {2} and a sacrifice to draw. Black Lotus paid for the Courier on turn 1, so on turn 2 Bot1 has
+# no mana and the draw is refused (CR 602.2b). The Clue stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Byway Courier
+Forest x5
+Forest x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Byway Courier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Byway Courier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Clue Token.Activate(Ability: Draw; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Clue Token.Subtypes = Clue
+Bot1.Hand.Count = 5

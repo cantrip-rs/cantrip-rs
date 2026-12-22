@@ -1,0 +1,37 @@
+# Zagoth Crystal ({3} artifact, {T}: add {B}, {G}, or {U}): cast on turn 1 with three Moxen, then tapped for black on turn 3: the pool holds {B} and the crystal is tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Zagoth Crystal
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Zagoth Crystal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Zagoth Crystal.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Zagoth Crystal.Tapped = true

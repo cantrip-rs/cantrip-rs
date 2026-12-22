@@ -1,0 +1,49 @@
+# Minotaur Sureshot: cast {2}{R}, ability {1}{R}. Turn 1: the Moxen are cast and Minotaur Sureshot is cast. Turn 3: Mox Ruby is tapped away (its mana empties at the end of the phase), leaving 2 sources with no red, so the ability is refused (CR 602.2b, 118.3). Turn 5: all but 1 source are tapped away, so the ability is one mana short and refused. Turn 7: the ability is paid for and takes effect. 
+
+[Bot1 Deck]
+Minotaur Sureshot
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Minotaur Sureshot.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Minotaur Sureshot.Activate(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Minotaur Sureshot.Activate(Mana: short)
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Minotaur Sureshot.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Minotaur Sureshot.Power = 3

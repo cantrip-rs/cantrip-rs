@@ -1,0 +1,44 @@
+# Favorable Winds (enchantment, {1}{U}): "Creatures you control with flying get +1/+1" (CR 613.1f, layer 7c). Bot1's Ornithopter
+# (0/2 flying) is 1/3; Bot1's Memnite (1/1, no flying) and Bot2's Ornithopter (0/2 flying, not Bot1's) stay as printed.
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Favorable Winds
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Favorable Winds.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Favorable Winds.Types = Enchantment
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

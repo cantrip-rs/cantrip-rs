@@ -1,0 +1,25 @@
+# Wall of Runes {U} (0/4, Defender): "When this creature enters, scry 1." Lotus pays {U}. Bot1 puts the top card (Forest) on the bottom, so the
+# next card (Memnite) is on top.
+
+[Bot1 Deck]
+Black Lotus
+Wall of Runes
+Island x5
+Forest
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wall of Runes.Cast
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Top = Memnite
+Bot1.Battlefield.Wall of Runes.Toughness = 4

@@ -1,0 +1,11 @@
+{
+  "name": "Lightning Dragon",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nEcho {2}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

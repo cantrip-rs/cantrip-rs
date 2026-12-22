@@ -1,0 +1,8 @@
+{
+  "name": "Malakir Cullblade",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature."
+}

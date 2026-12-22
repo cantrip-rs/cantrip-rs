@@ -1,0 +1,8 @@
+{
+  "name": "Teyo's Lightshield",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Illusion",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "When this creature enters, put a +1/+1 counter on target creature you control."
+}

@@ -1,0 +1,60 @@
+# Voldaren Duelist ({3}{R}, 3/2, Haste, ETB: target creature can't block this turn). Turn 3: the ETB targets Bot2's Ornithopter. The
+# Ornithopter's block is refused, Bot2's Memnite blocks instead and dies (1 toughness vs 3 damage), and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Voldaren Duelist
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Voldaren Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Voldaren Duelist > Bot2)
+! Bot2.Block(Ornithopter > Voldaren Duelist)
+Bot2.Block(Memnite > Voldaren Duelist)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Memnite.Power = 1

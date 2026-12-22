@@ -1,0 +1,26 @@
+# Veteran's Sidearm {2}, equip {1} (CR 702.6a, 602.2b): Black Lotus's three mana pay the Sidearm (2) and its equip onto Memnite (1), so
+# nothing is left and moving it to Ornithopter is refused one mana short (Mana: short): Memnite keeps the +1/+1, Ornithopter stays 0/2.
+[Bot1 Deck]
+Black Lotus
+Veteran's Sidearm
+Memnite
+Ornithopter
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Veteran's Sidearm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Veteran's Sidearm.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Veteran's Sidearm.Activate(Ornithopter; Mana: short)
+[Expect]
+Bot1.Battlefield.Veteran's Sidearm.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0

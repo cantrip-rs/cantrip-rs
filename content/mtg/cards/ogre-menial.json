@@ -1,0 +1,11 @@
+{
+  "name": "Ogre Menial",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Phyrexian Ogre",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Infect"
+  ]
+}

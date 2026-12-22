@@ -1,0 +1,8 @@
+{
+  "name": "Freedom Fighter Recruit",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Rebel Ally",
+  "power": "*",
+  "toughness": 2,
+  "oracleText": "Freedom Fighter Recruit's power is equal to the number of creatures you control."
+}

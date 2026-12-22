@@ -1,0 +1,8 @@
+{
+  "name": "Overbeing of Myth",
+  "manaCost": "{G/U}{G/U}{G/U}{G/U}{G/U}",
+  "type": "Creature — Spirit Avatar",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Overbeing of Myth's power and toughness are each equal to the number of cards in your hand.\nAt the beginning of your draw step, draw an additional card."
+}

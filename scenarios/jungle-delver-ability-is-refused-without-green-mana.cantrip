@@ -1,0 +1,27 @@
+# Jungle Delver costs {G}; its ability costs {3}{G}. On turn 1, after casting it, Bot1 has Black Lotus (three white) and Mox Pearl (4 mana):
+# enough mana in amount but none of it green, so the activation is refused (Mana: short): the colour is missing, not the amount. Bot1 stays at 20.
+
+[Bot1 Deck]
+Jungle Delver
+Mox Emerald
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jungle Delver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Jungle Delver.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 20

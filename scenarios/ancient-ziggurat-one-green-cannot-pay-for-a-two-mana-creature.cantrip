@@ -1,0 +1,20 @@
+# Ancient Ziggurat: "{T}: Add one mana of any color. Spend this mana only to cast a creature spell." Turn 1 the Ziggurat gives exactly one
+# green, which pays for nothing that costs two. Humble Naturalist ({1}{G}) is refused: one creature-only mana is short.
+
+[Bot1 Deck]
+Ancient Ziggurat
+Humble Naturalist
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Ancient Ziggurat.Play
+Bot1.Battlefield.Ancient Ziggurat.Activate(Color: Green)
+? Bot1.Mana = {G} (CreatureSpells)
+! Bot1.Hand.Humble Naturalist.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 6

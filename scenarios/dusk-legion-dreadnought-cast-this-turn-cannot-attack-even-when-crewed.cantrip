@@ -1,0 +1,63 @@
+# Dusk Legion Dreadnought ({5}, 4/6 vigilance, crew 2) is drawn and cast on turn 3, with all five moxen, and crewed the same turn by
+# Grizzly Bears (power 2). A vehicle that came under control this turn cannot attack, so its attack is refused; Memnite (cast
+# turn 1) attacks alongside and Bot2 goes to 19.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Memnite
+Mox Sapphire
+Dusk Legion Dreadnought
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dusk Legion Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dusk Legion Dreadnought.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Dusk Legion Dreadnought > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Dusk Legion Dreadnought.Tapped = false

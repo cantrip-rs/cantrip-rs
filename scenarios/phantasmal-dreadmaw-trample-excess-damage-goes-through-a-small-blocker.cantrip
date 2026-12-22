@@ -1,0 +1,50 @@
+# Phantasmal Dreadmaw (6/6, trample) is cast on turn 3 for {2}{U}{U}: Black Lotus (3 blue) and an Island. On turn 5 it attacks; Bot2's
+# Grizzly Bears (2/2) blocks, so 2 damage is lethal to the Bears and the other 4 trample over: Bot2 goes from 20 to 16. The Dreadmaw is not targeted.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Phantasmal Dreadmaw
+Island x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Phantasmal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phantasmal Dreadmaw > Bot2)
+Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Phantasmal Dreadmaw)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Phantasmal Dreadmaw.Power = 6
+Bot1.Battlefield.Phantasmal Dreadmaw.Toughness = 6

@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Firebug",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature leaves the battlefield, sacrifice a land."
+}

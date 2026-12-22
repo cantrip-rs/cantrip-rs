@@ -1,0 +1,35 @@
+# Quirion Sentinel's enters-the-battlefield trigger adds one mana of any colour. Cast with a Forest and Mox Pearl on turn 1, the trigger's
+# white mana pays for Savannah Lions in the same main phase, so the Lions is on the battlefield as a 2/1 beside Quirion Sentinel (2/1).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Quirion Sentinel
+Savannah Lions
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quirion Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Quirion Sentinel.Power = 2

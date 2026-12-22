@@ -1,0 +1,38 @@
+# Chartooth Cougar's {R}: +1/+0 (CR 613.4c): cast on turn 1 for {5}{R} with two Black Lotus both giving red, it is a 4/4. On turn 3 one Mountain's {R} pays for the pump, so it attacks as a 5/4 and Bot2 goes from 20 to 15. On turn 5 the pump has ended (CR 611.2a): back to 4 power.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chartooth Cougar
+Mountain
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chartooth Cougar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Chartooth Cougar.Activate
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Chartooth Cougar.Power = 5
+? Bot1.Battlefield.Chartooth Cougar.Toughness = 4
+Bot1.Attack(Chartooth Cougar > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Chartooth Cougar.Power = 4
+Bot1.Battlefield.Chartooth Cougar.Toughness = 4

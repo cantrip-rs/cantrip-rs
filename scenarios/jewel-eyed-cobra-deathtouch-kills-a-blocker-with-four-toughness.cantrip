@@ -1,0 +1,43 @@
+# Jewel-Eyed Cobra (3/1 Deathtouch, CR 702.2): on turn 3 it attacks and Bot2 blocks with Electrostatic Field, a 0/4 Wall. Three damage would not kill a 0/4, but any damage from a deathtouch source is lethal (CR 702.2b), so the Wall is destroyed. The Wall deals 0 damage, so the Cobra lives and no Treasure Token is made.
+
+[Bot1 Deck]
+Black Lotus
+Jewel-Eyed Cobra
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Electrostatic Field
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jewel-Eyed Cobra.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Electrostatic Field.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Jewel-Eyed Cobra > Bot2)
+Bot2.Block(Electrostatic Field > Jewel-Eyed Cobra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Jewel-Eyed Cobra.Power = 3

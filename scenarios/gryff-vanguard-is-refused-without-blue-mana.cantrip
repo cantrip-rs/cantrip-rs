@@ -1,0 +1,25 @@
+# Gryff Vanguard costs {4}{U}: 5 mana, including blue. On turn 1 Bot1 has 5 mana (Black Lotus (three white), Mox Pearl and Mox Pearl), enough in amount but none of it blue,
+# so the cast is refused (Mana: short): the colour is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Gryff Vanguard
+Black Lotus
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Gryff Vanguard.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

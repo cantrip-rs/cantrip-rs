@@ -1,0 +1,33 @@
+# Universal Solvent corner: turn 1 mana is Black Lotus (3) + three Moxen (3) + Island (1) = 7. Casting the Solvent (1) leaves 6, so the
+# {7} activation is refused with Mana: short. Mox Ruby is not in play to be destroyed; the target is Mox Sapphire, which stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Universal Solvent
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Universal Solvent.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Universal Solvent.Activate(Mox Sapphire; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Universal Solvent.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = true

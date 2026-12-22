@@ -1,0 +1,45 @@
+# Slith Bloodletter: "{1}{B}: Regenerate this creature." Turn 1: Swamp, Black Lotus (Black) casts the Slith. Turn 2: Bot2 casts Memnite (no mana cost).
+# Turn 3: Forest; the Slith attacks and Memnite (1/1) blocks. Bot1 pays {1}{B} with Swamp and Forest to regenerate: the Slith is tapped and removed from combat,
+# Memnite dies, and no combat damage reaches Bot2, whose life stays at 20. The Slith's own damage to a creature gives no counter.
+
+[Bot1 Deck]
+Black Lotus
+Slith Bloodletter
+Swamp
+Swamp
+Forest
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Slith Bloodletter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Slith Bloodletter > Bot2)
+Bot2.Block(Memnite > Slith Bloodletter)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Slith Bloodletter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Slith Bloodletter.Tapped = true
+Bot1.Battlefield.Slith Bloodletter.Power = 1
+Bot1.Battlefield.Slith Bloodletter.Counters.PlusOnePlusOne = (absent)

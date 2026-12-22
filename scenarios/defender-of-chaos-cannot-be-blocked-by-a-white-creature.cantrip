@@ -1,0 +1,36 @@
+# Defender of Chaos has protection from white (CR 702.16b): Savannah Lions (white) cannot block it, so the 2/1 Defender connects for 2 on turn 3.
+# Black Lotus red pays {2}{R} on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Defender of Chaos
+Island x5
+Island x13
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x5
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Defender of Chaos.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Defender of Chaos > Bot2)
+! Bot2.Block(Savannah Lions > Defender of Chaos)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

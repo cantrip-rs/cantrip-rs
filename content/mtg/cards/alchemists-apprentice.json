@@ -1,0 +1,8 @@
+{
+  "name": "Alchemist's Apprentice",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Draw a card."
+}

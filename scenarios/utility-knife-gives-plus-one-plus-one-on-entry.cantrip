@@ -1,0 +1,40 @@
+# Utility Knife ({1} Equipment, +1/+1, equip {3}): cast on turn 1 with Savannah Lions (Mox Pearl, Plains), the Knife attaches on entry, so
+# the Lions is 3/2 and hits Bot2 for 3 on turn 3 (20 -> 17); Bot2 has no creature to block.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Utility Knife
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Utility Knife.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2

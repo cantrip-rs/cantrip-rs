@@ -1,0 +1,51 @@
+# Impetuous Sunchaser (1/1 flying, haste, {1}{R}) "attacks each combat if able" (CR 508.1d). Turn 1 it attacks (Bot2 20 -> 19). On
+# turn 3 Bot1 declares no attackers, but the Sunchaser must attack anyway: it is tapped and Bot2 takes 1 (19 -> 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Impetuous Sunchaser
+Island x21
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Impetuous Sunchaser.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Impetuous Sunchaser > Bot2)
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Impetuous Sunchaser.Tapped = true

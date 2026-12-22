@@ -1,0 +1,34 @@
+# Ajani's Welcome triggers only on creatures "you control" (CR 603.2). Bot2 casts Memnite on turn 2 with Welcome on Bot1's battlefield: Bot1 stays at 20.
+# Expect: Bot1 life 20, Bot2 life 20, Memnite on Bot2's battlefield.
+[Bot1 Deck]
+Plains
+Ajani's Welcome
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 1

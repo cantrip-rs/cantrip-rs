@@ -1,0 +1,11 @@
+{
+  "name": "Sunblast Angel",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, destroy all tapped creatures.",
+  "keywords": [
+    "Flying"
+  ]
+}

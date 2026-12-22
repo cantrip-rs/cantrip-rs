@@ -1,0 +1,27 @@
+# Priest of Ancient Lore (2/1, {2}{W}): "when this creature enters, you gain 1 life and draw a card" (CR 603.6). Bot1 casts it on
+# turn 1 with Black Lotus (white): hand 7 -> 5 after the two casts, then the ETB resolves: Life 20 -> 21 and hand 5 -> 6.
+
+[Bot1 Deck]
+Black Lotus
+Priest of Ancient Lore
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: White)
+Bot1.Hand.Priest of Ancient Lore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Priest of Ancient Lore.Power = 2

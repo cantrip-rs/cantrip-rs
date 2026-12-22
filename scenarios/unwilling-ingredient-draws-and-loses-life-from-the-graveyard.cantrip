@@ -1,0 +1,42 @@
+# Unwilling Ingredient ({B}, 1/1 Menace, "{2}{B}, Exile this card from your graveyard: You draw a card and you lose 1 life."): Bot2's Lightning Bolt
+# kills it on turn 2. On turn 3 with only Jet and Pearl floating (two mana) the ability is refused; with Sapphire too Bot1 pays {2}{B} from the graveyard: draws one, loses one: Bot1 20 -> 19.
+
+[Bot1 Deck]
+Unwilling Ingredient
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unwilling Ingredient.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Unwilling Ingredient)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Unwilling Ingredient.Activate(Mana: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Unwilling Ingredient.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 5

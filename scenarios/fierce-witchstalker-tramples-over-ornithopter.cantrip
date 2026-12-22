@@ -1,0 +1,39 @@
+# Fierce Witchstalker {2}{G}{G} 4/4 trample, with a Food token on entering. Black Lotus (G x3) and Forest pay it on turn 1. On turn 3 it attacks into
+# Ornithopter (0/2): 2 of the 4 damage tramples over, Bot2 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Fierce Witchstalker
+Forest
+Forest
+Island x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fierce Witchstalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Fierce Witchstalker > Bot2)
+Bot2.Block(Ornithopter > Fierce Witchstalker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

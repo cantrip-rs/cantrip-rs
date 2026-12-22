@@ -1,0 +1,65 @@
+# Lizard Blades: "Reconfigure {2}" (only as a sorcery, CR 702.151a). Turn 1 Bot1 casts Memnite and Blades (Ruby and Pearl pay {1}{R}), leaving Jet and Sapphire untapped.
+# On Bot2's turn 2 those two could pay {2}, but Attach is refused at instant speed. On turn 3 Jet and Sapphire pay: Blades attaches to Memnite and stops being a creature.
+# Ruby and Pearl then pay Unattach: Blades is an Artifact Creature again and attached to nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Lizard Blades
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lizard Blades.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Lizard Blades.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+? Bot1.Battlefield.Lizard Blades.Types = Artifact; Creature
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lizard Blades.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lizard Blades.Types = Artifact
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lizard Blades.Activate(Ability: Unattach)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Lizard Blades.Types = Artifact; Creature
+
+[Expect]
+Bot1.Battlefield.Lizard Blades.Types = Artifact; Creature
+Bot1.Battlefield.Lizard Blades.AttachedTo = (absent)

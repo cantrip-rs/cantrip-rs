@@ -1,0 +1,47 @@
+# Restrain ({2}{W}, instant) is refused one mana short: Bot2's Grizzly Bears (cast on turn 2 with Black Lotus's green) attacks on turn 4, a
+# legal target, but Bot1 has only its two Plains for {2}{W}. The refusal is about mana, so the Bears are not stopped and deal 2 (Bot1 to 18).
+
+[Bot1 Deck]
+Plains
+Plains
+Restrain
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Restrain.Cast(Grizzly Bears; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Restrain.Colors = White

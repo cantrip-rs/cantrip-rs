@@ -1,0 +1,40 @@
+# Minotaur Sureshot cast with Mox Ruby (R), Sapphire, and an Island on turn 1, so Mox Jet (B) and Mox Pearl (W) are the only untapped sources.
+# Its pump costs {1}{R}, and neither is red: the activation is refused and the Sureshot stays a 2/3.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Minotaur Sureshot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Minotaur Sureshot.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Minotaur Sureshot.Activate(Cost: short)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Minotaur Sureshot.Power = 2
+
+[Expect]
+Bot1.Battlefield.Minotaur Sureshot.Power = 2
+Bot1.Battlefield.Minotaur Sureshot.Toughness = 3
+Bot1.Battlefield.Minotaur Sureshot.Keywords = Reach

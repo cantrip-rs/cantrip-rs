@@ -1,0 +1,45 @@
+# Nim Lasher ({2}{B}, 1/1, "This creature gets +1/+0 for each artifact you control."). Bot1 controls Mox Jet (one artifact) so the
+# Lasher is 2/1. Bot2's Mox Pearl is an artifact too but Bot2 controls it, so it does not count: the Lasher stays 2/1.
+
+[Bot1 Deck]
+Island
+Island
+Mox Jet
+Nim Lasher
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nim Lasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nim Lasher.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nim Lasher.Power = 2
+Bot1.Battlefield.Nim Lasher.Toughness = 1

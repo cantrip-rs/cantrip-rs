@@ -1,0 +1,53 @@
+# Crowned Ceratok (4/3, Trample) cast on turn 3 attacks Bot2 on turn 5 with nothing to block it (Bot2 has no creatures). The full 4 power
+# goes to Bot2, so Bot2 goes from 20 to 16. Trample only matters when a blocker absorbs damage.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Crowned Ceratok
+Forest x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crowned Ceratok.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Crowned Ceratok > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20

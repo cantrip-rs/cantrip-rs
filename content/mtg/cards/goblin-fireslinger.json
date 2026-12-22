@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Fireslinger",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: This creature deals 1 damage to target player or planeswalker."
+}

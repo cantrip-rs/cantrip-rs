@@ -1,0 +1,49 @@
+# Gossamer Phantasm: "When this creature becomes the target of a spell or ability, sacrifice it." Lion Sash (no counters, so the Phantasm
+# is not changed in size) is reconfigured onto the Phantasm on turn 3 with Plains and Island: the target trigger sacrifices it to
+# Bot1's graveyard, and the Attach ability fizzles. Only the trigger can kill it here.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Gossamer Phantasm
+Lion Sash
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lion Sash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gossamer Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lion Sash.Activate(Bot1.Battlefield.Gossamer Phantasm; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Gossamer Phantasm
+Bot2.Life = 20

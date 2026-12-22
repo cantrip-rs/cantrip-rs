@@ -1,0 +1,8 @@
+{
+  "name": "Heart Warden",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}.\n{2}, Sacrifice this creature: Draw a card."
+}

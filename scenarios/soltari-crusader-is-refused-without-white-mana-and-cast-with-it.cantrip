@@ -1,0 +1,24 @@
+# Soltari Crusader ({2}{W}): the sources tapped make 3 mana, the cost's worth, but none of it white, so the cast is refused (Mana: short, CR 601.2f, 106.1);
+# after a Black Lotus is added and tapped for white it is cast and goes on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Soltari Crusader
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Soltari Crusader.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soltari Crusader.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Soltari Crusader = (absent)

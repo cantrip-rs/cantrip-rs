@@ -1,0 +1,23 @@
+# Ancient Ziggurat's mana is "spend this mana only to cast a creature spell": on turn 1 it pays for Elvish Herder ({G}), but on turn 3 the same green
+# cannot pay for the Herder's {G} ability (not a spell), so the activation is refused one mana short (Mana: short): the Ziggurat is the only source.
+[Bot1 Deck]
+Ancient Ziggurat
+Elvish Herder
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Ancient Ziggurat.Play
+Bot1.Battlefield.Ancient Ziggurat.Activate(Color: Green)
+Bot1.Hand.Elvish Herder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ancient Ziggurat.Activate(Color: Green)
+? Bot1.Mana = {G} (CreatureSpells)
+! Bot1.Battlefield.Elvish Herder.Activate(Elvish Herder; Mana: short)
+[Expect]
+Bot1.Battlefield.Elvish Herder.Keywords = (absent)

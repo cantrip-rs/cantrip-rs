@@ -1,0 +1,11 @@
+{
+  "name": "Surveilling Sprite",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature dies, you may draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

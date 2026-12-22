@@ -1,0 +1,51 @@
+# Bramble Armor ({1}{G}): "When this Equipment enters, attach it to target creature you control" (CR 603.6a, 701.3b). The only
+# creature Bot1 controls is Grizzly Bears, so it is the only legal target: Forest (G) and Mox Pearl pay for the Bears, then Mox
+# Emerald (G) and Mox Jet pay for the Armor. The Armor's enters trigger attaches it, and "equipped creature gets +2/+1" makes the
+# 2/2 Bears a 4/3. Expect: Bramble Armor attached to Grizzly Bears, Bears 4/3.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Grizzly Bears
+Bramble Armor
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bramble Armor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bramble Armor.AttachedTo = Grizzly Bears
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Bramble Armor.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 3

@@ -1,0 +1,34 @@
+# Library Larcenist's attack trigger draws even when the attacker is blocked (CR 603.1). Bot2's Memnite blocks: it dies to the
+# 1 power, the 1/2 Larcenist survives, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Library Larcenist
+Island x5
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Library Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Library Larcenist > Bot2)
+Bot2.Block(Memnite > Library Larcenist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Library Larcenist.Toughness = 2

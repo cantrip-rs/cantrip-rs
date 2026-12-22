@@ -1,0 +1,36 @@
+# Ogre Menial: "{R}: This creature gets +1/+0 until end of turn." Turn 1 Bot1 casts the Ogre with Black Lotus (RRR, sacrificed) and Mox Sapphire. On turn 3 Sapphire
+# (blue) is the only source on the battlefield, so the {R} pump is refused and the Ogre attacks as a 0/4: no poison and no life lost for Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ogre Menial
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ogre Menial.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ogre Menial.Activate(Cost: short)
+Bot1.Attack(Ogre Menial > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 0
+Bot2.Life = 20

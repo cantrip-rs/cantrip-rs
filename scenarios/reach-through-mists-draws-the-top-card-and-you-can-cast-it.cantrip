@@ -1,0 +1,29 @@
+# Reach Through Mists ({U}, draw a card): the top card of the library is Mox Sapphire, drawn into hand and cast for 0 on the same turn.
+
+[Bot1 Deck]
+Island
+Reach Through Mists
+Island
+Island
+Island
+Island
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reach Through Mists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Hand.Count = 5

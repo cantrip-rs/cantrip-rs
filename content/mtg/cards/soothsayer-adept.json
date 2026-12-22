@@ -1,0 +1,8 @@
+{
+  "name": "Soothsayer Adept",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{1}{U}, {T}: Draw a card, then discard a card."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Furnace Spirit",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

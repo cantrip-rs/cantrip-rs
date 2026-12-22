@@ -1,0 +1,55 @@
+# Trained Condor {2}{U} (2/1 flier) and Grizzly Bears attack in ONE declaration. Its trigger targets "another creature you control" (the
+# Bears), which gains flying until end of turn, so Bot2's Grizzly Bears cannot block them (`!`). Bot2's Ornithopter (0/2 flier) could block
+# either flyer, but no block is declared for it, so Bot2 takes 2 + 2 and drops to 16. Mox Emerald and an Island pay for the Bears on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Trained Condor
+Grizzly Bears
+Island x3
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trained Condor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Trained Condor > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

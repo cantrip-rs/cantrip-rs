@@ -1,0 +1,42 @@
+# Tower Geist: "When this creature enters, look at the top two cards of your library. Put one of them into your hand and the other into your
+# graveyard." The top two are Lightning Bolt and Ancestral Recall; this time Bot1 keeps the Recall and the Bolt goes to the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tower Geist
+Island
+Island
+Island
+Lightning Bolt
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tower Geist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ancestral Recall | Lightning Bolt)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Ancestral Recall
+Bot1.Graveyard = Lightning Bolt

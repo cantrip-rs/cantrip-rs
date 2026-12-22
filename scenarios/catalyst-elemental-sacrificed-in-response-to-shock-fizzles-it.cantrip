@@ -1,0 +1,43 @@
+# Bot2's Shock targets Catalyst Elemental; Bot1 answers by sacrificing it for {R}{R} (CR 605.3a: a mana ability needs no stack,
+# so the sacrifice is a cost paid in response). Shock is countered on resolution for having no legal target (CR 608.2b),
+# the two mana are in the pool at once, and Bot2 takes no damage.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Catalyst Elemental
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Catalyst Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Catalyst Elemental)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Battlefield.Catalyst Elemental.Activate
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Catalyst Elemental
+Bot2.Graveyard = Shock

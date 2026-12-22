@@ -1,0 +1,34 @@
+# Kami of the Crescent Moon ({U}{U}) makes the player whose draw step it is draw an additional card. Black Lotus (blue) pays on turn 1. On turn 3,
+# Bot1's draw step draws two cards: the hand goes from 5 (after Lotus and Kami) to 7. Bot2's own draw step on turn 2 draws two
+# too: its opening 7 become 9 at its main phase (checked before its cleanup step discards back to 7).
+
+[Bot1 Deck]
+Black Lotus
+Kami of the Crescent Moon
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kami of the Crescent Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 9
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kami of the Crescent Moon.Power = 1
+Bot1.Hand.Count = 7

@@ -1,0 +1,62 @@
+# Fathom Fleet Cutthroat (3B 3/3): its ETB destroys target creature an OPPONENT controls that was dealt damage this turn. On turn 3
+# Shock hits Bot1's own Clockwork Drawbridge (0/3, damaged), and Bot2's Llanowar Elves (undamaged) is its only opposing creature.
+# Bot1's damaged Drawbridge is not an opponent's creature and the Elves took no damage, so the trigger has no legal target: nothing dies.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mountain
+Shock
+Clockwork Drawbridge
+Fathom Fleet Cutthroat
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockwork Drawbridge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Clockwork Drawbridge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fathom Fleet Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clockwork Drawbridge.Power = 0
+Bot1.Battlefield.Fathom Fleet Cutthroat.Power = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,40 @@
+# Lost Legion, {1}{B}{B} 2/3: "When this creature enters, scry 2." Cast turn 1 with Swamp (B), Mox Jet (B) and Mox Ruby (generic). The
+# top two cards are Ornithopter then Forest: Bot1 puts the Forest on the bottom and keeps the Ornithopter on top, so the turn-3 draw is the Ornithopter.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Lost Legion
+Island
+Island
+Island
+Ornithopter
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lost Legion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Forest)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lost Legion.Power = 2
+Bot1.Hand = Island; Island; Island; Ornithopter
+Bot1.Graveyard.Count = 0

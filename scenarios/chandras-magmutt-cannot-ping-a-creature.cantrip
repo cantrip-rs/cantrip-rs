@@ -1,0 +1,43 @@
+# Chandra's Magmutt ({1}{R}, 2/2) can only target a player or planeswalker: on turn 5 Bot1's tap ability is refused against Bot2's
+# Grizzly Bears, which Bot2 cast on turn 4, and Bot2 stays at 20 life with the Bears undamaged.
+
+[Bot1 Deck]
+Mountain
+Forest
+Chandra's Magmutt
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chandra's Magmutt.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Chandra's Magmutt.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Grizzly Bears.Damage = 0

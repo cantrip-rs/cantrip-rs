@@ -1,0 +1,11 @@
+{
+  "name": "Thieving Magpie",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhenever this creature deals damage to an opponent, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

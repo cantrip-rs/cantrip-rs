@@ -1,0 +1,8 @@
+{
+  "name": "Merfolk Mistbinder",
+  "manaCost": "{G}{U}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Merfolk you control get +1/+1."
+}

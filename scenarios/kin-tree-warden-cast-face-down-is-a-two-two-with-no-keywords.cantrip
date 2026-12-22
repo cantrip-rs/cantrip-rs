@@ -1,0 +1,29 @@
+# Kin-Tree Warden cast face down for {3} (CR 702.37a, 708.2): a nameless 2/2 with none of its printed abilities. Black Lotus pays the {3} with green.
+# Morph {G} is checked on the next scenario.
+
+[Bot1 Deck]
+Black Lotus
+Kin-Tree Warden
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kin-Tree Warden.Cast(Ability: Morph)
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 2
+Bot1.Battlefield..Keywords = (absent)

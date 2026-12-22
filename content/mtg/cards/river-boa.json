@@ -1,0 +1,11 @@
+{
+  "name": "River Boa",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Snake",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\n{G}: Regenerate this creature.",
+  "keywords": [
+    "Islandwalk"
+  ]
+}

@@ -1,0 +1,47 @@
+# Odylic Wraith's discard trigger needs damage to a player (CR 510.1c). Blocked by Ornithopter (0/2) it deals its 2 damage to the
+# creature, so no one discards: Bot2 keeps Shock in hand and stays at 20, while the 0/2 Ornithopter dies to the 2 damage (CR 704.5g).
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Odylic Wraith
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Odylic Wraith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Odylic Wraith > Bot2)
+Bot2.Block(Ornithopter > Odylic Wraith)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Hand.Shock.Colors.Count = 1

@@ -1,0 +1,37 @@
+# Koala-Sheep {2}{W}, 3/2 Bear Sheep: "When this creature enters, you gain 3 life." Turn 1: Black Lotus. Turn 3: Plains; Black Lotus gives WWW, which pays the whole
+# {2}{W}. The Sheep enters 3/2 and Bot1 goes from 20 to 23. Bot2's life does not change.
+
+[Bot1 Deck]
+Black Lotus
+Koala-Sheep
+Plains
+Island
+Forest
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Koala-Sheep.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Koala-Sheep.Power = 3
+Bot1.Battlefield.Koala-Sheep.Toughness = 2

@@ -1,0 +1,20 @@
+# Holdout Settlement (land): "{T}: Add {C}." The colourless ability needs only the land itself (CR 605.1a, 605.3b mana ability), so it
+# adds one {C} on turn 1 with no creature on the battlefield. Its second ability (any colour) needs an untapped creature, see the
+# sibling scenarios.
+
+[Bot1 Deck]
+Holdout Settlement
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Holdout Settlement.Play
+Bot1.Battlefield.Holdout Settlement.Activate(Ability: {T})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Holdout Settlement.Tapped = true

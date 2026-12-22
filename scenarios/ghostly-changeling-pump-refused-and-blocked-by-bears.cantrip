@@ -1,0 +1,42 @@
+# Ghostly Changeling's pump needs {1}{B}: with only one Swamp on turn 3 the pump is refused (Cost: short). Bot2's Grizzly Bears (a ground
+# creature) may block the 2/2, and does: both die (2 damage each to a 2/2), so the Changeling is gone and Bot2 keeps its life at 20.
+
+[Bot1 Deck]
+Black Lotus
+Ghostly Changeling
+Swamp x5
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ghostly Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ghostly Changeling.Activate(Cost: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ghostly Changeling > Bot2)
+Bot2.Block(Grizzly Bears > Ghostly Changeling)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Ghostly Changeling = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)

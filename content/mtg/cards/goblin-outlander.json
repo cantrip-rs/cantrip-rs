@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Outlander",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Goblin Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from white"
+}

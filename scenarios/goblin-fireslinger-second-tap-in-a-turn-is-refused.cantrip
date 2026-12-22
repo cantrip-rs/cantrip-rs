@@ -1,0 +1,27 @@
+# Goblin Fireslinger taps to deal 1 damage to Bot2 on turn 3. Tapped, it cannot activate again that turn, so the second activation is
+# refused and Bot2 stays at 19.
+
+[Bot1 Deck]
+Mountain
+Goblin Fireslinger
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Fireslinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Fireslinger.Activate(Bot2)
+! Bot1.Battlefield.Goblin Fireslinger.Activate(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Goblin Fireslinger.Tapped = true

@@ -1,0 +1,11 @@
+{
+  "name": "Crested Herdcaller",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature enters, create a 3/3 green Dinosaur creature token with trample.",
+  "keywords": [
+    "Trample"
+  ]
+}

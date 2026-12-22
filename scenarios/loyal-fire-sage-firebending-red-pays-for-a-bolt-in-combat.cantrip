@@ -1,0 +1,41 @@
+# Loyal Fire Sage (3/3, {2}{R}): firebending 1: when it attacks, add {R} until end of combat. On turn 3 the
+# Sage attacks an empty board; the firebending R (floating until end of combat) pays for Lightning Bolt at Bot2 (3 damage), and the
+# Sage's 3 combat damage also hits: Bot2 20 -> 14.
+
+[Bot1 Deck]
+Black Lotus
+Loyal Fire Sage
+Lightning Bolt
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Hand.Loyal Fire Sage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Loyal Fire Sage > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard.Count = 2

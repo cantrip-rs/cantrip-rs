@@ -1,0 +1,61 @@
+# Adrix and Nev, Twincasters, "Ward {2}" (CR 702.21a): Bot1 casts Adrix on turn 1 with four Moxes. On turn 4 Bot2 has two Mountains: one pays for
+# Lightning Bolt, leaving one red mana, which is not enough for ward {2}. Bot2 cannot pay, so the ward counters the Bolt and Adrix survives as a 2/2.
+# A ward of 1 would let Bot2 pay with that one mana and the Bolt would kill Adrix.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Adrix and Nev, Twincasters
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Adrix and Nev, Twincasters.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Adrix and Nev, Twincasters)
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Adrix and Nev, Twincasters.Power = 2
+Bot2.Graveyard.Lightning Bolt.Colors = Red

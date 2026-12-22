@@ -1,0 +1,31 @@
+# Warden of Geometries' {C} is colourless: it cannot pay for Lightning Bolt's {R}. On turn 3 the Warden taps for {C}, and the Bolt is refused
+# with Mana: short. Bot2 stays at 20 and the Bolt remains in hand.
+
+[Bot1 Deck]
+Black Lotus
+Warden of Geometries
+Lightning Bolt
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Warden of Geometries.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Warden of Geometries.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 5

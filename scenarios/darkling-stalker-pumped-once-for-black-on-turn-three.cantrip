@@ -1,0 +1,30 @@
+# Darkling Stalker's {B}: +1/+1 until end of turn (CR 611.2a). On turn 3, Mox Jet (untapped again) pays {B} and the 1/1 becomes 2/2.
+# Turn 1 paid {3}{B} with Black Lotus (three black) plus Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Darkling Stalker
+Mox Jet
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darkling Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Darkling Stalker.Activate(Ability: +1/+1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darkling Stalker.Power = 2
+Bot1.Battlefield.Darkling Stalker.Toughness = 2

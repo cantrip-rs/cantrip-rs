@@ -1,0 +1,41 @@
+# Venerable Monk {2}{W}, 2/2 Human Monk Cleric: "When this creature enters, you gain 2 life." Cast on turn 1 with Mox Pearl (W),
+# Mox Sapphire and Mox Jet paying {2}{W}. The ETB trigger gains Bot1 2 life: 20 becomes 22, and the 2/2 is on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Venerable Monk
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Venerable Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Venerable Monk.Power = 2
+Bot1.Battlefield.Venerable Monk.Toughness = 2

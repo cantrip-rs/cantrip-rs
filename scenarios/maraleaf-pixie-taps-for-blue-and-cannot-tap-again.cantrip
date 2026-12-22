@@ -1,0 +1,32 @@
+# Maraleaf Pixie's {T}: add {G} or {U}. On turn 3 it taps for {U} (Color: Blue); a second tap is refused because it is tapped. It
+# stays a 2/2 flyer.
+
+[Bot1 Deck]
+Black Lotus
+Maraleaf Pixie
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Maraleaf Pixie.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Maraleaf Pixie.Activate(Color: Blue)
+! Bot1.Battlefield.Maraleaf Pixie.Activate(Color: Green)
+
+[Expect]
+Bot1.Battlefield.Maraleaf Pixie.Tapped = true
+Bot1.Battlefield.Maraleaf Pixie.Power = 2

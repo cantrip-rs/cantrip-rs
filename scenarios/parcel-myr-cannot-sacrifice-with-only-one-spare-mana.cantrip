@@ -1,0 +1,30 @@
+# Parcel Myr ({1}{U}, 2/1, "{2}, Sacrifice this creature: Draw a card."): cast on turn 1 for Mox Sapphire and Mox Jet, which leaves only Mox Pearl,
+# one mana, against a {2} cost. The sacrifice is refused (`Mana: short`) and the Myr stays on the battlefield; the hand keeps its Mountain.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Parcel Myr
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Parcel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Parcel Myr.Activate(Mana: short)
+? Bot1.Battlefield.Parcel Myr.Power = 2
+
+[Expect]
+Bot1.Battlefield.Parcel Myr.Power = 2
+Bot1.Hand = Mountain; Mountain; Mountain

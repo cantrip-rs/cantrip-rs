@@ -1,0 +1,11 @@
+{
+  "name": "Urborg Drake",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Flying"
+  ]
+}

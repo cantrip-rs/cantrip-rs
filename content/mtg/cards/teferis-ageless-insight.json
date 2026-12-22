@@ -1,0 +1,6 @@
+{
+  "name": "Teferi's Ageless Insight",
+  "manaCost": "{2}{U}{U}",
+  "type": "Legendary Enchantment",
+  "oracleText": "If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead."
+}

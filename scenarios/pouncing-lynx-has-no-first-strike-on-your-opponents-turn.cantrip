@@ -1,0 +1,52 @@
+# Pouncing Lynx's first strike applies only during its controller's turn (the "During your turn" static, CR 702.7b). On turn 4 Bot2 attacks
+# with Memnite (1/1) and Bot1 blocks with the Lynx (2/1): no first strike, so both deal damage at once. Memnite dies and the Lynx (toughness 1)
+# dies too. Expect: the Lynx in Bot1's graveyard and Memnite in Bot2's graveyard.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Pouncing Lynx
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pouncing Lynx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Pouncing Lynx > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Pouncing Lynx

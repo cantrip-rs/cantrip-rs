@@ -1,0 +1,31 @@
+# Aradara Express is not a creature until it is crewed (CR 301.7). Cast on turn 1 with Lotus and two Moxen (five mana), it is
+# controlled from the start of turn 3, yet with no crew it is not a creature: it is not declared as an attacker, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Aradara Express
+Island x3
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aradara Express.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Aradara Express.Tapped = false

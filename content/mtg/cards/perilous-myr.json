@@ -1,0 +1,8 @@
+{
+  "name": "Perilous Myr",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Phyrexian Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, it deals 2 damage to any target."
+}

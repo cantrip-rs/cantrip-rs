@@ -1,0 +1,11 @@
+{
+  "name": "Cunning Sparkmage",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Haste\n{T}: This creature deals 1 damage to any target.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,44 @@
+# Hookblade Veteran ({U}, 1/2; flying during your turn). Cast on turn 1; on turn 3 it attacks and Bot2's Memnite (ground only) is refused
+# as a blocker, so Bot2 takes one and stays at 19.
+
+[Bot1 Deck]
+Island
+Hookblade Veteran
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hookblade Veteran.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hookblade Veteran > Bot2)
+! Bot2.Block(Memnite > Hookblade Veteran)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19

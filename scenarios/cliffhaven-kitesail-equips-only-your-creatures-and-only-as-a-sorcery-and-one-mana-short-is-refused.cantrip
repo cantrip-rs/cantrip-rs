@@ -1,0 +1,46 @@
+# Cliffhaven Kitesail ({1} artifact, equip {2}) equips only a creature its controller controls, only as a sorcery and only when the equip cost is paid (CR 702.6a, 602.2b).
+# Turn 1: with one source fewer than the equip cost untapped the equip onto Memnite is refused one mana short (Mana: short). On Bot2's turn 2, while its
+# Ornithopter spell is on the stack, Bot1 has the mana yet is refused (sorcery speed). On turn 3 equipping Bot2's Ornithopter is refused, then Memnite is equipped.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Cliffhaven Kitesail
+Memnite
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cliffhaven Kitesail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cliffhaven Kitesail.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Cliffhaven Kitesail.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cliffhaven Kitesail.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cliffhaven Kitesail.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Cliffhaven Kitesail.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Keywords = Flying

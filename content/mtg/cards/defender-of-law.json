@@ -1,0 +1,11 @@
+{
+  "name": "Defender of Law",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash\nProtection from red",
+  "keywords": [
+    "Flash"
+  ]
+}

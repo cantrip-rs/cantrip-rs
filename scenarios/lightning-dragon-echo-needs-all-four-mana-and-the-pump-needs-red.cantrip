@@ -1,0 +1,59 @@
+# Lightning Dragon (echo {2}{R}{R}, "{R}: +1/+0"): on turn 5 the echo trigger resolves first; Bot1 then taps only three of its four sources and the echo payment is refused (it costs four, not three);
+# after the fourth it is paid. Then Bot1 plays an Island and taps it: blue mana cannot pay the pump {R}, so the pump is refused and the Dragon stays 4/4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Lightning Dragon
+Mountain
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Dragon.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.PayCost
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.PayCost
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Lightning Dragon.Activate(Mana: short)
+? Bot1.Battlefield.Lightning Dragon.Power = 4
+
+[Expect]
+Bot1.Battlefield.Lightning Dragon.Power = 4
+Bot1.Battlefield.Lightning Dragon.Toughness = 4

@@ -1,0 +1,28 @@
+# Groundbreaker, {G}{G}{G} 6/1 trample, haste: "At the beginning of the end step, sacrifice this creature." Black Lotus pays GGG
+# (Activate(Color: Green)) on turn 1; the haste Groundbreaker attacks at once and hits Bot2 unblocked for 6 (20 -> 14). At the
+# end step of turn 1 it is sacrificed: it is in Bot1's graveyard when Bot2's turn 2 begins.
+[Bot1 Deck]
+Black Lotus
+Groundbreaker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Groundbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+? Bot1.Battlefield.Groundbreaker.Power = 6
+Bot1.Attack(Groundbreaker > Bot2)
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Groundbreaker; Black Lotus

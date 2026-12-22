@@ -1,0 +1,61 @@
+# Escarpment Fortress has Defender: on turn 7 it is refused as an attacker while a Grizzly Bears (cast turn 5) attacks alone, so the declare
+# step is asked and the refusal is judged. A lone attacker draws nothing. On turn 9 two Grizzly Bears attack (the Fortress is not one of
+# them): "whenever you attack with two or more creatures, draw a card" triggers, drawing Lightning Bolt. Each Bears is 3/2 under the
+# Fortress: 3 damage on turn 7 (Bot2 to 17) and 6 on turn 9 (Bot2 to 11).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Escarpment Fortress
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Escarpment Fortress.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Attack(Escarpment Fortress > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T7 Bot1.Main2]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Grizzly Bears#1 > Bot2; Grizzly Bears#2 > Bot2)
+[T10 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Library = Counterspell; Mountain

@@ -1,0 +1,67 @@
+# Enraged Huorn (4/4 trample, {4}{G}): "When this creature enters, the Ring tempts you" makes it Bot1's Ring-bearer, and the Ring's first
+# level (CR 701.54c) says it can't be blocked by creatures with greater power. Bot1 casts it on turn 1 (Black Lotus, Mox Emerald, Mox Jet). On turn 2
+# Bot2 gives its Savannah Lions Vulshok Battlegear (+3/+3), so the Lions is 5/4: power 5 is greater than the Huorn's 4, and on turn 3 its block is refused.
+# The Huorn then attacks unblocked for 4 (Bot2 20 -> 16).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Enraged Huorn
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Savannah Lions
+Vulshok Battlegear
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Enraged Huorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Vulshok Battlegear.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Vulshok Battlegear.Activate(Bot2.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 5
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Enraged Huorn > Bot2)
+! Bot2.Block(Savannah Lions > Enraged Huorn)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Enraged Huorn.RingBearer = true
+Bot2.Battlefield.Savannah Lions.Power = 5
+Bot2.Life = 16

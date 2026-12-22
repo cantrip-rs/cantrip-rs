@@ -1,0 +1,26 @@
+# Mandroid Squadron costs {1}{W}: with only one Plains on turn 1 it cannot be cast, so Bot1 stays at 20 life and no creature enters.
+
+[Bot1 Deck]
+Mandroid Squadron
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Mandroid Squadron.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 1

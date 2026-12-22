@@ -1,0 +1,27 @@
+# Crew 1 (CR 702.122a) needs creatures with total power 1 or more. Bot1 has no creature at all, so nothing can tap: the crew
+# activation is refused on turn 3 and the Sky Skiff stays untapped. A crew 0 would need no creature, so this refusal is
+# what tells crew 0 from crew 1.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Sky Skiff
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sky Skiff.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sky Skiff.Activate(Ability: Crew; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sky Skiff.Tapped = false

@@ -1,0 +1,8 @@
+{
+  "name": "Viridian Joiner",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Add an amount of {G} equal to this creature's power."
+}

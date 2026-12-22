@@ -1,0 +1,43 @@
+# D'Avenant Healer, "{T}: Prevent the next 1 damage that would be dealt to any target this turn." Bot2 Bolts Bot1 on turn 4 (its second turn).
+# Bot1 answers with the Healer's prevention while the Bolt is on the stack: the Bolt's 3 damage loses 1 (CR 615.7), so Bot1 goes 20 -> 18.
+# The Healer has been under Bot1's control since turn 1, so it can tap on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+D'Avenant Healer
+Plains x5
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x5
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.D'Avenant Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.D'Avenant Healer.Activate(Bot1; Ability: prevent the next)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.D'Avenant Healer.Tapped = true

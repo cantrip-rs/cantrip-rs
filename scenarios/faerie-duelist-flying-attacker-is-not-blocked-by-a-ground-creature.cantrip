@@ -1,0 +1,41 @@
+# Faerie Duelist has flying (CR 702.9b): a creature without flying or reach cannot block it. Duelist is cast on turn 1 (Black Lotus, blue)
+# and attacks on turn 3. Bot2's Grizzly Bears cannot block: the block is refused. The 1 damage lands, so Bot2 is at 19.
+
+[Bot1 Deck]
+Black Lotus
+Faerie Duelist
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Faerie Duelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Faerie Duelist > Bot2)
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Faerie Duelist)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Grizzly Bears.Power = 2

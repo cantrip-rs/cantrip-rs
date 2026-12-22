@@ -1,0 +1,69 @@
+# Hookblade ({1}{W}, Equip {2}): "During your turn, equipped creature has flying" (CR 613.1f) ends with Bot1's turn. On Bot2's turn 4 the
+# equipped Grizzly Bears have no flying, so they cannot block Bot2's Ornithopter (a flyer): the block is refused. Ornithopter attacks alone
+# so the refused block is the only blocking question. Bot1 stays at 20; Bot2 keeps its Memnite.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Hookblade
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Ornithopter
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hookblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Block(Grizzly Bears > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

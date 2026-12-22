@@ -1,0 +1,12 @@
+{
+  "name": "Bonded Fetch",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Homunculus",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Defender, haste\n{T}: Draw a card, then discard a card.",
+  "keywords": [
+    "Defender",
+    "Haste"
+  ]
+}

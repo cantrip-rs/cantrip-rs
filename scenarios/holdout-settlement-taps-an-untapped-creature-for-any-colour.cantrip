@@ -1,0 +1,23 @@
+# Holdout Settlement: "{T}, Tap an untapped creature you control: Add one mana of any color." The creature is a cost, so Bot1's
+# Ornithopter (cast for {0} on turn 1) becomes tapped and the land makes one black mana (CR 608.2d: choice of colour at mana ability
+# resolution; 605.3b). The Ornithopter then stays tapped through the turn.
+
+[Bot1 Deck]
+Holdout Settlement
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Holdout Settlement.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Holdout Settlement.Activate(Ability: Tap; Ornithopter; Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Holdout Settlement.Tapped = true

@@ -1,0 +1,21 @@
+# Soltari Priest ({W}{W}): with 1 source(s) tapped, one fewer than the cost, the cast is refused (Mana: short); after the last source (Plains) is added
+# and tapped it is cast (CR 601.2f, 118.3).
+[Bot1 Deck]
+Mox Pearl
+Plains
+Soltari Priest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Soltari Priest.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soltari Priest.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Soltari Priest.Tapped = false

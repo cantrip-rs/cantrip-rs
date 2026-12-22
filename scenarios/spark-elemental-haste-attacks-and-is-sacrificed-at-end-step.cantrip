@@ -1,0 +1,33 @@
+# Spark Elemental {R} 3/1 trample haste: Black Lotus (red) pays for it on turn 1; it attacks at once for 3 (Bot2 20 to 17), then the end-step trigger
+# sacrifices it. Graveyard: Black Lotus and Spark Elemental.
+
+[Bot1 Deck]
+Black Lotus
+Spark Elemental
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spark Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Spark Elemental > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2

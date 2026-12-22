@@ -1,0 +1,34 @@
+# Lizard Blades: reconfigure is sorcery speed. On turn 3 Memnite attacks as a 1/1 and, once attackers are declared, Bot1's Island and Mox Ruby
+# (untapped) cannot pay for Activate(Ability: Attach) onto Memnite during combat: the refusal holds. Memnite deals 1: Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Mox Ruby
+Lizard Blades
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lizard Blades.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Lizard Blades.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Lizard Blades.AttachedTo = (absent)

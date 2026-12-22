@@ -1,0 +1,11 @@
+{
+  "name": "Mawcor",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{T}: This creature deals 1 damage to any target.",
+  "keywords": [
+    "Flying"
+  ]
+}

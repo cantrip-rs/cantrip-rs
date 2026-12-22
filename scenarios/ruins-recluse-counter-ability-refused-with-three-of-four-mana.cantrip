@@ -1,0 +1,37 @@
+# Ruins Recluse ({1}{G}; Reach, deathtouch; {3}{G}: put a +1/+1 counter on it). Cast on turn 1 with Mox Emerald and Forest. On turn 3, with a second Forest played,
+# the Mox and both Forests are untapped: three mana, one short of {3}{G}, so the ability is refused with `Cost: short` and the Recluse stays 1/1 (Power 1).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Ruins Recluse
+Forest x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ruins Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Ruins Recluse.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Ruins Recluse.Power = 1
+Bot1.Life = 20

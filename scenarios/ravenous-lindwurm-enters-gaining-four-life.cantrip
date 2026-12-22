@@ -1,0 +1,37 @@
+# Ravenous Lindwurm ({4}{G}{G}, 6/6): "When this creature enters, you gain 4 life." Bot1 casts it on turn 1 with Black Lotus (GGG) and three Moxen
+# (Jet, Ruby, Pearl), six mana in all. Once it resolves and the trigger is let through, Bot1 is at 24 life and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ravenous Lindwurm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Lindwurm.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Ravenous Lindwurm.Power = 6
+Bot1.Battlefield.Ravenous Lindwurm.Toughness = 6

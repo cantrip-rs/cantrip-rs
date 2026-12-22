@@ -1,0 +1,11 @@
+{
+  "name": "Steam Spitter",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Spider",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Reach (This creature can block creatures with flying.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Reach"
+  ]
+}

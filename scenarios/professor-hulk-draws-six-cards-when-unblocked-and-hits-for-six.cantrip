@@ -1,0 +1,41 @@
+# Professor Hulk ({4}{U}{U}, 6/6 Trample, "Whenever Professor Hulk deals combat damage to a player, draw that many cards."): cast on turn 1 for six mana
+# (Sapphire and Island for UU). On turn 3 it attacks unblocked for 6: Bot2 20 -> 14, and Bot1 draws six: hand 1 + 6 = 7.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Island
+Professor Hulk
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Professor Hulk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Professor Hulk.Power = 6
+? Bot1.Battlefield.Professor Hulk.Keywords = Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Professor Hulk > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 7

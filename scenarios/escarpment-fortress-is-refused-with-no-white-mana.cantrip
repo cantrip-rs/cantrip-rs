@@ -1,0 +1,32 @@
+# Escarpment Fortress ({4}{W}): with Black Lotus (blue, three), Mox Sapphire, Mox Jet (5 mana, but no white mana) the cast is refused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Escarpment Fortress
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Escarpment Fortress.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Escarpment Fortress = (absent)

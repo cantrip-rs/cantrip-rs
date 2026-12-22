@@ -1,0 +1,32 @@
+# Jewel-Eyed Cobra ({2}{G}): with Mox Pearl, Mox Sapphire, Mox Jet (3 mana, but no green mana) the cast is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Jewel-Eyed Cobra
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Jewel-Eyed Cobra.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Jewel-Eyed Cobra = (absent)

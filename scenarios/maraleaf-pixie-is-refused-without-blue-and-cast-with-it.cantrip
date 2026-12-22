@@ -1,0 +1,27 @@
+# Maraleaf Pixie costs {G}{U}: Mox Sapphire, Mox Ruby give the right number of mana but not the colours, so the cast is refused (Mana: short);
+# then Mox Emerald (still in hand) supplies the missing colour and Maraleaf Pixie resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Maraleaf Pixie
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Maraleaf Pixie.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maraleaf Pixie.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Maraleaf Pixie.Tapped = false

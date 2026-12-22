@@ -1,0 +1,23 @@
+# Greataxe {1}: cast on turn 1 with Mox Ruby, the one mana pays the whole cost, so the mana pool is empty afterwards and the
+# Greataxe is on the battlefield (a cost of {0} would leave the Mox's mana floating).
+
+[Bot1 Deck]
+Mox Ruby
+Greataxe
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}
+Bot1.Hand.Greataxe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Count = 2

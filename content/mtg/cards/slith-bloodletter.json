@@ -1,0 +1,8 @@
+{
+  "name": "Slith Bloodletter",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Slith",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\n{1}{B}: Regenerate this creature."
+}

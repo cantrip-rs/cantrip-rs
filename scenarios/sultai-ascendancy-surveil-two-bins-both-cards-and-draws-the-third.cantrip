@@ -1,0 +1,38 @@
+# Sultai Ascendancy: surveil 2 may put BOTH looked-at cards (Counterspell and Memnite) into the graveyard (CR 701.25a), so the draw
+# step then draws the third card, an Island, and Bot1's hand has neither spell.
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Emerald
+Sultai Ascendancy
+Island
+Island
+Island
+Counterspell
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sultai Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Upkeep]
+Bot1.Arrange(| Counterspell; Memnite)
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Graveyard = Memnite; Counterspell
+Bot1.Hand = Island; Island; Island; Island

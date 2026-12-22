@@ -1,0 +1,46 @@
+# Akroan Phalanx: Vigilance, so it attacks and stays untapped. Pumped on turn 3 by {2}{R} (Mox Ruby, Mox Jet, Mox Sapphire) it hits for 4: Bot2
+# 20 -> 16. The +1/+0 lasts only until end of turn, so on turn 5 the Phalanx is a 3/3 again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Akroan Phalanx
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Akroan Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Akroan Phalanx > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Akroan Phalanx.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Akroan Phalanx.Tapped = false
+? Bot1.Battlefield.Akroan Phalanx.Power = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Akroan Phalanx.Power = 3
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Akroan Phalanx.Tapped = false
+Bot1.Battlefield.Akroan Phalanx.Power = 3

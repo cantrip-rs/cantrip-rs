@@ -1,0 +1,35 @@
+# Saruli Caretaker (0/3 Defender) cannot attack: with Grizzly Bears attacking alongside, Saruli's attack is refused. Saruli's mana ability is not
+# used, so Saruli stays untapped. Bot2 takes 2 from the Bears (18).
+
+[Bot1 Deck]
+Black Lotus
+Saruli Caretaker
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Saruli Caretaker.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Saruli Caretaker > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Saruli Caretaker.Tapped = false

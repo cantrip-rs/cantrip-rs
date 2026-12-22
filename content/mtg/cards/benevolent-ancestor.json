@@ -1,0 +1,11 @@
+{
+  "name": "Benevolent Ancestor",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\n{T}: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

@@ -1,0 +1,42 @@
+# Zendikar Resurgent {5}{G}{G} (CR 605.1b): "Whenever you tap a land for mana, add one mana of any type that land produced." Turn 1 Bot1
+# plays Forest and casts Zendikar with seven mana (Black Lotus green plus four Moxen). Then tapping the Forest for {G} also adds a second {G}
+# from the trigger, so the pool holds {G}{G}. The Forest and the enchantment stay on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Zendikar Resurgent
+Forest
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Zendikar Resurgent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zendikar Resurgent.Types = Enchantment
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Life = 20

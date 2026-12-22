@@ -1,0 +1,24 @@
+# Bloated Toad's cycling {2} (Oracle: "Cycling {2}") discards the Toad to the
+# graveyard and draws a card. Hand: seven cards, minus two Moxen and the Toad
+# (four Islands left), plus the one drawn, is five cards.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Bloated Toad
+Island x4
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bloated Toad.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Bloated Toad
+Bot1.Library.Count = 19

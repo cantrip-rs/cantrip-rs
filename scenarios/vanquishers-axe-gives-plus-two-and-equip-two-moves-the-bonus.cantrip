@@ -1,0 +1,54 @@
+# Vanquisher's Axe ({1}, Equip {2}): "Equipped creature gets +2/+0" (CR 613.4c). Cast on turn 1 with Forest's mana, then turn 3 Grizzly
+# Bears is the only creature: the Axe is attached to it (Bears 2/2 becomes 4/2) with exactly two mana (Mox Emerald, Mox Jet) after the
+# Axe resolves. Expect: Axe attached to Bears, Bears 4/2.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Vanquisher's Axe
+Grizzly Bears
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vanquisher's Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vanquisher's Axe.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vanquisher's Axe.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

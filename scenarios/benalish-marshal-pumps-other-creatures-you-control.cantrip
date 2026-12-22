@@ -1,0 +1,56 @@
+# Benalish Marshal ({W}{W}{W}, 3/3): "Other creatures you control get +1/+1" (CR 613.4c). Pouncing Lynx (2/1) cast on turn 3 becomes 3/2 once
+# Marshal enters on turn 5. Marshal itself is not pumped. Expect: Lynx power 3, Marshal power 3.
+[Bot1 Deck]
+Plains
+Plains
+Pouncing Lynx
+Benalish Marshal
+Island
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Pouncing Lynx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Benalish Marshal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Pouncing Lynx.Power = 3
+Bot1.Battlefield.Benalish Marshal.Power = 3
+Bot1.Battlefield.Pouncing Lynx.Toughness = 2

@@ -1,0 +1,32 @@
+# Militant Monk's {T} prevention ability is refused while it is summoning sick; its vigilance lets it attack without tapping (CR 302.6, 702.20b).
+[Bot1 Deck]
+Black Lotus
+Militant Monk
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Militant Monk.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Militant Monk.Activate(Cost: short)
+[T2 Bot2.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Militant Monk > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Militant Monk.Tapped = false

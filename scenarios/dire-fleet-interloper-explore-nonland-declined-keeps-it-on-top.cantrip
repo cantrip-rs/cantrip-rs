@@ -1,0 +1,45 @@
+# Dire Fleet Interloper (2/2): explore on entry reveals Lightning Bolt, a nonland card, so the Interloper gets a +1/+1 counter (3/3).
+# Bot1 declines to put it in the graveyard, so the Bolt stays on top of the library and Bot1 draws it on turn 3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Dire Fleet Interloper
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dire Fleet Interloper.Cast
+Bot1.Pass
+Bot1.Decline
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dire Fleet Interloper.Power = 3
+Bot1.Battlefield.Dire Fleet Interloper.Toughness = 3
+Bot1.Battlefield.Dire Fleet Interloper.Counters.PlusOnePlusOne = 1
+Bot1.Hand = Island; Island; Lightning Bolt

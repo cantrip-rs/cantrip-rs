@@ -1,0 +1,8 @@
+{
+  "name": "Kongming, \"Sleeping Dragon\"",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other creatures you control get +1/+1."
+}

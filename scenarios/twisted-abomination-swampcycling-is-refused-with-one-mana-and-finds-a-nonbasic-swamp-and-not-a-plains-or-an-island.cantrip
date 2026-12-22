@@ -1,0 +1,32 @@
+# Twisted Abomination "Swampcycling {2}" (CR 702.29, 702.29c): Mox Pearl's single mana is one short, so the cycling is refused (Mana: short); with Mox Jet it is paid and the Abomination is discarded. The search finds a
+# land card with the subtype Swamp: Underground Sea (an Island Swamp, nonbasic) qualifies; Plains and a plain Island do not, so choosing them is refused. The Underground Sea goes to hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Twisted Abomination
+Island x4
+Underground Sea
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Twisted Abomination.Activate(Ability: Swampcycling; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Twisted Abomination.Activate(Ability: Swampcycling)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+! Bot1.Search(Island)
+Bot1.Search(Underground Sea)
+
+[Expect]
+Bot1.Graveyard = Twisted Abomination
+Bot1.Hand.Count = 5

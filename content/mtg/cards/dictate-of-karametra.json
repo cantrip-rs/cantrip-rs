@@ -1,0 +1,9 @@
+{
+  "name": "Dictate of Karametra",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nWhenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+  "keywords": [
+    "Flash"
+  ]
+}

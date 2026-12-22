@@ -1,0 +1,8 @@
+{
+  "name": "Tattermunge Maniac",
+  "manaCost": "{R/G}",
+  "type": "Creature — Goblin Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature attacks each combat if able."
+}

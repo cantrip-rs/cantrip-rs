@@ -1,0 +1,35 @@
+# Phantasmal Abomination (5/5 Defender): "When this creature becomes the target of a spell or ability, sacrifice it." Bot2's Lightning Bolt
+# does 3, which is not lethal to a 5/5, yet the targeting alone sacrifices it. The Abomination goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Phantasmal Abomination
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Abomination.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Phantasmal Abomination)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Phantasmal Abomination.Colors = Blue
+Bot1.Life = 20
+Bot2.Life = 20

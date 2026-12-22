@@ -1,0 +1,39 @@
+# Heart Warden ({2}, Sacrifice this creature: Draw a card). Bot1 casts it (sick, so it cannot tap) and sacrifices it at once for {2}:
+# it goes to the graveyard and Bot1's library drops by one draw (CR 602.1, 701.17a, 121.1). Bot1 pays the {2} with Moxes Ruby and Pearl.
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Heart Warden
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Heart Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Heart Warden.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Heart Warden
+Bot1.Battlefield.Heart Warden = (absent)
+Bot1.Library.Count = 17

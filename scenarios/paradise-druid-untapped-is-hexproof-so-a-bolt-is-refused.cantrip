@@ -1,0 +1,35 @@
+# Paradise Druid (2/1) is hexproof while untapped (CR 702.11). On turn 2 Bot2 has a Mountain and Lightning Bolt, but the Druid is
+# untapped, so Bolt cannot target it: the cast is refused and the Druid is still on the battlefield on turn 3, untapped.
+
+[Bot1 Deck]
+Black Lotus
+Paradise Druid
+Forest
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Paradise Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Paradise Druid)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Paradise Druid.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Paradise Druid.Power = 2
+Bot1.Battlefield.Paradise Druid.Tapped = false
+Bot2.Life = 20

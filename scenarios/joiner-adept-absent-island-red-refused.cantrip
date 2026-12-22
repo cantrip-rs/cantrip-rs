@@ -1,0 +1,19 @@
+# Without Joiner Adept on the battlefield an Island has no any-color ability, so Activate(Ability: any color; Color: Red) is refused
+# (CR 605.1a). Bot1 keeps its seven cards with the Island played: six in hand.
+
+[Bot1 Deck]
+Lightning Bolt
+Joiner Adept
+Island x6
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Island.Activate(Ability: any color; Color: Red)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 6

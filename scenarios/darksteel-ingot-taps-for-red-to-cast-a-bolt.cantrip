@@ -1,0 +1,41 @@
+# Darksteel Ingot: "{T}: Add one mana of any color." Bot1 casts the Ingot (3) with three Moxes, then taps it for red to pay for
+# Lightning Bolt at Bot2. Its color choice is a real choice: the Ingot's red mana is what pays {R}.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Darksteel Ingot
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Darksteel Ingot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Darksteel Ingot.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Darksteel Ingot.Keywords = Indestructible

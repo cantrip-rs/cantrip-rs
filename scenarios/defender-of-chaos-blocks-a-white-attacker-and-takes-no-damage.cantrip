@@ -1,0 +1,38 @@
+# Protection from white prevents damage from Savannah Lions (white) to Defender of Chaos: the Lions die to 2 damage and the Defender takes 0.
+
+[Bot1 Deck]
+Black Lotus
+Defender of Chaos
+Island x5
+Island x13
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x5
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Defender of Chaos.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Defender of Chaos > Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Defender of Chaos.Damage = 0

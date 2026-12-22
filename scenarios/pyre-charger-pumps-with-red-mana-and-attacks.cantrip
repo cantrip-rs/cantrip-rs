@@ -1,0 +1,41 @@
+# Pyre Charger (1/1 haste, {R}: +1/+0 until end of turn): Black Lotus gives three red on turn 1 and the Charger costs {R}{R}, leaving one
+# red. One pump makes it 2/1 in the main phase; the 2/1 attacks alone for 2 with no blocker, so Bot2 goes from 20 to 18. On turn 2 the
+# pump has ended and the Charger is 1/1 again.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Pyre Charger
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyre Charger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pyre Charger.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pyre Charger.Power = 2
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Pyre Charger > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Pyre Charger.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Pyre Charger.Power = 1
+Bot1.Battlefield.Pyre Charger.Toughness = 1

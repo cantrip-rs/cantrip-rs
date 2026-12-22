@@ -1,0 +1,27 @@
+# Catalyst Elemental ({2}{R}): the sources tapped make 2 mana including the coloured mana, one fewer than the cost, so the cast is refused (Mana: short, CR 601.2f, 118.3);
+# after a Black Lotus is added and tapped for red it is cast and goes on the stack.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Catalyst Elemental
+Black Lotus
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Catalyst Elemental.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Catalyst Elemental.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Catalyst Elemental = (absent)

@@ -1,0 +1,35 @@
+# D'Avenant Healer, "{T}: This creature deals 1 damage to target attacking or blocking creature." Outside combat the ability has no legal
+# target: Bot2's idle Ornithopter is neither attacking nor blocking, and a player is not a creature (CR 115.1, 115.4). Both activations are
+# refused, the Healer stays untapped and Bot2 keeps its 20 life and an undamaged Ornithopter.
+# Turn 1: Lotus (W x3) casts the Healer. Bot2 casts its Ornithopter for {0} on turn 2.
+
+[Bot1 Deck]
+Black Lotus
+D'Avenant Healer
+Plains x5
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.D'Avenant Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.D'Avenant Healer.Activate(Bot2; Ability: deals 1 damage)
+! Bot1.Battlefield.D'Avenant Healer.Activate(Bot1; Ability: deals 1 damage)
+! Bot1.Battlefield.D'Avenant Healer.Activate(Bot2.Battlefield.Ornithopter; Ability: deals 1 damage)
+
+[Expect]
+Bot1.Battlefield.D'Avenant Healer.Tapped = false
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Life = 20
+Bot1.Life = 20

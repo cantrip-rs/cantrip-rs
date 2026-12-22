@@ -1,0 +1,45 @@
+# On turn 3 before any land is played Bot1 has no untapped mana source, so the {1} cost cannot be paid even with Memnite to sacrifice (Cost: short).
+# Hobblefiend's cost is "{1}, Sacrifice another creature". With Memnite on the battlefield beside it, Hobblefiend cannot be the creature
+# it sacrifices: naming itself as the creature to sacrifice is refused (`! Bot1.Choose(Hobblefiend)`), while choosing Memnite is paid for with the Mountain's {R} and puts a counter on Hobblefiend
+# (3/2, a power of 3). Memnite is the one sacrificed; Hobblefiend stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Hobblefiend
+Memnite
+Mountain
+Island x3
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hobblefiend.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Hobblefiend.Activate(Cost: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hobblefiend.Activate
+! Bot1.Choose(Hobblefiend)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hobblefiend.Power = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite; Black Lotus

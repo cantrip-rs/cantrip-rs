@@ -1,0 +1,33 @@
+# Aviary Mechanic's "may return another permanent" resolves with one chosen permanent (choosing two is refused): Bot1 chooses Mox Pearl, which returns to hand, and Mox Jet and Plains stay on the battlefield (CR 608.2d).
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Black Lotus
+Aviary Mechanic
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aviary Mechanic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Jet)
+Bot1.Choose(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[Expect]
+Bot1.Battlefield = Black Lotus; Mox Jet; Plains; Aviary Mechanic

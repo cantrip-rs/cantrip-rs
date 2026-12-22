@@ -1,0 +1,51 @@
+# Regenerate ({1}{B}) answers a Lightning Bolt that would destroy Screeching Harpy: it survives, becomes tapped, and damage is removed (CR 701.19a).
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Screeching Harpy
+Swamp
+Mox Pearl
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Screeching Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Screeching Harpy)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Screeching Harpy.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Screeching Harpy.Tapped = true
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Screeching Harpy.Damage = 0

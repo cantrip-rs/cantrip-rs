@@ -1,0 +1,8 @@
+{
+  "name": "Shu Soldier-Farmers",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 4 life."
+}

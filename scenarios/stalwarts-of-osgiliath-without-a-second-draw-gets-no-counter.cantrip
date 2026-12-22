@@ -1,0 +1,52 @@
+# Stalwarts of Osgiliath, {4}{W} 4/3, ring tempts on entering; without a second draw in a turn it gets no +1/+1 counter. Cast on turn 1 with
+# five moxen; Bot1's turn-3 draw is its only draw that turn (the deck has no second-draw source), so the Stalwarts stays 4/3 with no counter.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Stalwarts of Osgiliath
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stalwarts of Osgiliath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stalwarts of Osgiliath)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Stalwarts of Osgiliath.Power = 4
+Bot1.Battlefield.Stalwarts of Osgiliath.Toughness = 3
+Bot1.RingTempted = 1

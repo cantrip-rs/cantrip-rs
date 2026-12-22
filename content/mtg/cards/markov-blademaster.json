@@ -1,0 +1,11 @@
+{
+  "name": "Markov Blademaster",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Vampire Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike (This creature deals both first-strike and regular combat damage.)\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

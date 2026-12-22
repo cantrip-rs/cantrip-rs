@@ -1,0 +1,35 @@
+# Sinister Starfish (0/3, {1}{B}, {T}: surveil 1): cast on turn 1 with Mox Jet and Mox Ruby. On turn 3 its ability surveils the
+# top card, a Plains, which Bot1 puts in the graveyard. The turn-3 draw (an Island) is in hand, not the surveilled card.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sinister Starfish
+Island
+Plains
+Forest
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sinister Starfish.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sinister Starfish.Activate
+Bot1.Arrange( | Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Plains
+Bot1.Battlefield.Sinister Starfish.Tapped = true
+Bot1.Surveilled = 1 requested, 1 looked

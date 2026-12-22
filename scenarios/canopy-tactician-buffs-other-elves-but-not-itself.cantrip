@@ -1,0 +1,40 @@
+# Canopy Tactician (3/3, {3}{G}): "other Elves you control get +1/+1". Bot1 casts it on turn 1 with Black Lotus (green) and Forest.
+# On turn 3 Bot1 casts Llanowar Elves (1/1 base) with the Forest: it is 2/2 while the Tactician is out, and the Tactician itself
+# stays 3/3 because "other" excludes it.
+
+[Bot1 Deck]
+Black Lotus
+Canopy Tactician
+Forest
+Llanowar Elves
+Island x3
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Canopy Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Canopy Tactician.Power = 3
+Bot1.Battlefield.Canopy Tactician.Toughness = 3

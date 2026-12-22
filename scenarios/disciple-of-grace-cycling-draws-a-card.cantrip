@@ -1,0 +1,35 @@
+# Disciple of Grace's cycling {2}: from the hand, pay Plains and Forest on turn 3, discard it and draw the top card (Mountain, the last
+# of the three). Disciple of Grace is in the graveyard and the library keeps one Mountain.
+
+[Bot1 Deck]
+Plains
+Forest
+Disciple of Grace
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Disciple of Grace.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Disciple of Grace
+Bot1.Library = Mountain

@@ -1,0 +1,33 @@
+# Merfolk Mistbinder's "other Merfolk" clause does not reach a Memnite, which is a Construct, not a Merfolk (CR 613.1f): it stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Merfolk Mistbinder
+Mox Sapphire
+Memnite
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Mistbinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Merfolk Mistbinder.Power = 2

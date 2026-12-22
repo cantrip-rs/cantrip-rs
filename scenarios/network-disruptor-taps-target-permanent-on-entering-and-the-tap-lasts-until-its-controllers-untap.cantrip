@@ -1,0 +1,39 @@
+# Network Disruptor, {U} 1/1 flyer, "When this creature enters, tap target permanent." Bot1 casts it on turn 3 targeting Bot2's
+# Memnite: the Memnite is tapped on Bot1's turn 3 and stays tapped until Bot2's own untap step on turn 4.
+[Bot1 Deck]
+Island
+Network Disruptor
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Network Disruptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Network Disruptor.Keywords = Flying
+Bot1.Battlefield.Network Disruptor.Power = 1

@@ -1,0 +1,39 @@
+# Bandage {W}: "Prevent the next 1 damage that would be dealt to any target this turn." Bot2 Lightning Bolts Bot1 on turn 2; Bot1 casts Bandage in
+# response (Plains tapped for W) during Bot2's turn, so Bot1 takes 2 of the 3 damage (life 20 to 18). The Plains is untapped on turn 2 because
+# it was played but not tapped on turn 1. Hand: 7 opening, minus Plains and Black Lotus = 5 on turn 1; on turn 2 Bandage cast then its draw = 5.
+
+[Bot1 Deck]
+Black Lotus
+Bandage
+Plains x22
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bandage.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 5
+Bot2.Life = 20

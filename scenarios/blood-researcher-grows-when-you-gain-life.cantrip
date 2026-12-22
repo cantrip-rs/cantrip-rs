@@ -1,0 +1,48 @@
+# Blood Researcher ({1}{B}{G}, 2/2 menace): "Whenever you gain life, put a +1/+1 counter on this creature." Ajani's Welcome gains 1 whenever a creature
+# you control enters. Researcher's own entry gains 1 (counter 1), and it is 3/3 (CR 603.2). Mox Jet (B), Mox Emerald (G) and Plains (1) pay for it on turn 3.
+# Expect: Researcher power 3, Bot1 life 21.
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Emerald
+Ajani's Welcome
+Blood Researcher
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blood Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Blood Researcher.Power = 3
+Bot1.Life = 21

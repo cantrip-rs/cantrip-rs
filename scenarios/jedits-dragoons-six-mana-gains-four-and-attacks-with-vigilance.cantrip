@@ -1,0 +1,43 @@
+# Jedit's Dragoons {5}{W} 2/5 vigilance: six mana (Black Lotus W x3, Mox Pearl, Mox Sapphire, Plains). ETB gains 4 (20 to 24).
+# On turn 3 it attacks for 2 (Bot2 20 to 18) and stays untapped thanks to vigilance.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Plains
+Jedit's Dragoons
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Jedit's Dragoons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Jedit's Dragoons > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 18
+Bot1.Battlefield.Jedit's Dragoons.Tapped = false

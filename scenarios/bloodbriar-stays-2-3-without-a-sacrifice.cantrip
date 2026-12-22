@@ -1,0 +1,39 @@
+# Bloodbriar: "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature." Black Lotus is cast on turn 1 but never activated, so
+# nothing is sacrificed: Bloodbriar stays 2/3 with no counter and Black Lotus stays on the battlefield.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Bloodbriar
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodbriar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodbriar.Power = 2
+Bot1.Battlefield.Bloodbriar.Toughness = 3
+Bot1.Battlefield.Bloodbriar.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Black Lotus; Bloodbriar; Island

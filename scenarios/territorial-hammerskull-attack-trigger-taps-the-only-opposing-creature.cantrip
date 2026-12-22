@@ -1,0 +1,46 @@
+# Territorial Hammerskull {2}{W} (2/3): "Whenever this creature attacks, tap target creature an opponent controls." Bot2 has one creature
+# (Grizzly Bears), the only legal target, so there is no Target line. The attack trigger taps it: the Bears are tapped during the attack,
+# so Bot2 cannot block, and the Hammerskull hits for 2 (Bot2 18).
+
+[Bot1 Deck]
+Black Lotus
+Territorial Hammerskull
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Territorial Hammerskull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Territorial Hammerskull > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears.Tapped = true

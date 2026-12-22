@@ -1,0 +1,69 @@
+# Equip (CR 702.6a) targets only a creature its controller controls. Turn 2 Bot2 casts Memnite. On turn 3 Bot1 has mana for the equip
+# {2} but the only creature is Bot2's Memnite, so the activation is refused. Bot1's own Grizzly Bears, cast on turn 3, is then equipped on
+# turn 5 and becomes 4/3. Expect: the Machete attached to Bot1's Bears and Bot2's Memnite still 1/1.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Grizzly Bears
+Trusty Machete
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Trusty Machete.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Trusty Machete.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Trusty Machete.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+
+[Expect]
+Bot1.Battlefield.Trusty Machete.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot2.Battlefield.Memnite.Power = 1

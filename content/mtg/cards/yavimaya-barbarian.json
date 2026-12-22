@@ -1,0 +1,8 @@
+{
+  "name": "Yavimaya Barbarian",
+  "manaCost": "{R}{G}",
+  "type": "Creature — Elf Barbarian",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from blue"
+}

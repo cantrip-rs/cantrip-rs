@@ -1,0 +1,26 @@
+# Alchemist's Apprentice, "Sacrifice this creature: Draw a card." Cast with Black Lotus's blue on turn 1, then sacrificed at once:
+# the sacrifice is the whole cost, so it needs no tap and no summoning-sickness check (CR 701.21a, 121.1). Seven cards, minus
+# Lotus and the Apprentice, plus one drawn: six in hand.
+
+[Bot1 Deck]
+Black Lotus
+Alchemist's Apprentice
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Alchemist's Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Alchemist's Apprentice.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Alchemist's Apprentice; Black Lotus
+Bot1.Hand.Count = 6

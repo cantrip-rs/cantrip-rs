@@ -1,0 +1,29 @@
+# Markov Blademaster ({1}{R}{R}): the sources tapped make 3 mana, the cost's worth, but only 1 of the 2 coloured pips, so the cast is refused (Mana: short, CR 601.2f, 106.1);
+# after a Black Lotus is added and tapped for red it is cast and goes on the stack.
+
+[Bot1 Deck]
+Mox Jet x2
+Mox Ruby
+Markov Blademaster
+Black Lotus
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Markov Blademaster.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Markov Blademaster.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Markov Blademaster = (absent)

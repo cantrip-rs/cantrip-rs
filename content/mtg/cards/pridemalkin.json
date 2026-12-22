@@ -1,0 +1,8 @@
+{
+  "name": "Pridemalkin",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put a +1/+1 counter on target creature you control.\nEach creature you control with a +1/+1 counter on it has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)"
+}

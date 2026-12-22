@@ -1,0 +1,38 @@
+# Jungle Delver {G}, 1/1 Merfolk Warrior: "{3}{G}: Put a +1/+1 counter on this creature." Turn 1: Forest and Black Lotus, then Delver cast with the Forest.
+# Turn 3: Forest; Black Lotus gives GGG and the other Forest gives G: {3}{G} is paid and the Delver becomes a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Jungle Delver
+Forest
+Forest
+Island
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jungle Delver.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Jungle Delver.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jungle Delver.Power = 2
+Bot1.Battlefield.Jungle Delver.Toughness = 2
+Bot1.Battlefield.Jungle Delver.Counters.PlusOnePlusOne = 1

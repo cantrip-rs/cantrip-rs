@@ -1,0 +1,39 @@
+# Guardian Gladewalker, {1}{G} 1/1 changeling: "When this creature enters, put a +1/+1 counter on target creature." Turn 1
+# Bot1 casts Memnite, turn 3 Gladewalker (Mox Emerald for G, Island for the generic) targets it: the Memnite becomes 2/2 with a counter.
+[Bot1 Deck]
+Island
+Mox Emerald
+Memnite
+Guardian Gladewalker
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Guardian Gladewalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian Gladewalker.Subtypes = (every creature type)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Guardian Gladewalker.Power = 1

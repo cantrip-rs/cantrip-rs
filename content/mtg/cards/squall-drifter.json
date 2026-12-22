@@ -1,0 +1,11 @@
+{
+  "name": "Squall Drifter",
+  "manaCost": "{1}{W}",
+  "type": "Snow Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{W}, {T}: Tap target creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

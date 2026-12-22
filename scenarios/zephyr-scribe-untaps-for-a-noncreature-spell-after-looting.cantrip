@@ -1,0 +1,40 @@
+# Zephyr Scribe ({2}{U}, 2/1): cast on turn 1 with Mox Sapphire, Mox Pearl and Mox Jet (in that order, all tapped for it). Its ability
+# ({U}, {T}: draw, then discard) loots on turn 3 with Mox Sapphire's blue, then Bot1 casts Mox Ruby, a noncreature spell, and the Scribe
+# untaps (CR 603.2). Its controller's own noncreature spell is what untaps it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Zephyr Scribe
+Mox Ruby
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zephyr Scribe.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Zephyr Scribe.Activate
+Bot1.Choose(Island)
+? Bot1.Battlefield.Zephyr Scribe.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Zephyr Scribe.Tapped = false
+Bot1.Battlefield.Zephyr Scribe.Power = 2
+Bot1.Battlefield.Zephyr Scribe.Toughness = 1

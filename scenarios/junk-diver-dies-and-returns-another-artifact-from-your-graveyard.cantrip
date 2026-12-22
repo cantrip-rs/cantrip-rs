@@ -1,0 +1,62 @@
+# Junk Diver (flying artifact creature). Bot2's two Shocks kill Skyscanner (turn 2) and then Junk Diver (turn 4). When Junk Diver dies
+# its trigger targets another artifact card in Bot1's graveyard, which is the Skyscanner, so the Skyscanner returns to Bot1's hand.
+# Junk Diver itself stays in the graveyard (it is not "another" artifact).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Skyscanner
+Junk Diver
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Shock
+Shock
+Mountain x5
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyscanner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Skyscanner)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Junk Diver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Junk Diver)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Junk Diver
+Bot1.Hand = Plains; Plains; Plains; Plains; Skyscanner

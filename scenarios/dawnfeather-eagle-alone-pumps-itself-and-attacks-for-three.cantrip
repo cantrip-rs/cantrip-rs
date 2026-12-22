@@ -1,0 +1,50 @@
+# Dawnfeather Eagle: "Flying. When this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn."
+# Bot1 casts Dawnfeather Eagle (5 mana) with no other creature. The ETB includes itself: it is 4/4 on turn 1 and 3/3 again on turn 3.
+# Alone on turn 3 it attacks in the air for 3: Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Dawnfeather Eagle
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dawnfeather Eagle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dawnfeather Eagle.Power = 4
+? Bot1.Battlefield.Dawnfeather Eagle.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Attack(Dawnfeather Eagle > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Dawnfeather Eagle.Power = 3
+Bot1.Battlefield.Dawnfeather Eagle.Toughness = 3

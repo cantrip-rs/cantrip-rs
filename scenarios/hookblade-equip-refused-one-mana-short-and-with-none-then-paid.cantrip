@@ -1,0 +1,44 @@
+# Hookblade: cast {1}{W}, ability {2}. Turn 1: the Moxen are cast and Hookblade is cast. Turn 3: all but 1 source are tapped away, so the ability is one mana short and refused. Turn 5: the ability is paid for and takes effect. 
+
+[Bot1 Deck]
+Hookblade
+Mox Pearl
+Mox Sapphire
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hookblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Hookblade.Activate(Memnite; Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Hookblade.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hookblade.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1

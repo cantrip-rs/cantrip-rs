@@ -1,0 +1,40 @@
+# Master Decoy ({1}{W}, {W}, {T}: Tap target creature). Bot1 casts it on turn 1 with Black Lotus (white) and its Plains stays untapped, so the
+# ability is refused while the creature is summoning sick (CR 302.6). On turn 3 Plains pays {W}, and the ability taps Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Master Decoy
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Master Decoy.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Master Decoy.Activate(Bot1.Battlefield.Master Decoy; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Master Decoy.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Master Decoy.Tapped = true
+Bot2.Life = 20

@@ -1,0 +1,31 @@
+# Nightwing Shade's pump costs {1}{B}: two Black Lotus pay for the Shade on turn 1 and are gone, so on turn 3 Mox Jet alone gives one
+# black mana, which is not enough, and the pump is refused. The Shade attacks as a 2/2 for 2 (Bot2 20 to 18).
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nightwing Shade
+Mox Jet
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nightwing Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Nightwing Shade.Activate(Mana: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nightwing Shade > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

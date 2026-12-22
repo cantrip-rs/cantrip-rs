@@ -1,0 +1,34 @@
+# Merfolk Mistbinder, "Other Merfolk you control get +1/+1." Merfolk Looter (1/1, Merfolk) becomes 2/2. Mistbinder costs {G}{U}:
+# Lotus green and an Island's blue. The two leftover green in the Lotus pool plus Mox Sapphire's blue pay the Looter's {1}{U}.
+
+[Bot1 Deck]
+Black Lotus
+Merfolk Mistbinder
+Mox Sapphire
+Merfolk Looter
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk Mistbinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk Looter.Power = 2
+Bot1.Battlefield.Merfolk Looter.Toughness = 2
+Bot1.Battlefield.Merfolk Mistbinder.Power = 2

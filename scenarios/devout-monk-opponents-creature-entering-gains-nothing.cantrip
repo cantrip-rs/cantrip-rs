@@ -1,0 +1,38 @@
+# Devout Monk's "you gain 1 life" is for its controller only. Bot1's Monk enters on turn 1 (Bot1 to 21); on turn 2 Bot2 casts an Ornithopter
+# off Black Lotus (blue), which enters the battlefield and gains nobody anything: Bot1 stays at 21 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Devout Monk
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devout Monk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Keywords = Flying

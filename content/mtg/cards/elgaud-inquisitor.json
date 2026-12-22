@@ -1,0 +1,11 @@
+{
+  "name": "Elgaud Inquisitor",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhen this creature dies, create a 1/1 white Spirit creature token with flying.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

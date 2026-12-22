@@ -1,0 +1,48 @@
+# Steam Spitter: "{R}: This creature gets +1/+0 until end of turn." Mox Ruby is the only red source, so after the first {R} pump on turn 3
+# the second pump is refused (Ruby is tapped and no other Mox makes red). The Spitter attacks as a 2/5 and Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Steam Spitter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Steam Spitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Steam Spitter.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Steam Spitter.Activate(Cost: short)
+Bot1.Attack(Steam Spitter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

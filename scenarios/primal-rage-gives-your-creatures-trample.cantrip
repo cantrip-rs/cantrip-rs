@@ -1,0 +1,30 @@
+# Primal Rage {1}{G} enchantment: "Creatures you control have trample." Turn 1: Mox Emerald (G) and Mox Sapphire pay for Primal Rage; the
+# Memnite (cost 0, artifact creature) on Bot1's side gains trample.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Memnite
+Primal Rage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Primal Rage.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Trample

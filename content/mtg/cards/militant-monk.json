@@ -1,0 +1,11 @@
+{
+  "name": "Militant Monk",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Monk Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Vigilance\n{T}: Prevent the next 1 damage that would be dealt to any target this turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

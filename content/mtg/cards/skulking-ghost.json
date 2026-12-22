@@ -1,0 +1,11 @@
+{
+  "name": "Skulking Ghost",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature becomes the target of a spell or ability, sacrifice it.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,43 @@
+# Veteran's Sidearm: when it is equipped to a second creature the +1/+1 leaves the first one (CR 301.5c, 613.4c). Turn 1 Black Lotus pays
+# for the Sidearm and its equip onto Memnite. Turn 3 a Mox pays the equip (1) onto Ornithopter: Memnite is back to 1/1, Ornithopter is 1/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Veteran's Sidearm
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Veteran's Sidearm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Veteran's Sidearm.Activate(Memnite)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Veteran's Sidearm.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Veteran's Sidearm.AttachedTo = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3

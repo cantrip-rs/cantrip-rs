@@ -1,0 +1,56 @@
+# Scion of the Swarm only counts life its controller gains (Oracle: "Whenever you gain life"). Bot2's Lone Missionary gains Bot2 4
+# life, which does not trigger Bot1's Scion: it stays a 3/3 with no counters, and Bot2 goes from 20 to 24 (CR 119.1, 603.2).
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Scion of the Swarm
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Lone Missionary
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Scion of the Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Lone Missionary.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 24
+Bot1.Battlefield.Scion of the Swarm.Power = 3
+Bot1.Battlefield.Scion of the Swarm.Toughness = 3
+Bot1.Battlefield.Scion of the Swarm.Counters.PlusOnePlusOne = (absent)

@@ -1,0 +1,42 @@
+# Spartan Veteran's {2}: +1/+0 until end of turn. On turn 3 Bot1 has Mountain and Plains untapped, pays {2} once and attacks unblocked for 2 (20 to 18).
+
+[Bot1 Deck]
+Mountain
+Spartan Veteran
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spartan Veteran.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Spartan Veteran.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spartan Veteran.Toughness = 1
+[T3 Bot1.Attackers]
+Bot1.Attack(Spartan Veteran > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

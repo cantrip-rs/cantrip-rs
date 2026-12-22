@@ -1,0 +1,38 @@
+# Nightshade Dryad (1/2 deathtouch) attacks on turn 3. Bot2 blocks with its Ornithopter (0/2 flying, cast on turn 2). The Dryad's 1 damage
+# is lethal to the Ornithopter by deathtouch alone (it has toughness 2); the Ornithopter has 0 power, so the Dryad takes no damage and survives.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Nightshade Dryad
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nightshade Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Nightshade Dryad > Bot2)
+Bot2.Block(Ornithopter > Nightshade Dryad)
+? Combat.Blocks.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Nightshade Dryad.Power = 1
+Bot1.Battlefield.Nightshade Dryad.Toughness = 2

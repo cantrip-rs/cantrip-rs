@@ -1,0 +1,47 @@
+# Escarpment Fortress (static): other creatures you control get +1/+0 (CR 613.4c). The Fortress is cast on turn 3 with Black Lotus's three
+# white, Plains and Forest. On turn 5 a Grizzly Bears (2/2) is cast; it shows power 3, and the Fortress itself stays at power 3 (its
+# printed value).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Escarpment Fortress
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Escarpment Fortress.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Escarpment Fortress.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

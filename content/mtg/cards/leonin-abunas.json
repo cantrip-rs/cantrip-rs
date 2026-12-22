@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Abunas",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat Cleric",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)"
+}

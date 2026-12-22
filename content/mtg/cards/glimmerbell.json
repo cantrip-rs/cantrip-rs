@@ -1,0 +1,11 @@
+{
+  "name": "Glimmerbell",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Elemental Jellyfish",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\n{1}{U}: Untap this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

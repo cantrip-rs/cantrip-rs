@@ -1,0 +1,8 @@
+{
+  "name": "Skulking Fugitive",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Horror Mercenary",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature becomes the target of a spell or ability, sacrifice it."
+}

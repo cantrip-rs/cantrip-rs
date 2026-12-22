@@ -1,0 +1,11 @@
+{
+  "name": "Steward of Valeron",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Human Druid Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\n{T}: Add {G}.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

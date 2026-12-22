@@ -1,0 +1,29 @@
+# Paradise Druid's {T}: add one mana of any color (CR 605.1a). On turn 3 Bot1 taps it for {G} (Color: Green): the mana pool holds exactly
+# one {G} afterwards, not two. The Druid is then tapped.
+
+[Bot1 Deck]
+Black Lotus
+Paradise Druid
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Paradise Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Paradise Druid.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Paradise Druid.Tapped = true

@@ -1,0 +1,39 @@
+# Centaur Healer {1}{G}{W}, 3/3 Centaur Cleric: "When this creature enters, you gain 3 life." Turn 1: Forest and Black Lotus. Turn 3: Plains;
+# Black Lotus gives WWW and Forest pays {G}, so the Healer is cast for {1}{G}{W} and its trigger takes Bot1 from 20 to 23. Bot2's life does not change.
+
+[Bot1 Deck]
+Black Lotus
+Centaur Healer
+Forest
+Plains
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Centaur Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Centaur Healer.Power = 3
+Bot1.Battlefield.Centaur Healer.Toughness = 3

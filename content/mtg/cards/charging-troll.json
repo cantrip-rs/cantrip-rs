@@ -1,0 +1,11 @@
+{
+  "name": "Charging Troll",
+  "manaCost": "{2}{G}{W}",
+  "type": "Creature — Troll",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Vigilance\n{G}: Regenerate this creature.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

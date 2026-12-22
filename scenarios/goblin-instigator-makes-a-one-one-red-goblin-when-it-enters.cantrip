@@ -1,0 +1,30 @@
+# Goblin Instigator, {1}{R}: "When this creature enters, create a 1/1 red Goblin creature token." Cast with Mox Ruby and a Mountain,
+# it leaves the 1/1 Instigator beside a 1/1 red Goblin token.
+
+[Bot1 Deck]
+Goblin Instigator
+Mox Ruby
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Instigator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Instigator.Power = 1
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Goblin Token.Toughness = 1
+Bot1.Battlefield.Goblin Token.Colors = Red

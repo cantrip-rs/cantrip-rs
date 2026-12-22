@@ -1,0 +1,37 @@
+# Canopy Tactician taps for {G}{G}{G} (CR 605.1a) on turn 3. Grizzly Bears ({1}{G}) is paid with two of the three, so exactly one {G}
+# is left floating in the mana pool. It is lost when the phase ends.
+
+[Bot1 Deck]
+Black Lotus
+Canopy Tactician
+Forest
+Grizzly Bears
+Island x3
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Canopy Tactician.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Canopy Tactician.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Canopy Tactician.Tapped = true

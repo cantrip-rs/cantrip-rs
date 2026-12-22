@@ -1,0 +1,47 @@
+# Cunning Sparkmage ({2}{R}, 0/1, Haste, "{T}: This creature deals 1 damage to any target."): cast on turn 3, its ping aimed at Bot2's
+# Memnite (1/1) kills it. Bot2's life stays 20, and the Memnite is in Bot2's graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mox Ruby
+Cunning Sparkmage
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Cunning Sparkmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cunning Sparkmage.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Cunning Sparkmage.Tapped = true

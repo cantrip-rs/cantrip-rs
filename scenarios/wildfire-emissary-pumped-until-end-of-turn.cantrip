@@ -1,0 +1,49 @@
+# Wildfire Emissary {3}{R} (2/4) is paid for with Mox Ruby and Black Lotus. On turn 3 Bot1 pays {1}{R} (Mox Ruby and a Mountain) to give it +1/+0
+# and attacks unblocked: Bot2 takes 3 and drops to 17. On turn 5 the pump has worn off, so the Emissary is back to 2 power.
+# Before the Mountain is played on turn 3 only Mox Ruby is untapped: one source cannot pay {1}{R}, so the pump is refused (Cost: short).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Wildfire Emissary
+Mountain
+Island x3
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wildfire Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Wildfire Emissary.Activate(Cost: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wildfire Emissary.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wildfire Emissary.Power = 3
+? Bot1.Battlefield.Wildfire Emissary.Toughness = 4
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wildfire Emissary > Bot2)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Wildfire Emissary.Power = 2
+Bot1.Battlefield.Wildfire Emissary.Toughness = 4

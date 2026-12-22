@@ -1,0 +1,37 @@
+# Unbender Tine, {2}{W}{U} artifact: "{T}: Untap another target permanent." The Tine cannot target itself ("another"). Its {T} cost is
+# payable (an untapped artifact, so summoning sickness does not apply), so only the target is wrong: the activation aimed at the Tine is
+# refused and the Tine stays untapped.
+
+[Bot1 Deck]
+Unbender Tine
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Unbender Tine.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Unbender Tine.Activate(Bot1.Battlefield.Unbender Tine)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Unbender Tine.Tapped = false

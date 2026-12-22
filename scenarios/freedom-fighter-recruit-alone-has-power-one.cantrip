@@ -1,0 +1,20 @@
+# Freedom Fighter Recruit's power equals the number of creatures you control: cast alone on turn 1 (it counts itself), it is a 1/2.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Freedom Fighter Recruit
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Freedom Fighter Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Freedom Fighter Recruit.Power = 1
+Bot1.Battlefield.Freedom Fighter Recruit.Toughness = 2

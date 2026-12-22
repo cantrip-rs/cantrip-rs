@@ -1,0 +1,50 @@
+# Commander Greven il-Vec (7/5, {3}{B}{B}{B}): "when it enters, sacrifice a creature" (CR 701.17). Bot1 has Ornithopter; on turn 3 it pays
+# six with Black Lotus (black), Mox Jet, and two Swamps, and sacrifices the Ornithopter. Greven stays (7/5) and the Ornithopter is in
+# the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ornithopter
+Commander Greven il-Vec
+Swamp
+Swamp
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Commander Greven il-Vec.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Commander Greven il-Vec.Power = 7
+Bot1.Battlefield.Commander Greven il-Vec.Toughness = 5
+Bot1.Battlefield.Ornithopter = (absent)

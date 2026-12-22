@@ -1,0 +1,26 @@
+# Quirion Sentinel ({1}{G}, 2/1): cast on turn 1 with a Forest and Mox Pearl, it is a 2/1 on the battlefield. Its enters-the-battlefield
+# mana ability is not checked here.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Quirion Sentinel
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Quirion Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Quirion Sentinel.Power = 2
+Bot1.Battlefield.Quirion Sentinel.Toughness = 1

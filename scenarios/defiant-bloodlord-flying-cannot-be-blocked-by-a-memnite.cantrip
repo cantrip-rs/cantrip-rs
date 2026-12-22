@@ -1,0 +1,42 @@
+# Defiant Bloodlord has flying (Oracle). Black Lotus (BBB) and four Moxen pay its
+# {5}{B}{B} on turn 1. On turn 3 Bot2's ground Memnite cannot block it: the
+# block is refused, and the Bloodlord deals 4 (Bot2 20 to 16).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Defiant Bloodlord
+Island x1
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Defiant Bloodlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Defiant Bloodlord > Bot2)
+! Bot2.Block(Memnite > Defiant Bloodlord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16

@@ -1,0 +1,6 @@
+{
+  "name": "Tigereye Cameo",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {G} or {W}."
+}

@@ -1,0 +1,42 @@
+# Oculus {1}{U} 1/1: "When this creature dies, you may draw a card." Shock kills it (CR 603.2, 603.10a), and Bot1 declines
+# the optional draw: the top card (Island) stays in the library and the hand keeps its two Plains.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Oculus
+Shock
+Plains
+Plains
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oculus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oculus.Power = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Oculus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Oculus; Shock
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Oculus; Shock
+Bot1.Hand = Plains; Plains

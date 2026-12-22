@@ -1,0 +1,32 @@
+# +2 Mace {1}{W}: equip {3} is refused with one mana short (CR 602.2b). Turn 1 Black Lotus (3) and Mox Pearl (1) pay 4: the Mace takes two,
+# leaving two, one short of the equip onto Memnite. Memnite stays 1/1 and the Mace stays unattached.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
++2 Mace
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.+2 Mace.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.+2 Mace.Activate(Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.+2 Mace.AttachedTo = (absent)

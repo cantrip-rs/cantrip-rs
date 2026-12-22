@@ -1,0 +1,8 @@
+{
+  "name": "Mandroid Squadron",
+  "manaCost": "{1}{W}",
+  "type": "Artifact Creature — Human Soldier",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 2 life."
+}

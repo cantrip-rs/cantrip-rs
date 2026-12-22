@@ -1,0 +1,25 @@
+# Reckless Barbarian's sacrifice is a cost, not a tap: it can be sacrificed on the turn it enters (summoning sickness does not stop it). Turn 1:
+# Lotus (red) casts the Barbarian; on the same turn the Barbarian is sacrificed for {R}{R}, which is shown in the pool, and the Barbarian is in
+# the graveyard. The Lotus left one red floating from its {1}{R} payment, so the pool holds RRR (the leftover R plus RR).
+
+[Bot1 Deck]
+Black Lotus
+Reckless Barbarian
+Mountain x3
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Barbarian.Cast
+Bot1.Battlefield.Reckless Barbarian.Activate
+? Bot1.Mana = {R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Reckless Barbarian; Black Lotus
+Bot1.Battlefield.Reckless Barbarian = (absent)

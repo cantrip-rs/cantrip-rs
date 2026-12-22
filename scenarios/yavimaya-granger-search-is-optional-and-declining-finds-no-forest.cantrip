@@ -1,0 +1,26 @@
+# Yavimaya Granger's land search is optional ("may"): declining it leaves no Forest on the battlefield while the Granger itself is still a 2/2.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Yavimaya Granger
+Island x3
+Forest
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yavimaya Granger.Cast
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Yavimaya Granger.Power = 2

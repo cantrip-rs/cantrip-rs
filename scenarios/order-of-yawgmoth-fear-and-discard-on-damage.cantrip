@@ -1,0 +1,52 @@
+# Order of Yawgmoth {2}{B}{B}, 2/2 Phyrexian Zombie Knight, fear: "Whenever this creature deals damage to a player, that player discards a
+# card." Bot1 casts it on turn 3 (Mox Jet B, Swamp B, Mox Sapphire, Island). On turn 5 it attacks Bot2 unblocked (no artifact or black
+# creature to block it): Bot2 takes 2 (20 -> 18) and discards a card (hand 7 -> 6, graveyard 2 -> 3: the other two graveyard cards are the
+# hand-size discards at the end of Bot2's turns 2 and 4, with 8 cards then 8; the Order's discard is the third).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Swamp
+Swamp
+Island
+Order of Yawgmoth
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Order of Yawgmoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+? Bot2.Hand.Count = 7
+? Bot2.Graveyard.Count = 2
+Bot1.Attack(Order of Yawgmoth > Bot2)
+[T5 Bot1.CombatDamage]
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 3

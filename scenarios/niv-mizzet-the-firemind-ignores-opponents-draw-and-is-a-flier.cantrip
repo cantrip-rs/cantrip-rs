@@ -1,0 +1,41 @@
+# Niv-Mizzet, the Firemind: "Whenever you draw a card" only counts Bot1's draws. Niv is cast on turn 1 with Black Lotus (RRR),
+# Mox Sapphire, Island and Mox Pearl; Bot2's draw step on turn 2 does not trigger Niv, so Bot2 stays at 20. Niv is a 4/4 flier.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Niv-Mizzet, the Firemind
+Mountain x14
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Niv-Mizzet, the Firemind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Niv-Mizzet, the Firemind.Power = 4
+Bot1.Battlefield.Niv-Mizzet, the Firemind.Keywords = Flying

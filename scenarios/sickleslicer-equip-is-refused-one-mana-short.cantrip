@@ -1,0 +1,33 @@
+# Sickleslicer's Equip costs {4}. After Black Lotus pays for Sickleslicer on turn 1, Bot1 taps its three Moxen: with only {U}{B}{R} in the pool the equip onto
+# Memnite is refused (Cost: short) with `!`, so the Germ keeps the Equipment (CR 301.5) and Memnite stays a 1/1.
+[Bot1 Deck]
+Black Lotus
+Sickleslicer
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Memnite
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sickleslicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{B}{R}
+! Bot1.Battlefield.Sickleslicer.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Cost: short)
+[Expect]
+Bot1.Battlefield.Sickleslicer.AttachedTo = Phyrexian Germ Token
+Bot1.Battlefield.Memnite.Power = 1

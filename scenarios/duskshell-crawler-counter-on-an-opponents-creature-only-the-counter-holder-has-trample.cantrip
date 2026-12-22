@@ -1,0 +1,39 @@
+# Duskshell Crawler's ETB counter goes on Bot2's Ornithopter (0/2 flying): it becomes 1/3 with a counter. Bot1's Crawler gets no
+# counter (0/3, not 1/4) and has no trample: only creatures with a +1/+1 counter have it. The counter holder is Bot2's creature,
+# so "you control" is not met for Bot1's Crawler.
+
+[Bot1 Deck]
+Forest
+Duskshell Crawler
+Island x3
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Duskshell Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Duskshell Crawler.Power = 0
+Bot1.Battlefield.Duskshell Crawler.Toughness = 3

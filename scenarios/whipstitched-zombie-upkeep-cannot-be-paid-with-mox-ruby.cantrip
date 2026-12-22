@@ -1,0 +1,42 @@
+# Whipstitched Zombie {1}{B} 2/2: "At the beginning of your upkeep, sacrifice this creature unless you pay {B}." Bot1's only black mana is the Black Lotus,
+# spent on turn 3. On turn 5 the upkeep trigger asks for {B}: the only mana left is Mox Ruby's red, which cannot pay it (CR 107.4), so the payment is
+# refused and the Whipstitched Zombie is sacrificed (CR 701.21a). The turn-4 check shows it is not sacrificed on Bot2's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Whipstitched Zombie
+Mox Ruby
+Mox Pearl
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whipstitched Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Whipstitched Zombie.Power = 2
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Whipstitched Zombie; Black Lotus

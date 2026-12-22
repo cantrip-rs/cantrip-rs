@@ -1,0 +1,40 @@
+# Stalwarts of Osgiliath costs {4}{W}. Turn 1: Black Lotus (U x3) and four Moxen give seven mana and none of it is white. Plenty of mana is floating, but the white is missing (CR 601.2f, 118.3), so the cast is refused and Stalwarts of Osgiliath stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Stalwarts of Osgiliath
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Stalwarts of Osgiliath.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Stalwarts of Osgiliath = (absent)

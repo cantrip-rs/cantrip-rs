@@ -1,0 +1,8 @@
+{
+  "name": "Turntimber Ascetic",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Giant Cleric",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 3 life."
+}

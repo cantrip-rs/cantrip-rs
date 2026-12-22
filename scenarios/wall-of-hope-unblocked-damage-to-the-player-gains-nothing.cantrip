@@ -1,0 +1,45 @@
+# Wall of Hope's trigger needs damage dealt TO THE WALL. Here Bot2's Grizzly Bears attacks Bot1 and is not blocked: 2 damage to Bot1 (18) and
+# no life gain, because the Wall was not dealt damage.
+
+[Bot1 Deck]
+Black Lotus
+Wall of Hope
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wall of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Wall of Hope.Toughness = 3

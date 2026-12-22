@@ -1,0 +1,31 @@
+# Witching Well costs {U}. Turn 1: Mox Jet is cast and gives black mana, not blue, so the cast is refused (CR 601.2f, 118.3); the Mox is tapped away (its mana empties at the end of the phase) and the cast is refused again with nothing to pay with. Turn 3: Mox Sapphire is cast and pays.
+
+[Bot1 Deck]
+Witching Well
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Witching Well.Cast(Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+[T1 Bot1.Main2]
+! Bot1.Hand.Witching Well.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Witching Well.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Witching Well.Tapped = false

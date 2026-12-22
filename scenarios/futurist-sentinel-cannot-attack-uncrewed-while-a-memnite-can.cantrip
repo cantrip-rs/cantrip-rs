@@ -1,0 +1,40 @@
+# Futurist Sentinel is a Vehicle (6/6) and is not a creature until crewed, so it is refused as an attacker on turn 3 while three Memnites
+# (cast on turn 1, so not summoning sick) are not tapped to crew it; one of the Memnites attacks instead and deals 1.
+[Bot1 Deck]
+Island
+Black Lotus
+Futurist Sentinel
+Memnite
+Memnite
+Memnite
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Futurist Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+! Bot1.Attack(Futurist Sentinel > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Futurist Sentinel.Tapped = false

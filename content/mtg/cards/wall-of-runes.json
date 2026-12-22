@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Runes",
+  "manaCost": "{U}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender (This creature can't attack.)\nWhen this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "keywords": [
+    "Defender"
+  ]
+}

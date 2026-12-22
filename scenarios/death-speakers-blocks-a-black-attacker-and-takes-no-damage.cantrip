@@ -1,0 +1,33 @@
+# Death Speakers has protection from black, so Gutter Skulk's 2 damage is prevented when the Speakers block it on turn 4. The Speakers
+# survive; the Skulk takes 1 and survives too (2 toughness), so Bot1 stays at 20 and the battlefield is unchanged.
+
+[Bot1 Deck]
+Plains
+Death Speakers
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Death Speakers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Gutter Skulk > Bot1)
+Bot1.Block(Death Speakers > Gutter Skulk)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Plains; Death Speakers

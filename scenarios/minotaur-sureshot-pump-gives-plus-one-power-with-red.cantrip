@@ -1,0 +1,48 @@
+# Minotaur Sureshot {2}{R} 2/3 reach, "{1}{R}: +1/+0 until end of turn." Cast on turn 1 with Mox Ruby, Sapphire and Jet. On turn 3 Ruby (R)
+# and Pearl pay {1}{R} for the pump: the Sureshot attacks as a 3/3 and Bot2 goes 20 -> 17.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Minotaur Sureshot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Minotaur Sureshot.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Minotaur Sureshot.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Minotaur Sureshot.Power = 3
+Bot1.Attack(Minotaur Sureshot > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Minotaur Sureshot.Toughness = 3

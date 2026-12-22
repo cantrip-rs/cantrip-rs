@@ -1,0 +1,45 @@
+# Excavation Mole (3/3 trample). Turn 3: it attacks and Bot2's Memnite (1/1) blocks. 1 damage is lethal to the Memnite (CR 702.19b) and the other 2 trample over to Bot2: 20 -> 18, Memnite dead.
+
+[Bot1 Deck]
+Excavation Mole
+Mox Emerald
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Excavation Mole.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Excavation Mole > Bot2)
+Bot2.Block(Memnite > Excavation Mole)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite = (absent)

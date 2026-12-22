@@ -1,0 +1,35 @@
+# Warden of Geometries {4} 2/3 vigilance, "{T}: Add {C}." Black Lotus (3) and Island (1) cast it on turn 1. On turn 3 the Warden's colourless pays
+# for Universal Solvent ({1}), which is then on the battlefield: hand 7 opening, minus Island, Lotus, Warden = 4 after turn 1; plus the turn-3 draw = 5,
+# minus Island = 4, minus Solvent = 3.
+
+[Bot1 Deck]
+Black Lotus
+Warden of Geometries
+Universal Solvent
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Warden of Geometries.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Warden of Geometries.Activate
+Bot1.Hand.Universal Solvent.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Universal Solvent.Tapped = false

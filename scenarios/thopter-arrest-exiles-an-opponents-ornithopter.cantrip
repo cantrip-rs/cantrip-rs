@@ -1,0 +1,37 @@
+# Thopter Arrest {2}{W} is an enchantment whose enter trigger exiles target artifact or creature an opponent controls. Bot2's Ornithopter is
+# the only such target: Black Lotus (white) pays for the Arrest on turn 3 and the trigger removes the Ornithopter from the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Thopter Arrest
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thopter Arrest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)

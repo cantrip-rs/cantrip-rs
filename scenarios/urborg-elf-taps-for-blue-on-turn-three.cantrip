@@ -1,0 +1,32 @@
+# Urborg Elf ({1}{G}; {T}: add {B}, {G}, or {U}): cast on turn 1, untapped on turn 3 and tapped for blue: the pool holds {U} and the Elf is tapped.
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Urborg Elf
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Urborg Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Urborg Elf.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Urborg Elf.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Urborg Elf.Tapped = true

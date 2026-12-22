@@ -1,0 +1,8 @@
+{
+  "name": "Crossway Vampire",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, target creature can't block this turn."
+}

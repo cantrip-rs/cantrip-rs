@@ -1,0 +1,11 @@
+{
+  "name": "Cloudkin Seer",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elemental Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

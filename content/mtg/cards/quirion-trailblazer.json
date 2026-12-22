@@ -1,0 +1,8 @@
+{
+  "name": "Quirion Trailblazer",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+}

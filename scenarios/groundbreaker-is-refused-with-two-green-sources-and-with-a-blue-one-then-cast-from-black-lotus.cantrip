@@ -1,0 +1,35 @@
+# Groundbreaker costs {G}{G}{G}. Turn 1: Mox Emerald and Forest give two green, one short, and the cast is refused (CR 601.2f, 118.3); Mox Sapphire adds a third mana but it is blue, so it is refused again. Turn 3: Black Lotus pays three green mana.
+
+[Bot1 Deck]
+Groundbreaker
+Mox Emerald
+Mox Sapphire
+Forest
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Groundbreaker.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Groundbreaker.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Groundbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Groundbreaker.Tapped = false

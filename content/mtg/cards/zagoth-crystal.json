@@ -1,0 +1,6 @@
+{
+  "name": "Zagoth Crystal",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {B}, {G}, or {U}.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

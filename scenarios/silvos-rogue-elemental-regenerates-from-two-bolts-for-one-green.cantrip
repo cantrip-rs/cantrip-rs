@@ -1,0 +1,65 @@
+# Silvos's {G}: "Regenerate Silvos" (CR 701.19a). Two Lightning Bolts (3 + 3) are lethal to the 8/5, but Bot1 pays {G} from the spare Mox Emerald in response to the
+# second one: Silvos is not destroyed, its damage is removed and it becomes tapped.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Emerald
+Black Lotus
+Silvos, Rogue Elemental
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Silvos, Rogue Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Silvos, Rogue Elemental)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Silvos, Rogue Elemental.Damage = 3
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Silvos, Rogue Elemental)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Silvos, Rogue Elemental.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silvos, Rogue Elemental.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Silvos, Rogue Elemental.Damage = 0
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

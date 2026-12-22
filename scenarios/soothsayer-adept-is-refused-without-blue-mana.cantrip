@@ -1,0 +1,22 @@
+# Soothsayer Adept costs {1}{U}: 2 mana, including blue. On turn 1 Bot1 has 2 mana (Mox Pearl and Mox Pearl), enough in amount but none of it blue,
+# so the cast is refused (Mana: short): the colour is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Soothsayer Adept
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Soothsayer Adept.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 5

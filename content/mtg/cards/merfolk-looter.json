@@ -1,0 +1,8 @@
+{
+  "name": "Merfolk Looter",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Draw a card, then discard a card."
+}

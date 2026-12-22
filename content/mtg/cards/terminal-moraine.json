@@ -1,0 +1,5 @@
+{
+  "name": "Terminal Moraine",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+}

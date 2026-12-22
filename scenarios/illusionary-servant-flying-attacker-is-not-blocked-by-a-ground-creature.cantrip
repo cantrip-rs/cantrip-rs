@@ -1,0 +1,42 @@
+# Illusionary Servant has flying (CR 702.9b): Black Lotus (3 blue) casts it on turn 1 ({1}{U}{U}). On turn 3 its 3 damage is not blocked by
+# Bot2's Grizzly Bears (the block is refused), so Bot2 goes to 17.
+
+[Bot1 Deck]
+Black Lotus
+Illusionary Servant
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Illusionary Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Illusionary Servant > Bot2)
+! Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Illusionary Servant)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Illusionary Servant.Power = 3
+Bot1.Battlefield.Illusionary Servant.Toughness = 4

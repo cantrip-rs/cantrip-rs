@@ -1,0 +1,31 @@
+# Short Sword (artifact, {1}): equipped creature gets +1/+1 (CR 613.4c); Equip {1} attaches it (CR 301.5). Memnite is 2/2
+# once equipped; Mox Pearl pays the cast and Mox Jet pays the equip.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Short Sword
+Memnite
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Short Sword.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Short Sword.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

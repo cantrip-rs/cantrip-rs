@@ -1,0 +1,39 @@
+# Undead Hand Ninja has deathtouch (Oracle). Bot2's Shorecomber Crab (0/4)
+# blocks it: the Ninja's 2 damage would not kill a 4-toughness creature, but
+# deathtouch does, so the Crab dies. The Crab has no power, so the Ninja
+# takes nothing and survives. Bot2 stays at 20 (the attack was blocked).
+[Bot1 Deck]
+Mox Jet
+Island
+Undead Hand Ninja
+Island x4
+Island x20
+[Bot2 Deck]
+Black Lotus
+Shorecomber Crab
+Island x5
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Undead Hand Ninja.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Shorecomber Crab.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Undead Hand Ninja > Bot2)
+Bot2.Block(Shorecomber Crab > Undead Hand Ninja)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Shorecomber Crab = (absent)
+Bot1.Battlefield.Undead Hand Ninja.Power = 2

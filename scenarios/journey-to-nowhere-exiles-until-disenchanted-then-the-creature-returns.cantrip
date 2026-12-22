@@ -1,0 +1,54 @@
+# Journey to Nowhere (1W enchantment): its ETB exiles Bot2's Ornithopter (CR 603.6 trigger, target chosen on entering). On turn 5
+# Bot1 Disenchants the Journey (Disenchant destroys it, CR 701.8), it leaves the battlefield, and the exiled Ornithopter returns
+# under its owner's control (Bot2) as a new object with 0 power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Journey to Nowhere
+Disenchant
+Island x2
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: White)
+Bot1.Hand.Journey to Nowhere.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Journey to Nowhere)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield = Mox Pearl; Mox Sapphire

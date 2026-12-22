@@ -1,0 +1,40 @@
+# Bloodcrazed Neonate ({1}{R}, 2/1, "This creature attacks each combat if able." and "Whenever this creature deals combat damage to a player, put a
+# +1/+1 counter on it."): cast on turn 1 with Mox Ruby and Mox Jet, summoning sick. On turn 3 it and Memnite attack, 2 + 1 = 3 combat damage: Bot2
+# 20 -> 17, and the Neonate gets a counter, so it is 3/2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Bloodcrazed Neonate
+Memnite
+Mountain
+Mountain
+Mountain x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodcrazed Neonate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Bloodcrazed Neonate > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Bloodcrazed Neonate.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Bloodcrazed Neonate.Power = 3
+? Bot1.Battlefield.Bloodcrazed Neonate.Toughness = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Bloodcrazed Neonate.Power = 3
+Bot1.Battlefield.Bloodcrazed Neonate.Toughness = 2

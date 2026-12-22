@@ -1,0 +1,34 @@
+# Maro ({2}{G}{G}): the opening hand holds only spells and lands that are played on turn 1, so Maro is cast as the last card and the hand is empty. Maro is
+# 0/0 and state-based actions put it into the graveyard (CR 704.5f). GG from Mox Emerald and Forest, {2} from Mox Pearl and Mox Jet.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Mox Ruby
+Mox Sapphire
+Maro
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maro.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Maro
+Bot1.Hand.Count = 0

@@ -1,0 +1,27 @@
+# Slith Bloodletter costs {B}{B}; its ability costs {1}{B}. On turn 1, after casting it, Bot1 has Mox Jet (1 mana):
+# one mana short of the cost, so the activation is refused (Mana: short). Bot1 stays at 20.
+
+[Bot1 Deck]
+Slith Bloodletter
+Mox Jet
+Mox Jet
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slith Bloodletter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Slith Bloodletter.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 20

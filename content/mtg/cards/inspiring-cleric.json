@@ -1,0 +1,8 @@
+{
+  "name": "Inspiring Cleric",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Vampire Cleric",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you gain 4 life."
+}

@@ -1,0 +1,33 @@
+# The Food token costs {2}: on turn 3 Bot1 has only one mana (Forest) and no land drop, so the activation is refused. Bot1 stays at 20 and the Food remains.
+
+[Bot1 Deck]
+Black Lotus
+Fierce Witchstalker
+Forest
+Forest
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fierce Witchstalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Food Token.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20

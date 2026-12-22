@@ -1,0 +1,43 @@
+# Barrier of Bones {B} (0/3, Defender): "Defender" (CR 702.3b): it cannot attack, so Bot1's attack with it is refused, while Grizzly Bears (cast the
+# same turn with Lotus, Forest and Lotus's spare mana) attacks freely for 2. The ETB surveil 1 keeps Forest on top (Bot1 library top = Forest).
+
+[Bot1 Deck]
+Black Lotus
+Barrier of Bones
+Grizzly Bears
+Forest
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Barrier of Bones.Cast
+Bot1.Arrange(Forest | )
+? Bot1.Library.Top = Forest
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Barrier of Bones > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

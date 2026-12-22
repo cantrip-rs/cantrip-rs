@@ -1,0 +1,32 @@
+# Savannah Sage ({1}{W}, 2/2, "When this creature enters, you gain 2 life."): cast on turn 1 for Mox Pearl's W and Mox Jet's generic, Bot1 goes
+# 20 -> 22. On turn 3 the 2/2 attacks alone: Bot2 20 -> 18, and Bot1's life is unchanged by the attack.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Savannah Sage
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Savannah Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Sage > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18

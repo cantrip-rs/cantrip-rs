@@ -1,0 +1,33 @@
+# Alabaster Host Intercessor's Plainscycling {2}: on turn 1 Bot1 pays two mana from two Moxen, discards the Intercessor and
+# searches its library for a Plains (the only one, placed deep in the library), which goes into its hand.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Alabaster Host Intercessor
+Island
+Island
+Island x10
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alabaster Host Intercessor.Activate(Ability: Plainscycling)
+Bot1.Search(Plains)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Alabaster Host Intercessor
+Bot1.Hand = Island; Island; Plains

@@ -1,0 +1,8 @@
+{
+  "name": "Fathom Fleet Cutthroat",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, destroy target creature an opponent controls that was dealt damage this turn."
+}

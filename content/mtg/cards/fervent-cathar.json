@@ -1,0 +1,11 @@
+{
+  "name": "Fervent Cathar",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Haste\nWhen this creature enters, target creature can't block this turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,24 @@
+# Archaeological Dig: {T}: add {C} taps the land and does not sacrifice it. Its colourless mana pays Greataxe ({1}).
+
+[Bot1 Deck]
+Archaeological Dig
+Greataxe
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Archaeological Dig.Play
+Bot1.Battlefield.Archaeological Dig.Activate(Ability: Add {C})
+Bot1.Hand.Greataxe.Cast
+
+[Expect]
+Bot1.Battlefield.Archaeological Dig.Tapped = true

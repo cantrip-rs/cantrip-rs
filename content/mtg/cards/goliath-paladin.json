@@ -1,0 +1,11 @@
+{
+  "name": "Goliath Paladin",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Giant Knight",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Vigilance\nWhen this creature enters, you take the initiative.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,40 @@
+# Militant Monk's {T} ability targets "any target" (CR 615.7): Bot1 shields Bot2's Ornithopter (0/2), then Shocks it. The shield prevents 1 of the 2 damage, so the Ornithopter
+# survives with 1 damage marked, and the Monk is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Militant Monk
+Mox Ruby
+Shock
+Island x3
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Militant Monk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Militant Monk.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Militant Monk.Tapped = true

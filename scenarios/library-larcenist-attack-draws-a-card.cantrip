@@ -1,0 +1,27 @@
+# Library Larcenist: "Whenever this creature attacks, draw a card." Cast turn 1 with Black Lotus's blue; on turn 3 the attack draws one card
+# on top of the turn-3 draw (CR 603.1, 121.1). Bot2 takes 1 from the unblocked 1/2 Larcenist.
+
+[Bot1 Deck]
+Black Lotus
+Library Larcenist
+Island x5
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Library Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Library Larcenist > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 7

@@ -1,0 +1,11 @@
+{
+  "name": "Skyscanner",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Thopter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

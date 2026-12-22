@@ -1,0 +1,35 @@
+# Saruli Caretaker's ability costs {T} AND tapping another untapped creature you control (CR 602.2), so Saruli alone cannot pay it. Turn 1:
+# Black Lotus gives green and casts Saruli. On turn 3 (Saruli is no longer summoning sick) it is the only creature Bot1 has, so the ability is refused
+# and Saruli stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Saruli Caretaker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Saruli Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Saruli Caretaker.Activate
+? Bot1.Battlefield.Saruli Caretaker.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Saruli Caretaker.Tapped = false
+Bot1.Battlefield.Saruli Caretaker.Power = 0
+Bot1.Battlefield.Saruli Caretaker.Toughness = 3

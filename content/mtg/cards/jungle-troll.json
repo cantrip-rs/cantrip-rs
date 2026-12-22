@@ -1,0 +1,8 @@
+{
+  "name": "Jungle Troll",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Troll",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{R}: Regenerate this creature.\n{G}: Regenerate this creature."
+}

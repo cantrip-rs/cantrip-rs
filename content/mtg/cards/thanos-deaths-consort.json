@@ -1,0 +1,11 @@
+{
+  "name": "Thanos, Death's Consort",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Eternal Villain",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Lifelink\nWhenever another creature dies, put a +1/+1 counter on Thanos.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

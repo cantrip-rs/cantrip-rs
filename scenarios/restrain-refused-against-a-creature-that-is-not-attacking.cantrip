@@ -1,0 +1,43 @@
+# Restrain targets only an attacking creature. On turn 3 Bot2's Grizzly Bears is on the battlefield but not attacking. Bot1 first activates
+# Black Lotus for three white, so {2}{W} is payable and only the target is illegal: the cast is refused. Nothing is drawn, so Lightning Bolt
+# stays on top of the library and Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Plains
+Black Lotus
+Restrain
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Restrain.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library = Lightning Bolt; Counterspell

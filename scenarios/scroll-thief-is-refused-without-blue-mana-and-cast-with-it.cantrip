@@ -1,0 +1,24 @@
+# Scroll Thief ({2}{U}): the sources tapped make 3 mana, the cost's worth, but none of it blue, so the cast is refused (Mana: short, CR 601.2f, 106.1);
+# after a Black Lotus is added and tapped for blue it is cast and goes on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Scroll Thief
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Scroll Thief.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scroll Thief.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Scroll Thief = (absent)

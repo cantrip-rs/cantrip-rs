@@ -1,0 +1,45 @@
+# Falkenrath Noble's trigger names a target PLAYER, and that player may be its controller: when Memnite dies blocked by Bot2's Grizzly Bears on
+# turn 3, a creature (Bot2's surviving Grizzly Bears) is refused as the target (`!`) and the trigger is aimed at Bot1, which loses 1 and gains 1 and stays at 20. Bot2 is not touched and stays at 20 as well.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Falkenrath Noble
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Noble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Memnite = (absent)

@@ -1,0 +1,31 @@
+# Priest of Ancient Lore's ETB is "you": Bot2 casts it on turn 2 with Black Lotus. Bot2 gains 1 (20 -> 21) and draws (7 -> 6 after
+# the casts, then 7 with the draw); Bot1's life stays 20 and Bot1's hand is untouched.
+
+[Bot1 Deck]
+Island x7
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Priest of Ancient Lore
+Island x5
+Island x15
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: White)
+Bot2.Hand.Priest of Ancient Lore.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 21
+Bot1.Life = 20
+Bot2.Hand.Count = 7

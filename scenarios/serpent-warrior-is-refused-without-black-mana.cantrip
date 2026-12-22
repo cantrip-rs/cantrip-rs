@@ -1,0 +1,31 @@
+# Serpent Warrior costs {2}{B}: three mana with no black source (two Moxen of other colours and a Plains) is refused, so the
+# controller does not lose life and no creature enters.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Serpent Warrior
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Serpent Warrior.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand = Serpent Warrior; Plains; Plains; Plains

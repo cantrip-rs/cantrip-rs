@@ -1,0 +1,28 @@
+# Teferi's Protege costs {1}{U}; its ability costs {1}{U}, {T}. On turn 3 the creature is no longer summoning sick, Bot1 has Mox Sapphire (1 mana):
+# one mana short of the cost, so the activation is refused (Mana: short). Bot1 stays at 20.
+
+[Bot1 Deck]
+Teferi's Protege
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Teferi's Protege.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Teferi's Protege.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 20

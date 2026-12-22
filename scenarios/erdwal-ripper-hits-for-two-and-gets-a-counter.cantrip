@@ -1,0 +1,27 @@
+# Erdwal Ripper {1}{R}{R} 2/1 haste: cast with Black Lotus (three red) and attacks on turn 1. Unblocked, it deals 2 combat damage to a player,
+# so it gets a +1/+1 counter: Power 3, Toughness 2. Bot2 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Erdwal Ripper
+Mountain
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Erdwal Ripper.Cast
+Bot1.Attack(Erdwal Ripper > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Erdwal Ripper.Power = 3
+Bot1.Battlefield.Erdwal Ripper.Toughness = 2

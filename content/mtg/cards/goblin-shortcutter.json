@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Shortcutter",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target creature can't block this turn."
+}

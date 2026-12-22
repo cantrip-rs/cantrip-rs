@@ -1,0 +1,27 @@
+# Raugrin Crystal's "Cycling {2}" from the hand: Mox Sapphire and Mox Jet pay the two generic mana on turn 1 (the pool holds {U}{B}), the
+# Crystal is discarded to the graveyard, and the top card of the library (an Island) is drawn. The hand goes from 6 cards to 5 with the
+# Crystal gone and one card in; the library goes from 21 to 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Raugrin Crystal
+Mountain
+Island x24
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raugrin Crystal.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Raugrin Crystal
+Bot1.Hand = Mountain; Island; Island; Island; Island
+Bot1.Library.Count = 20

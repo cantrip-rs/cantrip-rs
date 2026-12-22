@@ -1,0 +1,11 @@
+{
+  "name": "Beastcaller Savant",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Shaman Ally",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Haste\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell.",
+  "keywords": [
+    "Haste"
+  ]
+}

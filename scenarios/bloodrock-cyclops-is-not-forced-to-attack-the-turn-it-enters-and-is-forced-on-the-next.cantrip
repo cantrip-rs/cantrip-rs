@@ -1,0 +1,46 @@
+# Bloodrock Cyclops "attacks each combat if able" (CR 508.1d). On turn 3 it is cast in the first main phase and is summoning sick (CR 302.6), so it is not able to attack:
+# Bot1 declares no attackers, which is accepted, and the Bloodrock Cyclops stays untapped. On turn 5 it is able to attack, so an empty declaration is refused,
+# and attacking with it and the Ornithopter is accepted: the Bloodrock Cyclops deals 3 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Bloodrock Cyclops
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bloodrock Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Bloodrock Cyclops.Tapped = false
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Ornithopter > Bot2; Bloodrock Cyclops > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17

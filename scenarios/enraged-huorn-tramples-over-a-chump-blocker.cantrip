@@ -1,0 +1,90 @@
+# Enraged Huorn ({4}{G}): cast on turn 9 with five Forests, attacks on turn 11. Bot2's Lions blocks, and the Huorn's trample assigns 3 to the player (4 power, 1 lethal).
+# The Huorn has 4 power. The Lions (toughness 1) take 1 lethal, so 3 tramples over: Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Enraged Huorn
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x5
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Hand.Enraged Huorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Attack(Enraged Huorn > Bot2)
+Bot2.Block(Savannah Lions > Enraged Huorn)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Enraged Huorn.RingBearer = true
+Bot2.Life = 17

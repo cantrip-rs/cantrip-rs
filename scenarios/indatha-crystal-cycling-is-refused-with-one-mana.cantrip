@@ -1,0 +1,25 @@
+# Indatha Crystal (Cycling {2}): Bot1 has only Mox Pearl, one mana floating, against a Cycling cost of {2}. Cycling is refused
+# (`Mana: short`), so the Crystal stays in hand and nothing is drawn: hand 6 (Crystal + 5 Plains), graveyard empty.
+
+[Bot1 Deck]
+Mox Pearl
+Indatha Crystal
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Indatha Crystal.Activate(Ability: Cycling; Mana: short)
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0

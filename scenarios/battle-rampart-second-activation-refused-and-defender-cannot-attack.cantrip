@@ -1,0 +1,45 @@
+# Battle Rampart's {T} ability is refused once it is tapped: after the first activation (haste for Bears on turn 3), a second on Bot1's
+# Grizzly Bears is not offered that turn. Bears attacks for 2 on turn 3 (Bot2 life 18). Turn 5: Rampart is untapped, yet Defender refuses
+# its attack; Bears attacks alone for 2 more (Bot2 life 16).
+
+[Bot1 Deck]
+Battle Rampart
+Black Lotus
+Forest
+Forest
+Grizzly Bears
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Battle Rampart.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Battle Rampart.Activate(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Battlefield.Battle Rampart.Activate(Bot1.Battlefield.Grizzly Bears; Cost: short)
+? Bot1.Battlefield.Battle Rampart.Tapped = true
+Bot1.Attack(Grizzly Bears > Bot2)
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+! Bot1.Attack(Battle Rampart > Bot2)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 16

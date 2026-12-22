@@ -1,0 +1,36 @@
+# Defiant Bloodlord's trigger: "Whenever you gain life, target opponent loses that much life." Two Black Lotus (6 black) and a Swamp pay its seven on turn 1. After it resolves, Mox Pearl pays {W} for Healing Salve, which gains Bot1 3 life (20 to 23); the trigger makes Bot2 lose 3 (20 to 17).
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Black Lotus
+Black Lotus
+Defiant Bloodlord
+Healing Salve
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Defiant Bloodlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17

@@ -1,0 +1,39 @@
+# Pridemalkin ({2}{G}, 2/1): its ETB counter goes on Memnite, and "each creature you control with a +1/+1 counter has trample", so Memnite (2/2) has
+# trample. Pridemalkin itself has no counter. On turn 3 both attack for 2 + 2: Bot2 20 -> 16.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Memnite
+Pridemalkin
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pridemalkin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Pridemalkin > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Keywords = Trample

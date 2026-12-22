@@ -1,0 +1,22 @@
+# Slith Bloodletter costs {B}{B}: 2 mana, with 2 black pips. On turn 1 Bot1 has 2 mana but only 1 of it is black (Mox Jet and Mox Pearl),
+# so the cast is refused (Mana: short): the second black is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Slith Bloodletter
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Slith Bloodletter.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 5

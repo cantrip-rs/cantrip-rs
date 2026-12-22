@@ -1,0 +1,31 @@
+# Drifter il-Dal ({U}, shadow): "At the beginning of your upkeep, sacrifice this creature unless you pay {U}" (CR 118.12). On turn 3's upkeep Bot1 has
+# Mox Jet's black mana in the pool and the payment is refused: black mana is not {U}. After it taps its Island the payment is accepted and the Drifter stays.
+[Bot1 Deck]
+Island
+Drifter il-Dal
+Mox Jet
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drifter il-Dal.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+! Bot1.PayCost
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Drifter il-Dal.Tapped = false

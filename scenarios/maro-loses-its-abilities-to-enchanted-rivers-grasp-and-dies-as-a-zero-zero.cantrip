@@ -1,0 +1,42 @@
+# Maro: once Enchanted River's Grasp makes it lose all abilities, its characteristic-defining power and toughness stop applying and it is its printed 0/0,
+# so it dies. Bot1 casts Maro on turn 1 (2/2 with the Grasp and a Mountain in hand) and on turn 3 casts the Grasp on it ({2}{U}: Mox Emerald, Mox Sapphire,
+# Mox Jet). Maro goes to the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Mox Sapphire
+Mox Jet
+Maro
+Enchanted River's Grasp
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maro.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maro.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Enchanted River's Grasp.Cast(Bot1.Battlefield.Maro)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Maro = (absent)

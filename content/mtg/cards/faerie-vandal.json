@@ -1,0 +1,12 @@
+{
+  "name": "Faerie Vandal",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nWhenever you draw your second card each turn, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

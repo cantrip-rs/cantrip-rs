@@ -1,0 +1,34 @@
+# Filigree Attendant's power counts only its controller's artifacts (CR 613.4a): Bot2's Ornithopter, an artifact creature cast on turn 2,
+# does not raise it. The Attendant stays at power 2 (Mox Sapphire and itself) on turn 3.
+
+[Bot1 Deck]
+Filigree Attendant
+Black Lotus
+Mox Sapphire
+Plains
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Filigree Attendant.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Filigree Attendant.Power = 2
+
+[Expect]
+Bot1.Battlefield.Filigree Attendant.Power = 2
+Bot2.Battlefield.Ornithopter.Power = 0

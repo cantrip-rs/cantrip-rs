@@ -1,0 +1,25 @@
+# Centaur Healer costs {1}{G}{W}: 3 mana, including white. On turn 1 Bot1 has 3 mana (Mox Emerald, Mox Sapphire and Mox Sapphire), enough in amount but none of it white,
+# so the cast is refused (Mana: short): the colour is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Centaur Healer
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Centaur Healer.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

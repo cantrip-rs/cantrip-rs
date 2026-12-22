@@ -1,0 +1,46 @@
+# Falkenrath Noble {3}{B} is a 2/2 flier: "Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life."
+# Turn 1 Bot1 casts it off Mox Jet and Black Lotus (black), then Memnite (0). On turn 3 Memnite (1/1) attacks and Bot2's Grizzly Bears (2/2)
+# blocks: Memnite dies, the Noble's trigger targets Bot2 (Bot2 to 19) and Bot1 gains 1 (to 21). Bears survive with 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Falkenrath Noble
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Falkenrath Noble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

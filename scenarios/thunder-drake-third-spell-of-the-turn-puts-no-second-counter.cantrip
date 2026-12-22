@@ -1,0 +1,61 @@
+# Thunder Drake: "Whenever you cast your second spell each turn, put a +1/+1 counter on this creature." Bot1 casts the Drake on turn 1 (Moxen pay).
+# On turn 3 Black Lotus (red) is the first spell, the first Lightning Bolt the second (one counter, 2/3 -> 3/4) and the second Bolt a third spell,
+# which does not trigger it: the Drake stays at one counter and Bot2 takes 6.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Thunder Drake
+Island
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thunder Drake.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunder Drake.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thunder Drake.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Thunder Drake.Power = 3
+Bot1.Battlefield.Thunder Drake.Toughness = 4
+Bot1.Battlefield.Thunder Drake.Counters.PlusOnePlusOne = 1
+Stack.Count = 0

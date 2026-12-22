@@ -1,0 +1,53 @@
+# Skeletal Changeling, {1}{B} 1/1 changeling, "{1}{B}: Regenerate this creature" (CR 701.19a). Bot1 casts it on turn 1 with Swamp
+# and Mox Ruby, leaving Mox Jet (B) and Mox Pearl untapped. On Bot2's turn 2 Fatal Push destroys it; Bot1 pays {1}{B} from those two,
+# the regeneration shield is used: Fatal Push's destruction is replaced, the Changeling is tapped and stays on the battlefield.
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Skeletal Changeling
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Fatal Push
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skeletal Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skeletal Changeling.Subtypes = (every creature type)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fatal Push.Cast(Bot1.Battlefield.Skeletal Changeling)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Skeletal Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Skeletal Changeling.Tapped = true
+Bot1.Battlefield.Skeletal Changeling.Power = 1
+Bot1.Graveyard.Count = 0

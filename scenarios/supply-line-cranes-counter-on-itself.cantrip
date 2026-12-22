@@ -1,0 +1,29 @@
+# Supply-Line Cranes' ETB may target itself (it is a creature on the battlefield when the trigger goes on the stack): the Cranes becomes
+# 3/5 (2/4 base plus the counter). The Memnite in hand is untouched.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Supply-Line Cranes
+Memnite
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Supply-Line Cranes.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Supply-Line Cranes.Power = 3
+Bot1.Battlefield.Supply-Line Cranes.Toughness = 5

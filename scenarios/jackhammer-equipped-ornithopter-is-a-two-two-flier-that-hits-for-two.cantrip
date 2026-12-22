@@ -1,0 +1,41 @@
+# Jackhammer {1}{R} Equipment, equip {2}, "Equipped creature gets +2/+0" (CR 301.5c, 613.4c layer 7c). Black Lotus makes three red;
+# Jackhammer's cost takes two, the Island and the last red pay the equip. Ornithopter (0/2 flier) becomes a 2/2 flier and attacks on
+# turn 3 unblocked: Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Jackhammer
+Ornithopter
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jackhammer.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Jackhammer.Activate(Ability: Equip; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Jackhammer.AttachedTo = Ornithopter

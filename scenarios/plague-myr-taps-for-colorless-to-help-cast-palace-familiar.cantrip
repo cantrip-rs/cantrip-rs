@@ -1,0 +1,33 @@
+# Plague Myr: "{T}: Add {C}." Turn 1 Bot1 casts the Myr (Sapphire and an Island). On turn 3 the Myr taps for {C} and Mox Sapphire pays {U}
+# for Palace Familiar ({1}{U}): the Familiar enters and the Myr is tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Plague Myr
+Palace Familiar
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plague Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plague Myr.Activate
+Bot1.Hand.Palace Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Palace Familiar.Power = 1
+Bot1.Battlefield.Plague Myr.Tapped = true

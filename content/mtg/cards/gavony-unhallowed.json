@@ -1,0 +1,8 @@
+{
+  "name": "Gavony Unhallowed",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever another creature you control dies, put a +1/+1 counter on this creature."
+}

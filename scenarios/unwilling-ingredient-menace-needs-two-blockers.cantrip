@@ -1,0 +1,30 @@
+# Unwilling Ingredient: Menace. Bot2 has two Memnites, and a single block by one is refused; a double block by both is accepted and kills the 1/1
+# Ingredient, which kills one Memnite in return.
+
+[Bot1 Deck]
+Unwilling Ingredient
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unwilling Ingredient.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Unwilling Ingredient > Bot2)
+! Bot2.Block(Memnite#1 > Unwilling Ingredient)
+Bot2.Block(Memnite#1 > Unwilling Ingredient; Memnite#2 > Unwilling Ingredient)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Unwilling Ingredient

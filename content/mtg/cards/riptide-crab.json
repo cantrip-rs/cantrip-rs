@@ -1,0 +1,11 @@
+{
+  "name": "Riptide Crab",
+  "manaCost": "{1}{W}{U}",
+  "type": "Creature — Crab",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Vigilance\nWhen this creature dies, draw a card.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

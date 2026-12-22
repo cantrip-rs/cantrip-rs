@@ -1,0 +1,29 @@
+# Druid of the Anima taps for {W} on turn 3 (Color: White). Tapping it again in the same turn is refused: its {T} ability is not
+# offered while it is tapped, so no second mana is available.
+
+[Bot1 Deck]
+Black Lotus
+Druid of the Anima
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Druid of the Anima.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Druid of the Anima.Activate(Color: White)
+! Bot1.Battlefield.Druid of the Anima.Activate(Color: Red)
+
+[Expect]
+Bot1.Battlefield.Druid of the Anima.Tapped = true
+Bot1.Battlefield.Druid of the Anima.Power = 1

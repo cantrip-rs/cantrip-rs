@@ -1,0 +1,60 @@
+# Empty the Warrens' storm: on turn 3 Bot1 first casts Lightning Bolt at Bot2 (one spell before it this turn), so the storm trigger
+# copies Empty the Warrens once: its copy and the original each make two Goblins, four 1/1 red Goblin tokens in all. Bot2 takes 3
+# (20 -> 17).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Empty the Warrens
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Empty the Warrens.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = Empty the Warrens; Lightning Bolt
+Bot1.Battlefield.Goblin Token#4.Power = 1

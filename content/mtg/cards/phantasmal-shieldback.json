@@ -1,0 +1,8 @@
+{
+  "name": "Phantasmal Shieldback",
+  "manaCost": "{U}",
+  "type": "Creature — Turtle Illusion",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature becomes the target of a spell or ability, sacrifice it.\nWhen this creature dies, draw a card."
+}

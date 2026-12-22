@@ -1,0 +1,36 @@
+# Defender of Law has protection from red, so a red creature cannot block it. Bot2's Goblin Firebug is red and the `!` block is refused; the
+# Defender's 2 damage goes through and Bot2 is at 18.
+
+[Bot1 Deck]
+Black Lotus
+Defender of Law
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Goblin Firebug
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Defender of Law.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Goblin Firebug.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Defender of Law > Bot2)
+! Bot2.Block(Goblin Firebug > Defender of Law)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

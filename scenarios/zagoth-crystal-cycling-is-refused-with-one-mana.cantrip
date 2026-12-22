@@ -1,0 +1,22 @@
+# Zagoth Crystal's Cycling {2} is refused with one Mox Pearl as the only source: the Crystal stays in hand and nothing is drawn.
+
+[Bot1 Deck]
+Mox Pearl
+Zagoth Crystal
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Zagoth Crystal.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Zagoth Crystal; Plains; Plains; Plains; Plains; Plains

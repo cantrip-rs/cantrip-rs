@@ -1,0 +1,40 @@
+# Scroll Thief (1/3; whenever it deals combat damage to a player, draw a card). An unblocked hit deals 1 to Bot2 (20 to 19) and draws
+# one card on top of Bot1's draw step: Bot1's library goes from 17 to 16 (draw step) to 15 (trigger) (CR 603.2, 120.3c).
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Scroll Thief
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scroll Thief.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Scroll Thief > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Library.Count = 15

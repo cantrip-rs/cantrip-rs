@@ -1,0 +1,28 @@
+# Deathbloom Gardener ({2}{G}): with Mox Pearl, Mox Emerald (2 mana, one short of the 3) the cast is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Deathbloom Gardener
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Deathbloom Gardener.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Deathbloom Gardener = (absent)

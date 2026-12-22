@@ -1,0 +1,8 @@
+{
+  "name": "Bog Elemental",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Protection from white\nAt the beginning of your upkeep, sacrifice this creature unless you sacrifice a land."
+}

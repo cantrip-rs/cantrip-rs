@@ -1,0 +1,11 @@
+{
+  "name": "Odylic Wraith",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Wraith",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nWhenever this creature deals damage to a player, that player discards a card.",
+  "keywords": [
+    "Swampwalk"
+  ]
+}

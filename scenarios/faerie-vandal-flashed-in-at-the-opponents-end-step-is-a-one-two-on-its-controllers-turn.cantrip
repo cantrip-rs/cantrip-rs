@@ -1,0 +1,36 @@
+# Faerie Vandal has flash (CR 702.8a): Bot1 casts it at Bot2's end step on turn 2 with Mox Sapphire and an Island. It enters as a 1/2 and is
+# still a 1/2 when Bot1's turn 3 begins (its draw step draws its first card of the turn, so no counter).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Faerie Vandal
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faerie Vandal.Power = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Faerie Vandal.Power = 1
+
+[Expect]
+Bot1.Battlefield.Faerie Vandal.Power = 1
+Bot1.Battlefield.Faerie Vandal.Toughness = 2

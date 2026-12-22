@@ -1,0 +1,43 @@
+# Rubblebelt Recluse ({4}{R}, 6/5, "This creature attacks each combat if able."): cast on turn 1 for five mana from five Moxen, summoning sick.
+# On turn 3 an attack with nothing is refused (CR 508.1d) while the Recluse can attack; Recluse and Memnite attack together, 6 + 1 = 7: Bot2 20 -> 13.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Rubblebelt Recluse
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rubblebelt Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rubblebelt Recluse.Power = 6
+? Bot1.Battlefield.Rubblebelt Recluse.Toughness = 5
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Rubblebelt Recluse > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Rubblebelt Recluse.Tapped = true

@@ -1,0 +1,55 @@
+# Brotherhood Vertibird (power * = artifacts you control, toughness 4, crew 2). Turn 1: three Moxen pay {3} for it and two Memnites are cast. Turn 3: both Memnites crew it
+# (6/4: three Moxen, two Memnites and itself), then Dress Down ("Creatures lose all abilities", layer 6) is cast with Sapphire and Pearl. The power-counting
+# ability is gone, so the * is 0 (CR 208.2a, 604.3): the crewed Vertibird is a 0/4, though the artifacts are still there.
+[Bot1 Deck]
+Brotherhood Vertibird
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Memnite
+Dress Down
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brotherhood Vertibird.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Brotherhood Vertibird.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brotherhood Vertibird.Power = 6
+? Bot1.Battlefield.Brotherhood Vertibird.Toughness = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brotherhood Vertibird.Power = 0
+Bot1.Battlefield.Brotherhood Vertibird.Toughness = 4

@@ -1,0 +1,52 @@
+# Aarakocra Sneak: "When this creature enters, you take the initiative." Bot1 answers the Secret Entrance search (Island) right after the Sneak enters.
+# On turn 3 Bot1 attacks with the Sneak (flying): the Memnite can't block it (refused) and the Ornithopter blocks. Bot1 still holds the initiative
+# and Bot2 takes no damage. The turn-3 upkeep venture room (Lost Well or Forge) is left to the default; Modes(Lost Well) at upkeep fails here.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Aarakocra Sneak
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aarakocra Sneak.Cast
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Aarakocra Sneak > Bot2)
+! Bot2.Block(Memnite > Aarakocra Sneak)
+Bot2.Block(Ornithopter > Aarakocra Sneak)
+[T3 Bot1.Main2]
+
+[Expect]
+Initiative = Bot1
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter

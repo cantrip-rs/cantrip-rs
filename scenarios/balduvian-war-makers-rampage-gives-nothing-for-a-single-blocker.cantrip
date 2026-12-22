@@ -1,0 +1,46 @@
+# Balduvian War-Makers ({4}{R}, 3/3, Haste, Rampage 1): Rampage counts blockers beyond the first, so a single blocking Memnite gives no bonus. Cast on turn 1 with no attack, on turn 3
+# it attacks into Bot2's Memnite, which blocks: it is still a 3/3, kills the Memnite and takes 1 damage. Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Balduvian War-Makers
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Balduvian War-Makers.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Balduvian War-Makers > Bot2)
+Bot2.Block(Memnite > Balduvian War-Makers)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Balduvian War-Makers.Power = 3
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Balduvian War-Makers.Toughness = 3
+Bot1.Battlefield.Balduvian War-Makers.Damage = 1

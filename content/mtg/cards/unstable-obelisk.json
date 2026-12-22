@@ -1,0 +1,6 @@
+{
+  "name": "Unstable Obelisk",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}.\n{7}, {T}, Sacrifice this artifact: Destroy target permanent."
+}

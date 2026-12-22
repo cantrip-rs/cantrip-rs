@@ -1,0 +1,46 @@
+# Foriysian Interceptor has defender, so it cannot attack. On turn 5 Bot1 declares it as an attacker and the engine refuses it; Bot1's
+# Savannah Lions (not a defender, cast on turn 1) attacks and deals 2 (Bot2 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Savannah Lions
+Foriysian Interceptor
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Foriysian Interceptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Attack(Foriysian Interceptor > Bot2)
+Bot1.Attack(Savannah Lions > Bot2)
+
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Foriysian Interceptor.Tapped = false

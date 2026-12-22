@@ -1,0 +1,11 @@
+{
+  "name": "Warden of Geometries",
+  "manaCost": "{4}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Vigilance\n{T}: Add {C}. ({C} represents colorless mana.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Thorn of the Black Rose",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nWhen this creature enters, you become the monarch.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

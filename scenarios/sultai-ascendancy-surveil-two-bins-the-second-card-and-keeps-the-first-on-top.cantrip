@@ -1,0 +1,39 @@
+# Sultai Ascendancy: "At the beginning of your upkeep, surveil 2" (CR 701.25a). The top TWO cards are looked at (Counterspell, then
+# Memnite): Bot1 puts Memnite on top and Counterspell, the card that was on top, into the graveyard, so the draw step draws Memnite.
+# Bot2's upkeep offers Bot1 no choice (CR 603.2).
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Emerald
+Sultai Ascendancy
+Island
+Island
+Island
+Counterspell
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sultai Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Upkeep]
+Bot1.Arrange(Memnite | Counterspell)
+[T3 Bot1.Main1]
+[Expect]
+Bot1.Graveyard = Counterspell
+Bot1.Hand = Island; Island; Island; Memnite

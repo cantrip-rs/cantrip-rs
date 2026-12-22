@@ -1,0 +1,11 @@
+{
+  "name": "Gorion, Wise Mentor",
+  "manaCost": "{G}{W}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\nWhenever you cast an Adventure spell, you may copy it. You may choose new targets for the copy.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

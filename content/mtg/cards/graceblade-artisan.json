@@ -1,0 +1,8 @@
+{
+  "name": "Graceblade Artisan",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Monk",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "This creature gets +2/+2 for each Aura attached to it."
+}

@@ -1,0 +1,40 @@
+# Llanowar Knight has protection from black: Gutter Skulk's 2 damage is prevented when the Knight blocks it on turn 4. The Knight survives
+# and the 2/2 Skulk, dealt 2 by the Knight, dies. Bot1 stays at 20.
+
+[Bot1 Deck]
+Forest
+Plains
+Llanowar Knight
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Gutter Skulk > Bot1)
+Bot1.Block(Llanowar Knight > Gutter Skulk)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest; Plains; Llanowar Knight
+Bot2.Graveyard.Gutter Skulk.Colors = Black

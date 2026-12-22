@@ -1,0 +1,33 @@
+# Kiora's Follower, {G}{U} 2/2: "{T}: Untap another target permanent." It cannot target itself, so on turn 3 (no summoning sickness)
+# its activation aimed at the Follower is refused. Its own {T} cost is payable, and it stays untapped.
+
+[Bot1 Deck]
+Kiora's Follower
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kiora's Follower.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Kiora's Follower.Activate(Bot1.Battlefield.Kiora's Follower)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kiora's Follower.Tapped = false

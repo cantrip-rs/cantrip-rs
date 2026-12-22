@@ -1,0 +1,8 @@
+{
+  "name": "Springmane Cervin",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elk",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you gain 2 life."
+}

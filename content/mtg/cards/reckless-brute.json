@@ -1,0 +1,11 @@
+{
+  "name": "Reckless Brute",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Haste"
+  ]
+}

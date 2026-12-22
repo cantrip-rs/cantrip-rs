@@ -1,0 +1,40 @@
+# Aarakocra Sneak: "When this creature enters, you take the initiative." Bot1 casts it on turn 1 (Island + Sapphire, Jet, Ruby); Bot1 holds
+# the initiative afterwards. Bot2 never takes it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Aarakocra Sneak
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aarakocra Sneak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+[T2 Bot2.Main1]
+
+[Expect]
+Initiative = Bot1
+Bot2.Life = 20

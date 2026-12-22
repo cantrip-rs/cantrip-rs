@@ -1,0 +1,27 @@
+# Urborg Elf ({T}: add B, G or U) cast on turn 1 is summoning sick: once it resolves, its tap ability is refused and it stays untapped.
+
+[Bot1 Deck]
+Mox Jet
+Forest
+Urborg Elf
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Urborg Elf.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Urborg Elf.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Urborg Elf.Tapped = false

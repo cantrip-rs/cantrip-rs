@@ -1,0 +1,35 @@
+# Fleetwheel Cruiser {4} vehicle 5/3 trample haste, crew 2; "When this Vehicle enters, it becomes an artifact creature until end of turn."
+# Turn 1: Black Lotus (Green x3) and Mox Pearl pay {4}. The Cruiser enters as a creature, attacks at once for 5: 20 -> 15.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Fleetwheel Cruiser
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fleetwheel Cruiser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fleetwheel Cruiser.Power = 5
+Bot1.Attack(Fleetwheel Cruiser > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

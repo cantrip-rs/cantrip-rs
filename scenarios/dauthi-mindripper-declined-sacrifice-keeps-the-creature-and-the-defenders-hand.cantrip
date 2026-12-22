@@ -1,0 +1,58 @@
+# Dauthi Mindripper's sacrifice is optional ("you may"): Bot1 declines on turn 5, so the unblocked attack deals its 2 (Bot2 20 -> 18),
+# Bot2 keeps its 7 cards with an empty graveyard, and the Mindripper stays on the battlefield. Savannah Lions cannot block it (shadow).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Swamp
+Dauthi Mindripper
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dauthi Mindripper.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Dauthi Mindripper > Bot2)
+! Bot2.Block(Savannah Lions > Dauthi Mindripper)
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Dauthi Mindripper.Power = 2

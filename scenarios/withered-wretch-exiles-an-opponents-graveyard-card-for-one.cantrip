@@ -1,0 +1,39 @@
+# Withered Wretch (2/2, {B}{B}): "{1}: exile target card from a graveyard" (CR 602.2). Bot2 sacrifices its Black Lotus on turn 2, so
+# its graveyard holds the Lotus. On turn 3 Bot1 pays {1} with an Island and exiles the Lotus from Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Withered Wretch
+Island x5
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Hand.Withered Wretch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Withered Wretch.Activate(Target: Bot2.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Exile = Black Lotus

@@ -1,0 +1,28 @@
+# Dragonfly Suit ({2}{W}): with Mox Pearl, Mox Sapphire (2 mana, one short of the 3) the cast is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Dragonfly Suit
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Dragonfly Suit.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Dragonfly Suit = (absent)

@@ -1,0 +1,46 @@
+# Bitterthorn, Nissa's Animus (living weapon: a 1/1 Germ). Turn 3 the Germ attacks and the attack trigger is accepted: Bot1 searches
+# for a basic land, which enters tapped. The Germ's 1 damage takes Bot2 to 19. The Forest is on the battlefield tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Bitterthorn, Nissa's Animus
+Plains
+Plains
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bitterthorn, Nissa's Animus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Count = 7

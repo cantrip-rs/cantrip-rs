@@ -1,0 +1,44 @@
+# Faerie Vandal's counter needs the SECOND card drawn in a turn. Vandal is on the battlefield when Bot1's turn 5 begins. Bot1's draw step
+# draws one card, the first of that turn, so no counter is added and Vandal stays 1/2 (Haze of Pollen is never cycled).
+
+[Bot1 Deck]
+Faerie Vandal
+Haze of Pollen
+Black Lotus
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Faerie Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Faerie Vandal.Power = 1
+
+[Expect]
+Bot1.Battlefield.Faerie Vandal.Power = 1
+Bot1.Battlefield.Faerie Vandal.Toughness = 2

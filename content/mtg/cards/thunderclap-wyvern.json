@@ -1,0 +1,12 @@
+{
+  "name": "Thunderclap Wyvern",
+  "manaCost": "{2}{W}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\nOther creatures you control with flying get +1/+1.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

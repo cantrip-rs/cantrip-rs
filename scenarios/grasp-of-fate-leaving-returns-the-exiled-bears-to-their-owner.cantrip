@@ -1,0 +1,76 @@
+# Grasp of Fate ({1}{W}{W}): "until this enchantment leaves the battlefield" (CR 610.3). Grasp exiles Bot2's Grizzly Bears on turn 5. On turn 6
+# Bot2 casts Oblivion Ring (3 mana: two Forests and a Plains) and exiles the Grasp, so it leaves the battlefield and the Bears return to Bot2's
+# battlefield. A permanent exile (until_leaves = false) would leave the Bears in exile. Expect: Bears back on Bot2's battlefield, Grasp gone.
+[Bot1 Deck]
+Plains
+Plains
+Island
+Grasp of Fate
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Plains
+Oblivion Ring
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Grasp of Fate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Oblivion Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grasp of Fate = (absent)

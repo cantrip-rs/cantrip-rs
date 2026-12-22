@@ -1,0 +1,49 @@
+# Ghitu Slinger's echo {2}{R} (CR 702.30a): at Bot1's turn 3 upkeep Mox Ruby, Mox Pearl and Mox Sapphire cast the Slinger on turn 1, and
+# Mox Jet was kept untapped. Tapping Mox Pearl, Mox Sapphire and Mox Jet gives three mana but no red, so the payment is refused and declining it sacrifices the creature.
+
+[Bot1 Deck]
+Ghitu Slinger
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ghitu Slinger.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.PayCost
+
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Count = 1

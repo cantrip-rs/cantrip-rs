@@ -1,0 +1,38 @@
+# Champion of the Parish {W}, 1/1 Human Soldier: "Whenever another Human you control enters, put a +1/+1 counter on this creature." Turn 1: Plains and the Champion.
+# Turn 3: Plains; two Plains pay {1}{W} for Acrobatic Cheerleader, a Human Survivor. It enters, so the Champion gets a +1/+1 counter and is 2/2.
+
+[Bot1 Deck]
+Champion of the Parish
+Acrobatic Cheerleader
+Plains
+Plains
+Forest
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Champion of the Parish.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Acrobatic Cheerleader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Champion of the Parish.Power = 2
+Bot1.Battlefield.Champion of the Parish.Toughness = 2
+Bot1.Battlefield.Champion of the Parish.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Acrobatic Cheerleader.Power = 2

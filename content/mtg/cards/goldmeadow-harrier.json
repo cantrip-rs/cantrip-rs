@@ -1,0 +1,8 @@
+{
+  "name": "Goldmeadow Harrier",
+  "manaCost": "{W}",
+  "type": "Creature — Kithkin Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, {T}: Tap target creature."
+}

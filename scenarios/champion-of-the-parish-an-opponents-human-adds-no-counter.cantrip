@@ -1,0 +1,43 @@
+# Champion of the Parish {W}, 1/1: "Whenever another Human you control enters" - only your own Humans count. Turn 1: Plains and the Champion.
+# Turn 2 Bot2 casts Acrobatic Cheerleader, a Human Survivor, with Mox Pearl and Plains. It enters under Bot2's control, so the Champion
+# stays a 1/1 with no counter. The Champion's own entry was no trigger either.
+
+[Bot1 Deck]
+Champion of the Parish
+Plains
+Island x20
+
+[Bot2 Deck]
+Acrobatic Cheerleader
+Mox Pearl
+Plains
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Champion of the Parish.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Champion of the Parish.Counters.PlusOnePlusOne = (absent)
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Acrobatic Cheerleader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Acrobatic Cheerleader.Power = 2
+Bot1.Battlefield.Champion of the Parish.Power = 1
+Bot1.Battlefield.Champion of the Parish.Counters.PlusOnePlusOne = (absent)

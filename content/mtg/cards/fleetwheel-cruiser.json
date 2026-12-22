@@ -1,0 +1,12 @@
+{
+  "name": "Fleetwheel Cruiser",
+  "manaCost": "{4}",
+  "type": "Artifact — Vehicle",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Trample, haste\nWhen this Vehicle enters, it becomes an artifact creature until end of turn.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

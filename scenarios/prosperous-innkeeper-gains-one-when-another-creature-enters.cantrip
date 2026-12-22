@@ -1,0 +1,45 @@
+# Prosperous Innkeeper: "whenever another creature you control enters, you gain 1 life." On turn 3 Bot1 plays a Plains and casts
+# Savannah Lions (W), which enters under Bot1's control, so Bot1 gains 1 (20 -> 21). Bot2 is untouched.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Prosperous Innkeeper
+Savannah Lions
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Prosperous Innkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Savannah Lions.Power = 2

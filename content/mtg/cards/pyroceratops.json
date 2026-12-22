@@ -1,0 +1,11 @@
+{
+  "name": "Pyroceratops",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental Dinosaur",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever you cast a noncreature spell, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

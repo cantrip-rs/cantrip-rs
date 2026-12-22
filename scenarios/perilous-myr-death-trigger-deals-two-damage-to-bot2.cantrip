@@ -1,0 +1,34 @@
+# Perilous Myr: "When this creature dies, it deals 2 damage to any target" (CR 603.2). Bot2's Bolt kills the Myr; the trigger
+# goes on the stack under Bot1's control and Bot1 targets Bot2, so Bot2 goes from 20 to 18.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Perilous Myr
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Perilous Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Perilous Myr)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Perilous Myr = (absent)

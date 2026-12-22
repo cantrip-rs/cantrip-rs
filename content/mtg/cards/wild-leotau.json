@@ -1,0 +1,8 @@
+{
+  "name": "Wild Leotau",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Cat",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, sacrifice this creature unless you pay {G}."
+}

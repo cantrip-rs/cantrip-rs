@@ -1,0 +1,11 @@
+{
+  "name": "Slith Ascendant",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Slith",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "keywords": [
+    "Flying"
+  ]
+}

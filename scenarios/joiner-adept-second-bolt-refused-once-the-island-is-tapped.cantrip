@@ -1,0 +1,32 @@
+# Joiner Adept gives the Island "{T}: Add one mana of any color" (one mana, not two). Bot1 taps the Island for Red to cast a Lightning Bolt
+# at Bot2, then tries a second Lightning Bolt while the first is still on the stack: the Island is tapped and no other mana is available, so
+# Cast(Bot2; Cost: short) is refused. A mutant that makes two mana would leave a spare Red and accept the second Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Joiner Adept
+Island
+Lightning Bolt
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Joiner Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate(Ability: any color; Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Hand.Count = 3

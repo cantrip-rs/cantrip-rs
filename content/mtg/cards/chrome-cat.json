@@ -1,0 +1,8 @@
+{
+  "name": "Chrome Cat",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Cat",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, scry 1."
+}

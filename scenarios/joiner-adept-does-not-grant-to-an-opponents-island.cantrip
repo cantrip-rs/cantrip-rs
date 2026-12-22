@@ -1,0 +1,25 @@
+# Joiner Adept grants its ability only to lands its controller controls (CR 113.6, 613.1f). Bot2's Island, played on turn 2, gets
+# no any-color ability, so Activate(Ability: any color; Color: Red) is refused. Bot1's own Island is not played here.
+
+[Bot1 Deck]
+Black Lotus
+Joiner Adept
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Joiner Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Battlefield.Island.Activate(Ability: any color; Color: Red)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Joiner Adept.Power = 2

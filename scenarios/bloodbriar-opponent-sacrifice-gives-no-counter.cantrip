@@ -1,0 +1,57 @@
+# Bloodbriar: "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature." Bot1 controls Bloodbriar (2/3) from turn 1. On
+# turn 3 Bot1 casts Diabolic Edict targeting Bot2, which makes Bot2 sacrifice its own Ornithopter. Bot2 is the opponent, not Bloodbriar's
+# controller, so Bloodbriar's trigger does not fire: it stays a 2/3 with no counter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Bloodbriar
+Diabolic Edict
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodbriar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diabolic Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Bloodbriar.Power = 2
+Bot1.Battlefield.Bloodbriar.Toughness = 3
+Bot1.Battlefield.Bloodbriar.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Ornithopter

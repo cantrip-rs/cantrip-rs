@@ -1,0 +1,6 @@
+{
+  "name": "Mana Geode",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, scry 1.\n{T}: Add one mana of any color."
+}

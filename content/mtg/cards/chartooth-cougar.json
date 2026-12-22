@@ -1,0 +1,8 @@
+{
+  "name": "Chartooth Cougar",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Cat Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn.\nMountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)"
+}

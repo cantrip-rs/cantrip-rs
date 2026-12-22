@@ -1,0 +1,11 @@
+{
+  "name": "Colos Yearling",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goat Beast",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Mountainwalk"
+  ]
+}

@@ -1,0 +1,32 @@
+# Protection from blue (CR 702.16b): Karoo Meerkat cannot be the target of a blue spell, so Bot2's Unsummon (with an Island's {U} available on turn 2) is refused and the Meerkat stays a 2/1 on the battlefield.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Karoo Meerkat
+Island x20
+[Bot2 Deck]
+Unsummon
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Karoo Meerkat.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Karoo Meerkat)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Karoo Meerkat.Power = 2

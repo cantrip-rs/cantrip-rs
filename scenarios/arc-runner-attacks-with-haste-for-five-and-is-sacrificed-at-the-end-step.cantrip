@@ -1,0 +1,51 @@
+# Arc Runner ({2}{R}, 5/1, Haste, "At the beginning of the end step, sacrifice this creature."): cast on turn 3 with Mox Ruby and two
+# Mountains, it attacks the same turn (haste) for 5, and it is sacrificed at the turn-3 end step. Bot2 goes 20 -> 15.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mox Ruby
+Arc Runner
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Arc Runner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arc Runner.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arc Runner > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Graveyard = Arc Runner
+Bot1.Battlefield.Arc Runner = (absent)

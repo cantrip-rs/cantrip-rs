@@ -1,0 +1,11 @@
+{
+  "name": "Gossamer Phantasm",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature becomes the target of a spell or ability, sacrifice it.",
+  "keywords": [
+    "Flying"
+  ]
+}

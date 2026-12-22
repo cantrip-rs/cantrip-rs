@@ -1,0 +1,11 @@
+{
+  "name": "Dawning Angel",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, you gain 4 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

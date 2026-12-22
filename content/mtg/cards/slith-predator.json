@@ -1,0 +1,11 @@
+{
+  "name": "Slith Predator",
+  "manaCost": "{G}{G}",
+  "type": "Creature — Slith",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+  "keywords": [
+    "Trample"
+  ]
+}

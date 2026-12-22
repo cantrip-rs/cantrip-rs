@@ -1,0 +1,55 @@
+# Soltari Champion (2/2, {2}{W}, shadow): "whenever this creature attacks, other creatures you control get +1/+1 until end of turn".
+# Savannah Lions (2/1) is on the battlefield on turn 5 with the Champion, and both attack: Lions 3/2 (+1/+1), Champion 2/2 (not
+# itself), so Bot2 takes 5 (20 -> 15). Bot2 has no creatures, so nothing blocks.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Soltari Champion
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Soltari Champion.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Savannah Lions > Bot2; Soltari Champion > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Soltari Champion.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Soltari Champion.Keywords = Shadow
+Bot1.Battlefield.Savannah Lions.Toughness = 2

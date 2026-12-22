@@ -1,0 +1,8 @@
+{
+  "name": "Nim Grotesque",
+  "manaCost": "{6}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "This creature gets +1/+0 for each artifact you control."
+}

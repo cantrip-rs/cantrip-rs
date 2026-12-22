@@ -1,0 +1,53 @@
+# Haze of Pollen {1}{G} (CR 615.1): "Prevent all combat damage that would be dealt this turn." On turn 3 Bot1 attacks with Grizzly Bears
+# and Memnite; Bot2 casts Haze after attackers are declared, so Bot2 (20) takes nothing. The effect ends with the turn: on turn 5 the same
+# two creatures attack again and deal 3 (Bot2 17). Haze then sits in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Memnite
+Island x3
+Island x20
+
+[Bot2 Deck]
+Haze of Pollen
+Black Lotus
+Forest
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Memnite > Bot2)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Haze of Pollen.Cast
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Haze of Pollen; Black Lotus

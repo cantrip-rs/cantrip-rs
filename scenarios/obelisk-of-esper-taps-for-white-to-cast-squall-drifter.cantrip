@@ -1,0 +1,35 @@
+# Obelisk of Esper ({3} artifact; {T}: Add {W}, {U}, or {B}). Cast on turn 1 with Black Lotus (white) paying {3}. On turn 3 the Obelisk taps for white
+# and, with a Plains, pays {1}{W} for Squall Drifter. The Obelisk is a noncreature artifact, so it is not summoning-sick.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Obelisk of Esper
+Squall Drifter
+Plains x13
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Obelisk of Esper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Obelisk of Esper.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Squall Drifter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Obelisk of Esper.Tapped = true
+Bot1.Battlefield.Squall Drifter.Tapped = false

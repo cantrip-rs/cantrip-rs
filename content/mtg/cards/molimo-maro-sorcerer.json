@@ -1,0 +1,11 @@
+{
+  "name": "Molimo, Maro-Sorcerer",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Legendary Creature — Elemental Sorcerer",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nMolimo's power and toughness are each equal to the number of lands you control.",
+  "keywords": [
+    "Trample"
+  ]
+}

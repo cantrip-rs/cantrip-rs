@@ -1,0 +1,8 @@
+{
+  "name": "Nine-Tail White Fox",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Fox Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, draw a card."
+}

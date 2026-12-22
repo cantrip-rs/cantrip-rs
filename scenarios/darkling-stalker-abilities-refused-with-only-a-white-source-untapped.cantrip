@@ -1,0 +1,40 @@
+# Darkling Stalker, "{B}: Regenerate this creature" and "{B}: +1/+1 until end of turn". Turn 1: Black Lotus (BBB) and Mox Jet pay for the Stalker; Mox Pearl is left untapped.
+# On turn 2 the only untapped source makes white, so both {B} abilities are refused: the mana is there but it is the wrong colour (CR 602.2b, 118.3).
+# Turn 3: Jet pays {B} and the Stalker is 2/2.
+[Bot1 Deck]
+Black Lotus
+Darkling Stalker
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Darkling Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Darkling Stalker.Activate(Ability: +1/+1; Mana: short)
+! Bot1.Battlefield.Darkling Stalker.Activate(Ability: Regenerate; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Darkling Stalker.Activate(Ability: +1/+1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darkling Stalker.Power = 2
+Bot1.Battlefield.Darkling Stalker.Toughness = 2

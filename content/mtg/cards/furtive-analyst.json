@@ -1,0 +1,11 @@
+{
+  "name": "Furtive Analyst",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Vigilance\n{2}, {T}: Draw a card, then discard a card.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

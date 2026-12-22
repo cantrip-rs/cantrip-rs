@@ -1,0 +1,8 @@
+{
+  "name": "Lone Missionary",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Monk",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you gain 4 life."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Utvara Scalper",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Scout",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Flying"
+  ]
+}

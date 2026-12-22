@@ -1,0 +1,47 @@
+# Elgaud Inquisitor (lifelink): Bot2's Elvish Mystic blocks it on turn 3. Lifelink gains Bot1 the 2 damage Elgaud deals to the Mystic
+# (20 to 22), even though the Mystic is only a 1/1, and Bot2 does not lose life. The Mystic dies; Elgaud survives with 1 damage taken from the Mystic.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Elgaud Inquisitor
+Plains x15
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elgaud Inquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Elgaud Inquisitor > Bot2)
+Bot2.Block(Elvish Mystic > Elgaud Inquisitor)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Graveyard = Elvish Mystic
+Bot1.Battlefield.Elgaud Inquisitor.Damage = 1

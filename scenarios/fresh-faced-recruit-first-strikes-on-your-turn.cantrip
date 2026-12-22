@@ -1,0 +1,56 @@
+# Fresh-Faced Recruit (2/1; during your turn it has first strike). On Bot1's turn it blocks-proof attacks into Wind Drake (2/2):
+# first strike deals 2 before the Drake can deal damage, so the Recruit (toughness 1) survives and the Drake dies (CR 702.7b).
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Fresh-Faced Recruit
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fresh-Faced Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Fresh-Faced Recruit.Keywords = FirstStrike
+Bot1.Attack(Fresh-Faced Recruit > Bot2)
+Bot2.Block(Wind Drake > Fresh-Faced Recruit)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Fresh-Faced Recruit.Damage = 0
+Bot1.Battlefield.Fresh-Faced Recruit.Keywords = FirstStrike
+Bot2.Graveyard = Wind Drake

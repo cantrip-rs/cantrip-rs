@@ -1,0 +1,8 @@
+{
+  "name": "Serpent Warrior",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Snake Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you lose 3 life."
+}

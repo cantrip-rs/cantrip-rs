@@ -1,0 +1,28 @@
+# Cast Out: "Cycling {W}." From hand, Bot1 pays {W} with Mox Pearl and cycles Cast Out: it goes to the graveyard, Bot1 draws one card, and no
+# permanent is exiled (Bot2 has nothing on the battlefield to exile).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Cast Out
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cast Out.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Cast Out
+Bot1.Hand = Mox Sapphire; Island; Island; Island; Island; Island

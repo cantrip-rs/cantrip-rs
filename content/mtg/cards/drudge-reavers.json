@@ -1,0 +1,11 @@
+{
+  "name": "Drudge Reavers",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Skeleton",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\n{B}: Regenerate this creature.",
+  "keywords": [
+    "Flash"
+  ]
+}

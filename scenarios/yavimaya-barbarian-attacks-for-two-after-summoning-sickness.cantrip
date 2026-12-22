@@ -1,0 +1,25 @@
+# Yavimaya Barbarian's protection from blue does not stop its own attacks: cast on turn 1 for {R}{G} with Mox Ruby and Mox Emerald, it attacks Bot2 for 2 on turn 3 (Bot2 20 to 18).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Yavimaya Barbarian
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yavimaya Barbarian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yavimaya Barbarian > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

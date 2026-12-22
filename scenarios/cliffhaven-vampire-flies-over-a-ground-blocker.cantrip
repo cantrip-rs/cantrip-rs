@@ -1,0 +1,43 @@
+# Cliffhaven Vampire has flying: Bot2's Grizzly Bears (cast on turn 2 with Black Lotus's green) is refused as a blocker on turn 3, and the
+# Vampire's 2 damage goes through (Bot2 to 18).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Cliffhaven Vampire
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cliffhaven Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cliffhaven Vampire > Bot2)
+! Bot2.Block(Grizzly Bears > Cliffhaven Vampire)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18

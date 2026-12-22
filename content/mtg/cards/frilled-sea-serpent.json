@@ -1,0 +1,8 @@
+{
+  "name": "Frilled Sea Serpent",
+  "manaCost": "{4}{U}{U}",
+  "type": "Creature — Serpent",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "{5}{U}{U}: This creature can't be blocked this turn."
+}

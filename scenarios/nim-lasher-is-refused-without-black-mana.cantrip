@@ -1,0 +1,19 @@
+# Nim Lasher costs {2}{B}: 3 mana, including black. On turn 1 Bot1 has 3 mana (Black Lotus (three white)), enough in amount but none of it black,
+# so the cast is refused (Mana: short): the colour is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Nim Lasher
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Nim Lasher.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 6

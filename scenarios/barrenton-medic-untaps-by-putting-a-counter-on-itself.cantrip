@@ -1,0 +1,51 @@
+# Barrenton Medic: after its tap ability, the second ability (put a -1/-1 counter on it) untaps it when it resolves. It ends with a
+# -1/-1 counter (toughness 3) and untapped. Its shield resolves first (Bot1 at 20; no damage is dealt in this scenario).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Barrenton Medic
+Shock
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Barrenton Medic.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Barrenton Medic.Activate(Bot1; Ability: Prevent the next 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Barrenton Medic.Activate(Ability: Put a -1/-1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Barrenton Medic.Toughness = 3
+Bot1.Battlefield.Barrenton Medic.Tapped = false

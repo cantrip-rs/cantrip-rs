@@ -1,0 +1,46 @@
+# Skeletal Changeling's regeneration {1}{B} needs black mana. Bot1 casts it on turn 1 with Mox Jet and Mox Ruby, leaving only
+# Mox Pearl (white) untapped: the regeneration ability is refused (only one mana, not black). Bot2's Fatal Push on turn 2 destroys
+# the Changeling, which goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Skeletal Changeling
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Fatal Push
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skeletal Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Skeletal Changeling.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fatal Push.Cast(Bot1.Battlefield.Skeletal Changeling)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Skeletal Changeling = (absent)
+Bot1.Graveyard = Skeletal Changeling

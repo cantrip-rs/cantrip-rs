@@ -1,0 +1,56 @@
+# Steam Spitter: "Reach" and "{R}: This creature gets +1/+0 until end of turn." Turn 1 Bot1 casts the 1/5 Spitter with four Moxen and an Island
+# (5 mana). On turn 4 Bot2's Ornithopter (0/2 flyer) attacks alone; the Spitter blocks it with reach. A 1-power block would leave the
+# Ornithopter alive, so Mox Ruby pays {R} after blockers: the 2/5 kills it and Bot1 takes no damage.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Steam Spitter
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Steam Spitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Steam Spitter > Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Steam Spitter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steam Spitter.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot1.Life = 20

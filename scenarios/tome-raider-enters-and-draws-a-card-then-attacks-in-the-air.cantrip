@@ -1,0 +1,37 @@
+# Tome Raider {2}{U} (1/1 flier) draws a card when it enters. Black Lotus pays for it on turn 1 and the draw takes the hand from 5 to 6.
+# On turn 3 the Raider attacks over Bot2's Grizzly Bears, which cannot block a flier: Bot2 drops from 20 to 19.
+
+[Bot1 Deck]
+Black Lotus
+Tome Raider
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tome Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tome Raider > Bot2)
+! Bot2.Block(Grizzly Bears > Tome Raider)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

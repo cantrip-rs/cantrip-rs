@@ -1,0 +1,38 @@
+# Bronze Walrus {3}, 2/2: on entering, scry 2 (CR 701.22a). Lightning Bolt stays on top and Counterspell goes to the bottom, below Mountain.
+# Turn 3's draw takes Lightning Bolt, so the library then reads Mountain, Counterspell. On turn 3 its {T} ability adds one red mana (any
+# colour), and the pool holds exactly {R}.
+
+[Bot1 Deck]
+Bronze Walrus
+Black Lotus
+Plains
+Mountain
+Island
+Forest
+Island
+Lightning Bolt
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bronze Walrus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Counterspell)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bronze Walrus.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library = Mountain; Counterspell
+Bot1.Battlefield.Bronze Walrus.Tapped = true

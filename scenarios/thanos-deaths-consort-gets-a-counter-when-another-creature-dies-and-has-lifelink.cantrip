@@ -1,0 +1,52 @@
+# Thanos, Death's Consort (3/3 lifelink, {2}{B}{B}): "whenever another creature dies, put a +1/+1 counter on Thanos" (CR 603.10a).
+# Bot2 casts an Ornithopter on turn 2 and Shocks its own Ornithopter (it dies). Thanos gets a counter: 4/4. On turn 3 Thanos hits
+# Bot2 for 4 with lifelink: Bot1 20 -> 24, Bot2 20 -> 16.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Thanos, Death's Consort
+Island x4
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thanos, Death's Consort.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thanos, Death's Consort > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield.Thanos, Death's Consort.Power = 4
+Bot1.Battlefield.Thanos, Death's Consort.Toughness = 4

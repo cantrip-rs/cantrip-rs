@@ -1,0 +1,33 @@
+# Jewel Thief ({2}{G}; Vigilance, trample; when it enters, create a Treasure token). Black Lotus (green) pays {2}{G} on turn 1. The Treasure is untapped after the Thief
+# resolves. On turn 3 it is sacrificed for Red: the pool shows exactly {R} (`?`) and the Treasure leaves the battlefield (CR 118.8), so Bot1 ends with Forest and Jewel Thief.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Jewel Thief
+Forest x14
+
+[Bot2 Deck]
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jewel Thief.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Count = 2

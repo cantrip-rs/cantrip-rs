@@ -1,0 +1,39 @@
+# Tormod's Cryptkeeper (3/2 vigilance artifact creature, {3}): "{T}, sacrifice this creature: exile target player's graveyard".
+# Bot2 sacrifices its Black Lotus on turn 2 (graveyard: Lotus). On turn 3 Bot1 taps and sacrifices the Cryptkeeper, targeting Bot2:
+# Bot2's graveyard is exiled (0 cards) and the Cryptkeeper is in Bot1's graveyard. Bot1's own Lotus paid for the Cryptkeeper on turn 1.
+
+[Bot1 Deck]
+Black Lotus
+Tormod's Cryptkeeper
+Island x5
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Tormod's Cryptkeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tormod's Cryptkeeper.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Tormod's Cryptkeeper = (absent)
+Bot1.Graveyard = Tormod's Cryptkeeper; Black Lotus

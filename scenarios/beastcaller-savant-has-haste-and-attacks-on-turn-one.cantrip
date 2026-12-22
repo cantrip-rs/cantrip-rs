@@ -1,0 +1,35 @@
+# Beastcaller Savant (1/1 haste): cast on turn 1 with Forest and Mox Emerald, it attacks the same turn for 1 because of haste.
+# Bot2 has no creature to block, so Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Beastcaller Savant
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Beastcaller Savant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beastcaller Savant.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Beastcaller Savant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Beastcaller Savant.Power = 1

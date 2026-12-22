@@ -1,0 +1,44 @@
+# Soltari Crusader has shadow (CR 702.28b): it can be blocked only by creatures with shadow. Bot2's Ornithopter (a flier with no
+# shadow) is refused as a blocker, so Bot2 takes the full 2 from the unpumped Crusader: 20 -> 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Soltari Crusader
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Soltari Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Soltari Crusader > Bot2)
+! Bot2.Block(Ornithopter > Soltari Crusader)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

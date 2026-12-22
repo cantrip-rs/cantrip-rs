@@ -1,0 +1,30 @@
+# Jungle Delver costs {G}; its ability costs {3}{G}. On turn 1, after casting it, Bot1 has Mox Emerald, Mox Emerald and Mox Emerald (3 mana):
+# one mana short of the cost, so the activation is refused (Mana: short). Bot1 stays at 20.
+
+[Bot1 Deck]
+Jungle Delver
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jungle Delver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Jungle Delver.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 20

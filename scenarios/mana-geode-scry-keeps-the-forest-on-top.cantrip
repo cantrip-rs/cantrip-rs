@@ -1,0 +1,29 @@
+# Mana Geode {3} artifact: "When this artifact enters, scry 1." The Forest is the eighth card. Bot1 scries it and keeps it on top, so the
+# turn 3 draw is the Forest, played as the land drop. Black Lotus pays the Geode's {3}.
+
+[Bot1 Deck]
+Black Lotus
+Mana Geode
+Island x5
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mana Geode.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield = Mana Geode; Forest
+Bot1.Hand.Count = 5

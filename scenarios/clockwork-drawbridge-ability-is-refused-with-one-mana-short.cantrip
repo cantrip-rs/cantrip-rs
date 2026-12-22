@@ -1,0 +1,31 @@
+# Clockwork Drawbridge costs {W}; its ability costs {2}{W}, {T}. On turn 3 the creature is no longer summoning sick, Bot1 has Mox Pearl and Mox Pearl (2 mana):
+# one mana short of the cost, so the activation is refused (Mana: short). Bot1 stays at 20.
+
+[Bot1 Deck]
+Clockwork Drawbridge
+Black Lotus
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Clockwork Drawbridge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Clockwork Drawbridge.Activate(Bot1.Battlefield.Clockwork Drawbridge; Mana: short)
+
+[Expect]
+Bot1.Life = 20

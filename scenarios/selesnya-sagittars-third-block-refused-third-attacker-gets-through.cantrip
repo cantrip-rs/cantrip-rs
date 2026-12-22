@@ -1,0 +1,60 @@
+# Selesnya Sagittars: "Reach. This creature can block an additional creature each combat." It can block two creatures in one combat, not three.
+# Turn 1 Bot1 casts Sagittars with five Moxen. On turn 4 Bot2 attacks with two Memnites and an Ornithopter (all cost {0}).
+# Sagittars blocks two of them (one Memnite and the Ornithopter); the other Memnite is unblocked and deals 1: Bot1 goes 20 -> 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Selesnya Sagittars
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Memnite
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Selesnya Sagittars.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1; Memnite#2 > Bot1)
+! Bot1.Block(Selesnya Sagittars > Memnite; Selesnya Sagittars > Ornithopter; Selesnya Sagittars > Memnite#2)
+Bot1.Block(Selesnya Sagittars > Memnite; Selesnya Sagittars > Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19

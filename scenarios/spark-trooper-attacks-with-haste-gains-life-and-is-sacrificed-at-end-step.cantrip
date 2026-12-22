@@ -1,0 +1,45 @@
+# Spark Trooper (6/1 trample, lifelink, haste; sacrificed at the beginning of the end step) cast on turn 1 with Mox Ruby, Mountain, Mox Pearl and Mox Jet.
+# It attacks alone: Bot2 (no creatures) takes 6 (20 to 14) and Bot1 gains 6 (20 to 26). The end-step trigger then sacrifices it to the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Spark Trooper
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spark Trooper.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Attackers]
+Bot1.Attack(Spark Trooper > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 26
+Bot1.Graveyard = Spark Trooper

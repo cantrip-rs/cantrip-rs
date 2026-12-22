@@ -1,0 +1,11 @@
+{
+  "name": "Messenger Drake",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Drake",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature dies, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

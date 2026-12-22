@@ -1,0 +1,11 @@
+{
+  "name": "Ashen Monstrosity",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Spirit",
+  "power": 7,
+  "toughness": 4,
+  "oracleText": "Haste\nThis creature attacks each combat if able.",
+  "keywords": [
+    "Haste"
+  ]
+}

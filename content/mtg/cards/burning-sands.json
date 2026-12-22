@@ -1,0 +1,6 @@
+{
+  "name": "Burning Sands",
+  "manaCost": "{3}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature dies, that creature's controller sacrifices a land of their choice."
+}

@@ -1,0 +1,33 @@
+# Shuko ({1} artifact; equipped creature gets +1/+0; Equip {0}). Memnite (1/1 artifact creature, cost {0}) and Shuko are cast on turn 1, Shuko paid
+# with the Plains. Equip {0} costs nothing, so on turn 3 the Shuko is attached to the Memnite, which is 2/1 (CR 301.5).
+
+[Bot1 Deck]
+Plains
+Memnite
+Shuko
+Plains x14
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shuko.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shuko.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Life = 20

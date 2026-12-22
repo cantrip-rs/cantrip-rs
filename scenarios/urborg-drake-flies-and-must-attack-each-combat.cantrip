@@ -1,0 +1,46 @@
+# Urborg Drake, {1}{U}{B} 2/3 flyer that attacks each combat if able. On turn 3 Bot1 cannot skip the attack (the no-attack
+# declaration is refused), and Bot2's Memnite, which has no flying or reach, cannot block it: Bot2 goes 20 -> 18.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Urborg Drake
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Urborg Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Attack()
+Bot1.Attack(Urborg Drake > Bot2)
+! Bot2.Block(Memnite > Urborg Drake)
+? Combat.Blocks.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Urborg Drake.Keywords = Flying

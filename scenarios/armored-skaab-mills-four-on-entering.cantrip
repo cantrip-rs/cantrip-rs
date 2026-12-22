@@ -1,0 +1,30 @@
+# Armored Skaab: "When this creature enters, mill four cards." Cast on turn 1 with Black Lotus's blue; the four cards on top of the library
+# (Mountain, Lightning Bolt, Mox Jet, Mox Pearl) go to the graveyard with the Lotus, so 5 cards there and 10 left (CR 701.13a).
+
+[Bot1 Deck]
+Black Lotus
+Armored Skaab
+Island x5
+Mountain
+Lightning Bolt
+Mox Jet
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Armored Skaab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 10
+Bot1.Battlefield.Armored Skaab.Power = 1
+Bot1.Battlefield.Armored Skaab.Toughness = 4

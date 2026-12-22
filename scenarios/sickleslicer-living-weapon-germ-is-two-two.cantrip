@@ -1,0 +1,32 @@
+# Sickleslicer {3} (Equipment) has living weapon: its enter trigger creates a 0/0 Phyrexian Germ Token and attaches the Equipment to it, so the Germ is
+# 2/2. Black Lotus pays on turn 1. On turn 3 the Germ attacks unblocked: Bot2 drops from 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Sickleslicer
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sickleslicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Phyrexian Germ Token.Power = 2

@@ -1,0 +1,11 @@
+{
+  "name": "Revel Ruiner",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Octopus Rogue",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+  "keywords": [
+    "Menace"
+  ]
+}

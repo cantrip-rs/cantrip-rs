@@ -1,0 +1,22 @@
+# Wild Leotau costs {2}{G}{G}: 4 mana, with 2 green pips. On turn 1 Bot1 has 4 mana but only 1 of it is green (Mox Emerald and Black Lotus (three white)),
+# so the cast is refused (Mana: short): the second green is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Wild Leotau
+Mox Emerald
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Wild Leotau.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 5

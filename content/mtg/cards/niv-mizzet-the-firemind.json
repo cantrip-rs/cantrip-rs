@@ -1,0 +1,11 @@
+{
+  "name": "Niv-Mizzet, the Firemind",
+  "manaCost": "{2}{U}{U}{R}{R}",
+  "type": "Legendary Creature — Dragon Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you draw a card, Niv-Mizzet deals 1 damage to any target.\n{T}: Draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

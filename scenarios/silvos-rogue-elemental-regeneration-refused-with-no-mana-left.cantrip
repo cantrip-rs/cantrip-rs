@@ -1,0 +1,33 @@
+# Silvos's {G}: regenerate is refused when Bot1 has spent all its mana casting Silvos for {3}{G}{G}{G}.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Silvos, Rogue Elemental
+Forest
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Silvos, Rogue Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Silvos, Rogue Elemental.Activate(Mana: short)
+[Expect]
+Bot1.Battlefield.Silvos, Rogue Elemental.Power = 8

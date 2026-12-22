@@ -1,0 +1,36 @@
+# Apostle of Purifying Light's {2} ability exiles a card from Bot1's own graveyard: Bot1's Black Lotus, cast and sacrificed on turn 1 to
+# cast the Apostle, is exiled on turn 5 with Plains and Forest, so Bot1's graveyard is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Forest
+Apostle of Purifying Light
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Apostle of Purifying Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Apostle of Purifying Light.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard =

@@ -1,0 +1,41 @@
+# Jaspera Sentinel ({T}, tap an untapped creature you control: add one mana of any color): with a Memnite beside it, the same Sentinel makes red on turn 3,
+# white on turn 5 and black on turn 7 (each `?` reads the pool right after the activation), so the colour is the player's choice and not only green or blue.
+
+[Bot1 Deck]
+Forest
+Jaspera Sentinel
+Memnite
+Forest x15
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jaspera Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jaspera Sentinel.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jaspera Sentinel.Activate(Color: White)
+? Bot1.Mana = {W}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Jaspera Sentinel.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Jaspera Sentinel.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true

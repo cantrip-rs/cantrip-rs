@@ -1,0 +1,43 @@
+# War-Spike Changeling {3}{R} 3/3 (changeling): {R} gives first strike until end of turn (shown while granted, gone on turn 4). Cast turn 1 (Black Lotus red, Mountain). On turn 3 Bot1 pays {R} from the Mountain for first
+# strike, and the Memnite that Bot2 casts on turn 2 blocks and dies without dealing damage. Bot2's graveyard holds the Memnite; Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+War-Spike Changeling
+Mountain
+Island x5
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.War-Spike Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.War-Spike Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.War-Spike Changeling.Keywords = Changeling; FirstStrike
+Bot1.Attack(War-Spike Changeling > Bot2)
+Bot2.Block(Memnite > War-Spike Changeling)
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+? Bot1.Battlefield.War-Spike Changeling.Keywords = Changeling
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 1

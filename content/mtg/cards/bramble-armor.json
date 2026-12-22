@@ -1,0 +1,6 @@
+{
+  "name": "Bramble Armor",
+  "manaCost": "{1}{G}",
+  "type": "Artifact — Equipment",
+  "oracleText": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+1.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)"
+}

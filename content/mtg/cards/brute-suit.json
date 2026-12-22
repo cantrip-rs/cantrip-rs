@@ -1,0 +1,11 @@
+{
+  "name": "Brute Suit",
+  "manaCost": "{3}",
+  "type": "Artifact — Vehicle",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Vigilance\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Gale Swooper",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Griffin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, target creature gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,30 @@
+# Manor Skeleton costs {1}{B}; its ability costs {1}{B}. On turn 1, after casting it, Bot1 has Mox Pearl and Mox Pearl (2 mana):
+# enough mana in amount but none of it black, so the activation is refused (Mana: short): the colour is missing, not the amount. Bot1 stays at 20.
+
+[Bot1 Deck]
+Manor Skeleton
+Mox Jet
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Manor Skeleton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Manor Skeleton.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 20

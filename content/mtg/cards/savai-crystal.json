@@ -1,0 +1,6 @@
+{
+  "name": "Savai Crystal",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {R}, {W}, or {B}.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

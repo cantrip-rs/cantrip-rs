@@ -1,0 +1,8 @@
+{
+  "name": "Necromancer's Assistant",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature enters, mill three cards."
+}

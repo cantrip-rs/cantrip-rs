@@ -1,0 +1,50 @@
+# Nim Lasher (1/1, +1/+0 for each artifact you control). Bot1 controls no artifacts, while Bot2 controls two Mox Pearls. Bot2's
+# artifacts do not count, so the Lasher on turn 5 is still a 1/1.
+
+[Bot1 Deck]
+Swamp
+Island
+Island
+Island
+Nim Lasher
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Island x5
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Nim Lasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nim Lasher.Power = 1
+? Bot1.Battlefield.Nim Lasher.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Nim Lasher.Power = 1
+Bot1.Battlefield.Nim Lasher.Toughness = 1

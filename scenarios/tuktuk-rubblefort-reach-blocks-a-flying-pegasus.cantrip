@@ -1,0 +1,40 @@
+# Tuktuk Rubblefort (0/3 defender, reach). Turn 1 Black Lotus (RRR) pays {2}{R}. Turn 2 Bot2 casts a Concordia Pegasus (1/3 flying) from Pearl and Sapphire. On turn 4 the Pegasus attacks and Tuktuk blocks it: only reach (CR 702.17b) allows that block, and Bot1 takes no damage (20).
+
+[Bot1 Deck]
+Tuktuk Rubblefort
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Concordia Pegasus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tuktuk Rubblefort.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Concordia Pegasus.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Concordia Pegasus > Bot1)
+Bot1.Block(Tuktuk Rubblefort > Concordia Pegasus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Concordia Pegasus.Tapped = true

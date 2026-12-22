@@ -1,0 +1,23 @@
+# Reach Through Mists costs {U}. Only Mountains are on the battlefield, so the cast is refused for mana and nothing is drawn.
+
+[Bot1 Deck]
+Mountain
+Reach Through Mists
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Reach Through Mists.Cast(Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 6

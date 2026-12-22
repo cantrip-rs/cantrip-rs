@@ -1,0 +1,11 @@
+{
+  "name": "Muse Drake",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Drake",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,45 @@
+# Argothian Enchantress (0/1, shroud, {1}{G}): "whenever you cast an enchantment spell, draw a card" (CR 603.2). Bot1 casts it on
+# turn 1 with Black Lotus (green). On turn 3 Bot1 casts Journey to Nowhere ({1}{W}, an enchantment): the Enchantress draws a card,
+# and Journey exiles Bot2's Ornithopter. Bot1's hand goes 7 -> 4 -> 5 (draw) -> 4 (Island played) -> 3 (Journey) -> 4 (Enchantress).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Argothian Enchantress
+Journey to Nowhere
+Island x3
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Hand.Argothian Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Journey to Nowhere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ornithopter
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Argothian Enchantress.Toughness = 1

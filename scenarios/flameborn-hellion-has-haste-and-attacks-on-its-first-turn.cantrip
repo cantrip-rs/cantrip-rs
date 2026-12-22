@@ -1,0 +1,55 @@
+# Flameborn Hellion {5}{R}, 5/4 Hellion: "Haste. This creature attacks each combat if able." Cast on turn 1 for six mana: five Moxen
+# (Ruby R, Pearl, Sapphire, Jet, Emerald) and a Mountain played that turn. Haste lets it attack on turn 1: Bot2 (no creatures) takes 5,
+# 20 -> 15. The 5/4 body is on the battlefield with haste.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Flameborn Hellion
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flameborn Hellion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Flameborn Hellion > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Flameborn Hellion.Power = 5
+Bot1.Battlefield.Flameborn Hellion.Toughness = 4
+Bot1.Battlefield.Flameborn Hellion.Keywords = Haste

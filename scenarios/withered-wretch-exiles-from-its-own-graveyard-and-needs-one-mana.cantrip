@@ -1,0 +1,33 @@
+# Withered Wretch's ability can target any graveyard, including Bot1's own. On turn 3 Bot1 exiles its own sacrificed Black Lotus with
+# one Island's mana. Bot2's graveyard is untouched (empty). With no untapped source on turn 3 the ability is refused (Mana: short).
+
+[Bot1 Deck]
+Black Lotus
+Withered Wretch
+Island x5
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Hand.Withered Wretch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Withered Wretch.Activate(Target: Black Lotus; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Withered Wretch.Activate(Target: Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Black Lotus

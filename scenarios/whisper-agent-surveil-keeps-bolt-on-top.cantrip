@@ -1,0 +1,25 @@
+# Whisper Agent's surveil 1 may keep the top card on top: Lightning Bolt stays, so the library stays at 14 and the graveyard holds only the Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Whisper Agent
+Island x5
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Whisper Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | )
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 14

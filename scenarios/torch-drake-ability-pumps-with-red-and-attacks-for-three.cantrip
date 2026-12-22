@@ -1,0 +1,47 @@
+# Torch Drake: "{1}{R}: This creature gets +1/+0 until end of turn." Bot1 casts the Drake on turn 1. On turn 3 Mox Ruby (R) and Mox Sapphire pay
+# {1}{R}, so the Drake attacks as a 3/2 and Bot2 (no blockers) takes 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Torch Drake
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Torch Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Torch Drake.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Torch Drake.Power = 3
+? Bot1.Battlefield.Torch Drake.Toughness = 2
+Bot1.Attack(Torch Drake > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

@@ -1,0 +1,44 @@
+# Illusionary Servant is sacrificed only when it becomes a target. Here the same Thornwind Faeries ping goes to Bot2's FACE: the Servant is
+# not a target, so it stays on the battlefield (3/4, flying) and Bot2 takes 1 (19).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Thornwind Faeries
+Illusionary Servant
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thornwind Faeries.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Illusionary Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Thornwind Faeries.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Illusionary Servant.Power = 3
+Bot1.Battlefield.Illusionary Servant.Toughness = 4

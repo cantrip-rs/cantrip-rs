@@ -1,0 +1,35 @@
+# Bandage {W}: its prevention covers "the next 1 damage ... this turn" only (CR 514.2). Bot1 casts Bandage on turn 1, so the shield
+# is gone by turn 2: Bot2's Lightning Bolt at Bot1 on turn 2 deals all 3 (life 20 to 17), not 2. The draw from Bandage still
+# happens on turn 1 (hand 6 before the Bolt).
+
+[Bot1 Deck]
+Black Lotus
+Bandage
+Plains x22
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bandage.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand.Count = 6
+Bot2.Life = 20

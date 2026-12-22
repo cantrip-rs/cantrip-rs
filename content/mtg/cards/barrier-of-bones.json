@@ -1,0 +1,11 @@
+{
+  "name": "Barrier of Bones",
+  "manaCost": "{B}",
+  "type": "Creature — Skeleton Wall",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\nWhen this creature enters, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+  "keywords": [
+    "Defender"
+  ]
+}

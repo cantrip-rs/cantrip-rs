@@ -1,0 +1,33 @@
+# Messenger Falcons {2}{G/U}{W}: Bot1 has only three Moxen (Pearl, Emerald, Sapphire) on turn 1, so the four-mana cast is refused with !
+# (the draw never happens). The Falcons stays in hand, and Bot1's hand keeps the Falcons plus its three Islands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Messenger Falcons
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Messenger Falcons.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Messenger Falcons = (absent)
+Bot1.Hand.Count = 4

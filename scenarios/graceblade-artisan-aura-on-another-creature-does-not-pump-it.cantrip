@@ -1,0 +1,35 @@
+# Graceblade Artisan: only Auras attached to it count. Bot1 puts Rancor on its own Memnite (turn 1, Mox Emerald's G), so Rancor is an Aura attached to
+# another creature: Graceblade stays a 2/3 and the Memnite becomes a 3/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Graceblade Artisan
+Rancor
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Graceblade Artisan.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Graceblade Artisan.Power = 2
+Bot1.Battlefield.Graceblade Artisan.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 3

@@ -1,0 +1,35 @@
+# Obelisk of Bant, {3} artifact: its tap ability adds only green, white or blue, so an activation for black is refused and the
+# Obelisk stays untapped until it is tapped for blue.
+
+[Bot1 Deck]
+Obelisk of Bant
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Obelisk of Bant.Cast
+Bot1.Pass
+! Bot1.Battlefield.Obelisk of Bant.Activate(Color: Black)
+Bot1.Battlefield.Obelisk of Bant.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Obelisk of Bant.Tapped = true
+Bot1.Battlefield.Llanowar Elves = (absent)

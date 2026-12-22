@@ -1,0 +1,40 @@
+# Tar Pit Warrior (3/4, {2}{B}): when it becomes the target of a spell or ability, sacrifice it (CR 603.2, 701.21a). Black Lotus
+# pays its cost; Bot2's Giant Growth targets it, it is sacrificed and the Giant Growth fizzles.
+
+[Bot1 Deck]
+Black Lotus
+Tar Pit Warrior
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tar Pit Warrior.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Tar Pit Warrior)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tar Pit Warrior = (absent)
+[Expect]
+Bot1.Battlefield.Tar Pit Warrior = (absent)
+Bot1.Graveyard = Tar Pit Warrior; Black Lotus
+Bot2.Graveyard = Giant Growth

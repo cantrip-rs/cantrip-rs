@@ -1,0 +1,55 @@
+# Vine Trellis's mana ability taps it (CR 602.2). Bot1 taps it on turn 3 with Forest#2 to cast Grizzly Bears. It stays tapped through Bot2's turn 4
+# and untaps in Bot1's untap step on turn 5 (CR 502.2). Expect: tapped on turn 4, untapped on turn 5.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Vine Trellis
+Forest
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vine Trellis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Vine Trellis.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Vine Trellis.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Vine Trellis.Tapped = true
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Vine Trellis.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Vine Trellis.Tapped = false

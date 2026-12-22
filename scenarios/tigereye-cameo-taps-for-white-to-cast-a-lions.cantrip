@@ -1,0 +1,39 @@
+# Tigereye Cameo ({3} artifact, {T}: add {G} or {W}): cast on turn 1 with three Moxes. On turn 3 it taps for {W} (the Cameo's
+# choice of colour), which pays for a Savannah Lions; blue and red are refused. No land is played, so the Lions can only come from the Cameo.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Tigereye Cameo
+Savannah Lions
+Forest
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tigereye Cameo.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tigereye Cameo.Activate(Color: Blue)
+! Bot1.Battlefield.Tigereye Cameo.Activate(Color: Red)
+Bot1.Battlefield.Tigereye Cameo.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Tigereye Cameo; Savannah Lions
+Bot1.Battlefield.Tigereye Cameo.Tapped = true

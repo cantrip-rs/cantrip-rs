@@ -1,0 +1,36 @@
+# Bot2's Shock kills the 2/2 Phyrexian Germ Token on turn 2. The Sickleslicer stays on the battlefield unattached, and with no creature for it to
+# equip, the equip activation is refused (`!`) on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Sickleslicer
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sickleslicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Germ Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Germ Token = (absent)
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Koala-Sheep",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bear Sheep",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you gain 3 life."
+}

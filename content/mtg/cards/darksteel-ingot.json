@@ -1,0 +1,9 @@
+{
+  "name": "Darksteel Ingot",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{T}: Add one mana of any color.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

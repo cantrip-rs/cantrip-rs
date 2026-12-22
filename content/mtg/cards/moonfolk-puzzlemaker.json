@@ -1,0 +1,11 @@
+{
+  "name": "Moonfolk Puzzlemaker",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Moonfolk Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature becomes tapped, scry 1.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Shivan Zombie",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Phyrexian Barbarian Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from white"
+}

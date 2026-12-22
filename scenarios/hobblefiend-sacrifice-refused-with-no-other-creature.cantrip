@@ -1,0 +1,34 @@
+# Hobblefiend's ability needs "another creature" to sacrifice. Alone on the battlefield there is none, so the activation is refused (`!`)
+# and the Hobblefiend attacks as a plain 2/1 for 2 into an empty Bot2 board: Bot2 drops to 18.
+
+[Bot1 Deck]
+Black Lotus
+Hobblefiend
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hobblefiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Hobblefiend.Activate(Cost: short)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hobblefiend > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Hobblefiend.Power = 2

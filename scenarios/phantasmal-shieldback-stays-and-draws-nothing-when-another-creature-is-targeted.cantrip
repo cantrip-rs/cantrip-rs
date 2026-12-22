@@ -1,0 +1,44 @@
+# Phantasmal Shieldback (1/3) is untouched when Bot2's Giant Growth targets Bot1's Memnite: no trigger, no death, so no draw.
+# Bot1's hand is exactly the four Islands left after the Lotus, the Shieldback and the Memnite; the top card stays in the library.
+
+[Bot1 Deck]
+Black Lotus
+Phantasmal Shieldback
+Memnite
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Shieldback.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Phantasmal Shieldback.Power = 1
+Bot1.Battlefield.Phantasmal Shieldback.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Giant Growth

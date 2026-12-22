@@ -1,0 +1,11 @@
+{
+  "name": "Jewel-Eyed Cobra",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhen this creature dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

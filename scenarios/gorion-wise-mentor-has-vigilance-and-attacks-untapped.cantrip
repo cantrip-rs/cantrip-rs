@@ -1,0 +1,31 @@
+# Gorion, Wise Mentor has vigilance (Oracle): it attacks on turn 3 for 3
+# (Bot2 20 to 17, no blockers) and stays untapped afterwards.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Gorion, Wise Mentor
+Island x3
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gorion, Wise Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gorion, Wise Mentor > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Gorion, Wise Mentor.Tapped = false

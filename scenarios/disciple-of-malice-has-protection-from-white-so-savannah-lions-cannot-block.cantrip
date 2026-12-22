@@ -1,0 +1,54 @@
+# Disciple of Malice ({1}{B}, 1/2, protection from white): cast on turn 1 with Mox Jet and Mox Ruby. On turn 3 the attack is not blocked by
+# Savannah Lions, which is white, so the Disciple's 1 damage takes Bot2 from 20 to 19. The Disciple stays a 1/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Disciple of Malice
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disciple of Malice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Disciple of Malice > Bot2)
+! Bot2.Block(Savannah Lions > Disciple of Malice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Disciple of Malice.Power = 1
+Bot1.Battlefield.Disciple of Malice.Toughness = 2

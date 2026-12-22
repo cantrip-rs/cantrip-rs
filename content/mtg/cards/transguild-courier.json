@@ -1,0 +1,8 @@
+{
+  "name": "Transguild Courier",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Transguild Courier is all colors."
+}

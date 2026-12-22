@@ -1,0 +1,53 @@
+# Bitterthorn's equip {3} moves it from the Germ to Grizzly Bears on turn 3: the Bears (2/2) becomes 3/3 with the +1/+1, and the Germ, now a
+# 0/0 with nothing attached, dies. The battlefield is 7 (Plains, Forest, three Moxen, Bitterthorn, Bears).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Bitterthorn, Nissa's Animus
+Grizzly Bears
+Forest
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bitterthorn, Nissa's Animus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bitterthorn, Nissa's Animus.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Bitterthorn, Nissa's Animus.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Count = 7

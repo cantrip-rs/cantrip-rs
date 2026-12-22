@@ -1,0 +1,35 @@
+# Whispering Shade has swampwalk. Once Bot2 controls a Swamp (played on
+# turn 2), Bot2's Memnite cannot block it: the block is refused, and
+# Shade deals 1 (Bot2 20 to 19).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Whispering Shade
+Mox Jet
+Island x3
+Island x20
+[Bot2 Deck]
+Swamp
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whispering Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Whispering Shade > Bot2)
+! Bot2.Block(Memnite > Whispering Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

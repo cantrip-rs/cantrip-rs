@@ -1,0 +1,47 @@
+# Fleetwheel Cruiser (5/3 trample, haste; Crew 2) is a creature only from its ETB until end of turn. Turn 1 it attacks as a creature for 5: 20 -> 15.
+# On turn 3 it is a noncreature Vehicle with Crew 2 that is not crewed: its attack is refused (!), and Memnite attacks for 1: 15 -> 14.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Fleetwheel Cruiser
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fleetwheel Cruiser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Fleetwheel Cruiser > Bot2)
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Fleetwheel Cruiser.Types = Artifact
+! Bot1.Attack(Fleetwheel Cruiser > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Fleetwheel Cruiser.Types = Artifact
+Bot1.Battlefield.Fleetwheel Cruiser.Tapped = false

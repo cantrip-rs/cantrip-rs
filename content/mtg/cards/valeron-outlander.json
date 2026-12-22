@@ -1,0 +1,8 @@
+{
+  "name": "Valeron Outlander",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Protection from black"
+}

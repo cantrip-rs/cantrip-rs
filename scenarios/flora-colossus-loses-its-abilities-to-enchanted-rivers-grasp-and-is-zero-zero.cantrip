@@ -1,0 +1,78 @@
+# Flora Colossus (*/*, power and toughness each equal the lands Bot1 controls; hexproof). Bot1 casts Enchanted River's Grasp on its
+# own Colossus (an opponent could not target it): the Aura's static "loses all abilities" ends the characteristic-defining
+# ability, so the Colossus is a 0/0 (CR 613.4, 604.3). Bot1 answers the Grasp with Giant Growth (+3/+3 until end of turn), which
+# resolves first: the Colossus is a 5/5 with its abilities, then 3/3 without them (the Grasp taps it). Checked at the end of turn 7,
+# once the Grasp has resolved and before the pump ends (the 0/0 death at cleanup is not shown here).
+# Bot1 has two Forests on turn 3 (the Colossus is cast as a 2/2), Giant Growth is drawn on turn 5 and the Grasp on turn 7.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Flora Colossus
+Forest
+Giant Growth
+Enchanted River's Grasp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Flora Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flora Colossus.Power = 2
+? Bot1.Battlefield.Flora Colossus.Toughness = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Enchanted River's Grasp.Cast(Flora Colossus)
+Bot1.Hand.Giant Growth.Cast(Flora Colossus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flora Colossus.Power = 5
+? Bot1.Battlefield.Flora Colossus.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flora Colossus.Power = 3
+? Bot1.Battlefield.Flora Colossus.Toughness = 3
+? Bot1.Battlefield.Flora Colossus.Tapped = true
+? Bot1.Battlefield.Flora Colossus.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Flora Colossus.Power = 3
+Bot1.Battlefield.Flora Colossus.Toughness = 3
+Bot1.Battlefield.Flora Colossus.Tapped = true
+Bot1.Battlefield.Flora Colossus.Keywords = (absent)

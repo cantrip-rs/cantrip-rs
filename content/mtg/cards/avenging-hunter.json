@@ -1,0 +1,11 @@
+{
+  "name": "Avenging Hunter",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Dragon Ranger",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature enters, you take the initiative.",
+  "keywords": [
+    "Trample"
+  ]
+}

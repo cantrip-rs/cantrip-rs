@@ -1,0 +1,8 @@
+{
+  "name": "Saberclaw Golem",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Golem",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "{R}: This creature gains first strike until end of turn."
+}

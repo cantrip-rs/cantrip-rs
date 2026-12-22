@@ -1,0 +1,8 @@
+{
+  "name": "Galadhrim Guide",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, scry 2."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Wakandan Shield Guard",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a 1/1 white Soldier creature token."
+}

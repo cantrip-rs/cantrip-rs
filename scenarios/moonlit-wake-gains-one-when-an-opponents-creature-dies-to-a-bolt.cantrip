@@ -1,0 +1,52 @@
+# Moonlit Wake ({2}{W}; whenever a creature dies, you gain 1 life). It says "a creature", not "your creature": on turn 3 Bot1 casts the Wake (Mox Pearl + two Plains),
+# then casts Lightning Bolt (Mox Ruby) at Bot2's Grizzly Bears. The Bears dies and Bot1 gains 1 life (20 -> 21), although the dying creature was Bot2's.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Moonlit Wake
+Lightning Bolt
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Moonlit Wake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Graveyard = Grizzly Bears; Black Lotus

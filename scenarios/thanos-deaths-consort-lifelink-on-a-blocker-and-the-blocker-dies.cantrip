@@ -1,0 +1,42 @@
+# Thanos (3/3 lifelink) attacks on turn 3 and Bot2's Ornithopter (0/2) blocks. Thanos deals 3 damage to the blocker: lifelink gains
+# 3 (Bot1 20 -> 23) even though the damage went to a creature. The Ornithopter dies, so Thanos gets a counter (4/4). Bot2 takes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Thanos, Death's Consort
+Island x4
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thanos, Death's Consort.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thanos, Death's Consort > Bot2)
+Bot2.Block(Ornithopter > Thanos, Death's Consort)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Thanos, Death's Consort.Power = 4

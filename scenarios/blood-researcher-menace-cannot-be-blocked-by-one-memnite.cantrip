@@ -1,0 +1,43 @@
+# Blood Researcher (2/2 menace): can't be blocked except by two or more creatures (CR 702.110b). Turn 3: it attacks and Bot2's lone Memnite cannot block it; the 2 damage goes through: Bot2 20 -> 18.
+
+[Bot1 Deck]
+Blood Researcher
+Mox Jet
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blood Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blood Researcher > Bot2)
+! Bot2.Block(Memnite > Blood Researcher)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Tapped = false

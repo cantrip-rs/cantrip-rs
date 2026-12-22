@@ -1,0 +1,33 @@
+# Jackhammer: "Equip {2}" (CR 702.6a, 118.1, 601.2f). Black Lotus makes three red: Jackhammer's {1}{R} takes two, leaving one, and Jackhammer has resolved,
+# so the equip is refused for want of mana (Mana: short) and Jackhammer stays unattached. Mox Jet then makes the second mana and the equip is paid.
+
+[Bot1 Deck]
+Jackhammer
+Ornithopter
+Black Lotus
+Mox Jet
+Island x3
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jackhammer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Jackhammer.Activate(Ability: Equip; Ornithopter; Mana: short)
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jackhammer.Activate(Ability: Equip; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jackhammer.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2

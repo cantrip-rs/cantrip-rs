@@ -1,0 +1,46 @@
+# Jungle Troll, {1}{R}{G} 2/1: "{R}: Regenerate this creature." Bot2 Bolts the Troll; Bot1 pays {R} from its Mountain in response,
+# so the Troll survives the damage as a tapped creature with no damage.
+
+[Bot1 Deck]
+Jungle Troll
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jungle Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jungle Troll)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Jungle Troll.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jungle Troll.Tapped = true
+Bot1.Battlefield.Jungle Troll.Damage = 0
+Bot2.Graveyard = Lightning Bolt

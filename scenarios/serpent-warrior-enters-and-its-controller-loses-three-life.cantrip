@@ -1,0 +1,33 @@
+# Serpent Warrior ({2}{B}, 3/3): when it enters its controller loses 3 life (not damage). Two Moxen and the Jet's black pay for it on turn 1:
+# Bot1 goes from 20 to 17 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Serpent Warrior
+Swamp
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Serpent Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Battlefield.Serpent Warrior.Power = 3
+Bot1.Battlefield.Serpent Warrior.Toughness = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Pteron Ghost",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dinosaur Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nSacrifice this creature: Regenerate target artifact.",
+  "keywords": [
+    "Flying"
+  ]
+}

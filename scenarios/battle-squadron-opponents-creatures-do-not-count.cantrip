@@ -1,0 +1,37 @@
+# Battle Squadron's power and toughness count only the creatures Bot1 controls: Bot2's Memnite and Ornithopter (both cast on turn 2) do not
+# count, so the Squadron is 1/1 on turn 3, with Bot1's creature alone.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Battle Squadron
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Battle Squadron.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Battle Squadron.Power = 1
+Bot1.Battlefield.Battle Squadron.Toughness = 1

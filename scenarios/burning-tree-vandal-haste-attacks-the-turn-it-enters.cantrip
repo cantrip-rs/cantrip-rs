@@ -1,0 +1,42 @@
+# Burning-Tree Vandal with riot haste: it enters with haste (no +1/+1 counter), so it attacks on turn 1 as a 2/1 for 2.
+# The attack trigger is declined, so nothing is discarded.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Burning-Tree Vandal
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Burning-Tree Vandal.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Burning-Tree Vandal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Burning-Tree Vandal.Power = 2
+Bot1.Battlefield.Burning-Tree Vandal.Counters.PlusOnePlusOne = (absent)

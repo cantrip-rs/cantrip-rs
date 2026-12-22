@@ -1,0 +1,33 @@
+# Eyekite: "This creature gets +2/+0 as long as you've drawn two or more cards this turn." On turn 3 Bot1 draws only its turn-3 draw step card and
+# casts nothing that draws: Eyekite stays 1/2.
+
+[Bot1 Deck]
+Mox Sapphire
+Eyekite
+Ancestral Recall
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eyekite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot1.Battlefield.Eyekite.Power = 1
+Bot1.Battlefield.Eyekite.Toughness = 2
+Bot1.Hand = Ancestral Recall; Island; Island; Island

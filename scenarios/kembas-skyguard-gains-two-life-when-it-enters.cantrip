@@ -1,0 +1,34 @@
+# Kemba's Skyguard: its enters trigger gains its controller 2 life (20 to 22) on turn 3, when Bot1 casts it with Mox Pearl and
+# two Plains. Bot2 has no spell, so the only life change is the Skyguard's trigger, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Kemba's Skyguard
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kemba's Skyguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield = Mox Pearl; Plains; Plains; Kemba's Skyguard

@@ -1,0 +1,11 @@
+{
+  "name": "Enraged Huorn",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Treefolk",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Trample\nWhen this creature enters, the Ring tempts you.",
+  "keywords": [
+    "Trample"
+  ]
+}

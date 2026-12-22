@@ -1,0 +1,41 @@
+# Leyline Prowler: "{T}: Add one mana of any color." Turn 1: Forest and Black Lotus. Turn 3: Swamp; Black Lotus gives BBB, Forest pays {G}, and the Prowler is cast.
+# Turn 5: the Prowler, no longer summoning sick, taps for blue (its colour choice). The untapped Forest adds {G}; the pool holds {U}{G}, so the colour
+# was chosen for the Prowler and the Forest gave green. The Prowler is tapped afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Leyline Prowler
+Forest
+Swamp
+Swamp
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Leyline Prowler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Leyline Prowler.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {U}{G}
+
+[Expect]
+Bot1.Battlefield.Leyline Prowler.Tapped = true
+Bot1.Battlefield.Leyline Prowler.Power = 2
+Bot1.Battlefield.Leyline Prowler.Toughness = 3

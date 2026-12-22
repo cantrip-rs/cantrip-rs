@@ -1,0 +1,62 @@
+# Crimson Fleet Commodore (5/2 Trample; {3}{R}). It is cast on turn 3 (Mox Ruby, Mox Pearl, two Mountains). On turn 5 it attacks and Bot2's Grizzly Bears (2/2) blocks:
+# 2 of the 5 damage is lethal to the Bears and the other 3 tramples over to Bot2 (20 -> 17); the Bears deal 2 to the 5/2 Commodore, which dies too (CR 702.19b).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Crimson Fleet Commodore
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crimson Fleet Commodore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Crimson Fleet Commodore > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Crimson Fleet Commodore)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Graveyard = Crimson Fleet Commodore

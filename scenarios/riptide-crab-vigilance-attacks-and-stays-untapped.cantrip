@@ -1,0 +1,44 @@
+# Riptide Crab has vigilance: cast on turn 5, it attacks alone on turn 7 for 1 (Bot2 to 19) and is still untapped afterwards.
+
+[Bot1 Deck]
+Plains
+Island
+Island
+Riptide Crab
+Island
+Island
+Island
+Island
+Island
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Riptide Crab.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Riptide Crab > Bot2)
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Riptide Crab.Tapped = false

@@ -1,0 +1,50 @@
+# Colos Yearling, {2}{R} 1/1: {R} gives it +1/+0 until end of turn. Bot1 spends its untapped Mox Ruby on the pump, so the Yearling
+# is 2/1, stays unblockable against Bot2's Mountain, and deals 2 to Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Colos Yearling
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Colos Yearling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Colos Yearling.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Colos Yearling > Bot2)
+! Bot2.Block(Memnite > Colos Yearling)
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Colos Yearling.Power = 2
+Bot1.Battlefield.Colos Yearling.Toughness = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Trusty Machete",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+1.\nEquip {2}"
+}

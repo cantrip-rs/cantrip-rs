@@ -1,0 +1,34 @@
+# Cinderbones ({2}{B}, 1/1 Wither, "{1}{B}: Regenerate this creature."): cast on turn 1 with Lotus Petal's one-shot B plus Mox Pearl and Mox Sapphire, so Bot1 has
+# no black source left. On turn 3 four Moxen (W, U, G, R) are untapped, enough for the {1} and more, but no B: the regeneration is refused (`Mana: short`).
+
+[Bot1 Deck]
+Lotus Petal
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Cinderbones
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cinderbones.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cinderbones.Activate(Mana: short)
+? Bot1.Battlefield.Cinderbones.Power = 1
+
+[Expect]
+Bot1.Battlefield.Cinderbones.Power = 1

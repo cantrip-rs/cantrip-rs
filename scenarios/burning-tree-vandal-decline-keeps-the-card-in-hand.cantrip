@@ -1,0 +1,46 @@
+# Burning-Tree Vandal: the attack trigger is "may discard a card. If you do, draw a card." Bot1 declines, so nothing is discarded
+# and Bot2 still takes the 3 damage from the counter-sized Vandal on turn 3.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Burning-Tree Vandal
+Island
+Island
+Island
+Lightning Bolt
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Burning-Tree Vandal.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Burning-Tree Vandal > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Burning-Tree Vandal.Power = 3

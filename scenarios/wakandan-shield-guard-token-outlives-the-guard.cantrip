@@ -1,0 +1,36 @@
+# Wakandan Shield Guard (1/1): Bot2's Shock kills the Guard on turn 2, and the Soldier token its enters trigger made on turn 1
+# stays on the battlefield. The token is not sacrificed or tied to the Guard, so it is still a 1/1 Soldier.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Wakandan Shield Guard
+Plains x17
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wakandan Shield Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Wakandan Shield Guard)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Soldier Token
+Bot1.Graveyard = Wakandan Shield Guard
+Bot1.Battlefield.Soldier Token.Power = 1

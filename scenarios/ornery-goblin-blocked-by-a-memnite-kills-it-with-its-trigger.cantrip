@@ -1,0 +1,30 @@
+# Ornery Goblin has the same blocked-trigger as Ashmouth Hound: a Memnite that blocks it takes 1 damage on becoming blocked and dies before combat damage, so the Goblin is still a 2/1.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Ornery Goblin
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ornery Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornery Goblin > Bot2)
+Bot2.Block(Memnite > Ornery Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Ornery Goblin.Power = 2

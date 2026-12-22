@@ -1,0 +1,11 @@
+{
+  "name": "Battle Squadron",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Goblin",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Flying\nBattle Squadron's power and toughness are each equal to the number of creatures you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

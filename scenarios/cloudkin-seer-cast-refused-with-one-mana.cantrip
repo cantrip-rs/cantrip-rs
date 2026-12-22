@@ -1,0 +1,27 @@
+# Cloudkin Seer costs three, so Mox Jet's single black mana cannot pay for it: the cast is refused on turn 1 (`!`), so the Seer never
+# reaches the battlefield and its enter-the-battlefield draw never happens.
+
+[Bot1 Deck]
+Mox Jet
+Cloudkin Seer
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Cloudkin Seer.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cloudkin Seer = (absent)
+Bot1.Battlefield.Count = 1

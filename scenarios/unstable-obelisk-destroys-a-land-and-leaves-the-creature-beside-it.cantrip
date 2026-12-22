@@ -1,0 +1,62 @@
+# Unstable Obelisk's "{7}, {T}, Sacrifice this artifact: Destroy target permanent" is not limited to creatures: on turn 3 Bot1 has only 6 mana without the Obelisk
+# (refused with !), then adds Black Lotus (3) for 9 and destroys Bot2's Plains, a land; the Savannah Lions beside it survives, the Obelisk and the Lotus are in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Swamp
+Unstable Obelisk
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Unstable Obelisk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Unstable Obelisk.Activate(Cost: short; Ability: Destroy)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Unstable Obelisk.Activate(Bot2.Battlefield.Plains; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Plains = (absent)
+Bot2.Battlefield.Savannah Lions.Tapped = false
+Bot2.Graveyard = Plains
+Bot1.Graveyard = Unstable Obelisk; Black Lotus
+Bot1.Battlefield.Unstable Obelisk = (absent)

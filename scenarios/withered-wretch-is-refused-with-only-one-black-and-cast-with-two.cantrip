@@ -1,0 +1,27 @@
+# Withered Wretch costs {B}{B}: Mox Jet, Mox Ruby give the right number of mana but not the colours, so the cast is refused (Mana: short);
+# then Swamp (still in hand) supplies the missing colour and Withered Wretch resolves.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Withered Wretch
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Withered Wretch.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Withered Wretch.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Withered Wretch.Tapped = false

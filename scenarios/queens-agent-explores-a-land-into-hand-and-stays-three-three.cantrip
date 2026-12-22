@@ -1,0 +1,48 @@
+# Queen's Agent (3/3, {5}{B}, lifelink; "when this creature enters, it explores"): the top card of Bot1's library is a Plains, a land,
+# so explore puts it into Bot1's hand and the Agent gets no +1/+1 counter (3/3). Bot1 pays six from five Moxen and a Swamp on turn 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Queen's Agent
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Queen's Agent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Library.Count = 20
+Bot1.Battlefield.Queen's Agent.Power = 3
+Bot1.Battlefield.Queen's Agent.Toughness = 3
+Bot1.Life = 20

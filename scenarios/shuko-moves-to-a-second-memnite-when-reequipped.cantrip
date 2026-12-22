@@ -1,0 +1,46 @@
+# Shuko equipped to the first Memnite (power 2), then re-equipped to the second Memnite, which becomes 2/1 while the first returns to 1/1.
+# Equip is sorcery speed: on Bot2's turn 2 Bot1's Shuko has no offered equip and the attempt is refused with a plain `!`.
+
+[Bot1 Deck]
+Plains
+Memnite
+Memnite
+Shuko
+Plains x14
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shuko.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+! Bot1.Battlefield.Shuko.Activate(Ability: Equip; Memnite#1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shuko.Activate(Ability: Equip; Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Shuko.Activate(Ability: Equip; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 1
+? Bot1.Battlefield.Memnite#2.Power = 2
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 2
+Bot1.Life = 20

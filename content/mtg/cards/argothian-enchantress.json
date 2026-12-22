@@ -1,0 +1,11 @@
+{
+  "name": "Argothian Enchantress",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Shroud (This creature can't be the target of spells or abilities.)\nWhenever you cast an enchantment spell, draw a card.",
+  "keywords": [
+    "Shroud"
+  ]
+}

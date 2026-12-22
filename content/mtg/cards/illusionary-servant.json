@@ -1,0 +1,11 @@
+{
+  "name": "Illusionary Servant",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Illusion",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature becomes the target of a spell or ability, sacrifice it.",
+  "keywords": [
+    "Flying"
+  ]
+}

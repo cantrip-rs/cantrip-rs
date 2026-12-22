@@ -1,0 +1,6 @@
+{
+  "name": "Grasp of Fate",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield. (Those permanents return under their owners' control.)"
+}

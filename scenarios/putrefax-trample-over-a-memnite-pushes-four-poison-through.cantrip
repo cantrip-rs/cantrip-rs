@@ -1,0 +1,46 @@
+# Putrefax (5/3 trample, haste, infect). Turn 3: Black Lotus (GGG), Mox Emerald and Mox Jet pay {3}{G}{G}; it attacks at once. Bot2's Memnite (1/1) blocks. Lethal damage to Memnite is 1 (CR 702.19b), the other 4 trample over as poison counters (CR 702.90b, 702.19b): Bot2 poison 4, life still 20, and Memnite is dead.
+
+[Bot1 Deck]
+Putrefax
+Black Lotus
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Putrefax.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Putrefax > Bot2)
+Bot2.Block(Memnite > Putrefax)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 4
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)

@@ -1,0 +1,32 @@
+# Phantasmal Bear: "When this creature becomes the target of a spell or ability, sacrifice it" (CR 603.2). Here an ABILITY targets it:
+# Bot1's Honed Khopesh equip ({1}, CR 301.5c) targets the Bear, so the Bear is sacrificed. Black Lotus (3 blue) pays the Bear's {U},
+# the Khopesh's {1} and the equip's {1}, and the Khopesh stays unattached.
+
+[Bot1 Deck]
+Black Lotus
+Phantasmal Bear
+Honed Khopesh
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Honed Khopesh.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+Bot1.Battlefield.Honed Khopesh.Activate(Bot1.Battlefield.Phantasmal Bear; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Phantasmal Bear = (absent)
+Bot1.Graveyard = Phantasmal Bear; Black Lotus
+Bot1.Battlefield.Honed Khopesh.Types = Artifact

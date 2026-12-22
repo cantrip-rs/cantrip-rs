@@ -1,0 +1,26 @@
+# Steward of Valeron's {T}: add {G} needs the tap symbol (CR 302.6, 602.5a): on the turn it is cast it is summoning sick, so the
+# mana ability is refused and the Steward stays a 2/2 untapped creature.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Steward of Valeron
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steward of Valeron.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Steward of Valeron.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Steward of Valeron.Power = 2
+Bot1.Battlefield.Steward of Valeron.Tapped = false

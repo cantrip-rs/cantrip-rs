@@ -1,0 +1,57 @@
+# Skeletal Changeling ({1}{B}, "{1}{B}: Regenerate this creature"). Turn 1: with only Mox Sapphire the cast is one mana short; with Sapphire and Mox Ruby
+# there are two mana but no black, so it is refused again (CR 601.2f, 118.3); with Mox Jet it is cast. Turn 3: Jet is tapped away (its mana empties at the end
+# of the phase), so Sapphire and Ruby cannot pay {B} for the regeneration. Turn 5: Sapphire and Ruby are tapped away, leaving Jet alone, one mana short.
+# Turn 7: Jet and Sapphire pay, and the ability is taken.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Skeletal Changeling
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Skeletal Changeling.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Skeletal Changeling.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skeletal Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Skeletal Changeling.Activate(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Skeletal Changeling.Activate(Mana: short)
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Skeletal Changeling.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = false

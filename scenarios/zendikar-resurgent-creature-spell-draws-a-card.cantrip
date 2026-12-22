@@ -1,0 +1,47 @@
+# Zendikar Resurgent's second ability: "Whenever you cast a creature spell, draw a card." Turn 1 Bot1 casts the enchantment the same way as the
+# mana scenario and holds the Forest untapped. On turn 3 the draw step gives Bot1 the Ornithopter; tapping the Forest yields {G}{G} via the
+# mana trigger, so the creature spell is cast and its draw trigger resolves: Bot1's hand becomes the Swamp from the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Zendikar Resurgent
+Forest
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Zendikar Resurgent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Swamp
+
+[Expect]
+Bot1.Hand = Swamp
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Zendikar Resurgent.Types = Enchantment

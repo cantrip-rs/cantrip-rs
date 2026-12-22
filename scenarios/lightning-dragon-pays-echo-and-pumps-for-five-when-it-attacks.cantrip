@@ -1,0 +1,64 @@
+# Lightning Dragon (4/4, {2}{R}{R}, flying, echo {2}{R}{R}, "{R}: +1/+0"): cast on turn 3 with Mox Ruby, Mox Jet and two Mountains.
+# On turn 5 Bot1 pays the echo with four lands (Mox Ruby, Mox Jet, two Mountains), plays a third Mountain, spends its {R} to make the
+# Dragon 5/4, and it attacks for 5 (Bot2 20 -> 15): Bot2's Memnite, a ground creature on the battlefield since turn 2, is refused as a blocker (flying).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Lightning Dragon
+Mountain
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Dragon.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.PayCost
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Lightning Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Dragon.Power = 5
+Bot1.Attack(Lightning Dragon > Bot2)
+! Bot2.Block(Memnite > Lightning Dragon)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Lightning Dragon.Power = 5
+Bot1.Battlefield.Lightning Dragon.Toughness = 4

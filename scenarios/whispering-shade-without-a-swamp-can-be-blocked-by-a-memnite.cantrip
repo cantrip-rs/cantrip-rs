@@ -1,0 +1,36 @@
+# Whispering Shade's swampwalk (Oracle) applies only when the defender has a
+# Swamp. Bot2 has none, so its Memnite may block: Shade (1/1) and Memnite
+# (1/1) trade, and Bot2 stays at 20.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Whispering Shade
+Mox Jet
+Island x3
+Island x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whispering Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Whispering Shade > Bot2)
+Bot2.Block(Memnite > Whispering Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Whispering Shade = (absent)

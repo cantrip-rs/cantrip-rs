@@ -1,0 +1,41 @@
+# Prophet of the Peak (CR 701.22a): on entering, scry 2. Lightning Bolt and Counterspell are the top two; Counterspell is kept on top and
+# Lightning Bolt goes to the bottom, below Mountain, so the library reads Counterspell, Mountain, Lightning Bolt. Cost {6}: Black Lotus (3) and three Moxen.
+
+[Bot1 Deck]
+Prophet of the Peak
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Lightning Bolt
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prophet of the Peak.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Counterspell; Mountain; Lightning Bolt
+Bot1.Battlefield.Prophet of the Peak.Power = 5
+Bot1.Battlefield.Prophet of the Peak.Toughness = 5

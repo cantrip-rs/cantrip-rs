@@ -1,0 +1,29 @@
+# Siren Lookout explores on entering. Bot1's library holds only Memnite (not a land), so the Lookout gets a +1/+1 counter and the revealed
+# card stays in Bot1's library (put back or graveyard). It becomes a 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Siren Lookout
+Island x5
+Memnite x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Siren Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Siren Lookout.Power = 2
+Bot1.Battlefield.Siren Lookout.Toughness = 3

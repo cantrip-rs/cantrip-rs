@@ -1,0 +1,49 @@
+# Havengul Vampire's "Whenever another creature dies, put a +1/+1 counter on this creature." On turn 3 Memnite (1/1) attacks alone and
+# is blocked by Bot2's Grizzly Bears (2/2): Memnite dies, a creature other than Havengul, so Havengul becomes 3/3. Havengul itself
+# does not attack, so no damage trigger is involved.
+
+[Bot1 Deck]
+Black Lotus
+Havengul Vampire
+Memnite
+Island x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Havengul Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Bot2.Battlefield.Grizzly Bears > Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Havengul Vampire.Power = 3
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Havengul Vampire.Power = 3
+Bot1.Battlefield.Havengul Vampire.Toughness = 3
+Bot1.Graveyard = Memnite; Black Lotus

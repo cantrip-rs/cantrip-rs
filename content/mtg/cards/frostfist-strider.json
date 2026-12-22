@@ -1,0 +1,8 @@
+{
+  "name": "Frostfist Strider",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Elemental Giant",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\nWhen this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)"
+}

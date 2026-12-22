@@ -1,0 +1,26 @@
+# Survivors' Encampment: {T}: add {C} taps only the land. The colourless ability needs no creature, so Memnite stays untapped and
+# pays nothing; Greataxe ({1}) is cast with the colourless mana.
+
+[Bot1 Deck]
+Survivors' Encampment
+Memnite
+Greataxe
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Survivors' Encampment.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Survivors' Encampment.Activate(Ability: Add {C})
+Bot1.Hand.Greataxe.Cast
+
+[Expect]
+Bot1.Battlefield.Survivors' Encampment.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false

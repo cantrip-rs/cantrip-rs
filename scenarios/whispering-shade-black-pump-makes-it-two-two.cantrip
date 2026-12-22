@@ -1,0 +1,31 @@
+# Whispering Shade's {B}: +1/+1 (CR 613.4c): cast on turn 1 for {3}{B} with Black Lotus (three black) and Mox Jet, it is a 1/1. On turn 3 a Swamp's {B} pays for the pump, so it attacks as a 2/2 and Bot2 goes from 20 to 18.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Whispering Shade
+Swamp
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whispering Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Whispering Shade.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Whispering Shade > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Whispering Shade.Toughness = 2

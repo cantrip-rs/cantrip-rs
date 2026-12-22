@@ -1,0 +1,39 @@
+# Sprinting Warbrute ({4}{R}, 5/4, "This creature attacks each combat if able.", Dash {3}{R}): dashed for four Moxen (R from Mox Ruby) on turn 1,
+# it has haste and attacks at once for 5: Bot2 20 -> 15. At the end step it returns to its owner's hand (CR 702.109a), so on turn 2 it is in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Sprinting Warbrute
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sprinting Warbrute.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Sprinting Warbrute.Keywords = Haste
+! Bot1.Attack()
+Bot1.Attack(Sprinting Warbrute > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 15
+[T2 Bot2.Main1]
+? Bot1.Hand = Mountain; Mountain; Sprinting Warbrute
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand = Mountain; Mountain; Sprinting Warbrute

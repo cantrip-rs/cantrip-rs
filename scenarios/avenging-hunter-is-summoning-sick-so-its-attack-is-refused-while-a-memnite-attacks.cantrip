@@ -1,0 +1,49 @@
+# Avenging Hunter (5 mana, trample) cast on turn 3 with Black Lotus (green) and two Forests is summoning sick (CR 302.6): it came under
+# Bot1's control this turn, so attacking with it is refused, while the Memnite (on the battlefield since turn 1) attacks normally
+# and Bot2 goes 20 -> 19.
+
+[Bot1 Deck]
+Forest
+Forest
+Memnite
+Black Lotus
+Avenging Hunter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Avenging Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Avenging Hunter > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Avenging Hunter.Tapped = false

@@ -1,0 +1,6 @@
+{
+  "name": "Seashell Cameo",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {W} or {U}."
+}

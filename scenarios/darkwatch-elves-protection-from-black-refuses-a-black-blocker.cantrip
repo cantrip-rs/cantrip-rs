@@ -1,0 +1,40 @@
+# Darkwatch Elves {2}{G}, 2/2, protection from black (CR 702.16): Gutter Skulk, a black creature, cannot block it, so the turn-3 attack
+# goes through for 2 (Bot2 life 18).
+
+[Bot1 Deck]
+Darkwatch Elves
+Black Lotus
+Forest
+Mountain
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Darkwatch Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Darkwatch Elves > Bot2)
+! Bot2.Block(Gutter Skulk > Darkwatch Elves)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 18

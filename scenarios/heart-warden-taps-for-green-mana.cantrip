@@ -1,0 +1,36 @@
+# Heart Warden's {T}: Add {G} is a mana ability (CR 605.1a) and needs no stack. Once it is out of summoning sickness on Bot1's turn 3,
+# tapping it puts exactly one green in Bot1's pool, and the Warden is tapped afterward.
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Heart Warden
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Heart Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Heart Warden.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Heart Warden.Tapped = true
+Bot1.Life = 20
+Bot2.Life = 20

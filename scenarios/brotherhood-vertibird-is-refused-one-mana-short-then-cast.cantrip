@@ -1,0 +1,32 @@
+# Brotherhood Vertibird costs {3}. With 2 Moxen on the battlefield the cast is one mana short and is refused (CR 601.2f, 118.3); a 3th Mox is cast and the 3 Moxen pay for it.
+
+[Bot1 Deck]
+Brotherhood Vertibird
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Brotherhood Vertibird.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brotherhood Vertibird.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brotherhood Vertibird.Tapped = false

@@ -1,0 +1,12 @@
+{
+  "name": "Spellheart Chimera",
+  "manaCost": "{1}{U}{R}",
+  "type": "Creature — Chimera",
+  "power": "*",
+  "toughness": 3,
+  "oracleText": "Flying, trample\nSpellheart Chimera's power is equal to the number of instant and sorcery cards in your graveyard.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

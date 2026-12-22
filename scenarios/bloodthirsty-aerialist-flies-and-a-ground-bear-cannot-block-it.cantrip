@@ -1,0 +1,42 @@
+# Bloodthirsty Aerialist (2/3 flying, {1}{B}{B}): Black Lotus casts it on turn 1. On turn 3 it attacks and Bot2's Grizzly Bears
+# (no flying or reach) cannot block it (CR 702.9b): the block is refused and Bot2 takes 2 (20 -> 18).
+
+[Bot1 Deck]
+Black Lotus
+Bloodthirsty Aerialist
+Island x5
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Black)
+Bot1.Hand.Bloodthirsty Aerialist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloodthirsty Aerialist > Bot2)
+! Bot2.Block(Grizzly Bears > Bloodthirsty Aerialist)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18

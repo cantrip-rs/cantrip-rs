@@ -1,0 +1,11 @@
+{
+  "name": "Grey Havens Navigator",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elf Pilot",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, scry 1.",
+  "keywords": [
+    "Flash"
+  ]
+}

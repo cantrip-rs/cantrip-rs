@@ -1,0 +1,23 @@
+# Haze of Pollen (cycling {3}): from hand with only 2 mana (Mox Emerald, Mox Jet) the ability is refused (Mana: short), one short of the cost. The card stays in the hand and nothing is drawn.
+# The Mox is on the battlefield, so the hand is seven minus the Moxen.
+
+[Bot1 Deck]
+Haze of Pollen
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Haze of Pollen.Activate(Ability: Cycling; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard =

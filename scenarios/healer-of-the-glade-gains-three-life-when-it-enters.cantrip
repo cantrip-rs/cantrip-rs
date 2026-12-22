@@ -1,0 +1,25 @@
+# Healer of the Glade: "When this creature enters, you gain 3 life." Cast for {G} with Moxen, Bot1 goes from 20 to 23 and Bot2 stays at 20.
+# Corner: the same card cast by Bot2 gains Bot2 the life, and Bot1 stays at 23 (the trigger gains its controller's life only).
+
+[Bot1 Deck]
+Mox Emerald
+Healer of the Glade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Healer of the Glade.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Healer of the Glade.Tapped = false

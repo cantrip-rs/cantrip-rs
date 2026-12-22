@@ -1,0 +1,41 @@
+# Pheres-Band Brawler: "When this creature enters, it fights up to one target creature you don't control" (CR 115.1b, 601.2c, 701.12).
+# Bot2 has an Ornithopter (a legal target) and Bot1 has one too (not legal: "you don't control"). The target prompt refuses Bot1's own Ornithopter and Bot2 itself
+# (a player, not a creature), then Bot1 chooses no target: nobody fights and neither Brawler nor Bot2's Ornithopter has any damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Pheres-Band Brawler
+Ornithopter
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pheres-Band Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Pheres-Band Brawler.Damage = 0

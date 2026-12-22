@@ -1,0 +1,11 @@
+{
+  "name": "Subjugator Angel",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, tap all creatures your opponents control.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Stromkirk Patrol",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Vampire Soldier",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it."
+}

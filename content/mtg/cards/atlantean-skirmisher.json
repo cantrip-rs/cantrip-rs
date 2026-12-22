@@ -1,0 +1,8 @@
+{
+  "name": "Atlantean Skirmisher",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)"
+}

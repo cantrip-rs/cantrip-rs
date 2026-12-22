@@ -1,0 +1,39 @@
+# Thought Courier's {T} is refused on the turn it is cast (summoning sickness), so the Courier stays untapped on turn 1. On turn 3 it
+# loots once and is then tapped: a second activation the same turn is refused.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Courier
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Courier.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thought Courier.Activate(Cost: short)
+? Bot1.Battlefield.Thought Courier.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thought Courier.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+! Bot1.Battlefield.Thought Courier.Activate(Cost: short)
+? Bot1.Battlefield.Thought Courier.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Thought Courier.Tapped = true
+Bot1.Graveyard.Count = 1

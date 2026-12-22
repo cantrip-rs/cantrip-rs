@@ -1,0 +1,38 @@
+# Cinderbones: the same block with no regeneration paid. Bot1 keeps its mana, the Memnite's 1 damage is lethal to the 1/1 Cinderbones, so it dies to the
+# graveyard. Wither still kills the Memnite.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Cinderbones
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cinderbones.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cinderbones > Bot2)
+Bot2.Block(Memnite > Cinderbones)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Cinderbones
+Bot2.Graveyard = Memnite

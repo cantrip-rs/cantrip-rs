@@ -1,0 +1,8 @@
+{
+  "name": "Bloodflow Connoisseur",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice a creature: Put a +1/+1 counter on this creature."
+}

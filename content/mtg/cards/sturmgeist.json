@@ -1,0 +1,11 @@
+{
+  "name": "Sturmgeist",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Spirit",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Flying\nSturmgeist's power and toughness are each equal to the number of cards in your hand.\nWhenever this creature deals combat damage to a player, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

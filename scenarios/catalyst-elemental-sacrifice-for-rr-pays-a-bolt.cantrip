@@ -1,0 +1,46 @@
+# Catalyst Elemental (2/2, {2}{R}): "Sacrifice this creature: Add {R}{R}" (CR 605.1a, 605.3b) is a mana ability: the sacrifice is
+# a cost, the two red mana go into the pool at once. The pool pays one R for Lightning Bolt and one R stays floating, then
+# the Bolt goes to Bot2's face (20 -> 17).
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Catalyst Elemental
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Catalyst Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Catalyst Elemental.Activate
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Catalyst Elemental
+Bot1.Battlefield.Catalyst Elemental = (absent)

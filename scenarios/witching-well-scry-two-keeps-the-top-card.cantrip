@@ -1,0 +1,36 @@
+# Witching Well ({U} artifact): "When this artifact enters, scry 2" (CR 701.18). The top two cards of Bot1's library are Lightning Bolt and Counterspell
+# (lines 8-9 of the deck, after the opening seven). Bot1 keeps Counterspell on top and puts Lightning Bolt on the bottom. Expect: Counterspell on top.
+[Bot1 Deck]
+Island
+Witching Well
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Witching Well.Cast
+Bot1.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+? Bot1.Library.Top = Counterspell
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Witching Well.Tapped = false
+Bot1.Hand.Counterspell.Colors = Blue

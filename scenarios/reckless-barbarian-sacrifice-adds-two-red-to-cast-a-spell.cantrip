@@ -1,0 +1,38 @@
+# Reckless Barbarian {1}{R} (2/2): "Sacrifice this creature: Add {R}{R}." On turn 3 Bot1 sacrifices it for {R}{R} and a Mountain's {R} to cast
+# Prodigal Pyromancer ({2}{R}): the RR comes from the sacrifice, so the spell is paid with it.
+
+[Bot1 Deck]
+Black Lotus
+Reckless Barbarian
+Prodigal Pyromancer
+Mountain x4
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Barbarian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Reckless Barbarian.Activate
+? Bot1.Mana = {R}{R}
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Reckless Barbarian; Black Lotus
+Bot1.Battlefield.Prodigal Pyromancer.Tapped = false

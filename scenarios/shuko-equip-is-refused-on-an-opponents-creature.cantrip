@@ -1,0 +1,34 @@
+# Shuko ({1}; equipped creature gets +1/+0; Equip {0}). Equip targets "target creature you control" (CR 702.6a): with Bot2's Memnite on the battlefield the equip is
+# refused at it and accepted at Bot1's own Memnite, which becomes 2/1 while Bot2's Memnite stays 1/1.
+
+[Bot1 Deck]
+Plains
+Memnite
+Shuko
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shuko.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Shuko.Activate(Ability: Equip; Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Shuko.Activate(Ability: Equip; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Power = 1

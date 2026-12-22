@@ -1,0 +1,6 @@
+{
+  "name": "Obelisk of Esper",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {W}, {U}, or {B}."
+}

@@ -1,0 +1,36 @@
+# Sinister Starfish: on turn 3 its surveil 1 sees a Plains and Bot1 keeps it on top, so the turn-5 draw is that Plains and Bot1
+# plays it. Nothing goes to the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sinister Starfish
+Island
+Plains
+Forest
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sinister Starfish.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sinister Starfish.Activate
+Bot1.Arrange(Plains | )
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Sinister Starfish; Plains
+Bot1.Surveilled = 1 requested, 1 looked

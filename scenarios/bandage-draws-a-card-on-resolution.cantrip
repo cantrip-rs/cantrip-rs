@@ -1,0 +1,29 @@
+# Bandage {W} instant: "Prevent the next 1 damage that would be dealt to any target this turn." and "Draw a card." (the draw is not
+# delayed: it happens as Bandage resolves). Bot1 taps Black Lotus for white, casts Bandage targeting Bot1, and the
+# hand goes from five cards to six once it resolves: the draw is the second effect.
+
+[Bot1 Deck]
+Black Lotus
+Bandage
+Plains x22
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bandage.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Graveyard.Count = 2
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 2
+Bot1.Life = 20
+Bot2.Life = 20

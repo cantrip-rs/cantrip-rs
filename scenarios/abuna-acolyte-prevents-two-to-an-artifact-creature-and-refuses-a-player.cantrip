@@ -1,0 +1,47 @@
+# Abuna Acolyte's second ability, {T}: prevent the next 2 damage to target artifact creature. Bot1's Ornithopter (an artifact
+# creature) is shielded, then Shocked: 2 damage is prevented and it survives. The refused target is Bot1 itself, which is not an
+# artifact creature, so the same ability cannot target a player. Abuna itself, a creature that is not an artifact, is refused too.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Abuna Acolyte
+Ornithopter
+Shock
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abuna Acolyte.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Abuna Acolyte.Activate(Bot1; Ability: Prevent the next 2)
+! Bot1.Battlefield.Abuna Acolyte.Activate(Bot1.Battlefield.Abuna Acolyte; Ability: Prevent the next 2)
+Bot1.Battlefield.Abuna Acolyte.Activate(Bot1.Battlefield.Ornithopter; Ability: Prevent the next 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Damage = 0
+Prevented = 2 Shock > Ornithopter by Abuna Acolyte

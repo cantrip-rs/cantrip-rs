@@ -1,0 +1,8 @@
+{
+  "name": "Sarcomite Myr",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Phyrexian Myr",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}: This creature gains flying until end of turn.\n{2}, Sacrifice this creature: Draw a card."
+}

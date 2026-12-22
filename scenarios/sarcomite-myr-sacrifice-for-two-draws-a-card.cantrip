@@ -1,0 +1,31 @@
+# Sarcomite Myr's {2}, sacrifice: draw a card. The Myr goes to the graveyard and Bot1 draws one (CR 602.2, 701.17a).
+[Bot1 Deck]
+Island
+Black Lotus
+Sarcomite Myr
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sarcomite Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sarcomite Myr.Activate(Ability: sacrifice)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 5

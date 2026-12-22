@@ -1,0 +1,53 @@
+# Gryff Vanguard {4}{U} 3/2 flying: it can't be blocked except by creatures with flying or reach (CR 702.9b). Bot2's Llanowar Elves
+# is a ground creature (it can block, having no summoning-sickness rule against blocking), so its block is refused, and the
+# Vanguard's 3 damage goes through: Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Gryff Vanguard
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gryff Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gryff Vanguard > Bot2)
+! Bot2.Block(Llanowar Elves > Gryff Vanguard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Llanowar Elves.Power = 1

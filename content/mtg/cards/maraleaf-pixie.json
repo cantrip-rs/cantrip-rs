@@ -1,0 +1,11 @@
+{
+  "name": "Maraleaf Pixie",
+  "manaCost": "{G}{U}",
+  "type": "Creature — Faerie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}: Add {G} or {U}.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,19 @@
+# Hookblade Veteran costs {U}: 1 mana, including blue. On turn 1 Bot1 has 1 mana (Mox Pearl), enough in amount but none of it blue,
+# so the cast is refused (Mana: short): the colour is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Hookblade Veteran
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Hookblade Veteran.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 6

@@ -1,0 +1,26 @@
+# Elvish Aberration's forestcycling {2} (discard it, search for a Forest, put it in hand). Black Lotus (G x3) pays the {2}; the Forest is the
+# first Forest left in the library (library card 8). Hand: 7 opening, minus Island, Black Lotus, Aberration (discarded), plus the Forest = 5.
+
+[Bot1 Deck]
+Black Lotus
+Elvish Aberration
+Island x5
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Aberration.Activate(Ability: Forestcycling)
+! Bot1.Search(Island)
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 2

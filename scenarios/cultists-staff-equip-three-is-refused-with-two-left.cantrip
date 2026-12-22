@@ -1,0 +1,33 @@
+# Cultist's Staff: equip {3} is refused when only two mana is left after casting the Staff (CR 602.2b), so the Staff stays unattached
+# and Memnite stays 1/1. Turn 1 Black Lotus (3) and one Mox (1) pay 4: two for the Staff, two left, one short of the equip.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Cultist's Staff
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cultist's Staff.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cultist's Staff.Activate(Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Cultist's Staff.AttachedTo = (absent)

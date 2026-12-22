@@ -1,0 +1,49 @@
+# Frostfist Strider's ward {2}: Bot2 pays it from the three mana of Black Lotus (one for Lightning Bolt, two for the ward), so the Bolt resolves and deals 3 to the 4/4 Strider (CR 702.21a).
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Frostfist Strider
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Black Lotus
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Frostfist Strider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frostfist Strider)
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Frostfist Strider.Damage = 3
+Bot2.Graveyard = Lightning Bolt; Black Lotus

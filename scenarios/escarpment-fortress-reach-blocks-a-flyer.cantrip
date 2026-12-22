@@ -1,0 +1,53 @@
+# Escarpment Fortress ({4}{W}, 3/5 defender, reach) is cast on turn 3 with Black Lotus's white, a Plains and a Forest. On turn 4 Bot2's Cliffhaven
+# Vampire (2/4 flying, cast on turn 2) attacks, and reach lets the Fortress block it: 3 damage to the Vampire (survives, 4 toughness), 2 to the Fortress.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Escarpment Fortress
+Plains
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Plains
+Cliffhaven Vampire
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Cliffhaven Vampire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Escarpment Fortress.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Cliffhaven Vampire > Bot1)
+Bot1.Block(Escarpment Fortress > Cliffhaven Vampire)
+
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Escarpment Fortress.Damage = 2
+Bot2.Battlefield.Cliffhaven Vampire.Damage = 3

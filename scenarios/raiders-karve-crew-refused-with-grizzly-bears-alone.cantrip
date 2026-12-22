@@ -1,0 +1,44 @@
+# Raiders' Karve (Vehicle, 4/4) has Crew 3: a crew needs creatures with total power 3 or more. On turn 3 Bot1's only creature is Grizzly Bears
+# (power 2), cast with Mox Emerald and an Island. Crewing with the Bears alone is refused (`!`): the Karve does not become a creature, the Bears
+# stay untapped, and nothing attacks, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Raiders' Karve
+Mox Emerald
+Grizzly Bears
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Raiders' Karve.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Raiders' Karve.Activate(Ability: Crew; Cost: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Grizzly Bears.Tapped = false

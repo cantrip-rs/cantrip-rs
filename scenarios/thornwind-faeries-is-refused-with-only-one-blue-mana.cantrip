@@ -1,0 +1,25 @@
+# Thornwind Faeries costs {1}{U}{U}: 3 mana, with 2 blue pips. On turn 1 Bot1 has 3 mana but only 1 of it is blue (Mox Sapphire, Mox Pearl and Mox Pearl),
+# so the cast is refused (Mana: short): the second blue is missing, not the amount. The card stays in hand.
+
+[Bot1 Deck]
+Thornwind Faeries
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Thornwind Faeries.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 4

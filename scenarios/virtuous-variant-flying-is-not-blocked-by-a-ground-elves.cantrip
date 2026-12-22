@@ -1,0 +1,58 @@
+# Virtuous Variant {2}{W} 1/2 flying (CR 702.9): on turn 1 its ETB counter goes on itself (its only creature), making it 2/3.
+# On turn 3 it attacks Bot2 while Bot2's untapped Llanowar Elves (1/1, ground) is on the battlefield: the Elves' block is refused,
+# so the Variant is unblocked and deals 2 (Bot2 goes 20 to 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Virtuous Variant
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Virtuous Variant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Virtuous Variant > Bot2)
+! Bot2.Block(Llanowar Elves > Virtuous Variant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Virtuous Variant.Power = 2
+Bot1.Battlefield.Virtuous Variant.Toughness = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1

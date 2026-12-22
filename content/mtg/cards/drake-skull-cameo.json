@@ -1,0 +1,6 @@
+{
+  "name": "Drake-Skull Cameo",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U} or {B}."
+}

@@ -1,0 +1,44 @@
+# Furtive Analyst (1/4, vigilance, {2}, {T}: draw a card, then discard a card). Bot1 casts it on turn 1 with Black Lotus (blue),
+# then on turn 3 pays {2} with Mox Sapphire and Island. The draw resolves (Island), then Bot1 discards an Island (CR 701.8).
+# Hand goes 5 -> 4 and the Analyst is tapped (the {T} cost, CR 602.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Furtive Analyst
+Island x4
+Shock
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Furtive Analyst.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Furtive Analyst.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Battlefield.Furtive Analyst.Tapped = true
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Furtive Analyst.Tapped = true
+Bot1.Battlefield.Furtive Analyst.Power = 1

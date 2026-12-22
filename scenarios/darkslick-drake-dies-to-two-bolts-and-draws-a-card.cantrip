@@ -1,0 +1,49 @@
+# Darkslick Drake {2}{U}{U} 2/4 flying: "When this creature dies, draw a card" (CR 603.10a, 700.4). Bot1 casts it on turn 1 off Black
+# Lotus and two Moxen (five blue, four paid). Bot2 Bolts it twice on turn 2 (3 + 3 = 6 damage, toughness 4): it dies, and the trigger
+# draws exactly one card: Bot1's hand is three Islands before the draw and four after it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Darkslick Drake
+Island x3
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Darkslick Drake.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darkslick Drake)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Darkslick Drake.Damage = 3
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Darkslick Drake)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Count = 2

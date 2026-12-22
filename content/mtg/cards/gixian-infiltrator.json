@@ -1,0 +1,8 @@
+{
+  "name": "Gixian Infiltrator",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Phyrexian Human",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature."
+}

@@ -1,0 +1,40 @@
+# Bronze Walrus's {T} mana ability cannot be used the turn it comes under its controller's control (CR 302.6, summoning sickness): the
+# ability is not offered on turn 1. On turn 3 the first tap works, and the second is not offered, the Walrus being tapped.
+
+[Bot1 Deck]
+Bronze Walrus
+Black Lotus
+Plains
+Mountain
+Island
+Forest
+Island
+Lightning Bolt
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bronze Walrus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bronze Walrus.Activate
+Bot1.Arrange(Lightning Bolt | Counterspell)
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bronze Walrus.Activate(Color: Red)
+! Bot1.Battlefield.Bronze Walrus.Activate
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bronze Walrus.Tapped = true
+Bot1.Battlefield.Bronze Walrus.Power = 2
+Bot1.Battlefield.Bronze Walrus.Toughness = 2

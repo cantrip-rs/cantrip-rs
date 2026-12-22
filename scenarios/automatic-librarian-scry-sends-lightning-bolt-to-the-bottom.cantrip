@@ -1,0 +1,46 @@
+# Automatic Librarian, {3}: scry 2 on Mountain and Lightning Bolt, with the Bolt sent to the bottom. Bot1 keeps the Mountain on top and
+# plays it on turn 3, so the Mountain is on the battlefield untapped and the Bolt is not in hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Automatic Librarian
+Island
+Island
+Island
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Automatic Librarian.Cast
+Bot1.Pass
+Bot1.Arrange(Mountain | Lightning Bolt)
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Hand.Lightning Bolt = (absent)
+Bot1.Battlefield.Automatic Librarian.Toughness = 2

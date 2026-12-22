@@ -1,0 +1,38 @@
+# Noble Panther's {1}: first strike ability costs exactly one mana. On turn 3 Bot1 has one untapped source (Mox Pearl, no land is
+# played): the first activation is paid with it and resolves, a second activation has no mana left and is refused (Mana: short),
+# so the ability is not free and cannot be stacked past the mana available.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Noble Panther
+Island x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Noble Panther.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Noble Panther.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Noble Panther.Keywords = FirstStrike
+! Bot1.Battlefield.Noble Panther.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Noble Panther.Keywords = FirstStrike

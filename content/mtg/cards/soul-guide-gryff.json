@@ -1,0 +1,11 @@
+{
+  "name": "Soul-Guide Gryff",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Hippogriff Spirit",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, exile up to one target card from a graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}

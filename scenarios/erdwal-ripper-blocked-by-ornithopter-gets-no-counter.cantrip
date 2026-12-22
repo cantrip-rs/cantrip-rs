@@ -1,0 +1,39 @@
+# Erdwal Ripper's counter needs combat damage to a PLAYER. Cast on turn 1, it attacks on turn 3 into Ornithopter (0/2, cast on turn 2).
+# Ornithopter blocks, so no damage reaches Bot2 and no counter is added: Power 2, Toughness 1, Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Erdwal Ripper
+Mountain
+Island x5
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Erdwal Ripper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Erdwal Ripper > Bot2)
+Bot2.Block(Ornithopter > Erdwal Ripper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Erdwal Ripper.Power = 2
+Bot1.Battlefield.Erdwal Ripper.Toughness = 1

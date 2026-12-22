@@ -1,0 +1,46 @@
+# Crimson Fleet Commodore ({3}{R}; 5/2 Trample; ETB you become the monarch). Bot1 has Mox Ruby, Mox Pearl and two Mountains on turn 3 (4 mana) and casts
+# it on turn 3. Monarch goes to Bot1 on entry.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Crimson Fleet Commodore
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crimson Fleet Commodore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Crimson Fleet Commodore.Power = 5

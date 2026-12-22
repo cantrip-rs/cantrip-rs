@@ -1,0 +1,8 @@
+{
+  "name": "Bloodbriar",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Plant Elemental",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature."
+}

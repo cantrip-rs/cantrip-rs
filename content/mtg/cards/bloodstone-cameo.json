@@ -1,0 +1,6 @@
+{
+  "name": "Bloodstone Cameo",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {B} or {R}."
+}

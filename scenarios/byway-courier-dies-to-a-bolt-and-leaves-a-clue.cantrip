@@ -1,0 +1,32 @@
+# Byway Courier, "When this creature dies, investigate." Bot2's Lightning Bolt kills the 3/2 on turn 2; the death trigger creates one
+# Clue token for Bot1 (CR 700.4, 701.16a).
+
+[Bot1 Deck]
+Black Lotus
+Byway Courier
+Forest x5
+Forest x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Byway Courier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Byway Courier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Byway Courier; Black Lotus
+Bot1.Battlefield.Clue Token.Subtypes = Clue

@@ -1,0 +1,41 @@
+# Uruk-hai Berserker, {2}{B} 3/2: "When this creature enters, the Ring tempts you." Cast on turn 1 with Mox Jet (B), Mox Sapphire and
+# Mox Ruby. With no other creature Bot1 chooses the Berserker as Ring-bearer: RingTempted 1 and the Berserker is the RingBearer.
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Uruk-hai Berserker
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Uruk-hai Berserker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Uruk-hai Berserker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Battlefield.Uruk-hai Berserker.RingBearer = true
+Bot1.Battlefield.Uruk-hai Berserker.Power = 3

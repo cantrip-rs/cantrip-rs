@@ -1,0 +1,35 @@
+# Marauder's Axe's equip costs {2} (CR 702.6a, 118.1). Mox Pearl's one mana is short: the equip is refused (Mana: short) and the Ornithopter stays 0/2; after Mox Jet it is paid and the Ornithopter is 2/2.
+
+[Bot1 Deck]
+Marauder's Axe
+Ornithopter
+Black Lotus
+Mox Pearl
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Marauder's Axe.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Marauder's Axe.Activate(Ability: Equip; Ornithopter; Mana: short)
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Marauder's Axe.Activate(Ability: Equip; Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Marauder's Axe.AttachedTo = Ornithopter

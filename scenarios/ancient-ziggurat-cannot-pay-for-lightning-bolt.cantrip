@@ -1,0 +1,19 @@
+# Ancient Ziggurat's any-colour mana is restricted to creature spells: its red cannot pay for Lightning Bolt (an instant), so the Bolt is refused and Bot2 stays at 20.
+
+[Bot1 Deck]
+Ancient Ziggurat
+Lightning Bolt
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Ancient Ziggurat.Play
+Bot1.Battlefield.Ancient Ziggurat.Activate(Color: Red)
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 6

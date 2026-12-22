@@ -1,0 +1,8 @@
+{
+  "name": "Bloodfire Mentor",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Efreet Shaman",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "{2}{U}, {T}: Draw a card, then discard a card."
+}

@@ -1,0 +1,26 @@
+# Zagoth Crystal's Cycling {2}: two Moxen pay for it, the Crystal is discarded and Bot1 draws a Plains (the top card). The land count in hand is then five.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Zagoth Crystal
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zagoth Crystal.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Zagoth Crystal
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains

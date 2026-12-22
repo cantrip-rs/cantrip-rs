@@ -1,0 +1,43 @@
+# Obstinate Gargoyle is modified once persist gives it a -1/-1 counter (CR 702.79a), so it has flying (rule text). A Memnite has no flying or reach, so it cannot block the 1/1 Gargoyle that attacks on turn 3, and Bot2 stays at 19 after the unblocked hit.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Obstinate Gargoyle
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Obstinate Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Obstinate Gargoyle)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Obstinate Gargoyle > Bot2)
+! Bot2.Block(Memnite > Obstinate Gargoyle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Obstinate Gargoyle.Power = 1
+Bot2.Life = 19

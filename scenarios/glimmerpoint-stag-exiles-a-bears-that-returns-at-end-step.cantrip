@@ -1,0 +1,54 @@
+# Glimmerpoint Stag ({2}{W}{W}; 3/3 Vigilance; ETB exile another target permanent, returns it at the next end step). Bot1 casts it on turn 3 with two Moxen
+# and two Plains, targeting Bot2's Grizzly Bears. The exile is checked mid-turn (Bot2 is left with only its Forest). The Bears return at the next end step,
+# which is turn 3's end step: turn 4 Main1 shows Bot2 with its Forest and the Grizzly Bears back on the battlefield (Power 2).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Glimmerpoint Stag
+Plains x14
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Glimmerpoint Stag.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Glimmerpoint Stag.Power = 3
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Count = 2

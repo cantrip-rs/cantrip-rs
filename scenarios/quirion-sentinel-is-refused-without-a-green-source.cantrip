@@ -1,0 +1,28 @@
+# Quirion Sentinel needs a green source: with Plains, Mox Pearl and Mox Jet (three mana, none green) it is refused, and the Sentinel stays in hand.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Quirion Sentinel
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Quirion Sentinel.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Quirion Sentinel; Plains; Plains; Plains

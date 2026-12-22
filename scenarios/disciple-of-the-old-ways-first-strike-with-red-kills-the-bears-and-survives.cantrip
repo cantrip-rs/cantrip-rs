@@ -1,0 +1,59 @@
+# Disciple of the Old Ways ({1}{G}, 2/2, {R}: first strike): on turn 3 it attacks into Grizzly Bears. Bot1 pays {R} from Mox Ruby and gives
+# the Disciple first strike, so the Bears die to its 2 damage before they deal any, and the Disciple survives with no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Forest
+Disciple of the Old Ways
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Disciple of the Old Ways.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Disciple of the Old Ways > Bot2)
+Bot2.Block(Grizzly Bears > Disciple of the Old Ways)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Disciple of the Old Ways.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Disciple of the Old Ways.Damage = 0
+Bot2.Life = 20

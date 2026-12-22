@@ -1,0 +1,52 @@
+# Slith Firewalker (1/1) is blocked on turn 3 by Bot2's Llanowar Elves (1/1, cast turn 2): no combat damage reaches Bot2 (life stays 20),
+# so the counter trigger does not fire. Both 1/1s die, so no counter can be checked on the Slith.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Slith Firewalker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slith Firewalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Slith Firewalker > Bot2)
+Bot2.Block(Llanowar Elves > Slith Firewalker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20

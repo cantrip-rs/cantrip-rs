@@ -1,0 +1,12 @@
+{
+  "name": "Foriysian Interceptor",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nDefender\nThis creature can block an additional creature each combat.",
+  "keywords": [
+    "Flash",
+    "Defender"
+  ]
+}

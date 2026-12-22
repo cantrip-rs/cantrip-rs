@@ -1,0 +1,8 @@
+{
+  "name": "Soulknife Spy",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Elf Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals combat damage to a player, draw a card."
+}

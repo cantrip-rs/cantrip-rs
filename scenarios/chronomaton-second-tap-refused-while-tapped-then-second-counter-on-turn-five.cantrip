@@ -1,0 +1,40 @@
+# Chronomaton's tap is refused while it is tapped (CR 602.5a). It untaps on turn 5 and a second activation makes it 3/3.
+
+[Bot1 Deck]
+Mox Jet
+Chronomaton
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chronomaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Chronomaton.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chronomaton.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Chronomaton.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chronomaton.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Chronomaton.Power = 3
+Bot1.Battlefield.Chronomaton.Tapped = true

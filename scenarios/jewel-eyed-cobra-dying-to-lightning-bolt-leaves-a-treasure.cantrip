@@ -1,0 +1,51 @@
+# Jewel-Eyed Cobra dies when Bot2's Lightning Bolt (3 damage) is dealt to it on turn 4: the death trigger creates a Treasure Token. Bot1's
+# battlefield is Forest, Forest and the Treasure Token; the Cobra is in Bot1's graveyard. Bot2's Grizzly Bears is unharmed.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Jewel-Eyed Cobra
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jewel-Eyed Cobra.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Jewel-Eyed Cobra)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest; Forest; Treasure Token
+Bot1.Graveyard.Jewel-Eyed Cobra.Colors = Green

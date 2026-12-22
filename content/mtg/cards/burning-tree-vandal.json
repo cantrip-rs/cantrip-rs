@@ -1,0 +1,11 @@
+{
+  "name": "Burning-Tree Vandal",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nWhenever this creature attacks, you may discard a card. If you do, draw a card.",
+  "keywords": [
+    "Riot"
+  ]
+}

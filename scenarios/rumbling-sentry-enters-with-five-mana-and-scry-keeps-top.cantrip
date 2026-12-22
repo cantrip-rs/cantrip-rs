@@ -1,0 +1,36 @@
+# Rumbling Sentry {3}{W}{W} 3/6: five mana, all white: Black Lotus (three white), Mox Pearl (white) and Plains (white, land drop turn 1).
+# Its enter trigger scry 1 keeps the Forest (the eighth card) on top, so the turn 3 draw is the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rumbling Sentry
+Plains
+Island x3
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rumbling Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Rumbling Sentry; Forest
+Bot1.Battlefield.Rumbling Sentry.Power = 3
+Bot1.Battlefield.Rumbling Sentry.Toughness = 6
