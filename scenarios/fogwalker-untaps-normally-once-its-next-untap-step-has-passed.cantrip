@@ -1,0 +1,45 @@
+# Fogwalker's effect ends with Bot2's next untap step (turn 6): the Memnite stays tapped then, and untaps in turn 8's untap step like
+# any other creature (CR 611.2a, 502.3). Turn 8's main phase shows it untapped.
+
+[Bot1 Deck]
+Island
+Island
+Fogwalker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Fogwalker.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+[T6 Bot2.Main1]
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Tapped = false
