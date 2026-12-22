@@ -1,0 +1,50 @@
+# Sokenzan Renegade: a tie for the most cards is no player with more than each other (CR 603.4). On turn 3's upkeep both
+# players hold three: nothing triggers. On turn 5's Bot1 holds four and Bot2 three: it triggers, and the player with the
+# most is Bot1, who keeps it.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Sokenzan Renegade
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Sokenzan Renegade.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 3
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Sokenzan Renegade.Power = 3
