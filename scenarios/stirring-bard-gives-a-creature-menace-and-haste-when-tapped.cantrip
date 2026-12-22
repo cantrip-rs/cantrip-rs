@@ -1,0 +1,72 @@
+# Stirring Bard's Mantle of Inspiration: on turn 7 (Bard no longer sick) {T} gives a just-cast Memnite menace and haste until end of turn; the Memnite
+# attacks for 1 (20 -> 19), and the Bard is tapped. The turn-7 upkeep venture of Bot1's initiative goes to Forge (two counters on the Bard, chosen as the target).
+[Bot1 Deck]
+Stirring Bard
+Mox Ruby
+Mountain
+Island
+Island
+Memnite
+Memnite
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Stirring Bard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Target(Stirring Bard)
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Stirring Bard.Activate(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Keywords = Haste; Menace
+Bot1.Attack(Memnite#2 > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Stirring Bard.Tapped = true
