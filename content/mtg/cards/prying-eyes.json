@@ -1,0 +1,6 @@
+{
+  "name": "Prying Eyes",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Draw four cards, then discard two cards."
+}
