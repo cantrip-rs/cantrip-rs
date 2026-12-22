@@ -524,6 +524,28 @@ pub fn your_of_subtype<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId,
         && q.state().obj(affected).controller == q.state().obj(source).controller
 }
 
+/// "[Subtype] creatures you control" (CR 613.1f, layer 6/7): every creature under the source's controller's control that has the
+/// subtype `SUBTYPE` (`lands::sub`) as the earlier layers made it, the type read through the words of the source's text
+/// (CR 612.2). Battle Sliver, Predatory Sliver, Captain Kirk, Boldly Going (Spacecraft) and Depala, Pilot Exemplar (Vehicles) raise
+/// their power and toughness, Spiteful Sliver, Lo and Li, Twin Tutors (Nobles) and Fortified Area (Walls) give them an ability.
+pub fn your_creatures_of_subtype<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && your_of_subtype::<SUBTYPE>(q, source, affected, so_far)
+}
+
+/// "All [subtype] creatures" (CR 613.1f, layer 6/7): every creature, under either controller, that has the subtype `SUBTYPE`
+/// (`lands::sub`) as the earlier layers made it, the type read through the words of the source's text (CR 612.2). Psionic Sliver,
+/// Fungus Sliver and Vampiric Sliver print it for Sliver creatures, and Thrull Champion for Thrulls.
+pub fn all_creatures_of_subtype<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && all_of_subtype::<SUBTYPE>(q, source, affected, so_far)
+}
+
+/// "[Subtype] spells" (CR 613.1f, 113.6): every spell on the stack, under either player's control, that has the subtype
+/// `SUBTYPE` (`lands::sub`) as the earlier layers made it, the type read through the words of the source's text (CR 612.2).
+/// Root Sliver prints "Sliver spells can't be countered." through it.
+pub fn spells_of_subtype<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    spells(q, source, affected, so_far) && all_of_subtype::<SUBTYPE>(q, source, affected, so_far)
+}
+
 /// "Mounts and Vehicles you control" (CR 613.1f, 205.3m, 301.7) as `StaticDef::affects`: every permanent under the source's controller's
 /// control that the earlier layers made a Mount or a Vehicle, creature or not, the types read through the words of the source's text
 /// (CR 612.2). Cloudspire Captain (+1/+1) and Kolodin, Triumph Caster (haste) print it.
