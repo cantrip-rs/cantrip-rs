@@ -338,6 +338,14 @@ pub fn spells_cast_this_turn_from_outside_your_hand(q: &dyn Query, player: Playe
     q.history().casts_by(player).filter(|cast| !from_your_hand(q, cast, player)).count()
 }
 
+/// "By a spell or ability an opponent controlled" of something the history records (CR 113.8, 608.2h): `cause` was a spell or
+/// ability resolving, and the player who controlled it was an opponent of `player`, one who has left the game since included
+/// (CR 800.4i). What the rules, a player's special action or a cost did had no such cause. Cobra Trap (a permanent destroyed)
+/// and Summoning Trap (a spell countered) print it.
+pub fn by_a_spell_or_ability_an_opponent_controlled(q: &dyn Query, cause: Cause, player: PlayerId) -> bool {
+    cause.controller(q).is_some_and(|controller| q.state().opponents_ever(player).any(|opponent| opponent == controller))
+}
+
 /// Revolt (CR 207.2c): whether a permanent `player` controlled left the battlefield this turn. The leaving object's
 /// row is as it was when it left, so its controller then is read from it.
 pub fn permanent_left_battlefield_this_turn(q: &dyn Query, player: PlayerId) -> bool {

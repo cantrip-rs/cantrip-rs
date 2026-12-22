@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::copy::{self, SACRIFICE_THIS_TOKEN_EXCEPTION};
-use cantrip_mechanics::{damage_divided, library, targets};
+use cantrip_mechanics::{effects, library, targets};
 use cantrip_oracle as oracle;
 
 /// +2: "Add {R}{R}{R}. Exile the top three cards of your library. Choose one. You may play that card this turn." Each sentence
@@ -14,13 +14,6 @@ fn add_mana_and_exile_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
-/// −4: "Chandra deals 8 damage divided as you choose among any number of target creatures and/or planeswalkers" (CR 601.2d): any
-/// number includes zero (CR 107.1c); each chosen target takes its own share, and an illegal target is left out.
-fn divided_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    damage_divided(g, item);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(loyalty(2), add_mana_and_exile_three, "+2: Add {R}{R}{R}. Exile the top three cards of your library. Choose one. You may play that card this turn.")
@@ -31,7 +24,7 @@ pub static CARD: CardDef = CardDef {
             "+1: Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"",
         )
         .targets(&[targets::CREATURE_YOU_CONTROL]),
-        ability(loyalty(-4), divided_damage, "\u{2212}4: Chandra deals 8 damage divided as you choose among any number of target creatures and/or planeswalkers.")
+        ability(loyalty(-4), effects::damage_divided_among_targets, "\u{2212}4: Chandra deals 8 damage divided as you choose among any number of target creatures and/or planeswalkers.")
             .targets(&[targets::CREATURE_OR_PLANESWALKER.between(0, TargetSpec::COUNTED)])
             .divide(Divide { total: 8, reads: None }),
     ],

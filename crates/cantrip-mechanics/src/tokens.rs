@@ -1705,6 +1705,13 @@ pub static BEAST_4_4: CardDef = CardDef {
     ..token!(Beast)
 };
 
+/// "Create a 4/4 green Beast creature token" as an effect (CR 111.1): one `BEAST_4_4` under the controller of the resolving
+/// spell or ability. Baloth Cage Trap and Rampaging Baloths print it.
+pub fn create_a_4_4_beast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &BEAST_4_4, 1)?;
+    Ok(())
+}
+
 /// A 4/4 green Beast creature token with trample. Garruk, Curse Breaker and Garruk, Veiled Butcher make it.
 pub static BEAST_4_4_TRAMPLE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
