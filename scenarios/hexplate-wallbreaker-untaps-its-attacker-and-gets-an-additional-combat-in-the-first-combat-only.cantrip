@@ -1,0 +1,65 @@
+# Hexplate Wallbreaker: "For Mirrodin!", "Equipped creature gets +2/+2", and "Whenever equipped creature attacks, if it's the first
+# combat phase of the turn, untap each attacking creature. After this phase, there is an additional combat phase." Bot1 casts it on
+# turn 1 with Mountain, Mox Ruby, Mox Pearl, Mox Jet and Mox Sapphire ({3}{R}{R}, exactly five). Its Rebel token is 4/4 on turn 2.
+# On turn 3 the Rebel and Memnite attack Bot2: the first combat's trigger untaps both, not just the equipped one, and both attack
+# again in the additional combat: 5 + 5 (20 -> 10). That second attack triggers nothing (an empty stack), so the Rebel stays
+# tapped and no third combat comes before the second main phase.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Hexplate Wallbreaker
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hexplate Wallbreaker.Cast
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Rebel Token.Power = 4
+? Bot1.Battlefield.Rebel Token.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rebel Token > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rebel Token.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Rebel Token > Bot2; Memnite > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+? Bot1.Battlefield.Rebel Token.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Life = 10
+Bot1.Battlefield.Rebel Token.Tapped = true
