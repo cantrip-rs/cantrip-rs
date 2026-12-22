@@ -1,0 +1,8 @@
+{
+  "name": "Queen Mother Ramonda",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "When Queen Mother Ramonda enters, you become the monarch.\nAs long as you're the monarch, creatures with power 2 or less can't attack you."
+}
