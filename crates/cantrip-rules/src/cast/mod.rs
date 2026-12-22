@@ -137,6 +137,16 @@ impl Default for CastBy {
     }
 }
 
+/// Every cost of a cast announced so far, each whole: the way's or alternative cost, those of `extra_parts`, and the optional
+/// ones the spell's abilities offer that were paid (CR 601.2b, 601.2f).
+fn announced_costs<'a>(
+    way: &'a Cost,
+    extra_parts: &'a [(CostOrigin, Cost)],
+    options_paid: &'a [(CostOrigin, Cost, (AbilityRef, ObjectId))],
+) -> impl Iterator<Item = &'a Cost> + Clone {
+    std::iter::once(way).chain(extra_parts.iter().map(|(_, c)| c)).chain(options_paid.iter().map(|(_, c, _)| c))
+}
+
 /// Whether `player` casts `spell` by its card's own "you may cast this spell as though it had flash" rather than by one of
 /// `others` that would let it be cast now too (CR 601.3; Necromancy's 2022-12-08 ruling: only a cast by its own permission
 /// has it sacrificed at the next cleanup step). Theirs to choose, as either may be what they want.
@@ -437,7 +447,7 @@ pub(crate) fn cast(
         || def.kicker.is_some()
         || modes_after_costs
         || def.cost_of_targets.is_some()
-        || !splice::onto(cx, player, spell, &extra_parts).is_empty();
+        || !splice::onto(cx, player, spell, announced_costs(&cost, &extra_parts, &options_paid)).is_empty();
     let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || !def.own_cost_changes.is_empty() || lasting_changes(cx));
     let mut lessened: Vec<Lessened> = Vec::new();
     {
@@ -663,7 +673,7 @@ pub(crate) fn cast(
     }
     // CR 702.47a-b: as a spell is cast, cards with splice onto what it is may be revealed from the hand and their
     // cost paid; their spell abilities are added to this spell's, after its own, in the order chosen.
-    let eligible = splice::onto(cx, player, spell, &extra_parts);
+    let eligible = splice::onto(cx, player, spell, announced_costs(&cost, &extra_parts, &options_paid));
     if !eligible.is_empty() {
         // Any number of different cards, each once (CR 702.47a-b).
         let count = eligible.len() as u32;
