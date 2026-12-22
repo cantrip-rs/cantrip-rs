@@ -1,0 +1,11 @@
+{
+  "name": "Stirring Bard",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dragon Bard",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\nWhen this creature enters, you take the initiative.\nMantle of Inspiration — {T}: Target creature gains menace and haste until end of turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

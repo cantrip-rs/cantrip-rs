@@ -1,0 +1,62 @@
+# Stirring Bard (0/4 defender, {3}{R}): cast on turn 5 with exactly four mana (Mox Ruby, Mountain, Island, Island). Its ETB takes the initiative; the
+# venture into Undercity (Secret Entrance) searches for a basic land, which Bot1 chooses as a Mountain.
+[Bot1 Deck]
+Stirring Bard
+Mox Ruby
+Mountain
+Island
+Island
+Memnite
+Memnite
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Stirring Bard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Battlefield.Stirring Bard.Power = 0
+Bot1.Battlefield.Stirring Bard.Toughness = 4
+Bot1.Dungeon = Undercity: Secret Entrance
+Bot1.Mana =
