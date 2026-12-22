@@ -72,6 +72,13 @@ pub fn less_if_optional_cost_paid<const N: u32>(q: &dyn Query, source: ObjectId,
     if q.obj(source).paid > 0 { CostDelta::less(N) } else { CostDelta::NONE }
 }
 
+/// "This spell costs {N} less to cast if a creature died this turn" (morbid; CR 601.2f, 118.7a, 700.4): judged once, as the total
+/// cost is determined, from the event history (any creature's, by last known information, so a token counts, CR 700.4), and generic
+/// mana only (CR 118.7a). Dreaded Bat-Cloud ({3}) and Grim Reaper's Sprint ({3}) print it.
+pub fn less_if_a_creature_died_this_turn<const N: u32>(q: &dyn Query, _: ObjectId, _: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    if crate::history::creatures_died_this_turn(q, None) > 0 { CostDelta::less(N) } else { CostDelta::NONE }
+}
+
 /// "[Type] spells you cast cost {N} less to cast" (CR 601.2f, 118.7): Planar Gate
 /// reduces its controller's creature spells by {2}; Shuri, Wakandan Inventor reduces artifact spells by {1}.
 pub fn spells_you_cast(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, card_type: CardType, amount: u32) -> CostDelta {
