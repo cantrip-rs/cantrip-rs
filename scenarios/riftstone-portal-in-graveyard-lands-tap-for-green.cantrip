@@ -1,0 +1,30 @@
+# Riftstone Portal: "As long as this card is in your graveyard, lands you control have "{T}: Add {G} or {W}."" (CR 113.6, 604.1, 611.3a). Bot2's
+# Wasteland destroys the Portal on turn 4. On turn 5 Bot1's Plains taps for G through the granted ability, which the Plains has because the
+# Portal is in Bot1's graveyard. Bot2's Island has no such ability: "lands you control" are Bot1's.
+[Bot1 Deck]
+Riftstone Portal
+Plains x20
+
+[Bot2 Deck]
+Wasteland
+Island x19
+
+[Actions]
+Bot1.Hand.Riftstone Portal.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Wasteland.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Wasteland.Activate(Ability: Destroy; Bot1.Battlefield.Riftstone Portal)
+[T4 Bot2.Main2]
+Bot2.Hand.Island.Play
+! Bot2.Battlefield.Island.Activate(Ability: #2; Color: Green)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate(Ability: #2; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Riftstone Portal
+Bot1.Battlefield.Plains.Tapped = true
