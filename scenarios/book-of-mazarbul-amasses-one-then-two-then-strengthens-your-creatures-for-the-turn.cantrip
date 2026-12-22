@@ -1,0 +1,63 @@
+# The Book of Mazarbul {2}{R}, a Saga (CR 715.2): "I - Amass Orcs 1. II - Amass Orcs 2. III - Creatures you control get +1/+0 and
+# gain menace until end of turn." The Orc Army is 1/1 on turn 1 and 3/3 on turn 3. On turn 5 it and Memnite get +1/+0 and menace;
+# Bot2's Memnite doesn't, nor does the Ornithopter Bot1 casts after the chapter has resolved (CR 611.2c). The Saga is sacrificed,
+# and on turn 6 the bonus is gone.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Book of Mazarbul
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Book of Mazarbul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Power = 4
+? Bot1.Battlefield.Orc Army Token.Toughness = 3
+? Bot1.Battlefield.Orc Army Token.Keywords = Menace
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Menace
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Graveyard = Book of Mazarbul
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Orc Army Token.Power = 3
+Bot1.Battlefield.Orc Army Token.Keywords = (absent)
+Bot1.Battlefield.Memnite.Power = 1
