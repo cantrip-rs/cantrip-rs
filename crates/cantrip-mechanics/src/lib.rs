@@ -127,6 +127,7 @@ pub mod max_speed;
 pub mod miracle;
 pub mod melee;
 pub mod mentor;
+pub mod monarch;
 pub mod mutate;
 pub mod myriad;
 pub mod extort;
