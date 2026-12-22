@@ -1,0 +1,44 @@
+# Mirrormere Guardian is Bot1's only creature, and Bot2's Lightning Bolt kills it on turn 2: the Ring tempts Bot1 with no creature to
+# choose (CR 701.54d), so no choice is asked, Bot1 gets the emblem, and no creature is left as Ring-bearer.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mirrormere Guardian
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mirrormere Guardian.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Mirrormere Guardian)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.RingTempted = 1
+
+[Expect]
+Bot1.Emblems = The Ring
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Emerald
