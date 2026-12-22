@@ -1,0 +1,8 @@
+{
+  "name": "Phabine, Boss's Confidant",
+  "manaCost": "{3}{R}{G}{W}",
+  "type": "Legendary Creature — Cat Advisor",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Creature tokens you control have haste.\nParley — At the beginning of combat on your turn, each player reveals the top card of their library. For each land card revealed this way, you create a 1/1 green and white Citizen creature token. Then creatures you control get +1/+1 until end of turn for each nonland card revealed this way. Then each player draws a card."
+}
