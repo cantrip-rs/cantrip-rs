@@ -1,0 +1,37 @@
+# Wall of Roots: "Put a -0/-1 counter on this creature: Add {G}. Activate only once each turn." Turn 1 Bot1 casts the Wall off Mox Emerald and Mox Jet.
+# Its cost is only the counter, so nothing else pays for it: the first activation adds {G} and lowers the Wall to 0/4, and a second the same turn is
+# refused. On turn 3 the limit has reset, and the Wall adds {G} again with its toughness at 3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Wall of Roots
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Roots.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Roots.Toughness = 5
+Bot1.Battlefield.Wall of Roots.Activate
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Wall of Roots.Counters.Plus0Minus1 = 1
+? Bot1.Battlefield.Wall of Roots.Toughness = 4
+! Bot1.Battlefield.Wall of Roots.Activate
+? Bot1.Mana = {G}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wall of Roots.Activate
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Wall of Roots.Counters.Plus0Minus1 = 2
+? Bot1.Battlefield.Wall of Roots.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Wall of Roots.Counters.Plus0Minus1 = 2
+Bot1.Battlefield.Wall of Roots.Toughness = 3
