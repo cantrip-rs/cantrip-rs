@@ -1,0 +1,6 @@
+{
+  "name": "Wanderer's Twig",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{1}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+}
