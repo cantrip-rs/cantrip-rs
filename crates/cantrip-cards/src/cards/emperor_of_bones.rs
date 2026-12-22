@@ -12,12 +12,6 @@ fn exile_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// Adapt 2 (CR 701.46a).
-fn adapt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    adapt::adapt(g, item.object, 2);
-    Ok(())
-}
-
 /// Put a creature card exiled with this creature onto the battlefield under your control with a finality counter on it. It
 /// gains haste. Sacrifice it at the beginning of the next end step. A lone card is no choice; several are asked.
 fn reanimate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -43,7 +37,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(cantrip_mechanics::triggers::BEGINNING_OF_YOUR_COMBAT, exile_it, "At the beginning of combat on your turn, exile up to one target card from a graveyard.")
             .targets(&[cantrip_mechanics::targets::CARD_IN_A_GRAVEYARD.optional()]),
-        ability(cost("{1}{B}"), adapt, "{1}{B}: Adapt 2."),
+        ability(cost("{1}{B}"), adapt::adapt_this::<2>, "{1}{B}: Adapt 2."),
         triggered(PLUS_ONE_COUNTERS_PUT_ON_THIS, reanimate, "Whenever one or more +1/+1 counters are put on this creature, put a creature card exiled with this creature onto the battlefield under your control with a finality counter on it. It gains haste. Sacrifice it at the beginning of the next end step."),
     ],
     delayed: &[delayed_trigger(cantrip_mechanics::delayed::sacrifice_subject, "Sacrifice it.")],

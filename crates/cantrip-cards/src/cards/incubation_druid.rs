@@ -13,12 +13,6 @@ fn add_one_or_three(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result
     Ok(())
 }
 
-/// "{3}{G}{G}: Adapt 3." (CR 701.46a).
-fn adapt_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    adapt::adapt(g, item.object, 3);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         mana_ability(
@@ -26,7 +20,7 @@ pub static CARD: CardDef = CardDef {
             add_by(add_one_or_three),
             "{T}: Add one mana of any type that a land you control could produce. If this creature has a +1/+1 counter on it, add three mana of that type instead.",
         ),
-        ability(cost("{3}{G}{G}"), adapt_three, "{3}{G}{G}: Adapt 3."),
+        ability(cost("{3}{G}{G}"), adapt::adapt_this::<3>, "{3}{G}{G}: Adapt 3."),
     ],
     ..oracle::INCUBATION_DRUID
 };
