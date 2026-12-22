@@ -1,0 +1,56 @@
+# Reckless Stormseeker by day (CR 702.145d, 603.1, 611.2a, 702.10): Black Lotus pays {2}{R} on turn 1. On turn 3 Bot1 casts Llanowar Elves,
+# which is summoning sick. At the beginning of combat the Stormseeker's trigger targets the Elves: it gets +1/+0 and haste until end of
+# turn, so the 2/1 Elves attacks. Bot2 casts only Black Lotus, so it has no blocker and takes 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Reckless Stormseeker
+Mountain
+Mountain
+Forest
+Llanowar Elves
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Stormseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Llanowar Elves)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot2.Life = 18
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Reckless Stormseeker.Power = 2
