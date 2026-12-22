@@ -1,0 +1,50 @@
+# Galvanic Alchemist pairs with Memnite as it enters (CR 702.95a), and each creature of the pair has "{2}{U}: Untap this creature"
+# (CR 613.1f). Memnite attacks on turn 3 and is tapped; Galvanic Alchemist, cast that turn, is summoning sick but its granted ability
+# works on Memnite, the partner (CR 701.26b). Before the second Island is played the untap is refused: two mana (Island, Mox Pearl)
+# is short of {2}{U} (CR 602.2). Then the second Island is played and the untap is paid from three lands and Mox Pearl.
+# Bot2 takes 1 from Memnite: life 19.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Black Lotus
+Galvanic Alchemist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Galvanic Alchemist.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Galvanic Alchemist.PairedWith = Memnite
+? Bot1.Battlefield.Memnite.PairedWith = Galvanic Alchemist
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Memnite.Activate(Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Galvanic Alchemist.Tapped = false
+Bot2.Life = 19
