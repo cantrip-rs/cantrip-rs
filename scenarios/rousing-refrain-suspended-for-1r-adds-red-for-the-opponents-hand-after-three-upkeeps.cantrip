@@ -1,0 +1,53 @@
+# Rousing Refrain suspended on turn three for {1}{R} with three counters: the counters come off at the upkeeps of turns five, seven
+# and nine, and the last casts it free targeting Bot2, which still holds seven cards, so Bot1 gets seven red mana.
+
+[Bot1 Deck]
+Rousing Refrain
+Mountain x19
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Rousing Refrain.Suspend
+? Bot1.Exile.Rousing Refrain.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R} lasting {R}{R}{R}{R}{R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Exile.Rousing Refrain.Counters.Time = 3

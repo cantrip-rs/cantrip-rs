@@ -1,0 +1,19 @@
+# Rousing Refrain cannot be suspended for less than {1}{R}: with one Mountain Bot1 has one mana, so the Suspend action is refused
+# and the card stays in hand with no counters (CR 601.2f, 702.62a).
+
+[Bot1 Deck]
+Rousing Refrain
+Mountain x19
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Rousing Refrain.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Count = 1
