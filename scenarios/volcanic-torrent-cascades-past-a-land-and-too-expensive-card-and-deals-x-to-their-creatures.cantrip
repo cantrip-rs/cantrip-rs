@@ -1,0 +1,61 @@
+# Volcanic Torrent, cast on Bot1's turn 3 with five Moxen (5 mana, Ruby for the red). Bot2's Llanowar Elves, cast on turn 2, is the one
+# creature an opponent controls. Its cascade reveals an Island (a land: skipped) and Hexplate Golem (mana value 7, not less than 5:
+# skipped), then casts Llanowar Elves, which Bot1 controls. The Torrent then deals X damage to Bot2's Elves, where X is the two
+# spells Bot1 cast this turn (the Torrent and the cascaded Elves); Bot1's own Elves is not dealt damage.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Volcanic Torrent
+Island
+Island
+Hexplate Golem
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Volcanic Torrent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Volcanic Torrent
