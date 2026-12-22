@@ -1,0 +1,62 @@
+# Beck alone, {G}{U}: "Whenever a creature enters this turn, you may draw a card." On turn 3 Bot1's Ornithopter and Bot2's Ambush
+# Viper (flash) both trigger it, a creature of any player. On turn 4 it is over (CR 603.7b): Bot2's Memnite triggers nothing. Bot1
+# has the three Islands of its opening hand, the card drawn for the turn and the two drawn off Beck.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Ornithopter
+Beck // Call
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Ambush Viper
+Memnite
+Forest x3
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Beck // Call.Cast(Ability: Beck)
+? Stack.Beck.ManaValue = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ambush Viper.Power = 2
