@@ -159,6 +159,8 @@ mod face_down_reveal_tests;
 #[cfg(test)]
 mod prototype_tests;
 #[cfg(test)]
+mod fused_halves_tests;
+#[cfg(test)]
 mod paid_alternative_tests;
 #[cfg(test)]
 mod permission_instance_tests;

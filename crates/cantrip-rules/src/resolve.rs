@@ -256,9 +256,10 @@ pub fn run_modes(cx: &mut Cx, item: &StackItem, modal: &ModalDef) -> Result<(), 
 }
 
 /// Follows a fused split spell's instructions (CR 702.102d): the left half's, then the right half's, each on a view of the
-/// item that is that half cast alone - its own targets in slot 0 onward, read by its own specs (`target_specs`, the item's
-/// way naming the half). A half whose target has become illegal does nothing to it, as for any spell (CR 608.2b, the
-/// ruling: "an illegal target can't perform any actions or have any actions performed on it").
+/// item that is that half cast alone - its own text (`StackItem::ability`), and its own targets in slot 0 onward, read by
+/// its own specs (`target_specs`, the item's way naming the half). A half whose target has become illegal does nothing to
+/// it, as for any spell (CR 608.2b, the ruling: "an illegal target can't perform any actions or have any actions performed
+/// on it").
 fn run_fused(cx: &mut Cx, item: &StackItem, left: &'static CardDef, right: &'static CardDef) -> Result<(), Suspend> {
     let split = left.spell_targets().len();
     for (way, half, specs) in [(WAY_SPLIT_LEFT, left, 0..split), (WAY_SPLIT_RIGHT, right, split..split + right.spell_targets().len())] {
@@ -267,6 +268,9 @@ fn run_fused(cx: &mut Cx, item: &StackItem, left: &'static CardDef, right: &'sta
         sub.way = way;
         // The right half's instructions follow the left half's (CR 608.2c), which the state triggers have seen done.
         cx.judge_if_due();
+        // Its text is the half's, as for the half cast alone: what it makes by a place in its card's lists (a delayed ability, a
+        // replacement, a lasting rule) is in the half's lists, and the whole split card's are empty.
+        sub.ability.card = cx.card_id(half);
         (spell.effect)(cx, &sub)?;
     }
     Ok(())
