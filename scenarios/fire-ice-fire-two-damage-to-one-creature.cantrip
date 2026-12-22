@@ -1,0 +1,43 @@
+# Fire with one target puts both points of its damage on that target (CR 601.2d). Bot2's Wall of Omens (0/4) takes exactly 2:
+# it is still on the battlefield with 2 damage marked, and no player is hit.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Fire // Ice
+Island x20
+
+[Bot2 Deck]
+Plains
+Wall of Omens
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fire // Ice.Cast(Ability: Fire)
+Bot1.Divide(Bot2.Battlefield.Wall of Omens: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Damage = 2
+
+[Expect]
+Bot2.Battlefield = Plains; Plains; Wall of Omens
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Fire // Ice

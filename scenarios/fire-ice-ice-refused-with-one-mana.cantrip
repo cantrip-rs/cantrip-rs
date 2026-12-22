@@ -1,0 +1,31 @@
+# Ice ({1}{U}, instant): "Tap target permanent. Draw a card." (CR 601.2h). Bot1 has one mana source, Mox Pearl (W), so it cannot pay
+# {1}{U}: the cast is refused as short on mana, nothing is tapped, and Bot1 draws no card from Ice. Bot2's Savannah Lions stays
+# untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Fire // Ice
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Fire // Ice.Cast(Ability: Ice; Bot2.Battlefield.Savannah Lions; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Tapped = false
+Bot1.Hand.Count = 7
+Bot1.Graveyard.Count = 0

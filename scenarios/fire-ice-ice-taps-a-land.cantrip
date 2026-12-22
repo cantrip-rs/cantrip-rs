@@ -1,0 +1,31 @@
+# Ice: "Tap target permanent" is any permanent, not only a creature (CR 110.1, 701.26a). Bot2's untapped Plains is the target: it
+# becomes tapped, and Bot1 draws a card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Fire // Ice
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fire // Ice.Cast(Ability: Ice; Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Plains.Tapped = true
+Bot1.Graveyard = Fire // Ice
+Bot1.Hand.Count = 6
