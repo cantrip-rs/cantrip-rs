@@ -744,6 +744,17 @@ pub fn sacrificed_creatures_mana_value(q: &dyn Query, spell: ObjectId) -> u32 {
         .next().map_or(0, |creature| q.mana_value(creature))
 }
 
+/// "The exiled card's mana value" of a card exiled to pay an activated ability's cost (CR 602.2b, 608.2h, 202.3): the card paid for
+/// the cost's `part` as it was in exile, where an X in its cost is zero (CR 202.3e), even if it has since left; zero if a
+/// replacement sent it elsewhere, so the cost exiled none. Necropolis and Ellie and Alan, Paleontologists print it.
+pub fn card_exiled_as_costs_mana_value(q: &dyn Query, item: &StackItem, part: CostPart) -> u32 {
+    let exiled = q.history().ability_cost_objects(item.serial, part).next().and_then(|paid| {
+        let exile = EventQuery::kind(EventMask::ZONE_CHANGE).object(paid).to(ZoneKind::Exile);
+        q.history().select(exile).find_map(|r| if let Event::ZoneChange { new, .. } = r.event { Some(new) } else { None })
+    });
+    exiled.map_or(0, |card| q.mana_value(card))
+}
+
 /// "That creature's power" of a creature a resolving ability sacrificed (CR 701.21, 608.2h): the power of the permanent that
 /// `sacrificed` (the new object in the graveyard, as `effects::may_sacrifice` returns it) was before the sacrifice, as it last
 /// existed on the battlefield, pumps, counters and copy effects included. It is the old object of the zone change that made
