@@ -1541,7 +1541,6 @@ pub fn may_discard_hand_then_draw_that_many(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
-
 /// "Each player discards their hand, then draws seven cards": every player, in turn order from the active player
 /// (CR 101.4), discards together and then draws; nobody is asked, a whole hand leaving nothing to choose. Wheel of Fortune
 /// and Reforge the Soul print it.
@@ -2097,20 +2096,29 @@ pub fn add_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
-/// "Each player discards a card" (CR 701.9, 101.4): each player still in the game chooses in turn order from the active player (APNAP) and
-/// the cards are discarded together; one with no card in hand does not discard. Liliana of the Veil and Stronghold Rats print it.
-pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    crate::each_discards_a_card(g, &players, item.object)?;
-    Ok(())
-}
-
 /// "Each opponent discards a card" (CR 701.9, 101.4): each opponent still in the game chooses in turn order from the active player (APNAP) and the cards are
 /// discarded together; one with no card in hand does not discard. Rank Rat, Aclazotz, Deepest Betrayal and Hopeless Nightmare
 /// print it.
 pub fn each_opponent_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
     crate::each_discards_a_card(g, &opponents, item.object)?;
+    Ok(())
+}
+
+/// "Each player discards a card" (CR 701.9, 101.4): every player still in the game chooses in turn order from the active player
+/// and the cards are discarded together; one with no card in hand does not discard. Rotting Rats, Liliana of the Veil and
+/// Geier Reach Sanitarium print it.
+pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::each_discards_a_card(g, &players, item.object)?;
+    Ok(())
+}
+
+/// "That player discards a card" (CR 701.9a-b): the player a trigger fired about (`Fired::about(Target::Player(..))`, its
+/// subject) chooses the card. Sedraxis Specter, Abyssal Specter and Sword of Feast and Famine print it.
+pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    crate::discard_chosen(g, player, item.object, 1)?;
     Ok(())
 }
 
@@ -2249,7 +2257,6 @@ pub fn that_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result
     }
     Ok(())
 }
-
 
 /// "Target player mills N cards" (CR 701.17a): the player the item targeted first, if it is still a legal target as it resolves
 /// (CR 608.2b). Breaking // Entering (eight), Ipnu Rivulet and Restless Reef (four), Masters & Councillors (three) and
@@ -3065,7 +3072,6 @@ pub fn put_this_card_onto_battlefield_transformed(g: &mut dyn Game, item: &Stack
     g.put_onto_battlefield_transformed(item.object, item.controller, false)?;
     Ok(())
 }
-
 
 /// "Return this [permanent or card] to its owner's hand" (CR 400.3): the ability's own source, from the battlefield or a
 /// graveyard. Nothing if it is no longer the object it was by the time the ability resolves (CR 400.7). Altar of the Wretched
