@@ -1,0 +1,49 @@
+# Meria, Scholar of Antiquity is cast on turn 1 with the three Moxen's mana (R from Mox Ruby, G from Mox Emerald, {1} from Mox Jet),
+# so the Moxen are tapped when turn 3 begins and untap in the untap step. On turn 3 Meria's "Tap an untapped nontoken artifact you
+# control: Add {G}" taps one Mox as a cost (CR 118.3, not the {T} symbol) and adds {G} whatever colour that Mox makes: Mox Emerald
+# gives {G}, Mox Ruby gives {G} here too, and Mox Jet gives {G} as well. The pool holds exactly {G}{G}{G} and no Mox is untapped, so
+# the ability is then refused: a cost that cannot be paid in full cannot be paid (CR 118.3).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Meria, Scholar of Antiquity
+Mountain
+Forest
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Meria, Scholar of Antiquity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap an untapped; Tap: Mox Emerald)
+? Bot1.Mana = {G}
+Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap an untapped; Tap: Mox Ruby)
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap an untapped; Tap: Mox Jet)
+? Bot1.Mana = {G}{G}{G}
+! Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap an untapped)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Meria, Scholar of Antiquity.Tapped = false

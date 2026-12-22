@@ -1,0 +1,46 @@
+# Meria's "Tap two untapped nontoken artifacts you control: Exile the top card of your library. You may play it this turn."
+# On turn 3 Mox Ruby and Mox Emerald are tapped as the cost and the top card, a Mountain, is exiled; the land drop is still
+# unused, so Bot1 plays that exiled Mountain (CR 305.1, 611.2a). Mox Jet is the only artifact left untapped, so a second activation
+# of the two-artifact ability is refused. Meria's one-artifact mana ability is a separate ability and is not what exiled the card.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Meria, Scholar of Antiquity
+Mountain
+Forest
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Meria, Scholar of Antiquity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap two; Tap: Mox Ruby; Tap: Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Mountain.Play
+! Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap two; Cost: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Exile.Count = 0
+Bot1.LandsPlayed = 1
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = false

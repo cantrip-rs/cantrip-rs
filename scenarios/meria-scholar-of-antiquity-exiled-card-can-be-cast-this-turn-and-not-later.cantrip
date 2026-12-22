@@ -1,0 +1,47 @@
+# "Exile the top card of your library. You may play it this turn." Meria exiles Llanowar Elves, which Bot1 casts from exile for {G}, then a
+# Mountain, which Bot1 leaves. On turn 5, with no land played, the Mountain can no longer be played and stays in exile.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Meria, Scholar of Antiquity
+Memnite
+Ornithopter
+Mox Ruby
+Mox Jet
+Island
+Llanowar Elves
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Meria, Scholar of Antiquity.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap two; Tap: Memnite; Tap: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Meria, Scholar of Antiquity.Activate(Ability: Tap two; Tap: Mox Ruby; Tap: Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T5 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
