@@ -1,0 +1,38 @@
+# Asylum Visitor's madness cost is {1}{B} (CR 702.35a): discarded to Faithless Looting (paid with a Mox Ruby) with Mox
+# Pearl and Mox Jet's {W}{B} in the pool, exactly the madness cost, it is cast from exile and the pool is empty. Asylum
+# Visitor enters the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Asylum Visitor
+Mox Pearl
+Mox Jet
+Forest x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Asylum Visitor; Forest)
+Bot1.Accept
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Asylum Visitor; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Faithless Looting; Forest
+Exile.Count = 0

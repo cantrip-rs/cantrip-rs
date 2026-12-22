@@ -1,0 +1,35 @@
+# Asylum Visitor's upkeep trigger has an intervening "if" (CR 603.4): with Swamp still in Bot1's hand at the start of its turn 3 upkeep,
+# the condition is false, so nothing is drawn at the upkeep and Bot1 keeps its 20 life. Only the turn-3 draw step draws.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Asylum Visitor
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Asylum Visitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Library.Count = 19
+? Bot1.Hand.Count = 2
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Exile.Count = 0
