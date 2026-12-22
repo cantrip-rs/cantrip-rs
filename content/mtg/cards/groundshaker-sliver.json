@@ -1,0 +1,8 @@
+{
+  "name": "Groundshaker Sliver",
+  "manaCost": "{6}{G}",
+  "type": "Creature — Sliver",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Sliver creatures you control have trample. (A creature with trample can deal excess combat damage to the player or planeswalker it's attacking.)"
+}
