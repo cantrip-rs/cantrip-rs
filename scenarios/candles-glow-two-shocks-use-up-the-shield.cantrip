@@ -1,0 +1,51 @@
+# Candles' Glow cast in response to Bot2's first Shock at Bot1, paid by Mox Pearl and Mox Jet ({1}{W}). The shield is the next 3 damage to Bot1
+# (CR 615.7). The first Shock's 2 damage is prevented (gain 2, shield left 1). Bot2's second Shock, cast later the same turn with Mox Ruby, has only
+# 1 point of shield left: 1 damage is prevented (gain 1) and 1 damage is dealt. Bot1: 20 + 2 + 1 - 1 = 22. A shield of 2 or 4 would give 20 or 24.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Candles' Glow
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.Candles' Glow.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Shock
+? Bot1.Life = 22
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Graveyard = Candles' Glow

@@ -1,0 +1,44 @@
+# Candles' Glow cast alone ({1}{W}, paid by Mox Pearl and Mox Jet) in response to Bot2's Shock at Bot1: the next 3 damage to Bot1 is prevented
+# (CR 615.7), and Bot1 gains life equal to the 2 damage actually prevented from Shock (20 -> 22). Shock's damage is prevented, so Bot1 is not
+# dealt 2 and the gain is exactly what was prevented; one point of the shield is left unused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Candles' Glow
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.Candles' Glow.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Shock
+? Bot1.Life = 22
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Graveyard = Shock
+Bot1.Graveyard = Candles' Glow

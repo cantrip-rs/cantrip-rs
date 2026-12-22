@@ -1,0 +1,45 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Into the Fray ({R}) is aimed at Memnite and Candles' Glow ({1}{W}) spliced
+# onto it at Bot1, {R}{1}{W} in all. The shield is Candles' Glow's own and is on Bot1: Bot2's Shock at Bot1 is prevented
+# and Bot1 gains the 2 prevented (20 -> 22, CR 615.7). Candles' Glow stays in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Into the Fray
+Candles' Glow
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.Into the Fray.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Candles' Glow)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 22
+Bot2.Graveyard = Shock
+Bot1.Graveyard = Into the Fray
+Bot1.Hand = Candles' Glow; Island
