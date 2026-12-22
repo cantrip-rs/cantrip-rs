@@ -1,0 +1,8 @@
+{
+  "name": "Tragic Poet",
+  "manaCost": "{W}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice this creature: Return target enchantment card from your graveyard to your hand."
+}
