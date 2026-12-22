@@ -1,0 +1,32 @@
+# Brilliant Spectrum, converge: four blue mana (Black Lotus's three and an Island) are one color, so Bot1 draws one card, then discards
+# two. Hand 7: Spectrum, Black Lotus and five Islands; after the Lotus is sacrificed and the Island played, the spell is cast and the
+# draw of one (hand 5) and the two discards leave three.
+
+[Bot1 Deck]
+Brilliant Spectrum
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brilliant Spectrum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 4
