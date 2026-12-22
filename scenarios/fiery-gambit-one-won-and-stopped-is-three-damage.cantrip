@@ -1,0 +1,32 @@
+# Fiery Gambit: Bot1 stops after one flip won, so the creature takes 3 and nothing more happens. The lost face that is next is not flipped.
+
+[Bot1 Deck]
+Fiery Gambit
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Kraken Hatchling
+Mox Sapphire
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fiery Gambit.Cast(Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Kraken Hatchling.Damage = 3
+Bot1.Hand.Count = 6

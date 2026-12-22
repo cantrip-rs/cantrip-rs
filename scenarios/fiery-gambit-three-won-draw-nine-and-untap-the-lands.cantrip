@@ -1,0 +1,47 @@
+# Fiery Gambit: a fourth flip is won as well, which adds nothing to what three give (the 2004-12-01 ruling): 3, 6, nine cards, and Bot1's lands untapped, but not its Moxen, nor Bot2's land.
+
+[Bot1 Deck]
+Fiery Gambit
+Mox Ruby
+Mox Jet
+Mountain
+Memnite
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Kraken Hatchling
+Island
+Mountain x20
+
+[Dice]
+1; 1; 1; 1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fiery Gambit.Cast(Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Count = 13
+Bot2.Life = 14
+Bot2.Battlefield.Kraken Hatchling.Damage = 3
+Bot2.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
