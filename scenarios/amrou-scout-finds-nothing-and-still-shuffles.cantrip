@@ -1,0 +1,62 @@
+# Amrou Scout: its search finds nothing (CR 701.23b), but the library is still shuffled (CR 701.24a). Only Mighty Mutanimals and Bog Smugglers are in
+# the library, and neither is on offer: Mighty Mutanimals has mana value 4 and Bog Smugglers is not a Rebel.
+
+[Bot1 Deck]
+Amrou Scout
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Mighty Mutanimals
+Bog Smugglers
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Amrou Scout.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Amrou Scout.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Amrou Scout.Tapped = true
+Bot1.Battlefield.Thermal Glider = (absent)
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
