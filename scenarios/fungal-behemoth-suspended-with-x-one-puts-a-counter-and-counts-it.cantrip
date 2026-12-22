@@ -1,0 +1,58 @@
+# Fungal Behemoth (Suspend X-{X}{G}{G}, X can't be 0): with only {G}{G} it can't be suspended (X would be 0); with {G}{G}{R} X
+# is 1. When that time counter comes off on turn 3 Bot1 may put a +1/+1 counter on target creature, its Ornithopter; the
+# Behemoth, cast for free, is then 1/1 and attacks with haste.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Fungal Behemoth
+Ornithopter
+Forest x16
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Fungal Behemoth.Suspend(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fungal Behemoth.Suspend(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Exile.Fungal Behemoth.Counters.Time = 1
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Triggers(you may cast; Whenever a time counter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Fungal Behemoth.Power = 1
+? Bot1.Battlefield.Fungal Behemoth.Toughness = 1
+Bot1.Attack(Fungal Behemoth > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
