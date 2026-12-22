@@ -1,0 +1,51 @@
+# {1}{U}, {Q}: This creature gains flying until end of turn. Untapped, Merrow Wavebreakers is refused (CR 118.3). Attacking taps it,
+# and in the declare attackers step it untaps itself: an untapped attacker is still attacking (CR 506.4), and with flying Memnite
+# can't block it (CR 702.9b), so Bot2 takes 3. On turn 5 the flying is gone (CR 514.2) and Memnite blocks.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Merrow Wavebreakers
+Mox Jet
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Merrow Wavebreakers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Merrow Wavebreakers.Activate(Cost: short)
+Bot1.Attack(Merrow Wavebreakers)
+[T3 Bot1.DeclareAttackers]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Merrow Wavebreakers.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Merrow Wavebreakers.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merrow Wavebreakers.Keywords = Flying
+! Bot2.Block(Memnite > Merrow Wavebreakers)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Merrow Wavebreakers.Keywords = (absent)
+Bot1.Attack(Merrow Wavebreakers)
+Bot2.Block(Memnite > Merrow Wavebreakers)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite; Island

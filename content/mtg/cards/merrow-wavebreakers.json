@@ -1,0 +1,8 @@
+{
+  "name": "Merrow Wavebreakers",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Merfolk Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{U}, {Q}: This creature gains flying until end of turn. ({Q} is the untap symbol.)"
+}
