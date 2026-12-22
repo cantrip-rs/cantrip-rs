@@ -1,0 +1,30 @@
+# Roiling Horror: at 20 life each it is 0/0 as it enters, so it dies (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Roiling Horror
+Swamp x16
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roiling Horror.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Graveyard = Roiling Horror; Black Lotus

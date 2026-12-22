@@ -1,0 +1,38 @@
+# Roiling Horror with two opponents, at 10 and 15 life: Bot1 at 20 leads the one with the most life by five.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Roiling Horror
+Swamp x16
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Life]
+Bot1: 20
+Bot2: 10
+Bot3: 15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roiling Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Roiling Horror.Power = 5
+Bot1.Battlefield.Roiling Horror.Toughness = 5
