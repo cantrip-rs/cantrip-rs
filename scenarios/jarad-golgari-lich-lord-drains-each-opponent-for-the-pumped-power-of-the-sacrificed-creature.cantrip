@@ -1,0 +1,58 @@
+# Jarad: "{1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sacrificed creature's power." Memnite,
+# a 4/4 after Giant Growth, is sacrificed: its last power on the battlefield counts (CR 608.2h), so Bot2 and Bot3 each lose 4
+# and Bot1 none. Then, with Jarad the only creature and the mana there, the cost can't be paid: "another".
+
+[Bot1 Deck]
+Black Lotus x2
+Jarad, Golgari Lich Lord
+Memnite
+Giant Growth
+Bayou
+Mox Emerald
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jarad, Golgari Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Bayou.Activate(Ability: Add {B})
+Bot1.Battlefield.Jarad, Golgari Lich Lord.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 16
+? Bot3.Life = 16
+? Bot1.Life = 20
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+! Bot1.Battlefield.Jarad, Golgari Lich Lord.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Jarad, Golgari Lich Lord.Power = 3

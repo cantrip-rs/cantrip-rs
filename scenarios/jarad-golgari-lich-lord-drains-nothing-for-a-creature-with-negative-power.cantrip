@@ -1,0 +1,60 @@
+# Jarad: "{1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sacrificed creature's power."
+# Ornithopter under Weakness is a -2/1: a negative power counts as 0 (CR 107.1b), so Bot2 loses and gains nothing. Memnite,
+# sacrificed next with power 1, costs Bot2 1 life.
+
+[Bot1 Deck]
+Black Lotus x2
+Jarad, Golgari Lich Lord
+Ornithopter
+Weakness
+Bayou
+Mox Emerald
+Mox Jet
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jarad, Golgari Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: Add {B})
+Bot1.Battlefield.Jarad, Golgari Lich Lord.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Life = 20
+? Bot1.Graveyard.Ornithopter.Colors.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: Add {B})
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jarad, Golgari Lich Lord.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

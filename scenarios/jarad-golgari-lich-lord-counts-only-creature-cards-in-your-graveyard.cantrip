@@ -1,0 +1,68 @@
+# Jarad: "Jarad gets +1/+1 for each creature card in your graveyard." Breaking // Entering fills each player's graveyard.
+# Bot1's holds two creature cards (Grizzly Bears, Hill Giant) among eleven, so the 2/2 is a 4/4; Serra Angel in Bot2's changes
+# nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus x2
+Jarad, Golgari Lich Lord
+Plains
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Duress
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jarad, Golgari Lich Lord.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jarad, Golgari Lich Lord.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Jarad, Golgari Lich Lord.Power = 4
+Bot1.Battlefield.Jarad, Golgari Lich Lord.Toughness = 4
+Bot1.Graveyard.Count = 11

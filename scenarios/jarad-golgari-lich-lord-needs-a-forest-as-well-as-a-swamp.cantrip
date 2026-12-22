@@ -1,0 +1,47 @@
+# Jarad: "Sacrifice a Swamp and a Forest: Return this card from your graveyard to your hand." Two Swamps are refused: a Forest
+# is missing. On turn 5 the third land, Bayou, is the Forest.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Swamp x2
+Bayou
+Plains
+Jarad, Golgari Lich Lord
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Plains x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Jarad, Golgari Lich Lord.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Graveyard.Jarad, Golgari Lich Lord.Activate
+Bot1.Choose(Cost: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Jarad, Golgari Lich Lord; Plains; Plains; Plains
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Swamp
