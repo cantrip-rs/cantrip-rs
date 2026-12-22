@@ -1,0 +1,38 @@
+# Malicious Affliction: "Destroy target nonblack creature." Bot2's Vengeful Rebel is a black creature, so Bot1 cannot target it with a Malicious Affliction
+# cast on turn 3 with two Swamps. Bot2's Black Lotus pays for the Rebel on turn 2; the Rebel's trigger has no legal target because Bot1 has no creature
+# (CR 115.1, 601.2c, 205.3).
+
+[Bot1 Deck]
+Malicious Affliction
+Swamp x2
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Vengeful Rebel
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vengeful Rebel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Malicious Affliction.Cast(Bot2.Battlefield.Vengeful Rebel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Vengeful Rebel.Power = 3
+Bot1.Hand.Count = 6
