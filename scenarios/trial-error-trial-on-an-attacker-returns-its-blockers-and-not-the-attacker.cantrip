@@ -1,0 +1,56 @@
+# Trial is {W}{U}: "Return all creatures blocking or blocked by target creature to their owner's hand." White and red
+# mana don't cast it. Bot2 attacks with Watchwolf and Eager Cadet; Bot1 blocks Watchwolf with Memnite and Ornithopter,
+# and the Cadet with Phyrexian Walker. Trial on Watchwolf returns the Memnite and the Ornithopter to Bot1's hand.
+# Watchwolf stays in play, blocked, so Bot1 stays at 20; the Walker, which blocks another creature, stays too.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Trial // Error
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Watchwolf
+Eager Cadet
+Plains
+Plains x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+! Bot1.Hand.Trial // Error.Cast(Bot1.Battlefield.Memnite; Ability: Trial; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Eager Cadet.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Watchwolf > Bot1; Eager Cadet > Bot1)
+Bot1.Block(Memnite > Watchwolf; Ornithopter > Watchwolf; Phyrexian Walker > Eager Cadet)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trial // Error.Cast(Bot2.Battlefield.Watchwolf; Ability: Trial)
+? Bot1.Mana =
+? Stack.Trial.ManaValue = 2
+[T4 Bot2.Main2]
+? Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Sapphire; Phyrexian Walker
+? Bot1.Hand = Island; Memnite; Ornithopter
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield = Eager Cadet; Mox Emerald; Mox Pearl; Plains; Watchwolf
+Bot1.Graveyard = Trial // Error
