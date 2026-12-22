@@ -1,0 +1,41 @@
+# Cacophodon (2/5, {3}{G}) cast on turn 1 with Black Lotus (G) and Mox Emerald: Mox Emerald is tapped for mana. Shock on turn 2 leaves
+# Cacophodon alive, and its enrage (CR 207.2c, 603.2c) untaps the tapped Mox Emerald (it stays tapped until Bot1's next untap step).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cacophodon
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cacophodon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Cacophodon)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Cacophodon.Damage = 2
+
+[Expect]
+Bot1.Battlefield.Cacophodon.Damage = 2
+Bot1.Battlefield.Mox Emerald.Tapped = false

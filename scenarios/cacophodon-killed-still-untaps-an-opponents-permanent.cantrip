@@ -1,0 +1,48 @@
+# Shock, then Lightning Bolt: two damage events, two triggers (CR 603.2c). The first untaps Bot1's Mox Emerald. The Bolt kills Cacophodon
+# (2/5), and the second trigger, resolving with it in the graveyard (CR 113.7a), untaps a permanent of Bot2's: any permanent is a legal target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cacophodon
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cacophodon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Cacophodon)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+? Bot2.Battlefield.Mountain.Tapped = true
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cacophodon)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Cacophodon; Black Lotus
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Mountain.Tapped = true
