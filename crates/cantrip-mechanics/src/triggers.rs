@@ -1081,6 +1081,15 @@ pub fn you_attack(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     }
 }
 
+/// "Whenever one or more creatures attack" (CR 508.1m, 603.2c): one declaration, whatever the number of attackers and whichever
+/// player declares them, is one trigger; a declaration of no attackers is none. Duelist's Heritage and Roar of Resistance print it.
+pub fn one_or_more_creatures_attack(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::AttackersDeclared { .. } => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you attack a player" (CR 508.1m, 506.2): once for each player the controller attacks, however many of their
 /// creatures attack that player - the declaration's first creature attacking that player is the event (a creature attacking a
 /// planeswalker or battle is not attacking a player, CR 508.1b). Each declaration is its own: an additional combat phase's

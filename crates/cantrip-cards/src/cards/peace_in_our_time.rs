@@ -38,11 +38,6 @@ fn twelve_peace(q: &dyn Query, asker: &Asker) -> bool {
     q.state().obj(asker.source).counters(CounterKind::Peace) >= 12
 }
 
-fn win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.win_game(item.controller);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -52,7 +47,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             triggers::YOUR_UPKEEP,
-            win_the_game,
+            effects::you_win_the_game,
             "At the beginning of your upkeep, if this enchantment has twelve or more peace counters on it, you win the game.",
         )
         .condition(twelve_peace),

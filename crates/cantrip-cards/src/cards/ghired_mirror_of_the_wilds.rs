@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{copy, statics, targets};
 use cantrip_oracle as oracle;
 
-/// "Nontoken creatures you control" (CR 611.3a, 613.1f): `your_creatures` that are not tokens, Ghired among them, as the earlier
-/// layers made them.
-fn nontoken_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
-    !q.state().obj(affected).token && statics::your_creatures(q, source, affected, so_far)
-}
-
 /// "Target token you control that entered this turn" (CR 115.1, 400.7, 603.6a): a token on the battlefield, controlled by the
 /// ability's controller, that is the object a move onto the battlefield made this turn.
 fn token_you_control_that_entered_this_turn(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -26,7 +20,7 @@ pub static CARD: CardDef = CardDef {
     .targets(&[target(token_you_control_that_entered_this_turn)])],
     statics: &[static_ability(
         Layer::Ability,
-        nontoken_creatures_you_control,
+        statics::nontoken_creatures_you_control,
         statics::grant_delayed_ability,
         "Nontoken creatures you control have \"{T}: Create a token that's a copy of target token you control that entered this turn.\"",
     )],

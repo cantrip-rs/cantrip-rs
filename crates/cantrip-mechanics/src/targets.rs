@@ -1874,16 +1874,22 @@ pub fn is_permanent_card(c: &Chars) -> bool {
 /// 113.6, 604.1: escape from Underworld Breach, `Query::has_granted_way`), which a spell cast that way has too (CR 400.7g).
 /// What turns a face-down spell or permanent face up is a special action the rules give (CR 116.2b), no ability of it (CR 708.2).
 pub fn has_no_abilities(q: &dyn Query, id: ObjectId) -> bool {
-    let chars = q.chars(id);
-    (q.card(chars.card).text.is_empty() || q.lost_all_abilities(id))
-        && chars.abilities().all(|a| q.card_table().turns_face_up(a))
+    chars_have_no_abilities(q.card_table(), &q.chars(id)) && !q.has_granted_way(id)
+}
+
+/// `has_no_abilities` of the characteristics `chars` as they stand, a way to cast the object apart: what a static ability asks of
+/// a permanent in a layer after the sixth (Muraganda Petroglyphs). A token's definition may
+/// hold a static ability without rules text of its own (Voice of Resurgence's Elemental), so its static abilities are read too.
+pub fn chars_have_no_abilities(cards: &CardTable, chars: &Chars) -> bool {
+    let card = cards.get(chars.card);
+    ((card.text.is_empty() && card.statics.is_empty()) || chars.lost_all || chars.text_lost)
+        && chars.abilities().all(|a| cards.turns_face_up(a))
         && chars.keywords == Keywords::NONE
         && !chars.has_protection()
-        && chars.hexproof_from.0 == 0
+        && chars.hexproof_from.is_empty()
         && chars.toxic == 0
         && chars.riot == 0
         && chars.must_attack == 0
-        && !q.has_granted_way(id)
 }
 
 /// How many permanent cards (CR 110.4a) are in a player's graveyard, each judged as it is there: an artifact, battle, creature,

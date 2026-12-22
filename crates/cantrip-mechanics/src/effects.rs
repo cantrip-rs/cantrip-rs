@@ -2070,6 +2070,13 @@ pub fn return_first_target_to_hand_then_draw_if_kicked(g: &mut dyn Game, item: &
     Ok(())
 }
 
+/// "You win the game." (CR 104.2b) as an ability's whole effect. Hellkite Tyrant, Peace in Our Time, Simic Ascendancy, Zenos yae
+/// Galvus and Barren Glory print it, each with its own condition.
+pub fn you_win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.win_game(item.controller);
+    Ok(())
+}
+
 /// "Scry N" (CR 701.22) for the ability's controller. The scry lands (Crystal Grotto, Temple of Deceit) print it.
 pub fn scry(g: &mut dyn Game, item: &StackItem, n: usize) -> Result<(), Suspend> {
     crate::scry(g, item.controller, item.object, n)

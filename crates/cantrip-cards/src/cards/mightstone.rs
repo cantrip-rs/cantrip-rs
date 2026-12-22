@@ -1,23 +1,12 @@
 use cantrip_api::*;
+use cantrip_mechanics::statics::{attacking_creatures, plus_pt};
 use cantrip_oracle as oracle;
-use cantrip_mechanics::statics::plus_pt;
-
-/// "Attacking creatures get +1/+0." (CR 604.1).
-fn attacking_creatures_get_1_0_affects(
-    q: &dyn LayerQuery,
-    _: ObjectId,
-    affected: ObjectId,
-    so_far: &Chars,
-) -> bool {
-    q.state().attackers.iter().any(|a| a.id == affected)
-        && (*so_far).is(CardType::Creature)
-}
 
 pub static CARD: CardDef = CardDef {
     statics: &[
         static_ability(
             Layer::PtModify,
-            attacking_creatures_get_1_0_affects,
+            attacking_creatures,
             plus_pt::<1, 0>,
             "Attacking creatures get +1/+0.",
         ),

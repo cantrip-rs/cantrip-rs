@@ -110,6 +110,12 @@ pub fn attacking_creatures_you_control(view: &dyn LayerQuery, source: ObjectId, 
         && state.attackers.iter().any(|a| a.id == affected)
 }
 
+/// "Attacking creatures" (CR 506.4, 613.4c): every creature that is attacking, whoever controls it, re-asked on every pass as
+/// `attacking_creatures_you_control` is. Mightstone, Weakstone and Raph's Bravado (during your turn) use it as `StaticDef::affects`.
+pub fn attacking_creatures(q: &dyn LayerQuery, _: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && q.state().attackers.iter().any(|a| a.id == affected)
+}
+
 /// "Creatures you control" while "you control a [land type]" (CR 613.1f) as `StaticDef::affects`, `SUBTYPE` a `Subtype` as `u16`
 /// (`lands::sub`), for a card whose static ability functions only from its owner's graveyard (CR 113.6b, 604.1). A card in a
 /// graveyard has no controller, so "you" is its owner (CR 109.5, 108.4a) - never the affected creature's controller: a creature
@@ -144,6 +150,38 @@ pub fn all_creatures(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, so_far: &Char
     so_far.is(CardType::Creature)
 }
 
+/// "Creatures with flying" (CR 702.9a, 613.1f): every creature that has flying as the earlier layers left it, whoever controls
+/// it. Crosswinds, Serra Aviary and Gravitational Shift use it as `StaticDef::affects` in layer 7c, after every keyword is given
+/// or taken in layer 6.
+pub fn creatures_with_flying(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && so_far.has(Keyword::Flying)
+}
+
+/// "Creatures without flying" (CR 702.9a, 613.1f): the creatures `creatures_with_flying` does not take, judged the same way.
+/// Gravitational Shift (layer 7c) and Chaosphere (layer 6) use it as `StaticDef::affects`.
+pub fn creatures_without_flying(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && !so_far.has(Keyword::Flying)
+}
+
+/// "Nonartifact creatures" (CR 205.2, 613.1d): every creature that is not an artifact as the earlier layers made it, whoever
+/// controls it. The Flesh Is Weak and Common Cause use it as `StaticDef::affects`.
+pub fn nonartifact_creatures(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && !so_far.is(CardType::Artifact)
+}
+
+/// "All artifacts" (CR 613.1f): every artifact on the battlefield, whoever controls it, judged on what the earlier layers made it.
+/// Energy Flux and Hanna's Custody use it as `StaticDef::affects`.
+pub fn all_artifacts(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Artifact)
+}
+
+/// "Other enchantments you control" (CR 613.1f, layer 6): an enchantment as the earlier layers made it, under the source's
+/// controller's control (by control, not ownership), other than the source itself. Sterling Grove and Greater Auramancy use it as
+/// `StaticDef::affects`.
+pub fn other_enchantments_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Enchantment) && other_permanents_you_control(q, source, affected, so_far)
+}
+
 /// "Planeswalkers you control" (CR 613.1f, layer 6): every planeswalker under the source's controller's control, judged on what
 /// the earlier layers made it, and by control, not ownership. Avatar of Burgeoning Echoes and Way of the Pyromancer use it as
 /// `StaticDef::affects`.
@@ -173,6 +211,20 @@ pub fn your_lands(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_f
 /// `StaticDef::affects`.
 pub fn your_creature_tokens(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     q.state().obj(affected).token && your_creatures(q, source, affected, so_far)
+}
+
+/// "Creature tokens" (CR 111.1, 613.4c): every creature, as the earlier layers made it, that is a token, whoever controls it. A
+/// nontoken creature that copies a token is no token. Illness in the Ranks, Virulent Plague and Leyline of the Meek use it as
+/// `StaticDef::affects`.
+pub fn creature_tokens(q: &dyn LayerQuery, _: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && q.state().obj(affected).token
+}
+
+/// "Nontoken creatures you control" (CR 111.1, 613.1f): `your_creatures` that are not tokens, the source among them if it is one,
+/// as the earlier layers made them. Always Watching, Rhythm of the Wild and Ghired, Mirror of the Wilds use it as
+/// `StaticDef::affects`; Isilu, Carrier of Twilight asks it of each other creature.
+pub fn nontoken_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    !q.state().obj(affected).token && your_creatures(q, source, affected, so_far)
 }
 
 /// `your_spells_of_types::<ANY_SPELL>`: every spell, whatever its card types (Hexing Squelcher).
