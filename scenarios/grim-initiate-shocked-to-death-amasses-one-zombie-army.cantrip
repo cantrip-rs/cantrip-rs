@@ -1,0 +1,35 @@
+# Grim Initiate: "When this creature dies, amass Zombies 1." Bot1 casts it on turn 1 with Mox Ruby, then Shocks it with a Mountain:
+# it dies (its first strike is no help against damage that is not combat) and the trigger amasses one into a new 1/1 black Zombie
+# Army.
+
+[Bot1 Deck]
+Mox Ruby
+Grim Initiate
+Shock
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grim Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Grim Initiate)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Grim Initiate; Shock
+Bot1.Battlefield.Zombie Army Token.Token = true
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Toughness = 1
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 1
