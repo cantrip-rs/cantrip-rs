@@ -1,0 +1,59 @@
+# Shock (2), then Lightning Bolt (3): each is its own damage, so Silverclad Ferocidons (8/5) triggers twice (CR 603.2c). The Bolt's 5th
+# damage kills it, and that trigger still resolves with it in the graveyard (CR 113.7a). Bot2 sacrifices two of three permanents.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Silverclad Ferocidons
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silverclad Ferocidons.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Silverclad Ferocidons)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Mountain)
+? Bot2.Battlefield = Mox Ruby; Ornithopter
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Silverclad Ferocidons)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Silverclad Ferocidons; Black Lotus
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Mox Ruby)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Mox Ruby; Lightning Bolt; Mountain; Shock
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Emerald; Mox Pearl

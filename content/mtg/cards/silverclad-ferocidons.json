@@ -1,0 +1,8 @@
+{
+  "name": "Silverclad Ferocidons",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 8,
+  "toughness": 5,
+  "oracleText": "Enrage — Whenever this creature is dealt damage, each opponent sacrifices a permanent of their choice."
+}
