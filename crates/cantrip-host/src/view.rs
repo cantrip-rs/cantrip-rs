@@ -171,7 +171,8 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         ManaRestriction::CumulativeUpkeep => ManaSpendFilterView::CumulativeUpkeep,
         ManaRestriction::XCosts => ManaSpendFilterView::XCosts,
         ManaRestriction::NotNonartifactSpells => ManaSpendFilterView::NotNonartifactSpells,
-        ManaRestriction::GainsHaste => ManaSpendFilterView::None,
+        // No limit; told apart on the wire by their effects.
+        ManaRestriction::GainsHaste | ManaRestriction::InstantOrSorceryUncounterable => ManaSpendFilterView::None,
         // No limit; the subtypes beside its haste say which creature spells it gives haste to (Carnelian Orb of Dragonkind's
         // Dragons).
         ManaRestriction::SubtypeGainsHaste(named) => {
@@ -2893,6 +2894,9 @@ mod tests {
         let (filter, effect, subtypes, mana_value) = restriction_view(carnelian);
         assert_eq!((filter, effect, subtypes.as_slice()), (ManaSpendFilterView::None, ManaSpendEffectView::GainsHaste, ["Dragon".to_string()].as_slice()));
         assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(carnelian));
+        // Boseiju, Who Shelters All's: no limit, and the spell can't be countered.
+        let (filter, effect, ..) = restriction_view(ManaRestriction::InstantOrSorceryUncounterable);
+        assert_eq!((filter, effect), (ManaSpendFilterView::None, ManaSpendEffectView::CantBeCountered));
         // Smoky Lounge's: Room spells and unlocking doors.
         let lounge = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let (filter, effect, subtypes, mana_value) = restriction_view(lounge);

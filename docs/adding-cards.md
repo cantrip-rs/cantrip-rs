@@ -559,8 +559,9 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   colorless as the spell is on the stack; a part of an `AnyOf` union for "a colorless spell or ..."),
   `ManaRestriction::SPELLS` "spend this mana only to cast spells" (any spell; Klauth, Unrivaled Ancient, Leyline Immersion,
   Piracy), `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`
-  "... or spells with {X} in their mana costs"), `LegendarySpells` "spend this mana only to cast a legendary spell", and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` the
-  rest. A mana ability's subtype is read through its source's words and its chosen type as it is activated; an effect
+  "... or spells with {X} in their mana costs"), `LegendarySpells` "spend this mana only to cast a legendary spell", `InstantOrSorceryUncounterable` "if
+  that mana is spent on an instant or sorcery spell, that spell can't be countered" (Boseiju, Who Shelters All: no limit, only the
+  effect), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` the rest. A mana ability's subtype is read through its source's words and its chosen type as it is activated; an effect
   that adds the mana reads `g.words(item.object).subtype(..)` itself. A new restriction of card types is added to
   `ManaRestriction::NAMED` (the build fails on a card naming one that is not there), and the host gives it a word on the
   wire (`restriction_view`). "N mana in any combination of colors" is `cantrip_mechanics::choose_colors`. "Whenever a player taps a land

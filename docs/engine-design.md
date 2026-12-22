@@ -3728,7 +3728,8 @@ half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 
 contains {X} (Rosheen Meanderer; CR 107.3), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
-per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). A subtype
+per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). `InstantOrSorceryUncounterable`
+is the same for Boseiju, Who Shelters All: no limit, and only an instant or sorcery spell can't be countered. A subtype
 is any of hundreds, so the pool's list holds whatever restrictions the game made; those with no subtype or number are a named list
 (`ManaRestriction::NAMED`, which the build checks a card's `.only_for` against). A mana ability's restriction is made
 concrete as it is activated (`pay::mana::restriction_from`): its subtype words read through its source's words (CR 612),
