@@ -1,0 +1,3 @@
+{"name": "Hit // Run", "oracleText": "", "halves": [
+{"name": "Hit", "manaCost": "{1}{B}{R}", "type": "Instant", "oracleText": "Target player sacrifices an artifact or creature of their choice. Hit deals damage to that player equal to that permanent's mana value."},
+{"name": "Run", "manaCost": "{3}{R}{G}", "type": "Instant", "oracleText": "Attacking creatures you control get +1/+0 until end of turn for each other attacking creature."}]}

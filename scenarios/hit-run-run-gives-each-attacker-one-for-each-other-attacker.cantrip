@@ -1,0 +1,59 @@
+# Run is {3}{R}{G}: "Attacking creatures you control get +1/+0 until end of turn for each other attacking creature." Red
+# mana and four more without green don't cast it. Memnite (1/1), Ornithopter (0/2) and Phyrexian Walker (0/3) attack:
+# each gets +2/+0, 7 damage in all. Kobolds of Kher Keep, which didn't attack, stay 0/1. The bonus ends with the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Sol Ring
+Memnite
+Ornithopter
+Phyrexian Walker
+Kobolds of Kher Keep
+Mountain
+Hit // Run
+Mountain
+Mox Emerald
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Kobolds of Kher Keep.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2; Phyrexian Walker > Bot2)
+! Bot1.Hand.Hit // Run.Cast(Ability: Run; Mana: short)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2; Phyrexian Walker > Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hit // Run.Cast(Ability: Run)
+? Bot1.Mana =
+? Stack.Run.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Phyrexian Walker.Power = 2
+? Bot1.Battlefield.Kobolds of Kher Keep.Power = 0
+[T7 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Memnite.Power = 3
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
