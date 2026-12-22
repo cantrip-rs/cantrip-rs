@@ -1,0 +1,45 @@
+# A triggered ability of an artifact is a legal target too. Bot2's land on turn 4 triggers its own Ankh of Mishra; Green Slime, flashed in,
+# counters the trigger (CR 701.6a) and destroys the Ankh, so Bot2 loses no life.
+
+[Bot1 Deck]
+Green Slime
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Ankh of Mishra
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ankh of Mishra.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Green Slime.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot2.Graveyard = Ankh of Mishra

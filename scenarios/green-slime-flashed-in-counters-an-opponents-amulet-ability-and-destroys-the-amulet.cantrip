@@ -1,0 +1,58 @@
+# Green Slime {2}{G} cast from hand with flash on Bot2's turn 4 in response to Amulet of Kroog's activation (CR 602.1).
+# Its enters trigger counters that ability (CR 701.6) and, since the Amulet's ability was countered this way, destroys the Amulet
+# (its source, still on the battlefield). Bot2's Moxen pay the Amulet (turn 2) and its activation (turn 4); Bot1's Moxen and Forest
+# pay Green Slime. The countered ability prevents nothing, so Bot1 takes no damage and keeps a 2/2 Green Slime.
+
+[Bot1 Deck]
+Green Slime
+Mox Emerald
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Amulet of Kroog
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Amulet of Kroog.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Amulet of Kroog.Activate(Bot1)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Green Slime.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Amulet of Kroog
+Bot1.Battlefield.Green Slime.Power = 2
+Bot1.Battlefield.Green Slime.Toughness = 2
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield.Amulet of Kroog = (absent)
