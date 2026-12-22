@@ -551,6 +551,16 @@ pub fn damage_dealt_to_you_instead(_: &dyn Query, asker: &Asker, _: ObjectId, pr
     }
 }
 
+/// "... that damage is dealt to target creature instead" (CR 614.9): the same damage, dealt to the creature the lasting effect names
+/// (`Query::redirected_to`, `EffectKind::Replacement`'s `into`). Its legality as a target is not checked again; where it has left the
+/// battlefield or is no longer a creature or planeswalker, the core leaves the damage where it was and the effect waiting (CR 614.9,
+/// 609.7b). Nova Pentacle and Soltari Guerrillas print it.
+pub fn dealt_to_the_named_creature_instead(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.target = q.redirected_to();
+    }
+}
+
 /// "The next time a source of your choice would deal damage to [whom the effect names] this turn" (CR 609.7a): a lasting
 /// replacement effect made about the source chosen, which applies to damage that source deals (`prevention::by_chosen_source`);
 /// the core asks it only about damage to the recipient it names (`EffectKind::Replacement`'s `to`, CR 614.1a). Jade Monolith

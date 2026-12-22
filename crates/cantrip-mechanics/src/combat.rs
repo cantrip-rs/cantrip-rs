@@ -10,6 +10,12 @@ pub fn cant_be_blocked_by_subtype<const SUBTYPE: u16>(q: &dyn Query, source: Obj
     source != attacker || !q.chars(blocker).has_subtype(crate::lands::word(q, source, SUBTYPE))
 }
 
+/// "This creature can't be blocked by [color] creatures" (CR 509.1b) as a `CardDef::block_rules` entry, `COLOR` a `Color` as `u8`, read
+/// through the source's own text (CR 612.2). Elder Spawn (red) and Dauthi Horror (white) print it.
+pub fn cant_be_blocked_by_color<const COLOR: u8>(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
+    source != attacker || !q.chars(blocker).colors.has(q.words(source).color(Color::ALL[COLOR as usize]))
+}
+
 /// "This creature can't be blocked except by Walls" / "can't be blocked by non-Wall creatures" (CR 509.1b) as a
 /// `CardDef::block_rules` entry: only a Wall, read through the source's own text (CR 612), may block it. Flow of Maggots and
 /// Evil Eye of Orms-by-Gore print it.
