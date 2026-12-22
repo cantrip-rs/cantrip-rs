@@ -1,0 +1,54 @@
+# Vampiric Sliver: "All Sliver creatures have 'Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on
+# this creature.'" Bot1's Vampiric Sliver (cast turn 1 with four moxes) attacks on turn 3. Bot2's Ornithopter blocks and dies to 3
+# damage dealt by Vampiric Sliver itself, so Vampiric Sliver gets a +1/+1 counter (3/3 -> 4/4).
+
+[Bot1 Deck]
+Vampiric Sliver
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vampiric Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Vampiric Sliver > Bot2)
+Bot2.Block(Ornithopter > Vampiric Sliver)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Vampiric Sliver.Power = 4
+Bot1.Battlefield.Vampiric Sliver.Toughness = 4
+Bot2.Life = 20

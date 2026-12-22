@@ -1,0 +1,75 @@
+# Vampiric Sliver: "All Sliver creatures have 'Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on
+# this creature.'" Bot1's Vampiric Sliver grants this to Bot2's Bladeback Sliver too. On turn 4 Bot2's Bladeback Sliver (2/2) attacks and
+# Bot1's Quick Sliver (1/1) blocks: Bladeback deals 2 damage to Quick Sliver, which dies, and Bladeback takes 1 damage and survives. Because
+# Bladeback dealt damage to a creature that died this turn, Bladeback gets a +1/+1 counter (2/2 -> 3/3). A grant to only Bot1's own Slivers
+# would leave Bladeback at 2/2.
+
+[Bot1 Deck]
+Vampiric Sliver
+Quick Sliver
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Bladeback Sliver
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bladeback Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vampiric Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Bladeback Sliver > Bot1)
+Bot1.Block(Quick Sliver > Bladeback Sliver)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Quick Sliver = (absent)
+Bot2.Battlefield.Bladeback Sliver.Power = 3
+Bot2.Battlefield.Bladeback Sliver.Damage = 1
+Bot1.Life = 20
+Bot2.Life = 20

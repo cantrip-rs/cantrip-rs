@@ -1,0 +1,58 @@
+# Vampiric Sliver: "All Sliver creatures have 'Whenever a creature dealt damage by this creature this turn dies, put a +1/+1
+# counter on this creature.'" Bot1's Battle Sliver kills Grizzly Bears in the same combat damage in which Serra Angel (4/4)
+# kills Vampiric Sliver. Both died at once, so Battle Sliver still had the ability (CR 603.10a) and gets one counter: 3/3,
+# +2/+0 from itself, +1/+1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vampiric Sliver
+Battle Sliver
+Mountain x20
+
+[Bot2 Deck]
+Serra Angel
+Grizzly Bears
+Mox Emerald
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Serra Angel)
+Bot1.Hand.Vampiric Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battle Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Vampiric Sliver > Bot2; Battle Sliver > Bot2)
+Bot2.Block(Serra Angel > Vampiric Sliver; Grizzly Bears > Battle Sliver)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Vampiric Sliver = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Battle Sliver.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Battle Sliver.Power = 6
+Bot1.Battlefield.Battle Sliver.Toughness = 4
