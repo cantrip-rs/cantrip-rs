@@ -1696,6 +1696,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                             _ => None,
                         });
                     mutate_heading(game, *source, target)
+                } else if matches!(modes.first(), Some(Label::CoinFlip { .. })) {
+                    "Choose which result to keep".into()
                 } else if matches!(modes.first(), Some(Label::TargetSlot(..))) {
                     // Two instances of "target" hold the same object (CR 115.3): which one changes to the source (CR 115.7b).
                     format!("Choose which target to change to {}", game.name(*source))

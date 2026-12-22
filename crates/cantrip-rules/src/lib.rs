@@ -2804,14 +2804,51 @@ impl<'a> Cx<'a> {
         start
     }
 
+    /// The faces of `n` coins `player` flips together, true the first face, a win where the flips are `called` and otherwise
+    /// heads. Each static ability that replaces a flip with two, one ignored (`static_rules::coin_doublers`: Krark's Thumb),
+    /// doubles every coin the ones before it made (CR 616.1), so a coin with `k` of them is flipped 2^k times and all but one
+    /// flip ignored. Every coin of the set is flipped before `player` chooses which to ignore (the ruling of 2019-01-25), and
+    /// one that came up the same way each time asks nothing. An ignored flip never happened (CR 614.6): only the kept result
+    /// is made an event. With a question unanswered the run goes on with any result, and is replayed with the answer (see `ask_core`).
+    fn coin_faces(&mut self, player: PlayerId, n: u32, called: bool) -> Vec<bool> {
+        let doublers = static_rules::coin_doublers(self, self.cards(), player);
+        let Some(&source) = doublers.first() else { return (0..n).map(|_| self.roll_face(2) == 1).collect() };
+        let flips = 1u64.checked_shl(doublers.len() as u32).unwrap_or(u64::MAX);
+        let mut set: Vec<Option<bool>> = (0..n)
+            .map(|_| {
+                let first = self.roll_face(2) == 1;
+                // A coin that has come up both ways has both to choose from, whatever the rest of its flips would be.
+                (1..flips).all(|_| (self.roll_face(2) == 1) == first).then_some(first)
+            })
+            .collect();
+        for coin in 0..set.len() {
+            if set[coin].is_some() {
+                continue;
+            }
+            let modes = [true, false]
+                .map(|face| {
+                    let mut set = set.clone();
+                    set[coin] = Some(face);
+                    Label::CoinFlip { called, coin, set }
+                })
+                .to_vec();
+            let ask = RequestKind::ChooseModes { source, modes, eligible: vec![0, 1], count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
+            set[coin] = Some(!matches!(self.ask_core(player, ask, false), Ok(Answer::Modes(kept)) if kept == [1]));
+        }
+        set.into_iter().map(|face| face == Some(true)).collect()
+    }
+
     /// `player` flips `n` coins together (CR 705.1), each made a result by `natural` from its face (the first face wins, or is
-    /// heads), unless an effect says what they come to (CR 705.3, `static_rules::coin_flips_won_on_heads`): asked once of the
+    /// heads; `coin_faces`), unless an effect says what they come to (CR 705.3, `static_rules::coin_flips_won_on_heads`): asked once of the
     /// whole set before any is flipped, it ignores the coins' faces, and each comes up heads and is won. The flips happen
     /// together (CR 603.2c).
     fn flip_together(&mut self, player: PlayerId, n: u32, natural: fn(bool) -> CoinFlip) -> Vec<CoinFlip> {
         let fixed = static_rules::coin_flips_won_on_heads(self, self.cards(), player);
-        let results: Vec<CoinFlip> =
-            (0..n).map(|_| if fixed { CoinFlip::WonHeads } else { natural(self.roll_face(2) == 1) }).collect();
+        let results: Vec<CoinFlip> = if fixed {
+            vec![CoinFlip::WonHeads; n as usize]
+        } else {
+            self.coin_faces(player, n, natural(true) == CoinFlip::Won).into_iter().map(natural).collect()
+        };
         let events: Vec<Event> = results.iter().map(|&result| Event::CoinFlipped { player, result }).collect();
         self.emit_batch(&events, None);
         results

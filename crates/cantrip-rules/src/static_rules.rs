@@ -1496,6 +1496,20 @@ pub fn coin_flips_won_on_heads(q: &dyn Query, cards: &'static CardTable, player:
     any_static(q, cards, RuleList::CoinFlipRules, |d| d.coin_flip_rules, |rule, asker| rule(q, asker, player))
 }
 
+/// The permanents with a static ability that has `player` flip two coins for each one they would flip, and ignore one (CR
+/// 614.1a, `CardDef::coin_doublers`: Krark's Thumb), one entry for each such ability.
+pub fn coin_doublers(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> Vec<ObjectId> {
+    let found = std::cell::RefCell::new(Vec::new());
+    // Every rule is asked: none ends the walk.
+    any_static(q, cards, RuleList::CoinDoublers, |d| d.coin_doublers, |rule, asker| {
+        if rule(q, asker, player) {
+            found.borrow_mut().push(asker.source);
+        }
+        false
+    });
+    found.into_inner()
+}
+
 /// Whether `player` can't win the game (CR 104.2b): Platinum Angel's "your opponents can't win the game" (`CardDef::win_rules`).
 pub fn cant_win(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
     any_static(q, cards, RuleList::WinRules, |d| d.win_rules, |rule, asker| rule(q, asker, player))

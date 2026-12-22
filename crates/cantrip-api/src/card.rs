@@ -3616,6 +3616,13 @@ pub type DrawRule = fn(&dyn Query, &Asker, PlayerId, u32) -> bool;
 /// of Figaro's "the first time you flip one or more coins each turn, those coins come up heads and you win those flips".
 pub type CoinFlipRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
+/// A static ability that replaces each coin a player would flip with two, one of them ignored (CR 614.1a, 705.1): true when
+/// it applies to the coins `player` flips. It is asked once of each set of coins flipped together and applies to each coin
+/// of the set (the ruling of 2019-01-25); several apply one after another, each to the coins the ones before it made (CR
+/// 616.1, `cantrip_rules::static_rules::coin_doublers`). Krark's Thumb's "if you would flip a coin, instead flip two coins
+/// and ignore one".
+pub type CoinDoubler = fn(&dyn Query, &Asker, PlayerId) -> bool;
+
 
 /// A static ability that says a player can't lose life (CR 119.8): true for `player`. Platinum Emperion's "your life total
 /// can't change" is this and a `LifeGainRule` together.
@@ -4598,6 +4605,8 @@ pub struct CardDef {
     pub cant_draw: &'static [DrawRule],
     /// Its static abilities that fix the result of the coins a player flips (CR 705.3). See `CoinFlipRule`.
     pub coin_flip_rules: &'static [CoinFlipRule],
+    /// Its static abilities that have a player flip two coins for each one, and ignore one (CR 614.1a). See `CoinDoubler`.
+    pub coin_doublers: &'static [CoinDoubler],
     /// Its static abilities that keep a player from losing the game (CR 104.3, 704.5a-c), while it is on the battlefield with
     /// its abilities: "you can't lose the game" (Platinum Angel), "you don't lose the game for having 0 or less life"
     /// (Phyrexian Unlife). A concession still loses (CR 104.3a), and nothing stops a draw (CR 104.4).
@@ -4923,6 +4932,7 @@ impl CardDef {
         cant_lose_life: &[],
         cant_draw: &[],
         coin_flip_rules: &[],
+        coin_doublers: &[],
         loss_rules: &[],
         win_rules: &[],
         infect_damage_to: &[],
@@ -5374,6 +5384,7 @@ rule_lists! {
         LossRules => |d| d.loss_rules.len(),
         CantDraw => |d| d.cant_draw.len(),
         CoinFlipRules => |d| d.coin_flip_rules.len(),
+        CoinDoublers => |d| d.coin_doublers.len(),
         WinRules => |d| d.win_rules.len(),
         InfectDamageTo => |d| d.infect_damage_to.len(),
         ColorlessDamageSources => |d| d.colorless_damage_sources.len(),

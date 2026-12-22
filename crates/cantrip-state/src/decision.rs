@@ -2218,6 +2218,11 @@ pub enum Label {
     /// Where a mutating creature spell is put as it merges with the creature it targets (CR 702.140c): on top of it, or
     /// under it.
     Mutate { on_top: bool },
+    /// The result to keep of a coin flipped more than once, all but one of its flips ignored (Krark's Thumb): that of the
+    /// `coin`th of the coins flipped together, whose results are `set`, every one of them seen before any is ignored (the
+    /// ruling of 2019-01-25). A coin still to be chosen for, which came up both ways, has none yet. True is a win where the
+    /// flips are `called` (CR 705.2), and otherwise heads.
+    CoinFlip { called: bool, coin: usize, set: Vec<Option<bool>> },
     /// A card label in the captured words of the text offering it (CR 612).
     /// The card and printed index remain the option's identity.
     WordedCard(CardId, u8, Words),
