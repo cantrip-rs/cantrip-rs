@@ -1,0 +1,62 @@
+# Citanul Flute with X = 4, paid from four moxen: a creature card with mana value exactly X qualifies (CR 202.3), so Alesha's
+# Vanguard (mana value 4) is found and revealed. Serra Angel (mana value 5, one past X) is refused. The four mana is spent as
+# the ability is activated (the pool is empty before the search), and one mox stays untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Citanul Flute
+Island
+Island
+Sol Ring
+Alesha's Vanguard
+Serra Angel
+Grizzly Bears
+Forest
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Citanul Flute.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Citanul Flute.Activate(X: 4)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+! Bot1.Search(Serra Angel)
+! Bot1.Search(Grizzly Bears; Alesha's Vanguard)
+Bot1.Search(Alesha's Vanguard)
+
+[Expect]
+Bot1.Battlefield.Citanul Flute.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Hand = Island; Island; Alesha's Vanguard
+Bot1.Revealed = Alesha's Vanguard
+Bot1.Library.Count = 7

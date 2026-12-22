@@ -1,0 +1,65 @@
+# Citanul Flute: "{X}, {T}" searches for a creature card with mana value X or less, revealed into hand. Cast on turn 1 with five
+# moxen (pool checked empty), it is activated on turn 3 with X = 3, paid from exactly three moxen. Sol Ring (a noncreature
+# artifact, mana value 1) and Alesha's Vanguard (a creature, mana value 4, one past X) are refused, and Grizzly Bears (a creature,
+# mana value 2) is found and revealed. The mana is spent as the ability is activated (the pool is empty before the
+# search), and two moxen stay untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Citanul Flute
+Island
+Island
+Sol Ring
+Alesha's Vanguard
+Serra Angel
+Grizzly Bears
+Forest
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Citanul Flute.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Citanul Flute.Activate(X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Alesha's Vanguard)
+! Bot1.Search(Serra Angel)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Citanul Flute.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Hand = Island; Island; Grizzly Bears
+Bot1.Revealed = Grizzly Bears
+Bot1.Library.Count = 7
