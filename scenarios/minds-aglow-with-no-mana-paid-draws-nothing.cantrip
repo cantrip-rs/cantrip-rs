@@ -1,0 +1,25 @@
+# Minds Aglow: "each player may pay any amount of mana". Bot1 has a white mana left and pays none, and Bot2 has no mana to pay, so X is
+# 0 and nobody draws. The {U} of the spell's own cost is not mana paid this way.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Minds Aglow
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Minds Aglow.Cast
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 16
+Bot2.Library.Count = 13
+Bot1.Graveyard = Minds Aglow

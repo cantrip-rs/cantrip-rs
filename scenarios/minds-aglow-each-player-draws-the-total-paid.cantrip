@@ -1,0 +1,44 @@
+# Minds Aglow ({U}): "Each player draws X cards, where X is the total amount of mana paid this way." Bot1 pays two mana, Bot2 one, and
+# Bot3 declines although its Mox could pay: each of the three players draws three cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Minds Aglow
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Library.Count = 15
+? Bot2.Library.Count = 13
+? Bot3.Library.Count = 13
+Bot1.Hand.Minds Aglow.Cast
+Bot1.PayCost(Times: 2)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost(Times: 1)
+Bot3.Decline
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Library.Count = 10
+Bot3.Library.Count = 10
