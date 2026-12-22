@@ -1,0 +1,46 @@
+# Mind Peel costs {B}; buyback needs five mana, and two Swamps plus Mox Jet and Mox Sapphire give four (Mox Pearl is left in hand).
+# The kicked cast is refused (Mana: short) and cast plainly. Bot2 chooses to discard its Ornithopter (CR 701.9a). Bot2 plays an
+# Island on turn 2 so nothing is discarded at cleanup. The card goes to the graveyard, not to hand, since buyback was not paid.
+
+[Bot1 Deck]
+Mind Peel
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Peel.Cast(Bot2; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mind Peel.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot1.Graveyard = Mind Peel
+Bot2.Graveyard = Ornithopter
