@@ -1,0 +1,68 @@
+# Frostwalk Bastion's {1}{S} (CR 107.4h, 205.1b, 611.2a) makes it a 2/3 Construct artifact creature that is still a Land until
+# end of turn. Attacking as that creature, it is blocked by Bot2's Fortified Rampart (0/6 Defender): the Bastion deals 2 combat
+# damage to the Rampart, so the Rampart is tapped and does not untap in Bot2's next untap step (CR 502.3, 701.26a), which is turn
+# 4. On turn 6 it untaps. Bot1 pays {1}{S} with Snow-Covered Forest and Mox Jet, leaving the pool empty.
+
+[Bot1 Deck]
+Frostwalk Bastion
+Snow-Covered Forest
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Fortified Rampart
+Island x20
+
+[Actions]
+Bot1.Hand.Frostwalk Bastion.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Fortified Rampart.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Frostwalk Bastion.Activate(Ability: {1}{S})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frostwalk Bastion.Power = 2
+? Bot1.Battlefield.Frostwalk Bastion.Toughness = 3
+? Bot1.Battlefield.Frostwalk Bastion.Subtypes = Construct
+? Bot1.Battlefield.Frostwalk Bastion.Types = Land; Artifact; Creature
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Frostwalk Bastion > Bot2)
+Bot2.Block(Fortified Rampart > Frostwalk Bastion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fortified Rampart.Tapped = true
+? Bot2.Battlefield.Fortified Rampart.Damage = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Fortified Rampart.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Frostwalk Bastion.Subtypes = (absent)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Fortified Rampart.Tapped = false
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Fortified Rampart.Tapped = false
+Bot1.Battlefield.Frostwalk Bastion.Subtypes = (absent)
