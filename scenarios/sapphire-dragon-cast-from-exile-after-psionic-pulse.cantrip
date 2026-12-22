@@ -1,0 +1,75 @@
+# Psionic Pulse resolves as an Adventure, so Sapphire Dragon is put in exile instead of the graveyard (CR 716.3d). Bot1 casts the Pulse on
+# turn 4 in response to Bot2's Lightning Bolt, paying {2}{U} with the three moxen; the Bolt is countered and Bot1 stays at 20 life. On turn 5
+# Bot1 casts the Dragon from exile for its own cost {5}{U}{U} (CR 716.3d): Black Lotus (three blue), three moxen and one Island are exactly
+# seven mana, so the pool is empty afterwards. The Dragon is then a creature on the battlefield and no longer in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Sapphire Dragon
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sapphire Dragon.Cast(Stack.Lightning Bolt; Ability: Psionic Pulse)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Sapphire Dragon
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Exile.Sapphire Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+? Bot1.Battlefield.Sapphire Dragon.Keywords = Flying
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt; Black Lotus
+Exile.Count = 0
+Bot1.Battlefield.Sapphire Dragon.Power = 5
+Bot1.Battlefield.Sapphire Dragon.Toughness = 6
