@@ -1,0 +1,44 @@
+# Khenra Scrapper (2/3 menace) exerts as it attacks on turn 3 and is 4/3 until end of turn. Bot2's Memnite alone may not block it (CR 702.111b), and it deals
+# 4 (20 -> 16). On turn 5 it is 2/3 again and still tapped.
+
+[Bot1 Deck]
+Black Lotus
+Khenra Scrapper
+Mountain x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Khenra Scrapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Khenra Scrapper > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Khenra Scrapper.Power = 4
+? Bot1.Battlefield.Khenra Scrapper.Toughness = 3
+? Bot1.Battlefield.Khenra Scrapper.Keywords = Menace
+! Bot2.Block(Memnite > Khenra Scrapper)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Khenra Scrapper.Power = 2
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Khenra Scrapper.Tapped = true
+Bot2.Life = 16
