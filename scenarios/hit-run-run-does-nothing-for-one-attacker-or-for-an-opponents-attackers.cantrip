@@ -1,0 +1,59 @@
+# Bot2 attacks with Memnite and Ornithopter and Bot1 casts Run: they are attacking creatures, but not ones Bot1
+# controls, and Bot1 is dealt 1. On Bot1's turn its Phyrexian Walker attacks alone and a second Run finds no other
+# attacking creature: +0/+0, no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Sol Ring
+Phyrexian Walker
+Mountain
+Hit // Run
+Hit // Run
+Mountain
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Hit // Run.Cast(Ability: Run)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Hit // Run.Cast(Ability: Run)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Hit // Run; Hit // Run

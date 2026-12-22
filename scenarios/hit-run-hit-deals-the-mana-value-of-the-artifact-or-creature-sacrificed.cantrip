@@ -1,0 +1,58 @@
+# Hit is {1}{B}{R}: "Target player sacrifices an artifact or creature of their choice. Hit deals damage to that player
+# equal to that permanent's mana value." Black, white and colorless mana don't cast it. Bot2 chooses among its Watchwolf
+# (a creature) and Mox Emerald (an artifact); Crusade, neither of them, isn't offered. It sacrifices Watchwolf, of mana
+# value 2, and is dealt 2 damage. Bot1's own Memnite is no choice.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Island
+Hit // Run
+Mox Ruby
+Memnite
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Plains
+Plains
+Watchwolf
+Crusade
+Plains x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Watchwolf.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Crusade.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Hit // Run.Cast(Bot2; Ability: Hit; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hit // Run.Cast(Bot2; Ability: Hit)
+? Bot1.Mana =
+? Stack.Hit.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Crusade)
+Bot2.Choose(Watchwolf)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Watchwolf
+Bot2.Battlefield = Crusade; Mox Emerald; Plains; Plains
+Bot1.Battlefield.Count = 5
+Bot1.Life = 20
