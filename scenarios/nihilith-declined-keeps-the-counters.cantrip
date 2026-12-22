@@ -1,0 +1,33 @@
+# Nihilith: declining the may question leaves its seven time counters alone when a card enters an opponent's graveyard.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Nihilith
+Swamp x17
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Nihilith.Suspend
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Decline
+
+[Expect]
+Bot1.Exile.Nihilith.Counters.Time = 7
+Bot2.Graveyard.Count = 1

@@ -1,0 +1,66 @@
+# Nihilith (Fear): suspended on turn 3 with seven time counters. On turn 16 Bot2's Lightning Bolt goes to its graveyard while Nihilith
+# has one counter; Bot1 declines the may-remove, so the counter stays. Turn 17's upkeep takes the last counter and Bot1 casts it.
+# On turn 19 Nihilith attacks, and Bot2's Hill Giant (red, not black or an artifact) may not block it because of Fear.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Nihilith
+Swamp x17
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Hill Giant
+Lightning Bolt
+Lightning Bolt
+Mountain x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Nihilith.Suspend
+? Bot1.Exile.Nihilith.Counters.Time = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Battlefield.Mountain#4.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Decline
+Bot2.Pass
+[T17 Bot1.Upkeep]
+Bot1.Accept
+[T17 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Pass
+Bot1.Attack(Nihilith > Bot2)
+! Bot2.Block(Hill Giant > Nihilith)
+[T19 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Nihilith.Tapped = true
