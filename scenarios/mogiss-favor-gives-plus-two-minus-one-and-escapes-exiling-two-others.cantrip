@@ -1,0 +1,77 @@
+# Mogis's Favor (CR 303.4, 702.138a): Enchant creature; it gets +2/-1. Bot1 casts it from hand on Bot2's Grizzly Bears (2/2
+# to 4/1, the power and toughness checked on turn 5). A Forest (a land, not a creature) is refused as its target. Lightning
+# Bolt kills the 4/1 on turn 7 and the Favor goes to the graveyard as a state-based action. On turn 9 a second Bolt (to
+# Bot2's face) gives two other cards, and the escape ({2}{B}, paid with Swamp, Swamp, Mountain) exiles them. Its target,
+# Bot2's Elvish Mystic (1/1), becomes 3/0 and dies, so the Favor is back in the graveyard with nothing exiled beyond the two
+# Bolts.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mountain
+Mountain
+Mogis's Favor
+Lightning Bolt
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Mogis's Favor.Cast(Bot2.Battlefield.Forest#1)
+Bot1.Hand.Mogis's Favor.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+? Bot1.Graveyard = Lightning Bolt; Mogis's Favor; Lightning Bolt
+Bot1.Graveyard.Mogis's Favor.Cast(Bot2.Battlefield.Elvish Mystic; Ability: Escape)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Exile.Count = 2
+Bot1.Graveyard = Mogis's Favor

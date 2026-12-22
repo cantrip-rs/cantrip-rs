@@ -1,0 +1,75 @@
+# Mogis's Favor's escape needs two OTHER cards in the graveyard (CR 702.138a): the Favor itself is not one of them. This is
+# the turn 9 position of the escape scenario with the second Lightning Bolt kept in hand. The graveyard holds the Favor and
+# one Bolt, which is one other card, so the escape is refused on turn 11 with three lands for {2}{B}. Nothing is exiled, and
+# Bot2's Elvish Mystic stays a 1/1.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mountain
+Mountain
+Mogis's Favor
+Lightning Bolt
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Mogis's Favor.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.Graveyard.Mogis's Favor.Cast(Bot2.Battlefield.Elvish Mystic; Ability: Escape; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Graveyard = Mogis's Favor; Lightning Bolt
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+
+? Bot2.Life = 20
+? Bot1.Life = 20
+? Exile.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Exile.Count = 0
+Bot1.Graveyard = Mogis's Favor; Lightning Bolt
