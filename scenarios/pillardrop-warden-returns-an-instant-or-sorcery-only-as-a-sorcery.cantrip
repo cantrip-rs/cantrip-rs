@@ -1,0 +1,83 @@
+# Pillardrop Warden: "{2}, {T}, Sacrifice this creature: Return target instant or sorcery card from your graveyard to your
+# hand. Activate only as a sorcery." Breaking // Entering fills each player's graveyard. With Sol Ring to pay the {2}, it is
+# refused the turn it is cast ({T}, CR 302.6) and in combat on turn 3. In the second main phase Grizzly Bears (a creature
+# card) and Opt (in Bot2's graveyard) are refused, and Duress comes back.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus
+Pillardrop Warden
+Mox Pearl
+Sol Ring
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Duress
+Plains x21
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pillardrop Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Pillardrop Warden.Activate(Bot1.Graveyard.Duress)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Pillardrop Warden.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Pillardrop Warden.Activate(Bot2.Graveyard.Opt)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Pillardrop Warden.Activate(Bot1.Graveyard.Duress)
+? Bot1.Mana =
+? Bot1.Battlefield.Pillardrop Warden = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Duress; Plains
