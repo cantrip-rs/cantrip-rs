@@ -1,0 +1,68 @@
+# Parcelbeast (mutate {G}{U}) goes under Ornithopter, which stays on top and has its "{1}, {T}" ability (CR 702.140e), as
+# Sea-Dasher Octopus has once it goes over both. On turn 5 the top card is a Mountain, which Bot1 puts onto the battlefield; on
+# turn 7 a Plains, which it declines to and puts into its hand; on turn 9 Lightning Bolt, no land, which goes into its hand
+# without a choice.
+
+[Bot1 Deck]
+Ornithopter
+Parcelbeast
+Sea-Dasher Octopus
+Forest
+Island
+Black Lotus
+Black Lotus
+Swamp
+Swamp
+Mountain
+Swamp
+Plains
+Swamp
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Parcelbeast.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Ornithopter.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Mountain.Tapped = false
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sea-Dasher Octopus.Activate
+Bot1.Pass
+Bot1.Decline
+? Bot1.Hand = Plains; Swamp; Swamp; Swamp
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sea-Dasher Octopus.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Plains; Swamp; Swamp; Swamp; Swamp
+Bot1.Battlefield = Black Lotus; Forest; Island; Mountain; Sea-Dasher Octopus
+Bot1.Library.Count = 20
