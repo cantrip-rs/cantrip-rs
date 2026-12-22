@@ -1,0 +1,64 @@
+# Voracious Typhon escapes for {5}{G}{G} and exiles four *other* cards (CR 702.138a), then "escapes with three +1/+1
+# counters" (CR 702.138c). Sol Ring (it stays on the battlefield, so it does not fill the graveyard) is the mana rock. Turn
+# 1: Forest pays for Sol Ring, Mox Ruby's R pays for Faithless Looting, which discards Typhon and an Island. Turn 3: Island;
+# a second Looting (drawn) discards Lightning Bolt and a Forest. The graveyard then holds Typhon and five others. Turn 5:
+# Sol Ring (2), Mox Emerald, Mox Ruby, Island, and two Forests pay {5}{G}{G} exactly; the escape exiles four others, and
+# Typhon returns as a 7/7 with three counters.
+
+[Bot1 Deck]
+Voracious Typhon
+Faithless Looting
+Lightning Bolt
+Mox Ruby
+Mox Emerald
+Sol Ring
+Forest
+Island
+Island
+Faithless Looting
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Voracious Typhon; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Lightning Bolt; Forest)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Graveyard.Voracious Typhon.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting#1; Faithless Looting#2; Lightning Bolt; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voracious Typhon.Power = 7
+Bot1.Battlefield.Voracious Typhon.Toughness = 7
+Bot1.Battlefield.Voracious Typhon.Counters.PlusOnePlusOne = 3
+Bot1.Graveyard.Count = 1
+Exile.Count = 4
+Bot2.Life = 20
