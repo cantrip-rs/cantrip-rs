@@ -1,0 +1,41 @@
+# "Whenever a player wins a coin flip": Bot1 loses its own flip on turn 3, and Bot2 wins the flip of its Mana Crypt in
+# its upkeep on turn 4. Okaun is 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Okaun, Eye of Chaos
+Island x16
+
+[Bot2 Deck]
+Mana Crypt
+Island x19
+
+[Dice]
+2; 1
+
+[Actions]
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Okaun, Eye of Chaos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mana Crypt.Cast
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Okaun, Eye of Chaos.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Okaun, Eye of Chaos.Power = 6
+Bot1.Battlefield.Okaun, Eye of Chaos.Toughness = 6

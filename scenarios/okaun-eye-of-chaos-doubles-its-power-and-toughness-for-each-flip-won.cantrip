@@ -1,0 +1,55 @@
+# Okaun's "whenever a player wins a coin flip, double Okaun's power and toughness until end of turn" (CR 701.10a, 705.2):
+# dice `1; 1; 2` are two wins then a loss on turn 3's combat flips, so Okaun goes 3/3 -> 6/6 -> 12/12, and the doubling ends
+# at the end of turn 3 (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Okaun, Eye of Chaos
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 1; 2
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Okaun, Eye of Chaos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Okaun, Eye of Chaos.Power = 12
+? Bot1.Battlefield.Okaun, Eye of Chaos.Toughness = 12
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Okaun, Eye of Chaos.Power = 3
+
+[Expect]
+Bot1.Battlefield.Okaun, Eye of Chaos.Power = 3
+Bot1.Battlefield.Okaun, Eye of Chaos.Toughness = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Okaun, Eye of Chaos",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Cyclops Berserker",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Partner with Zndrsplt, Eye of Wisdom (When this creature enters, target player may put Zndrsplt into their hand from their library, then shuffle.)\nAt the beginning of combat on your turn, flip a coin until you lose a flip.\nWhenever a player wins a coin flip, double Okaun's power and toughness until end of turn."
+}

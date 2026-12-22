@@ -1,0 +1,47 @@
+# Okaun's doubling needs a flip won (CR 705.2): dice `2` loses the first flip of turn 3's combat, so no "wins a coin flip"
+# trigger fires and Okaun stays 3/3 (its power and toughness are unchanged until end of turn).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Okaun, Eye of Chaos
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Okaun, Eye of Chaos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Okaun, Eye of Chaos.Power = 3
+
+[Expect]
+Bot1.Battlefield.Okaun, Eye of Chaos.Power = 3
+Bot1.Battlefield.Okaun, Eye of Chaos.Toughness = 3
