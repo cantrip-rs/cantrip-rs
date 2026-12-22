@@ -1,0 +1,51 @@
+# Easterling Vanguard dying with a Zombie Army already on the battlefield: Grim Initiate's death on turn 1 left a 1/1 Zombie Army, and
+# the Vanguard's amass Orcs 1 on turn 3 puts its counter on that same Army (no second token), so it is a 2/2 that is a Zombie and
+# also an Orc.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Grim Initiate
+Easterling Vanguard
+Shock
+Shock
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grim Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Grim Initiate)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Easterling Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Easterling Vanguard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Zombie Army Token.Token = true
+Bot1.Battlefield.Zombie Army Token.Power = 2
+Bot1.Battlefield.Zombie Army Token.Toughness = 2
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Orc; Zombie
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2
