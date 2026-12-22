@@ -1,0 +1,42 @@
+# Spinal Centipede dying with no other creature of Bot1's: its "target creature you control" has no legal target (CR 603.3d), so the
+# trigger is removed and Bot2's Ornithopter gets no counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Swamp
+Spinal Centipede
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Spinal Centipede.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Spinal Centipede)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Spinal Centipede
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
