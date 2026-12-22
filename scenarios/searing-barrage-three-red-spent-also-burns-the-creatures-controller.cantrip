@@ -1,0 +1,43 @@
+# Searing Barrage, adamant: three red mana (Black Lotus) with a black and a white pay {4}{R}. The creature takes 5 - Bot2's Caelorna, Coral
+# Tyrant (0/8) survives with 5 damage - and its controller, not the caster, takes 3. A player is not a legal target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Searing Barrage
+Mountain x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Caelorna, Coral Tyrant
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Searing Barrage.Cast(Bot2)
+Bot1.Hand.Searing Barrage.Cast(Bot2.Battlefield.Caelorna, Coral Tyrant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 5
+Bot2.Life = 17
+Bot1.Life = 20
