@@ -1,0 +1,42 @@
+# Infuse with the Elements, converge: Mox Emerald (G), Mox Ruby (R), Mox Jet (B) and Mox Sapphire (U) pay {3}{G}: four colors, so X = 4.
+# Bot1's Ornithopter (0/2) gets four +1/+1 counters and gains trample until end of turn: a 4/6 with flying and trample. On the
+# next turn the trample is gone and the counters stay.
+
+[Bot1 Deck]
+Ornithopter
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Infuse with the Elements
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Infuse with the Elements.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Toughness = 6
+Bot1.Battlefield.Ornithopter.Keywords = Flying
