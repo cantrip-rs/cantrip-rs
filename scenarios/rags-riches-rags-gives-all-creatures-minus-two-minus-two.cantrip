@@ -1,0 +1,55 @@
+# Rags // Riches, Rags half (CR 608.2c, 611.2c): "All creatures get -2/-2 until end of turn." Bot2's Grizzly Bears (2/2) dies to it on
+# T3. Bot1's mana is two Moxen, a Swamp and a Forest: {2}{B}{B} is paid with Mox Jet and Swamp for the black, and Forest and Mox Emerald
+# for the rest. Bot1 keeps the two other Moxen unused.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Rags // Riches
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rags // Riches.Cast(Ability: Rags)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Rags // Riches
+Bot1.Hand.Count = 1

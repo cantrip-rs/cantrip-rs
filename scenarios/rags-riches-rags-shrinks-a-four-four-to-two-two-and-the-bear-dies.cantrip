@@ -1,0 +1,68 @@
+# Rags // Riches, Rags half (CR 611.2c): "All creatures get -2/-2 until end of turn." Bot1's Ferocious Zheng (4/4, cast T3) becomes 2/2
+# until end of turn and survives; Bot2's Grizzly Bears (2/2) dies. A power or toughness that is off by one in the pump would show
+# on the 4/4: Power 2 and Toughness 2 are the only values the card leaves. Bot1 pays {2}{B}{B} with Mox Jet and Swamp for the
+# black, and Mox Emerald and Mox Sapphire for the rest; Forest is left unused.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Ferocious Zheng
+Rags // Riches
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ferocious Zheng.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rags // Riches.Cast(Ability: Rags)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Ferocious Zheng.Power = 2
+Bot1.Battlefield.Ferocious Zheng.Toughness = 2
+Bot1.Graveyard = Rags // Riches
+Bot1.Hand.Count = 1
