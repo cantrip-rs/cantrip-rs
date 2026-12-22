@@ -1,0 +1,64 @@
+# Tragic Slip: "Target creature gets -1/-1 until end of turn. Morbid — That creature gets -13/-13 until end of turn instead if a creature
+# died this turn." Bot1 casts Tree of Perdition (0/13) on turn 1 with four Moxen. On turn 3 Hunger of the Howlpack is cast before any
+# creature dies, so it puts one +1/+1 counter on the Tree (a 1/14). Lightning Bolt then kills Bot2's Memnite, morbid holds, and Tragic
+# Slip gives the Tree -13/-13: it becomes 1/1 and survives. A -12 or -14 mutant changes the surviving toughness or kills it (CR 608.2c, 700.4).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Tree of Perdition
+Lightning Bolt
+Tragic Slip
+Hunger of the Howlpack
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tree of Perdition.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Tree of Perdition)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tragic Slip.Cast(Bot1.Battlefield.Tree of Perdition)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Tree of Perdition.Power = -12
+Bot1.Battlefield.Tree of Perdition.Toughness = 1
+Bot2.Graveyard = Memnite
