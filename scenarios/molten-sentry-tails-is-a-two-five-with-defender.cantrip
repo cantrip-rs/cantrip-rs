@@ -1,0 +1,34 @@
+# Molten Sentry: tails is a 2/5 with defender, which can't attack (CR 702.3b), not even once it has been there a turn.
+
+[Bot1 Deck]
+Molten Sentry
+Memnite
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Sentry.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Molten Sentry.Power = 2
+? Bot1.Battlefield.Molten Sentry.Toughness = 5
+? Bot1.Battlefield.Molten Sentry.Keywords = Defender
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Molten Sentry > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

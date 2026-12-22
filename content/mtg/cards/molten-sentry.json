@@ -1,0 +1,8 @@
+{
+  "name": "Molten Sentry",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Elemental",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "As this creature enters, flip a coin. If the coin comes up heads, this creature enters as a 5/2 creature with haste. If it comes up tails, this creature enters as a 2/5 creature with defender."
+}

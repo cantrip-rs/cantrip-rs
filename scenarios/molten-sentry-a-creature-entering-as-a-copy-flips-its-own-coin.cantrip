@@ -1,0 +1,41 @@
+# Molten Sentry (the ruling; CR 707.5): Clone entering as a copy of the 5/2 with haste flips a coin of its own, tails, and is a 2/5 with defender. The haste it copied is a copiable value
+# and stays (CR 707.2, as for a copied Primal Clay). The first Sentry stays what it was.
+
+[Bot1 Deck]
+Molten Sentry
+Clone
+Black Lotus
+Black Lotus
+Mountain
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Molten Sentry#1.Power = 5
+Bot1.Battlefield.Molten Sentry#1.Keywords = Haste
+Bot1.Battlefield.Molten Sentry#2.Power = 2
+Bot1.Battlefield.Molten Sentry#2.Toughness = 5
+Bot1.Battlefield.Molten Sentry#2.Keywords = Defender; Haste

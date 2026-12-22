@@ -1,0 +1,32 @@
+# Molten Sentry: the coin is flipped as it enters (CR 614.1c), with nothing on the stack for it. Heads is a 5/2 with haste, which attacks at once.
+
+[Bot1 Deck]
+Molten Sentry
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Molten Sentry.Power = 5
+? Bot1.Battlefield.Molten Sentry.Toughness = 2
+? Bot1.Battlefield.Molten Sentry.Keywords = Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Molten Sentry > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
