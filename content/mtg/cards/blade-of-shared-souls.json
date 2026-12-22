@@ -1,0 +1,6 @@
+{
+  "name": "Blade of Shared Souls",
+  "manaCost": "{2}{U}",
+  "type": "Artifact — Equipment",
+  "oracleText": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nWhenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, you may have that creature become a copy of another target creature you control.\nEquip {2}"
+}
