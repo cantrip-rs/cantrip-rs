@@ -1,0 +1,35 @@
+# "Choose any number of target creatures" includes none (CR 601.2c): Bot1 casts V.A.T.S. with no target though Bot2 has an
+# Ornithopter, the spell resolves and the Ornithopter stays.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+V.A.T.S.
+Swamp x16
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.V.A.T.S..Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = V.A.T.S.
+Bot2.Battlefield = Forest; Ornithopter
