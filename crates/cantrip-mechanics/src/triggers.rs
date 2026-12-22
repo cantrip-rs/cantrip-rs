@@ -4169,6 +4169,21 @@ pub fn this_attacks_and_isnt_blocked(_: &dyn Query, asker: &Asker, event: &Event
     }
 }
 
+/// "Whenever a [subtype] deals combat damage to a player" (CR 510.2, 603.2), for an ability about "its controller": one trigger
+/// for each permanent of the subtype `SUBTYPE` (`lands::sub`), whoever controls it, that dealt it, the type read through the words
+/// of the source's text (CR 612.2). The subject is the player who controlled that permanent as it dealt the damage. Damage of 0
+/// is not dealt (CR 120.8) and is no event. Synapse Sliver and Brood Sliver print it.
+pub fn a_subtype_deals_combat_damage_to_a_player<const SUBTYPE: u16>(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::Damage { source: from, target: Target::Player(_), kind, controller, .. }
+            if kind.is_combat() && q.chars(from).has_subtype(crate::lands::word(q, source, SUBTYPE)) =>
+        {
+            Fired::about(Target::Player(controller))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever another permanent you control with mana value `minimum` or greater enters" (CR 603.6a, 202.3): the permanent as
 /// it enters the battlefield, other than the ability's own source, under its controller's control as it enters, with a mana
 /// value (CR 202.3, `Query::mana_value`: a token's or a copy's as the rules read it) of at least `minimum`. Each card adds

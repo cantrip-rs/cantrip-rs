@@ -759,6 +759,12 @@ pub fn have_deathtouch(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Deathtouch);
 }
 
+/// "... have shadow" (CR 702.28, 613.1f) as a static ability's `StaticDef::apply`: the creature can block and be blocked only by
+/// creatures with shadow. Shadow Sliver gives it to Slivers.
+pub fn have_shadow(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Shadow);
+}
+
 /// "... have wither" (CR 702.80a, 613.1f) as a static ability's `StaticDef::apply`: damage the creature deals to a creature
 /// is dealt as -1/-1 counters (CR 120.3d). Massacre Girl, Known Killer prints it.
 pub fn have_wither(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
