@@ -1,0 +1,57 @@
+# Goldwarden's Helm (For Mirrodin!): paid exactly for {2}{W} on turn one (Plains W, Mox Jet, Mox Pearl; empty pool after). The
+# trigger makes a 2/2 Rebel and attaches the Helm, so the Rebel is a 2/3 on turn two (+0/+1 only: power stays 2, no keyword).
+# On turn three the 2/3 attacks for 2 (20 -> 18). Equip is sorcery speed: refused in the declare attackers step with mana
+# untapped. In the second main phase equipping the Ornithopter for {1}{W} pays exactly two (empty pool after): the Rebel is a
+# plain 2/2 and the Ornithopter is a 0/3 (CR 702.6a, CR 702.163). Power 0 is unchanged; only toughness rises by one.
+
+[Bot1 Deck]
+Goldwarden's Helm
+Ornithopter
+Mox Jet
+Mox Pearl
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goldwarden's Helm.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Rebel Token.Power = 2
+? Bot1.Battlefield.Rebel Token.Toughness = 3
+? Bot1.Battlefield.Rebel Token.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot1.Attack(Rebel Token > Bot2)
+! Bot1.Battlefield.Goldwarden's Helm.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Goldwarden's Helm.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield = Goldwarden's Helm; Mox Jet; Mox Pearl; Ornithopter; Plains; Rebel Token
+Bot1.Battlefield.Goldwarden's Helm.AttachedTo = Ornithopter
+Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Battlefield.Rebel Token.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 3
