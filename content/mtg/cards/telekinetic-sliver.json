@@ -1,0 +1,8 @@
+{
+  "name": "Telekinetic Sliver",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Slivers have \"{T}: Tap target permanent.\""
+}
