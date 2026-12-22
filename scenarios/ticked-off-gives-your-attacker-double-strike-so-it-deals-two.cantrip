@@ -1,0 +1,38 @@
+# Ticked Off, sorcery {1}{R}: "Target creature gains double strike until end of turn." Memnite, a 1/1 cast on turn 1, gets double
+# strike in Bot1's main phase, paid with two Mountains (the pool is empty after). It attacks unblocked and deals 1 first-strike
+# and 1 regular combat damage: Bot2 goes to 18. The double strike is gone on the next turn.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Ticked Off
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Ticked Off.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Ticked Off
