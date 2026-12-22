@@ -1,0 +1,53 @@
+# Merchant of the Vale's ability (CR 602.2, 121.1): "{2}{R}, Discard a card: Draw a card." Cast from hand on turn 3, then on turn 5
+# Bot1 pays {2}{R} with Mox Ruby, Mountain and Mountain and discards a Plains (chosen as the cost is paid); the top card of the library is
+# drawn. Hand on turn 5: 4 after turn 3, + draw (5), Mountain played (4), discard (3), draw (4). Library 18 - 1 (turn 5) - 1 (ability) = 16.
+
+[Bot1 Deck]
+Mox Ruby
+Merchant of the Vale
+Mountain x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Merchant of the Vale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Merchant of the Vale.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 16
+Bot1.Graveyard = Plains

@@ -1,0 +1,40 @@
+# Merchant of the Vale (CR 601.2, 202.2): the creature is a 2/3 cast from hand for {2}{R}. On turn 3 Bot1 has Mox Ruby (red), Mountain and
+# Mountain, which pays exactly three with the red from Mox Ruby. Hand: 7 - Mox - Mountain = 5 on turn 1, turn 3 draws (6), plays a
+# Mountain (5), casts Merchant (4). Library 19 - 1 = 18.
+
+[Bot1 Deck]
+Mox Ruby
+Merchant of the Vale
+Mountain x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Merchant of the Vale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Merchant of the Vale.Power = 2
+Bot1.Battlefield.Merchant of the Vale.Toughness = 3
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 18

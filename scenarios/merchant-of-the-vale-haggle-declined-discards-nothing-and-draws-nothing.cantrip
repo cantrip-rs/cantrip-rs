@@ -1,0 +1,27 @@
+# Haggle (CR 608.2c, 701.9, 121.1): "You may discard a card." Bot1 casts Haggle on turn 1 with Mox Ruby and then declines (Choose
+# with no card). No card is discarded and nothing is drawn; Merchant of the Vale still goes to exile as an Adventure (CR 716.3d).
+# Hand 7 - Mox - Mountain - Haggle = 4 (Island and three Mountains); the library is untouched at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Merchant of the Vale
+Island
+Mountain x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Merchant of the Vale.Cast(Ability: Haggle)
+Bot1.Choose()
+
+[Expect]
+Exile = Merchant of the Vale
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 20
+Bot1.Graveyard.Count = 0
+Stack.Count = 0
