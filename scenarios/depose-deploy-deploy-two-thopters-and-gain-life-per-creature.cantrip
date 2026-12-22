@@ -1,0 +1,49 @@
+# Deploy ({2}{W}{U}, sorcery): "Create two 1/1 colorless Thopter artifact creature tokens with flying, then you gain 1 life for each creature
+# you control" (CR 111.1, 119.3, 608.2c). Bot1 has Savannah Lions on the battlefield, so after the two Thopters there are three creatures
+# it controls: Bot1 gains 3 (23 life). Bot2's Memnite doesn't count. The {W} and {U} are paid with Mox Pearl and Mox Sapphire, the {2} with Mox Jet and Mox Ruby.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Savannah Lions
+Depose // Deploy
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Depose // Deploy.Cast(Ability: Deploy)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Thopter Token#2.Keywords = Flying
+? Bot1.Battlefield.Thopter Token#2.Types = Artifact; Creature
+? Bot1.Battlefield.Thopter Token#2.Power = 1
+? Bot1.Battlefield.Thopter Token#2.Toughness = 1
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Savannah Lions; Thopter Token; Thopter Token
+Bot1.Graveyard = Depose // Deploy

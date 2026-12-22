@@ -1,0 +1,40 @@
+# Depose ({1}{W/U}, instant): "Tap target creature. Draw a card." (CR 701.26a, 121.1, 107.4e). The hybrid {W/U} is paid with Mox Pearl's
+# white; Mox Sapphire pays the {1}. Bot2's Savannah Lions is tapped and stays on the battlefield; Bot1 draws a card for it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Depose // Deploy
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Depose // Deploy.Cast(Ability: Depose; Bot2.Battlefield.Plains)
+Bot1.Hand.Depose // Deploy.Cast(Ability: Depose; Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot2.Battlefield = Plains; Savannah Lions
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Depose // Deploy
+Bot1.Hand.Count = 6
+Bot1.Life = 20

@@ -1,0 +1,35 @@
+# Depose's hybrid {W/U} is a separate choice from Deploy's {W} and {U} (CR 107.4e): paid with blue here, from Mox Sapphire, with Mox Ruby
+# for the {1}. Bot2's Savannah Lions is tapped and Bot1 draws one card.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Depose // Deploy
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Depose // Deploy.Cast(Ability: Depose; Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Battlefield = Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Depose // Deploy
+Bot1.Hand.Count = 6
