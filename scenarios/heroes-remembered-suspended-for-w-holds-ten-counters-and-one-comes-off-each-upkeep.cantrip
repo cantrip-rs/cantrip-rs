@@ -1,0 +1,27 @@
+# Heroes Remembered's Suspend 10 (CR 702.62a): paying {W} on turn one exiles it with ten time counters, and the first comes off
+# at Bot1's upkeep on turn three, leaving nine. Life stays at 20: nothing is cast until the last counter is removed.
+
+[Bot1 Deck]
+Heroes Remembered
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Heroes Remembered.Suspend
+? Bot1.Exile.Heroes Remembered.Counters.Time = 10
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Exile.Heroes Remembered.Counters.Time = 9
+Bot1.Hand.Plains.Play
+
+[Expect]
+Exile.Count = 1
+Bot1.Life = 20
+Bot1.Exile.Heroes Remembered.Counters.Time = 9
