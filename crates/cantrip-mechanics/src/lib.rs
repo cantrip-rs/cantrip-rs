@@ -220,6 +220,7 @@ pub mod ingest;
 pub mod provoke;
 pub mod flanking;
 pub mod rampage;
+pub mod bushido;
 pub mod dethrone;
 pub mod devour;
 pub mod sunburst;
