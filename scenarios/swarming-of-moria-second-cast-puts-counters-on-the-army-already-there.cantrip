@@ -1,0 +1,43 @@
+# Swarming of Moria cast twice: the first cast leaves a 2/2 Orc Army; on turn 3 the second cast (paid with a Mountain, a Mountain
+# drawn for the turn, and the Treasure) puts two more counters on that same Army rather than making a second token. It is 4/4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Swarming of Moria
+Swarming of Moria
+Island
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Swarming of Moria.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Swarming of Moria.Cast
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Orc Army Token.Power = 4
+Bot1.Battlefield.Orc Army Token.Toughness = 4
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Treasure Token.Token = true
