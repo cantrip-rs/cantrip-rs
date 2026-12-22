@@ -1,0 +1,47 @@
+# Declining Rhet-Crop Spearmaster's exert leaves a 3/1 with no first strike: Grizzly Bears blocks, both deal damage at once, and both die.
+# Bot2 stays on 20. This is the same block as rhet-crop-spearmaster-exert-first-strike-kills-the-blocking-bear-first with the choice left out.
+
+[Bot1 Deck]
+Plains
+Rhet-Crop Spearmaster
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rhet-Crop Spearmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Rhet-Crop Spearmaster > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Rhet-Crop Spearmaster.Power = 3
+? Bot1.Battlefield.Rhet-Crop Spearmaster.Keywords = (absent)
+Bot2.Block(Grizzly Bears > Rhet-Crop Spearmaster)
+[T7 Bot1.Main2]
+? Bot1.Graveyard.Rhet-Crop Spearmaster.Power = 3
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
