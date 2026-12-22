@@ -1,0 +1,41 @@
+# Emerge Unscathed (CR 702.88a, 611.2a): "Target creature you control gains protection from the color of your choice until end of turn."
+# Turn 3: Bot1 pays {W} with Mox Pearl, then Emerge Unscathed's target is refused for the opponent's Elvish Mystic, which is a creature
+# Bot1 does not control. It is accepted on Bot1's own Ornithopter, which gains protection from the chosen green until end of turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Emerge Unscathed
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Emerge Unscathed.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Hand.Emerge Unscathed.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Green
+? Exile.Count = 1
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.ProtectionFrom = Green
+Exile.Count = 1

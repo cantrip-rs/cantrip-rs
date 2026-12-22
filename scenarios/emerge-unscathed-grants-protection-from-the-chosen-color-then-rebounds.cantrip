@@ -1,0 +1,53 @@
+# Emerge Unscathed (CR 702.88a, 611.2a): "Target creature you control gains protection from the color of your choice
+# until end of turn." Cast from the hand it is exiled as it resolves; at Bot1's next upkeep it may be cast from exile for nothing,
+# targeting Ornithopter again, and the color is chosen again.
+# Turn 3: Bot1 pays {W} with Mox Pearl and names green for its Ornithopter. The protection has ended on turn 4. Turn 5's rebound
+# names black, and the Emerge Unscathed goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Emerge Unscathed
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Emerge Unscathed.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Green
+? Exile.Count = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
+? Exile.Count = 0
+? Bot1.Graveyard = Emerge Unscathed
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Emerge Unscathed
+Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
