@@ -1,0 +1,54 @@
+# Setzer, Wandering Gambler: The Blackjack is a legendary colorless 3/3 Vehicle with flying and crew 2 (CR 111.4). Memnite (power 1) is not enough to crew it; crewed by Setzer (power 2) it deals combat damage to
+# Bot2 and the flip is won, for two tapped Treasures.
+
+[Bot1 Deck]
+Setzer, Wandering Gambler
+Mox Ruby
+Mox Jet
+Mountain
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Setzer, Wandering Gambler.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Blackjack.Types = Artifact
+? Bot1.Battlefield.The Blackjack.Subtypes = Vehicle
+? Bot1.Battlefield.The Blackjack.Supertypes = Legendary
+? Bot1.Battlefield.The Blackjack.Keywords = Flying
+? Bot1.Battlefield.The Blackjack.Colors = (absent)
+? Bot1.Battlefield.The Blackjack.Tapped = false
+? Bot1.Battlefield = Memnite; Mountain; Mox Jet; Mox Ruby; Setzer, Wandering Gambler; The Blackjack
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Blackjack.Activate(Ability: Crew)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Setzer, Wandering Gambler)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Blackjack.Power = 3
+? Bot1.Battlefield.The Blackjack.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Blackjack > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Memnite; Mountain; Mox Jet; Mox Ruby; Setzer, Wandering Gambler; The Blackjack; Treasure Token; Treasure Token
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
