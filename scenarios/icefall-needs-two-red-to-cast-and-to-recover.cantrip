@@ -1,0 +1,49 @@
+# With one red mana among four Icefall {2}{R}{R} can't be cast, and with one red among three its recover {R}{R} can't be
+# paid when Memnite dies. Icefall is exiled.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Icefall
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Icefall.Cast(Bot1.Battlefield.Mox Jet; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Icefall.Cast(Bot1.Battlefield.Mox Jet)
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+
+[Expect]
+Exile = Icefall
+Bot1.Graveyard = Memnite; Mox Jet; Black Lotus
