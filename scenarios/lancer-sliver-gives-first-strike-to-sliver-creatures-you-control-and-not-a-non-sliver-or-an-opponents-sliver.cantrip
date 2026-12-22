@@ -1,0 +1,44 @@
+# Lancer Sliver: "Sliver creatures you control have first strike." (CR 613.1f, layer 6). The Lancer itself is a Sliver you control,
+# so it has first strike from its own ability. Bot1's Memnite is an artifact creature, not a Sliver, and Bot2's Metallic Sliver is a
+# Sliver that Bot1's Lancer does not control, so neither has it. Black Lotus pays for the Lancer ({2}{W}) and Metallic Sliver costs {3}.
+
+[Bot1 Deck]
+Black Lotus
+Lancer Sliver
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lancer Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lancer Sliver.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Bot2.Battlefield.Metallic Sliver.Keywords = (absent)
+? Bot1.Battlefield.Lancer Sliver.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Lancer Sliver.Keywords = FirstStrike
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Metallic Sliver.Keywords = (absent)
