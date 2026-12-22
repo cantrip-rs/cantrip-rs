@@ -1,0 +1,45 @@
+# Expropriate: "For each time vote, take an extra turn after this one." Both players vote time on turn 3, so turns 4 and 5 are Bot1's
+# too, and turn 6 is Bot2's. No permanent changes hands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Expropriate
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Expropriate.Cast
+Bot1.Modes(time)
+Bot2.Modes(time)
+[T4 Bot1.Main1]
+[T5 Bot1.Main1]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Exile = Expropriate
