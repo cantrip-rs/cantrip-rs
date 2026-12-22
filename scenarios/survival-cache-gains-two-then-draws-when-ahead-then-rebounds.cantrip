@@ -1,0 +1,43 @@
+# Survival Cache (CR 608.2c, 702.88a): "You gain 2 life. Then if you have more life than an opponent, draw a card. Rebound." Turn 1: both
+# players are at 20, so it is only the life gained first (22) that puts Bot1 ahead and draws the Forest. Turn 3's upkeep: the free cast from
+# exile does the same (24, the Swamp), and the Cache goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Survival Cache
+Plains x3
+Forest
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Survival Cache.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Hand = Forest; Plains; Plains; Plains
+? Exile = Survival Cache
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Hand = Forest; Plains; Plains; Plains; Swamp
+Bot1.Graveyard = Survival Cache
+Exile.Count = 0

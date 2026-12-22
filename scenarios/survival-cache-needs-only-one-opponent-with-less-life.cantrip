@@ -1,0 +1,51 @@
+# Survival Cache in a game of three (CR 608.2c): "if you have more life than an opponent" asks for one opponent, not every one. Bot3 is at 23
+# after Healing Salve and Bot2 at 20: the Cache takes Bot1 to 22 on turn 4, more than Bot2 though not than Bot3, and Bot1 draws the Forest.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Survival Cache
+Plains x3
+Swamp
+Mountain
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Plains
+Healing Salve
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Healing Salve.Cast
+Bot3.Modes(1)
+Bot3.Target(Bot3)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Life = 23
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Survival Cache.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 22
+Bot2.Life = 20
+Bot3.Life = 23
+Bot1.Hand = Forest; Mountain; Plains; Plains; Plains; Swamp
