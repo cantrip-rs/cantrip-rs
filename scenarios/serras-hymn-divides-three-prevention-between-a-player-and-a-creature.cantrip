@@ -1,0 +1,72 @@
+# Three verse counters divided as the ability is announced (CR 601.2d): the shares must add up to three and none may
+# be nothing. Bot1 gives itself 2 and Yoked Ox 1. Shock then deals 1 of its 2 to the Ox, and Lightning Bolt 1 of its 3
+# to Bot1 (CR 615.7).
+
+[Bot1 Deck]
+Mox Pearl
+Serra's Hymn
+Yoked Ox
+Plains
+Plains x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra's Hymn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Yoked Ox.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Serra's Hymn.Counters.Verse = 2
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Serra's Hymn.Counters.Verse = 3
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Yoked Ox)
+Bot2.Pass
+Bot1.Battlefield.Serra's Hymn.Activate
+! Bot1.Divide(Bot1: 1; Yoked Ox: 1)
+! Bot1.Divide(Bot1: 3; Yoked Ox: 1)
+! Bot1.Divide(Bot1: 3; Yoked Ox: 0)
+Bot1.Divide(Bot1: 2; Yoked Ox: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yoked Ox.Damage = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Yoked Ox.Damage = 1
+Prevented = 1 Shock > Yoked Ox by Serra's Hymn; 2 Lightning Bolt > Bot1 by Serra's Hymn
+Bot1.Graveyard = Serra's Hymn
