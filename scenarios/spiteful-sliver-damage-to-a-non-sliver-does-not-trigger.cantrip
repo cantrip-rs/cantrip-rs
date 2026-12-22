@@ -1,0 +1,53 @@
+# Spiteful Sliver: negative control. Cautery Sliver's 1 damage goes to Bot1's Ornithopter, which is not a Sliver, so Spiteful Sliver's
+# granted trigger does not reach it. Bot2 stays at 20 and the Ornithopter has 1 damage.
+
+[Bot1 Deck]
+Spiteful Sliver
+Cautery Sliver
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cautery Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Spiteful Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cautery Sliver.Activate(Bot1.Battlefield.Ornithopter; Ability: deals)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Damage = 1
