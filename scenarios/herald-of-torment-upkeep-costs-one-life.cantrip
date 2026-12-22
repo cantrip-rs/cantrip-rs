@@ -1,0 +1,29 @@
+# Herald of Torment cast as a creature on turn 1 with Black Lotus. Its upkeep trigger, "you lose 1 life" (CR 119.3), resolves in Bot1's
+# turn-3 upkeep: Bot1 goes from 20 to 19 and the Herald is still a creature on the battlefield. Losing life is not damage.
+
+[Bot1 Deck]
+Black Lotus
+Herald of Torment
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Herald of Torment.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Herald of Torment.Types = Enchantment; Creature
