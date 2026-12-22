@@ -1,0 +1,48 @@
+# Angel of Condemnation (3/3 flying, vigilance) attacks on turn 9: Grizzly Bears cannot block it (flying), it deals 3 (20 -> 17),
+# and it stays untapped after attacking (vigilance).
+
+[Bot1 Deck]
+Plains
+Angel of Condemnation
+Plains x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angel of Condemnation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Attack(Angel of Condemnation > Bot2)
+! Bot2.Block(Grizzly Bears > Angel of Condemnation)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Angel of Condemnation.Tapped = false
+? Bot2.Life = 17
+
+[Expect]
+Turn = 9
+Bot2.Life = 17

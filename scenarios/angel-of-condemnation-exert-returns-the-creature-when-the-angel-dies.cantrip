@@ -1,0 +1,49 @@
+# Angel of Condemnation's exert ability exiles Bot2's Memnite on turn 3. On turn 4 Bot2 kills the Angel (3/3) with Lightning Bolt, and the Memnite returns at once
+# under its owner's control (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Angel of Condemnation
+Plains
+Plains x16
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Angel of Condemnation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Angel of Condemnation.Activate(Ability: Exert; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T4 Bot2.Main1]
+? Exile = Memnite
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Angel of Condemnation)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Angel of Condemnation; Black Lotus
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
