@@ -1,0 +1,49 @@
+# Gollum's Bite (-2/-2, CR 611.2a, 608.2b) on Bot2's Ornithopter after Dreadful as the Storm has made it a base 5/5 this turn (CR 613.4b):
+# the result is 3/3 until end of turn. Power and toughness are both read, so a -1 or -3 on either number shows here (Ornithopter is 0/2
+# printed, so its own power could not show a power change). Bot1 casts Dreadful with Mox Sapphire and two Swamps, lets it resolve, then
+# casts the Bite with Mox Jet in the same main phase.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Gollum's Bite
+Dreadful as the Storm
+Swamp
+Swamp
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dreadful as the Storm.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 5
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gollum's Bite.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot1.Graveyard.Count = 2

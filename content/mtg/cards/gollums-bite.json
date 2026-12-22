@@ -1,0 +1,6 @@
+{
+  "name": "Gollum's Bite",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -2/-2 until end of turn.\n{3}{B}, Exile this card from your graveyard: The Ring tempts you. Activate only as a sorcery."
+}

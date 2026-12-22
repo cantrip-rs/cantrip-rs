@@ -1,0 +1,69 @@
+# Gollum's Bite ({3}{B}, Exile this card from your graveyard: The Ring tempts you. Activate only as a sorcery., CR 113.6, 602.2, 701.54):
+# Bot1 bites Bot2's Ornithopter on turn 3. With three lands on turn 5 the ability is refused (it costs {3}{B}). With four untapped
+# Swamps on Bot2's turn 8 it is refused as a sorcery. On turn 9, with the same four Swamps, it exiles the Bite and the Ring tempts Bot1,
+# which chooses its only creature, Memnite, as Ring-bearer.
+
+[Bot1 Deck]
+Swamp
+Gollum's Bite
+Memnite
+Swamp x17
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gollum's Bite.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Gollum's Bite.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+! Bot1.Graveyard.Gollum's Bite.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Gollum's Bite.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Exile = Gollum's Bite

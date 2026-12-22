@@ -1,0 +1,36 @@
+# Gollum's Bite ({B}, CR 608.2b, 611.2a): Bot1 bites Bot2's Ornithopter (0/2) on turn 3. -2/-2 leaves it with toughness 0, so it dies
+# (a -1/-1 would leave a 1-toughness creature alive). Bot1's own Memnite is not affected, and the Bite goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Swamp
+Gollum's Bite
+Memnite
+Swamp x17
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gollum's Bite.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Gollum's Bite
