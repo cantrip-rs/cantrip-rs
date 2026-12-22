@@ -1,0 +1,35 @@
+# With only the Demonlord itself on Bot1's side, there is no other creature to sacrifice, so Bot1 is not asked (CR 118.3) and the Demonlord
+# is exiled. Bot2's Phyrexian Walker is not Bot1's to sacrifice (CR 701.21a).
+[Bot1 Deck]
+Demonlord of Ashmouth
+Black Lotus
+Mox Jet
+Island x20
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demonlord of Ashmouth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Decline
+[T3 Bot1.Main2]
+[Expect]
+Stack.Count = 0
+Exile = Demonlord of Ashmouth
+Bot2.Battlefield.Phyrexian Walker.Power = 0

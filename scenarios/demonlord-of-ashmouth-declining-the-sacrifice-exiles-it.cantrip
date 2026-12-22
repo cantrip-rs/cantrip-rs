@@ -1,0 +1,35 @@
+# Demonlord of Ashmouth's controller may decline to sacrifice even with another creature to give (CR 118.12a, the ruling of 2012-05-01):
+# the Demonlord is exiled. It did not die, so undying does not return it (CR 700.4, 702.93a).
+[Bot1 Deck]
+Demonlord of Ashmouth
+Black Lotus
+Mox Jet
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demonlord of Ashmouth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+[Expect]
+Stack.Count = 0
+Exile = Demonlord of Ashmouth
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Demonlord of Ashmouth = (absent)
+Bot1.Graveyard = Black Lotus
