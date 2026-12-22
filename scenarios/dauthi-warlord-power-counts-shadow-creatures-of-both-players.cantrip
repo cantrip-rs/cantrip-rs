@@ -1,0 +1,44 @@
+# Dauthi Warlord's power (CR 604.3) counts every creature on the battlefield with shadow, whoever controls it: the Warlord and Bot1's
+# Dauthi Ghoul make it 2 on turn 1; Bot2's own Dauthi Ghoul, cast on turn 4, makes it 3 on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Dauthi Warlord
+Dauthi Ghoul
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mountain
+Dauthi Ghoul
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dauthi Warlord.Cast
+Bot1.Hand.Dauthi Ghoul.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dauthi Warlord.Power = 2
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dauthi Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Dauthi Warlord.Power = 3
+
+[Expect]
+Bot1.Battlefield.Dauthi Warlord.Power = 3
+Bot2.Battlefield.Dauthi Ghoul.Power = 1

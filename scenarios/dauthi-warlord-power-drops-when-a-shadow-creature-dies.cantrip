@@ -1,0 +1,36 @@
+# Dauthi Warlord's power (CR 604.3) is recounted from the battlefield: Bot2's Lightning Bolt kills Bot1's Dauthi Ghoul (a creature with shadow),
+# so the Warlord goes from 2 to 1. The Warlord stays on the battlefield and keeps the power of the creatures still with shadow.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Dauthi Warlord
+Dauthi Ghoul
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dauthi Warlord.Cast
+Bot1.Hand.Dauthi Ghoul.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dauthi Ghoul)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dauthi Warlord.Power = 1
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Dauthi Warlord.Power = 1
