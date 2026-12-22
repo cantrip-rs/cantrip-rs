@@ -1,0 +1,39 @@
+# Krark's Thumb with an instruction to flip two coins (the ruling: four are flipped, one of each two is ignored). Two-Headed Giant's pairs fall heads-tails
+# and tails-heads: heads is kept out of each, both coins are heads, and the Giant deals 4 twice.
+
+[Bot1 Deck]
+Krark's Thumb
+Two-Headed Giant
+Black Lotus
+Mountain
+Mox Pearl
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2; 2; 1
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Krark's Thumb.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Two-Headed Giant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Two-Headed Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Heads for flip 1: heads / either)
+Bot1.Modes(Heads for flip 2: heads / heads)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12

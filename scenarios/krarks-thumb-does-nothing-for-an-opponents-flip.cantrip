@@ -1,0 +1,48 @@
+# Krark's Thumb: "If you would flip a coin": Bot2's Molten Sentry flips a single coin past Bot1's Thumb. The first face, tails, decides it, and the second
+# is left for the Sentry of turn 4, which comes up heads.
+
+[Bot1 Deck]
+Krark's Thumb
+Mox Pearl
+Mox Jet
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Molten Sentry
+Molten Sentry
+Mox Ruby
+Mountain
+Mountain x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Krark's Thumb.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Molten Sentry#1.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Molten Sentry.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Molten Sentry.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Molten Sentry#1.Power = 2
+Bot2.Battlefield.Molten Sentry#2.Power = 5
