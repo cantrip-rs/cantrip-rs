@@ -1,0 +1,34 @@
+# Psychic Puppetry cast alone (CR 701.26a-b): "You may tap or untap target permanent." Bot2's Mox Jet is a noncreature
+# artifact, which "permanent" covers. Bot1 pays {1}{U} exactly with Mox Sapphire (U) and Mox Ruby (generic), the pool
+# empty after paying, and chooses Tap, so the Mox Jet is tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Psychic Puppetry
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Psychic Puppetry.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot1.Mana =
+? Bot2.Battlefield.Mox Jet.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard = Psychic Puppetry
