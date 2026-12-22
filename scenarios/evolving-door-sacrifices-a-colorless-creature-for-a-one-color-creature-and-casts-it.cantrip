@@ -1,0 +1,71 @@
+# Evolving Door: a colorless creature (Ornithopter) has no colors, so the card searched for has exactly one (its ruling). Memnite (no
+# color), Watchwolf (two) and Lightning Bolt (one color, not a creature) are refused, and so are two Llanowar
+# Elves at once. One is exiled, the library is shuffled, and Bot1 casts it as the ability resolves, paying {G} (CR 608.2g). In Bot2's
+# turn the ability is refused, though Bot1 has priority and an Island for {1}: "activate only as a sorcery".
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Evolving Door
+Ornithopter
+Island
+Swamp
+Plains
+Memnite
+Watchwolf
+Lightning Bolt
+Llanowar Elves
+Llanowar Elves
+Island x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evolving Door.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Evolving Door.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Evolving Door.Activate
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+! Bot1.Search(Watchwolf)
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Llanowar Elves; Llanowar Elves)
+Bot1.Search(Llanowar Elves)
+? Bot1.Shuffles = 1
+Bot1.Accept
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Evolving Door.Tapped = true
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Exile.Count = 0
