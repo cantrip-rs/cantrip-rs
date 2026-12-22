@@ -1,0 +1,8 @@
+{
+  "name": "Triton Waverider",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Constellation — Whenever an enchantment you control enters, this creature gains flying until end of turn."
+}
