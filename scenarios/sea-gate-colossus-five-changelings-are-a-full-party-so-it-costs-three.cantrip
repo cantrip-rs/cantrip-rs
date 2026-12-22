@@ -1,0 +1,46 @@
+# Sea Gate Colossus ({7}) with five Universal Automatons: a changeling has every creature type, but fills one role only, and a party is
+# never more than four (CR 700.8, 700.8b), so the Colossus costs {3}. On turn 5 Bot1 has two mana sources and may not cast it; on
+# turn 7 the third pays it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Island
+Sea Gate Colossus
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Sea Gate Colossus.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sea Gate Colossus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sea Gate Colossus.Power = 7

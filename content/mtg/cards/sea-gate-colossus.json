@@ -1,0 +1,8 @@
+{
+  "name": "Sea Gate Colossus",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Golem Warrior",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "This spell costs {1} less to cast for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)"
+}
