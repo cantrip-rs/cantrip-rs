@@ -41,6 +41,18 @@ pub fn subtype_an_opponent_controls_becomes_tapped<const SUBTYPE: u16>(q: &dyn Q
     None
 }
 
+/// "Whenever a [subtype] you control becomes tapped" (CR 701.26a, 603.2), by any means, attacking and a cost included; the permanent
+/// is the subject. One that enters tapped does not become tapped (CR 603.2e). `SUBTYPE` is a `Subtype` as `u16` (`lands::sub`), read
+/// through the words of the source's text (CR 612.2). Judge of Currents (Merfolk) and Magda, Brazen Outlaw (Dwarf) print it.
+pub fn subtype_you_control_becomes_tapped<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::Tapped { permanent, .. } = event else { return None };
+    let id = *permanent;
+    if q.controller(id) == me.controller && q.chars(id).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) {
+        return Fired::about(Target::Object(id));
+    }
+    None
+}
+
 /// Whenever the attached permanent becomes tapped (CR 701.26a, 603.2), by any means; the permanent is the subject.
 /// Psychic Venom, Blight and Hawkeye's Bow print this trigger for an enchanted land and equipped creature respectively.
 pub fn attached_permanent_becomes_tapped(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {

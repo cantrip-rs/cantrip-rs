@@ -202,8 +202,9 @@ pub fn target_creature_gets_then_draw_a_card<const P: i32, const T: i32>(g: &mut
 
 /// "Target creature gets +`P`/+`T` and gains `keyword` until end of turn" (CR 611.2a): one instruction of two continuous effects,
 /// the creature being the ability's first target; nothing if it is no longer a legal target as the spell or ability resolves
-/// (CR 608.2b). The body of the `target_creature_gets_and_gains_*` effects.
-fn target_creature_gets_and_gains(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
+/// (CR 608.2b). The body of the `target_creature_gets_and_gains_*` effects, and Streambed Aquitects' whose landwalk is read through
+/// its words.
+pub fn target_creature_gets_and_gains(g: &mut dyn Game, item: &StackItem, power: i32, toughness: i32, keyword: Keyword) -> Result<(), Suspend> {
     if let Some(creature) = crate::targets::object(g, item, 0) {
         instruction(g, |g| {
             crate::pump(g, item.object, creature, power, toughness);
@@ -1662,6 +1663,16 @@ pub fn gain_matched_damage_life(g: &mut dyn Game, item: &StackItem) -> Result<()
 /// "You gain 1 life" as a triggered or activated ability. Koth of the Homestead and Medic's Kitesail use this callback.
 pub fn gain_one_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     gain_life(g, item, 1)
+}
+
+/// "You may gain 1 life" (CR 608.2d, 119.3): asked of the ability's controller as it resolves. Judge of Currents, Soul's Attendant
+/// and Thoughtleech print it.
+pub fn may_gain_1_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    const ASK: Question = Question::new("GainLife", "gain 1 life?", "", "Gain 1 life", "Don't gain life").amount(1);
+    if ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
+        g.gain_life(item.controller, 1);
+    }
+    Ok(())
 }
 
 /// "`player` loses half their life, rounded up" (CR 107.1a, 119.3): their life total as this is done. A life total of zero or

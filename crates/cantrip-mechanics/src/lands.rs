@@ -59,6 +59,20 @@ pub fn controls_snow_land(q: &dyn Query, player: PlayerId) -> bool {
     q.state().battlefield().iter().any(|&id| q.controller(id) == player && q.chars(id).supertypes.snow && q.chars(id).is(CardType::Land))
 }
 
+/// "Put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it"
+/// (CR 122.1, 305.7, 611.2b), the land the ability's first target: the land type is added in layer 4 and keeps the land's others; an
+/// Island has "{T}: Add {U}" (CR 305.6). It lasts as long as the counter does, whatever becomes of the source (the rulings), and
+/// never begins if no flood counter is on it once the counter is put (a replacement that keeps it off, CR 614.1a). Nothing happens
+/// if the land is no longer a legal target (CR 608.2b). "Island" is read through the source's words (CR 612.2). Eluge, the
+/// Shoreless Sea and Aquitect's Will print it.
+pub fn flood_target_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(land) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.add_counters(land, CounterKind::Flood, 1);
+    let island = g.words(item.object).subtype(Subtype::Island);
+    g.add_effect(item.object, land, EffectKind::AddSubtype(island), Duration::WhileCounter(CounterKind::Flood));
+    Ok(())
+}
+
 /// "This creature can't attack unless defending player controls a [land type]" (CR 508.5, 509.1b): the attack rule of the creature
 /// itself, the defending player (including a battle's protector) read through the layers and the creature's words (CR 612.2).
 /// `LAND` is `sub(Subtype::Island)` for Island Fish Jasconius, Merchant Ship, Pirate Ship, Dandân and Sea Serpent, and
