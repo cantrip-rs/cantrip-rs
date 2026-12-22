@@ -1,0 +1,20 @@
+# Wild Cantor: "Sacrifice this creature: Add one mana of any color." Bot1 casts it off Mox Ruby's red (its {R/G} hybrid cost), then sacrifices it at once for one
+# blue mana, chosen as the ability resolves. The pool holds exactly one blue mana.
+
+[Bot1 Deck]
+Mox Ruby
+Wild Cantor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wild Cantor.Cast
+Bot1.Battlefield.Wild Cantor.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Graveyard = Wild Cantor
