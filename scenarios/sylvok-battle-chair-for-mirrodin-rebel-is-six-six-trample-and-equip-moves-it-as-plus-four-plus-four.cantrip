@@ -1,0 +1,67 @@
+# Sylvok Battle-Chair (For Mirrodin!): cast for exactly {4}{G}{G} on turn three (Forest GG, Sol Ring CC, Mox Jet B, Mox Ruby R
+# for the four generic; empty pool after). The trigger makes a 2/2 Rebel and attaches the Battle-Chair: the Rebel is 6/6 trample.
+# On turn five the 6/6 Rebel attacks for 6 (20 -> 14). Equip is sorcery speed: refused in the declare attackers step with mana
+# untapped. In the second main phase equipping the Ornithopter for {5}{G}{G} pays exactly seven (empty pool afterwards): the
+# Rebel is a plain 2/2 and the Ornithopter is a 4/6 with flying and trample.
+
+[Bot1 Deck]
+Sylvok Battle-Chair
+Ornithopter
+Sol Ring
+Mox Jet
+Mox Ruby
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sylvok Battle-Chair.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Rebel Token.Power = 6
+? Bot1.Battlefield.Rebel Token.Toughness = 6
+? Bot1.Battlefield.Rebel Token.Keywords = Trample
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot1.Attack(Rebel Token > Bot2)
+! Bot1.Battlefield.Sylvok Battle-Chair.Activate(Ornithopter; Ability: Equip)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sylvok Battle-Chair.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Battlefield.Sylvok Battle-Chair.AttachedTo = Ornithopter
+Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Battlefield.Rebel Token.Toughness = 2
+Bot1.Battlefield.Rebel Token.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Toughness = 6
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
