@@ -1,0 +1,6 @@
+{
+  "name": "Skull Raid",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards two cards. If fewer than two cards were discarded this way, you draw cards equal to the difference.\nForetell {1}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}
