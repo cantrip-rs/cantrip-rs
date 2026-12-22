@@ -1,0 +1,48 @@
+# Ghoul's Feast, {1}{B} instant (CR 608.2h, 109.5): Lightning Bolt goes to Bot1's graveyard (to Bot2's face), but it is not a creature
+# card, so X is 0 and Bot2's Llanowar Elves stays a 1/1.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Ghoul's Feast
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghoul's Feast.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Life = 17
+Bot1.Graveyard = Ghoul's Feast; Lightning Bolt
