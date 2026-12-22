@@ -1,0 +1,6 @@
+{
+  "name": "Feast of Succession",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "All creatures get -4/-4 until end of turn. You become the monarch."
+}

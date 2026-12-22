@@ -1,0 +1,69 @@
+# Feast of Succession (Bot1, turn 3, six Mox Jets) affects only the creatures on the battlefield as it resolves (CR 611.2c):
+# Bot1's Ornithopter, cast from hand afterwards in the same main phase, is a 0/2 and not a -4/-2. Bot2's Rhox Faithmender
+# is shrunk to -3/1 by the same resolution, so the positive control is that the spell did shrink a creature that was there.
+# Bot1 becomes the monarch.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Ornithopter
+Feast of Succession
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Jet
+Rhox Faithmender
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Rhox Faithmender.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Hand.Feast of Succession.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Rhox Faithmender.Power = -3
+? Bot2.Battlefield.Rhox Faithmender.Toughness = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Monarch = Bot1
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Rhox Faithmender.Power = 1
+Bot2.Battlefield.Rhox Faithmender.Toughness = 5

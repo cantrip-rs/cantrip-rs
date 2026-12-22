@@ -1,0 +1,70 @@
+# Feast of Succession (Bot1, turn 3, paid with six Mox Jets) gives all creatures -4/-4 until end of turn and makes its
+# caster the monarch (CR 726.1). Bot1's Screeching Soulbreaker (toughness 4) dies at toughness 0 (CR 704.5f) and so does
+# Bot2's Ornithopter (toughness 2); Bot2's Rhox Faithmender (1/5) survives as -3/1, so both players' creatures are shrunk
+# and by 4, not 5. Bot1 has been the monarch since it resolved. The -4/-4 ends at cleanup (CR 514.2): Faithmender is 1/5 again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Screeching Soulbreaker
+Feast of Succession
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Jet
+Rhox Faithmender
+Ornithopter
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Screeching Soulbreaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Rhox Faithmender.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Hand.Feast of Succession.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Rhox Faithmender.Power = -3
+? Bot2.Battlefield.Rhox Faithmender.Toughness = 1
+? Monarch = Bot1
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = Bot1
+Bot1.Graveyard = Screeching Soulbreaker; Feast of Succession
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Rhox Faithmender.Power = 1
+Bot2.Battlefield.Rhox Faithmender.Toughness = 5
