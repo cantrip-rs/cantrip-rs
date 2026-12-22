@@ -1,0 +1,11 @@
+{
+  "name": "Pili-Pala",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{2}, {Q}: Add one mana of any color. ({Q} is the untap symbol.)",
+  "keywords": [
+    "Flying"
+  ]
+}

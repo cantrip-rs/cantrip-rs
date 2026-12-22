@@ -1,0 +1,38 @@
+# {2}, {Q}: Add one mana of any color is a mana ability (CR 605.1a), activated while a spell is paid for (CR 605.3a). With a Mox Jet
+# and a Mox Ruby, Elvish Mystic's {G} can't be made while Pili-Pala is untapped; tapped by attacking, Pili-Pala turns their two mana
+# into {G}, untapping as it does, and only the Mystic is on the stack (CR 605.3b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Pili-Pala
+Elvish Mystic
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pili-Pala.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Elvish Mystic.Cast(Mana: short)
+! Bot1.Battlefield.Pili-Pala.Activate
+Bot1.Attack(Pili-Pala)
+[T3 Bot1.Main2]
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pili-Pala.Activate(Color: Green)
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Pili-Pala.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Tapped = false

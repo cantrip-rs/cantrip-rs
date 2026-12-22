@@ -1,0 +1,45 @@
+# Paradise Mantle lets Pili-Pala tap for one mana, and Power Artifact makes its untap ability cost {1}, {Q}: each round nets one mana,
+# without end. The search for the mana a player can make doesn't chase it (it leaves the total open), so Centaur Courser is offered
+# with no other source, and is paid by tapping three times and untapping twice in the middle of casting it (CR 605.3a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Pili-Pala
+Power Artifact
+Paradise Mantle
+Centaur Courser
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Pili-Pala.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Paradise Mantle.Activate(Pili-Pala)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Power Artifact.Cast(Pili-Pala)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Battlefield.Pili-Pala.Activate(Ability: {T}; Color: Green)
+Bot1.Battlefield.Pili-Pala.Activate(Ability: {Q}; Color: Green)
+Bot1.Battlefield.Pili-Pala.Activate(Ability: {T}; Color: Green)
+Bot1.Battlefield.Pili-Pala.Activate(Ability: {Q}; Color: Green)
+Bot1.Battlefield.Pili-Pala.Activate(Ability: {T}; Color: Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Centaur Courser.Power = 3
+Bot1.Battlefield.Pili-Pala.Tapped = true
+Bot1.Mana =

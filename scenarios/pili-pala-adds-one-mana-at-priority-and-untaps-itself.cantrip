@@ -1,0 +1,40 @@
+# Activated at priority, {2}, {Q} adds one mana of the chosen color at once (CR 605.3b), nothing going on the stack, and Pili-Pala is
+# untapped; untapped, with {C}{C} floating, it is refused (CR 118.3). It flies: Memnite can't block it (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Pili-Pala
+Sol Ring
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Pili-Pala.Cast
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Pili-Pala)
+! Bot2.Block(Memnite > Pili-Pala)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Pili-Pala.Activate(Color: White)
+? Bot1.Mana = {W}
+? Stack.Count = 0
+? Bot1.Battlefield.Pili-Pala.Tapped = false
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Pili-Pala.Activate
+? Bot1.Mana = {W}{C}{C}
+
+[Expect]
+Bot1.Battlefield.Pili-Pala.Tapped = false
