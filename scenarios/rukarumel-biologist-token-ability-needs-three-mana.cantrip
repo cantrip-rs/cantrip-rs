@@ -1,0 +1,51 @@
+# Rukarumel, Biologist: "{3}, {T}: Create a 1/1 colorless Sliver creature token." On turn 3 Bot1 has two Moxes and no other
+# mana: the activation is refused. A Mountain makes the third mana, and the same activation is taken. The token is colorless,
+# and a Sliver that has the chosen type Vampire too.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Rukarumel, Biologist
+Mox Ruby
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rukarumel, Biologist)
+Bot2.Choose(Forest)
+Bot1.Modes(Vampire)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Rukarumel, Biologist.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Rukarumel, Biologist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Mana =
+Bot1.Battlefield.Rukarumel, Biologist.Tapped = true
+Bot1.Battlefield.Sliver Token.Subtypes = Sliver; Vampire
+Bot1.Battlefield.Sliver Token.Colors = (absent)
+Bot1.Battlefield.Sliver Token.Power = 1
+Bot1.Battlefield.Sliver Token.Toughness = 1

@@ -1,0 +1,58 @@
+# Rukarumel, Biologist: "{3}, {T}: Create a 1/1 colorless Sliver creature token." Rukarumel (cast turn 1, chose Sliver) taps on turn 3
+# with three moxes and makes a 1/1 Sliver token. Rukarumel is tapped and the token is 1/1.
+
+[Bot1 Deck]
+Rukarumel, Biologist
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rukarumel, Biologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rukarumel, Biologist.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sliver Token.Power = 1
+Bot1.Battlefield.Sliver Token.Toughness = 1
+Bot1.Battlefield.Rukarumel, Biologist.Tapped = true

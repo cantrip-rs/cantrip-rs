@@ -1,0 +1,77 @@
+# Rukarumel, Biologist (chose Sliver): it makes Slivers you control and your nontoken creatures the chosen type, not your opponent's creatures.
+# Bot2's Grizzly Bears (cast turn 2) attacks on turn 4 and is blocked by Bot1's Toxin Sliver. Bears is not a Sliver, so Toxin does not trigger:
+# Toxin survives with Damage = 2. If Rukarumel made Bot2's creature a Sliver, Toxin would destroy itself.
+
+[Bot1 Deck]
+Rukarumel, Biologist
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Toxin Sliver
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rukarumel, Biologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toxin Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Toxin Sliver > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Toxin Sliver.Power = 3
+Bot1.Battlefield.Toxin Sliver.Damage = 2
