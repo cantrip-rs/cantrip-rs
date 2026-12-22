@@ -1,0 +1,35 @@
+# Singe-Mind Ogre: with no card in its hand, the target player reveals nothing and loses no life (CR 609.3). Bot1 has cast
+# its whole hand and targets itself.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Singe-Mind Ogre
+Memnite x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Singe-Mind Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = (absent)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
