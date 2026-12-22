@@ -1,0 +1,38 @@
+# Amass's creature type is a word of the card (CR 612.2, 701.47a): with Zombie changed to Goblin on the stack by Artificial
+# Evolution, Relentless Advance's "Amass Zombies 3" makes a 3/3 black Goblin Army token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Relentless Advance
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Relentless Advance.Cast
+Bot1.Hand.Artificial Evolution.Cast(Stack.Relentless Advance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Goblin Army Token.Subtypes = Army; Goblin
+Bot1.Battlefield.Goblin Army Token.Colors = Black
+Bot1.Battlefield.Goblin Army Token.Token = true
+Bot1.Battlefield.Goblin Army Token.Power = 3
+Bot1.Battlefield.Zombie Army Token = (absent)
