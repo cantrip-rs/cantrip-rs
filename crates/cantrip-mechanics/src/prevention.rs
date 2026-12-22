@@ -405,3 +405,13 @@ pub fn enchanted_creature_from_sources_of_chosen_color(q: &dyn Query, asker: &As
     q.state().chosen_color(q.linked_to(asker)).is_some_and(|chosen| q.damage_source_chars(e.source).colors.has(chosen))
         && matches!(e.target, Target::Object(o) if q.attached_to(asker.source) == Some(o))
 }
+
+/// "... prevent that damage and put that many +1/+1 counters on it" (CR 615.5, 122.1), a `PreventionDef`'s `then`: as many counters
+/// on the ability's source as the damage was, as the effects applied before it have left it (CR 616.1f) - all the damage dealt to it
+/// at one time, from however many sources, which the effect is applied to once (CR 615.13; Phantom Nomad's ruling). Damage that
+/// can't be prevented is still dealt, but the counters are still put on it (CR 615.12). Anti-Venom, Horrifying Healer and Jared
+/// Carthalion, True Heir print it.
+pub fn put_that_many_plus_one_counters_on_this(_: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
+    let count = damage.iter().map(|r| if let Proposal::Damage(d) = r.before { d.amount } else { 0 }).sum();
+    vec![Together::PutCounters { on: asker.source, kind: CounterKind::PlusOne, count }]
+}

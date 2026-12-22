@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, craft, effects, select, triggers};
+use cantrip_mechanics::{choose, combat, craft, effects, select, triggers};
 use cantrip_oracle as oracle;
 
 /// "For each player, choose a creature with power 2 or less that player controls. Then destroy all creatures except creatures
@@ -40,11 +40,6 @@ fn forbid_their_attacks_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
-/// The creatures of the player whose turn it is: the opponent who cast the spell.
-fn their_creatures(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature) && q.controller(id) == q.state().turn.active
-}
-
 /// "Each opponent who attacked you or a planeswalker you control this turn can't cast spells" (CR 101.2, 508.1, 601.2a) as a
 /// `CardDef::cast_rules` entry: a creature was declared as an attacker this turn by the caster, an opponent of this
 /// permanent's controller, with that controller as its defending player (a battle they protect is no attack on them, ruling).
@@ -65,7 +60,7 @@ pub static BACK: CardDef = CardDef {
     lasting_rules: &[LastingRule {
         text: "They can't attack you or planeswalkers you control this turn.",
         rule: LastingRuleKind::CantAttackYouOrPlaneswalkers,
-        applies: their_creatures,
+        applies: combat::creature_of_the_active_player,
     }],
     cast_rules: &[opponents_who_attacked_you_cant_cast_spells],
     ..oracle::SANDSWIRL_WANDERGLYPH
