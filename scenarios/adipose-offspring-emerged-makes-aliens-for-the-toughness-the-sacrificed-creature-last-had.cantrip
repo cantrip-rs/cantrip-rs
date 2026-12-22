@@ -1,0 +1,58 @@
+# Emerge {5}{W} (CR 702.119a) sacrificing Wall of Swords, a 3/5 of mana value 4 that Giant Growth has made 6/8: four generic
+# mana come off, and a red and a white pay the rest exactly. X is the Wall's toughness as it last was on the battlefield (CR
+# 608.2h), so eight 2/2 white Aliens are made instead of the one.
+
+[Bot1 Deck]
+Gleemox x5
+Wall of Swords
+Adipose Offspring
+Giant Growth
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Wall of Swords.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Wall of Swords)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Adipose Offspring.Cast(Ability: Emerge)
+Bot1.Choose(Wall of Swords)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wall of Swords; Giant Growth
+Bot1.Battlefield.Count = 14
+Bot1.Battlefield.Alien Token#8.Power = 2
+Bot1.Battlefield.Alien Token#8.Toughness = 2
+Bot1.Battlefield.Alien Token#8.Colors = White
+Bot1.Battlefield.Alien Token#8.Types = Creature
+Bot1.Battlefield.Alien Token#8.Subtypes = Alien

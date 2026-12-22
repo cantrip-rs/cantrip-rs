@@ -1,0 +1,56 @@
+# Emerge {5}{W} (CR 702.119a) takes only generic mana off, and no more than there is (CR 118.7a): Autochthon Wurm, mana value
+# 15, put onto the battlefield by Show and Tell on turn 1, leaves {W} to pay. Four red mana are refused; a white added, the
+# cast takes exactly that. The Wurm is a 9/14, so fourteen Aliens are made.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Autochthon Wurm
+Adipose Offspring
+Gleemox
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Adipose Offspring.Cast(Ability: Emerge; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Adipose Offspring.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+? Bot1.Mana = {R}{R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Autochthon Wurm; Show and Tell
+Bot1.Battlefield.Count = 20
+Bot1.Battlefield.Alien Token#14.Power = 2
