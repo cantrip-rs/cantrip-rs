@@ -1,0 +1,60 @@
+# Somberwald Spider: "Morbid — This creature enters with two +1/+1 counters on it if a creature died this turn." Bot2's Memnite dies to Lightning Bolt
+# on turn 3, so the Spider (paid {4}{G} from Black Lotus and two Moxen) enters as a 4/6 with two counters (CR 614.1c, 207.2c, 700.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Lightning Bolt
+Somberwald Spider
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Somberwald Spider.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Somberwald Spider.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Somberwald Spider.Power = 4
+Bot1.Battlefield.Somberwald Spider.Toughness = 6
+Bot1.Battlefield.Somberwald Spider.Keywords = Reach
