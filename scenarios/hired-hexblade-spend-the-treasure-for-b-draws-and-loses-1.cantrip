@@ -1,0 +1,49 @@
+# Hired Hexblade: with the same {W} from Mox Pearl, {B} from a Swamp and {B} from a Treasure in its pool, Bot1 pays {1}{B}
+# with the {W} and the Treasure's {B} (CR 601.2h), and the Swamp's {B} is left. Mana from a Treasure was spent (CR 603.4),
+# so Bot1 draws a card and goes from 20 to 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Noggle Robber
+Hired Hexblade
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Noggle Robber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+Bot1.Hand.Hired Hexblade.Cast(Spend: W, B Treasure)
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 1

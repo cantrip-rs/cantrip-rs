@@ -1,0 +1,8 @@
+{
+  "name": "Hired Hexblade",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Elf Warlock",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life."
+}
