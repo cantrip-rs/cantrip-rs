@@ -1,0 +1,11 @@
+{
+  "name": "Dauthi Ghoul",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Dauthi Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever a creature with shadow dies, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Shadow"
+  ]
+}
