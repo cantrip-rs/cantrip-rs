@@ -1,0 +1,46 @@
+# Traveler's Amulet: "{1}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+# On turn 1 Bot1 pays {1} with Mox Pearl for the artifact, and with no untapped source left (Mox Jet still in hand) the ability is
+# refused for want of mana. On turn 3 Mox Jet is cast and pays {1}: Volcanic Island (a nonbasic land) and Ornithopter (an artifact)
+# are refused, the Island is found and revealed, and the artifact is sacrificed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Traveler's Amulet
+Island
+Island
+Island
+Island
+Island
+Volcanic Island
+Ornithopter
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Traveler's Amulet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Traveler's Amulet.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Traveler's Amulet.Activate
+! Bot1.Search(Volcanic Island)
+! Bot1.Search(Ornithopter)
+Bot1.Search(Island)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Graveyard = Traveler's Amulet
+Bot1.Revealed = Island
+Bot1.Library.Count = 10
