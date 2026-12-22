@@ -1,0 +1,40 @@
+# Devastation Tide is the first card Bot1 draws on turn 3, and its miracle {1}{U} is paid with Mox Sapphire and an Island. It
+# returns every nonland permanent to its owner's hand together (CR 400.3): Bot2's Ornithopter and Bot1's Mox Sapphire both go
+# back to hand, and Bot1's tapped Island stays on the battlefield because it is a land.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Island
+Devastation Tide
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Devastation Tide
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Battlefield = Island
