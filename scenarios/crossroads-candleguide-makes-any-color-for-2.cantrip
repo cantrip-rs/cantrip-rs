@@ -1,0 +1,38 @@
+# Crossroads Candleguide: "{2}: Add one mana of any color." Turn 1 Bot1 casts the Candleguide off four Moxen (no graveyard card, so no target) and plays an
+# Island. With only the Island untapped the ability is refused, one mana short of {2}. On turn 3 the Island and Mox Emerald pay {2} and the ability makes green.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Crossroads Candleguide
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crossroads Candleguide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Crossroads Candleguide.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Crossroads Candleguide.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Crossroads Candleguide.Power = 3
