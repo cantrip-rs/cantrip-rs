@@ -1,0 +1,40 @@
+# Partner with Trynn, Champion of Freedom (CR 702.124j): Bot1 targets itself, cannot take the Memnite, reveals Trynn,
+# Champion of Freedom and puts it into its hand, then shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Silvar, Devourer of the Free
+Island x3
+Memnite
+Trynn, Champion of Freedom
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silvar, Devourer of the Free.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Trynn, Champion of Freedom)
+? Bot1.Revealed = Trynn, Champion of Freedom
+
+[Expect]
+Bot1.Hand.Trynn, Champion of Freedom.Power = 3
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

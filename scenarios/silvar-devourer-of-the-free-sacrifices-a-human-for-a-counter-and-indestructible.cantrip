@@ -1,0 +1,63 @@
+# Silvar's "Sacrifice a Human: Put a +1/+1 counter on Silvar. It gains indestructible until end of turn." (CR 701.21a, CR
+# 122.1, CR 611.2a): Black Knight (a Human Knight, cast turn 1 with Swamp and Mox Jet) is sacrificed on turn 3, Silvar goes
+# 4/2 -> 5/3 and gains indestructible. On turn 5 the counter stays, the indestructible is gone (CR 514.2 ends "until end of
+# turn" effects in the cleanup step).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Knight
+Silvar, Devourer of the Free
+Swamp
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Silvar, Devourer of the Free.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Silvar, Devourer of the Free.Activate(Sacrifice: Black Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silvar, Devourer of the Free.Power = 5
+? Bot1.Battlefield.Silvar, Devourer of the Free.Toughness = 3
+? Bot1.Battlefield.Silvar, Devourer of the Free.Keywords = Indestructible; Menace
+? Bot1.Battlefield.Black Knight = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Silvar, Devourer of the Free.Keywords = Menace
+? Bot1.Battlefield.Silvar, Devourer of the Free.Power = 5
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Silvar, Devourer of the Free.Power = 5
+Bot1.Battlefield.Silvar, Devourer of the Free.Toughness = 3
+Bot1.Battlefield.Silvar, Devourer of the Free.Keywords = Menace
+Bot1.Battlefield.Black Knight = (absent)

@@ -1,0 +1,59 @@
+# Silvar's "Sacrifice a Human" (CR 602.2b, CR 701.21a): with no Human on the battlefield the ability cannot be activated, so
+# it is refused on turn 3. Black Knight, a Human, is cast on turn 5, then the ability works: Silvar goes to 5/3 and Black
+# Knight leaves the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Knight
+Silvar, Devourer of the Free
+Swamp
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Silvar, Devourer of the Free.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Silvar, Devourer of the Free.Activate(Cost: short)
+? Bot1.Battlefield.Silvar, Devourer of the Free.Power = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Silvar, Devourer of the Free.Activate(Sacrifice: Black Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silvar, Devourer of the Free.Power = 5
+? Bot1.Battlefield.Black Knight = (absent)
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Silvar, Devourer of the Free.Power = 5
+Bot1.Battlefield.Silvar, Devourer of the Free.Toughness = 3
+Bot1.Battlefield.Black Knight = (absent)
