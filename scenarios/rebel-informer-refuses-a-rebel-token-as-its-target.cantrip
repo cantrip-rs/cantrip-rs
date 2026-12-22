@@ -1,0 +1,69 @@
+# Rebel Informer's {3} ability targets "nontoken Rebel" (CR 111.1, 115.1): Glimmer Lens (a Rebel-making Equipment, {1}{W}) makes a 2/2
+# red Rebel token on turn 5 (CR 111.1), and the Lens attaches to it. On turn 9 the Informer's {3} ability refuses that token as its
+# target, so the token and the Lens stay on the battlefield. The Informer is black, so the refusal here comes only from the nontoken rule.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Plains
+Glimmer Lens
+Rebel Informer
+Swamp
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Glimmer Lens.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rebel Informer.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Rebel Informer.Activate(Bot1.Battlefield.Rebel Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Battlefield.Glimmer Lens.AttachedTo = Rebel Token
+Bot1.Battlefield.Rebel Informer.Tapped = false
