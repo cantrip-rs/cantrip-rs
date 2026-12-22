@@ -1,0 +1,52 @@
+# Constricting Sliver has its own granted ability as it enters (declined here). Lancer Sliver enters with the ability, and while its trigger is on
+# the stack Bot1's Lightning Bolt kills Constricting: the trigger exists apart from the permanent that gave it (CR 113.7a), its
+# source is the Lancer, still on the battlefield, so Bot2's Memnite is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Constricting Sliver
+Lancer Sliver
+Lightning Bolt
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Constricting Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Lancer Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Constricting Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Exile = Memnite
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Lancer Sliver; Omniscience

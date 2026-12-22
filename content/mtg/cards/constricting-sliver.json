@@ -1,0 +1,8 @@
+{
+  "name": "Constricting Sliver",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Sliver creatures you control have \"When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield.\""
+}
