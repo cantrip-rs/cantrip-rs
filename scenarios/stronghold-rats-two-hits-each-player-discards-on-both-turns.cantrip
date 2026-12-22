@@ -1,0 +1,42 @@
+# Stronghold Rats hits Bot2 on turn 3 (18) and again on turn 5 (16); each hit makes each player discard (CR 603.2, 701.9). Bot1 draws
+# on turn 5 (Hand 6, then 5 after its discard); Bot2 draws on turn 4 (Hand 7, then 6 after its discard).
+
+[Bot1 Deck]
+Black Lotus
+Stronghold Rats
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stronghold Rats.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Stronghold Rats > Bot2)
+! Bot2.Block(Ornithopter > Stronghold Rats)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Choose(Island)
+Bot2.Choose(Island)
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Attack(Stronghold Rats > Bot2)
+! Bot2.Block(Ornithopter > Stronghold Rats)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Choose(Island)
+Bot2.Choose(Island)
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6
