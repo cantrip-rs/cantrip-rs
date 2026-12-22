@@ -4454,6 +4454,20 @@ pub fn may_cast_first_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Re
     Ok(())
 }
 
+/// "When [this creature] dies, you may cast it from your graveyard as an Adventure until the end of your next turn": a
+/// permission (CR 601.3) for the card it became in the graveyard (CR 400.7), while it stays there, to cast it as its Adventure
+/// only (CR 716.3), paying its costs and at the timing of the Adventure. "Your graveyard": a creature someone else owned went to
+/// its owner's (CR 400.3), which is not the ability's controller's, and nothing is granted. Each card of a merged permanent may be
+/// cast so (CR 731.3c). Mosswood Dreadknight and Hildibrand Manderville print it.
+pub fn may_cast_this_from_your_graveyard_as_an_adventure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    for card in g.found_all_after_move(item.object) {
+        if g.obj(card).zone == Zone::graveyard(item.controller) {
+            g.allow_play(card, item.controller, PlayGrant { adventure_only: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST });
+        }
+    }
+    Ok(())
+}
+
 /// "[This creature] connives" (CR 701.50): the source of the ability connives, even if it has already left the battlefield. Ledger
 /// Shredder, M.O.D.O.K., Madame Masque, Norman Osborn and Red Room Recruit print it.
 pub fn this_connives(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
