@@ -1,0 +1,29 @@
+# Wibbly-wobbly, Timey-wimey: Bot1 may leave every counter as it is, and draws its card all the same.
+
+[Bot1 Deck]
+Lotus Bloom
+Mox Sapphire
+Mox Jet
+Wibbly-wobbly, Timey-wimey
+Island x16
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Lotus Bloom.Suspend
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wibbly-wobbly, Timey-wimey.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target()
+
+[Expect]
+Bot1.Exile.Lotus Bloom.Counters.Time = 3
+Bot1.Hand.Count = 4
