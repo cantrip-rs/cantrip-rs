@@ -1,0 +1,61 @@
+# Yannik, Scavenging Sentinel (CR 610.3, 603.12, 608.2h): on turn 3 Yannik enters and Bot1 exiles Drover Grizzly (power 4),
+# the only other creature Bot1 controls, not Bot2's Ornithopter. The reflexive "when you do" ability then distributes 4
+# +1/+1 counters: 3 on Yannik and 1 on Bot2's Ornithopter, which is a legal target because it is any creature. Yannik is 3/3
+# with Vigilance, so it ends 6/6. Bot1 pays {2}{G}{W} from Forest, Plains, Mox Emerald and Mox Pearl.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Drover Grizzly
+Plains
+Yannik, Scavenging Sentinel
+Forest
+Plains x14
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drover Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yannik, Scavenging Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Drover Grizzly)
+? Exile = Drover Grizzly
+Bot1.Divide(Yannik, Scavenging Sentinel: 3; Ornithopter: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Power = 6
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Toughness = 6
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Keywords = Vigilance
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1

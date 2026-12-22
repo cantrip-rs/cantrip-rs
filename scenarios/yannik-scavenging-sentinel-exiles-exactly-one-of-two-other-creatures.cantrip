@@ -1,0 +1,64 @@
+# Yannik, Scavenging Sentinel (CR 109.1, 608.2d): with two other creatures Bot1 controls, Ornithopter and Drover Grizzly,
+# the exile takes exactly one of them, the one Bot1 names as it resolves. An empty choice is refused (the choice is not
+# optional), and choosing Drover Grizzly leaves Ornithopter on the battlefield. Drover's 4 power is divided onto Yannik, so
+# Yannik is 7/7.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Drover Grizzly
+Plains
+Yannik, Scavenging Sentinel
+Forest
+Plains x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drover Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yannik, Scavenging Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Drover Grizzly)
+Bot1.Divide(Yannik, Scavenging Sentinel: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Power = 7
