@@ -1,0 +1,11 @@
+{
+  "name": "Rohirrim Lancer",
+  "manaCost": "{R}",
+  "type": "Creature — Human Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature dies, the Ring tempts you.",
+  "keywords": [
+    "Menace"
+  ]
+}
