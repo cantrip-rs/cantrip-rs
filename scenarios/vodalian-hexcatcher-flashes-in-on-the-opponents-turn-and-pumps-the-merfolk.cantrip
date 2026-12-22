@@ -1,0 +1,45 @@
+# Vodalian Hexcatcher has flash (CR 702.8a): Bot1 casts it on Bot2's turn 4, in response to Bot2's Memnite, with two Islands it
+# left untapped on turn 3. Its static "Other Merfolk you control get +1/+1" then makes Bot1's Mindspring Merfolk 2/2.
+
+[Bot1 Deck]
+Island
+Island
+Mindspring Merfolk
+Vodalian Hexcatcher
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Vodalian Hexcatcher.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Mindspring Merfolk.Power = 2
+Bot1.Battlefield.Mindspring Merfolk.Toughness = 2
+Bot1.Battlefield.Vodalian Hexcatcher.Power = 1
+Bot1.Battlefield.Vodalian Hexcatcher.Toughness = 1
