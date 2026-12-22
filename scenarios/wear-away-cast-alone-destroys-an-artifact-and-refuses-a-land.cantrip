@@ -1,0 +1,37 @@
+# Wear Away cast alone ({G}{G}, paid exactly by two Forests): destroy target artifact or enchantment. Bot1's Forest is a land, neither an
+# artifact nor an enchantment, so it is refused as the target. Bot2's Mox Ruby is an artifact and is destroyed (CR 701.8a).
+
+[Bot1 Deck]
+Forest
+Forest
+Wear Away
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Wear Away.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Wear Away.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Mox Ruby
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Wear Away

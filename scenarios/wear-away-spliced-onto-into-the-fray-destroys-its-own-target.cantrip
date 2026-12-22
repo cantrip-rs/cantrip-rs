@@ -1,0 +1,46 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Into the Fray ({R}) is aimed at Memnite and Wear Away (splice {3}{G}, not its
+# {G}{G} mana cost) at Bot2's Mox Ruby: {R}{3}{G}, five mana, in all. The Mox is destroyed (CR 701.8a); Memnite, an
+# artifact too, is not. Wear Away stays in hand.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Memnite
+Into the Fray
+Wear Away
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Into the Fray.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Wear Away)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Mox Ruby
+Bot1.Battlefield = Forest; Island; Memnite; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Into the Fray
+Bot1.Hand = Wear Away

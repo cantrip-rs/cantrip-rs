@@ -1,0 +1,45 @@
+# Wear Away cast alone ({G}{G}, paid exactly by two Forests): destroy target artifact or enchantment (CR 701.8a). Bot2's Anthem of Champions ({G}{W},
+# an enchantment, not an Aura) is a legal target and is destroyed. Bot1's Forest is a land, neither an artifact nor an enchantment, so it is refused.
+
+[Bot1 Deck]
+Forest
+Forest
+Wear Away
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Anthem of Champions
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Anthem of Champions.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Wear Away.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Wear Away.Cast(Bot2.Battlefield.Anthem of Champions)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Anthem of Champions
+Bot2.Battlefield = Forest; Mox Pearl
+Bot1.Graveyard = Wear Away
