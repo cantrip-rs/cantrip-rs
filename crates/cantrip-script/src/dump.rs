@@ -686,11 +686,8 @@ impl StateDump {
                     let mut colors: Vec<String> = c.colors.iter().map(|c| c.name().to_string()).collect();
                     colors.sort();
                     d.list(&format!("{key}.Colors"), colors, true);
-                    for kind in CounterKind::ALL {
-                        let n = s.obj(id).counters(kind);
-                        if n != 0 {
-                            d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
-                        }
+                    for (kind, n) in s.obj(id).counter_kinds() {
+                        d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
                     }
                     if outside || !c.is(CardType::Creature) {
                         continue;
@@ -1056,11 +1053,8 @@ impl StateDump {
                         d.set(format!("{key}.FirstChosenSubtype"), first.name());
                         d.set(format!("{key}.SecondChosenSubtype"), second.name());
                     }
-                    for kind in CounterKind::ALL {
-                        let n = obj.counters(kind);
-                        if n != 0 {
-                            d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
-                        }
+                    for (kind, n) in obj.counter_kinds() {
+                        d.set(format!("{key}.Counters.{}", counter_token(kind)), n);
                     }
                 }
             }

@@ -306,7 +306,7 @@ fn counters_on(q: &dyn Query, p: &Payment, id: ObjectId) -> i32 {
     let obj = q.obj(id);
     match p.kind() {
         Some(kind) => obj.counters(kind).max(0),
-        None => obj.counter_array().iter().map(|&n| n.max(0)).sum(),
+        None => obj.counters_in_all(),
     }
 }
 

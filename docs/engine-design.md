@@ -5015,9 +5015,10 @@ Vehicle's counters do not modify it while it is not a creature, and begin applyi
 Unlike counters remain different kinds even if their P/T changes cancel numerically. Only the +1/+1 and -1/-1 pair
 annihilates as a state-based action (CR 704.5q); +2/+2 and -2/-2 counters remain for costs, removal, and proliferate.
 The existing counter put/remove paths, event records, journal, replacement effects, and layer-cache invalidation are
-shared by the new kinds. `Obj::has_counters` caches whether the private counter array is nonempty; only the existing
-put/remove/clear paths maintain it, avoiding a scan of every kind on each layer query. The flag follows the array
-through the journal. Focused native regressions cover each printed delta, mixed counters, animation, ability loss,
+shared by the new kinds. An object keeps only the kinds it has (`object/counters.rs`): up to four in its row,
+in `CounterKind` order, and past those in a box, so its size does not depend on how many kinds there are, `Obj::has_counters`
+scans nothing on each layer query, and equality, hashing and listing do not depend on the order the counters were put on.
+Focused native regressions cover each printed delta, mixed counters, animation, ability loss,
 base-setting and switching, graveyard cards, numerical boundaries, annihilation, and undo/redo.
 
 ### Keyword counters
@@ -5039,10 +5040,7 @@ the keyword is printed, granted or a counter's. Suspend (CR 702.62a) is a core k
 suspend's upkeep and last-counter abilities (`intrinsic::SUSPEND_UPKEEP`, `SUSPEND_CAST`), which function in exile with
 their intervening "if"s as conditions (CR 603.4), so "suspended" (CR 702.62b) is the object's, not its card's. Not built, because no card in content needs them: exalted counters
 (exalted is a triggered ability each card prints, `triggers::EXALTED`), counters of a keyword's variants ("hexproof from
-white", CR 122.1b), and keyword counters on a card in a zone other than the battlefield. Adding ten counter kinds made
-every object 20 bytes larger (the dense counter array); the benchmark measured 6.12-6.56 us per decision before and
-6.28-7.12 us after, alternating the two builds on a busy machine (2026-10-16), and as much with the layer-6 work turned
-off, so the cost is the larger row.
+white", CR 122.1b), and keyword counters on a card in a zone other than the battlefield.
 
 ### Merged permanents and mutate
 

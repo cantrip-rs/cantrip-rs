@@ -1208,7 +1208,7 @@ fn same_effect(cx: &Cx, parts: &[Proposal], a: Candidate, b: Candidate) -> bool 
     {
         return false;
     }
-    let (x, mut y) = (*cx.s().obj(a.source), *cx.s().obj(b.source));
+    let (x, mut y) = (cx.s().obj(a.source).clone(), cx.s().obj(b.source).clone());
     y.card = x.card;
     y.copy = x.copy;
     y.token = x.token;

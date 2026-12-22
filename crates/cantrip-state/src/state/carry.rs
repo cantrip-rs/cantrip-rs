@@ -141,9 +141,9 @@ impl GameState {
         }
         for (i, o) in objects.iter().enumerate().skip(from.objects.len()) {
             if i < self.objects.len() {
-                self.write(Undo::Object(ObjectId(i as u32), Box::new(*o)));
+                self.write(Undo::Object(ObjectId(i as u32), Box::new(o.clone())));
             } else {
-                self.write(Undo::ObjectPopped(Box::new(*o)));
+                self.write(Undo::ObjectPopped(Box::new(o.clone())));
             }
         }
         self.append_rows(to);

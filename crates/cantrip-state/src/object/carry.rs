@@ -64,14 +64,17 @@ macro_rules! carried {
 impl Obj {
     pub(crate) fn carried(from: &Obj, to: &Obj, here: &Obj) -> Obj {
         if from == to {
-            return *here;
+            return here.clone();
         }
         // Made in a place that had been made for it (`GameState::make_room`).
         if from.zone.is(ZoneKind::Gone) {
-            return *to;
+            return to.clone();
         }
         // None is below nothing, as `remove_counters` leaves none.
-        let counters = std::array::from_fn(|i| signed(from.counters[i], to.counters[i], here.counters[i]).max(0));
+        let mut counters = here.counters.clone();
+        for (kind, _) in from.counter_kinds().chain(to.counter_kinds()) {
+            counters.set(kind, signed(from.counters(kind), to.counters(kind), here.counters(kind)));
+        }
         // The abilities activated this turn are added up, a bit each; a later turn's begin anew.
         let turn = mark(from.activated_turn, to.activated_turn, here.activated_turn);
         let mask = if (from.activated_turn, from.activated_mask) == (to.activated_turn, to.activated_mask) {
@@ -81,7 +84,7 @@ impl Obj {
             if here.activated_turn == to.activated_turn { here.activated_mask | new } else { new }
         };
         let activated_turn = if mask == here.activated_mask { turn } else { to.activated_turn };
-        carried!(Obj, from, to, here, {
+        let row = carried!(ObjRow, from, to, here, {
             set: card, owner, zone, token, commander, commander_id, commander_return_pending, tapped, deathtouched, copy, bestowed, became,
                 exile_on_leave, gift, prepared, card_copy, token_faces, prepared_from, on_adventure, cast_from, attached_to,
                 attached_player, entered_with, transformed, exiled, face_down;
@@ -91,7 +94,8 @@ impl Obj {
             count: damage;
             board: controller, controlled_since, world_since;
             Marks::carried: marks;
-        }, counters: counters, any_counters: counters.iter().any(|&n| n != 0), activated_turn: activated_turn, activated_mask: mask)
+        }, activated_turn: activated_turn, activated_mask: mask);
+        Obj { row, counters }
     }
 }
 
@@ -142,7 +146,9 @@ mod tests {
         let numbers = |n: u32| {
             let mut o = Obj::new(CardId(0), PlayerId(0), Zone::BATTLEFIELD);
             o.damage = n;
-            o.counters.fill(n as i32);
+            for kind in CounterKind::ALL {
+                o.counters.set(kind, n as i32);
+            }
             let mut p = Player::starting(n as i32);
             (p.lands_played, p.poison, p.energy, p.experience, p.rad) = (n, n, n, n, n);
             (p.pool, p.lasting) = (ManaPool([n; 6]), ManaPool([n; 6]));

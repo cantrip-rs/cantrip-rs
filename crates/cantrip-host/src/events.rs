@@ -799,10 +799,10 @@ mod tests {
             ..Default::default()
         });
         let source = *game.state.zone(Zone::COMMAND).iter().find(|&&id| game.state.obj(id).owner == PlayerId(1)).expect("seat two commander");
-        let mut old_object = *game.state.obj(source);
+        let mut old_object = game.state.obj(source).clone();
         old_object.zone = Zone::graveyard(PlayerId(1));
         let old = game.state.push_obj(old_object);
-        let new = game.state.push_obj(*game.state.obj(source));
+        let new = game.state.push_obj(game.state.obj(source).clone());
         let mut handles = HandleSpace::new();
         let mut teller = Teller {
             game: &game,
@@ -834,7 +834,7 @@ mod tests {
         let mut game = deal(&[deck.clone(), deck], 1, false, None).expect("a game");
         let (p1, p2) = (PlayerId(0), PlayerId(1));
         let in_hand = game.state.zone(Zone::hand(p1))[0];
-        let mut forest = *game.state.obj(in_hand);
+        let mut forest = game.state.obj(in_hand).clone();
         forest.zone = Zone::BATTLEFIELD;
         let permanent = game.state.push_obj(forest);
         game.state.zone_push(Zone::BATTLEFIELD, permanent);
@@ -988,7 +988,7 @@ mod tests {
         let hand = game.state.zone(Zone::hand(p1)).to_vec();
         let library = Zone::library(p1);
         let arrived = |game: &mut Game, old: ObjectId| {
-            let mut card = *game.state.obj(old);
+            let mut card = game.state.obj(old).clone();
             card.zone = library;
             let new = game.state.push_obj(card);
             game.state.zone_insert(library, 0, new);
