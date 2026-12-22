@@ -1,0 +1,47 @@
+# CR 118.3, 702.47a: with one Mountain and an Island, "Sacrifice two Mountains" can't be paid, so Torrent of Stone can't
+# be spliced onto Kodama's Might, though Glacial Ray ({1}{R}) can. The Mountain and the Island stay.
+
+[Bot1 Deck]
+Mountain
+Island
+Mox Emerald
+Black Lotus
+Kodama's Might
+Torrent of Stone
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Torrent of Stone)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield = Black Lotus; Island; Mountain; Mox Emerald
+Bot1.Hand = Glacial Ray; Island; Torrent of Stone

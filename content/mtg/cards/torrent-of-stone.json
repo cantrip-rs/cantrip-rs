@@ -1,0 +1,6 @@
+{
+  "name": "Torrent of Stone",
+  "manaCost": "{3}{R}",
+  "type": "Instant — Arcane",
+  "oracleText": "Torrent of Stone deals 4 damage to target creature.\nSplice onto Arcane—Sacrifice two Mountains. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+}
