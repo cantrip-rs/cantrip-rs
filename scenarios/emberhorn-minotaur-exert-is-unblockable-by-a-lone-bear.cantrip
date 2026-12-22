@@ -1,0 +1,57 @@
+# Emberhorn Minotaur exerts as it attacks: it gets +1/+1 and menace, so one Grizzly Bears cannot block it alone and it deals 5
+# (20 -> 15). Bot1's next untap step is missed and the Minotaur is still tapped on turn 11.
+
+[Bot1 Deck]
+Mountain
+Emberhorn Minotaur
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Emberhorn Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Attack(Emberhorn Minotaur > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Emberhorn Minotaur.Power = 5
+? Bot1.Battlefield.Emberhorn Minotaur.Keywords = Menace
+? Bot1.Battlefield.Emberhorn Minotaur.Toughness = 4
+! Bot2.Block(Grizzly Bears > Emberhorn Minotaur)
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Emberhorn Minotaur.Tapped = true
+? Bot1.Battlefield.Emberhorn Minotaur.Power = 4
+
+[Expect]
+Turn = 11
+Bot2.Life = 15
+Bot1.Battlefield.Emberhorn Minotaur.Tapped = true

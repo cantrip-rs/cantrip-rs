@@ -1,0 +1,50 @@
+# Declining Emberhorn Minotaur's exert leaves a 4/3 with no menace, so one Grizzly Bears blocks it alone: the Bears die
+# to 4 damage, the Minotaur survives 2 damage, and Bot2 stays on 20.
+
+[Bot1 Deck]
+Mountain
+Emberhorn Minotaur
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Emberhorn Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Emberhorn Minotaur > Bot2)
+Bot1.Decline
+? Bot1.Battlefield.Emberhorn Minotaur.Power = 4
+? Bot1.Battlefield.Emberhorn Minotaur.Keywords = (absent)
+Bot2.Block(Grizzly Bears > Emberhorn Minotaur)
+[T9 Bot1.Main2]
+
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+
+[Expect]
+Turn = 9
+Bot2.Life = 20
