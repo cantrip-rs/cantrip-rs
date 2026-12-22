@@ -1,0 +1,62 @@
+# Protection from green (CR 702.16f): Woodlot Crawler can't be blocked by Bot2's green Llanowar Elves, and Bot2's blue Faerie
+# Miscreant may block it; the Crawler (2/1) and the Miscreant (1/1) kill each other. Bot2 has no Forest, so forestwalk does not apply.
+
+[Bot1 Deck]
+Woodlot Crawler
+Island
+Swamp
+Island
+Swamp
+Island
+Swamp
+Island x7
+Swamp x7
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Faerie Miscreant
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Woodlot Crawler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Faerie Miscreant.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Woodlot Crawler > Bot2)
+! Bot2.Block(Llanowar Elves > Woodlot Crawler)
+Bot2.Block(Faerie Miscreant > Woodlot Crawler)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Woodlot Crawler
+Bot2.Graveyard = Faerie Miscreant

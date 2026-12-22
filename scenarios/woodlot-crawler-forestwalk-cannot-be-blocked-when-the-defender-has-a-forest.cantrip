@@ -1,0 +1,54 @@
+# Forestwalk (CR 702.14c): Woodlot Crawler can't be blocked while Bot2 controls a Forest. Bot2's Ornithopter could block it
+# by flying, so the refusal is forestwalk's alone; Bot2 takes the 2 damage.
+
+[Bot1 Deck]
+Woodlot Crawler
+Island
+Swamp
+Island
+Swamp
+Island
+Swamp
+Island x7
+Swamp x7
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Woodlot Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Woodlot Crawler > Bot2)
+! Bot2.Block(Ornithopter > Woodlot Crawler)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Woodlot Crawler.Keywords = Forestwalk
