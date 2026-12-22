@@ -1,0 +1,8 @@
+{
+  "name": "Keeper of Keys",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Human Rogue Mutant",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you become the monarch.\nAt the beginning of your upkeep, if you're the monarch, creatures you control can't be blocked this turn."
+}
