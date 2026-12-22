@@ -1,0 +1,11 @@
+{
+  "name": "Caravan Escort",
+  "manaCost": "{W}",
+  "type": "Creature — Human Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Level up {2} ({2}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-4\n2/2\nLEVEL 5+\n5/5\nFirst strike",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
