@@ -1,0 +1,11 @@
+{
+  "name": "Cloud Dragon",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Illusion Dragon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
