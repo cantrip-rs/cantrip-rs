@@ -1,0 +1,59 @@
+# Rubble (aftermath, {2}{R}) cast from Bot1's graveyard after Bot2 pays Reduce's {3} with its three Islands. Rubble's
+# "Up to three target lands" takes all three: each stays tapped through Bot2's next untap step (CR 502.3, 611.2a), and
+# untaps at the one after. Bot1 refuses its own Moxen as targets, as the slot takes lands only, and its own Island as a fourth land. Rubble is exiled once it
+# resolves (CR 702.127a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Reduce // Rubble
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Hand.Reduce // Rubble.Cast(Stack.Ornithopter; Ability: Reduce)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Reduce // Rubble.Cast(Ability: Rubble)
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire; Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Ruby)
+! Bot1.Target(Bot2.Battlefield.Island#1; Bot2.Battlefield.Island#2; Bot2.Battlefield.Island#3; Bot1.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Island#1; Bot2.Battlefield.Island#2; Bot2.Battlefield.Island#3)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Island#1.Tapped = true
+? Bot2.Battlefield.Island#2.Tapped = true
+? Bot2.Battlefield.Island#3.Tapped = true
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Island#1.Tapped = false
+? Bot2.Battlefield.Island#2.Tapped = false
+? Bot2.Battlefield.Island#3.Tapped = false
+
+[Expect]
+Exile = Reduce // Rubble
+Bot1.Graveyard =
+Bot2.Battlefield.Island#1.Tapped = false

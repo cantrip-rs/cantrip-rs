@@ -1,0 +1,42 @@
+# Reduce's "unless its controller pays {3}" (CR 118.12): Bot2 pays it, tapping its three Islands while Reduce resolves, so
+# the Ornithopter is not countered. Bot1's three Moxen pay Reduce exactly, and the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Reduce // Rubble
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Hand.Reduce // Rubble.Cast(Stack.Ornithopter; Ability: Reduce)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.PayCost
+? Bot2.Mana =
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard =
+Bot2.Battlefield = Ornithopter; Island; Island; Island
+Bot2.Battlefield.Island#1.Tapped = true
+Bot1.Graveyard = Reduce // Rubble

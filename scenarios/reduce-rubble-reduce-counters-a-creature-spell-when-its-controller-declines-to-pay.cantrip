@@ -1,0 +1,38 @@
+# Reduce ({2}{U}, instant half) counters Bot2's Ornithopter, a creature spell, and Bot2 declines its "unless its controller
+# pays {3}" (CR 118.12): the spell is countered (CR 701.6) and the Reduce // Rubble card goes to Bot1's graveyard, where
+# Rubble can be cast later. Bot2 has three untapped Islands it could have paid with, and the three Moxen pay Reduce exactly.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Reduce // Rubble
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Hand.Reduce // Rubble.Cast(Stack.Ornithopter; Ability: Reduce)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Decline
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Island; Island; Island
+Bot1.Graveyard = Reduce // Rubble
+Bot1.Battlefield = Mox Sapphire; Mox Jet; Mox Ruby
