@@ -1,0 +1,34 @@
+# Hickory Woodlot: "This land enters tapped with two depletion counters on it." Turn 1 it is tapped with two counters and its ability is
+# refused. Turn 3 it untaps; tapping it and removing one counter adds {G}{G} and leaves it on the battlefield with one counter. Turn 5 removing the last counter adds
+# {G}{G} as the ability resolves, and only then is the land sacrificed, since no depletion counter is left on it.
+[Bot1 Deck]
+Hickory Woodlot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hickory Woodlot.Play
+? Bot1.Battlefield.Hickory Woodlot.Tapped = true
+? Bot1.Battlefield.Hickory Woodlot.Counters.Depletion = 2
+! Bot1.Battlefield.Hickory Woodlot.Activate(Ability: {T}, Remove a depletion counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Hickory Woodlot.Activate(Ability: {T}, Remove a depletion counter)
+? Bot1.Mana = {G}{G}
+? Bot1.Battlefield.Hickory Woodlot.Counters.Depletion = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Hickory Woodlot.Activate(Ability: {T}, Remove a depletion counter)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Hickory Woodlot = (absent)
+Bot1.Graveyard = Hickory Woodlot
