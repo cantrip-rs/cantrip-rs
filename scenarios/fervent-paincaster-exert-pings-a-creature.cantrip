@@ -1,0 +1,54 @@
+# Fervent Paincaster's exert ability on turn 9 deals 1 damage to Bot2's Grizzly Bears (a player is refused). The Bears survive at 2/2 with
+# 1 damage; Bot2 stays on 20. The Paincaster is exerted, so it does not untap in turn 11's untap step.
+
+[Bot1 Deck]
+Mountain
+Fervent Paincaster
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fervent Paincaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Fervent Paincaster.Activate(Ability: Exert; Bot2)
+Bot1.Battlefield.Fervent Paincaster.Activate(Ability: Exert; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot1.Battlefield.Fervent Paincaster.Exerted = true
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Fervent Paincaster.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Turn = 11
+Bot2.Life = 20
