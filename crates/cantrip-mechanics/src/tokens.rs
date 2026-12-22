@@ -2126,6 +2126,16 @@ pub static ORC_ARMY: CardDef = CardDef {
     ..token!(Orc Army)
 };
 
+/// The 0/0 black Zombie Army creature token amass Zombies makes when its controller has no Army (CR 701.47a). Dreadhorde
+/// Invasion and Herald of the Dreadhorde amass Zombies; Lazotep Reaver and Aven Eternal print it on an enters trigger.
+pub static ZOMBIE_ARMY: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(0),
+    ..token!(Zombie Army)
+};
+
 /// A 4/4 red Dragon creature token with flying. Dragonback Assault and Dragon Trainer make it.
 pub static DRAGON_4_4: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
