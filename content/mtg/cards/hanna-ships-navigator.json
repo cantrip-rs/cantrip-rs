@@ -1,0 +1,8 @@
+{
+  "name": "Hanna, Ship's Navigator",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}{W}{U}, {T}: Return target artifact or enchantment card from your graveyard to your hand."
+}
