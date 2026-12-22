@@ -1,0 +1,49 @@
+# Brood Sliver with its word Sliver changed to Bear (CR 612.2): Metallic Sliver and Grizzly Bears deal combat damage to
+# Bot2, and it triggers once, for the Bears. Bot1 accepts and creates a Bear token, which its text now names.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Brood Sliver
+Artificial Evolution
+Grizzly Bears
+Metallic Sliver
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Brood Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Brood Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Metallic Sliver > Bot2; Grizzly Bears > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Bear Token.Power = 1
