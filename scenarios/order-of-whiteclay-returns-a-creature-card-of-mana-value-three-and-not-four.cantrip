@@ -1,0 +1,63 @@
+# {1}{W}{W}, {Q}: Return target creature card with mana value 3 or less from your graveyard to the battlefield. Refused while untapped
+# (CR 118.3). After attacking: Hill Giant (mana value 4), Nameless Inversion (a Kindred Instant with every creature type but no
+# creature card, CR 308.1) and Bot2's Walking Ballista (not your graveyard) are no targets; Centaur Courser (mana value 3) returns, untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Order of Whiteclay
+Faithless Looting
+Mox Ruby
+Centaur Courser
+Hill Giant
+Nameless Inversion
+Faithless Looting
+Plains
+Memnite
+Island x14
+
+[Bot2 Deck]
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Order of Whiteclay.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Centaur Courser; Hill Giant)
+[T2 Bot2.Main1]
+Bot2.Hand.Walking Ballista.Cast(X: 0)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Walking Ballista
+! Bot1.Battlefield.Order of Whiteclay.Activate(Bot1.Graveyard.Centaur Courser; Cost: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Nameless Inversion; Memnite)
+Bot1.Hand.Plains.Play
+Bot1.Attack(Order of Whiteclay)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Order of Whiteclay.Activate(Bot1.Graveyard.Hill Giant)
+! Bot1.Battlefield.Order of Whiteclay.Activate(Bot1.Graveyard.Nameless Inversion)
+! Bot1.Battlefield.Order of Whiteclay.Activate(Bot2.Graveyard.Walking Ballista)
+Bot1.Battlefield.Order of Whiteclay.Activate(Bot1.Graveyard.Centaur Courser)
+? Bot1.Mana =
+? Bot1.Battlefield.Order of Whiteclay.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Centaur Courser.Tapped = false
+Bot1.Battlefield.Centaur Courser.Power = 3
