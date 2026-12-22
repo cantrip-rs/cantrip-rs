@@ -1,0 +1,34 @@
+# Partner with Impetuous Protege (CR 702.124j): Bot1 targets itself, cannot take the Memnite, reveals Impetuous Protege
+# and puts it into its hand, then shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Proud Mentor
+Island x5
+Memnite
+Impetuous Protege
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Proud Mentor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Impetuous Protege)
+? Bot1.Revealed = Impetuous Protege
+
+[Expect]
+Bot1.Hand.Impetuous Protege.Power = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
