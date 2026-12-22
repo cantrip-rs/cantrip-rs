@@ -1,0 +1,69 @@
+# Two ki counters from two Spirit spells of Bot1's, none from Bot2's. Both removed for {1}: +4/+0, so the 1/1 is a 5/1
+# (never a 5/5), deals 5, and is 1/1 again next turn (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Blademane Baku
+Mox Jet
+Wandering Ones
+Will-o'-the-Wisp
+Mountain
+Mountain x25
+
+[Bot2 Deck]
+Island
+Wandering Ones
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blademane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wandering Ones.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Battlefield.Blademane Baku.Counters.Ki = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will-o'-the-Wisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blademane Baku.Counters.Ki = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Blademane Baku.Activate(X: 2)
+! Bot1.Battlefield.Blademane Baku.Activate(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Blademane Baku.Counters.Ki = (absent)
+? Bot1.Battlefield.Blademane Baku.Power = 5
+? Bot1.Battlefield.Blademane Baku.Toughness = 1
+Bot1.Attack(Blademane Baku > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Blademane Baku.Power = 1
