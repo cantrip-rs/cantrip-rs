@@ -1,0 +1,63 @@
+# Blade Sliver {2}{R}, 2/2: "All Sliver creatures get +1/+0." Bot1 pays {2}{R} with three Moxes on turn 1; Bot2 does the same on
+# turn 2. Each copy is a Sliver creature under either player's control, so each is +1/+0 from both copies: 2/2 + 2/+0 = 4/2
+# (CR 613.4c; the two effects add). Bot1's Ornithopter is not a Sliver and stays 0/2.
+
+[Bot1 Deck]
+Blade Sliver
+Ornithopter
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain x21
+
+[Bot2 Deck]
+Blade Sliver
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain x21
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blade Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Blade Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Blade Sliver.Power = 4
+Bot1.Battlefield.Blade Sliver.Toughness = 2
+Bot2.Battlefield.Blade Sliver.Power = 4
+Bot2.Battlefield.Blade Sliver.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
