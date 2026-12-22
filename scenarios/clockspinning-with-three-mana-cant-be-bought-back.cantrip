@@ -1,0 +1,32 @@
+# Clockspinning with buyback costs {U} and {3}. Three mana can't pay it, so the kicked cast is taken back (CR 734.1); cast without
+# buyback it resolves with no counter to choose on the Island and goes to the graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Clockspinning
+Island
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clockspinning.Cast(Bot1.Battlefield.Island; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Clockspinning.Cast(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Clockspinning
+Bot1.Hand = Swamp; Swamp; Swamp
+Bot1.Mana = {W}{B}

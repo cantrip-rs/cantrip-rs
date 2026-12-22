@@ -1,0 +1,58 @@
+# "Choose a counter" (CR 608.2d): Nesting Grounds gives Bot1's Dockworker Drone a mining counter beside its +1/+1 counter. Bot2
+# targets the Drone, chooses the mining counter and puts another on; the +1/+1 counter is left alone. Then Bot2 targets its own
+# Island, which has no counters: nothing is chosen and nothing happens.
+
+[Bot1 Deck]
+Nesting Grounds
+Mox Pearl
+Dockworker Drone
+Gemstone Mine
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Clockspinning
+Clockspinning
+Island x20
+
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: Add)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Gemstone Mine)
+Bot1.Target(Dockworker Drone)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Clockspinning.Cast(Bot1.Battlefield.Dockworker Drone)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(mining)
+Bot2.Modes(Put another of those counters on it)
+? Bot1.Battlefield.Dockworker Drone.Counters.Mining = 2
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Clockspinning.Cast(Bot2.Battlefield.Island#1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Dockworker Drone.Counters.Mining = 2
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Clockspinning; Clockspinning
+Stack.Count = 0
