@@ -1,0 +1,74 @@
+# Wellgabber Apothecary: "{1}{W}: Prevent all damage that would be dealt to target tapped Merfolk or Kithkin creature this turn." Bot1 casts
+# Wellgabber on turn 1 with five Moxes and attacks with it on turn 3, so it is tapped on Bot2's turn 4 (no untap until Bot1's). Bot2 Bolts it;
+# in response Bot1 pays {1}{W} with the Moxes it did not use on turn 3 and targets the tapped Wellgabber (itself a Merfolk, CR 205.3m). The
+# prevention resolves first, so the Bolt's 3 damage is prevented and Wellgabber (2/3) survives.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Wellgabber Apothecary
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wellgabber Apothecary.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Attackers]
+Bot1.Attack(Wellgabber Apothecary > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Wellgabber Apothecary)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Battlefield.Wellgabber Apothecary.Activate(Wellgabber Apothecary)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Wellgabber Apothecary.Power = 2
+Bot1.Battlefield.Wellgabber Apothecary.Tapped = true
+Bot1.Battlefield.Count = 6
+Bot2.Graveyard = Lightning Bolt
