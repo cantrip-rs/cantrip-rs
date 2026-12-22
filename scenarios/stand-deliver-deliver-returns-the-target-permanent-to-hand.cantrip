@@ -1,0 +1,35 @@
+# Deliver ({2}{U}): "Return target permanent to its owner's hand." (CR 608.2b). Bot1 pays with Mox Sapphire ({U}), Mox Pearl and Mox Jet.
+# A player is refused as the target (Deliver takes a permanent, not a player). Bot2's Ornithopter, a permanent on the battlefield,
+# goes to Bot2's hand: it is a card in hand again, not in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Stand // Deliver
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Stand // Deliver.Cast(Bot2; Ability: Deliver)
+Bot1.Hand.Stand // Deliver.Cast(Bot2.Battlefield.Ornithopter; Ability: Deliver)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Hand.Ornithopter.Power = 0
+Bot1.Graveyard = Stand // Deliver

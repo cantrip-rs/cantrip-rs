@@ -1,0 +1,45 @@
+# Stand ({W}): "Prevent the next 2 damage that would be dealt to target creature this turn." (CR 615.7, 608.2b). Bot1's Ornithopter
+# (toughness 2) is refused as a target for a Mountain (not a creature). On turn 3 Stand, paid with Mox Pearl, shields the
+# Ornithopter; Bot2's Lightning Bolt (3) is 2 less, so 1 damage is dealt and the Ornithopter survives. On turn 4 the shield is gone
+# (it ended with turn 3): a second Bolt deals its full 3, and the Ornithopter dies.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Stand // Deliver
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Stand // Deliver.Cast(Bot2.Battlefield.Mountain; Ability: Stand)
+Bot1.Hand.Stand // Deliver.Cast(Bot1.Battlefield.Ornithopter; Ability: Stand)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Damage = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Stand // Deliver
+Bot1.Battlefield = Mox Pearl
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Life = 20

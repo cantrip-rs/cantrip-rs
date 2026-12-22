@@ -1,0 +1,35 @@
+# Deliver ({2}{U}): "Return target permanent to its owner's hand." (CR 608.2b). Deliver takes any permanent, not only a creature.
+# Bot1 pays {2}{U} with Mox Sapphire (U), Mox Pearl and Mox Jet, then returns its own Mox Jet, a noncreature permanent, to its hand.
+# Bot1 holds the Jet again: the hand goes from 4 cards (after the three Moxen are cast) to 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Stand // Deliver
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stand // Deliver.Cast(Ability: Deliver; Bot1.Battlefield.Mox Jet)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Pearl
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Stand // Deliver
+Bot1.Life = 20
