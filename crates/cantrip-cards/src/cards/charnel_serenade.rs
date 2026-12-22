@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// controller chooses one creature card in their own graveyard, after the surveil; nothing when there is none.
 fn return_a_creature_card_with_finality(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let cards: Vec<ObjectId> = g.state().zone(Zone::graveyard(you)).iter().copied().collect();
+    let cards: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     let rule = select::creature_cards(select::as_many_as_can(1));
     if let Some(&card) = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, cards, rule)?.first() {
         g.put_onto_battlefield_with_counters(card, you, false, &[(CounterKind::Finality, 1)])?;
