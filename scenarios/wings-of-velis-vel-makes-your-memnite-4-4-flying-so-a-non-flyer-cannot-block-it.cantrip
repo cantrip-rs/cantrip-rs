@@ -1,0 +1,43 @@
+# Wings of Velis Vel, kindred instant {1}{U}: "Until end of turn, target creature has base power and toughness 4/4, gains all creature
+# types, and gains flying." Bot1 makes its 1/1 Memnite a 4/4 flyer (CR 613.4b, 613.1f). Bot2's Llanowar Elves has no flying, so it can't
+# block it (CR 702.9b). The Memnite deals four damage. Bot1 is refused an Island, which is not a creature.
+
+[Bot1 Deck]
+Island
+Memnite
+Wings of Velis Vel
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Wings of Velis Vel.Cast(Bot1.Battlefield.Island#1)
+Bot1.Hand.Wings of Velis Vel.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Graveyard = Wings of Velis Vel
