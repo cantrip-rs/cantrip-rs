@@ -1,0 +1,44 @@
+# Bot1 is the monarch when the upkeep ability triggers, but Bot2 becomes the monarch in response with Throne of the High
+# City: Bot1 may put a land card onto the battlefield, but not Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Court of Bounty
+Grizzly Bears
+Forest x3
+Forest x30
+
+[Bot2 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Court of Bounty.Cast
+[T2 Bot2.Main1]
+? Monarch = Bot1
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+[T3 Bot1.Main1]
