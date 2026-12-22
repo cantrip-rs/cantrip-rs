@@ -1,0 +1,56 @@
+# Serra's Blessing: "Creatures you control have vigilance." Turn 1: Bot1 casts Savannah Lions. Turn 3: Bot1 pays {1}{W} with Mox Pearl and Island for the
+# Blessing, and the Lions has vigilance. Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and destroys the Blessing with Disenchant: the Lions loses vigilance
+# and the Blessing is in Bot1's graveyard.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Serra's Blessing
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Serra's Blessing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Serra's Blessing)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Serra's Blessing = (absent)
+Bot1.Graveyard = Serra's Blessing
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
