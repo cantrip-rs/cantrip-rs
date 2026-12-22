@@ -1,0 +1,56 @@
+# Error is {U}{B}: "Counter target multicolored spell." Bot2 casts Assault, the red half of Assault // Battery: on the
+# stack only the half cast counts (CR 709.3a), so though the card is red and green, Error can't target it, and Assault
+# deals its 2 damage. A green and white Watchwolf spell is a target and is countered; Watchwolf on the battlefield (a
+# second one) is a permanent, not a spell, and is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Trial // Error
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Diamond
+Watchwolf
+Watchwolf
+Assault // Battery
+Forest
+Plains x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Assault // Battery.Cast(Bot1; Ability: Assault)
+Bot2.Pass
+! Bot1.Hand.Trial // Error.Cast(Stack.Assault; Ability: Error)
+! Bot1.Hand.Trial // Error.Cast(Bot2.Battlefield.Watchwolf; Ability: Error)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trial // Error.Cast(Stack.Watchwolf; Ability: Error)
+? Bot1.Mana =
+? Stack.Error.ManaValue = 2
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Ruby; Plains; Watchwolf
+Bot2.Graveyard = Watchwolf; Assault // Battery

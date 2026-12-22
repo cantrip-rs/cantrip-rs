@@ -1,0 +1,34 @@
+# Error costs {U}{B}. With a blue and a red source, two mana, Bot1 can't pay it for Bot2's Watchwolf spell, a legal
+# target; the Watchwolf resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Trial // Error
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Watchwolf
+Eager Cadet
+Plains
+Plains x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Watchwolf.Cast
+Bot2.Pass
+! Bot1.Hand.Trial // Error.Cast(Stack.Watchwolf; Ability: Error; Mana: short)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Watchwolf.Power = 3

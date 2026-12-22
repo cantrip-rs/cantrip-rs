@@ -1,0 +1,3 @@
+{"name": "Trial // Error", "oracleText": "", "halves": [
+{"name": "Trial", "manaCost": "{W}{U}", "type": "Instant", "oracleText": "Return all creatures blocking or blocked by target creature to their owner's hand."},
+{"name": "Error", "manaCost": "{U}{B}", "type": "Instant", "oracleText": "Counter target multicolored spell."}]}
