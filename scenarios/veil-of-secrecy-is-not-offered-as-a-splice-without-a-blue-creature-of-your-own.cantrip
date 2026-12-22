@@ -1,0 +1,54 @@
+# CR 118.3, 702.47a: Bot1's one blue permanent, Mystic Remora, is no creature and the blue creature is Bot2's, so
+# "Return a blue creature you control" can't be paid: Veil of Secrecy can't be spliced onto Kodama's Might, though
+# Glacial Ray can.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mountain
+Mox Sapphire
+Kodama's Might
+Veil of Secrecy
+Glacial Ray
+Mystic Remora
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Flying Men
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Flying Men.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mystic Remora.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Choose(Veil of Secrecy)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Power = 3
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Ruby; Mox Sapphire; Mystic Remora
+Bot2.Battlefield = Flying Men; Memnite; Mox Sapphire
+Bot1.Hand = Glacial Ray; Veil of Secrecy
