@@ -1,0 +1,52 @@
+# Doran, the Siege Tower ({W}{B}{G}, 0/5): each creature assigns combat damage equal to its toughness rather than its power
+# (CR 510.1a), whoever controls it and whichever is greater. On turn 3 Bot1's Ornithopter (0/2) and Doran deal 2 and 5. On turn 4
+# Bot2's Ornithopter deals 2 and its Savannah Lions (2/1) only 1.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Emerald
+Doran, the Siege Tower
+Ornithopter
+Plains x12
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Savannah Lions
+Forest x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Doran, the Siege Tower.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2; Doran, the Siege Tower > Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter; Savannah Lions)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 13
+Bot1.Battlefield.Doran, the Siege Tower.Power = 0
+Bot1.Battlefield.Doran, the Siege Tower.Toughness = 5
+Bot2.Battlefield.Savannah Lions.Power = 2
