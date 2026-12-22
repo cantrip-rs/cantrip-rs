@@ -1,0 +1,66 @@
+# Laurine, the Diversion's {2}, Sacrifice an artifact or creature: Goad target creature (CR 701.15a, 118.3). On turn 3 Bot1
+# pays {2} from two Moxen and sacrifices the tapped Mox Sapphire, an artifact. Sacrificing an Island is refused (a land is
+# neither an artifact nor a creature), and a Forest is refused as the target; the Bears is accepted. Bot2's Grizzly Bears
+# must attack on turn 4 (CR 701.15b: it attacks each combat if able, and with two players only Bot1 can be attacked), so an
+# empty declaration is refused. Turn 5 begins Bot1's next turn, so the goad has ended (CR 701.15a); the Bears stay tapped
+# from the forced attack.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Laurine, the Diversion
+Island x15
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Laurine, the Diversion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Laurine, the Diversion.Activate(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Laurine, the Diversion.Activate(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Choose(Island)
+Bot1.Choose(Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Grizzly Bears > Bot1)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Battlefield.Laurine, the Diversion.Power = 3
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Laurine, the Diversion.Keywords = FirstStrike
