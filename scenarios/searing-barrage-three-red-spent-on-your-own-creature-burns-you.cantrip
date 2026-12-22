@@ -1,0 +1,30 @@
+# Searing Barrage, adamant: "that creature's controller" is whoever controls the creature that was hit. Bot1 casts it with three red mana at
+# its own Phyrexian Walker (0/3), which dies, and takes the 3 itself; Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Phyrexian Walker
+Searing Barrage
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Searing Barrage.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Phyrexian Walker; Searing Barrage; Black Lotus
+Bot1.Life = 17
+Bot2.Life = 20
