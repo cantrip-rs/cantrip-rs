@@ -1,0 +1,45 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): on Bot2's turn Bot1 aims Kodama's Might ({G}) at Bot2's Ornithopter and Into
+# the Fray, spliced for {R}, at Bot2's Memnite. Memnite must attack (CR 508.1d): attacking with nothing, or with the
+# Ornithopter only, is refused. The Ornithopter need not, so Memnite attacks alone.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Kodama's Might
+Into the Fray
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Into the Fray)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+! Bot2.Attack(Ornithopter > Bot1; Alone: yes)
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot1.Graveyard = Kodama's Might
