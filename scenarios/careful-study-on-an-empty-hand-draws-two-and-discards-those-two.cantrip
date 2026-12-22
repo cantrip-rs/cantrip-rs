@@ -1,0 +1,32 @@
+# Careful Study with an empty hand: the draw comes first, so the two Islands just drawn are the two cards discarded. Every other card
+# was a free Mox or Black Lotus cast beforehand, and only Mox Sapphire's blue pays for the Study.
+
+[Bot1 Deck]
+Mox Sapphire
+Careful Study
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Island x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.Careful Study.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 3

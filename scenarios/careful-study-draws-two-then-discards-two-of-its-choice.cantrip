@@ -1,0 +1,28 @@
+# Careful Study {U}: "Draw two cards, then discard two cards." The two drawn (Mountain, Plains) join the hand before the discard, so Bot1
+# chooses two of the five-plus-two cards: Forest and one Plains go, leaving Island, Mountain, Mountain, Plains, Swamp.
+
+[Bot1 Deck]
+Mox Sapphire
+Careful Study
+Island
+Mountain
+Forest
+Plains
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Choose(Forest; Plains)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Mountain; Mountain; Plains; Swamp
+Bot1.Graveyard.Count = 3
