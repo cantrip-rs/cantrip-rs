@@ -1,0 +1,68 @@
+# Barret, Avalanche Leader {2}{R}{G} (4/4, reach): "Whenever an Equipment you control enters, create a 2/2 red Rebel creature
+# token" and "At the beginning of combat on your turn, attach up to one target Equipment you control to target Rebel you
+# control" (CR 701.3a). Cast on turn 1 off Black Lotus and Mox Emerald, Barret sees Bot1's Paradise Mantle enter (a Rebel
+# token) and, on turn 2, Bot2's Paradise Mantle enter (no token: not an Equipment Bot1 controls). At turn 3's beginning of
+# combat Bot2's Mantle and Mox Emerald (no Rebel) are refused as targets, and Bot1's Mantle is attached to the Rebel token. At
+# turn 5's beginning of combat no Equipment is chosen ("up to one"), so the Mantle stays on the token rather than moving to Barret.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Barret, Avalanche Leader
+Paradise Mantle
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Paradise Mantle
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Barret, Avalanche Leader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rebel Token.Power = 2
+? Bot1.Battlefield.Rebel Token.Colors = Red
+? Bot1.Battlefield.Paradise Mantle.AttachedTo = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Paradise Mantle.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 4
+? Bot2.Battlefield.Count = 1
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Paradise Mantle)
+Bot1.Target(Bot1.Battlefield.Paradise Mantle)
+! Bot1.Target(Mox Emerald)
+Bot1.Target(Rebel Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paradise Mantle.AttachedTo = Rebel Token
+[T5 Bot1.BeginCombat]
+Bot1.Target()
+Bot1.Target(Barret, Avalanche Leader)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Paradise Mantle.AttachedTo = Rebel Token
+Bot2.Battlefield.Paradise Mantle.AttachedTo = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Barret, Avalanche Leader.Keywords = Reach
+Bot1.Battlefield.Barret, Avalanche Leader.Power = 4
