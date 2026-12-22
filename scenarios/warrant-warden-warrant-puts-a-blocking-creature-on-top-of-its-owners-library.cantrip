@@ -1,0 +1,52 @@
+# Warrant ({W/U}{W/U}, instant): "Put target attacking or blocking creature on top of its owner's library." (CR 608.2b, 509.1).
+# Bot2's Savannah Lions attacks Bot1 on turn 4. Bot1 blocks with its own Ornithopter, then casts Warrant on that blocking creature
+# (a blocking creature is a legal target). Bot1 pays {W/U}{W/U} with Plains and Island; the Ornithopter goes to the top of Bot1's
+# library, where Bot1 draws it on turn 5, and the Lions, which stay blocked (CR 509.1h), deal no damage.
+
+[Bot1 Deck]
+Ornithopter
+Warrant // Warden
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Block(Ornithopter > Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Warrant // Warden.Cast(Ability: Warrant; Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Library.Count = 18
+[T5 Bot1.Main1]
+? Bot1.Hand.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield = Plains; Island
+Bot1.Library.Count = 17
+Bot1.Graveyard = Warrant // Warden
+Bot1.Life = 20
+Bot2.Battlefield = Plains; Plains; Savannah Lions
+Bot2.Life = 20

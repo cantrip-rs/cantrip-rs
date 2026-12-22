@@ -1,0 +1,38 @@
+# Warrant ({W/U}{W/U}, instant): its target must be an attacking or blocking creature (CR 608.2b). Bot2's Savannah Lions is on the
+# battlefield on turn 4 but not attacking, so Bot1's Warrant aimed at it is refused, and the Lions stays where it is.
+
+[Bot1 Deck]
+Warrant // Warden
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Warrant // Warden.Cast(Ability: Warrant; Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Library.Count = 12
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Plains; Island
