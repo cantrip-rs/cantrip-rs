@@ -4,7 +4,7 @@ use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "With equal toughness" (CR 601.2c, 208.1): the creatures chosen all have one toughness, as it is now; a single creature always
-/// does. Judged again as the spell resolves, a creature that has left read as it last was: if they no longer have equal
+/// does. The core judges it again as the spell resolves, over the targets still legal alone: if those no longer all have equal
 /// toughness, none is a legal target and the spell doesn't resolve (CR 608.2b, ruling 2024-03-08).
 fn equal_toughness(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     let first = choice.selected.first().map(|&c| q.chars(c).toughness);

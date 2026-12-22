@@ -364,8 +364,11 @@ candidate the rule refuses by itself, `targets::enough_together` asks whether th
 together at all (`select::first_targets`, by the rule's `LargestFn`: a count no set reaches is no legal announcement, CR
 601.2c), and the question carries the rule (`ChooseTarget::together`), by which the validator checks the answer and the
 host's `Check` judges each pick, as for a card choice. The targets are judged together again as the spell or ability
-resolves (CR 608.2b, `resolve::target_legal`): a set the rule no longer allows - a target gone read as it last was - makes
-every target of the slot illegal (Nethroi, Apex of Death's and Run Away Together's rulings). Every part is downward-closed
+resolves (CR 608.2b, `resolve::target_legal`): a set the rule no longer allows makes every target of the slot illegal
+(Nethroi, Apex of Death's ruling). Which targets are judged follows the slot's count (`resolve::together_legal`): of "any
+number of" or "up to N" targets only those still legal alone (V.A.T.S.'s ruling), of a fixed number ("two target creatures
+controlled by different players") all of them, an illegal one read as it is or as it last was (Run Away Together's, Unbury's
+and Secret Tunnel's rulings). Every part is downward-closed
 (any of the cards of a set it allows are allowed too: `Part`, `SelectFn`), so the candidates offered are exactly those that
 keep the choice legal. The client keeps a total's running total in the caption (`Tally`), shows the rule's words, and offers
 only the candidates the host's verdict on those picked says may be added.

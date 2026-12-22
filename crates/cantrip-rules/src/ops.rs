@@ -4518,10 +4518,9 @@ fn fits_together(cx: &Cx, item: &StackItem, targets: &[Target], slot: usize, spe
     if spec.together.is_none() {
         return true;
     }
-    let run = cx.s().spec_targets(item, cx.s().spec(item, slot) as usize);
-    let set: Vec<Target> =
-        run.map(|i| if i == slot { to } else { targets.get(i).copied().unwrap_or(Target::None) }).filter(|&t| t != Target::None).collect();
-    select::targets_together(&crate::resolve::as_item(cx, item), spec.together_at(u32::from(item.counted)).as_slice(), item.controller, item.object, &set)
+    let mut changed = targets.to_vec();
+    changed[slot] = to;
+    crate::resolve::together_legal(cx.cards(), cx.s(), &cx.g.log, item, &changed, slot, spec)
 }
 
 /// `chooser` may choose new targets for the spell or ability on the stack that `of` names (CR 115.7d-f): a `Target::Object`

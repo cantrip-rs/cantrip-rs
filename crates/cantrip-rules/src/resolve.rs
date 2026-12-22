@@ -312,17 +312,22 @@ pub(crate) fn item_targeting_asker(q: &dyn Query, item: &StackItem) -> Asker {
 
 /// Whether target `slot` of an item is still legal (CR 608.2b): the target is still what it was, the slot's filter
 /// still takes it, nothing forbids the source to target it, and for a slot whose targets together are judged
-/// (`TargetSpec::together`), the rule still allows the slot's targets together - each read as it is, or as it last was if
-/// it has left (Run Away Together's ruling) - or none of them is legal (Nethroi, Apex of Death's ruling).
+/// (`TargetSpec::together`), the rule still allows the slot's targets together (`together_legal`), or none of them is legal
+/// (Nethroi, Apex of Death's ruling).
 pub fn target_legal(cards: &'static CardTable, state: &GameState, events: &[Record], item: &StackItem, slot: usize) -> bool {
-    let target = state.target(item, slot);
+    let targets = state.targets(item);
+    legal_alone(cards, state, events, item, targets, slot).is_some_and(|spec| spec.together.is_none() || together_legal(cards, state, events, item, targets, slot, &spec))
+}
+
+/// The spec target `slot` of `item` was chosen for, if the target is legal by itself, the item's targets being `targets`: every
+/// part of `target_legal` but the rule of a slot's targets together.
+fn legal_alone(cards: &'static CardTable, state: &GameState, events: &[Record], item: &StackItem, targets: &[Target], slot: usize) -> Option<TargetSpec> {
+    let target = targets.get(slot).copied().unwrap_or(Target::None);
     // A slot that chose no target (an "up to" slot) has nothing to be legal (CR 601.2c).
     if target == Target::None {
-        return false;
+        return None;
     }
-    let Some((spec, slot_player)) = slot_spec(cards, state, item, slot) else {
-        return false;
-    };
+    let (spec, slot_player) = slot_spec(cards, state, item, slot)?;
     // Asked as the spell or ability it is (CR 607.5): one an effect gave its source reads only its own links.
     let by = Linked { object: item.object, text: cards.linked_card(item.ability.card), acquired: item.acquired };
     // Asked as the very ability it is (`Asker::targeting`), whatever has become of its source (CR 113.7a).
@@ -335,26 +340,34 @@ pub fn target_legal(cards: &'static CardTable, state: &GameState, events: &[Reco
     if let Target::Object(id) = target
         && !live(state, id)
     {
-        return false;
+        return None;
     }
     let q = Reader { cards, state, events };
     // A slot of its own sees what the slots before it chose (CR 601.2c).
-    let earlier = if item.target_count > 1 { &state.targets(item)[..slot] } else { &[][..] };
+    let earlier = if item.target_count > 1 { &targets[..slot] } else { &[][..] };
     // An ability's targets are judged by its own text, as it was put on the stack (CR 113.7a, `StackItem::words`).
     let text = item_text(item);
     let given = Given { q: &q, earlier, subject: item.subject, slot_player, gift: false, x: announced_x(item), data: item.data, text, chosen: item.chosen };
-    (spec.filter)(&given, &asker, target)
-        && layers::can_target(cards, state, events, &asker, target)
-        && (spec.together.is_none()
-            || together_legal(&Given { q: &q, earlier: &[], subject: Target::None, slot_player: None, gift: false, x: None, data: [u32::MAX; 2], text, chosen: item.chosen }, state, item, slot, &spec))
+    ((spec.filter)(&given, &asker, target) && layers::can_target(cards, state, events, &asker, target)).then_some(spec)
 }
 
-/// Whether the targets of the slot target `slot` of `item` was chosen for are still allowed together by `spec`'s rule
-/// (`TargetSpec::together`, CR 608.2b), its numbers read with the count its targets were chosen with (`StackItem::counted`).
-fn together_legal(q: &dyn Query, state: &GameState, item: &StackItem, slot: usize, spec: &TargetSpec) -> bool {
-    let run = state.spec_targets(item, state.spec(item, slot) as usize);
-    let targets: Vec<Target> = state.targets(item)[run].iter().copied().filter(|&t| t != Target::None).collect();
-    select::targets_together(q, spec.together_at(u32::from(item.counted)).as_slice(), item.controller, item.object, &targets)
+/// Whether the targets of the slot target `slot` of `item` was chosen for, the item's targets being `targets`, are allowed
+/// together by `spec`'s rule (`TargetSpec::together`, CR 608.2b, 115.7), its numbers read with the count its targets were chosen
+/// with (`StackItem::counted`). Target `slot` is judged as one that is legal alone. Which of the others count is the slot's:
+/// - "Any number of" and "up to N" targets are a set, and only its legal targets are compared (CR 608.2b: nothing is learned of
+///   an illegal target; V.A.T.S.'s ruling, "the legal targets no longer all have equal toughness").
+/// - A number of targets that is fixed ("two target creatures controlled by different players") says what each target is by the
+///   others, so an illegal one is still read, as it is or as it last was if it has left, to judge the rest (Run Away
+///   Together's, Unbury's and Secret Tunnel's rulings).
+pub(crate) fn together_legal(cards: &'static CardTable, state: &GameState, events: &[Record], item: &StackItem, targets: &[Target], slot: usize, spec: &TargetSpec) -> bool {
+    let counts = |i: usize| i == slot || spec.min == spec.max || legal_alone(cards, state, events, item, targets, i).is_some();
+    let judged: Vec<Target> = state
+        .spec_targets(item, state.spec(item, slot) as usize)
+        .filter(|&i| counts(i))
+        .filter_map(|i| targets.get(i).copied().filter(|&t| t != Target::None))
+        .collect();
+    let q = Reader { cards, state, events };
+    select::targets_together(&as_item(&q, item), spec.together_at(u32::from(item.counted)).as_slice(), item.controller, item.object, &judged)
 }
 
 /// The text an item on the stack judges its targets by, where it is not its source's now: an ability's source and the words

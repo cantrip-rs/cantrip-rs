@@ -875,8 +875,10 @@ pub struct TargetSpec {
     /// given, `Game::reflexive_trigger_counted`; `StackItem::counted`). A candidate the rule refuses by itself is no legal
     /// target, and a slot whose fewest targets no set the rule allows reaches has no legal choice (CR 601.2c). The targets
     /// are judged together as they are chosen, as they are changed or chosen anew (CR 115.7), and again as the spell or
-    /// ability resolves (CR 608.2b): a set the rule no longer allows, a target that has left read as it last was, makes
-    /// every target of the slot illegal (Nethroi, Apex of Death's and Run Away Together's rulings). The rule judges the
+    /// ability resolves (CR 608.2b): a set the rule no longer allows makes every target of the slot illegal (Nethroi, Apex of
+    /// Death's ruling). Of "any number of" or "up to N" targets only those still legal alone are judged (V.A.T.S.'s ruling);
+    /// of a fixed number ("two target creatures controlled by different players") an illegal one still counts, one that has
+    /// left read as it last was (Run Away Together's and Unbury's rulings). The rule judges the
     /// objects among the targets; a player chosen for the slot is neither judged nor counted by it. `None` asks nothing.
     pub together: Option<Part>,
     /// "Target [thing] of an opponent's choice" (CR 601.7, 602.3): an opponent of the controller chooses the slot's
