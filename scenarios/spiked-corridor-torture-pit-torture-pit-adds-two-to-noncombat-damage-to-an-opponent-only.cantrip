@@ -1,0 +1,94 @@
+# Torture Pit is {3}{R}; four mana without red don't cast it. Cast alone it makes no Devils. "If a source you control
+# would deal noncombat damage to an opponent, it deals that much damage plus 2 instead": Bot2's own Shock deals Bot1 2
+# (18). Bot1's Shock deals Bot2's Phyrexian Walker 2, no more; the next deals Bot2 4 (16); Memnite's combat damage stays
+# 1 (15). Then the left door is unlocked for {3}{R} and makes three Devils; one dies and deals Bot2 1 plus 2 (12),
+# another deals Bot1 only 1 (17).
+
+[Bot1 Deck]
+Spiked Corridor // Torture Pit
+Black Lotus
+Memnite
+Shock
+Shock
+Shock
+Mountain
+Shock
+Mountain x15
+
+[Bot2 Deck]
+Mox Ruby
+Phyrexian Walker
+Shock
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spiked Corridor // Torture Pit.Cast(Ability: Torture Pit)
+? Bot1.Mana =
+? Stack.Torture Pit.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Torture Pit.Doors = Torture Pit
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock#1.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shock#1.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Torture Pit.Activate(Ability: left door)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spiked Corridor // Torture Pit.Doors = Spiked Corridor; Torture Pit
+? Bot1.Battlefield.Count = 9
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock#1.Cast(Bot1.Battlefield.Devil Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shock#1.Cast(Bot1.Battlefield.Devil Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 12
