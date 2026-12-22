@@ -1,0 +1,61 @@
+# Watcher in the Web ({4}{G}, 2/5, Reach): it can block an additional seven creatures each combat (CR 509.1b), eight in all. Bot2
+# attacks on turn 6 with nine Ornithopters (0/2 flying). Bot1 is refused the block of all nine, then blocks eight; the ninth is
+# unblocked and deals no damage since Ornithopters have no power.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Watcher in the Web
+Forest x12
+
+[Bot2 Deck]
+Ornithopter x9
+Forest x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Watcher in the Web.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter#1; Ornithopter#2; Ornithopter#3; Ornithopter#4; Ornithopter#5; Ornithopter#6; Ornithopter#7; Ornithopter#8; Ornithopter#9)
+! Bot1.Block(Watcher in the Web > Ornithopter#1; Watcher in the Web > Ornithopter#2; Watcher in the Web > Ornithopter#3; Watcher in the Web > Ornithopter#4; Watcher in the Web > Ornithopter#5; Watcher in the Web > Ornithopter#6; Watcher in the Web > Ornithopter#7; Watcher in the Web > Ornithopter#8; Watcher in the Web > Ornithopter#9)
+Bot1.Block(Watcher in the Web > Ornithopter#1; Watcher in the Web > Ornithopter#2; Watcher in the Web > Ornithopter#3; Watcher in the Web > Ornithopter#4; Watcher in the Web > Ornithopter#5; Watcher in the Web > Ornithopter#6; Watcher in the Web > Ornithopter#7; Watcher in the Web > Ornithopter#8)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Watcher in the Web.Power = 2
+Bot1.Battlefield.Watcher in the Web.Toughness = 5
