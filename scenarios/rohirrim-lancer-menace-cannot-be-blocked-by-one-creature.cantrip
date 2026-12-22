@@ -1,0 +1,30 @@
+# Rohirrim Lancer has menace (CR 702.111b): Bot2's lone Ornithopter cannot block it alone, so the block is refused and the Lancer hits for 1
+# (20 to 19) on turn 3. Menace is in the characteristics; no temptation happens (the Lancer does not die).
+
+[Bot1 Deck]
+Mountain
+Rohirrim Lancer
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Rohirrim Lancer.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rohirrim Lancer > Bot2)
+! Bot2.Block(Ornithopter > Rohirrim Lancer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Emblems = 
