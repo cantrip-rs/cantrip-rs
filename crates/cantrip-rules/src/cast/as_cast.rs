@@ -313,6 +313,10 @@ impl Query for AsSpell<'_> {
         self.q.activation_under_way()
     }
 
+    fn is_being_declared_as_attacker(&self, id: ObjectId) -> bool {
+        self.q.is_being_declared_as_attacker(id)
+    }
+
     fn effect_controller(&self) -> Option<PlayerId> {
         self.q.effect_controller()
     }
@@ -483,6 +487,10 @@ impl Query for WithWords<'_> {
 
     fn activation_under_way(&self) -> Option<ActivationUnderWay> {
         self.q.activation_under_way()
+    }
+
+    fn is_being_declared_as_attacker(&self, id: ObjectId) -> bool {
+        self.q.is_being_declared_as_attacker(id)
     }
 
     fn effect_controller(&self) -> Option<PlayerId> {
@@ -853,6 +861,10 @@ impl Query for AsFace<'_> {
         self.cx.activation_under_way()
     }
 
+    fn is_being_declared_as_attacker(&self, id: ObjectId) -> bool {
+        self.cx.is_being_declared_as_attacker(id)
+    }
+
     fn effect_controller(&self) -> Option<PlayerId> {
         self.cx.effect_controller()
     }
@@ -1054,6 +1066,10 @@ impl Query for QueryAsFace<'_> {
         self.q.activation_under_way()
     }
 
+    fn is_being_declared_as_attacker(&self, id: ObjectId) -> bool {
+        self.q.is_being_declared_as_attacker(id)
+    }
+
     fn effect_controller(&self) -> Option<PlayerId> {
         self.q.effect_controller()
     }
@@ -1187,6 +1203,10 @@ impl Query for WithX<'_> {
 
     fn activation_under_way(&self) -> Option<ActivationUnderWay> {
         self.q.activation_under_way()
+    }
+
+    fn is_being_declared_as_attacker(&self, id: ObjectId) -> bool {
+        self.q.is_being_declared_as_attacker(id)
     }
 
     fn effect_controller(&self) -> Option<PlayerId> {

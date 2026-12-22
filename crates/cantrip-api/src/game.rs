@@ -937,6 +937,14 @@ pub trait Query {
         None
     }
 
+    /// Whether a creature is being declared as an attacker now (CR 508.1): it was chosen to attack (CR 508.1a), and is not an
+    /// attacking creature yet (CR 508.1k). The chosen creatures are tapped in between (CR 508.1f), and mana abilities are
+    /// activated to pay for the attack (CR 508.1i). A triggered ability's event is asked as it happens, so "becomes tapped, if
+    /// it isn't being declared as an attacker" is asked of it. A creature tapped to enlist (CR 702.154a) is not declared.
+    fn is_being_declared_as_attacker(&self, _id: ObjectId) -> bool {
+        false
+    }
+
     /// The controller of the spell or ability whose effect is being carried out now (CR 609.1), the player whose spell or
     /// ability causes what it has a player do: the controller of the spell or ability resolving, or of the replacement effect
     /// or mana ability whose effect is carried out in the middle of it or of anything else, which is that effect's own (CR

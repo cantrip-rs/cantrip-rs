@@ -1359,6 +1359,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
     let mut taken_back = false;
     let attacks = loop {
         // An active player who has left controls nothing to attack with, and the turn goes on without them (CR 800.4j).
+        cx.g.declaring.clear();
         let Some((mut kind, could)) = attackers_to_declare(cx, active) else { return Ok(()) };
         if cx.concessions_here() {
             continue;
@@ -1378,6 +1379,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
             cx.record_batch(&could);
         }
         let Some(Answer::Attack(attacks)) = cx.ask_rule(active, kind)? else { return Ok(()) };
+        cx.g.declaring.extend(attacks.iter().map(|&(id, _)| id));
         // CR 508.1e: the bands among them, announced before they tap.
         let bands = declare_bands(cx, active, &attacks)?;
         // CR 508.1f: the chosen creatures become tapped, which is no cost, before any cost is paid (CR 508.1g-j).
@@ -1447,6 +1449,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
     let attacked = !attackers.is_empty();
     cx.st().update_turn(|t| t.attacked = attacked);
     cx.st().set_attackers(attackers.clone());
+    cx.g.declaring.clear();
     // One batch (CR 603.2c): "whenever one or more creatures attack" triggers once; "whenever you attack" after the
     // creatures' own abilities (CR 508.1m).
     // Each keeps the attacker as it was declared (`history::Attacked::chars`): "during any turn you attacked with a

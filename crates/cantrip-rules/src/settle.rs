@@ -1677,6 +1677,10 @@ impl Query for BoardThen<'_> {
         self.q.activation_under_way()
     }
 
+    fn is_being_declared_as_attacker(&self, id: ObjectId) -> bool {
+        self.q.is_being_declared_as_attacker(id)
+    }
+
     fn effect_controller(&self) -> Option<PlayerId> {
         self.q.effect_controller()
     }
