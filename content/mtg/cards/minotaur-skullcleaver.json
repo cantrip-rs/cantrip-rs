@@ -1,0 +1,11 @@
+{
+  "name": "Minotaur Skullcleaver",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Minotaur Berserker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhen this creature enters, it gets +2/+0 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}
