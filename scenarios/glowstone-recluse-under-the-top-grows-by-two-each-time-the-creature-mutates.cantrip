@@ -1,0 +1,51 @@
+# Glowstone Recluse goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Glowstone Recluse's abilities each time (CR 702.140e), and "whenever this
+# creature mutates" triggers for each of the two (CR 702.140d). Each puts two +1/+1 counters on the creature: Ornithopter is
+# 2/4, then the Octopus 6/6 with four. It has Glowstone Recluse's reach.
+
+[Bot1 Deck]
+Ornithopter
+Glowstone Recluse
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Glowstone Recluse.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sea-Dasher Octopus.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Sea-Dasher Octopus.Toughness = 6
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate; Reach
