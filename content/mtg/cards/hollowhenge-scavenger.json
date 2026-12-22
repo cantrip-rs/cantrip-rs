@@ -1,0 +1,8 @@
+{
+  "name": "Hollowhenge Scavenger",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Morbid — When this creature enters, if a creature died this turn, you gain 5 life."
+}
