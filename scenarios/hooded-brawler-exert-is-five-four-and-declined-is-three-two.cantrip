@@ -1,0 +1,42 @@
+# Hooded Brawler (3/2) exerts as it attacks on turn 3 and is 5/4 until end of turn: Bot2 takes 5 (15). On turn 5 it is 3/2 again and still tapped. On turn 7
+# Bot1 declines: it stays 3/2, deals 3 (12) and untaps on turn 9.
+
+[Bot1 Deck]
+Black Lotus
+Hooded Brawler
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hooded Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hooded Brawler > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Hooded Brawler.Power = 5
+? Bot1.Battlefield.Hooded Brawler.Toughness = 4
+[T5 Bot1.Main1]
+? Bot2.Life = 15
+? Bot1.Battlefield.Hooded Brawler.Power = 3
+? Bot1.Battlefield.Hooded Brawler.Toughness = 2
+? Bot1.Battlefield.Hooded Brawler.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Attack(Hooded Brawler > Bot2)
+Bot1.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Hooded Brawler.Power = 3
+[T9 Bot1.Main1]
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Hooded Brawler.Tapped = false
+Bot2.Life = 12
