@@ -1,0 +1,40 @@
+# Collision ({1}{R/G}) deals 6 damage to target creature with flying: Bot2's Ornithopter (0/2, flying) dies. Memnite (no flying,
+# 1/1) is not a legal target and the cast is refused. Mountain (R) and Island pay the hybrid cost.
+
+[Bot1 Deck]
+Mountain
+Island
+Collision // Colossus
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Collision // Colossus.Cast(Bot2.Battlefield.Memnite; Ability: Collision)
+Bot1.Hand.Collision // Colossus.Cast(Bot2.Battlefield.Ornithopter; Ability: Collision)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Memnite.Power = 1
