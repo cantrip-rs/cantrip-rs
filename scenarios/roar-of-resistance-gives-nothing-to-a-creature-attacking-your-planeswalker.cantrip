@@ -1,0 +1,50 @@
+# Bot2's Memnite attacks Ajani, Caller of the Pride, which Bot1 controls: that is no planeswalker of Bot1's opponents, so Bot1's payment gives
+# Memnite nothing and Ajani loses 1 loyalty.
+
+[Bot1 Deck]
+Black Lotus
+Roar of Resistance
+Mountain
+Mox Ruby
+Black Lotus
+Ajani, Caller of the Pride
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roar of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1.Battlefield.Ajani, Caller of the Pride)
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 3
+Bot1.Life = 20
