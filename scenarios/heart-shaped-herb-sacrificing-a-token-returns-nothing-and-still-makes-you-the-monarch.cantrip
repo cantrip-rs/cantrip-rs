@@ -1,0 +1,40 @@
+# A Goblin token can be sacrificed to Heart-Shaped Herb. No card comes back, one Goblin is left without counters, and
+# Bot1 becomes the monarch.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Heart-Shaped Herb
+Black Lotus
+Dragon Fodder
+Mox Ruby
+Mountain
+Mountain x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Heart-Shaped Herb.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Heart-Shaped Herb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+? Monarch = Bot1
+? Bot1.Battlefield.Goblin Token.Power = 1
+? Bot1.Battlefield.Goblin Token#2 = (absent)
+[T1 Bot1.Main2]
