@@ -1,0 +1,45 @@
+# Protection from artifacts (CR 702.16f): Tel-Jilad Outrider can't be blocked by an artifact creature, so Bot2's Ornithopter (a flying artifact) may not block it, and Bot2 takes its 3 damage (20 -> 17).
+
+[Bot1 Deck]
+Tel-Jilad Outrider
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tel-Jilad Outrider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tel-Jilad Outrider > Bot2)
+! Bot2.Block(Ornithopter > Tel-Jilad Outrider)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Tel-Jilad Outrider.Power = 3

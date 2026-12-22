@@ -1,0 +1,8 @@
+{
+  "name": "Tel-Jilad Outrider",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Protection from artifacts"
+}
