@@ -1858,6 +1858,18 @@ pub static BLUE_BIRD: CardDef = CardDef {
     ..token!(Bird)
 };
 
+/// The 1/1 blue Bird creature token with flying (CR 111.1, 111.4). Ravenform and Alrund's Epiphany make it. It shares its name with
+/// the 2/2 [`BLUE_BIRD`] and the 1/1 white [`BIRD`].
+pub static BLUE_BIRD_1_1: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Bird)
+};
+
 /// The 1/1 white and black Inkling creature token with flying. Emeritus of Truce, Eager Glyphmage, Informed Inkwright and
 /// Harsh Annotation make it.
 pub static INKLING: CardDef = CardDef {
