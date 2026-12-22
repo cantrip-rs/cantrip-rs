@@ -1,0 +1,53 @@
+# Thrash ({R/G}{R/G}, instant): "Target creature you control deals damage equal to its power to target creature or planeswalker you don't
+# control" (CR 120.3, 609.7). Bot1's Grizzly Bears (2/2) deals exactly 2 to Bot2's Wall of Omens (0/4): the Wall has 2 damage marked and
+# survives. The hybrid cost is paid with Mox Ruby (red) and Mox Emerald (green). Refused: a creature you don't control as the first target
+# (the Wall), and your own creature as the second (the Bears).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Thrash // Threat
+Island x20
+
+[Bot2 Deck]
+Plains
+Wall of Omens
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thrash // Threat.Cast(Ability: Thrash)
+! Bot1.Target(Bot2.Battlefield.Wall of Omens)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Damage = 2
+
+[Expect]
+Bot2.Battlefield = Plains; Plains; Wall of Omens
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Grizzly Bears
+Bot1.Graveyard = Thrash // Threat
+Bot1.Life = 20
+Bot2.Life = 20

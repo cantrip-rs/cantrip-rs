@@ -1,0 +1,18 @@
+{
+  "name": "Thrash // Threat",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Thrash",
+      "manaCost": "{R/G}{R/G}",
+      "type": "Instant",
+      "oracleText": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control."
+    },
+    {
+      "name": "Threat",
+      "manaCost": "{2}{R}{G}",
+      "type": "Sorcery",
+      "oracleText": "Create a 4/4 red and green Beast creature token with trample."
+    }
+  ]
+}
