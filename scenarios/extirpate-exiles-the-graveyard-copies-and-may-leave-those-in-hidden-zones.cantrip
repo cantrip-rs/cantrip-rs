@@ -1,0 +1,45 @@
+# "Search its owner's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player
+# shuffles." Bot2 has two Ornithopters in its graveyard, two in hand and one in its library. The graveyard is public, so both cards
+# there are found and exiled without a choice (CR 701.23b, the 2021-03-19 ruling); Bot1 may leave the others, takes the one in the
+# library and leaves both in the hand. An Island is refused as the wrong name.
+
+[Bot1 Deck]
+Swamp
+Extirpate
+Swamp x18
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T4 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T5 Bot1.Main1]
+? Bot2.Graveyard = Ornithopter; Ornithopter
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Extirpate.Cast(Bot2.Graveyard.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bot2.Hand.Island)
+Bot1.Search(Bot2.Library.Ornithopter)
+
+[Expect]
+Exile = Ornithopter; Ornithopter; Ornithopter
+Bot2.Graveyard =
+Bot2.Hand = Ornithopter; Ornithopter; Island; Island; Island; Island; Island
+Bot2.Library.Count = 10
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
