@@ -1,0 +1,45 @@
+# Heaven (Instant, {X}{G}, CR 120.3): "Heaven deals X damage to each creature with flying." On turn 1 Earth (aftermath, {X}{R}{R}) is refused
+# from Bot1's hand. On turn 3 Bot1 casts Heaven with X = 2, paid by Mox Emerald (green) and two other Moxen. Bot2's Ornithopter has flying and
+# dies, and its Memnite (1/1) does not and stays; the split card goes to Bot1's graveyard whole.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Swamp
+Heaven // Earth
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Heaven // Earth.Cast(X: 1; Ability: Earth)
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heaven // Earth.Cast(X: 2; Ability: Heaven)
+Bot1.Choose(Confirm X)
+? Stack.Heaven.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Heaven // Earth

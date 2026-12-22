@@ -1,0 +1,58 @@
+# Earth (aftermath, CR 702.127a): cast from the graveyard with X = 4 on turn 3, after Heaven with X = 0 on turn 1 put the split card in the
+# graveyard. Bot2 answers with Counterspell paid by Mox Sapphire and an Island, so Earth is countered. It still goes to exile, not the
+# graveyard, and Bot2's graveyard holds only the Counterspell.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Swamp
+Heaven // Earth
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Heaven // Earth.Cast(X: 1; Ability: Earth)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Heaven // Earth.Cast(X: 0; Ability: Heaven)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Heaven // Earth.Cast(X: 4; Ability: Earth)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Earth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Exile.Heaven // Earth.Colors = Green; Red
+Bot2.Graveyard = Counterspell
