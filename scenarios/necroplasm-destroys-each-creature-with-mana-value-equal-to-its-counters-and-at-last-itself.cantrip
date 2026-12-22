@@ -1,0 +1,81 @@
+# Necroplasm gets a +1/+1 counter in each of its controller's upkeeps, and at their end step destroys each creature, on both
+# sides, with mana value equal to its counters. Without a counter that is Bot1's Memnite and Bot2's Ornithopter but not the
+# Moxen, which are no creatures; with one, Llanowar Elves; with two, Grizzly Bears; with three, itself. Hill Giant (mana
+# value 4) stays, and Bot2's own turns do nothing.
+
+[Bot1 Deck]
+Necroplasm
+Mox Jet
+Mox Ruby
+Swamp
+Memnite
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Llanowar Elves
+Grizzly Bears
+Hill Giant
+Black Lotus
+Mountain
+Forest
+Forest
+Mountain
+Mountain
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necroplasm.Cast
+? Bot1.Mana =
+[T4 Bot2.Main1]
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Necroplasm; Swamp
+? Bot2.Battlefield = Forest; Grizzly Bears; Llanowar Elves
+? Bot1.Battlefield.Necroplasm.Power = 1
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Necroplasm.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield = Forest; Grizzly Bears; Llanowar Elves; Mountain
+[T6 Bot2.Main1]
+? Bot2.Battlefield = Forest; Grizzly Bears; Mountain
+? Bot1.Battlefield.Necroplasm.Counters.PlusOnePlusOne = 1
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Necroplasm.Power = 3
+[T8 Bot2.Main1]
+? Bot2.Battlefield = Forest; Mountain; Mountain
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Hill Giant.Cast
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Necroplasm.Toughness = 4
+[T10 Bot2.Main1]
+
+[Expect]
+Turn = 10
+Bot1.Battlefield = Mox Jet; Mox Ruby; Swamp
+Bot2.Battlefield = Forest; Forest; Hill Giant; Mountain; Mountain

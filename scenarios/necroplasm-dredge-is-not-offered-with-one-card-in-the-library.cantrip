@@ -1,0 +1,30 @@
+# With one card in the library Necroplasm's "Dredge 2" can't be used (CR 702.52b): the turn 3 draw is made and the
+# Necroplasm stays in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Necroplasm
+Plains x4
+Forest
+Island
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Necroplasm; Plains)
+? Bot1.Library.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Island; Plains; Plains; Plains; Swamp
+Bot1.Graveyard = Faithless Looting; Plains; Necroplasm
+Bot1.Library.Count = 0
