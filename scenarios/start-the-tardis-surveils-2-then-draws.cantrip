@@ -1,0 +1,54 @@
+# Start the TARDIS surveils 2, then draws: the Swamp goes to the graveyard and the Forest kept on top is the card drawn.
+# "You may planeswalk" does nothing outside a Planechase game, and nothing is asked. It can't be cast without blue mana.
+# Jump-started two turns later it does the same again and is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Start the TARDIS
+Lightning Bolt
+Mountain
+Mountain
+Swamp
+Forest
+Plains
+Swamp
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Start the TARDIS.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Start the TARDIS.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Swamp)
+? Bot1.Surveilled = 2 requested, 2 looked
+? Bot1.Hand = Forest; Lightning Bolt; Mountain; Mountain
+? Bot1.Graveyard = Start the TARDIS; Swamp
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Start the TARDIS.Cast
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Swamp)
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain; Mountain; Plains
+Bot1.Graveyard = Swamp; Lightning Bolt; Swamp
+Exile = Start the TARDIS
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire
