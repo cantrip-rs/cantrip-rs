@@ -1,0 +1,33 @@
+# Goblin Bangchuckers under Glorious Anthem is a 3/3: the lost flip's 2 damage leaves it alive with 2 damage, and Bot2 is not hurt.
+
+[Bot1 Deck]
+Goblin Bangchuckers
+Glorious Anthem
+Black Lotus
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Bangchuckers.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Bangchuckers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Bangchuckers.Damage = 2
+Bot2.Life = 20

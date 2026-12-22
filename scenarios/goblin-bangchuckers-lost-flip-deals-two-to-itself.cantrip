@@ -1,0 +1,55 @@
+# Goblin Bangchuckers with a losing flip (face 2): the 2 damage goes to the Bangchuckers itself, not to the chosen target Bot2,
+# and it dies with lethal damage (CR 705.1, 120.3). Bot2 takes nothing and its Ornithopter survives.
+[Bot1 Deck]
+Black Lotus
+Goblin Bangchuckers
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Dice]
+2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bangchuckers.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Bangchuckers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Graveyard = Goblin Bangchuckers; Black Lotus
+? Bot1.Life = 20
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Goblin Bangchuckers; Black Lotus
+Bot2.Battlefield = Mox Pearl; Ornithopter
