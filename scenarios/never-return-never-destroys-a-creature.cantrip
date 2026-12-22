@@ -1,0 +1,42 @@
+# Never (CR 701.8a): "Destroy target creature or planeswalker." Bot1 pays {1}{B}{B} from Mox Jet and two Swamps to destroy Bot2's
+# Ornithopter; its Island is neither, and is refused as a target. The split card goes to the graveyard whole, since Never is not aftermath.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Never // Return
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Never // Return.Cast(Bot2.Battlefield.Island; Ability: Never)
+Bot1.Hand.Never // Return.Cast(Bot2.Battlefield.Ornithopter; Ability: Never)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Never // Return
