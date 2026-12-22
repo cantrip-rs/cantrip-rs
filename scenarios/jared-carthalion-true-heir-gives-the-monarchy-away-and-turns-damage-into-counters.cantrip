@@ -1,0 +1,64 @@
+# Jared makes Bot2 the monarch, and Throne of the High City can't make Bot1 the monarch that turn. While Bot2 is the
+# monarch Shock deals 2 damage to Jared. Jared's attack on turn 3 makes Bot1 the monarch, and then Lightning Bolt's 3
+# damage is prevented and becomes three +1/+1 counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Jared Carthalion, True Heir
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Plains x30
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Lightning Bolt
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jared Carthalion, True Heir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot2
+Bot1.Hand.Throne of the High City.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Monarch = Bot2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Jared Carthalion, True Heir)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Jared Carthalion, True Heir.Damage = 2
+? Bot1.Battlefield.Jared Carthalion, True Heir.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jared Carthalion, True Heir)
+[T3 Bot1.Main2]
+? Monarch = Bot1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Jared Carthalion, True Heir)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Jared Carthalion, True Heir.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Jared Carthalion, True Heir.Damage = 0
+[T4 Bot2.Main2]
