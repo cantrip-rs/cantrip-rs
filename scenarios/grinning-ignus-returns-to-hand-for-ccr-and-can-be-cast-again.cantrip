@@ -1,0 +1,33 @@
+# Grinning Ignus: "{R}, Return this creature to its owner's hand: Add {C}{C}{R}. Activate only as a sorcery." The cost needs red: with
+# only Mox Jet's black in the pool the activation can't be paid. With Mox Ruby's red it returns to Bot1's hand as the cost, no stack
+# used (CR 605.3b), and the {C}{C}{R} casts it again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Grinning Ignus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Grinning Ignus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Grinning Ignus.Activate(Mana: short)
+[T1 Bot1.Main2]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Grinning Ignus.Activate
+? Bot1.Mana = {R}{C}{C}
+? Stack.Count = 0
+? Bot1.Battlefield.Grinning Ignus = (absent)
+Bot1.Hand.Grinning Ignus.Cast
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Mox Ruby; Mox Jet; Grinning Ignus
