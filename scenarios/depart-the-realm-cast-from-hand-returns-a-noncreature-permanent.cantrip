@@ -1,0 +1,40 @@
+# Depart the Realm cast from hand for its printed {1}{U} (Island and Island) to return Bot2's Mox Ruby, a noncreature nonland permanent.
+# "Nonland permanent" takes in an artifact. Bot2's Mox Ruby returns to Bot2's hand; Depart goes to Bot1's graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Depart the Realm
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Depart the Realm.Cast(Bot2.Battlefield.Mox Ruby)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Mox Ruby = (absent)
+Bot2.Hand.Mox Ruby.Colors =
+Bot1.Graveyard = Depart the Realm
+Exile =

@@ -1,0 +1,45 @@
+# Depart the Realm cast from hand for its printed cost {1}{U} (CR 601.2f) on turn 3. Its target is "nonland permanent": Bot1's own
+# Forest is a land, so that cast is refused (CR 115.1) while the mana is available. The cast at Bot2's Llanowar Elves then
+# returns it to Bot2's hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Depart the Realm
+Forest x3
+Island x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Depart the Realm.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Depart the Realm.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Hand.Llanowar Elves.Power = 1
+Bot1.Graveyard = Depart the Realm

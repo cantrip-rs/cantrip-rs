@@ -1,0 +1,46 @@
+# Depart the Realm, foretold on turn 1 for {2} (the foretell special action, CR 702.143a), cast from exile on turn 3 for its foretell
+# cost {U}: "Return target nonland permanent to its owner's hand." Bot2's Llanowar Elves returns to Bot2's hand (CR 400.3), and
+# Bot1's Depart the Realm goes to Bot1's graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Depart the Realm
+Forest x3
+Island x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Depart the Realm.Foretell
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Exile.Depart the Realm.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Hand.Llanowar Elves.Power = 1
+Bot1.Graveyard = Depart the Realm
+Exile =
