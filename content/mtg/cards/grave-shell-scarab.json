@@ -1,0 +1,8 @@
+{
+  "name": "Grave-Shell Scarab",
+  "manaCost": "{2}{B}{G}{G}",
+  "type": "Creature — Insect",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{1}, Sacrifice this creature: Draw a card.\nDredge 1 (If you would draw a card, you may mill a card instead. If you do, return this card from your graveyard to your hand.)"
+}

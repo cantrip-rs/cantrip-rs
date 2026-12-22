@@ -1,0 +1,31 @@
+# Grave-Shell Scarab's "Dredge 1" (CR 702.52a) replaces Bot1's turn 3 draw, accepted with exactly one card in its library
+# (CR 702.52b). Faithless Looting discards Grave-Shell Scarab and a Plains on turn 1. The dredge mills the one card left
+# (Swamp) and returns Grave-Shell Scarab to hand instead of drawing.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Grave-Shell Scarab
+Plains x4
+Forest
+Island
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Grave-Shell Scarab; Plains)
+? Bot1.Library.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 0
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Forest; Island; Grave-Shell Scarab
+Bot1.Graveyard = Swamp; Faithless Looting; Plains
+Bot1.Library.Count = 0
