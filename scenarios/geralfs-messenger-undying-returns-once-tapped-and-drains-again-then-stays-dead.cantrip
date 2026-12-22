@@ -1,0 +1,65 @@
+# Geralf's Messenger's undying (CR 702.93a) and enters trigger (CR 603.6a). Bot1 casts it on turn 1 with Black Lotus; the enters
+# trigger takes Bot2 from 20 to 18. Bot2 destroys it on turn 2 with Infernal Grasp (2 life): it had no +1/+1 counters, so it
+# returns tapped with exactly one, a 4/3, and its enters trigger takes 2 more. Destroyed again with the counter on it, it stays
+# in the graveyard. Bot2 pays 2 life for each Grasp: 20 - 2 - 2 - 2 - 2 = 12.
+
+[Bot1 Deck]
+Black Lotus
+Geralf's Messenger
+Swamp x15
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Infernal Grasp
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Geralf's Messenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Geralf's Messenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geralf's Messenger.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Geralf's Messenger.Power = 4
+? Bot1.Battlefield.Geralf's Messenger.Tapped = true
+? Bot2.Life = 14
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Geralf's Messenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Geralf's Messenger = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Life = 12
