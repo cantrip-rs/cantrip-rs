@@ -1,0 +1,41 @@
+# Thawing Glaciers: "This land enters tapped. {1}, {T}: Search your library for a basic land card, put that card onto the battlefield tapped,
+# then shuffle. Return this land to its owner's hand at the beginning of the next cleanup step." Turn 1 plays it tapped; on turn 3 a Plains
+# pays the {1} and the Island found enters tapped. The Glaciers is still on the battlefield in turn 3's end step and in hand by turn 4. Turn 5
+# replays it tapped.
+
+[Bot1 Deck]
+Thawing Glaciers
+Plains
+Island
+Mountain x2
+Swamp x2
+Island
+Forest
+Plains
+Island x4
+Mountain x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thawing Glaciers.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Thawing Glaciers.Activate
+Bot1.Search(Island)
+? Bot1.Battlefield.Island.Tapped = true
+[T3 Bot1.End]
+? Bot1.Battlefield.Thawing Glaciers.Tapped = true
+[T4 Bot2.Upkeep]
+? Bot1.Hand = Island; Island; Mountain; Mountain; Swamp; Swamp; Thawing Glaciers
+[T5 Bot1.Main1]
+Bot1.Hand.Thawing Glaciers.Play
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Thawing Glaciers.Tapped = true
+Bot1.Shuffles = 1
