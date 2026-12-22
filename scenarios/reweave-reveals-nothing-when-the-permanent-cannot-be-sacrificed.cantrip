@@ -1,0 +1,47 @@
+# "If the player does": during Bot2's end step Zurgo's Warrior tokens can't be sacrificed (CR 701.21a), so Reweave on one
+# of them does nothing more. Every card in Bot2's library is a Memnite, a creature card like the token, and none enters
+# the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Reweave
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Zurgo, Thunder's Decree
+Memnite x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Zurgo, Thunder's Decree.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Zurgo, Thunder's Decree > Bot1)
+[T4 Bot2.End]
+Bot1.Hand.Reweave.Cast(Bot2.Battlefield.Warrior Token#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Reweave; Black Lotus
+Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Warrior Token; Warrior Token; Zurgo, Thunder's Decree
