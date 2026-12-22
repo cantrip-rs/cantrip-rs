@@ -1,0 +1,11 @@
+{
+  "name": "Sutured Ghoul",
+  "manaCost": "{4}{B}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Trample\nAs this creature enters, exile any number of creature cards from your graveyard.\nSutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.",
+  "keywords": [
+    "Trample"
+  ]
+}

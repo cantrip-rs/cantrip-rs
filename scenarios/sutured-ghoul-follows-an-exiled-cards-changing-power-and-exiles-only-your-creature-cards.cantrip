@@ -1,0 +1,76 @@
+# Sutured Ghoul: "exile any number of creature cards from your graveyard". Mire Triton milled Nightmare and Grizzly Bears;
+# refused are Bot1's Black Lotus (no creature card) and Bot2's Hill Giant (not in "your graveyard"). Nightmare's own ability
+# sets its power and toughness to the number of Swamps its owner controls, in exile too (the ruling of 2011-09-22, CR 604.3):
+# with one Swamp the Ghoul is 1+2, a 3/3, and on turn 5, with a second Swamp, 4/4.
+
+[Bot1 Deck]
+Mire Triton
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Sutured Ghoul
+Nightmare
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Mire Triton
+Mox Jet
+Mox Pearl
+Island x4
+Island
+Hill Giant
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mire Triton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sutured Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Black Lotus)
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Nightmare; Grizzly Bears)
+? Stack.Count = 0
+? Bot1.Battlefield.Sutured Ghoul.Power = 3
+? Bot1.Battlefield.Sutured Ghoul.Toughness = 3
+
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Bot1.Battlefield.Sutured Ghoul.Power = 4
+Bot1.Battlefield.Sutured Ghoul.Toughness = 4
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard.Count = 2

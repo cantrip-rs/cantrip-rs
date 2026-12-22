@@ -1,0 +1,52 @@
+# Sutured Ghoul: "As this creature enters, exile any number of creature cards from your graveyard" (CR 614.12, 607.2b), chosen as it
+# enters, no trigger. Turn 1 Bot1 casts Mire Triton: it mills the two Ornithopters on top (creature cards in the graveyard) and gains 2.
+# Turn 3 Bot1 casts Black Lotus and four Moxes (seven mana) for Sutured Ghoul and exiles both Ornithopters: power is the total power, 0,
+# and toughness the total, 2 + 2 = 4, so Bot1 has a 0/4. The Lotus is in the graveyard, the two Ornithopters are in exile.
+
+[Bot1 Deck]
+Mire Triton
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Sutured Ghoul
+Ornithopter
+Ornithopter
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sutured Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sutured Ghoul.Power = 0
+Bot1.Battlefield.Sutured Ghoul.Toughness = 4
+Exile.Count = 2
+Bot1.Graveyard.Count = 1
+Bot1.Life = 22
