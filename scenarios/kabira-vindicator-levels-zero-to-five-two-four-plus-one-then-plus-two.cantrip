@@ -1,0 +1,134 @@
+# Kabira Vindicator (CR 711.2a, CR 702.87): 2/4 at level 0 and level 1 (below the band; no buff yet), 3/6 at levels 2-4 (first and last of
+# the band) with "Other creatures you control get +1/+1" (Caravan Escort 1/1 becomes 2/2), and 4/8 at level 5 (first of the next band)
+# with "+2/+2" (Caravan Escort becomes 3/3, the +1/+1 is gone). Cast for {3}{W} on turn 3; level up {2}{W} is paid from Plains and moxen.
+
+[Bot1 Deck]
+Plains x2
+Kabira Vindicator
+Caravan Escort
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mountain x7
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Caravan Escort.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caravan Escort.Power = 1
+? Bot1.Battlefield.Caravan Escort.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kabira Vindicator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Power = 2
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 4
+? Bot1.Battlefield.Caravan Escort.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Kabira Vindicator.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Counters.Level = 1
+? Bot1.Battlefield.Kabira Vindicator.Power = 2
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 4
+? Bot1.Battlefield.Caravan Escort.Power = 1
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kabira Vindicator.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Counters.Level = 2
+? Bot1.Battlefield.Kabira Vindicator.Power = 3
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 6
+? Bot1.Battlefield.Caravan Escort.Power = 2
+? Bot1.Battlefield.Caravan Escort.Toughness = 2
+Bot1.Attack(Caravan Escort > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Kabira Vindicator.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Counters.Level = 3
+? Bot1.Battlefield.Kabira Vindicator.Power = 3
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 6
+? Bot1.Battlefield.Caravan Escort.Power = 2
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kabira Vindicator.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Counters.Level = 4
+? Bot1.Battlefield.Kabira Vindicator.Power = 3
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 6
+? Bot1.Battlefield.Caravan Escort.Power = 2
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Kabira Vindicator.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Counters.Level = 5
+? Bot1.Battlefield.Kabira Vindicator.Power = 4
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 8
+? Bot1.Battlefield.Caravan Escort.Power = 3
+? Bot1.Battlefield.Caravan Escort.Toughness = 3
+Bot1.Attack(Caravan Escort > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Battlefield.Kabira Vindicator.Counters.Level = 5
+Bot1.Battlefield.Kabira Vindicator.Power = 4
+Bot1.Battlefield.Kabira Vindicator.Toughness = 8
+Bot2.Life = 15

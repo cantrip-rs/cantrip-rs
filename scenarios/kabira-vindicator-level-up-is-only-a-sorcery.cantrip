@@ -1,0 +1,76 @@
+# Kabira Vindicator (CR 702.87a, level up is sorcery speed): Bot1 spends four mana casting Kabira on turn 3 and leaves its lands untapped through
+# turn 5, so on Bot2's turn 6 Bot1 has six untapped mana sources (three Plains, Mox Pearl, Mox Ruby, Mox Jet), enough for {2}{W}, yet level up is
+# refused because it is not Bot1's main phase with an empty stack. On Bot1's turn 7 the same ability is offered and the card reaches level 1
+# (still 2/4, the band starts at level 2).
+
+[Bot1 Deck]
+Plains x2
+Kabira Vindicator
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mountain x7
+Mountain x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kabira Vindicator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Power = 2
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Kabira Vindicator.Activate(Ability: Level up)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Kabira Vindicator.Power = 2
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 4
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Kabira Vindicator.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kabira Vindicator.Counters.Level = 1
+? Bot1.Battlefield.Kabira Vindicator.Power = 2
+? Bot1.Battlefield.Kabira Vindicator.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Kabira Vindicator.Counters.Level = 1
+Bot1.Battlefield.Kabira Vindicator.Power = 2
+Bot1.Battlefield.Kabira Vindicator.Toughness = 4
