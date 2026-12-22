@@ -1,0 +1,35 @@
+# Deceive the Messenger {U}, instant: "Target creature gets -3/-0 until end of turn. Amass Orcs 1." Bot2's turn-2 Memnite (1/1) is the
+# target. Bot1 casts Deceive on turn 3 with one Island: Memnite becomes -2/1 and a 0/0 black Orc Army token gets one counter (1/1 Orc Army).
+
+[Bot1 Deck]
+Island
+Island
+Deceive the Messenger
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deceive the Messenger.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Deceive the Messenger
+Bot2.Battlefield.Memnite.Power = -2
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Toughness = 1
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
