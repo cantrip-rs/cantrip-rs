@@ -1,0 +1,6 @@
+{
+  "name": "Retraced Image",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent."
+}
