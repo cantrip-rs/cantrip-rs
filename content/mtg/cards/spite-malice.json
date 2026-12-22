@@ -1,0 +1,3 @@
+{"name": "Spite // Malice", "oracleText": "", "halves": [
+{"name": "Spite", "manaCost": "{3}{U}", "type": "Instant", "oracleText": "Counter target noncreature spell."},
+{"name": "Malice", "manaCost": "{3}{B}", "type": "Instant", "oracleText": "Destroy target nonblack creature. It can't be regenerated."}]}

@@ -1,0 +1,43 @@
+# Spite: "Counter target noncreature spell" (CR 115.1, 701.5). Bot1 casts four Moxen on turn 1 and holds them. On turn 2 Bot2 casts
+# Mox Emerald (an artifact, a noncreature spell); Bot1 pays {3}{U} with its four Moxen and counters it. Bot2 loses the Mox to the
+# graveyard, and Bot1's Spite is in its graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Spite // Malice
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Forest x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+? Stack = Mox Emerald
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spite // Malice.Cast(Mox Emerald; Ability: Spite)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 1
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 1
