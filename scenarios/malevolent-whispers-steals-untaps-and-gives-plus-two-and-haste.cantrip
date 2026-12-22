@@ -1,0 +1,55 @@
+# Malevolent Whispers {3}{R} (CR 611.2a, 702.10): on turn 5 Bot1 pays it with four Moxen and targets Bot2's Llanowar Elves, which
+# Bot2 tapped for mana on turn 4. Bot1 gains control of it, untaps it, and it is a 3/1 with haste. A Mountain, not a creature, is
+# refused as the target. The Elves goes back to Bot2 at the end of the turn, a 1/1 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain
+Malevolent Whispers
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Malevolent Whispers.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Malevolent Whispers.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Graveyard = Malevolent Whispers
