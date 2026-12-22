@@ -1,0 +1,55 @@
+# Nightshade Peddler enters beside Memnite and pairs with it (CR 702.95a). Both have deathtouch (CR 702.2b, 702.95b). On
+# turn 3 Memnite, 1 power, attacks and Bot2's Grizzly Bears block: the Bears die to Memnite's 1 damage (deathtouch), where a
+# 2-toughness creature with 1 damage would survive. Memnite also dies to the Bears' 2 damage, so the pair breaks after combat
+# and the Peddler loses deathtouch.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Mox Jet
+Nightshade Peddler
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nightshade Peddler.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Nightshade Peddler.PairedWith = Memnite
+? Bot1.Battlefield.Nightshade Peddler.Keywords = Deathtouch
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Bot1.Battlefield.Nightshade Peddler.PairedWith = (absent)
+Bot1.Battlefield.Nightshade Peddler.Keywords = (absent)
