@@ -24,7 +24,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             triggers::YOU_DRAW_A_CARD,
-            effects::target_player_loses_1_life_you_gain_1,
+            effects::target_player_loses_n_life_you_gain_n::<1>,
             "Descend 8 \u{2014} Whenever you draw a card, if there are eight or more permanent cards in your graveyard, target opponent loses 1 life and you gain 1 life.",
         )
         .condition(targets::you_have_permanent_cards_in_graveyard::<8>)

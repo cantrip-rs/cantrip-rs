@@ -1833,10 +1833,11 @@ pub fn may_gain_1_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 }
 
 /// "`player` loses half their life, rounded up" (CR 107.1a, 119.3): their life total as this is done. A life total of zero or
-/// less has no half to lose. Unstoppable Slasher and Dark Leo & Shredder print it for the player they damaged.
-pub fn lose_half_their_life(g: &mut dyn Game, player: PlayerId) {
+/// less has no half to lose. Unstoppable Slasher and Dark Leo & Shredder print it for the player they damaged. The life
+/// actually lost, for "you gain life equal to the life lost this way" (Shard of the Nightbringer).
+pub fn lose_half_their_life(g: &mut dyn Game, player: PlayerId) -> i32 {
     let life = g.state().player(player).life;
-    g.lose_life(player, (life.max(0) + 1) / 2);
+    g.lose_life_together(&[(player, (life.max(0) + 1) / 2)])
 }
 
 /// "They lose half their life, rounded up" of a trigger whose subject is the damaged player (see `lose_half_their_life`):
@@ -1909,8 +1910,8 @@ pub fn each_opponent_loses_2_life(g: &mut dyn Game, item: &StackItem) -> Result<
 /// "Target player loses `n` life and you gain `n` life" (CR 119.3), and "target opponent ...": the first target, a player,
 /// whichever its slot allows. A target no longer legal loses nothing (CR 608.2b), while the gain, which does not use it, is
 /// still made when the resolution goes on without it (a mode of a modal spell whose other target is legal); an ability with that
-/// target alone never resolves. Collective Brutality and Witherbloom Command print it with 2 of a target opponent, and
-/// `target_player_loses_1_life_you_gain_1` of 1.
+/// target alone never resolves. Haunt the Network prints it with
+/// the number of artifacts you control; `target_player_loses_n_life_you_gain_n` is of a printed number.
 pub fn target_player_loses_life_you_gain_life(g: &mut dyn Game, item: &StackItem, n: i32) -> Result<(), Suspend> {
     if g.target_legal(item, 0)
         && let Target::Player(player) = item.target(0)
@@ -1921,10 +1922,11 @@ pub fn target_player_loses_life_you_gain_life(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
-/// "Target player loses 1 life and you gain 1 life" (CR 119.3), and "target opponent ...": `target_player_loses_life_you_gain_life`
-/// of 1. Blood Artist prints it of a player; Blood Hustler and Down, Down to Goblin-town of an opponent.
-pub fn target_player_loses_1_life_you_gain_1(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    target_player_loses_life_you_gain_life(g, item, 1)
+/// "Target player loses `N` life and you gain `N` life" (CR 119.3), and "target opponent ...", with `N` printed on the card:
+/// `target_player_loses_life_you_gain_life` of `N`. The gain is `N`, whatever life was lost. Blood Artist prints it with 1 of a
+/// player and Blood Hustler of an opponent; Vein Ripper prints 2 and Vampire Sovereign 3.
+pub fn target_player_loses_n_life_you_gain_n<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_player_loses_life_you_gain_life(g, item, N)
 }
 
 /// "Defending player loses `N` life and you gain `N` life" (CR 508.5, 119.3): the player the source attacked, or the controller of
@@ -2498,8 +2500,14 @@ pub fn each_opponent_of_mills(g: &mut dyn Game, player: PlayerId, n: u32) {
 /// The City on the Edge of Forever's chapter II print it.
 pub fn draw_two_each_player_loses_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, 2);
-    // Every player loses it together: one event, replaced in APNAP order (CR 101.4, 603.2c).
-    let losses: Vec<(PlayerId, i32)> = g.state().apnap().map(|player| (player, 2)).collect();
+    each_player_loses_life::<2>(g, item)
+}
+
+/// "Each player loses `N` life" (CR 119.3, 101.4): every player still in the game, the controller among them, loses it together, as
+/// one event, replaced in turn order from the active player. Maggot Carrier prints it with 1, Rabid Bloodsucker with 2 and
+/// Howling Banshee with 3.
+pub fn each_player_loses_life<const N: i32>(g: &mut dyn Game, _item: &StackItem) -> Result<(), Suspend> {
+    let losses: Vec<(PlayerId, i32)> = g.state().apnap().map(|player| (player, N)).collect();
     g.lose_life_together(&losses);
     Ok(())
 }
