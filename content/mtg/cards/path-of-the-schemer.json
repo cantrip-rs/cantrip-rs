@@ -1,0 +1,6 @@
+{
+  "name": "Path of the Schemer",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player mills two cards. Then you put a creature card from a graveyard onto the battlefield under your control. It's an artifact in addition to its other types.\nWill of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues."
+}
