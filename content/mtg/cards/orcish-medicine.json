@@ -1,0 +1,6 @@
+{
+  "name": "Orcish Medicine",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gains your choice of lifelink or indestructible until end of turn.\nAmass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)"
+}

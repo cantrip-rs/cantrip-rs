@@ -1,0 +1,38 @@
+# Orcish Medicine {1}{B}: "Target creature gains your choice of lifelink or indestructible until end of turn. Amass Orcs 1." The
+# keyword is chosen as the spell resolves (CR 608.2d). Bot1 gives its Memnite lifelink rather than indestructible; it deals 1
+# damage to Bot2, Bot1 gains 1 life, and on turn 4 the Memnite has no keyword.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Memnite
+Orcish Medicine
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Orcish Medicine.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Lifelink)
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Keywords = (absent)
