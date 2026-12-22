@@ -1,0 +1,35 @@
+# Under Solemnity Iron Apprentice enters without its +1/+1 counter and dies at once as a 0/0. "If it had counters on it" is
+# an intervening if (CR 603.4): with none the ability does not trigger at all, so nothing goes on the stack and no target is
+# asked, though Bot1 has an Ornithopter and a Memnite to choose between.
+
+[Bot1 Deck]
+Black Lotus
+Solemnity
+Mox Pearl
+Iron Apprentice
+Ornithopter
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Solemnity.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
