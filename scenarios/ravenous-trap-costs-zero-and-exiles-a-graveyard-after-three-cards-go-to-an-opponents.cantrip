@@ -1,0 +1,48 @@
+# Ravenous Trap's {0} way needs THREE cards put into an opponent's graveyard this turn (CR 118.9). Bot2 casts three Lightning
+# Bolts at Bot1 (each resolves into Bot2's graveyard) and Bot1 then casts the Trap for {0}, targeting Bot2: Bot2's graveyard, the three
+# Bolts, is exiled. The three Moxen are on the battlefield, not in a graveyard, so they are not counted or exiled.
+
+[Bot1 Deck]
+Ravenous Trap
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+Bot1.Hand.Ravenous Trap.Cast(Bot2; Ability: Pay {0})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 11
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Count = 3
+Exile.Count = 3
+Bot1.Graveyard = Ravenous Trap
+Stack.Count = 0

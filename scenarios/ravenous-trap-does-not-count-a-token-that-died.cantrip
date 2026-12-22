@@ -1,0 +1,53 @@
+# Ravenous Trap's {0} way asks for three CARDS put into an opponent's graveyard this turn. Bot2 casts Dragon Fodder and
+# Shocks one of the two Goblin tokens: two cards and a token went there, but a token is not a card (CR 111.6), so {0} is
+# refused. A second Shock on the other Goblin makes it three cards (CR 118.9), and the Trap exiles them.
+
+[Bot1 Deck]
+Ravenous Trap
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Dragon Fodder
+Shock
+Shock
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Shock; Dragon Fodder
+! Bot1.Hand.Ravenous Trap.Cast(Bot2; Ability: Pay {0})
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby#4.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Goblin Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ravenous Trap.Cast(Bot2; Ability: Pay {0})
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Count = 4
+Bot2.Graveyard.Count = 0
+Exile = Dragon Fodder; Shock; Shock
+Bot1.Graveyard = Ravenous Trap
