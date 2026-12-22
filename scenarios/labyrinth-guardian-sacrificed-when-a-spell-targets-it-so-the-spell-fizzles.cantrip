@@ -1,0 +1,38 @@
+# Labyrinth Guardian: "When this creature becomes the target of a spell, sacrifice it." Bot1 casts the Guardian on turn 1 with two moxes.
+# On turn 2 Bot2 casts Moment of Craving (-2/-2, you gain 2 life) at it. The sacrifice trigger resolves first, so the Guardian goes to
+# the graveyard and the spell has no legal target and does not resolve (CR 608.2b): Bot2 does not gain 2 life, stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Labyrinth Guardian
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Moment of Craving
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Labyrinth Guardian.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Moment of Craving.Cast(Bot1.Battlefield.Labyrinth Guardian)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Labyrinth Guardian
+Bot2.Life = 20
