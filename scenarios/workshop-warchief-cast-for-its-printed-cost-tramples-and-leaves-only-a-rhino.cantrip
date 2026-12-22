@@ -1,0 +1,51 @@
+# Workshop Warchief cast for {3}{G}{G} has no haste and stays. On turn 3 it tramples over an Ornithopter for 3. Bot2's
+# Lightning Bolt then kills it: a Rhino Warrior, and no card.
+
+[Bot1 Deck]
+Workshop Warchief
+Gleemox x5
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Gleemox
+Forest x4
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Workshop Warchief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Workshop Warchief.Keywords = Trample
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Workshop Warchief > Bot2)
+Bot2.Block(Ornithopter > Workshop Warchief)
+Bot1.AssignDamage(Workshop Warchief > Ornithopter: 2; Workshop Warchief > Bot2: 3)
+[T4 Bot2.Main1]
+? Bot2.Life = 17
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Workshop Warchief)
+[T4 Bot2.End]
+
+[Expect]
+Bot1.Graveyard = Workshop Warchief
+Bot1.Battlefield.Rhino Warrior Token.Power = 4
+Bot1.Hand.Count = 2
