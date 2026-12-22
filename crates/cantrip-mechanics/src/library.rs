@@ -1355,6 +1355,26 @@ pub fn ask_library_order(
     })
 }
 
+/// "Reveal the top [`count`] cards of your library. Put all [`qualifies`] cards revealed this way into your hand and the rest on the
+/// bottom of your library in any order" (CR 701.20a, 401.4), for the controller of the ability: every card revealed is shown, all
+/// that qualify go to the hand together with nothing chosen (none may be left), and the player orders the rest, as
+/// `ask_library_order` does. With fewer cards in the library all of them are revealed. A creature type among the qualities is
+/// read by the caller through the source's words (CR 612.2). Tidal Courier (Merfolk) and Elder Pine of Jukai (land) print it.
+pub fn reveal_top_all_to_hand_rest_to_bottom_in_any_order(
+    g: &mut dyn Game,
+    item: &StackItem,
+    count: usize,
+    qualifies: &dyn Fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    let revealed = top_of_library(g, item.controller, count);
+    g.reveal(item.controller, &revealed);
+    let (taken, rest): (Vec<ObjectId>, Vec<ObjectId>) = revealed.iter().partition(|&&c| qualifies(&g.chars(c)));
+    g.return_to_hand_revealed(&taken);
+    let order = ask_library_order(g, item.controller, item.object, &rest, DestinationKind::LibraryBottom)?;
+    g.arrange_library(item.controller, &[], &order);
+    Ok(())
+}
+
 /// "Reveal the top card of your library and put it into your hand" (CR 701.20, 400.3): a move, not a draw. The card's mana
 /// value as it was revealed (CR 608.2h), wherever a replacement then sends it (a commander to the command zone, CR 903.9b);
 /// nothing from an empty library. Dark Confidant, Ad Nauseam and Caustic Bronco make the player lose life equal to it.
