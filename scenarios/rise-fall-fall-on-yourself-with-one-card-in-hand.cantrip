@@ -1,0 +1,29 @@
+# Any player may be the target, Bot1 too. The one card left in its hand, Memnite, is revealed without a choice at random
+# and discarded.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Rise // Fall
+Memnite
+Island x16
+
+[Bot2 Deck]
+Plains x20
+
+[Variant]
+Bot1: hand 4
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rise // Fall.Cast(Bot1; Ability: Fall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Revealed = Memnite
+Bot1.Graveyard = Rise // Fall; Memnite
+Bot1.Hand =
