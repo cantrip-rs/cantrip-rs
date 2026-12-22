@@ -1,0 +1,45 @@
+# Bonescythe Sliver, the 2013-07-01 ruling about it leaving between the two combat damage steps: Metallic Sliver, given double strike, deals 1 first-strike damage to Bot2. Bot1's
+# Lightning Bolt then kills Bonescythe, and Metallic, without double strike in the second combat damage step, deals no regular
+# damage (CR 702.4c).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Bonescythe Sliver
+Metallic Sliver
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Bonescythe Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Metallic Sliver > Bot2)
+[T3 Bot1.Damage]
+? Bot2.Life = 19
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bonescythe Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield = Metallic Sliver; Omniscience
