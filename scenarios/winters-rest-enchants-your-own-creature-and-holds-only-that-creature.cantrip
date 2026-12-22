@@ -1,0 +1,39 @@
+# Winter's Rest (CR 303.4a, 502.3): "Enchant creature" may be a creature you control, and the untap restriction applies only to
+# the enchanted creature. On turn 3 Bot1 casts Ornithopter, then casts Winter's Rest on its own Ornithopter, paying with an
+# Island and a Snow-Covered Island. On turn 5 the Ornithopter stays tapped, but Bot1's Islands (tapped for that mana on turn 3)
+# untap normally in Bot1's untap step.
+
+[Bot1 Deck]
+Ornithopter
+Winter's Rest
+Island
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Winter's Rest.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Snow-Covered Island.Tapped = false
