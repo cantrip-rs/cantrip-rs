@@ -1,0 +1,42 @@
+# The Wedding of River Song: Bot1 may exile one card, not both Memnite and Ornithopter. Memnite has mana value 0, so it is
+# exiled with no time counter and isn't suspended (CR 702.62b): Bot1 has nothing to time travel with and is never asked to cast
+# it. Bot2 exiles nothing but has drawn its two cards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+The Wedding of River Song
+Memnite
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain x8
+Hill Giant
+Mountain x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Wedding of River Song.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+Bot2.Choose()
+? Bot2.Hand.Count = 9
+! Bot1.Target
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Memnite
+Bot1.Exile.Memnite.Counters.Time = (absent)
