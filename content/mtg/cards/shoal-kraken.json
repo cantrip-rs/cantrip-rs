@@ -1,0 +1,8 @@
+{
+  "name": "Shoal Kraken",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Kraken",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Constellation — Whenever an enchantment you control enters, you may draw a card. If you do, discard a card."
+}
