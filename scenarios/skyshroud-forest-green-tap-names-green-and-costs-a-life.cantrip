@@ -1,0 +1,19 @@
+# Skyshroud Forest: "{T}: Add {G} or {U}. This land deals 1 damage to you." (CR 605.1a, 106.1a). Bot1 names Green on turn 3, gets one G,
+# and goes from 20 to 19. Pins the Green option, which the Blue scenario does not reach.
+[Bot1 Deck]
+Skyshroud Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Skyshroud Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skyshroud Forest.Activate(Ability: #2; Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Life = 19
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skyshroud Forest.Tapped = true
