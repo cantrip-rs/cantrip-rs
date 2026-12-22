@@ -1,0 +1,39 @@
+# Partner with Rocksteady, Mutant Marauder (CR 702.124j): Bebop enters, Bot1 targets Bot2, and Bot2 takes the Rocksteady out
+# of its own library; the Memnite there cannot be taken.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Bebop, Skull & Crossbones
+Island x4
+Rocksteady, Mutant Marauder
+Island x12
+
+[Bot2 Deck]
+Island x7
+Memnite
+Rocksteady, Mutant Marauder
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bebop, Skull & Crossbones.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Memnite)
+Bot2.Search(Rocksteady, Mutant Marauder)
+? Bot2.Revealed = Rocksteady, Mutant Marauder
+
+[Expect]
+Bot2.Hand.Rocksteady, Mutant Marauder.Power = 3
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Battlefield.Bebop, Skull & Crossbones.Keywords = Deathtouch
