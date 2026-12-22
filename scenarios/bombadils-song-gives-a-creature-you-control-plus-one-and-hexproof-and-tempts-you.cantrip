@@ -1,0 +1,55 @@
+# Bombadil's Song ({1}{G}, CR 611.2a, 702.11, 701.54): Memnite gets +1/+1 and hexproof, so Bot2 can't target it with Lightning Bolt that turn,
+# while Bot1's Ornithopter could be. The Ring then tempts Bot1, which chooses Memnite. On Bot2's turn both have worn off and the Bolt
+# kills Memnite. Mox Emerald and Island pay {1}{G}.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Memnite
+Ornithopter
+Bombadil's Song
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bombadil's Song.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Hexproof
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Graveyard = Memnite; Bombadil's Song
+Bot1.Battlefield.Ornithopter.RingBearer = (absent)
+Bot1.Emblems = The Ring
