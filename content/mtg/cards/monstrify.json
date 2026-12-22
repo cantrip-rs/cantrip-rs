@@ -1,0 +1,6 @@
+{
+  "name": "Monstrify",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +4/+4 until end of turn.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)"
+}
