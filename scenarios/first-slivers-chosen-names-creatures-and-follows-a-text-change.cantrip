@@ -1,0 +1,61 @@
+# Firdoch Core is a Sliver but no creature and has no exalted. Artificial Evolution changes the word Sliver of First Sliver's
+# Chosen to Construct (CR 612.2): it and two Memnites have exalted, so a Memnite attacking alone gets +3/+3; Metallic Sliver no
+# longer adds to it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+First Sliver's Chosen
+Memnite
+Memnite
+Firdoch Core
+Artificial Evolution
+Metallic Sliver
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.First Sliver's Chosen.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.First Sliver's Chosen; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Construct)
+[T5 Bot1.Main1]
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
