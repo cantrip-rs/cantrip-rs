@@ -1,0 +1,37 @@
+# Forgotten Creation triggers only in Bot1's own upkeep (CR 503.1a): Bot1 is asked nothing in Bot2's. On turn 3 Bot1 discards the four
+# Forests in hand and draws four cards, the Mountains, before the draw step's Swamp.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Forgotten Creation
+Forest x4
+Mountain x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forgotten Creation.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 4
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Forest; Forest; Forest; Forest; Black Lotus
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Swamp
