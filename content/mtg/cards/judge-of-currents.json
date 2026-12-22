@@ -1,0 +1,8 @@
+{
+  "name": "Judge of Currents",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a Merfolk you control becomes tapped, you may gain 1 life."
+}
