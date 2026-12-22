@@ -1,0 +1,35 @@
+# Partner with Jacob Frye (CR 702.124j): Evie enters, Bot1 targets itself, cannot take the Memnite, reveals Jacob Frye and
+# puts him into its hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Evie Frye
+Island x4
+Memnite
+Jacob Frye
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Evie Frye.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Jacob Frye)
+? Bot1.Revealed = Jacob Frye
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Jacob Frye
+Bot1.Shuffles = 1
