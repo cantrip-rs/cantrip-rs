@@ -1,0 +1,11 @@
+{
+  "name": "Battle Mammoth",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elephant",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Trample\nWhenever a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.\nForetell {2}{G}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+  "keywords": [
+    "Trample"
+  ]
+}
