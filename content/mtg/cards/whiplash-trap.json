@@ -1,0 +1,6 @@
+{
+  "name": "Whiplash Trap",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent had two or more creatures enter the battlefield under their control this turn, you may pay {U} rather than pay this spell's mana cost.\nReturn two target creatures to their owners' hands."
+}

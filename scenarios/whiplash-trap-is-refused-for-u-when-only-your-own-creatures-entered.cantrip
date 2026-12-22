@@ -1,0 +1,30 @@
+# Whiplash Trap: on turn 3 Bot1 puts two Ornithopters onto the battlefield itself, and Bot2 has no creature entering this turn.
+# Bot1's own creatures entering do not satisfy "an opponent had two or more creatures enter", so the {U} alternative is refused.
+# Bot1 has one mana, so the full {3}{U}{U} is short too, and the Trap is not cast.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Ornithopter
+Whiplash Trap
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Whiplash Trap.Cast(Ability: Pay {U})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20

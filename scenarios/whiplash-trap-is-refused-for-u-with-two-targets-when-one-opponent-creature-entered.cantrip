@@ -1,0 +1,33 @@
+# Whiplash Trap: "two or more creatures enter under an opponent's control this turn". Only one Memnite of Bot2's enters on turn 2,
+# and Bot1's own Memnite was put onto the battlefield on turn 1. There are two creatures to target, but the condition is
+# not met, so the {U} cast is refused. Bot2's Memnite stays on the battlefield and Bot1 keeps its Memnite and Island.
+
+[Bot1 Deck]
+Island
+Memnite
+Whiplash Trap
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Whiplash Trap.Cast(Ability: Pay {U})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot2.Battlefield.Count = 1
+Bot1.Life = 20
+Bot2.Life = 20
