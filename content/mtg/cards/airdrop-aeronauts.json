@@ -1,0 +1,11 @@
+{
+  "name": "Airdrop Aeronauts",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Dwarf Scout",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nRevolt — When this creature enters, if a permanent left the battlefield under your control this turn, you gain 5 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
