@@ -1,0 +1,50 @@
+# Exava: "Each other creature you control with a +1/+1 counter on it has haste" (CR 702.10a). Turn 1 Bot1 casts Exava and accepts its
+# counter. On turn 3 Bot1 casts Dead Reveler (3 mana from the Moxen, which untapped) and accepts its unleash counter: Dead Reveler is a
+# 3/4 with a counter and no haste of its own, yet it attacks the turn it arrives because Exava gives it haste. Exava (4) and Dead
+# Reveler (3) deal 7: Bot2 goes from 20 to 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Exava, Rakdos Blood Witch
+Dead Reveler
+Swamp x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Exava, Rakdos Blood Witch.Cast
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dead Reveler.Cast
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Dead Reveler.Keywords = CantBlock; Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exava, Rakdos Blood Witch > Bot2; Dead Reveler > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Dead Reveler.Power = 3
+Bot1.Battlefield.Dead Reveler.Toughness = 4
+Bot1.Battlefield.Dead Reveler.Keywords = CantBlock; Haste
