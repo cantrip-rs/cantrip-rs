@@ -1,0 +1,45 @@
+# Bot2's Stifle counters The Last Centurion's trigger, so Rory is still a spell on the stack and resolves (ruling): no
+# counters, no Clue, no haste. His partner with, which prints no reminder text, targets Bot2, who says yes, has no Amy Pond
+# to find, and shuffles.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Rory Williams
+Island x16
+
+[Bot2 Deck]
+Mox Sapphire
+Stifle
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rory Williams.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Stifle.Cast(Stack.Rory Williams)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Search()
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Rory Williams
+Bot1.Battlefield.Rory Williams.Keywords = FirstStrike; Lifelink
+Exile =
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

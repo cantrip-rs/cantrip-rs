@@ -1,0 +1,41 @@
+# Bot2 answers The Last Centurion's trigger by countering Rory himself. The trigger still resolves: he is no longer the
+# spell that was cast, so he stays in the graveyard (CR 400.7) and does not go to exile, and Bot1 investigates.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Rory Williams
+Island x16
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Counterspell
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rory Williams.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Rory Williams)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Rory Williams
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Rory Williams
+Exile =
+Bot1.Battlefield = Clue Token; Mox Pearl; Mox Sapphire

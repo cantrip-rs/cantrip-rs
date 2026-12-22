@@ -1,0 +1,51 @@
+# The Last Centurion: Rory, cast from the hand, is exiled with three time counters and has suspend, and Bot1 investigates.
+# One counter comes off in each of Bot1's upkeeps (CR 702.62a); with the last, on turn 7, he is cast for free from exile, so
+# the ability does not trigger again: he enters, with haste, his partner with triggers, and there is one Clue only. He
+# attacks at once: first strike and lifelink, Bot1 at 23.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Rory Williams
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rory Williams.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Exile.Rory Williams.Counters.Time = 3
+? Bot1.Battlefield = Clue Token; Mox Pearl; Mox Sapphire
+[T3 Bot1.Main1]
+? Bot1.Exile.Rory Williams.Counters.Time = 2
+[T5 Bot1.Main1]
+? Bot1.Exile.Rory Williams.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Rory Williams.Keywords = FirstStrike; Haste; Lifelink
+Bot1.Attack(Rory Williams > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Clue Token; Mox Pearl; Mox Sapphire; Rory Williams
+Exile =
+Bot2.Life = 17
+Bot1.Life = 23
+Bot1.Shuffles = 0
