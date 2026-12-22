@@ -1,0 +1,45 @@
+# {S} needs snow mana: with only Swamps and Mox Jet pooled, Chilling Shade's activation is refused and it stays 1/1 (CR 107.4h).
+# A Snow-Covered Swamp is then played and the same activation pays {S}: 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Chilling Shade
+Swamp
+Snow-Covered Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chilling Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Chilling Shade.Activate(Cost: short)
+? Bot1.Battlefield.Chilling Shade.Power = 1
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Chilling Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chilling Shade.Power = 2
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Chilling Shade.Power = 2
