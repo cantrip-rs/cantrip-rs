@@ -1,0 +1,43 @@
+# Viscerid Deepwalker ({U}: +1/+0 until end of turn): the pump is activated before the haste attack on turn 11,
+# so Bot2 takes one more damage than the cast-free scenario expects.
+
+[Bot1 Deck]
+Island
+Island
+Viscerid Deepwalker
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Viscerid Deepwalker.Suspend
+? Bot1.Exile.Viscerid Deepwalker.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Viscerid Deepwalker.Counters.Time = 3
+[T7 Bot1.Main1]
+? Bot1.Exile.Viscerid Deepwalker.Counters.Time = 2
+[T9 Bot1.Main1]
+? Bot1.Exile.Viscerid Deepwalker.Counters.Time = 1
+[T11 Bot1.Upkeep]
+Bot1.Accept
+[T11 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Viscerid Deepwalker#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viscerid Deepwalker.Toughness = 3
+Bot1.Attack(Viscerid Deepwalker > Bot2)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Viscerid Deepwalker.Tapped = true
