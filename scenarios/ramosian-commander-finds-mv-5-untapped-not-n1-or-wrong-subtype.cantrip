@@ -1,0 +1,77 @@
+# Ramosian Commander: "{6}, {T}: Search your library for a Rebel permanent card with mana value 5 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24). It is cast on turn 7 for its 4 mana, and its ability is activated on turn 11
+# paid by 6 of the 6 lands in play, all untapped. Jhovall Rider (mana value 5, a Rebel) is found and enters untapped as printed.
+# Jhovall Queen (mana value 6) and Overzealous Muscle (not a Rebel) are not on offer.
+
+[Bot1 Deck]
+Ramosian Commander
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Jhovall Rider
+Jhovall Queen
+Overzealous Muscle
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Commander.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Commander.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Jhovall Queen)
+! Bot1.Search(Overzealous Muscle)
+Bot1.Search(Jhovall Rider)
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Ramosian Commander.Tapped = true
+Bot1.Battlefield.Jhovall Rider.Tapped = false
+Bot1.Library.Count = 7
+Bot1.Shuffles = 1
