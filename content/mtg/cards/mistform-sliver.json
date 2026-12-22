@@ -1,0 +1,8 @@
+{
+  "name": "Mistform Sliver",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Illusion Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Slivers have \"{1}: This permanent becomes the creature type of your choice in addition to its other types until end of turn.\""
+}
