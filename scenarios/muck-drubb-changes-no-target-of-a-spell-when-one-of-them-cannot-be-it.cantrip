@@ -1,0 +1,47 @@
+# "Change the target of target spell that targets only a single creature to this creature" (CR 115.7a): if all the targets
+# aren't changed to other legal targets, none of them are. Kolaghan's Command has Bot1's Memnite as the target of both
+# "Destroy target artifact" and "Kolaghan's Command deals 2 damage to any target". Muck Drubb is no artifact, so the first
+# can't change and the second doesn't either: Memnite is destroyed and Muck Drubb takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Muck Drubb
+Memnite
+Forest x18
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Kolaghan's Command
+Mountain x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Kolaghan's Command.Cast
+Bot2.Modes(Destroy target artifact; deals 2 damage)
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Muck Drubb.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Mana Crypt; Muck Drubb
+Bot1.Battlefield.Muck Drubb.Damage = 0
+Bot1.Graveyard = Memnite; Black Lotus

@@ -564,7 +564,7 @@ fn ward_counters_the_lower_ability_whose_target_was_changed_to_it() {
     let lower = ping_on_stack(&mut g, source, first);
     let upper = ping_on_stack(&mut g, source, first);
     let mut c = cx(&mut g);
-    ops::change_target(&mut c, Target::Ability(lower), YOU, None).unwrap();
+    ops::change_target(&mut c, Target::Ability(lower), YOU, ops::NewTarget::Any).unwrap();
     assert_eq!(c.s().targets(&c.s().stack[0]), &[Target::Object(warded)]);
     let t = *c.s().triggers.iter().find(|t| t.source == warded).expect("ward triggers on the changed target");
     assert_eq!(t.subject, Target::Ability(lower), "ward names that ability by its serial, not by its source");
@@ -581,7 +581,7 @@ fn ward_counters_nothing_once_the_ability_that_targeted_it_has_left_the_stack() 
     let lower = ping_on_stack(&mut g, source, first);
     let upper = ping_on_stack(&mut g, source, first);
     let mut c = cx(&mut g);
-    ops::change_target(&mut c, Target::Ability(lower), YOU, None).unwrap();
+    ops::change_target(&mut c, Target::Ability(lower), YOU, ops::NewTarget::Any).unwrap();
     // The changed ability leaves the stack before ward resolves; another of its source's abilities is no stand-in for it.
     c.st().stack_remove(0);
     let item = stack_item(StackKind::Activated, source, AbilityRef { card: c.cards().id_of(&PINGER), index: 0 }, YOU, &[Target::Object(first)]);
@@ -601,7 +601,7 @@ fn ward_counters_the_spell_whose_target_was_changed_to_it_and_not_its_own_abilit
     g.state.stack_push(stack_item(StackKind::Triggered, spell, AbilityRef { card: g.cards.id_of(&SPELL_WITH_TRIGGER), index: 0 }, YOU, &[]));
     let trigger = g.state.stack[1].serial;
     let mut c = cx(&mut g);
-    ops::change_target(&mut c, Target::Object(spell), YOU, None).unwrap();
+    ops::change_target(&mut c, Target::Object(spell), YOU, ops::NewTarget::Any).unwrap();
     assert_eq!(c.s().triggers.iter().find(|t| t.source == warded).map(|t| t.subject), Some(Target::Object(spell)));
     ward_declined(&mut c, warded);
     assert_eq!(serials(&g), vec![trigger], "the spell is countered, its ability stays");
@@ -638,6 +638,39 @@ fn ward_counters_the_copy_of_an_ability_that_targets_it_and_not_the_original() {
     assert_eq!(named, vec![Target::Ability(copy)], "ward triggers for the copy, naming it");
     ward_declined(&mut c, warded);
     assert_eq!(serials(&g), vec![original], "the copy is countered, the original stays");
+}
+
+fn artifact(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    t.object().is_some_and(|id| q.is_on_battlefield(id) && q.chars(id).is(CardType::Artifact))
+}
+static ARTIFACT_CREATURE: CardDef = CardDef { name: "Retarget artifact creature", types: TypeSet::of(&[CardType::Artifact, CardType::Creature]), ..CREATURE };
+static ARTIFACT_AND_CREATURE: CardDef = CardDef { name: "Retarget artifact and creature", types: TypeSet::of(&[CardType::Instant]), spell: spell(&[target(artifact), target(creature)], nothing), ..CardDef::BLANK };
+
+/// A spell with "target artifact" and "target creature", both the same artifact creature, and its targets once they are changed
+/// to `to` (CR 115.7a), which is put into `zone`.
+fn both_targets_changed_to(to: &'static CardDef, zone: Zone) -> (Vec<Target>, Target, Target) {
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &ARTIFACT_CREATURE, &ARTIFACT_AND_CREATURE])));
+    let mut g = Game::new(table, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial: 1 }));
+    let first = Target::Object(put(&mut g, &ARTIFACT_CREATURE, THEM, Zone::BATTLEFIELD));
+    let to = put(&mut g, to, YOU, zone);
+    let spell = put(&mut g, &ARTIFACT_AND_CREATURE, THEM, Zone::STACK);
+    let mut item = stack_item(StackKind::Spell, spell, AbilityRef { card: g.cards.id_of(&ARTIFACT_AND_CREATURE), index: u8::MAX }, THEM, &[first, first]);
+    item.inline_spec_of[1] = 1;
+    g.state.stack_push(item);
+    let mut c = cx(&mut g);
+    ops::change_target(&mut c, Target::Object(spell), YOU, ops::NewTarget::This(to)).unwrap();
+    (c.s().targets(&c.s().stack[0]).to_vec(), first, Target::Object(to))
+}
+
+#[test]
+fn changing_the_target_to_one_object_changes_every_target_or_none() {
+    let (targets, _, to) = both_targets_changed_to(&ARTIFACT_CREATURE, Zone::BATTLEFIELD);
+    assert_eq!(targets, [to, to], "both become it, with nothing asked");
+    let (targets, first, _) = both_targets_changed_to(&CREATURE, Zone::BATTLEFIELD);
+    assert_eq!(targets, [first, first], "it is no artifact, so neither target changes");
+    let (targets, first, _) = both_targets_changed_to(&ARTIFACT_CREATURE, Zone::graveyard(YOU));
+    assert_eq!(targets, [first, first], "it is not on the battlefield");
 }
 
 fn after_empty_slot(q: &dyn Query, asker: &Asker, t: Target) -> bool {

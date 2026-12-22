@@ -2654,6 +2654,10 @@ pub trait Game: Query {
     /// target also one `new` allows - "a player" (Rebound, Reflecting Mirror), "a creature" (Silver Wyvern). Each target can
     /// be changed only to another legal target that `new` allows; if any has none, none changes.
     fn change_target_where(&mut self, of: Target, chooser: PlayerId, new: fn(&dyn Query, Target) -> bool) -> Result<(), Suspend>;
+    /// "Change the target of target spell ... to [this]" (CR 115.7a): [`Game::change_target`], each new target the permanent
+    /// `to`. Every target becomes it, or, if any can't, none does; nothing changes if `to` has left the battlefield. Nobody is
+    /// asked. "Change *a* target ... to [this]" is [`Game::change_a_target_to`]. Muck Drubb.
+    fn change_target_to(&mut self, of: Target, to: ObjectId, chooser: PlayerId) -> Result<(), Suspend>;
     /// "Change a target of target spell or ability to [this]" (CR 115.7b): one target of the spell or ability (a
     /// `Target::Object` spell or a `Target::Ability`) on the stack becomes `to`, if `to` is a legal target for it and the
     /// change leaves its other targets legal; `chooser` chooses which when more than one may change. A target that already

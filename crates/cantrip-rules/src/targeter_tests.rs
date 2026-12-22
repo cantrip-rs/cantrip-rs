@@ -332,7 +332,7 @@ fn a_named_abilitys_target_cant_be_changed_to_it() {
             g.state.stack_push(stack_item(StackKind::Activated, demolisher, AbilityRef { card: g.cards.id_of(&DEMOLISHER), index }, YOU, &[Target::Object(wall)]));
             let serial = g.state.stack[0].serial;
             let mut cx = cx(&mut g);
-            let _ = if to_it { ops::change_a_target_to(&mut cx, Target::Ability(serial), shadows, YOU) } else { ops::change_target(&mut cx, Target::Ability(serial), YOU, None) };
+            let _ = if to_it { ops::change_a_target_to(&mut cx, Target::Ability(serial), shadows, YOU) } else { ops::change_target(&mut cx, Target::Ability(serial), YOU, ops::NewTarget::Any) };
             let now = g.state.targets(&g.state.stack[0]).to_vec();
             assert_eq!(now, [Target::Object(if may { shadows } else { wall })], "ability {index}, to it {to_it}");
         }

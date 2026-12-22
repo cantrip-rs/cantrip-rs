@@ -10,15 +10,11 @@ fn spell_that_targets_only_a_creature(q: &dyn Query, asker: &Asker, t: Target) -
 }
 
 /// "Change the target of [that spell] to this creature" (CR 115.7a): every one of its targets, where it names the one creature
-/// several times (the ruling, 2021-03-19), one after another; each only if this creature is a legal target there. A spell no
-/// longer on the stack is no legal target of this ability, which then changes nothing (CR 608.2b).
+/// several times (the ruling, 2021-03-19), or none of them if this creature is not a legal target for each. A spell no longer on
+/// the stack is no legal target of this ability, which then changes nothing (CR 608.2b).
 fn change_the_target_to_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
-    let Some((announced, _)) = targets::spell_targeting_only_one_object(g, spell) else { return Ok(()) };
-    for _ in 0..g.state().targets(announced).len() {
-        g.change_a_target_to(Target::Object(spell), item.object, item.controller)?;
-    }
-    Ok(())
+    g.change_target_to(Target::Object(spell), item.object, item.controller)
 }
 
 pub static CARD: CardDef = CardDef {

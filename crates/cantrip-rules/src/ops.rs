@@ -4543,13 +4543,35 @@ pub fn choose_new_targets(cx: &mut Cx, of: Target, chooser: PlayerId) -> R<()> {
     Ok(())
 }
 
+/// What `change_target` may change each target to, legal targets all.
+#[derive(Clone, Copy)]
+pub enum NewTarget {
+    Any,
+    /// Only one this allows: "the new target must be a player".
+    Where(fn(&dyn Query, Target) -> bool),
+    /// Only this permanent: "to this creature".
+    This(ObjectId),
+}
+
+impl NewTarget {
+    fn allows(self, q: &dyn Query, t: Target) -> bool {
+        match self {
+            NewTarget::Any => true,
+            NewTarget::Where(new) => new(q, t),
+            NewTarget::This(to) => t == Target::Object(to),
+        }
+    }
+}
+
 /// "Change the target of target spell or ability" (CR 115.7a), a spell or an ability on the stack: each target must be changed
 /// to another legal target (its current one is never offered), and must be if it can be. If any target has no other legal
 /// target, none changes (CR 115.7a, 115.7e). A target with exactly one other choice is changed without asking. Legality is the
 /// spell's or ability's own (its source and controller); `chooser` is who answers. Each new target becomes a target. An
 /// effect that says what the new target must be ("The new target must be a player": Rebound, Reflecting Mirror) gives it as
-/// `new`: a target is then changed only to another legal one `new` allows, and none is changed if any target has none.
-pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(&dyn Query, Target) -> bool>) -> R<()> {
+/// `new`: a target is then changed only to another legal one `new` allows, and none is changed if any target has none. One that
+/// names the new target itself ("change the target of target spell ... to this creature": Muck Drubb) gives the object
+/// (`NewTarget::This`): every target becomes it or none does, and nothing happens if it has left the battlefield.
+pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: NewTarget) -> R<()> {
     // Where a player leaves the game as it is chosen (CR 104.3a), what can be changed to what is worked out again without what
     // left with them (CR 800.4a): a target already chosen may be gone, or have nowhere left to go.
     let (at, mut item, changed) = 'anew: loop {
@@ -4559,6 +4581,23 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(
         // Its targets are judged as the spell or ability it is (CR 607.5).
         let asker = crate::resolve::item_targeting_asker(&*cx, &item);
         let all = cx.s().targets(&item).to_vec();
+        // What the targets are judged with: where the new one is given, the final set is known, and only that is judged (CR
+        // 115.7e).
+        let judged = match new {
+            NewTarget::This(to) => {
+                if !live(cx.s(), to) || !cx.s().obj(to).zone.is(ZoneKind::Battlefield) {
+                    return Ok(());
+                }
+                // One instance of "target" can't have it twice (CR 115.3).
+                let spec_of = cx.s().spec_of(&item);
+                let chosen: Vec<usize> = (0..count).filter(|&slot| all[slot] != Target::None).collect();
+                if chosen.iter().enumerate().any(|(n, &slot)| chosen[..n].iter().any(|&other| spec_of[other] == spec_of[slot])) {
+                    return Ok(());
+                }
+                all.iter().map(|&t| if t == Target::None { t } else { Target::Object(to) }).collect()
+            }
+            NewTarget::Any | NewTarget::Where(_) => all.clone(),
+        };
         // Nobody is asked anything when some target has nowhere else to go, since then nothing changes at all.
         let mut options: Vec<Vec<Target>> = Vec::with_capacity(count);
         for slot in 0..count {
@@ -4569,14 +4608,17 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(
             }
             let Some((spec, slot_player)) = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot) else { return Ok(()) };
             let others: Vec<Target> =
-                crate::targets::item_target_candidates(cx, &asker, &spec, &all[..slot], &item, slot_player)
+                crate::targets::item_target_candidates(cx, &asker, &spec, &judged[..slot], &item, slot_player)
                     .into_iter()
-                    .filter(|&t| t != all[slot] && new.is_none_or(|new| new(&*cx, t)) && fits_together(cx, &item, &all, slot, &spec, t))
+                    .filter(|&t| t != all[slot] && new.allows(cx, t) && fits_together(cx, &item, &judged, slot, &spec, t))
                     .collect();
             if others.is_empty() {
                 return Ok(());
             }
             options.push(others);
+        }
+        if let NewTarget::This(_) = new {
+            break (at, item, judged);
         }
         let mut changed = all.clone();
         for (slot, others) in options.into_iter().enumerate() {
