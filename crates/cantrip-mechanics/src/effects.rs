@@ -2447,6 +2447,19 @@ pub fn you_mill_then_draw<const MILL: u32, const DRAW: u32>(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "Tap [the targets]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a): the targeted
+/// permanents still legal are tapped together, then each is held tapped through the next untap step of whoever controls it by
+/// then, one that was already tapped as much as one this taps. Tamiyo, Field Researcher and Snow Day print it.
+pub fn tap_targets_and_keep_them_tapped(g: &mut dyn Game, item: &StackItem) {
+    let permanents = crate::targets::legal_objects(g, item);
+    g.tap_together(&permanents);
+    instruction(g, |g| {
+        for &permanent in &permanents {
+            g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+        }
+    });
+}
+
 /// "Discard any number of cards, then draw that many cards plus one" (CR 701.9, 121.1): the controller chooses how many as it
 /// resolves, none included, the discards happen together, and the draw is one more than the cards actually discarded - a card a
 /// replacement kept in the hand is not counted. Brass's Tunnel-Grinder (when it enters) and Colossus of the Blood Age (when it
@@ -4031,6 +4044,21 @@ pub fn first_target_gains_flying(g: &mut dyn Game, item: &StackItem) -> Result<(
     first_target_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Flying]).0 }>(g, item)
 }
 
+/// "Target creature loses flying until end of turn" (CR 611.2a, 613.1f): the ability's first target. A target no longer legal loses
+/// nothing (CR 608.2b). Adarkar Windform, Radjan Spirit and Canopy Claws print it.
+pub fn first_target_loses_flying(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        g.add_effect(item.object, creature, EffectKind::LoseKeywords(Keywords::of(&[Keyword::Flying])), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// "Target creature gains first strike until end of turn" (CR 702.7b, 611.2a), as `first_target_gains_flying`. Which targets are
+/// allowed is the card's own. Ohran Yeti (a snow creature) and Advance Scout print it.
+pub fn first_target_gains_first_strike(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    first_target_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::FirstStrike]).0 }>(g, item)
+}
+
 /// "Target creature gains hexproof until end of turn" (CR 702.11b, 611.2a): the ability's first target. A target no longer legal gains
 /// nothing (CR 608.2b). Saru, Unthreatened and Plumecreed Escort print it.
 pub fn first_target_gains_hexproof(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -4051,6 +4079,12 @@ pub fn this_gains_deathtouch(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 /// ({1}{G}) and Moopsy ({2}) print it.
 pub fn this_gains_reach(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     this_gains_until_end_of_turn(g, item, Keyword::Reach)
+}
+
+/// "This creature gains shroud until end of turn" (CR 702.18a): `this_gains_until_end_of_turn` for shroud. Frost Raptor, Morphling
+/// and Giant Crab print it.
+pub fn this_gains_shroud(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gains_until_end_of_turn(g, item, Keyword::Shroud)
 }
 
 /// "This creature gains indestructible until end of turn" (CR 702.12b): `this_gains_until_end_of_turn` for indestructible.
