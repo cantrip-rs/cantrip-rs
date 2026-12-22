@@ -1,0 +1,48 @@
+# Sibsig Host: "each player" is every player in a three-player game (CR 101.4), so Bot2 and Bot3 each mill three and the controller,
+# Bot1, mills three too. The engine gives Bot1 one draw before it casts here (as in the Nimana Skydancer scenario), so its library is
+# 9 before the mill and 6 after it (17 cards less the 7 in hand is 10, less the one draw is 9, less the mill of three is 6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Sibsig Host
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sibsig Host.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 6
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 10
+Bot3.Graveyard.Count = 3
+Bot3.Library.Count = 10
