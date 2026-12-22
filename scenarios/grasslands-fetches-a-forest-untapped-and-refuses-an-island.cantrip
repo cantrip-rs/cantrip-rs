@@ -1,0 +1,32 @@
+# Grasslands: "This land enters tapped. {T}, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield,
+# then shuffle." On turn 3 the Grasslands is sacrificed as a cost; the Forest found enters untapped. Islands are in the library and are refused.
+
+[Bot1 Deck]
+Grasslands
+Island x3
+Mountain x3
+Mountain
+Forest
+Island x2
+Plains
+Mountain x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grasslands.Play
+? Bot1.Battlefield.Grasslands.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Grasslands.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Island)
+! Bot1.Search(Forest; Plains)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Grasslands
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Shuffles = 1
