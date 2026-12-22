@@ -1,0 +1,52 @@
+# Bot2's Memnite and Bot3's Ornithopter, each the only nonland permanent its controller has, both go back to their
+# owners' hands. Each opponent then discards a card: Bot2 its Shock, Bot3 the Ornithopter just returned.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Sol Ring
+Discovery // Dispersal
+Memnite
+Island x12
+
+[Bot2 Deck]
+Memnite
+Shock
+Plains x15
+
+[Bot3 Deck]
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Discovery // Dispersal.Cast(Ability: Dispersal)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+Bot3.Choose(Ornithopter)
+Bot2.Choose(Shock)
+Bot3.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield =
+Bot3.Battlefield =
+Bot2.Graveyard = Shock
+Bot3.Graveyard = Ornithopter

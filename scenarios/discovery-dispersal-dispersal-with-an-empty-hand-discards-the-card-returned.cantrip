@@ -1,0 +1,50 @@
+# Bot2 has no card in hand. The return is made before the discard, so the only permanent it controls beside lands,
+# Memnite of mana value 0 (the greatest, as its Plains have 0 too), goes to its hand and is the card it discards. Blue
+# and red mana with three more don't cast Dispersal.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Sol Ring
+Discovery // Dispersal
+Mox Jet
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains x14
+
+[Variant]
+Bot2: hand 1
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Discovery // Dispersal.Cast(Ability: Dispersal; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Discovery // Dispersal.Cast(Ability: Dispersal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Plains; Plains
+Bot2.Graveyard = Memnite
+Bot2.Hand =
