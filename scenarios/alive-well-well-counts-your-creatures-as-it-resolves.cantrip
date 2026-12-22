@@ -1,0 +1,41 @@
+# Well alone, {W}: the creatures are counted as it resolves (CR 608.2h). Bot1 has three when it casts Well, Bot2 returns the
+# Memnite to its hand in response, and Bot1 gains 4 for the two left.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Memnite
+Phyrexian Walker
+Alive // Well
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alive // Well.Cast(Ability: Well)
+? Stack.Well.ManaValue = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield = Mox Pearl; Ornithopter; Phyrexian Walker
