@@ -16,11 +16,6 @@ static EXILE_THE_TOP: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
-/// "Tap target creature with flying" (CR 701.26a, 115.1).
-fn creature_with_flying(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::CREATURE.filter)(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).keywords.has(Keyword::Flying))
-}
-
 fn tap_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     g.tap(creature);
@@ -40,7 +35,7 @@ fn grow_if_a_snow_land_was_exiled(g: &mut dyn Game, item: &StackItem) -> Result<
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(cost("{U}").and(part(&EXILE_THE_TOP, 1)), tap_it, "{U}, Exile the top card of your library: Tap target creature with flying.")
-            .targets(&[target(creature_with_flying)]),
+            .targets(&[targets::CREATURE_WITH_FLYING]),
         ability(
             cost("{U}").and(part(&EXILE_THE_TOP, 1)),
             grow_if_a_snow_land_was_exiled,

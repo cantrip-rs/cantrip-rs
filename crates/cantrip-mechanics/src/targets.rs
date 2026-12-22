@@ -972,7 +972,7 @@ fn creature_without_flying_attacking_you_filter(q: &dyn Query, asker: &Asker, t:
 pub const CREATURE_WITHOUT_FLYING_ATTACKING_YOU: TargetSpec = target(creature_without_flying_attacking_you_filter);
 
 /// "Target creature with flying" (CR 115.1, 702.9), read from its computed characteristics. Bow of Nylea, Pawpatch
-/// Formation, Glorious Decay, Warg Tactics and Konstrari Charm print it.
+/// Formation, Glorious Decay, Warg Tactics, Konstrari Charm and Storm Elemental print it.
 pub const CREATURE_WITH_FLYING: TargetSpec = target(creature_with_flying_filter);
 
 /// The filter of `ARTIFACT_ENCHANTMENT_OR_CREATURE_WITH_FLYING`, for a slot that is "up to one" of them.
