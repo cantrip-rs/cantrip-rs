@@ -1,0 +1,38 @@
+# Partner with Chakram Retriever (CR 702.124j): Chakram Slinger enters, Bot1 targets itself, cannot take a second Slinger,
+# reveals the Retriever and puts it into its hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Chakram Slinger
+Island x3
+Chakram Slinger
+Chakram Retriever
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chakram Slinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Chakram Slinger)
+Bot1.Search(Chakram Retriever)
+? Bot1.Revealed = Chakram Retriever
+
+[Expect]
+Bot1.Hand = Chakram Retriever; Island; Island; Island
+Bot1.Shuffles = 1
