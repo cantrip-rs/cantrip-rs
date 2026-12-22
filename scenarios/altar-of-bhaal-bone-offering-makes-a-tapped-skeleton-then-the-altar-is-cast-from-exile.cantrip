@@ -1,0 +1,51 @@
+# Altar of Bhaal // Bone Offering (CR 716): Bone Offering ({2}{B}) creates a tapped 4/1 black Skeleton with menace, and Altar of Bhaal
+# is exiled. On turn 5 the Altar is cast from exile for {1}{B}.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Altar of Bhaal
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Altar of Bhaal.Cast(Ability: Bone Offering)
+Bot1.Pass
+Bot2.Pass
+? Exile = Altar of Bhaal
+? Bot1.Battlefield.Skeleton Token.Power = 4
+? Bot1.Battlefield.Skeleton Token.Tapped = true
+? Bot1.Battlefield.Skeleton Token.Toughness = 1
+? Bot1.Battlefield.Skeleton Token.Keywords = Menace
+? Bot1.Battlefield.Skeleton Token.Colors = Black
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Exile.Altar of Bhaal.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Skeleton Token.Power = 4

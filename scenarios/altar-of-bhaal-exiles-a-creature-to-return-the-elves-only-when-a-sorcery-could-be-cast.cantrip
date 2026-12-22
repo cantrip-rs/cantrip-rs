@@ -1,0 +1,74 @@
+# Altar of Bhaal: "{2}{B}, {T}, Exile a creature you control: Return target creature card from your graveyard to the battlefield.
+# Activate only as a sorcery." Bot2 bolts Llanowar Elves on turn 2. On turn 5 the Altar exiles Grizzly Bears to return the Elves. On
+# turn 4, Bot2's turn, the ability is refused.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Swamp
+Altar of Bhaal
+Grizzly Bears
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Altar of Bhaal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Forest; Swamp; Altar of Bhaal; Grizzly Bears
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Altar of Bhaal.Activate(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Altar of Bhaal.Activate(Llanowar Elves)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Graveyard.Count = 0
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Altar of Bhaal.Power = (absent)
