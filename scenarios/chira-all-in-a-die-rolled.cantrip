@@ -1,0 +1,42 @@
+# Chira, All In: Strength-Testing Hammer has Bot1 roll a die as the equipped Memnite attacks, and that triggers Chira.
+
+[Bot1 Deck]
+Chira, All In
+Strength-Testing Hammer
+Memnite
+Black Lotus
+Mox Ruby
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chira, All In.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strength-Testing Hammer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Strength-Testing Hammer.Activate(Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Chira, All In.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Treasure Token.Tapped = true
