@@ -1,0 +1,66 @@
+# Alpine Guide (CR 701.21a): "When this creature leaves the battlefield, sacrifice a Mountain." The Guide attacks on turn 5 (it must) and
+# Bot2 kills it before damage with two Shocks from a Mox Ruby and a Mountain (3 toughness, 2 + 2 damage). Bot1 then sacrifices its only
+# Mountain, the one the Guide fetched; the three Moxes are not Mountains and stay.
+
+[Bot1 Deck]
+Alpine Guide
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Shock
+Shock
+Mox Ruby
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alpine Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Alpine Guide > Bot2)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Alpine Guide)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Alpine Guide)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Mox Jet
+Bot1.Graveyard = Mountain; Alpine Guide
+Bot2.Life = 20

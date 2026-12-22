@@ -1,0 +1,44 @@
+# Alpine Guide (CR 508.1d): "This creature attacks each combat if able." On turn 5, the first turn it can attack (it was cast on turn 3),
+# Bot1 may not declare no attackers: the empty declaration is refused. Bot2 has no creatures, so the Guide's 3 combat damage goes through.
+
+[Bot1 Deck]
+Alpine Guide
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island
+Island
+Island
+Island
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Alpine Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Alpine Guide > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Alpine Guide.Tapped = true
