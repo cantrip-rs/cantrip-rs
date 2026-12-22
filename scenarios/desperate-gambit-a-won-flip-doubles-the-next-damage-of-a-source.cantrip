@@ -1,0 +1,43 @@
+# Desperate Gambit: a source Bot1 controls is chosen as it resolves (Bot2's Lightning Bolt, below on the stack, is refused): Bot1's own Lightning Bolt. The flip is won, so it deals 6; Bot2's still deals 3.
+
+[Bot1 Deck]
+Desperate Gambit
+Lightning Bolt
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Hand.Desperate Gambit.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Stack.Lightning Bolt)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
