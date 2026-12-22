@@ -1,0 +1,53 @@
+# Deeproot Historian: "Merfolk and Druid cards in your graveyard have retrace" (CR 702.81a). Axebane Guardian is a Human Druid, not an
+# Elf (CR 205.3), so it is retrace-eligible only through its Druid type. First Contact mills it on turn 3; on turn 5 Bot1 casts it
+# from the graveyard for {2}{G}, paid by its three Forests, discarding an Island as the retrace cost (CR 702.81a).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Deeproot Historian
+First Contact
+Forest
+Island
+Forest
+Island
+Mindspring Merfolk
+Axebane Guardian
+Ornithopter
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Deeproot Historian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.First Contact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Axebane Guardian.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ornithopter.Cast
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Deeproot Historian; Forest; Forest; Forest; Axebane Guardian
+Bot1.Graveyard.Count = 6
