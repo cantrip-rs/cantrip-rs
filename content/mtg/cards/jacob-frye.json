@@ -1,0 +1,8 @@
+{
+  "name": "Jacob Frye",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Partner with Evie Frye (When this creature enters, target player may put Evie into their hand from their library, then shuffle.)\nWhenever one or more Assassins you control deal combat damage to a player, exile up to one target Assassin card or card with freerunning from your graveyard. If you do, copy it. You may cast the copy."
+}

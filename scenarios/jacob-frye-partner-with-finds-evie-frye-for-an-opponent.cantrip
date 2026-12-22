@@ -1,0 +1,33 @@
+# Partner with Evie Frye (CR 702.124j): Jacob enters, Bot1 targets Bot2, who takes Evie Frye out of its own library and
+# cannot take the Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Jacob Frye
+Island x18
+
+[Bot2 Deck]
+Island x7
+Memnite
+Evie Frye
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jacob Frye.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Memnite)
+Bot2.Search(Evie Frye)
+? Bot2.Revealed = Evie Frye
+
+[Expect]
+Bot2.Hand.Evie Frye.Power = 2
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

@@ -1,0 +1,62 @@
+# Jacob, an Assassin, has just dealt combat damage to Bot2, so the copy of Brotherhood Ambushers ({4}{B}) may be cast for
+# its freerunning cost, {3}{B} (CR 702.173a, 707.12): four mana pay it exactly. The card stays exiled and a 6/3 token
+# attacks no one this turn.
+
+[Bot1 Deck]
+Black Lotus
+Jacob Frye
+Mox Jet
+Mox Ruby
+Faithless Looting
+Brotherhood Ambushers
+Memnite
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jacob Frye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Brotherhood Ambushers; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Jacob Frye > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Brotherhood Ambushers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Freerunning)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Brotherhood Ambushers.Power = 6
+Exile = Brotherhood Ambushers
+Bot2.Life = 17
