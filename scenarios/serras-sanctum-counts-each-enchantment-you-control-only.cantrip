@@ -1,0 +1,40 @@
+# Serra's Sanctum: "{T}: Add {W} for each enchantment you control." Bot1 controls Exploration and Burgeoning, Bot2 a third enchantment. The
+# Sanctum adds {W}{W}: Bot2's Exploration, the Moxen and the Sanctum itself are not counted.
+[Bot1 Deck]
+Serra's Sanctum
+Mox Emerald x2
+Exploration
+Burgeoning
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Exploration
+Island x20
+
+[Actions]
+Bot1.Hand.Serra's Sanctum.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Burgeoning.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Emerald; Exploration
+[T3 Bot1.Main1]
+Bot1.Battlefield.Serra's Sanctum.Activate(Ability: #1)
+? Bot1.Mana = {W}{W}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Serra's Sanctum.Tapped = true
