@@ -1,0 +1,44 @@
+# Rimebound Dead's {S} regeneration shield is paid by a Snow-Covered Island: the lethal damage from Lightning Bolt is
+# replaced by destruction that is regenerated, so the Dead is tapped with no damage and stays on the battlefield. The pool
+# is empty after paying, which proves the whole {S} was paid (CR 701.19, 107.4h).
+
+[Bot1 Deck]
+Rimebound Dead
+Swamp
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rimebound Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rimebound Dead)
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Rimebound Dead.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rimebound Dead.Power = 1
+Bot1.Battlefield.Rimebound Dead.Tapped = true
+Bot1.Battlefield.Rimebound Dead.Damage = 0
+Bot2.Graveyard = Lightning Bolt

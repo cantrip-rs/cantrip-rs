@@ -1,0 +1,42 @@
+# Rimebound Dead's {S} is not paid by the Swamp's black mana: with only a Swamp to pay, the regeneration activation is
+# refused, the Swamp's {B} stays in the pool, and Lightning Bolt's lethal damage destroys the Dead (CR 107.4h, 701.19).
+
+[Bot1 Deck]
+Rimebound Dead
+Swamp
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rimebound Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rimebound Dead)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Rimebound Dead.Activate(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Rimebound Dead
+Bot2.Graveyard = Lightning Bolt
