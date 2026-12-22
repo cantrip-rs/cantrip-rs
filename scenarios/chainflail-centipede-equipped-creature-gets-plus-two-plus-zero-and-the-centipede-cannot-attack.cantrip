@@ -1,0 +1,66 @@
+# Chainflail Centipede, Reconfigure {2}: "Whenever ... equipped creature attacks, it gets +2/+0 until end of turn." On turn 3 Bot1
+# reconfigures the Centipede onto Memnite with Mox Pearl and Mox Jet: exactly {2}, so the pool is empty after paying. The
+# attached Centipede is no creature (CR 702.151b), so it cannot attack; the equipped Memnite attacks alone and gets +2/+0: 3
+# damage, Bot2 20 -> 17. With only Mox Sapphire untapped, unattaching in the second main phase (cost {2}) is refused. On turn 4
+# the Memnite is 1/1 again. On turn 5 Pearl and Jet pay exactly {2} to unattach, the pool is empty, and Sapphire is still
+# untapped to add {U}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Chainflail Centipede
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chainflail Centipede.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chainflail Centipede.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Chainflail Centipede > Bot2)
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Chainflail Centipede.AttachedTo = Memnite
+! Bot1.Battlefield.Chainflail Centipede.Activate(Ability: Unattach; Mana: short)
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chainflail Centipede.Activate(Ability: Unattach)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+Bot1.Pass
+[T6 Bot2.Upkeep]
+? Bot1.Battlefield.Chainflail Centipede.Types = Artifact; Creature
+
+[Expect]
+Turn = 6
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Chainflail Centipede.Types = Artifact; Creature
