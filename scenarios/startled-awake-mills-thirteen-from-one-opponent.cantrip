@@ -1,0 +1,30 @@
+# Startled Awake in a three-player game: "target opponent" refuses Bot1 itself (CR 115.1). Bot3 mills thirteen cards (CR 701.17a)
+# and Bot2 none.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Startled Awake
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Startled Awake.Cast(Bot1)
+Bot1.Hand.Startled Awake.Cast(Bot3)
+Bot1.Pass
+
+[Expect]
+Bot3.Graveyard.Count = 13
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Startled Awake.Colors = Blue

@@ -1,0 +1,19 @@
+{
+  "name": "Startled Awake",
+  "manaCost": "{2}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent mills thirteen cards.\n{3}{U}{U}: Put this card from your graveyard onto the battlefield transformed. Activate only as a sorcery.",
+  "backFace": {
+    "name": "Persistent Nightmare",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Nightmare",
+    "power": 1,
+    "toughness": 1,
+    "oracleText": "Skulk (This creature can't be blocked by creatures with greater power.)\nWhen this creature deals combat damage to a player, return it to its owner's hand.",
+    "keywords": [
+      "Skulk"
+    ]
+  }
+}
