@@ -1,0 +1,75 @@
+# "Name Sticker" Goblin rolls a d20 for Bot1: Vrondiss (5/4) may deal 1 damage to itself, and that damage makes its enrage offer a 5/4
+# red and green Dragon Spirit (CR 603.5, 608.2d). Ornithopter and Llanowar Elves then block the token: damage to both at once is one
+# trigger (CR 603.2c, 510.2), and the token, alive with 1 damage, is sacrificed.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Mox Jet
+Vrondiss, Rage of Ancients
+"Name Sticker" Goblin
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Ornithopter
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vrondiss, Rage of Ancients.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand."Name Sticker" Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack = Vrondiss, Rage of Ancients
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Vrondiss, Rage of Ancients.Damage = 1
+? Stack = Vrondiss, Rage of Ancients
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Dragon Spirit Token.Power = 5
+? Bot1.Battlefield.Dragon Spirit Token.Toughness = 4
+? Bot1.Battlefield.Dragon Spirit Token.Colors = Green; Red
+? Bot1.Battlefield.Dragon Spirit Token.Subtypes = Dragon; Spirit
+? Bot1.Battlefield.Dragon Spirit Token#2 = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Dragon Spirit Token > Bot2)
+Bot2.Block(Ornithopter > Dragon Spirit Token; Llanowar Elves > Dragon Spirit Token)
+Bot1.AssignDamage(Dragon Spirit Token > Ornithopter: 4; Dragon Spirit Token > Llanowar Elves: 1)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+? Bot1.Battlefield.Dragon Spirit Token.Damage = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Spirit Token = (absent)
+Bot1.Battlefield.Vrondiss, Rage of Ancients.Damage = 0
+Bot2.Graveyard = Llanowar Elves; Ornithopter

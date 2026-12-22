@@ -1,0 +1,8 @@
+{
+  "name": "Vrondiss, Rage of Ancients",
+  "manaCost": "{3}{R}{G}",
+  "type": "Legendary Creature — Dragon Barbarian",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Enrage — Whenever Vrondiss is dealt damage, you may create a 5/4 red and green Dragon Spirit creature token with \"When this token deals damage, sacrifice it.\"\nWhenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself."
+}
