@@ -1,0 +1,8 @@
+{
+  "name": "Skirsdag High Priest",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Morbid — {T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token with flying. Activate only if a creature died this turn."
+}

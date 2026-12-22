@@ -1,0 +1,43 @@
+# Skirsdag High Priest: {T} taps the Priest, so it cannot be one of the "two untapped creatures you control" as well. Bot2's
+# Memnite died this turn, but Bot1 has one other creature, and Bot2's Ornithopter is not Bot1's: the cost cannot be paid (CR
+# 118.3, 602.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Skirsdag High Priest
+Lightning Bolt
+Ornithopter
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skirsdag High Priest.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+! Bot1.Battlefield.Skirsdag High Priest.Activate(Cost: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Demon Token = (absent)
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Skirsdag High Priest.Tapped = false
