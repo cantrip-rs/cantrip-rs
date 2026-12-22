@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::damage_each_opponent(g, item, 2);
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
-    greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &opponents)
+    greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &opponents).map(|_| ())
 }
 
 pub static CARD: CardDef = CardDef { spell: spell(&[], effect), ..oracle::CRACKLING_DOOM };

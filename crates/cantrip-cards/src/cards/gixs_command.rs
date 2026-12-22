@@ -39,7 +39,7 @@ fn destroy_small(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
 /// opponent, in turn order, when several tie; all of them sacrificed together.
 fn sacrifice_greatest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
-    greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &opponents)
+    greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &opponents).map(|_| ())
 }
 
 static MODAL: ModalDef = modes(&[

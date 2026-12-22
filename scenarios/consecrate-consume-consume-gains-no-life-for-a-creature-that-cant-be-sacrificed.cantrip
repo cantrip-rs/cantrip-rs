@@ -1,0 +1,68 @@
+# "You gain life equal to its power" is the power of the creature sacrificed. March of the Machines makes Bot2's Hithlain
+# Rope a 2/2, its greatest power, and the Rope can't be sacrificed (CR 101.2, 701.21a): Bot1's first Consume sacrifices
+# nothing and gains nothing. On turn 5 Grizzly Bears ties the Rope at 2: Bot2 can't choose the Rope and fail, so the
+# Bears are sacrificed and Bot1 gains 2.
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Consecrate // Consume
+Consecrate // Consume
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Sol Ring
+Hithlain Rope
+March of the Machines
+Forest
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Hithlain Rope.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.March of the Machines.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Hithlain Rope.Power = 2
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Consecrate // Consume.Cast(Ability: Consume; Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Consecrate // Consume.Cast(Ability: Consume; Bot2)
+Bot2.Pass
+! Bot2.Choose(Hithlain Rope)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Graveyard = Grizzly Bears; Mox Jet; Mox Sapphire; Black Lotus

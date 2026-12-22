@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// their creatures tied for the greatest power, and the picks are sacrificed together.
 fn sacrifice_greatest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let bled: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller && history::lost_life_this_turn(g, p)).collect();
-    greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &bled)
+    greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &bled).map(|_| ())
 }
 
 pub static CARD: CardDef = CardDef {

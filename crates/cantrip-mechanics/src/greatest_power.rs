@@ -32,8 +32,9 @@ pub fn among_creatures_you_control_where(q: &dyn Query, player: PlayerId, keep: 
 /// "Each of `players` sacrifices a creature with the greatest power among creatures they control" (CR 701.21a, 208.1, 101.4):
 /// in the order given, each player still in the game picks one of their creatures tied for the greatest power as it is now (a
 /// creature that left the battlefield reads its last known power), and all the picks are sacrificed together as one action.
-/// Gix's Command (each opponent) and Consumed by Greed (target opponent) ask it.
-pub fn sacrifice_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId, players: &[PlayerId]) -> Result<(), Suspend> {
+/// What was sacrificed is returned, as `sacrifice_chosen` returns it: nothing where the greatest can't be sacrificed (CR 101.2).
+/// Gix's Command (each opponent) and Consumed by Greed (target opponent) ask it; Consume reads the sacrificed creature's power.
+pub fn sacrifice_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId, players: &[PlayerId]) -> Result<LeftBattlefield, Suspend> {
     let mut doomed: Vec<(PlayerId, ObjectId)> = Vec::new();
     crate::players::each_in_turn(g, players, |g, who| {
         let mine: Vec<(ObjectId, i32)> = g
@@ -50,6 +51,5 @@ pub fn sacrifice_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId,
         }
         Ok(())
     })?;
-    g.sacrifice_each(&doomed);
-    Ok(())
+    Ok(g.sacrifice_each(&doomed))
 }

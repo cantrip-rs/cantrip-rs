@@ -17,7 +17,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         each_opponent_sacrifices(g, item.controller, item.object, 1, is_a_creature)
     } else {
         let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
-        greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &opponents)
+        greatest_power::sacrifice_one_with_the_greatest_power(g, item.object, &opponents).map(|_| ())
     }
 }
 
