@@ -1,0 +1,40 @@
+# Mind Games with buyback needs four mana. Two Islands and Mox Ruby make three, and no other mana source is on the battlefield or
+# in hand (the rest of the hand is Ornithopters), so the buyback is not payable (CR 118.8, 608.2n). The cast without it goes
+# ahead: Bot2's Memnite becomes tapped, and the card goes to the graveyard.
+
+[Bot1 Deck]
+Island
+Island
+Mox Ruby
+Mind Games
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mind Games.Cast(Bot2.Battlefield.Memnite; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mind Games.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Mind Games
+Bot2.Battlefield.Memnite.Tapped = true
