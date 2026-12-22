@@ -1,0 +1,46 @@
+# Samurai of the Pale Curtain has bushido 1 (CR 702.45a): it blocks Bot2's Gray Ogre (2/2), triggers once and as a 3/3
+# survives the 2 damage. The Ogre it kills is exiled. On turn 5 it is a 2/2 again.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Samurai of the Pale Curtain
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gray Ogre
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Samurai of the Pale Curtain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Gray Ogre > Bot1)
+Bot1.Block(Samurai of the Pale Curtain > Gray Ogre)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Samurai of the Pale Curtain.Power = 3
+? Bot1.Battlefield.Samurai of the Pale Curtain.Toughness = 3
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Samurai of the Pale Curtain.Damage = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Samurai of the Pale Curtain.Power = 2
+Bot1.Battlefield.Samurai of the Pale Curtain.Toughness = 2
+Exile = Gray Ogre
