@@ -1,0 +1,11 @@
+{
+  "name": "Brimstone Vandal",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Devil",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nIf it's neither day nor night, it becomes day as this creature enters.\nWhenever day becomes night or night becomes day, this creature deals 1 damage to each opponent.",
+  "keywords": [
+    "Menace"
+  ]
+}

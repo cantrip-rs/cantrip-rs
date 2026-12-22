@@ -1,0 +1,41 @@
+# Brimstone Vandal: it is night on turn 3 as Bot1 casts its second one. The game is day or night already, so nothing
+# becomes day as it enters (CR 732.1), and neither Vandal triggers: Bot2 has lost 1 life, to the first one as night
+# fell.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Brimstone Vandal
+Brimstone Vandal
+Mountain x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brimstone Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+[T3 Bot1.Upkeep]
+? DayNight = Night
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Life = 19
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brimstone Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Brimstone Vandal; Brimstone Vandal
+? DayNight = Night
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+DayNight = Night
+Bot2.Life = 19
