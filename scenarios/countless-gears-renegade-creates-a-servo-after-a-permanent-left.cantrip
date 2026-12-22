@@ -1,0 +1,41 @@
+# Countless Gears Renegade: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, create a 1/1 colorless Servo
+# artifact creature token." Bot1 sacrifices Black Lotus (WWW) and casts the 2/2 for {1}{W}; the trigger makes the Servo (CR 207.2c, 603.4, 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Countless Gears Renegade
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Countless Gears Renegade.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Countless Gears Renegade.Power = 2
+Bot1.Battlefield = Countless Gears Renegade; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Servo Token
