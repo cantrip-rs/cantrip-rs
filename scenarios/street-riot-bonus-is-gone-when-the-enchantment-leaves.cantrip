@@ -1,0 +1,62 @@
+# Street Riot: "During your turn, creatures you control get +1/+0 and have trample." Turn 1: Bot1 casts Goblin Piker with Mountain and Mox Ruby, and Black Lotus.
+# Turn 3: Bot1 pays {4}{R} with Black Lotus (RRR), Mountain and Mox Ruby: its Piker is a 3/1 with trample. Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and
+# destroys the Riot with Disenchant: the Piker is a 2/1 with no trample, and the Riot is in Bot1's graveyard, next to the Lotus that was sacrificed.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Black Lotus
+Street Riot
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Street Riot.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 3
+? Bot1.Battlefield.Goblin Piker.Keywords = Trample
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Street Riot)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 2
+? Bot1.Battlefield.Goblin Piker.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Street Riot = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Goblin Piker.Toughness = 1
+Bot1.Battlefield.Goblin Piker.Keywords = (absent)

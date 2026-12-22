@@ -1,0 +1,45 @@
+# Trample (CR 702.19b): Goblin Piker attacks as a 3/1 and Bot2's Memnite blocks it: 1 damage kills the blocker and 2 go to Bot2.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Goblin Piker
+Street Riot
+Mountain
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Street Riot.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Piker > Bot2)
+Bot2.Block(Memnite > Goblin Piker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Goblin Piker = (absent)

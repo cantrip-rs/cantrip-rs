@@ -1,0 +1,6 @@
+{
+  "name": "Street Riot",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment",
+  "oracleText": "During your turn, creatures you control get +1/+0 and have trample."
+}
