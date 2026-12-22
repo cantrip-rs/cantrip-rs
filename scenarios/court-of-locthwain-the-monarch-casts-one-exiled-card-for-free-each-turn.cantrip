@@ -1,0 +1,43 @@
+# Bot2's top card is exiled in each of Bot1's upkeeps: Centaur Courser, then Grizzly Bears. With no mana, on turn 5 the
+# monarch casts the Courser, exiled two turns before, without paying; that was the one spell of the turn, so Grizzly
+# Bears can't be cast until turn 7. The Forest exiled on turn 7 can be played as a land.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Court of Locthwain
+Swamp x4
+Swamp x30
+
+[Bot2 Deck]
+Forest x8
+Centaur Courser
+Forest
+Grizzly Bears
+Forest x2
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Court of Locthwain.Cast
+[T3 Bot1.Main1]
+? Exile = Centaur Courser
+[T5 Bot1.Main1]
+? Exile = Centaur Courser; Grizzly Bears
+Bot1.Exile.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Centaur Courser.Power = 3
+! Bot1.Exile.Grizzly Bears.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Exile.Forest.Play
+? Bot1.Battlefield.Forest.Tapped = false
+? Exile.Count = 0
+[T7 Bot1.Main2]
