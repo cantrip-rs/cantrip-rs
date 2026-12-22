@@ -1,0 +1,54 @@
+# Migratory Greathorn goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Migratory Greathorn's abilities each time (CR 702.140e), and "whenever this
+# creature mutates" triggers for each of the two (CR 702.140d). Each finds a basic land and puts it onto the battlefield tapped:
+# a Mountain, then an Island. The search doesn't take Rootbound Crag, a land that isn't basic, and may find nothing at all (CR
+# 701.23b).
+
+[Bot1 Deck]
+Ornithopter
+Migratory Greathorn
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Forest
+Island
+Mountain
+Rootbound Crag
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Migratory Greathorn.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Search(Rootbound Crag)
+Bot1.Search(Mountain)
+? Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Forest; Island; Mountain; Sea-Dasher Octopus
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Sea-Dasher Octopus.Power = 2
