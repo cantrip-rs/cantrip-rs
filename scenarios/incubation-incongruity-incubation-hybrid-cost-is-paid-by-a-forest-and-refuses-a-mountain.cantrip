@@ -1,0 +1,49 @@
+# Incubation's {G/U} is one hybrid symbol: green or blue pays it, red does not. On turn 1 Bot1 has only a Mountain, so Incubation is
+# refused before the Mountain is tapped and again after it is tapped (Mana: short). On turn 3 the Forest is played and pays it
+# exactly; the Mountain, untapped again, adds nothing to the cost. Bot1 looks at the top five (Grizzly Bears is taken) after
+# drawing an Island on turn 3, so the library goes 23 -> 16 (opening hand) -> 15 (draw) -> 14 (five looked at, four back).
+
+[Bot1 Deck]
+Mountain
+Incubation // Incongruity
+Forest
+Plains
+Plains
+Plains
+Plains
+Island
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Giant Growth
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Incubation // Incongruity.Cast(Ability: Incubation; Mana: short)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Incubation // Incongruity.Cast(Ability: Incubation; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Incubation // Incongruity.Cast(Ability: Incubation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Lightning Bolt; Ornithopter; Giant Growth; Mountain)
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 14
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Mountain; Forest

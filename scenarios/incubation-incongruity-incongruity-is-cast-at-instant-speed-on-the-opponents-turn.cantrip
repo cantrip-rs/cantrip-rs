@@ -1,0 +1,52 @@
+# Incongruity is an instant, so it can be cast on another player's turn: Bot1 leaves Forest, Mox Emerald and Island
+# untapped on turn 3 and casts Incongruity on turn 4, during Bot2's own precombat main phase, at Bot2's Memnite. Memnite is exiled and
+# Bot2 gets the Frog Lizard (CR 701.13, 111.2). Incubation is a sorcery and is refused on turn 4 (CR 307.1) even with the mana to pay.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Island
+Incubation // Incongruity
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Hand.Incubation // Incongruity.Cast(Ability: Incubation)
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Incubation // Incongruity.Cast(Bot2.Battlefield.Memnite; Ability: Incongruity)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield = Island; Frog Lizard Token
+Bot2.Battlefield.Frog Lizard Token.Power = 3
+Bot2.Battlefield.Frog Lizard Token.Toughness = 3
+Bot2.Battlefield.Frog Lizard Token.Token = true
