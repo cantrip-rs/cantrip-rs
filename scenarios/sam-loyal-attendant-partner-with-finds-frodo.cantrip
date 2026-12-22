@@ -1,0 +1,38 @@
+# Partner with Frodo, Adventurous Hobbit (CR 702.124j): Sam enters, Bot1 targets itself, cannot take the Memnite, reveals
+# Frodo and puts him into its hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Sam, Loyal Attendant
+Island x3
+Memnite
+Frodo, Adventurous Hobbit
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sam, Loyal Attendant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Frodo, Adventurous Hobbit)
+? Bot1.Revealed = Frodo, Adventurous Hobbit
+
+[Expect]
+Bot1.Hand = Frodo, Adventurous Hobbit; Island; Island; Island
+Bot1.Shuffles = 1

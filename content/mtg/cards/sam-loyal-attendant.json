@@ -1,0 +1,8 @@
+{
+  "name": "Sam, Loyal Attendant",
+  "manaCost": "{1}{G}{W}",
+  "type": "Legendary Creature — Halfling Peasant",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Partner with Frodo, Adventurous Hobbit (When this creature enters, target player may put Frodo into their hand from their library, then shuffle.)\nAt the beginning of combat on your turn, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nActivated abilities of Foods you control cost {1} less to activate."
+}
