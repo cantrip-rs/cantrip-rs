@@ -1,0 +1,17 @@
+{
+  "name": "Faerie Guidemother",
+  "manaCost": "{W}",
+  "type": "Creature — Faerie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Gift of the Fae",
+    "manaCost": "{1}{W}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Target creature gets +2/+1 and gains flying until end of turn. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
