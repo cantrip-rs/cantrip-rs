@@ -1,0 +1,35 @@
+# Desperate Gambit: the flip is lost and Lightning Bolt's damage is prevented (CR 615.8). A second Bolt is another source, and deals its 3.
+
+[Bot1 Deck]
+Desperate Gambit
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain
+Mox Jet
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt#1.Cast(Bot2)
+Bot1.Hand.Desperate Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
