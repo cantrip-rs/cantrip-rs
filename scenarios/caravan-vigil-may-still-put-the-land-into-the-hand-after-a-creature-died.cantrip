@@ -1,0 +1,39 @@
+# Caravan Vigil, morbid: "You may put that card onto the battlefield instead". Bot1's Memnite died this turn, but Bot1 declines,
+# so the card is put into the hand (CR 608.2c, 608.2d).
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Lightning Bolt
+Memnite
+Caravan Vigil
+Mox Jet
+Mox Pearl
+Taiga
+Plains
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Caravan Vigil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+Bot1.Decline
+? Bot1.Revealed = Plains
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Ruby
+Bot1.Hand = Mox Jet; Mox Pearl; Plains
+Bot1.Shuffles = 1
