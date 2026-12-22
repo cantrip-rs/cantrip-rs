@@ -1,0 +1,43 @@
+# Armillary Sphere: "up to two" lets the search find none (CR 701.23b). The library here holds no basic land (Volcanic Island is
+# nonbasic, Sol Ring is not a land) after the turn-3 draw, so Bot1 declines with Search(): the Sphere is sacrificed, nothing is
+# revealed, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Armillary Sphere
+Island
+Island
+Island
+Island
+Island
+Volcanic Island
+Sol Ring
+Alesha's Vanguard
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Armillary Sphere.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Armillary Sphere.Activate
+? Bot1.Mana =
+Bot1.Search()
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Graveyard = Armillary Sphere
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
