@@ -1,0 +1,38 @@
+# Phyrexian {U/P} (CR 107.4f): with no blue source Bot1 pays the {U/P} with 2 life (20 -> 18). Flying (CR 702.9b): Bot2's Memnite,
+# an artifact creature without flying or reach, may not block the Thopter, so the 2 damage reaches Bot2 (20 -> 18).
+
+[Bot1 Deck]
+Spined Thopter
+Mox Pearl
+Mox Jet
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spined Thopter.Cast
+Bot1.Modes(1)
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spined Thopter > Bot2)
+! Bot2.Block(Memnite > Spined Thopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
