@@ -1,0 +1,55 @@
+# Sail into the West ({2}{G}{U}): "If return gets more votes, each player returns up to two cards from their graveyard to their hand, then
+# you exile Sail into the West." Wheel of Fortune has filled the graveyards. Bot1 and Bot3 vote return; Bot1 returns two cards, Bot2 one
+# and Bot3 none, and Sail into the West is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Wheel of Fortune
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island x2
+Sail into the West
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sail into the West.Cast
+Bot1.Modes(return)
+Bot2.Modes(embark)
+Bot3.Modes(return)
+! Bot1.Choose(Black Lotus; Wheel of Fortune; Island)
+Bot1.Choose(Black Lotus; Wheel of Fortune)
+Bot2.Choose(Memnite)
+Bot3.Choose()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Black Lotus; Wheel of Fortune; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard = Island; Island
+Bot2.Hand.Count = 8
+Bot2.Graveyard.Count = 6
+Bot3.Hand.Count = 7
+Bot3.Graveyard.Count = 7
+Exile = Sail into the West
