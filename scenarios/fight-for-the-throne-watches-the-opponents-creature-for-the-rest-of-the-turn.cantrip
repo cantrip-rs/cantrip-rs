@@ -1,0 +1,56 @@
+# Bot1's Memnite dies in the fight with Bot2's Centaur Courser, which is not the creature watched. Lightning Bolt kills
+# the Courser later in the turn, and Bot1 becomes the monarch.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Mox Emerald
+Mox Jet
+Mox Ruby
+Fight for the Throne
+Lightning Bolt
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Forest x5
+Forest x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fight for the Throne.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Centaur Courser.Damage = 2
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T4 Bot2.Main1]
