@@ -1733,6 +1733,25 @@ pub fn exile_until(
     (exiled, None)
 }
 
+/// "`player` exiles cards from the top of their library until they have exiled cards with total mana value `least` or greater"
+/// (CR 701.13a, 608.2c): one card at a time, X counting as 0 (CR 202.3e), until the mana values of those that really reached
+/// exile add up to `least` or the library has no more cards. A card a replacement effect sent elsewhere was not exiled: it adds
+/// nothing and is not among the cards returned, which are in the order exiled. Dream Harvest (5), Improvisation Capstone (4) and
+/// Tasha's Hideous Laughter (20) print it.
+pub fn exile_until_total_mana_value(g: &mut dyn Game, player: PlayerId, least: u32) -> Vec<ObjectId> {
+    let mut exiled = Vec::new();
+    let mut total = 0;
+    while total < least {
+        let Some(top) = g.state().library_top(player) else { break };
+        let moved = g.exile(top);
+        if g.obj(moved).zone.is(ZoneKind::Exile) {
+            total += g.mana_value(moved);
+            exiled.push(moved);
+        }
+    }
+    exiled
+}
+
 /// "`player` exiles cards from the top of their library until they exile a nonland card" (CR 701.13a), whichever it is: the
 /// nonland card, if there was one. Etali, Primal Conqueror, Black Widow, Super-Spy and Krang & Shredder print it.
 pub fn exile_until_any_nonland(g: &mut dyn Game, player: PlayerId, by: Option<Linked>) -> Option<ObjectId> {

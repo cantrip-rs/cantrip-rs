@@ -1769,7 +1769,7 @@ pub fn gain_life_equal_to_subject_toughness(g: &mut dyn Game, item: &StackItem) 
 /// "You gain life equal to its toughness" (CR 119.3, 608.2h) for one creature, named by what the ability resolves with (a creature that died, one that entered, one that was
 /// sacrificed as a cost or by the effect): its toughness as the layers make it, or as it last existed on the battlefield if it has left. A permanent that is not a creature has no
 /// toughness (CR 208.3) and gains nothing; neither does a toughness not above zero. `gain_life_equal_to_subject_toughness` (the trigger's
-/// subject) and Tribute to Hunger (the creature the opponent sacrificed) use it.
+/// subject), Tribute to Hunger (the creature the opponent sacrificed) and Condemn (`player` is that creature's controller) use it.
 pub fn gain_life_equal_to_toughness_of(g: &mut dyn Game, player: PlayerId, creature: ObjectId) -> Result<(), Suspend> {
     let chars = g.chars(creature);
     if !chars.is(CardType::Creature) {
