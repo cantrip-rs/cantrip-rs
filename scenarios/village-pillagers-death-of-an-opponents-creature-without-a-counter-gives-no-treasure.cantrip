@@ -1,0 +1,67 @@
+# Village Pillagers' treasure trigger (CR 603.2, 700.4) needs the creature an opponent controls to have a counter on it as it last
+# was on the battlefield. Pillagers is out on turn 3 with nothing to damage. Bot2 casts Llanowar Elves on turn 4 (Mox Emerald) and
+# Infernal Grasp destroys it (Bot2 pays 2 life). It died with no counter, so Bot1 gets no Treasure token.
+
+[Bot1 Deck]
+Black Lotus
+Village Pillagers
+Mountain x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Infernal Grasp
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Village Pillagers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Village Pillagers.Power = 5
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Village Pillagers.Power = 5
+Bot2.Life = 18
