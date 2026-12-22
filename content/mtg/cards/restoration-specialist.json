@@ -1,0 +1,8 @@
+{
+  "name": "Restoration Specialist",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dwarf Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{W}, Sacrifice this creature: Return up to one target artifact card and up to one target enchantment card from your graveyard to your hand."
+}
