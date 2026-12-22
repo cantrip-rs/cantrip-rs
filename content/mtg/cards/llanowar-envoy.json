@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Envoy",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{1}{G}: Add one mana of any color."
+}

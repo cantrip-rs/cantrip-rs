@@ -1,0 +1,34 @@
+# Llanowar Envoy: "{1}{G}: Add one mana of any color." Turn 1 Bot1 casts the Envoy off three Moxen, one of them green (Mox Emerald). With only the
+# untapped Island (blue) the ability is refused: a wrong colour cannot pay {G}. On turn 3 Mox Emerald's G and the Island's
+# mana pay {1}{G} and the ability makes red, the colour Bot1 chooses as it resolves.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Envoy
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Llanowar Envoy.Cast
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Llanowar Envoy.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Llanowar Envoy.Activate(Ability: {1}{G}: Add one mana of any color; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Mox Emerald.Tapped = true
