@@ -2490,7 +2490,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
                 }
             }
         }
-        // The static abilities a static ability gave a permanent (CR 613.1f), each at the later of the permanent's
+        // The static abilities a static ability, its own or another's, gave a permanent (CR 613.1f), each at the later of the permanent's
         // timestamp and its giver's (CR 613.7a): found among the abilities each permanent has once layer 6 is done, where
         // some static ability could give abilities.
         if static_grants_present(cards, state) {
@@ -2516,10 +2516,13 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
                         continue;
                     }
                     let givers = *givers.get_or_insert_with(|| givers_in(cx, holder));
-                    if givers[slot].object == ObjectId::NONE {
+                    // The permanent's own static ability gives as another's does: `from`, as `object` is none for what it gives
+                    // out of its own text (CR 607.1a). One no entry gave is none of these.
+                    let from = givers[slot].from;
+                    if from == ObjectId::NONE {
                         continue;
                     }
-                    let timestamp = state.obj(holder).timestamp.max(state.obj(givers[slot].object).timestamp);
+                    let timestamp = state.obj(holder).timestamp.max(state.obj(from).timestamp);
                     let by = given_ability(cards, state, holder, ability, givers[slot]);
                     let words = given_text(cards, state, holder, ability, givers[slot]);
                     let since = givers[slot].by.stamp;

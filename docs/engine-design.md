@@ -568,7 +568,8 @@ searches only the values those players have. An activated ability's defined X is
   One of layer 6 comes into being in layer 6 itself, once the entry that gives it has applied, and joins the entries still
   to apply; from 7a on the ones an object still has once layer 6 is done apply (so "loses all abilities" later in timestamp
   order takes them) - to it alone, with it as their source, or to what they affect (`granted_static_ability`, The Irencrag's
-  "Equipped creature gets +3/+3") - each at the later of its object's timestamp and its giver's. One of an earlier layer is
+  "Equipped creature gets +3/+3") - each at the later of its object's timestamp and its giver's. One the object's own static
+  ability gives it (Sedge Sliver, a Sliver itself) is one of them (`Giver::from`). One of an earlier layer is
   refused at table construction: it would come into being after its layer was done.
 - **New timestamps (613.7d-g).** An object's timestamp (`Obj::timestamp`) is given as it enters a zone, and given anew,
   on the battlefield, by `GameState::give_new_timestamp` alone, from each event the rules name: an Aura, Equipment or
