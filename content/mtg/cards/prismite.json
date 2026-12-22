@@ -1,0 +1,8 @@
+{
+  "name": "Prismite",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}: Add one mana of any color."
+}

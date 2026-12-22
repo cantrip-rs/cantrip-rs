@@ -1,0 +1,29 @@
+# Prismite: "{2}: Add one mana of any color." Turn 1 Bot1 casts the Prismite off two Moxen. With only the Island untapped the ability is refused, one mana short
+# of {2}. On turn 3 the Island and Mox Jet pay {2} and the ability makes green.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Prismite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prismite.Cast
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Prismite.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Prismite.Activate(Ability: {2}: Add one mana of any color; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Count = 4
