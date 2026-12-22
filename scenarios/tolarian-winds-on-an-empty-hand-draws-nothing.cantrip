@@ -1,0 +1,31 @@
+# Tolarian Winds as the last card in hand: it is cast with an empty hand, so nothing is discarded and "draw that many" draws zero.
+# Black Lotus pays {1}{U} and is sacrificed to do so. Every other card was cast as a free Mox before Winds.
+
+[Bot1 Deck]
+Mox Sapphire
+Tolarian Winds
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Hand.Count = 1
+Bot1.Hand.Tolarian Winds.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 2
