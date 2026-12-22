@@ -1,0 +1,33 @@
+# Tempt with Vengeance with X 1 and two opponents: Bot2 accepts and Bot3 declines. Bot1 creates one hasty Elemental, then one more for
+# Bot2's acceptance: two, not three. Bot2 creates one, and it has haste. Bot3 creates none.
+
+[Bot1 Deck]
+Black Lotus
+Tempt with Vengeance
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x17
+
+[Bot3 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Vengeance.Cast(X: 1)
+Bot2.Accept
+Bot3.Decline
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Elemental Token; Elemental Token
+Bot2.Battlefield = Elemental Token
+Bot2.Battlefield.Elemental Token.Keywords = Haste
+Bot2.Battlefield.Elemental Token.Colors = Red
+Bot2.Battlefield.Elemental Token.Power = 1
+Bot2.Battlefield.Elemental Token.Toughness = 1
+Bot2.Battlefield.Elemental Token.Types = Creature
+Bot3.Battlefield =

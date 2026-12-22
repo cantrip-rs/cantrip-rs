@@ -1,0 +1,22 @@
+# Tempt with Vengeance with X = 0: Bot2 accepts, but zero Elementals are created, for Bot2 and for Bot1 alike.
+
+[Bot1 Deck]
+Black Lotus
+Tempt with Vengeance
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Vengeance.Cast(X: 0)
+Bot2.Accept
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield =
+Bot2.Battlefield =

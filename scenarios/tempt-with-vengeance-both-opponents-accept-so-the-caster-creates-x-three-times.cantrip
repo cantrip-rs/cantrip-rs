@@ -1,0 +1,26 @@
+# Tempt with Vengeance with X 1: "For each opponent who does, create X" of them. Bot2 and Bot3 both accept, so Bot1, with the first one,
+# has three Elementals, and each opponent has one.
+
+[Bot1 Deck]
+Black Lotus
+Tempt with Vengeance
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Vengeance.Cast(X: 1)
+Bot2.Accept
+Bot3.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Elemental Token; Elemental Token; Elemental Token
+Bot2.Battlefield = Elemental Token
+Bot3.Battlefield = Elemental Token
