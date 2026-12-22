@@ -1,0 +1,6 @@
+{
+  "name": "Satyr's Cunning",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Create a 1/1 red Satyr creature token with \"This token can't block.\"\nEscape—{2}{R}, Exile two other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+}
