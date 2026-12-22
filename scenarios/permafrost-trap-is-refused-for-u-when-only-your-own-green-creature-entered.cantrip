@@ -1,0 +1,33 @@
+# Permafrost Trap: on turn 3 Bot1 casts its own Llanowar Elves; Bot2 has no green creature entering. A green creature entering under
+# the caster's own control does not satisfy "an opponent had a green creature enter", so the {U} alternative is refused and the
+# Trap stays in hand. The Elves are Bot1's own, so Bot2 gets no tapped creature.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Permafrost Trap
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Permafrost Trap.Cast(Ability: Pay {U})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Life = 20
+Bot2.Life = 20
