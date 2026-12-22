@@ -1858,7 +1858,7 @@ pub trait Game: Query {
     fn reflexive_trigger_about(&mut self, source: ObjectId, controller: PlayerId, ability: AbilityRef, objects: &[ObjectId]);
     /// It becomes day (CR 732.1): every daybound or nightbound permanent whose face disagrees is turned over. Nothing if
     /// it already is day; a game that has had a designation always has one. A permanent turned over applies its face's "as
-    /// this transforms" ability (CR 701.27i), which may ask a question.
+    /// this transforms" ability (CR 701.27i), which may ask a question. Then, if it was night, `Event::DayNightChanged` is told.
     fn become_day(&mut self) -> Result<(), Suspend>;
     fn become_night(&mut self) -> Result<(), Suspend>;
     /// Records that the controller of `item`, the triggered ability resolving, did what it lets them do only once each turn (CR

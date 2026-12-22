@@ -657,6 +657,10 @@ pub enum Event {
     /// `player`'s speed became `speed` (CR 702.179): set to 1 by the state-based action (CR 704.5aa), or increased
     /// (CR 702.179c-d). Never for an increase that changed nothing.
     SpeedChanged { player: PlayerId, speed: u8 },
+    /// Day became night or night became day (CR 732.1a: "the game losing the day designation and gaining the night designation",
+    /// or the reverse), `now` the designation gained: recorded once for each change, after every permanent the change
+    /// turns over (CR 702.145c, 702.145f). A game that was neither becoming day or night is no such change and is not recorded.
+    DayNightChanged { now: DayNight },
     /// `player` lost the game (CR 104.3), and why: recorded as they leave it (CR 800.4a). `had` is what they had just before
     /// they did, which an effect that asks about them reads from then on (CR 800.4i; `Query::permanents_of`, `hand_of`,
     /// `graveyard_of`): none where the game ended with the loss, so that nothing of theirs went anywhere.
@@ -976,7 +980,7 @@ impl Event {
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
+            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
         }
     }
 }
@@ -1117,6 +1121,8 @@ impl EventMask {
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
     /// A choice made as a spell or ability resolved (CR 101.4b, `Event::Chose`): recorded only, for what the players know.
     pub const CHOSE: EventMask = EventMask(1 << 83);
+    /// Day became night or night became day (CR 732.1a).
+    pub const DAY_NIGHT_CHANGED: EventMask = EventMask(1 << 84);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -1252,6 +1258,7 @@ impl EventMask {
             Event::CollectedEvidence { .. } => EventMask::COLLECTED_EVIDENCE,
             Event::DamagePrevented { .. } => EventMask::DAMAGE_PREVENTED,
             Event::SpeedChanged { .. } => EventMask::SPEED_CHANGED,
+            Event::DayNightChanged { .. } => EventMask::DAY_NIGHT_CHANGED,
             // "When [a player] loses the game" (CR 603.10f): Shinryu, Transcendent Rival's Burning Chains. A drawn game
             // ends it, and nothing is left to trigger.
             Event::GameLost { .. } => EventMask::GAME_OVER,

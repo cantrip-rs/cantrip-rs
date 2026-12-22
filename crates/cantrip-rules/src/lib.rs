@@ -437,6 +437,8 @@ mod control_look_back_tests;
 #[cfg(test)]
 mod bent_event_tests;
 #[cfg(test)]
+mod day_night_event_tests;
+#[cfg(test)]
 mod discover_event_tests;
 #[cfg(test)]
 mod explore_event_tests;

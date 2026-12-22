@@ -24,6 +24,7 @@
 //! | an ability item gone from the stack               | `AbilityResolvedEvent`                              |
 //! | a player's `lost`, the outcome                    | `PlayerLostEvent`, `GameEndedEvent`                 |
 //! | monarch, extra turns                              | `MonarchBecameEvent`, `ExtraTurnAddedEvent`         |
+//! | the game's day or night (first gained or changed) | `DayNightBecameEvent`                               |
 //! | `DieRolled` (the result, modifiers applied)        | `DieRolledEvent`                                    |
 //! | `CoinFlipped`                                     | `CoinFlippedEvent`                                  |
 //! | `TurnEnded` (an effect ended the turn, CR 725.1)   | `TurnEndedEvent`                                    |
@@ -33,7 +34,7 @@
 //!
 //! Not told, because the engine has no event or state for it: untaps, shuffles (`LibraryShuffledEvent`), where a scry
 //! put the cards (`LibraryArrangedEvent`; a surveil's arrive as moves), cycling and discard-as-cost as such (they arrive as moves), extra phases,
-//! day and night, a random player chosen (`ChosenAtRandom` is a bare index; the effect that chose says what), fizzling (`SpellFizzledEvent`), retractions (a cast given up is never
+//! a random player chosen (`ChosenAtRandom` is a bare index; the effect that chose says what), fizzling (`SpellFizzledEvent`), retractions (a cast given up is never
 //! published), counters other than lore, damage to players as such (life covers it), mana abilities, combat
 //! declarations as log lines (combat is in the view).
 //!
@@ -76,6 +77,8 @@ pub enum Proto {
     Lost { player: PlayerId, reason: LossReasonView },
     Ended { outcome: GameOutcomeView, winning_team: i32, draw_reason: DrawReasonView },
     Monarch { player: PlayerId },
+    /// The game became day or night (CR 732.1), from neither or from the other.
+    DayNight { now: DayNight },
     ExtraTurn { player: PlayerId, count: i32 },
     /// Entries told earlier that no longer stand: a mana ability taken back, and with it what it was told to have done.
     Retracted { sequences: Vec<u64> },
@@ -119,6 +122,7 @@ pub struct Tracker {
     lost: Vec<bool>,
     ended: bool,
     monarch: Option<PlayerId>,
+    day_night: DayNight,
     extra_turns: usize,
     /// What made the latest log record, and the sequence the first entry it made was or will be given: a resolution
     /// that stopped to ask a question carries on in a later collection.
@@ -157,6 +161,7 @@ impl Tracker {
             last_step: None,
             active: game.state.turn.active,
             life: game.state.players.iter().map(|p| p.life).collect(),
+            day_night: game.state.turn.day_night,
             lost: vec![false; game.state.players.len()],
             ..Default::default()
         }
@@ -367,6 +372,10 @@ impl Tracker {
                 self.monarch = Some(p);
                 out.push(Proto::Monarch { player: p });
             }
+        }
+        if state.turn.day_night != self.day_night {
+            self.day_night = state.turn.day_night;
+            out.push(Proto::DayNight { now: self.day_night });
         }
         if state.extra_turns.len() > self.extra_turns {
             for t in &state.extra_turns[self.extra_turns..] {
@@ -696,6 +705,7 @@ impl Teller<'_> {
                 sequences: sequences.iter().map(|&s| s as i64).collect(),
             })),
             Proto::Monarch { player } => Some(GameEventView::MonarchBecameEvent(MonarchBecameEvent { player: seat(*player) })),
+            Proto::DayNight { now } => Some(GameEventView::DayNightBecameEvent(DayNightBecameEvent { designation: day_night_view(*now) })),
             Proto::ExtraTurn { player, count } => {
                 Some(GameEventView::ExtraTurnAddedEvent(ExtraTurnAddedEvent { player: seat(*player), count: *count }))
             }

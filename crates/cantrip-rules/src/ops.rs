@@ -2229,8 +2229,10 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
         chosen_option: _,
         chosen_number: _,
         chosen_object: _,
-        // What happens as it arrives, which nothing that only judges it does (`emblem_as_it_arrives`, `copy_effects_trigger`).
+        // What happens as it arrives, which nothing that only judges it does (`emblem_as_it_arrives`, `day_night::as_it_arrives`,
+        // `copy_effects_trigger`).
         emblem: _,
+        becomes_day: _,
         copied: _,
         // What "enters with X counters" read: the X the permanent keeps is its spell's (`HandedOn::x`).
         x: _,
@@ -2314,6 +2316,7 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     cx.st().zone_push(Zone::BATTLEFIELD, id);
     if arrival != Arrival::Judged {
         emblem_as_it_arrives(cx, entering, id);
+        crate::day_night::as_it_arrives(cx, entering);
         copy_effects_trigger(cx, entering, id);
         // CR 303.4f, 301.5e: it entered attached to something, so it became attached to it.
         told.extend(entered_attached(cx, id));

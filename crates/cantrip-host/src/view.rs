@@ -61,6 +61,14 @@ pub fn zone_owner(zone: Zone) -> i32 {
     }
 }
 
+pub fn day_night_view(designation: DayNight) -> DayNightView {
+    match designation {
+        DayNight::Neither => DayNightView::Neither,
+        DayNight::Day => DayNightView::Day,
+        DayNight::Night => DayNightView::Night,
+    }
+}
+
 pub fn step_view(step: Step) -> TurnStepView {
     match step {
         Step::Untap => TurnStepView::Untap,
@@ -648,7 +656,7 @@ impl<'a> Projector<'a> {
                 Some(r) if matches!(r.kind, RequestKind::Priority { .. }) => seat(r.player),
                 _ => 0,
             },
-            day_night: DayNightView::Neither,
+            day_night: day_night_view(s.turn.day_night),
             ..Default::default()
         };
         match s.outcome {
