@@ -1,0 +1,44 @@
+# Hope Tender's {1}, {T} ability untaps a target land: a creature is refused as the target. On turn 5 the Forest tapped for {1} is untapped
+# again by the ability. The Tender was tapped, not exerted, so it untaps on turn 7.
+
+[Bot1 Deck]
+Forest
+Hope Tender
+Forest x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hope Tender.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Hope Tender.Activate(Ability: Untap target land.; Bot1.Battlefield.Hope Tender)
+Bot1.Battlefield.Hope Tender.Activate(Ability: Untap target land.; Bot1.Battlefield.Forest#1)
+? Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Forest#1.Tapped = false
+? Bot1.Battlefield.Hope Tender.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Hope Tender.Tapped = false
+
+[Expect]
+Turn = 7

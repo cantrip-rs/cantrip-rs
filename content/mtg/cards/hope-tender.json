@@ -1,0 +1,8 @@
+{
+  "name": "Hope Tender",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}, {T}: Untap target land.\n{1}, {T}, Exert this creature: Untap two target lands. (An exerted creature won't untap during your next untap step.)"
+}
