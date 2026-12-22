@@ -1,0 +1,55 @@
+# Phoenix of Ash escapes for {2}{R}{R} and exiles three *other* cards (CR 702.138a), then "escapes with a +1/+1 counter" (CR
+# 702.138c). Turn 1: a Mountain pays one Faithless Looting, which discards Phoenix and an Island. Turn 3: a second Mountain
+# and a Sol Ring (mana for the escape) are played, and a second Looting discards two Islands. Five other cards are then in
+# the graveyard. Turn 5: Island plus two Mountains and Sol Ring pay {2}{R}{R}; three others are exiled, two remain, and
+# Phoenix returns as a 3/3 with one counter.
+
+[Bot1 Deck]
+Phoenix of Ash
+Faithless Looting
+Faithless Looting
+Mountain
+Mountain
+Sol Ring
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Phoenix of Ash; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Phoenix of Ash.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting#1; Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phoenix of Ash.Power = 3
+Bot1.Battlefield.Phoenix of Ash.Toughness = 3
+Bot1.Battlefield.Phoenix of Ash.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phoenix of Ash.Keywords = Flying; Haste
+Bot1.Graveyard.Count = 2
+Exile.Count = 3
+Bot2.Life = 20
