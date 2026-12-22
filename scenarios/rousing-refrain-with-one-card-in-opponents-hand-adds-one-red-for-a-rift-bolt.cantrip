@@ -1,0 +1,66 @@
+# Rousing Refrain cast from hand on turn nine with five Mountains, targeting Bot2. Bot2 holds exactly one card at that point: it casts
+# six Memnites on turn two and plays one Island a turn after that, so the one card left is an Island. Rousing adds one red mana
+# (CR 106.4), which pays the {R} suspend cost of Rift Bolt in the same main phase, so Rift Bolt is exiled with one time counter
+# (CR 702.62a). Without that mana the suspend is refused.
+
+[Bot1 Deck]
+Rousing Refrain
+Rift Bolt
+Mountain x19
+
+[Bot2 Deck]
+Memnite x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Hand.Rousing Refrain.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rift Bolt.Suspend
+? Bot1.Exile.Rift Bolt.Counters.Time = 1
+
+[Expect]
+Bot2.Life = 20
+Exile.Count = 2
+Bot1.Exile.Rousing Refrain.Counters.Time = 3
+Bot1.Exile.Rift Bolt.Counters.Time = 1
+Bot2.Hand.Count = 1
