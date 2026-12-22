@@ -331,6 +331,13 @@ pub fn instants_and_sorceries_cast_this_turn(q: &dyn Query, player: PlayerId) ->
     q.history().casts_by(player).filter(|c| c.is(CardType::Instant) || c.is(CardType::Sorcery)).count()
 }
 
+/// "The number of spells you've cast this turn from anywhere other than your hand" (CR 601.2a): the casts of this turn by
+/// `player` that were not from their own hand (`from_your_hand`), counted as they were cast, the spell being cast among them. A copy
+/// was not cast (CR 707.10), so it is none of them. Surge of Brilliance and Impending Flux print it.
+pub fn spells_cast_this_turn_from_outside_your_hand(q: &dyn Query, player: PlayerId) -> usize {
+    q.history().casts_by(player).filter(|cast| !from_your_hand(q, cast, player)).count()
+}
+
 /// Revolt (CR 207.2c): whether a permanent `player` controlled left the battlefield this turn. The leaving object's
 /// row is as it was when it left, so its controller then is read from it.
 pub fn permanent_left_battlefield_this_turn(q: &dyn Query, player: PlayerId) -> bool {
