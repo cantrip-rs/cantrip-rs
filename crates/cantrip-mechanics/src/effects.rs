@@ -3749,14 +3749,6 @@ pub fn that_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
-/// "That player discards a card" (CR 701.9b): the player a trigger fired about (its subject), who chooses the card; nothing from an
-/// empty hand. Abyssal Specter, Helm of the Ghastlord and Necrogoyf print it.
-pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(player) = item.subject.player() else { return Ok(()) };
-    crate::discard_chosen(g, player, item.object, 1)?;
-    Ok(())
-}
-
 /// "Remove all counters from `permanent`" (CR 122.1, 122.8): every kind it has, all of each. Vampire Hexmage (a target) and
 /// Enchanted River's Grasp (the enchanted creature) print it.
 pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) {
