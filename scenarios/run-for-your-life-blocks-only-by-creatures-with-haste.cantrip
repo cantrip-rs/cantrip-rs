@@ -1,0 +1,45 @@
+# "They can't be blocked this turn except by creatures with haste." (CR 509.1b, 611.2c): Run for Your Life gives Bot1's
+# Raging Goblin haste and the block restriction. Bot2's Llanowar Elves has no haste, so the block is refused and the
+# Goblin's one damage goes through.
+
+[Bot1 Deck]
+Run for Your Life
+Raging Goblin
+Mountain
+Island
+Mountain
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Run for Your Life.Cast
+Bot1.Target(Raging Goblin)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Raging Goblin > Bot2)
+! Bot2.Block(Llanowar Elves > Raging Goblin)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Raging Goblin.Keywords = Haste

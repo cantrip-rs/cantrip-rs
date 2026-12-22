@@ -1,0 +1,53 @@
+# Run for Your Life escapes for {2}{U}{R} and exiles four *other* cards (CR 702.138a). Turn 1: Mountain, a free Ornithopter
+# (the creature the spell can target), and a Faithless Looting that discards Run for Your Life and an Island. Turn 3: a
+# second Looting discards two Islands, so five other cards are in the graveyard. Turn 5: Island, Mountain and Sol Ring pay
+# {2}{U}{R}; four others are exiled and one remains. Run for Your Life resolves: the Ornithopter gains haste until end of
+# turn.
+
+[Bot1 Deck]
+Run for Your Life
+Faithless Looting
+Faithless Looting
+Mountain
+Mountain
+Ornithopter
+Sol Ring
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Run for Your Life; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Run for Your Life.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting#1; Faithless Looting#2; Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+Bot1.Graveyard.Count = 2
+Exile.Count = 4
+Bot2.Life = 20

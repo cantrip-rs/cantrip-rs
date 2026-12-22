@@ -1,0 +1,35 @@
+# Run for Your Life cast from hand for {U}{R} (not escape) gives the Ornithopter haste until end of turn and goes to the
+# graveyard on its own, exiling nothing. Turn 1: Mountain and a free Ornithopter. Turn 3: Island, then Island and Mountain
+# pay {U}{R} and Run for Your Life targets the Ornithopter.
+
+[Bot1 Deck]
+Run for Your Life
+Island
+Mountain
+Mountain
+Ornithopter
+Sol Ring
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Run for Your Life.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+Bot1.Graveyard.Count = 1
+Exile.Count = 0
+Bot2.Life = 20

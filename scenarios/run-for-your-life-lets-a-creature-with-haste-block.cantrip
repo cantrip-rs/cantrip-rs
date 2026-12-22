@@ -1,0 +1,45 @@
+# "Except by creatures with haste" (CR 509.1b): after Run for Your Life on Bot1's Raging Goblin, Bot2's own Raging Goblin,
+# which has haste, may block it. The two 1/1s trade and Bot2 takes no damage.
+
+[Bot1 Deck]
+Run for Your Life
+Raging Goblin
+Mountain
+Island
+Mountain
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Run for Your Life.Cast
+Bot1.Target(Bot1.Battlefield.Raging Goblin)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Raging Goblin > Bot2)
+Bot2.Block(Raging Goblin > Raging Goblin)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Raging Goblin; Run for Your Life
+Bot2.Graveyard = Raging Goblin
