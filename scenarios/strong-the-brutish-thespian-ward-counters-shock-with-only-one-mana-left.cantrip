@@ -1,0 +1,42 @@
+# Ward {2} (CR 702.21a): Bot2 Shocks Strong with only one more mana, one less than the ward cost. The Shock is countered, so Strong is
+# dealt no damage and nobody gets a rad counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Strong, the Brutish Thespian
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Strong, the Brutish Thespian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Strong, the Brutish Thespian)
+! Bot2.PayCost
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Strong, the Brutish Thespian.Damage = 0
+Bot1.Battlefield.Strong, the Brutish Thespian.Power = 7
+Bot1.Rad = (absent)
+Bot2.Graveyard = Shock

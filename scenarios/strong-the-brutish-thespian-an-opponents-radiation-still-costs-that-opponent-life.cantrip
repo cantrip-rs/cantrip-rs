@@ -1,0 +1,54 @@
+# The Wise Mothman gives each player a rad counter. Bot2's radiation mills a nonland card and Bot2 loses 1 life: Strong speaks of its own
+# controller only. Bot1's mills one too and Bot1 gains 1 (CR 729.1a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Strong, the Brutish Thespian
+The Wise Mothman
+Mox Emerald
+Mox Sapphire
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x2
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Strong, the Brutish Thespian.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Wise Mothman.Cast
+[T3 Bot1.Main2]
+? Bot1.Rad = 1
+? Bot2.Rad = 1
+[T4 Bot2.Main2]
+? Bot2.Life = 19
+? Bot1.Life = 20
+[T5 Bot1.Main2]
+? Bot1.Life = 21
+
+[Expect]
+Bot2.Life = 19
+Bot2.Rad = (absent)
+Bot1.Life = 21
+Bot1.Rad = (absent)

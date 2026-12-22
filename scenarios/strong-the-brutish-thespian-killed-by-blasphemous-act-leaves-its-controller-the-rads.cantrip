@@ -1,0 +1,55 @@
+# Blasphemous Act (13 damage) kills Strong (7/7). Its enrage still resolves with Strong in the graveyard (CR 113.7a): Bot1 gets the three
+# rad counters, and there is nothing to put +1/+1 counters on. Without Strong, Bot1's radiation costs it 1 life for the one nonland card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Strong, the Brutish Thespian
+Island x2
+Island
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain
+Blasphemous Act
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Strong, the Brutish Thespian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Blasphemous Act.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Strong, the Brutish Thespian; Black Lotus
+Bot2.Pass
+Bot1.Pass
+? Bot1.Rad = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Rad = 2
+Bot1.Graveyard = Island; Ornithopter; Island; Strong, the Brutish Thespian; Black Lotus
