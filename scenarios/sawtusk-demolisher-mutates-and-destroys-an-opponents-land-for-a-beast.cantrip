@@ -1,0 +1,50 @@
+# Sawtusk Demolisher (6/6, mutate {3}{G}) is cast over Memnite on turn 7 with four Forests. "Whenever this creature mutates, destroy target
+# noncreature permanent. Its controller creates a 3/3 green Beast creature token" (CR 701.8a, 111.1): Bot1 targets Bot2's Island, which is
+# destroyed, and Bot2 (its controller) gets the Beast. Bot2 keeps its Memnite: Memnite + Beast = 2 permanents.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Sawtusk Demolisher
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Sawtusk Demolisher.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Island#1)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Beast Token.Power = 3
+Bot2.Battlefield.Beast Token.Toughness = 3
+Bot1.Battlefield.Count = 6
