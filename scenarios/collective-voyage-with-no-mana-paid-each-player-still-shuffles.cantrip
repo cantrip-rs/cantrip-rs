@@ -1,0 +1,25 @@
+# Collective Voyage: with no mana paid X is 0, and each player still searches and shuffles their library. Nobody finds a land.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Collective Voyage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Collective Voyage.Cast
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Sapphire
+Bot2.Battlefield =
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1

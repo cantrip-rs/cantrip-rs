@@ -1,0 +1,54 @@
+# Collective Voyage ({G}): "Each player searches their library for up to X basic land cards, where X is the total amount of mana paid
+# this way, puts them onto the battlefield tapped, then shuffles." Bot1 pays two mana, Bot2 one and Bot3 declines, so X is 3. Bot1
+# finds three basic lands (Tundra, a nonbasic land, is not one), Bot2 only one, and Bot3 none; all three shuffle.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Collective Voyage
+Island x5
+Tundra
+Forest
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Collective Voyage.Cast
+Bot1.PayCost(Times: 2)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost(Times: 1)
+Bot3.Decline
+! Bot1.Search(Tundra)
+Bot1.Search(Forest; Island; Island)
+Bot2.Search(Island)
+Bot3.Search()
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Sapphire; Forest; Island; Island
+Bot1.Battlefield.Forest.Tapped = true
+Bot2.Battlefield = Mox Ruby; Island
+Bot2.Battlefield.Island.Tapped = true
+Bot3.Battlefield = Mox Jet
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
+Bot3.Shuffles = 1
