@@ -1,0 +1,71 @@
+# Dirge Bat goes under Memnite, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is Memnite and then
+# the Octopus, but it has Dirge Bat's abilities each time (CR 702.140e), and "whenever this creature mutates" triggers for each
+# of the two (CR 702.140d). Bot1 may choose neither its own creature nor Bot2's Mox. The first destroys Bot2's planeswalker
+# Wrenn and Six, the second its Memnite; its Ornithopter stays. Flying comes from Dirge Bat alone.
+
+[Bot1 Deck]
+Memnite
+Dirge Bat
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Wrenn and Six
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dirge Bat.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Wrenn and Six)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Mox Emerald; Mox Ruby; Ornithopter
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Mox Ruby; Ornithopter
+Bot2.Graveyard = Memnite; Wrenn and Six
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate
