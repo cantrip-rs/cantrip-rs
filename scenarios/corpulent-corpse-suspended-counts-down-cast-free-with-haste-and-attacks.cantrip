@@ -1,0 +1,42 @@
+# Corpulent Corpse (Suspend 5-{B}, CR 702.62a): 5 time counters on it when exiled on turn 3; one comes off at each of Bot1's
+# upkeeps; the last comes off on turn 13 and it is cast without paying its mana cost. It has haste, so it attacks that turn.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Corpulent Corpse
+Swamp x17
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Corpulent Corpse.Suspend
+? Bot1.Exile.Corpulent Corpse.Counters.Time = 5
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Corpulent Corpse.Counters.Time = 4
+[T7 Bot1.Main1]
+? Bot1.Exile.Corpulent Corpse.Counters.Time = 3
+[T9 Bot1.Main1]
+? Bot1.Exile.Corpulent Corpse.Counters.Time = 2
+[T11 Bot1.Main1]
+? Bot1.Exile.Corpulent Corpse.Counters.Time = 1
+[T13 Bot1.Upkeep]
+Bot1.Accept
+[T13 Bot1.Main1]
+Bot1.Pass
+? Bot1.Battlefield.Corpulent Corpse.Keywords = Fear; Haste; Suspend
+Bot1.Attack(Corpulent Corpse > Bot2)
+[T13 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Corpulent Corpse.Tapped = true
