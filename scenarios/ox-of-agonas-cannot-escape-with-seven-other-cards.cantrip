@@ -1,0 +1,43 @@
+# Escape exiles eight *other* cards (CR 702.138a). The same turn 1 as the escape scenario, but the second Lightning Bolt
+# stays in hand: the graveyard holds Ox and only seven others (Lotus, both Lootings, one Bolt, three Islands), and on turn 3
+# the escape is refused for the cards though Mox Ruby and the Mountain pay {R}{R}. Nothing is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Faithless Looting
+Faithless Looting
+Lightning Bolt
+Lightning Bolt
+Ox of Agonas
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Ox of Agonas; Island)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 8
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Graveyard.Ox of Agonas.Cast(Ability: Escape; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 8
+Bot1.Graveyard.Ox of Agonas.Counters.PlusOnePlusOne = (absent)
+Exile.Count = 0
+Bot2.Life = 17
