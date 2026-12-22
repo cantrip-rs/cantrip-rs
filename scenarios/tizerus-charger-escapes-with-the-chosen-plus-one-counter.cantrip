@@ -1,0 +1,72 @@
+# Tizerus Charger escapes for {4}{B}, five mana without black being refused, and five other cards of the graveyard's eight.
+# It enters with the counter its controller chooses (CR 702.138c, 614.12a), here the +1/+1 counter: a 4/3 without flying.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Breaking // Entering
+Tizerus Charger
+Lightning Bolt
+Grizzly Bears
+Sol Ring
+Mountain
+Memnite
+Shock
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 9
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Tizerus Charger.Cast(Ability: Escape; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Tizerus Charger.Cast(Ability: Escape)
+Bot1.Choose(Grizzly Bears; Memnite; Mountain; Shock; Sol Ring)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(+1/+1 counter)
+? Turn = 5
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Tizerus Charger.Power = 4
+Bot1.Battlefield.Tizerus Charger.Toughness = 3
+Bot1.Battlefield.Tizerus Charger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tizerus Charger.Counters.Flying = (absent)
+Exile = Grizzly Bears; Memnite; Mountain; Shock; Sol Ring
+Bot1.Graveyard.Count = 3
