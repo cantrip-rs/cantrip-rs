@@ -1,0 +1,8 @@
+{
+  "name": "Murderous Redcap",
+  "manaCost": "{2}{B/R}{B/R}",
+  "type": "Creature — Goblin Assassin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, it deals damage equal to its power to any target.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+}
