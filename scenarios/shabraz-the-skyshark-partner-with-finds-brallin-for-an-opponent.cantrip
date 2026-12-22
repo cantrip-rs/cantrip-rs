@@ -1,0 +1,41 @@
+# Partner with Brallin, Skyshark Rider (CR 702.124j), printed without reminder text, is the same trigger: Bot1 targets Bot2,
+# who finds Brallin in its own library, cannot take the Memnite, and shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sol Ring
+Mox Pearl
+Shabraz, the Skyshark
+Island x15
+
+[Bot2 Deck]
+Island x7
+Memnite
+Brallin, Skyshark Rider
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shabraz, the Skyshark.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Memnite)
+Bot2.Search(Brallin, Skyshark Rider)
+? Bot2.Revealed = Brallin, Skyshark Rider
+
+[Expect]
+Bot2.Hand.Brallin, Skyshark Rider.Power = 3
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Battlefield.Shabraz, the Skyshark.Keywords = Flying

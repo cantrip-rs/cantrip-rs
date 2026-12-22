@@ -1,0 +1,11 @@
+{
+  "name": "Shabraz, the Skyshark",
+  "manaCost": "{3}{W}{U}",
+  "type": "Legendary Creature — Shark Bird",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Partner with Brallin, Skyshark Rider\nFlying\nWhenever you draw a card, put a +1/+1 counter on Shabraz and you gain 1 life.\n{W/U}: Target Human gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,63 @@
+# "Whenever you draw a card, put a +1/+1 counter on Shabraz and you gain 1 life." Turn 1: Ancestral Recall draws three
+# cards, one trigger each (CR 121.2): three counters and 23 life. Turn 2: Bot2's draws trigger nothing. Turn 3: Bot1 answers
+# its draw step's trigger by returning Shabraz to its hand: no counter goes on, and Bot1 still gains the 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Shabraz, the Skyshark
+Island
+Ancestral Recall
+Unsummon
+Island x15
+
+[Bot2 Deck]
+Island
+Ancestral Recall
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shabraz, the Skyshark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 3
+[T1 Bot1.Main2]
+? Bot1.Life = 23
+? Bot1.Battlefield.Shabraz, the Skyshark.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Shabraz, the Skyshark.Power = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Battlefield.Island.Activate
+[T2 Bot2.Main2]
+? Bot1.Life = 23
+[T3 Bot1.Draw]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Shabraz, the Skyshark)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Hand.Shabraz, the Skyshark.Power = 3
