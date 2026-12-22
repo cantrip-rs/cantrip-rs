@@ -1,0 +1,65 @@
+# Quantum Misalignment (CR 707.2, 707.9b, 704.5j, 702.88a): "Create a token that's a copy of target creature you control, except it isn't legendary.
+# Rebound." Turn 3: Norman Osborn (legendary, 1/1) is copied for {4}{U} as a non-legendary token; both stay (the legend rule does not
+# apply to a non-legendary copy). Bot2's Elvish Mystic is refused: it is not a creature Bot1 controls. Turn 5's upkeep: the rebound
+# copies Norman again, so Bot1 has the card, two tokens, and the Islands, Moxes (8 permanents).
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Norman Osborn
+Quantum Misalignment
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Norman Osborn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Quantum Misalignment.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Hand.Quantum Misalignment.Cast(Norman Osborn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Norman Osborn#1.Supertypes = Legendary
+? Bot1.Battlefield.Norman Osborn#1.Token = (absent)
+? Bot1.Battlefield.Norman Osborn#2.Supertypes = (absent)
+? Bot1.Battlefield.Norman Osborn#2.Token = true
+? Bot1.Battlefield.Norman Osborn#2.Power = 1
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Norman Osborn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Exile.Count = 0
+? Bot1.Graveyard = Quantum Misalignment
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 8
+Bot1.Graveyard = Quantum Misalignment
+Exile.Count = 0
