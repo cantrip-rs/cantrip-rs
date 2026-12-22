@@ -1,0 +1,67 @@
+# Brutal Suppression {R}: "Activated abilities of nontoken Rebels cost an additional 'Sacrifice a land' to activate" (CR 118.8,
+# 111.1). Barret, Avalanche Leader makes a 2/2 red Rebel token when Paradise Mantle enters, and its beginning-of-combat trigger
+# attaches the Mantle ("Equipped creature has '{T}: Add one mana of any color'") to a Rebel. On turn 3 the Mantle goes on the
+# token: the token taps for {G} and Bot1's Mountain stays, since a token is not taxed. On turn 5 the Mantle moves to Barret, a
+# nontoken Rebel: tapping it for {G} now sacrifices the Mountain. Taxing tokens too would cost the Mountain on turn 3.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Emerald
+Brutal Suppression
+Barret, Avalanche Leader
+Paradise Mantle
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brutal Suppression.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Barret, Avalanche Leader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rebel Token.Power = 2
+[T3 Bot1.BeginCombat]
+Bot1.Target(Paradise Mantle)
+Bot1.Target(Rebel Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paradise Mantle.AttachedTo = Rebel Token
+[T3 Bot1.Main2]
+Bot1.Battlefield.Rebel Token.Activate(Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Rebel Token.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = false
+? Bot1.Graveyard = Black Lotus
+[T5 Bot1.BeginCombat]
+Bot1.Target(Paradise Mantle)
+Bot1.Target(Barret, Avalanche Leader)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Paradise Mantle.AttachedTo = Barret, Avalanche Leader
+[T5 Bot1.Main2]
+Bot1.Battlefield.Barret, Avalanche Leader.Activate(Color: Green)
+Bot1.Choose(Mountain)
+? Bot1.Mana = {G}
+? Bot1.Graveyard = Mountain; Black Lotus
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Battlefield.Barret, Avalanche Leader.Tapped = true
+Bot1.Battlefield.Rebel Token.Tapped = false
