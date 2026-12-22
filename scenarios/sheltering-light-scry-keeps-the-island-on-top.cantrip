@@ -1,0 +1,37 @@
+# Sheltering Light, instant {W}: scry 1 (CR 701.22a) looks at the Island on top, and Arrange keeps it on top, so the library is
+# Island, then Mountain. The Ornithopter (0/2) is made indestructible in response to Bot2's Shock and survives (CR 702.12b).
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Sheltering Light
+Plains x4
+Island
+Mountain
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sheltering Light.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island |)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield = Plains; Ornithopter
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Indestructible
+Bot1.Library = Island; Mountain
+Bot2.Graveyard = Shock
