@@ -1,0 +1,72 @@
+# Coralhelm Commander at level 4 (CR 711.2b): a 4/4 with flying, and "Other Merfolk creatures you control get +1/+1". On turn 5
+# Bot1's Mindspring Merfolk, cast after the Commander, is a 2/2; the Commander is not pumped by itself (it is 4/4), and Bot2's
+# Mindspring Merfolk stays a 1/1 because the pump is only for its controller's Merfolk.
+
+[Bot1 Deck]
+Island
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Coralhelm Commander
+Mindspring Merfolk
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Mindspring Merfolk
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Coralhelm Commander.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Coralhelm Commander.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Coralhelm Commander.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Coralhelm Commander.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coralhelm Commander.Counters.Level = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+
+[Expect]
+Bot1.Battlefield.Coralhelm Commander.Counters.Level = 4
+Bot1.Battlefield.Coralhelm Commander.Power = 4
+Bot1.Battlefield.Coralhelm Commander.Toughness = 4
+Bot1.Battlefield.Coralhelm Commander.Keywords = Flying
+Bot1.Battlefield.Mindspring Merfolk.Power = 2
+Bot1.Battlefield.Mindspring Merfolk.Toughness = 2
+Bot2.Battlefield.Mindspring Merfolk.Power = 1
