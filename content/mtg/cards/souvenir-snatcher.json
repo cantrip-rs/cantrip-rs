@@ -1,0 +1,11 @@
+{
+  "name": "Souvenir Snatcher",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Bird",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Mutate {5}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nFlying\nWhenever this creature mutates, gain control of target noncreature artifact.",
+  "keywords": [
+    "Flying"
+  ]
+}
