@@ -457,6 +457,17 @@ pub static FAERIE_DRAGON: CardDef = CardDef {
     ..token!(Faerie Dragon)
 };
 
+/// A 2/2 blue Djinn Monk creature token with flying (CR 111.4, 702.9). Ojutai's Summons and Skywise Teachings make it.
+pub static DJINN_MONK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Djinn Monk)
+};
+
 /// A 2/2 white Knight creature token (CR 111.4). Battle Menu and Dion, Bahamut's Dominant make it.
 pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
