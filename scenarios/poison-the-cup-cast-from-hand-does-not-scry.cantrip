@@ -1,0 +1,31 @@
+# Cast from hand for {1}{B}{B}, Poison the Cup only destroys its target: nothing is asked and it has finished resolving.
+# It can't target Bot2's Mox Jet.
+
+[Bot1 Deck]
+Poison the Cup
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Llanowar Elves
+Mox Jet
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Poison the Cup.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Poison the Cup.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Graveyard = Poison the Cup; Black Lotus

@@ -1,0 +1,46 @@
+# Darksteel Colossus is indestructible, so the foretold Poison the Cup does not destroy it, but the spell resolves and Bot1 still scries 2.
+
+[Bot1 Deck]
+Poison the Cup
+Mox Ruby
+Mox Jet
+Swamp x5
+Lightning Bolt
+Plains
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Darksteel Colossus
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Poison the Cup.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Colossus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Poison the Cup.Cast(Bot2.Battlefield.Darksteel Colossus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Lightning Bolt; Plains)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Darksteel Colossus

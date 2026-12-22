@@ -1,0 +1,40 @@
+# Bot2 answers the foretold Poison the Cup by sacrificing its target to Village Rites. With no legal target the spell doesn't resolve (CR 608.2b),
+# so Bot1 does not scry.
+
+[Bot1 Deck]
+Poison the Cup
+Mox Ruby
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Village Rites
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Poison the Cup.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Poison the Cup.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Village Rites.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Poison the Cup
+Bot2.Graveyard = Village Rites; Memnite
