@@ -1,0 +1,42 @@
+# Boom's two targets have different filters: the "land you control" slot refuses an opponent's Forest, and the "land you don't
+# control" slot refuses Bot1's own Mountain and Bot2's Ornithopter (not a land). Bot1 aims the first slot at its own Plains and the
+# second at Bot2's Forest; both are destroyed and the refused choices are not.
+
+[Bot1 Deck]
+Mountain
+Plains
+Boom // Bust
+Island x20
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Forest x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Boom // Bust.Cast(Ability: Boom)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Plains)
+! Bot1.Target(Bot1.Battlefield.Mountain)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mountain
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Forest = (absent)
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 1

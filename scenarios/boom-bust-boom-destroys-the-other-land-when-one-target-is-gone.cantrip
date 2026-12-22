@@ -1,0 +1,45 @@
+# Bot2 answers Boom by using Boomerang on its own Forest. The Mountain Bot1 controls is still a legal target and is
+# destroyed (CR 608.2b).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Boom // Bust
+Island x15
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Boomerang
+Mox Sapphire
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boom // Bust.Cast(Ability: Boom)
+Bot1.Target(Mountain)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Boomerang.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby
+Bot1.Graveyard = Boom // Bust; Mountain
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire

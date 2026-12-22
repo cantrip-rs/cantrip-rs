@@ -1,0 +1,3 @@
+{"name": "Boom // Bust", "oracleText": "", "halves": [
+{"name": "Boom", "manaCost": "{1}{R}", "type": "Sorcery", "oracleText": "Destroy target land you control and target land you don't control."},
+{"name": "Bust", "manaCost": "{5}{R}", "type": "Sorcery", "oracleText": "Destroy all lands."}]}
