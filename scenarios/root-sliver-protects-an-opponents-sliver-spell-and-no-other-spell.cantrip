@@ -1,0 +1,52 @@
+# Root Sliver: "Sliver spells can't be countered" names no controller. Bot1 has Root Sliver and Bot2 casts Battle Sliver:
+# Bot1's Counterspell does nothing to it (CR 101.2). Bot1's second Counterspell counters Bot2's Grizzly Bears. The rule is
+# about spells: Battle Sliver on the battlefield has no such keyword.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Root Sliver
+Counterspell
+Counterspell
+Mountain x20
+
+[Bot2 Deck]
+Omniscience
+Battle Sliver
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Root Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Battle Sliver.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Hand.Counterspell.Cast(Stack.Battle Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Hand.Counterspell.Cast(Stack.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield = Battle Sliver; Omniscience
+Bot2.Battlefield.Battle Sliver.Keywords = (absent)
+Bot2.Graveyard = Grizzly Bears
