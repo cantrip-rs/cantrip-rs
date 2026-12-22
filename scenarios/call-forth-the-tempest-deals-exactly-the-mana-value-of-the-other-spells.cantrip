@@ -1,0 +1,81 @@
+# Call Forth the Tempest on turn 5: the first cascade passes Ancient Brontodon (mana value 8, not less than 8) and casts Llanowar Elves (1);
+# the second casts Grizzly Bears (2). The damage is 1 + 2 = 3: neither the Tempest's own 8 nor the Gray Ogre (3) Bot1 cast on turn 3 is
+# counted, so Bot2's Dutiful Servants (2/5) survives with exactly 3 damage. Bot1's Gray Ogre has none.
+
+[Bot1 Deck]
+Call Forth the Tempest
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Island
+Gray Ogre
+Mountain
+Ancient Brontodon
+Llanowar Elves
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Dutiful Servants
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dutiful Servants.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Call Forth the Tempest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Damage = 0
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Gray Ogre.Damage = 0
+Bot2.Battlefield.Dutiful Servants.Damage = 3
