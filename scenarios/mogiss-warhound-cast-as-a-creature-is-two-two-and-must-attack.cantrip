@@ -1,0 +1,50 @@
+# Mogis's Warhound cast for its mana cost {1}{R}, not bestowed (CR 702.103a), is an Enchantment Creature: 2/2, not attached to anything.
+# "This creature attacks each combat if able": on turn 7 it is able to attack, so an attack with no creatures is refused, and the
+# Warhound attacking for 2 is accepted (Bot2 has no creatures, so Bot2 takes 2).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mountain
+Mogis's Warhound
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mogis's Warhound.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Mogis's Warhound > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mogis's Warhound.Types = Enchantment; Creature
+Bot1.Battlefield.Mogis's Warhound.Power = 2
+Bot1.Battlefield.Mogis's Warhound.Toughness = 2
+Bot1.Battlefield.Mogis's Warhound.AttachedTo = (absent)
+Bot2.Life = 18

@@ -1,0 +1,51 @@
+# Mogis's Warhound bestowed for {2}{R} on Llanowar Elves (CR 702.103): the Aura is attached to the Elves, not a creature.
+# "Enchanted creature gets +2/+2 and attacks each combat if able" makes the Elves 3/3, and the Elves must attack: an attack with no
+# creatures is refused, and the Elves attacking for 3 is accepted (Bot2 has no creatures, so Bot2 takes 3).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Mogis's Warhound
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mogis's Warhound.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Llanowar Elves > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mogis's Warhound.Types = Enchantment
+Bot1.Battlefield.Mogis's Warhound.AttachedTo = Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot2.Life = 17
