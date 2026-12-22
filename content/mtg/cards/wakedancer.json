@@ -1,0 +1,8 @@
+{
+  "name": "Wakedancer",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Morbid — When this creature enters, if a creature died this turn, create a 2/2 black Zombie creature token."
+}
