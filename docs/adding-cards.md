@@ -609,7 +609,8 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   effect (`effects::gain_control_untap_haste` is Act of Treason's whole text), `gain_control_of_all(source, permanents,
   player, duration)` for one action on several ("gain control of all artifacts that player controls"), whose permanents
   change hands at once (CR 603.2c, 603.10d) - never a loop of `gain_control` (`one_instruction_loops` finds one); `control_changing(affects, text)` in `statics`
-  for "You control enchanted creature" (Mind Control, with `attach::attached_object`). A duration the card words itself
+  for "You control enchanted creature" (Mind Control, with `attach::attached_object`), `control_given_to(affects, to, text)`
+  for another player ("The monarch controls enchanted creature": Fealty to the Realm). A duration the card words itself
   ("for as long as this creature remains tapped and ...") is `Duration::AsLongAs(g.card_id(&CARD), i)` with the condition
   the card's `lasting[i]`, its `text` the client's words (`{source}` for the source's name). "You may choose not to untap
   this ... during your untap step" is `may_not_untap: true`.

@@ -1440,6 +1440,14 @@ pub const fn control_changing(affects: StaticAffects, text: &'static str) -> Sta
     StaticDef { text, layer: Layer::Control, affects, ..StaticDef::BLANK }
 }
 
+/// "[A player] controls [what it affects]" (CR 613.1b, layer 2): `control_changing` for a player other than the ability's own
+/// controller. `to` is asked again whenever control is settled, so control moves on as the player it names does, always at
+/// the source's timestamp (CR 613.7a); while it names no one the ability does nothing (CR 726.5). Fealty to the Realm: "The
+/// monarch controls enchanted creature."
+pub const fn control_given_to(affects: StaticAffects, to: crate::StaticController, text: &'static str) -> StaticDef {
+    StaticDef { gives_to: Some(to), ..control_changing(affects, text) }
+}
+
 /// A static ability an effect gives an object (CR 613.1f), to be granted with `EffectKind::AddAbility` from the card's
 /// `delayed` list: the object itself is its source, so "you" and "your" are its controller's (CR 113.6, 109.5), and it
 /// applies in `layer` (`Layer::Ability`, ordered with the other layer 6 effects by `appear`, or `Layer::PtDefine` and later; never layers 1-5) at the later of the object's timestamp and the

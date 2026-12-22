@@ -71,10 +71,16 @@ fn in_game(cx: &Cx, player: PlayerId) -> bool {
     !cx.s().player(player).lost
 }
 
+/// Whether `player` can become the monarch (CR 726.4): they are in the game, and no resolved effect says they can't
+/// (`EffectKind::CantBecomeMonarch`).
+fn can_become_monarch(cx: &Cx, player: PlayerId) -> bool {
+    in_game(cx, player) && !cx.s().effects.iter().any(|e| e.kind == EffectKind::CantBecomeMonarch(player))
+}
+
 /// A player becomes the monarch (CR 726.1); whoever was stops being it (CR 726.3). Nothing happens to one who is it
-/// already or who has left the game.
+/// already, who has left the game or who can't become it.
 pub fn become_monarch(cx: &mut Cx, player: PlayerId) {
-    if !in_game(cx, player) || cx.s().player(player).monarch {
+    if !can_become_monarch(cx, player) || cx.s().player(player).monarch {
         return;
     }
     set_monarch(cx, Some(player));
@@ -92,11 +98,11 @@ fn set_monarch(cx: &mut Cx, monarch: Option<PlayerId>) {
 }
 
 /// A monarch who has left the game hands the designation to the active player, or if that is who left, the next
-/// player in turn order still in the game (CR 726.4).
+/// player in turn order still in the game who can become it; with no such player there is no monarch (CR 726.4).
 pub fn monarch_left(cx: &mut Cx) {
     let Some(leaver) = cx.s().seats().find(|&p| cx.s().player(p).monarch && cx.s().player(p).lost) else { return };
     let order: Vec<PlayerId> = cx.s().apnap().collect();
-    let heir = order.into_iter().find(|&p| p != leaver && in_game(cx, p));
+    let heir = order.into_iter().find(|&p| p != leaver && can_become_monarch(cx, p));
     set_monarch(cx, heir);
 }
 

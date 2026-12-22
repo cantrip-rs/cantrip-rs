@@ -477,6 +477,10 @@ pub trait LayerQuery {
 /// Whether a static ability applies to `affected`, given what the earlier layers made it (`so_far`).
 pub type StaticAffects = fn(&dyn LayerQuery, ObjectId, ObjectId, &Chars) -> bool;
 
+/// The player to whom a control-changing static ability of the given source gives control, or no one (`StaticDef::gives_to`).
+/// A permanent's controller is read through `LayerQuery::controller`, as in `StaticAffects`.
+pub type StaticController = fn(&dyn LayerQuery, ObjectId) -> Option<PlayerId>;
+
 /// A static ability's effect on one affected object's characteristics.
 ///
 /// The contract of every `apply` and `apply_each`: the `Chars` it is given is only written, and read only to guard (a land's
@@ -505,6 +509,10 @@ pub struct StaticDef {
     /// toughness each equal to its mana value": Opalescence, March of the Machines): it is told the affected object
     /// (`static_ability_for_each`).
     pub apply_each: Option<StaticApplyEach>,
+    /// Of a control-changing ability (CR 613.1b, layer 2), the player who gets control, in place of its source's controller
+    /// ("The monarch controls enchanted creature": Fealty to the Realm), or no one, and then it changes no controller (CR
+    /// 726.5): `control_given_to`.
+    pub gives_to: Option<StaticController>,
     pub everywhere: bool,
     pub own: bool,
     /// The zone its source functions from (CR 113.6b): the battlefield, the graveyard for Anger's kind, or exile for
@@ -553,6 +561,7 @@ impl StaticDef {
             affects: affects_nothing,
             apply: apply_nothing,
             apply_each: None,
+            gives_to: None,
             everywhere: false,
             own: false,
             from: ZoneKind::Battlefield,
