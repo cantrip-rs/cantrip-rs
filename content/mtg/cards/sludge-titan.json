@@ -1,0 +1,11 @@
+{
+  "name": "Sludge Titan",
+  "manaCost": "{4}{B/G}{B/G}",
+  "type": "Creature — Zombie Giant",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Trample\nWhenever this creature enters or attacks, mill five cards. You may put a creature card and/or a land card from among them into your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
