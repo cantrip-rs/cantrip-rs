@@ -668,6 +668,9 @@ pub const BASIC_PLAINS_CARD: Selection = Selection::of(up_to(1), &[basic_land_of
 /// "A basic Mountain card", which may be left unfound (CR 701.23b): Molten Man, Inferno Incarnate and The Naked Time.
 pub const BASIC_MOUNTAIN_CARD: Selection = Selection::of(up_to(1), &[basic_land_of_type(Subtype::Mountain)]).called("basic Mountain");
 
+/// "A basic Forest card", which may be left unfound (CR 701.23b): Field Trip and Glimpse the Core search for it.
+pub const BASIC_FOREST_CARD: Selection = Selection::of(up_to(1), &[basic_land_of_type(Subtype::Forest)]).called("basic Forest");
+
 /// `count` Forest cards: Wood Elves's one (`FOREST_CARD`), which may be left unfound (CR 701.23b).
 pub const fn forest_cards(count: Count) -> Selection {
     Selection::of(count, &[FOREST]).called("Forest")
