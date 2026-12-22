@@ -1,0 +1,55 @@
+# Dissonant Wave (CR 716, 115.1, 701.6a): "Counter target activated or triggered ability from a noncreature source." Bot1 cycles Umbral
+# Expanse ({2}, CR 702.29a): the cycling ability's source is that land card in hand, a noncreature source. Bot2 answers with Dissonant Wave,
+# paid by three moxen (the {G} from Mox Emerald). The cycling is countered: Bot1 draws nothing, and Bot2's Emerald Dragon goes to exile on
+# its Adventure (CR 716.3d).
+
+[Bot1 Deck]
+Umbral Expanse x2
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Emerald Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Umbral Expanse.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Umbral Expanse.Activate(Ability: Cycling)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Emerald Dragon.Cast(Stack.Umbral Expanse; Ability: Dissonant Wave)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Umbral Expanse
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 1
+Stack.Count = 0
+Exile = Emerald Dragon

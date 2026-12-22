@@ -1,0 +1,54 @@
+# Dissonant Wave counters only an ability from a noncreature source (CR 115.1). On turn 4 Bot2's Mother of Runes activates her own
+# protection ability (a creature's ability, CR 113.3): Bot2 can't aim Dissonant Wave at it, although three moxen are untapped to pay.
+# Bot1's Tormod's Crypt ability on turn 5 is an artifact's ability: Bot2 aims the Wave at it and it is countered (the positive control).
+
+[Bot1 Deck]
+Tormod's Crypt
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mother of Runes
+Emerald Dragon
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mother of Runes.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mother of Runes.Activate(Bot2.Battlefield.Mother of Runes)
+! Bot2.Hand.Emerald Dragon.Cast(Stack.Mother of Runes; Ability: Dissonant Wave)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Red)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Hand.Emerald Dragon.Cast(Bot2.Battlefield.Mox Jet; Ability: Dissonant Wave)
+Bot2.Hand.Emerald Dragon.Cast(Stack.Tormod's Crypt; Ability: Dissonant Wave)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile = Emerald Dragon
+Bot1.Graveyard = Tormod's Crypt

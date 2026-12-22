@@ -1,0 +1,85 @@
+# After Dissonant Wave resolves, Emerald Dragon is in exile (CR 716.3d) and Bot2 may cast the creature from exile for its own cost
+# {4}{G}{G} (CR 716.3d). Bot2 has Forests on turns 2, 4, 6, 8 and 10, plus two moxen left over from the Wave: six mana with two green,
+# so the creature is cast on turn 10. It is no longer in exile afterwards.
+
+[Bot1 Deck]
+Umbral Expanse x2
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Emerald Dragon
+Forest x20
+
+[Actions]
+Bot1.Hand.Umbral Expanse.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Umbral Expanse.Activate(Ability: Cycling)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Emerald Dragon.Cast(Stack.Umbral Expanse; Ability: Dissonant Wave)
+Bot2.Pass
+Bot1.Pass
+? Exile = Emerald Dragon
+? Bot1.Graveyard = Umbral Expanse
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+! Bot2.Exile.Emerald Dragon.Cast(Ability: Dissonant Wave)
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Battlefield.Forest#4.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Exile.Emerald Dragon.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 10
+Exile.Count = 0
+Bot2.Battlefield.Emerald Dragon.Power = 4
+Bot2.Battlefield.Emerald Dragon.Toughness = 4
