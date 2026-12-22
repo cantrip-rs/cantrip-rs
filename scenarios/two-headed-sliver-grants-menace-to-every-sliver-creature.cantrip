@@ -1,0 +1,74 @@
+# Two-Headed Sliver grants menace to every Sliver creature: Bot1's Two-Headed Sliver and Bot2's Hunter Sliver have menace,
+# and Bot2's Grizzly Bears does not.
+
+[Bot1 Deck]
+Two-Headed Sliver
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Mountain x20
+[Bot2 Deck]
+Hunter Sliver
+Grizzly Bears
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Two-Headed Sliver.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hunter Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Two-Headed Sliver.Keywords = Menace
+Bot2.Battlefield.Hunter Sliver.Keywords = Menace
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
