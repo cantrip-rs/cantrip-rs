@@ -1,0 +1,75 @@
+# Lokhust Heavy Destroyer: unearth {5}{B}{B}{B} (CR 702.84a) needs eight mana and turn 9 has seven: Mox Pearl, Mox Sapphire, Mox Jet,
+# Mox Emerald and three Swamps (no land on turn 9). The unearth is refused, so the Lokhust stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Lokhust Heavy Destroyer
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lokhust Heavy Destroyer.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+? Bot1.Mana = {W}{U}{B}{B}{B}{B}{G}
+! Bot1.Graveyard.Lokhust Heavy Destroyer.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {W}{U}{B}{B}{B}{B}{G}
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Lokhust Heavy Destroyer; Black Lotus
