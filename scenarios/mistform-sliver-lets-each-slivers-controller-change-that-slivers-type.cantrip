@@ -1,0 +1,79 @@
+# "All Slivers have" the ability: on turn 2 Bot2 pays {1} for Bot2's own Metallic Sliver, not with an empty pool, and makes it
+# a Goblin as well: Goblin King gives it +1/+1. Only that Sliver changes, and only until end of turn. On turn 3 Bot1 does the
+# same for Mistform Sliver. Memnite, no Sliver, has no such ability; Firdoch Core, a Sliver but no creature, has it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mistform Sliver
+Goblin King
+Firdoch Core
+Memnite
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Metallic Sliver
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Metallic Sliver)
+Bot1.Hand.Mistform Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin King.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Battlefield.Metallic Sliver.Activate(Mana: short)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Metallic Sliver.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Goblin)
+? Bot2.Battlefield.Metallic Sliver.Subtypes = Goblin; Sliver
+? Bot2.Battlefield.Metallic Sliver.Power = 2
+? Bot1.Battlefield.Mistform Sliver.Power = 1
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Metallic Sliver.Subtypes = Sliver
+? Bot2.Battlefield.Metallic Sliver.Power = 1
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Memnite.Activate
+Bot1.Battlefield.Mistform Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Firdoch Core.Activate(Ability: creature type)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mistform Sliver.Subtypes = Goblin; Illusion; Sliver
+Bot1.Battlefield.Mistform Sliver.Power = 2
+Bot2.Battlefield.Metallic Sliver.Power = 1

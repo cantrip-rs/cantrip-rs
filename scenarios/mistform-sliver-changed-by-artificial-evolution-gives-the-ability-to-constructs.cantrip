@@ -1,0 +1,56 @@
+# Artificial Evolution changes Mistform Sliver's word Sliver to Construct (CR 612.2): with mana in the pool Metallic Sliver has
+# no ability, and Memnite, a Construct, becomes a Goblin too.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mistform Sliver
+Artificial Evolution
+Metallic Sliver
+Memnite
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Mistform Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Mistform Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Metallic Sliver.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Subtypes = Construct; Goblin
