@@ -1,0 +1,81 @@
+# Grinning Totem, three players. Bot1 activates the Totem on turn 4 against Bot2 and searches Bot2's library for an Island; the
+# Island is exiled and Bot1, who has not played a land this turn, plays it from exile at once (the play permission lasts
+# until the next upkeep, and a land may be played from exile). The Island has been played, so at
+# Bot1's next upkeep it stays on the battlefield: only an unplayed card is put into a graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grinning Totem
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island x10
+Lightning Bolt
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Grinning Totem.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Grinning Totem.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Island)
+? Exile.Count = 1
+Bot1.Exile.Island.Play
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+[T6 Bot3.Main1]
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Grinning Totem
+Bot1.Battlefield.Island#2.Tapped = false
