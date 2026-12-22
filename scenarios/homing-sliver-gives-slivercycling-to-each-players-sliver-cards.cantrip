@@ -1,0 +1,81 @@
+# "Each Sliver card in each player's hand has slivercycling {3}": with Bot1's Homing Sliver on the battlefield, Bot2 cycles
+# Metallic Sliver for exactly {3}, searches Bot2's own library, may not take Memnite, and finds Avian Changeling. On turn 4
+# Bot2 cycles Firdoch Core, a Sliver card that is no creature. Memnite, no Sliver, has no such ability. Once Homing Sliver has
+# died, Avian Changeling has none either.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Homing Sliver
+Terror
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Metallic Sliver
+Memnite
+Firdoch Core
+Island x4
+Memnite
+Avian Changeling
+Sliver Construct
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Homing Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Metallic Sliver.Activate(Ability: Slivercycling; Mana: short)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Memnite.Activate(Ability: Slivercycling)
+Bot2.Hand.Metallic Sliver.Activate(Ability: Slivercycling)
+? Bot2.Mana =
+? Bot2.Graveyard = Metallic Sliver
+Bot2.Pass
+Bot1.Pass
+! Bot2.Search(Memnite)
+Bot2.Search(Avian Changeling)
+? Bot2.Shuffles = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Firdoch Core.Activate(Ability: Slivercycling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Sliver Construct)
+[T5 Bot1.Main1]
+Bot1.Hand.Terror.Cast(Bot1.Battlefield.Homing Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Avian Changeling.Activate(Ability: Slivercycling)
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Firdoch Core; Metallic Sliver
+Bot1.Shuffles = 0
+Bot2.Shuffles = 2
