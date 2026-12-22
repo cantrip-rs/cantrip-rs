@@ -1,0 +1,18 @@
+{
+  "name": "Status // Statue",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Status",
+      "manaCost": "{B/G}",
+      "type": "Instant",
+      "oracleText": "Target creature gets +1/+1 and gains deathtouch until end of turn."
+    },
+    {
+      "name": "Statue",
+      "manaCost": "{2}{B}{G}",
+      "type": "Instant",
+      "oracleText": "Destroy target artifact, creature, or enchantment."
+    }
+  ]
+}
