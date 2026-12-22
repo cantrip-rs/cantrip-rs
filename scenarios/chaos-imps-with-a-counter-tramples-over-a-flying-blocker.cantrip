@@ -1,0 +1,42 @@
+# Chaos Imps with its unleash counter (7/6, trample while the counter is there, CR 702.19b) attacks on turn 3. Bot2's Ornithopter is
+# a 0/2 with flying, so it may block the Imps (CR 509.1b). Two damage is lethal to it, and the other five trample over to Bot2
+# (CR 702.19b): Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Black Lotus
+Chaos Imps
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chaos Imps.Cast
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chaos Imps > Bot2)
+Bot2.Block(Ornithopter > Chaos Imps)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Chaos Imps.Power = 7

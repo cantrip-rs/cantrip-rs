@@ -1,0 +1,46 @@
+# Chaos Imps declines unleash (CR 702.98a): it is a 6/5 with flying and no counter, so it has no trample (CR 702.19a).
+# Bot2's Ornithopter blocks it on turn 3: the Ornithopter takes 2 lethal damage, and no damage tramples over, so Bot2 stays at 20.
+# The 6 - 2 excess is lost because the Imps has no trample.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Black Lotus
+Chaos Imps
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chaos Imps.Cast
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Chaos Imps.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chaos Imps > Bot2)
+Bot2.Block(Ornithopter > Chaos Imps)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Chaos Imps.Power = 6
+Bot1.Battlefield.Chaos Imps.Toughness = 5
+Bot1.Battlefield.Chaos Imps.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Chaos Imps.Keywords = Flying
