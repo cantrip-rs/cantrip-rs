@@ -1,0 +1,38 @@
+# Jade Avenger: bushido 2 triggers once as it becomes blocked, however many creatures block it (CR 702.45a, 509.3c). Bot1's
+# Jade Avenger attacks on turn 3 and Bot2's two Ornithopters (0/2) both block it: one trigger, a 4/4, whose 4 damage kills
+# both. On turn 4 it is a 2/2 again.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Jade Avenger
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Jade Avenger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jade Avenger > Bot2)
+Bot2.Block(Ornithopter#1 > Jade Avenger; Ornithopter#2 > Jade Avenger)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jade Avenger.Power = 4
+? Bot1.Battlefield.Jade Avenger.Toughness = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Ornithopter; Ornithopter
+Bot1.Battlefield.Jade Avenger.Power = 2
+Bot1.Battlefield.Jade Avenger.Toughness = 2
