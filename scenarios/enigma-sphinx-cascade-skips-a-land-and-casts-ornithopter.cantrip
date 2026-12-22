@@ -1,0 +1,58 @@
+# Enigma Sphinx (mana value 7) is cast from hand on turn 3 off five Moxen, Island and Swamp (7 mana). Its cascade (CR 702.85a)
+# exiles the Island (a land) and then Ornithopter (mana value 0, less than 7), which Bot1 casts without
+# paying its mana cost. The exiled Island goes to the bottom of the library. The Sphinx resolves onto the battlefield (a
+# 5/4 flyer), so both the Sphinx and the Ornithopter are on the battlefield. Bot1's library had 13 cards before the turn-3
+# draw: 12 after it, and 11 after the cascade (Ornithopter cast, Island bottomed).
+
+[Bot1 Deck]
+Enigma Sphinx
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Swamp
+Island
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Enigma Sphinx.Cast
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Enigma Sphinx.Power = 5
+Bot1.Battlefield.Enigma Sphinx.Toughness = 4
+Bot1.Battlefield.Enigma Sphinx.Keywords = Flying
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 0
