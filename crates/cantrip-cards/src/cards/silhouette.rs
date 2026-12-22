@@ -15,8 +15,11 @@ fn caused_by_one_that_targets_it(q: &dyn Query, _: &Asker, creature: ObjectId, _
     q.instructing().is_some_and(|item| q.state().targets(item).contains(&Target::Object(creature)))
 }
 
+/// "Choose target creature. If a spell or ability that targets that creature would cause a source to deal damage to that
+/// creature this turn, prevent that damage" (CR 615.1, 611.2a): the effect about the creature, if it is still a legal target
+/// (CR 608.2b), until the turn ends (CR 514.2).
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[targets::CREATURE], prevention::to_target_this_turn),
+    spell: spell(&[targets::CREATURE], prevention::all_to_target_this_turn),
     granted_preventions: &[GrantedPreventionDef {
         hint: "prevents the damage a spell or ability that targets it would cause to be dealt to it",
         damage: "damage",

@@ -15,7 +15,7 @@ fn tapped_merfolk_or_kithkin_creature(q: &dyn Query, asker: &Asker, t: Target) -
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
         cost("{1}{W}"),
-        prevention::to_target_this_turn,
+        prevention::all_to_target_this_turn,
         "{1}{W}: Prevent all damage that would be dealt to target tapped Merfolk or Kithkin creature this turn.",
     )
     .targets(&[target(tapped_merfolk_or_kithkin_creature)])],

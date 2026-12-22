@@ -140,11 +140,11 @@ pub fn this_turn(g: &mut dyn Game, item: &StackItem, to: Target, index: u8, shie
     g.add_effect(item.object, affected, EffectKind::Prevention { card, index, to, shield }, Duration::EndOfTurn);
 }
 
-/// "Prevent all [damage] that would be dealt to target creature this turn" (CR 615.1, 611.2a): the prevention effect the card lists
-/// first in its `granted_preventions`, for the creature the resolving spell or ability targeted in slot 0, if it is still a legal
-/// target (CR 608.2b), until end of turn. Indestructible Aura and Wellgabber Apothecary (all damage) and Silhouette (the damage a
-/// spell or ability that targets it would cause) print it.
-pub fn to_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+/// "Prevent all [such damage] that would be dealt to target creature this turn" (CR 615.1, 611.2a): the prevention effect the card
+/// lists first in its `granted_preventions`, about its first target, until end of turn; nothing if that target is no longer legal
+/// (CR 608.2b). What damage it is about is the card's own `granted_preventions`. Harvestguard Alseids (any damage) and Silhouette
+/// (what a spell or ability that targets the creature would cause) print it.
+pub fn all_to_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     this_turn(g, item, Target::Object(creature), 0, Shield::All);
     Ok(())

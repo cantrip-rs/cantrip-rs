@@ -1379,14 +1379,6 @@ pub fn permanent_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker
         && q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE)))
 }
 
-/// "Target [creature type]" (CR 115.1, 109.5, 205.3m): a permanent on the battlefield under any player's control that has the creature
-/// type `SUBTYPE` as the layers made it, a changeling included. The type is read through the words of the card that asks (CR 612.2).
-/// Aquatic Incursion's and Daughter of the Deep's "target Merfolk can't be blocked this turn" and River Heralds' Boon's "up to one
-/// target Merfolk" print it.
-pub fn permanent_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE)))
-}
-
 /// "Another target [creature type] you control" (CR 115.1, 109.5, 205.3m): `permanent_of_subtype_you_control` other than the source
 /// itself. Dropkick Bomber (Goblin), Earth Kingdom Protectors (Ally) and Tributary Vaulter (Merfolk) print it.
 pub fn another_permanent_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1399,6 +1391,14 @@ pub fn creature_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker:
     permanent_of_subtype_you_control::<SUBTYPE>(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).is(CardType::Creature))
 }
 
+/// "Target [creature type]" (CR 115.1, 109.5, 205.3m): a permanent on the battlefield under any player's control that has the creature
+/// type `SUBTYPE` as the layers made it, a changeling included. The type is read through the words of the card that asks (CR 612.2).
+/// Aquatic Incursion's and Daughter of the Deep's "target Merfolk can't be blocked this turn" and River Heralds' Boon's "up to one
+/// target Merfolk" print it.
+pub fn permanent_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE)))
+}
+
 /// "Target [creature type] creature" (CR 115.1, 109.2, 205.3m): `permanent_of_subtype` that is also a creature, under any player's
 /// control. A kindred permanent that is not a creature has the type and is not one (CR 308.2). Merfolk Sovereign and Streambed
 /// Aquitects (Merfolk) print it.
@@ -1406,18 +1406,18 @@ pub fn creature_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: 
     permanent_of_subtype::<SUBTYPE>(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).is(CardType::Creature))
 }
 
-/// "Target non-[creature type] creature" (CR 115.1, 109.2, 205.3m): a creature on the battlefield under any player's control that does
-/// not have the creature type `SUBTYPE` as the layers made it, a changeling being one that has it. The type is read through the words
-/// of the card that asks (CR 612.2). Walk the Plank (Merfolk), Sterling Keykeeper (Mount) and All-Fates Stalker (Assassin) print it.
-pub fn creature_not_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    creature_filter(q, asker, t) && !permanent_of_subtype::<SUBTYPE>(q, asker, t)
-}
-
 /// "Target attacking [creature type] you control" (CR 115.1, 506.4, 109.5, 205.3m): `creature_of_subtype_you_control` that is
 /// attacking when it is chosen. The type is read through the words of the text of the card that asks (CR 612.2). Boggart Prankster
 /// (Goblin) and Totentanz, Swarm Piper (Rat) print it.
 pub fn attacking_creature_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_of_subtype_you_control::<SUBTYPE>(q, asker, t) && matches!(t, Target::Object(id) if q.is_attacking(id))
+}
+
+/// "Target non-[creature type] creature" (CR 115.1, 109.2, 205.3m): a creature on the battlefield under any player's control that does
+/// not have the creature type `SUBTYPE` as the layers made it, a changeling being one that has it. The type is read through the words
+/// of the card that asks (CR 612.2). Walk the Plank (Merfolk), Sterling Keykeeper (Mount) and All-Fates Stalker (Assassin) print it.
+pub fn creature_not_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && !permanent_of_subtype::<SUBTYPE>(q, asker, t)
 }
 
 /// "Target [type], [type], or [type]" (CR 115.1, 205.3): a permanent on the battlefield, any controller's, with at least one of
