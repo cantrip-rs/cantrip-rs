@@ -1,0 +1,8 @@
+{
+  "name": "Okiba-Gang Shinobi",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Rat Ninja",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, that player discards two cards."
+}
