@@ -1,0 +1,19 @@
+{
+  "name": "Prepare // Fight",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Prepare",
+      "manaCost": "{1}{W}",
+      "type": "Instant",
+      "oracleText": "Untap target creature. It gets +2/+2 and gains lifelink until end of turn."
+    },
+    {
+      "name": "Fight",
+      "manaCost": "{3}{G}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nTarget creature you control fights target creature an opponent controls.",
+      "aftermath": true
+    }
+  ]
+}
