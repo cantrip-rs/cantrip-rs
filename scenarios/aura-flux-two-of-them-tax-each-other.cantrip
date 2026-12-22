@@ -1,0 +1,38 @@
+# "Other enchantments": two Aura Fluxes give each other the ability. At Bot1's upkeep both trigger; Bot1 pays {2} for one and not for the
+# other, and one is left.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aura Flux
+Aura Flux
+Mox Jet
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Aura Flux; Black Lotus; Black Lotus
+
+[Expect]
+Bot1.Battlefield.Aura Flux.Types = Enchantment

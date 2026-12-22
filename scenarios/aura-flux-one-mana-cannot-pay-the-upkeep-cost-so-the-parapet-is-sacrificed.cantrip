@@ -1,0 +1,69 @@
+# Aura Flux gives Bot2's Parapet the upkeep sacrifice unless {2} is paid. On turn 4 Bot2 has only one mana (Plains), so PayCost is refused (CR 118.3, 118.1), Bot2 declines, and the Parapet is sacrificed (CR 701.21a).
+# The same deck as the paying scenario, with Mox Pearl left untapped: the {2} needs two mana, and one mana is not enough.
+[Bot1 Deck]
+Aura Flux
+Parapet
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Parapet
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Parapet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Parapet.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Parapet.Types = Enchantment
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Parapet = (absent)
+? Bot1.Battlefield.Aura Flux.Types = Enchantment
+
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+! Bot2.PayCost
+Bot2.Decline
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Parapet = (absent)
+Bot1.Battlefield.Aura Flux.Types = Enchantment
+Bot2.Battlefield.Parapet = (absent)
+Bot2.Graveyard = Parapet
