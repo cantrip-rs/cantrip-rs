@@ -1,0 +1,57 @@
+# {Q} untaps the permanent (CR 107.6), so an untapped Safehold Sentry can't pay it (CR 118.3): refused before it attacks on turn
+# 3 with three Moxen ready, allowed in the second main phase once attacking tapped it. The cost untaps it at once, before the
+# ability resolves; it is 2/4 for the turn (CR 514.2) and 2/2 on the next. It is untapped again, so a second time, tried, is
+# taken back (CR 734.1).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Safehold Sentry
+Sol Ring
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Safehold Sentry.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Safehold Sentry.Activate(Cost: short)
+Bot1.Attack(Safehold Sentry)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Safehold Sentry.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Safehold Sentry.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Safehold Sentry.Tapped = false
+? Bot1.Battlefield.Safehold Sentry.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Safehold Sentry.Power = 2
+? Bot1.Battlefield.Safehold Sentry.Toughness = 4
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Safehold Sentry.Activate(Cost: short)
+Bot1.Battlefield.Safehold Sentry.Activate(Cost: short)
+? Stack.Count = 0
+? Bot1.Mana = {W}{C}{C}
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Safehold Sentry.Toughness = 2
+Bot1.Battlefield.Safehold Sentry.Power = 2

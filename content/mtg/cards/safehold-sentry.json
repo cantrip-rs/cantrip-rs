@@ -1,0 +1,8 @@
+{
+  "name": "Safehold Sentry",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{W}, {Q}: This creature gets +0/+2 until end of turn. ({Q} is the untap symbol.)"
+}
