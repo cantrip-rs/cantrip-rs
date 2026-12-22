@@ -1,0 +1,50 @@
+# Backup 1 (CR 702.165a) targeting itself: Bola Slinger gets a counter (3/3) and keeps its printed attack trigger. On turn 7 it attacks,
+# its trigger taps Bot2's Wall of Wood, which cannot block, so Bot2 takes three (17).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Bola Slinger
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bola Slinger.Cast
+Bot1.Target(Bola Slinger)
+[T7 Bot1.Main1]
+Bot1.Attack(Bola Slinger > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Wall of Wood.Tapped = true
+Bot1.Battlefield.Bola Slinger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Bola Slinger.Power = 3
