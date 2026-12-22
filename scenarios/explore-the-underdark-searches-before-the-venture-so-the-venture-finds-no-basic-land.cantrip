@@ -1,0 +1,50 @@
+# Explore the Underdark searches first, then takes the initiative. The library's only basic land is the Forest, so the spell fetches it
+# with Talon Gates of Madara, and the venture into Secret Entrance (a basic land search) finds nothing. Taken in the other order, the venture
+# would take the Forest to hand and the spell could not fetch it.
+
+[Bot1 Deck]
+Explore the Underdark
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Forest
+Talon Gates of Madara
+Maze of Ith
+Memnite
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explore the Underdark.Cast
+Bot1.Search(Forest; Talon Gates of Madara)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Initiative = Bot1
+Bot1.Dungeon = Undercity: Secret Entrance
+Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Battlefield.Talon Gates of Madara.Tapped = true
+Bot1.Graveyard = Explore the Underdark
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 3
