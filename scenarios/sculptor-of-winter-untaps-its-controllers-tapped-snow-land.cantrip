@@ -1,0 +1,47 @@
+# Sculptor of Winter's {T}: Untap target snow land (CR 115.1, 701.26b). On turn 5 Bot1's Snow-Covered Island is tapped for {U} into the
+# pool, and the Sculptor untaps it, the pool keeping its {U}. Bot2's Snow-Covered Island, tapped on Bot2's turn 4, is not the target and
+# stays tapped (Rime Tender's scenario untaps an opponent's land).
+
+[Bot1 Deck]
+Sculptor of Winter
+Forest
+Snow-Covered Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Snow-Covered Island
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Sculptor of Winter.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Snow-Covered Island.Activate
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Sculptor of Winter.Activate(Bot1.Battlefield.Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snow-Covered Island.Tapped = false
+? Bot2.Battlefield.Snow-Covered Island.Tapped = true
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Snow-Covered Island.Tapped = false
+Bot2.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Battlefield.Sculptor of Winter.Tapped = true
