@@ -1,0 +1,39 @@
+# Bladeback Sliver: negative control. Bot1 keeps Mountains in hand, so it is not hellbent and no Sliver creature has the tap ability.
+# The refusal line checks that the ability is not offered on turn 3; Bot2 stays at 20.
+
+[Bot1 Deck]
+Bladeback Sliver
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bladeback Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Bladeback Sliver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Bladeback Sliver.Power = 2

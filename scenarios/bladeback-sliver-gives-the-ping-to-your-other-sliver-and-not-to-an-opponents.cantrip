@@ -1,0 +1,55 @@
+# Bladeback Sliver: "Hellbent - As long as you have no cards in hand, Sliver creatures you control have '{T}: This creature
+# deals 1 damage to target player or planeswalker.'" On turn 3 Bot1's hand is empty. Bot2's Quick Sliver has no such ability.
+# Bot1's Quick Sliver has it: a creature is refused as its target, and Bot2 is not (20 -> 19).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Bladeback Sliver
+Quick Sliver
+Mox Emerald
+Mountain
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bladeback Sliver)
+Bot2.Choose(Quick Sliver)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Quick Sliver.Activate(Bot2.Battlefield.Quick Sliver)
+Bot1.Battlefield.Quick Sliver.Activate(Bot2)
+Bot1.Pass
+! Bot2.Battlefield.Quick Sliver.Activate(Bot1)
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Quick Sliver.Tapped = true
+Bot1.Battlefield.Bladeback Sliver.Tapped = false
