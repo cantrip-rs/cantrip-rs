@@ -1,0 +1,82 @@
+# Grinning Totem, three players: "target opponent" must be an opponent. Bot1 is refused targeting itself, then activates
+# against Bot3 (positive control, same turn, same mana) and takes Lightning Bolt from Bot3's library (Bolt is 20th, no draw
+# reaches it). On Bot2's turn 5 the permission still runs,
+# and Bot1 casts the Bolt with Mox Ruby at Bot3 (Life 20 to 17). Bot2's library is untouched.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grinning Totem
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x19
+Lightning Bolt
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Grinning Totem.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Grinning Totem.Activate(Bot1)
+Bot1.Battlefield.Grinning Totem.Activate(Bot3)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Lightning Bolt)
+? Exile.Count = 1
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Exile.Lightning Bolt.Cast(Bot3)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard = Grinning Totem
+Bot3.Graveyard = Lightning Bolt

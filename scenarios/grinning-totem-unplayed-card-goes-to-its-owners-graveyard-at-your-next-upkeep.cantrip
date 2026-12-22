@@ -1,0 +1,85 @@
+# Grinning Totem, three players. Bot1 activates the Totem on turn 4 against Bot2 and takes Lightning Bolt from Bot2's library,
+# then never casts it. The delayed trigger ("At the beginning of your next upkeep, if you haven't played it, put it into its
+# owner's graveyard") fires at Bot1's turn 7 upkeep, before Bot1's main phase: the Bolt is in Bot2's graveyard, not Bot1's.
+# Bot2 discards an Island at its turn 5 cleanup (eight cards in hand), so its graveyard holds the Island too. At the upkeep trigger,
+# Bot1 may not cast the Bolt in response: the play permission ended at the beginning of the upkeep (not later, at the draw step).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grinning Totem
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island x10
+Lightning Bolt
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Grinning Totem.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Grinning Totem.Activate(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Lightning Bolt)
+? Exile.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+[T6 Bot3.Main1]
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+? Exile.Count = 0
+
+[Expect]
+Bot1.Graveyard = Grinning Totem
+Bot2.Graveyard = Lightning Bolt; Island
