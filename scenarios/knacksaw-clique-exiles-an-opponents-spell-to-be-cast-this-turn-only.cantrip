@@ -1,0 +1,61 @@
+# {1}{U}, {Q}: Target opponent exiles the top card of their library, and until end of turn Knacksaw Clique's controller may play it.
+# Turn 3: a Lightning Bolt is exiled and not cast; on turn 4 it no longer may be (CR 514.2). Turn 5: the next one is, for its mana cost
+# (the ruling), and Bot2 loses 1 to each attack and 3 to the Bolt. The first Bolt stays exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Knacksaw Clique
+Mox Ruby
+Mox Jet
+Island x16
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knacksaw Clique.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Knacksaw Clique.Activate(Bot2; Cost: short)
+Bot1.Attack(Knacksaw Clique)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Knacksaw Clique.Activate(Bot2)
+? Bot1.Mana =
+? Bot1.Battlefield.Knacksaw Clique.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+Bot1.Attack(Knacksaw Clique)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Knacksaw Clique.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Exile = Lightning Bolt
