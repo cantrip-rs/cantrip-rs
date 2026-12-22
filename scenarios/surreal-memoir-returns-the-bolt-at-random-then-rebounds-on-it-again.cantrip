@@ -1,0 +1,56 @@
+# Surreal Memoir (CR 702.88a, 400.7): "Return an instant card at random from your graveyard to your hand. Rebound." Turn 1: Bot1 casts a
+# Lightning Bolt at Bot2 (17). Turn 3: Bot1 sacrifices three Black Lotuses for mana, so the graveyard holds the Bolt and three artifact
+# cards: the Bolt is the only instant there, and "at random" has one outcome. Memoir returns it, Bot1 casts it at Bot2 again (14), and
+# on turn 5's upkeep the free cast returns it once more, the Lotuses still in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Surreal Memoir
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Surreal Memoir.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Lightning Bolt
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Lightning Bolt
+? Exile.Count = 0
+? Bot1.Graveyard = Surreal Memoir; Black Lotus; Black Lotus; Black Lotus
+
+[Expect]
+Turn = 5
+Bot1.Hand = Island; Lightning Bolt
+Bot2.Life = 14
+Exile.Count = 0
