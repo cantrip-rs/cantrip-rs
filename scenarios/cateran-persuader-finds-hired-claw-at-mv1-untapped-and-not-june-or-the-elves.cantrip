@@ -1,0 +1,57 @@
+# Cateran Persuader {B}{B} (a Mercenary) has "{1}, {T}: Search your library for a Mercenary permanent card with mana value 1 or
+# less, put it onto the battlefield, then shuffle" (CR 701.23, 701.24). Its {1} is paid by a Swamp and it taps itself. Hired Claw
+# ({R}, Mercenary, mana value 1: exactly at the limit) is found and enters untapped as printed. June, Bounty Hunter (a Mercenary of
+# mana value 2) and Llanowar Elves (mana value 1, not a Mercenary) are not on offer. The Hired Claw in Bot2's library stays there.
+# The Persuader was cast on turn 3, so its ability is first activated on turn 5 when it is no longer summoning sick.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Cateran Persuader
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Llanowar Elves
+June, Bounty Hunter
+Hired Claw
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+Hired Claw
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Persuader.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Cateran Persuader.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Llanowar Elves)
+! Bot1.Search(June, Bounty Hunter)
+Bot1.Search(Hired Claw)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cateran Persuader.Tapped = true
+Bot1.Battlefield.Hired Claw.Tapped = false
+Bot1.Battlefield.Hired Claw.Power = 1
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot2.Battlefield.Hired Claw = (absent)
+Bot2.Library.Count = 12
