@@ -839,33 +839,45 @@ fn put_land_onto_battlefield(g: &mut dyn Game, card: ObjectId, tapped: bool) -> 
 
 /// "Look at the top card of your library. If it's a land card, you may put it onto the battlefield [tapped]." (CR 701.20a,
 /// 608.2c): the card is looked at whatever it is, and the player asked whatever it is too, since asking only of a land would
-/// tell the other seats it is one (CR 400.2): a yes to a nonland card leaves it where it is. The card looked at and whether it
-/// entered (as `may_put_land_onto_battlefield`), `None` when the library is empty and nothing is looked at; a card that did not
-/// enter stays where it is. Mobile Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card
-/// going to the hand.
-pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<Option<(ObjectId, bool)>, Suspend> {
+/// tell the other seats it is one (CR 400.2): a yes to a nonland card leaves it where it is. The card looked at, as it was in the
+/// library, `None` when the library is empty and nothing is looked at; one that was not put anywhere is still there. Mobile
+/// Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card going to the hand.
+pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
+    look_at_top_may_put_onto_battlefield(g, item, CardType::Land, Purpose::Optional, tapped)
+}
+
+/// `look_at_top_may_put_land_onto_battlefield` for a card of the type `kind`, asked as `purpose`.
+fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
     let looked = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &looked);
     g.end_sentence();
-    let Some(&original) = looked.first() else { return Ok(None) };
-    let entered = crate::effects::ask_may(g, item.controller, item.object, Purpose::Optional)?
-        && g.chars(original).is(CardType::Land)
-        && put_land_onto_battlefield(g, original, tapped)?;
+    let Some(&top) = looked.first() else { return Ok(None) };
+    if crate::effects::ask_may(g, item.controller, item.object, purpose)? && g.chars(top).is(kind) {
+        g.put_onto_battlefield(top, item.controller, tapped)?;
+    }
     g.end_sentence();
-    Ok(Some((original, entered)))
+    Ok(Some(top))
 }
 
-/// "Look at the top card of your library. If it's a land card, you may put it onto the battlefield [tapped]. If you don't put the card
-/// onto the battlefield, put it into your hand." (CR 701.20a, 608.2c): the card is looked at whatever it is, a land is offered
-/// (`look_at_top_may_put_land_onto_battlefield`), and a card that did not enter - a nonland card, a land the player declined, one a
-/// replacement effect stopped - goes to the hand, wherever it now is. An empty library does nothing. Risen Reef and Fecund Greenshell
-/// (tapped) and Wickerfolk Thresher (untapped) print it.
-pub fn look_at_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<(), Suspend> {
-    if let Some((original, false)) = look_at_top_may_put_land_onto_battlefield(g, item, tapped)? {
-        let card = g.found_after_move(original).unwrap_or(original);
-        g.return_to_hand(&[card]);
+/// "Look at the top card of your library. If it's a [`kind`] card, you may put it onto the battlefield [tapped]. If you don't put
+/// the card onto the battlefield, put it into your hand." (CR 701.20a, 608.2c): the card is looked at whatever it is, and the player
+/// asked as `purpose` whatever it is (`look_at_top_may_put_land_onto_battlefield`). "If you don't" asks what the player chose, not
+/// what then happened (CR 118.12): a card they chose to put there that a replacement effect sent elsewhere stays where it went. So
+/// only a card still in the library goes to the hand: one of another type, one the player declined, and one that can't enter
+/// (Grafdigger's Cage), which nobody put anywhere. An empty library does nothing. Believe (Reason // Believe) prints it of a
+/// creature card, and `look_at_top_land_onto_battlefield_else_hand`'s cards of a land.
+pub fn look_at_top_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<(), Suspend> {
+    if let Some(top) = look_at_top_may_put_onto_battlefield(g, item, kind, purpose, tapped)? {
+        // A card that left the library is a new object, which this does not name (CR 400.7).
+        g.return_to_hand(&[top]);
     }
     Ok(())
+}
+
+/// `look_at_top_onto_battlefield_else_hand` of a land card. Risen Reef and Fecund Greenshell (tapped) and Wickerfolk Thresher
+/// (untapped) print it.
+pub fn look_at_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<(), Suspend> {
+    look_at_top_onto_battlefield_else_hand(g, item, CardType::Land, Purpose::Optional, tapped)
 }
 
 /// "Look at the top `count` cards of your library. Put up to `most` [`kind`] cards [with total mana value N or less]

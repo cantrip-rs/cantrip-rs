@@ -1,5 +1,6 @@
-# A replacement exiles the chosen land creature instead of putting it onto the battlefield.
-# The ability still follows that card, not the next card of the library (CR 400.7j, 614.6).
+# Containment Priest exiles the land creature Bot1 chose to put onto the battlefield (CR 614.6). "If you don't put the card onto the
+# battlefield" asks what the player chose, not what then happened (CR 118.12), so the Arbor stays in exile, and the next card of
+# the library is not taken in its place.
 [Bot1 Deck]
 Black Lotus
 Black Lotus
@@ -26,7 +27,7 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Accept
 [Expect]
-Bot1.Hand = Island; Island; Dryad Arbor
+Bot1.Hand = Island; Island
 Bot1.Library.Count = 21
 Bot1.Looked = Dryad Arbor
-Exile.Count = 0
+Exile = Dryad Arbor
