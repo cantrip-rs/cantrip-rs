@@ -1,0 +1,8 @@
+{
+  "name": "Overgrown Armasaur",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Enrage — Whenever this creature is dealt damage, create a 1/1 green Saproling creature token."
+}
