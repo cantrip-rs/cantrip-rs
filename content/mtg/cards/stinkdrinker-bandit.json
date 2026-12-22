@@ -1,0 +1,8 @@
+{
+  "name": "Stinkdrinker Bandit",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Goblin Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Goblin or Rogue.)\nWhenever a Rogue you control attacks and isn't blocked, it gets +2/+1 until end of turn."
+}

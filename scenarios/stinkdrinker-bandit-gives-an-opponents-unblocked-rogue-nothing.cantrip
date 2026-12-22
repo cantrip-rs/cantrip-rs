@@ -1,0 +1,38 @@
+# Stinkdrinker Bandit counts only Rogues its controller controls: Bot2's Mountain Bandit attacks Bot1 unblocked and deals 1
+# damage.
+
+[Bot1 Deck]
+Stinkdrinker Bandit
+Gleemox x4
+Island x2
+Island x12
+
+[Bot2 Deck]
+Mountain Bandit
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Stinkdrinker Bandit.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Mountain Bandit.Cast
+Bot2.Attack(Mountain Bandit > Bot1)
+[T2 Bot2.CombatDamage]
+? Bot2.Battlefield.Mountain Bandit.Power = 1
+? Stack.Count = 0
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Life = 19
