@@ -1,0 +1,51 @@
+# Ambulatory Edifice {2}{B}: Bot1 pays 2 life, and the reflexive trigger gives target creature -1/-1 until end of turn (CR 119.4, 603.12). Ornithopter
+# is 0/2, so it becomes -1/1 and survives (CR 704.5f: toughness above zero); on turn 4 it is 0/2 again (CR 514.2).
+
+[Bot1 Deck]
+Ambulatory Edifice
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ambulatory Edifice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Accept
+! Bot1.Target(Island)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Elvish Mystic.Power = 1
