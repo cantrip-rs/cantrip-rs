@@ -591,6 +591,12 @@ pub fn have_reach(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Reach);
 }
 
+/// "... has reach and trample" (CR 702.17, 702.19, layer 6) as a static ability's `StaticDef::apply`. Nyxborn Hydra's enchanted
+/// creature and Sphere Grid's creatures with +1/+1 counters have them.
+pub fn have_reach_and_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Reach).with(Keyword::Trample);
+}
+
 /// "... has first strike" (CR 702.7, layer 6) as a static ability's `StaticDef::apply`. Razorkin Needlehead and Skilled
 /// Battlecarver print it.
 pub fn have_first_strike(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
@@ -819,6 +825,15 @@ pub fn plus_per_other_subtype_you_control<const SUBTYPE: u16, const P: i32, cons
     let others = crate::lands::count_you_control(view, source, &|c| c.has_subtype(word)) - i32::from(view.chars(source).has_subtype(word));
     chars.power = chars.power.map(|v| v + others * P);
     chars.toughness = chars.toughness.map(|v| v + others * T);
+}
+
+/// "... gets +1/+1 for each +1/+1 counter on this [permanent]" (CR 122.1, 613.4c) as a static ability's `StaticDef::apply`: the
+/// counters are the source's own, not those on what the ability affects. Lion Sash's equipped creature, and Glyph Elemental's and
+/// Nyxborn Hydra's enchanted creature, get it.
+pub fn plus_one_for_each_plus_one_counter_on_this(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = q.state().obj(source).counters(CounterKind::PlusOne).max(0);
+    chars.power = chars.power.map(|v| v + n);
+    chars.toughness = chars.toughness.map(|v| v + n);
 }
 
 /// "... has trample" (CR 702.19, layer 6) as a static ability's `StaticDef::apply`. Ajani's Anguish, Keen-Eyed Curator, Orcrist
