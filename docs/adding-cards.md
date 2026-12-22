@@ -633,6 +633,8 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   did ("tap up to that many target creatures") is `Game::reflexive_trigger_counted(.., count)`, and its slot's
   `TargetSpec::COUNTED` bound and its stack item's `x` are that count (Seasoned Cryomancer, Miasma Demon, Loamcrafter
   Faun, Swashbuckler Extraordinaire).
+  "Up to X targets, where X is ..." of an ability on the stack is the same bound counted by `.counted_by(fn(q, asker) -> u32)`,
+  read as the ability is put on the stack, before its costs are paid (Recantation).
 - **Counters**: `Event::CountersPut` carries `by` (CR 122.6a), the player who put them, and `total`, how many of the kind
   the permanent has once they are on it; a permanent entering with counters announces each kind it has, lore included.
   "When the Nth [kind] counter is put on this" (the Plans, Shang-Chi and the Ten Rings) is

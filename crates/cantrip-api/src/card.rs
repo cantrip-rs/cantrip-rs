@@ -909,7 +909,8 @@ impl TargetSpec {
     /// "X target lands" is `min` and `max` both `COUNTED`, "up to X targets" is `min` 0 and `max` `COUNTED`. For a
     /// reflexive triggered ability given a count (`Game::reflexive_trigger_counted`), it is that count: "up to that
     /// many target creatures" (CR 603.12). A triggered ability may read it instead from its trigger event's amount
-    /// (`TriggeredDef::counted_by_amount`) or from the game as it is put on the stack (`TriggeredDef::counted_by`).
+    /// (`TriggeredDef::counted_by_amount`), and an activated or triggered ability from the game as it is put on the stack
+    /// (`ActivatedDef::counted_by`, `TriggeredDef::counted_by`).
     pub const COUNTED: u32 = u32::MAX;
 
     /// "Any number of targets" (CR 115.1d): as many as there are legal ones to choose - no stack item holds fewer.
@@ -1509,6 +1510,10 @@ pub struct ActivatedDef {
     /// X ("target creature card in your graveyard with mana value X": Likeness Looter): never with the action, even for
     /// one slot of one target.
     pub late_targets: bool,
+    /// "Up to X target ..., where X is the number of verse counters on this enchantment": a `TargetSpec::COUNTED` bound reads this
+    /// number, which its text says rather than its controller announcing it, as its targets are chosen (CR 601.2c by way of
+    /// 602.2b) - before the costs that may sacrifice the source are paid (CR 601.2h). None where the bound reads the X announced.
+    pub counted_by: Option<fn(&dyn Query, &Asker) -> u32>,
     /// Plot's special action (CR 702.170a, 116.2k): "plotting cards" is named as a class by a card that changes its cost
     /// (Doc Aurlock, Grizzled Genius).
     pub plot: bool,
@@ -1625,6 +1630,7 @@ impl ActivatedDef {
         paid_for_mana_by: None,
         equip: false,
         late_targets: false,
+        counted_by: None,
         plot: false,
         cycling: false,
         ninjutsu: false,

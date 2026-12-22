@@ -796,6 +796,8 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
     };
     let counted = if n > 0 { n } else { announced.kicked };
     let mut budget = ANNOUNCEMENT_BUDGET;
+    // The number an activated ability's text gives as X, where it does (`activate`).
+    let counted = ability.and_then(|d| d.counted_by).map_or(counted, |count| count(&view, &asker));
     for mask in masks {
         let cost = match (mask, modal) {
             (Some(mask), Some(modal)) => match modal_cost(modal, mask, pre) {
