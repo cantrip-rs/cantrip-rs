@@ -12,9 +12,11 @@ fn tap_and_keep_tapped_if_snow_was_spent(g: &mut dyn Game, item: &StackItem) -> 
     let permanents = targets::legal_objects(g, item);
     effects::tap_targets(g, item)?;
     if snow_spent {
-        for permanent in permanents {
-            g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
-        }
+        instruction(g, |g| {
+            for permanent in permanents {
+                g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+            }
+        });
     }
     Ok(())
 }
