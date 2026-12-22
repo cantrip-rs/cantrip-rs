@@ -1,0 +1,45 @@
+# Each player in turn order may sacrifice a creature to counter Brain Gorgers (CR 101.4). Bot1, the active player, is
+# asked first and keeps Memnite; Bot2 sacrifices Ornithopter, and Brain Gorgers is countered.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Brain Gorgers
+Memnite
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain Gorgers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Graveyard.Count = 0
+Bot2.Choose(Ornithopter)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Ruby; Swamp
+Bot1.Graveyard = Brain Gorgers
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Ornithopter
