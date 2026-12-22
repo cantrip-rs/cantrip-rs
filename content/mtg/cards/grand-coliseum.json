@@ -1,0 +1,5 @@
+{
+  "name": "Grand Coliseum",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {C}.\n{T}: Add one mana of any color. This land deals 1 damage to you."
+}
