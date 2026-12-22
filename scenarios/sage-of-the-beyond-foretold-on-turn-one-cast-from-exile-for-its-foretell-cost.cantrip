@@ -1,0 +1,51 @@
+# Sage of the Beyond foretold on turn 1 for {2} (Mox Sapphire and Mox Jet, CR 702.143a), then cast from exile on turn 5 for its foretell cost {4}{U}.
+# Sage is not on the battlefield while it is cast, so its own discount does not apply: five mana is needed (Mox Sapphire, Mox Jet and
+# three Islands on turn 5). Sage enters as a 5/5 flyer and leaves exile.
+
+[Bot1 Deck]
+Sage of the Beyond
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sage of the Beyond.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Exile.Sage of the Beyond.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Sage of the Beyond.Power = 5
+Bot1.Battlefield.Sage of the Beyond.Toughness = 5
+Exile =

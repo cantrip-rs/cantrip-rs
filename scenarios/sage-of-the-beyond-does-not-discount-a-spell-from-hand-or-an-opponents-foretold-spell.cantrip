@@ -1,0 +1,56 @@
+# Sage of the Beyond reduces only the spells its controller casts from outside their hand. Bot1's Aeolipile cast from hand still costs {2}: one
+# mana is refused, two pay it exactly. Bot2's foretold Behold the Multiverse still costs {1}{U}: {U} alone is refused.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sage of the Beyond
+Aeolipile
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Behold the Multiverse
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage of the Beyond.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Behold the Multiverse.Foretell
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Aeolipile.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aeolipile.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Exile.Behold the Multiverse.Cast(Mana: short)
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Exile.Behold the Multiverse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Swamp; Swamp |)
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Behold the Multiverse; Black Lotus

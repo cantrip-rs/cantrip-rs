@@ -1,0 +1,11 @@
+{
+  "name": "Sage of the Beyond",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Spirit Giant",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nSpells you cast from anywhere other than your hand cost {2} less to cast.\nForetell {4}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)",
+  "keywords": [
+    "Flying"
+  ]
+}
