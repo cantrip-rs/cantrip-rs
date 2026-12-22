@@ -1,0 +1,65 @@
+# Ashnod's Harvester: Faithless Looting on turn 1 discards it (with an Island). Its unearth {1}{B} (CR 702.84a) on turn 5 is paid
+# exactly by Mox Jet (B) and Mox Emerald (1): the pool is empty afterwards. The Harvester (3/1, haste) attacks, and its attack
+# trigger exiles Faithless Looting from Bot1's graveyard. Bot2 has no creature, so the 3 damage goes through (Bot2 to 17). At the
+# end step the unearthed Harvester is exiled as well.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Ashnod's Harvester
+Mox Jet
+Swamp
+Mox Emerald
+Memnite
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Ashnod's Harvester; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{G}
+Bot1.Graveyard.Ashnod's Harvester.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ashnod's Harvester > Bot2)
+Bot1.Target(Bot1.Graveyard.Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Exile = Ashnod's Harvester; Faithless Looting
+Bot1.Graveyard = Island
