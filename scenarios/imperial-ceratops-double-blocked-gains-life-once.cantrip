@@ -1,0 +1,50 @@
+# Imperial Ceratops (3/5) attacks on turn 3 and two Llanowar Elves block it. Their 1 + 1 combat damage is dealt at the same time
+# (CR 510.2), so enrage triggers once, not once per Elf (CR 603.2c): its controller gains 2 life once, 20 -> 22.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Imperial Ceratops
+Island x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Llanowar Elves
+Llanowar Elves
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imperial Ceratops.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Imperial Ceratops > Bot2)
+Bot2.Block(Llanowar Elves#1 > Imperial Ceratops; Llanowar Elves#2 > Imperial Ceratops)
+Bot1.AssignDamage(Imperial Ceratops > Llanowar Elves#1: 1; Imperial Ceratops > Llanowar Elves#2: 2)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Imperial Ceratops.Damage = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Imperial Ceratops.Damage = 2
