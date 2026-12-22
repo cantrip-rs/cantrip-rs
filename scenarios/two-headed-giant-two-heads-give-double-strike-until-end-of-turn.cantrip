@@ -1,0 +1,30 @@
+# Two-Headed Giant: both coins heads (CR 705.2) give double strike, so 4 is dealt twice (CR 702.4b), and it is gone once the turn has ended.
+
+[Bot1 Deck]
+Two-Headed Giant
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Two-Headed Giant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Two-Headed Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Two-Headed Giant.Keywords = DoubleStrike
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Two-Headed Giant.Keywords = (absent)
