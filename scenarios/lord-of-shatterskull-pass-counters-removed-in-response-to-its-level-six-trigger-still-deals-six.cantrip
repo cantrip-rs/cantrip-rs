@@ -1,0 +1,128 @@
+# Lord of Shatterskull Pass (CR 711.2a, CR 113.7a, CR 603.4): at level 6 it attacks on turn 7 and its "Whenever this creature attacks,
+# it deals 6 damage to each creature defending player controls" triggers. In response Bot2 sacrifices Vampire Hexmage to remove all
+# its level counters: it is a 3/3 at level 0. The level symbol only decides whether the ability triggers; once on the stack the
+# ability is independent of its source, so it still deals 6 to Caravan Escort, and the unblocked 3/3 Lord takes Bot2 to 17.
+
+[Bot1 Deck]
+Mountain x2
+Lord of Shatterskull Pass
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Caravan Escort
+Vampire Hexmage
+Mox Jet
+Swamp
+Mountain
+Mountain x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lord of Shatterskull Pass.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 3
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caravan Escort.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 1
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 3
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 6
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 5
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lord of Shatterskull Pass.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Counters.Level = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 6
+? Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 6
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Lord of Shatterskull Pass > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Lord of Shatterskull Pass)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lord of Shatterskull Pass.Power = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Lord of Shatterskull Pass.Power = 3
+Bot1.Battlefield.Lord of Shatterskull Pass.Toughness = 3
+Bot2.Graveyard.Count = 2
+Bot2.Life = 17
