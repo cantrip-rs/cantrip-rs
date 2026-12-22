@@ -1,0 +1,39 @@
+# Judoon Enforcers' suspend costs {1}{R}{W}: with two lands in play it cannot be suspended. With a third land it is, and it is
+# exiled with six time counters on it (CR 702.62a, 118.3).
+
+[Bot1 Deck]
+Judoon Enforcers
+Mountain
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Judoon Enforcers.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Judoon Enforcers.Suspend
+? Bot1.Exile.Judoon Enforcers.Counters.Time = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Hand.Count = 5
