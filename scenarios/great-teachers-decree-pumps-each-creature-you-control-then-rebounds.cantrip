@@ -1,0 +1,59 @@
+# Great Teacher's Decree (CR 702.88a, 611.2a): "Creatures you control get +2/+1 until end of turn." Cast from the hand it is
+# exiled as it resolves; at Bot1's next upkeep it may be cast from exile for nothing, with no target.
+# Turn 3: Bot1 pays {3}{W} with Mox Pearl, two Moxen Sapphire and a Plains; its Ornithopter (0/2) becomes 2/3 and Bot2's Elvish
+# Mystic is not touched (1/1). Turn 5's rebound pumps the Ornithopter again and the Decree goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Ornithopter
+Great Teacher's Decree
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Great Teacher's Decree.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Exile.Count = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Exile.Count = 0
+? Bot1.Graveyard = Great Teacher's Decree
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Great Teacher's Decree
+Bot1.Battlefield.Ornithopter.Toughness = 3
