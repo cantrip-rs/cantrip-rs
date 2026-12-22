@@ -1,0 +1,43 @@
+# Distemper of the Blood's madness {R} (CR 702.35a): on turn 3 Mox Ruby and Mountain are tapped into the pool (RR),
+# Faithless Looting's {R} is paid from it, and the discarded Distemper is exiled with a red left in the pool. Bot1 casts
+# it for exactly {R}, which empties the pool; its target is Bot2's Llanowar Elves, the only creature in play. The Elves
+# ends a 3/3 for the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Distemper of the Blood
+Mountain
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Distemper of the Blood; Island)
+Bot1.Accept
+? Bot1.Mana = {R}
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Graveyard = Distemper of the Blood; Faithless Looting; Island
+Exile.Count = 0
+Bot2.Battlefield.Llanowar Elves.Power = 3
