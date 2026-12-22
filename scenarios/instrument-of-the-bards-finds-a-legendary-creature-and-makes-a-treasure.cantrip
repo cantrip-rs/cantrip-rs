@@ -1,0 +1,82 @@
+# One harmony counter at Bot1's first upkeep, none at Bot2's: Isamaru (1) is found and revealed, Memnite (0),
+# Watchwolf (2) and the instant Shock (1) are not findable; it is legendary, so there is a Treasure. With two counters
+# Watchwolf is findable, Nameless Inversion, a Kindred instant (2), is not, and no second Treasure is made.
+
+[Bot1 Deck]
+Forest
+Instrument of the Bards
+Forest
+Mox Emerald
+Mox Ruby
+Forest
+Plains
+Plains
+Plains
+Plains
+Isamaru, Hound of Konda
+Watchwolf
+Shock
+Nameless Inversion
+Memnite x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Instrument of the Bards.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Instrument of the Bards.Counters.Harmony = 1
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Instrument of the Bards.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Memnite)
+! Bot1.Search(Watchwolf)
+! Bot1.Search(Shock)
+Bot1.Search(Isamaru, Hound of Konda)
+? Bot1.Revealed = Isamaru, Hound of Konda
+? Bot1.Shuffles = 1
+? Bot1.Hand = Forest; Isamaru, Hound of Konda; Plains; Plains
+? Bot1.Battlefield.Treasure Token.Tapped = false
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Instrument of the Bards.Counters.Harmony = 2
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Instrument of the Bards.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Nameless Inversion)
+! Bot1.Search(Memnite)
+Bot1.Search(Watchwolf)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Forest; Instrument of the Bards; Mox Emerald; Mox Ruby; Treasure Token
+Bot1.Shuffles = 2
+Bot1.Battlefield.Instrument of the Bards.Tapped = true

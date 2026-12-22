@@ -1,0 +1,76 @@
+# The counter may be declined: with none, Memnite (0) is found, one and not two, and Willow Elf (1) is not; Memnite is not legendary and
+# there is no Treasure. Four mana without green don't pay {3}{G}. The next search finds nothing though Memnite is
+# there (CR 701.23b), and shuffles.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Instrument of the Bards
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Plains
+Willow Elf
+Willow Elf
+Memnite x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Instrument of the Bards.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Instrument of the Bards.Counters.Harmony = (absent)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Instrument of the Bards.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Instrument of the Bards.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Willow Elf)
+! Bot1.Search(Memnite; Memnite)
+Bot1.Search(Memnite)
+? Bot1.Revealed = Memnite
+? Bot1.Shuffles = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Instrument of the Bards.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Instrument of the Bards; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Plains
+Bot1.Shuffles = 2
