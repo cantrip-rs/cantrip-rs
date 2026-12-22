@@ -1,0 +1,6 @@
+{
+  "name": "Path of the Enigma",
+  "manaCost": "{4}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player draws four cards.\nWill of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues."
+}

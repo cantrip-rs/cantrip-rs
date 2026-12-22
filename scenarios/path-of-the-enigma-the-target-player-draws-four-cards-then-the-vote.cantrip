@@ -1,0 +1,36 @@
+# Path of the Enigma ({4}{U}): "Target player draws four cards." Bot1 targets Bot2, who draws them; Bot1 draws none. Then "each player
+# votes for planeswalk or chaos", which outside a Planechase game does nothing more.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Path of the Enigma
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Path of the Enigma.Cast(Bot2)
+Bot1.Modes(planeswalk)
+Bot2.Modes(planeswalk)
+? Bot2.Chose = planeswalk
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 19
+Bot2.Library.Count = 9
+Bot2.Hand.Count = 11
