@@ -1,0 +1,6 @@
+{
+  "name": "Outmuscle",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Put a +1/+1 counter on target creature you control, then it fights target creature you don't control. (Each deals damage equal to its power to the other.)\nAdamant — If at least three green mana was spent to cast this spell, the creature you control gains indestructible until end of turn."
+}

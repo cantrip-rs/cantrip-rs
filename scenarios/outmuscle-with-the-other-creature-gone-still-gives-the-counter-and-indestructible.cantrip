@@ -1,0 +1,52 @@
+# Outmuscle, three green mana spent: Bot2 returns its Grizzly Bears to hand with Unsummon in response. One target is still legal, so the
+# spell resolves (CR 608.2b): the Memnite gets its counter and is indestructible, and with nobody to fight it neither deals nor is dealt
+# damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Memnite
+Outmuscle
+Forest x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Unsummon
+Memnite
+Island x8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Outmuscle.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Battlefield.Memnite.Damage = 0
