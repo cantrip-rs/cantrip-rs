@@ -1,0 +1,68 @@
+# Crown of Gondor's trigger (CR 603.4): with no monarch, Agent Phil Coulson (legendary) entering makes Bot1 the monarch. Monarch being
+# Bot1 then makes equip cost {4} - {3} = {1} (CR 601.2f), paid with Mox Ruby alone and not payable
+# again with every mox tapped. Phil is then 2/2 + three creatures = 5/5.
+
+[Bot1 Deck]
+Crown of Gondor
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Memnite
+Memnite
+Agent Phil Coulson
+Island
+Island
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crown of Gondor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Agent Phil Coulson.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Crown of Gondor.Activate(Bot1.Battlefield.Agent Phil Coulson)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Crown of Gondor.Activate(Bot1.Battlefield.Memnite; Mana: short)
+
+[Expect]
+Stack.Count = 0
+Monarch = Bot1
+Bot1.Battlefield.Agent Phil Coulson.Power = 5
+Bot1.Battlefield.Agent Phil Coulson.Toughness = 5
+Bot2.Life = 20

@@ -1,0 +1,57 @@
+# Crown of Gondor's trigger is for legendary creatures only: a Memnite entering leaves the monarchy empty (no one is the monarch, CR 726.1).
+# Equip {4} is not discounted without the monarch (CR 601.2f): Bot1 has only three mana (three moxen), so the activation is refused.
+
+[Bot1 Deck]
+Crown of Gondor
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Memnite
+Memnite
+Agent Phil Coulson
+Island
+Island
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crown of Gondor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Crown of Gondor.Activate(Bot1.Battlefield.Memnite#2; Cost: short)
+
+[Expect]
+Stack.Count = 0
+Monarch = (absent)
+Bot1.Battlefield.Memnite#2.Power = 1

@@ -1,0 +1,64 @@
+# Equipped creature gets +1/+1 for each creature Bot1 controls (CR 613.4c): two Memnites give +2/+2, so the equipped Memnite is 3/3. Bot2's
+# Ornithopter is not one of Bot1's creatures and does not count. Crown of Gondor is cast on turn 1 with three moxen and equipped on turn 3 for {4}.
+
+[Bot1 Deck]
+Crown of Gondor
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Memnite
+Memnite
+Agent Phil Coulson
+Island
+Island
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crown of Gondor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Crown of Gondor.Activate(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite#2.Power = 3
+Bot1.Battlefield.Memnite#2.Toughness = 3
+Monarch = (absent)

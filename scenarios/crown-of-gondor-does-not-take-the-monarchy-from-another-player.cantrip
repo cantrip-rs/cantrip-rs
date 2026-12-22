@@ -1,0 +1,44 @@
+# Bot2 is the monarch. Agent Phil Coulson entering under Bot1's control triggers nothing, and equipping still costs {4}:
+# one Island can't pay for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Crown of Gondor
+Agent Phil Coulson
+Island x2
+Island x30
+
+[Bot2 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crown of Gondor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+[T3 Bot1.Main1]
+? Monarch = Bot2
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Agent Phil Coulson.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Monarch = Bot2
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Crown of Gondor.Activate(Agent Phil Coulson; Mana: short)
+[T3 Bot1.Main2]
