@@ -1,0 +1,57 @@
+# Forceful Denial ({3}{U}{U}) is cast in response to Bot2's Ornithopter, paid by Mox Sapphire and an Island for the two blue
+# and three Moxen for the rest. Its cascade (CR 702.85a) exiles an Island, Enlisted Wurm (mana value 6, not less than 5) and
+# an Island, then Lightning Bolt (mana value 1), which Bot1 casts at Bot2's face. The Bolt resolves first, then Denial counters
+# the Ornithopter (CR 701.6a), which goes to Bot2's graveyard. The three cards exiled and not cast go to the bottom.
+
+[Bot1 Deck]
+Forceful Denial
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Island
+Island
+Island
+Enlisted Wurm
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Hand.Forceful Denial.Cast(Stack.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Count = 3
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Forceful Denial; Lightning Bolt
+Bot1.Library.Count = 13
+Exile =
