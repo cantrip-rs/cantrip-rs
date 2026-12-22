@@ -1,0 +1,48 @@
+# The draw needs one creature that both has a +1/+1 counter and attacked this turn. On turn 3 Suntail Hawk is trained by Savannah Lions and Bot1
+# draws. On turn 5 the Lions attacks alone, so it gets no counter, and the Suntail Hawk with a counter stays home: no draw.
+
+[Bot1 Deck]
+Black Lotus
+Warrior's Resolve
+Suntail Hawk
+Mox Pearl
+Savannah Lions
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Warrior's Resolve.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Suntail Hawk > Bot2; Savannah Lions > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Suntail Hawk.Counters.PlusOnePlusOne = 1
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+? Stack.Count = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Suntail Hawk.Counters.PlusOnePlusOne = 1
+Bot2.Life = 14

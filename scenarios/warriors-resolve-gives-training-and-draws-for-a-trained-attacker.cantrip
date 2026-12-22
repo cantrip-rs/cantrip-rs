@@ -1,0 +1,76 @@
+# Warrior's Resolve gives Bot1's creatures training (CR 702.149a): Memnite (1/1) attacks with Savannah Lions (2/1) and gets a +1/+1
+# counter, the Lions none. The counter came after the attack, and Bot1 still draws at its end step (the ruling), and not at Bot2's.
+# Bot2's Memnite and Lions attack together on turn 4 with no training. On turn 5 the two attack with 2 power each: no training, but the
+# Memnite has its counter and attacked, so Bot1 draws. On turn 7 nobody attacks and Bot1 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Warrior's Resolve
+Memnite
+Mox Pearl
+Savannah Lions
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Plains
+Memnite
+Savannah Lions
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Warrior's Resolve.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 2
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Savannah Lions > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+? Bot2.Life = 16
+? Bot1.Hand.Count = 4
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Savannah Lions > Bot1)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Life = 17
+? Bot1.Hand.Count = 5
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Savannah Lions > Bot2)
+? Stack.Count = 0
+[T6 Bot2.Main1]
+? Bot2.Life = 12
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Hand.Count = 6
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 7
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 7
+Turn = 8
