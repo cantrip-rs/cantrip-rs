@@ -1,0 +1,42 @@
+# Magical Hack changes "Islands" in Spectral Deluge, cast from hand for {4}{U}{U}, to "Swamps" (CR 612.2). Bot1 controls two Swamps and no Island:
+# Bot2's Ornithopter (toughness 2) returns and its Phyrexian Walker (3) stays.
+
+[Bot1 Deck]
+Spectral Deluge
+Magical Hack
+Black Lotus
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spectral Deluge.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Spectral Deluge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Hand.Ornithopter.Toughness = 2
