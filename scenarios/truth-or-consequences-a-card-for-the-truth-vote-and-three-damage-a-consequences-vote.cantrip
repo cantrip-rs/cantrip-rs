@@ -1,0 +1,43 @@
+# Truth or Consequences ({2}{U}{R}): "You draw cards equal to the number of truth votes. Then choose an opponent at random. Truth or
+# Consequences deals 3 damage to that player for each consequences vote." One truth vote draws one card; for the two consequences votes the opponent
+# the die picks, Bot3, takes 6 damage, and Bot2 none. Nobody is told a vote before all are cast.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Truth or Consequences
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Truth or Consequences.Cast
+Bot1.Modes(truth)
+? Bot1.Chose =
+Bot2.Modes(consequences)
+? Bot2.Chose =
+Bot3.Modes(consequences)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 14
