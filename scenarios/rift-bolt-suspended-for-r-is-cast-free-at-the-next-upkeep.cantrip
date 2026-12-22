@@ -1,0 +1,30 @@
+# Rift Bolt's Suspend 1 (CR 702.62a): Bot1 pays {R} on turn one and exiles the bolt with one time counter. The counter comes
+# off at Bot1's upkeep on turn three; that was the last, so the bolt is cast for free and Bot1 chooses Bot2's Ornithopter as its
+# target. The 3 damage kills the 0/2 Ornithopter (CR 120.3).
+
+[Bot1 Deck]
+Rift Bolt
+Mountain x19
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Rift Bolt.Suspend
+? Bot1.Exile.Rift Bolt.Counters.Time = 1
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Rift Bolt
+Bot2.Battlefield.Count = 0
+Bot2.Life = 20

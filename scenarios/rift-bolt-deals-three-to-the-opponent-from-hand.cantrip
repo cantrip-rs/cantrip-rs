@@ -1,0 +1,29 @@
+# Rift Bolt ({2}{R}) from hand: "deals 3 damage to any target" (CR 120.3). Bot1 casts it at turn five with three Mountains,
+# targeting Bot2 the player; Bot2 goes from 20 to 17 and the bolt goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Rift Bolt
+Mountain x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Rift Bolt.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Rift Bolt
+Bot1.Battlefield.Count = 3
