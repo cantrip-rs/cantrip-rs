@@ -1,0 +1,41 @@
+# Illuminate with its {3}{U} kicker only: with X 2, {2}{R} + {3}{U} is seven mana. It deals 2 to the Wall of Ice, Bot1 draws
+# two cards, and the Wall's controller is dealt nothing (CR 702.33f: each kicker has its own effect).
+
+[Bot1 Deck]
+Illuminate
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Ornithopter
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Forest x14
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illuminate.Cast(Wall of Ice; Kicked: 0; X: 2)
+Bot1.Modes(Kicker {3}{U}: you draw X cards)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Ice.Damage = 2
+Bot2.Life = 20
+Bot1.Hand.Count = 4

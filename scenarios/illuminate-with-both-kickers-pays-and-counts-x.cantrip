@@ -1,0 +1,45 @@
+# Illuminate: "Kicker {2}{R} and/or {3}{U}" (CR 702.33b) beside {X}{R}. X and both kickers are announced (CR 601.2b) and the
+# total cost holds them all (CR 601.2f): with X 2, {2}{R} + {2}{R} + {3}{U} is ten mana. It deals 2
+# to Bot2's Wall of Ice, 2 to its controller, and Bot1 draws two cards.
+
+[Bot1 Deck]
+Illuminate
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Ornithopter
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Forest x14
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illuminate.Cast(Wall of Ice; Kicked: 1; X: 2)
+Bot1.Modes(Kicker {3}{U}: you draw X cards)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Hand.Count = 2
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Ice.Damage = 2
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Hand.Count = 4
