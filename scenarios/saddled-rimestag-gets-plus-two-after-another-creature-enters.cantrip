@@ -1,0 +1,43 @@
+# Saddled Rimestag is 2/2 when it enters itself, becomes 4/4 once Grizzly Bears enters under its controller's control this
+# turn (the Rimestag does not count itself), and is 2/2 again on the next turn (CR 611.3a, 603.6a).
+
+[Bot1 Deck]
+Saddled Rimestag
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saddled Rimestag.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saddled Rimestag.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Saddled Rimestag.Power = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Saddled Rimestag.Power = 4
+? Bot1.Battlefield.Saddled Rimestag.Toughness = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Saddled Rimestag.Power = 2
+
+[Expect]
+Bot1.Battlefield.Saddled Rimestag.Power = 2
+Bot1.Battlefield.Saddled Rimestag.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2

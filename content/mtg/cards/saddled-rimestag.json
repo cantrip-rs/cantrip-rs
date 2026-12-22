@@ -1,0 +1,8 @@
+{
+  "name": "Saddled Rimestag",
+  "manaCost": "{1}{G}",
+  "type": "Snow Creature — Elk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature gets +2/+2 as long as you had another creature enter the battlefield under your control this turn."
+}
