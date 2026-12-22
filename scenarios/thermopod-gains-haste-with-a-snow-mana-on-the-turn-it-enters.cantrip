@@ -1,0 +1,61 @@
+# Thermopod's "{S}: This creature gains haste until end of turn" (CR 107.4h, 702.10b, 611.2a). On turn 3 a Snow-Covered Mountain
+# and four Moxen cast it, and the other Snow-Covered Mountain pays {S}. It attacks at once for 4, so Bot2 goes from 20 to 16. On
+# turn 4 it has no haste.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Thermopod
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thermopod.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Snow-Covered Mountain#2.Activate
+Bot1.Battlefield.Thermopod.Activate(Ability: This creature gains haste)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thermopod.Keywords = Haste
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thermopod > Bot2)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot1.Battlefield.Thermopod.Keywords = (absent)
