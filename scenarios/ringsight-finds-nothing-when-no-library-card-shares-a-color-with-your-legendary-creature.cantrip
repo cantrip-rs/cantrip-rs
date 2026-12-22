@@ -1,0 +1,49 @@
+# Ringsight {1}{U}{B} sorcery: "The Ring tempts you. Search your library for a card that shares a color with a legendary creature you
+# control, reveal it, put it into your hand, then shuffle." Basri, Tomorrow's Champion (white legendary creature) is Bot1's only creature.
+# The library holds no white card (Lightning Bolt is red, Memnite is colorless), so the search finds nothing: Bot1 cannot choose
+# Lightning Bolt or Memnite, and choosing nothing is the answer. The Ring still tempts, with Basri as Ring-bearer.
+# Opening hand: Plains, Mox Pearl, Mox Sapphire, Mox Jet, Basri, Ringsight, Plains. Turn 3's draw is the first Plains of the library.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Basri, Tomorrow's Champion
+Ringsight
+Plains
+Plains
+Lightning Bolt
+Memnite
+Plains x5
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Basri, Tomorrow's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ringsight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Basri, Tomorrow's Champion)
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Memnite)
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Basri, Tomorrow's Champion.RingBearer = true
+Bot1.Hand = Plains; Plains
+Bot1.Library.Count = 7
+Bot1.Graveyard = Ringsight
+Bot1.Battlefield = Plains; Mox Pearl; Mox Sapphire; Mox Jet; Basri, Tomorrow's Champion
