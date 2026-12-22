@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects;
 use cantrip_mechanics::triggers::THIS_DIES;
 use cantrip_oracle as oracle;
 
@@ -10,14 +11,6 @@ fn a_player_loses_life(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired>
         Event::LifeChange { player, delta } if *delta < 0 => Some(Fired { subject: Target::Player(*player), data: [delta.unsigned_abs(), 0] }),
         _ => None,
     }
-}
-
-/// "That player mills that many cards" (CR 701.17a): the player who lost the life, whoever controls this creature.
-fn that_player_mills(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(player) = item.subject.player() {
-        g.mill(player, item.data[0]);
-    }
-    Ok(())
 }
 
 /// "Draw a card for each graveyard with seven or more cards in it" (CR 121.1, 404.1): counted as the ability resolves, so
@@ -33,7 +26,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::LIFE_CHANGE, a_player_loses_life),
-            that_player_mills,
+            effects::that_player_mills_that_many,
             "Whenever a player loses life, that player mills that many cards. (Damage causes loss of life.)",
         ),
         triggered(THIS_DIES, draw_for_big_graveyards, "When The Master of Lake-town dies, draw a card for each graveyard with seven or more cards in it."),
