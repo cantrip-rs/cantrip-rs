@@ -1,0 +1,44 @@
+# Stone Idol Trap: "Exile it at the beginning of your next end step." Bot1 casts it in its own turn-3 end step for the full
+# {5}{R}, no creature attacking. That end step has already begun, so the Construct stays through it and through Bot2's turn
+# 4. On turn 5 the 6/12 trampler attacks and Bot2's Memnite (1/1) blocks: 5 tramples over (CR 702.19b), Bot2 at 15. Then
+# turn 5's end step exiles it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Stone Idol Trap
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.End]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stone Idol Trap.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+? Bot1.Battlefield.Construct Token.Power = 6
+[T5 Bot1.Main1]
+Bot1.Attack(Construct Token > Bot2)
+Bot2.Block(Memnite > Construct Token)
+Bot1.AssignDamage(Construct Token > Memnite: 1; Construct Token > Bot2: 5)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Construct Token.Damage = 1
+? Bot1.Battlefield.Count = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Count = 0
+Bot2.Life = 15
+Bot2.Battlefield.Count = 0
+Bot1.Life = 20

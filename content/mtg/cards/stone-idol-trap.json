@@ -1,0 +1,6 @@
+{
+  "name": "Stone Idol Trap",
+  "manaCost": "{5}{R}",
+  "type": "Instant — Trap",
+  "oracleText": "This spell costs {1} less to cast for each attacking creature.\nCreate a 6/12 colorless Construct artifact creature token with trample. Exile it at the beginning of your next end step."
+}
