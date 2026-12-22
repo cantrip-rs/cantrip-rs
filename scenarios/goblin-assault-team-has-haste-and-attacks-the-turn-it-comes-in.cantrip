@@ -1,0 +1,26 @@
+# Goblin Assault Team has haste: cast on turn one with Black Lotus and Mox Pearl, it attacks at once and Bot2 (no creature) takes 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Goblin Assault Team
+Plains x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Assault Team.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Assault Team > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Goblin Assault Team.Tapped = true
