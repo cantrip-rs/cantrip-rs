@@ -1,0 +1,43 @@
+# Shortcut to Mushrooms ({1}{G}, CR 603.6a, 701.54): when it enters, the Ring tempts Bot1. Memnite is the only creature Bot1 controls
+# when the trigger resolves, so it is chosen as Ring-bearer. Bot1 pays {1}{G} with Mox Emerald (G) and Forest.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Memnite
+Shortcut to Mushrooms
+Mountain
+Lightning Bolt
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shortcut to Mushrooms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring

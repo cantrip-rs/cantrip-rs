@@ -1,0 +1,45 @@
+# Shortcut to Mushrooms asks at Bot1's end step whether a permanent left the battlefield under its control this turn: Memnite died on turn 1,
+# so on turn 3 nothing goes on the stack at the end step and Ornithopter gets no counter (CR 603.4).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Memnite
+Lightning Bolt
+Ornithopter
+Shortcut to Mushrooms
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shortcut to Mushrooms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+[T3 Bot1.End]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.RingBearer = true
