@@ -1,0 +1,31 @@
+# Avacyn's Judgment cast for its madness cost with X 1 deals 1 damage, not 2: X replaces the 2 even when it is smaller (CR 608.2c).
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Avacyn's Judgment
+Mox Pearl
+Mountain
+Forest x18
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Avacyn's Judgment; Forest)
+Bot1.Accept(X: 1)
+Bot1.Divide(Bot2: 1)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
