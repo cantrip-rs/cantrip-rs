@@ -1,0 +1,5 @@
+{
+  "name": "Unknown Shores",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color."
+}
