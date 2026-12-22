@@ -1,0 +1,43 @@
+# Maga, Traitor to Mortals with X = 0 is a 0/0 with no counter and dies at once (CR 704.5f); its ability still triggers and
+# makes Bot2 lose 0 life, which is no loss of life. Arrogant Outlaw, cast after it, asks whether an opponent lost life this
+# turn: none did, so it does not trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Maga, Traitor to Mortals
+Arrogant Outlaw
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Maga, Traitor to Mortals.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Bot1.Graveyard = Maga, Traitor to Mortals; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arrogant Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Arrogant Outlaw.Power = 3

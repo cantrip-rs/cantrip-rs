@@ -1,0 +1,8 @@
+{
+  "name": "Maga, Traitor to Mortals",
+  "manaCost": "{X}{B}{B}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Maga enters with X +1/+1 counters on it.\nWhen Maga enters, target player loses life equal to the number of +1/+1 counters on it."
+}
