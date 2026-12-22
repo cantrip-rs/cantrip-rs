@@ -1,0 +1,8 @@
+{
+  "name": "Shaper Apprentice",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature has flying as long as you control another Merfolk."
+}
