@@ -1,0 +1,59 @@
+# Pardic Dragon (Suspend 2-{R}{R}): suspended on turn 3 with two counters. Bot2 casts Lightning Bolt on turn 4 and accepts the
+# "may put a time counter" choice (3 counters). On turn 6 it declines (2 counters stay). On turn 8, with one counter left, Bot2
+# casts another Bolt and accepts again: the choice is offered at one counter too, so it goes to 2.
+
+[Bot1 Deck]
+Mountain
+Pardic Dragon
+Mountain
+Mountain x17
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Pardic Dragon.Suspend
+? Bot1.Exile.Pardic Dragon.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Accept
+Bot1.Pass
+? Bot1.Exile.Pardic Dragon.Counters.Time = 3
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Pardic Dragon.Counters.Time = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Decline
+Bot1.Pass
+? Bot1.Exile.Pardic Dragon.Counters.Time = 2
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Exile.Pardic Dragon.Counters.Time = 1
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Accept
+Bot1.Pass
+? Bot1.Exile.Pardic Dragon.Counters.Time = 2
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1

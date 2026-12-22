@@ -1,0 +1,41 @@
+# Pardic Dragon: Bot1 declines to cast it when the last time counter comes off on turn 5, so it stays in exile but isn't
+# suspended (CR 702.62b), and Bot2's spell on turn 6 asks Bot2 nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Pardic Dragon
+Mountain x16
+
+[Bot2 Deck]
+Mountain x5
+Lightning Bolt
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Pardic Dragon.Suspend(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pardic Dragon.Suspend
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Exile.Pardic Dragon.Counters.Time = (absent)
+Bot1.Life = 17

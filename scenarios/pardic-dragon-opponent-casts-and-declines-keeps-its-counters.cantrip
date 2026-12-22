@@ -1,0 +1,39 @@
+# Pardic Dragon (Suspend 2-{R}{R}): Bot2 casts Lightning Bolt on turn 4 and declines the "may put a time counter" choice, so the
+# counters are not changed by it: one comes off at turn 5's upkeep, leaving one.
+
+[Bot1 Deck]
+Mountain
+Pardic Dragon
+Mountain
+Mountain x17
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Pardic Dragon.Suspend
+? Bot1.Exile.Pardic Dragon.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Decline
+Bot1.Pass
+? Bot1.Exile.Pardic Dragon.Counters.Time = 2
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Pardic Dragon.Counters.Time = 1
+
+[Expect]
+Exile.Count = 1
