@@ -317,7 +317,9 @@ cards a question may take at all are the addable set of none chosen.
 that picks only addable cards reaches a complete answer one card at a time only if the rule is *downward-closed*: every
 subset of a valid selection is itself addable-from (it breaks nothing), so the cards of any valid answer can be added one
 at a time in any order. Every shipped part is: a quality of each card, `DIFFERENT_NAMES` (a pair is allowed only if each card
-is allowed beside the others), and `total_mana_value_at_most` (a sum only grows as cards are added). A new part that
+is allowed beside the others), and `total_mana_value_at_most` (a sum only grows as cards are added). `total_power_at_most`
+is too unless a power is negative (CR 107.1b); it then calls a card addable while some answer still holds it, so no answer
+is out of reach. A new part that
 combined `exactly(n)` with a set rule that is not downward-closed ("exactly two, total mana value exactly 5", an
 all-or-nothing group) could leave the player with cards that are all addable and no way to a complete answer: the client
 would dead-end, so such a part must keep the property or answer the dead end itself. `GameClient`'s settling of a bot's answer
@@ -353,7 +355,8 @@ is not a set rule. A quality of each target alone ("with mana value X or less") 
 (CR 608.2b). A set rule whose number is `TargetSpec::COUNTED` reads the slot's count - the X announced, or the count a
 reflexive ability was given (`Game::reflexive_trigger_counted`), kept on the item as `StackItem::counted`. "Any number of
 target creature cards with total mana value X or less" (Fire Lord Sozin) is
-`.together(select::total_mana_value_at_most(TargetSpec::COUNTED))`; "any number of target creature cards that each have a
+`.together(select::total_mana_value_at_most(TargetSpec::COUNTED))`; "with total power 10 or less" (Nethroi, Apex of
+Death) is `.together(select::total_power_at_most(10))`; "any number of target creature cards that each have a
 different mana value X or less" (Agadeem's Awakening) is a filter of "creature card in your graveyard with mana value
 `announced_x` or less" and `.together(select::DIFFERENT_MANA_VALUES)`; "X target cards with different mana values" (Long
 Rest) is `.counted().together(select::DIFFERENT_MANA_VALUES)`; "up to six target creature cards with different names"

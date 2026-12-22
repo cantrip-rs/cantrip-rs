@@ -305,8 +305,9 @@ stops there (`?` carries the `Suspend` out). Once the question is answered, the 
   triggered ability, which announces no X: a trigger's "X or less" quality needs another source of X, never this one) -
   and `TargetSpec { min: 0, max: TargetSpec::ANY_NUMBER, ..target(filter) }.together(select::DIFFERENT_MANA_VALUES)`; "with
   total mana value X or less" is `.together(select::total_mana_value_at_most(TargetSpec::COUNTED))`, `COUNTED` the X
-  announced. Only a rule of the targets together goes there (`select::set_part`; anything else does not compile): a
-  quality of each target is the filter's, so that a target that loses it is illegal alone. The core offers, checks and
+  announced, and "with total power 10 or less" is `.together(select::total_power_at_most(10))`. Only a rule of the targets
+  together goes there (`select::set_part`; anything else does not compile): a quality of each target is the filter's, so that
+  a target that loses it is illegal alone. The core offers, checks and
   rechecks the set on resolution (CR 608.2b); the card reads its legal targets as for any slot (`targets::legal_objects`).
 
 **The questions** (`RequestKind`, `crates/cantrip-state/src/decision.rs`), and the script verb that answers each:

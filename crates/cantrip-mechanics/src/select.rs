@@ -632,6 +632,40 @@ pub const fn total_mana_value_at_most(most: u32) -> Part {
     set_tallied(&(total_mana_value as SelectFn), &(largest_within_total as LargestFn), most, "with total mana value {n} or less", Tally::ManaValueAtMost)
 }
 
+fn power(q: &dyn Query, id: ObjectId) -> i64 {
+    i64::from(q.chars(id).power.unwrap_or(0))
+}
+
+/// The judge of `total_power_at_most`. A creature is addable while some answer still holds the creatures chosen with it: when the total,
+/// with every negative power not yet chosen taken as well, stays within `most` once the creature's own power (if positive) is
+/// counted. Picking addable creatures in any order then reaches every answer, and the negative ones can be added at any time.
+fn total_power(q: &dyn Query, choice: &Choice, most: u32) -> Verdict {
+    let total: i64 = choice.selected.iter().map(|&c| power(q, c)).sum();
+    let unchosen_negative: i64 = choice.candidates.iter().filter(|c| !choice.selected.contains(c)).map(|&c| power(q, c).min(0)).sum();
+    Verdict {
+        complete: total <= i64::from(most),
+        addable: Bits::of(choice.candidates.len(), |i| total + unchosen_negative + power(q, choice.candidates[i]).max(0) <= i64::from(most)),
+    }
+}
+
+/// A largest set within a total power: every creature with power 0 or less, which only make room, and then those of the smallest
+/// powers while they fit.
+fn largest_within_total_power(q: &dyn Query, choice: &Choice, most: u32) -> Vec<ObjectId> {
+    let room: u64 = choice.candidates.iter().map(|&c| power(q, c).min(0).unsigned_abs()).sum();
+    cantrip_api::select::largest_within(choice, |c| power(q, c).max(0).unsigned_abs(), u64::from(most) + room)
+}
+
+/// "With total power `most` or less" (CR 208.1, 107.1b): the powers of the creatures or creature cards chosen, each as it is where it is,
+/// add up to at most `most`, a negative power taking away from the total. With a negative power among them that is not
+/// downward-closed - a 5/5 and a -2/2 are an answer to 4 though the 5/5 alone is not - so an addable creature may leave the set
+/// incomplete until the negative one is added too; without one it is, as every other part here. Slaughter the Strong and
+/// Destined Confrontation (any number, 4) print it of creatures chosen (`keep_creatures`), Nethroi, Apex of Death (any number,
+/// 10) of target creature cards. As the rule of a target slot it goes with a minimum of 0: `largest_within_total_power` may name a set
+/// whose subsets are not all answers, so it says how many fit, not which smaller number does.
+pub const fn total_power_at_most(most: u32) -> Part {
+    set_part(&(total_power as SelectFn), &(largest_within_total_power as LargestFn), most, "with total power {n} or less")
+}
+
 /// "A card", any of them, which a search with no quality takes if there is one (CR 701.23b): Demonic Tutor, Vampiric Tutor,
 /// Diabolic Intent, Entomb and Imperial Seal search for it.
 pub const CARD: Selection = cards(as_many_as_can(1));
