@@ -1,0 +1,53 @@
+# Ubul Sar Gatekeepers {3}{B}: "When this creature enters, if you control two or more Gates, target creature an opponent controls gets -2/-2
+# until end of turn." With two Azorius Guildgates on the battlefield (CR 603.4) the Ornithopter, toughness 2, is the chosen target and dies
+# (CR 704.5f); the Mystic is not chosen. Mox Jet and Black Lotus (black) pay four. The Gates count is checked as the trigger goes on the stack.
+
+[Bot1 Deck]
+Ubul Sar Gatekeepers
+Mox Jet
+Black Lotus
+Azorius Guildgate
+Azorius Guildgate
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ubul Sar Gatekeepers.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Jet)
+! Bot1.Target(Ubul Sar Gatekeepers)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot2.Battlefield.Elvish Mystic.Toughness = 1
