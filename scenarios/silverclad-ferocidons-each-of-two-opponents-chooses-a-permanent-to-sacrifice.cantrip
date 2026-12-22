@@ -1,0 +1,66 @@
+# Silverclad Ferocidons (8/5) survives Shock with 2 damage, and its enrage has each opponent sacrifice one permanent of their choice
+# (CR 701.21a). On Bot3's turn Bot3 chooses first, then Bot2 (CR 101.4), each among their own two; Bot1, who controls permanents too,
+# sacrifices nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Silverclad Ferocidons
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silverclad Ferocidons.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Silverclad Ferocidons)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack = Silverclad Ferocidons
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Choose(Mox Sapphire)
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Emerald; Mox Pearl; Silverclad Ferocidons
+Bot1.Battlefield.Silverclad Ferocidons.Damage = 2
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Ornithopter; Shock
+Bot3.Battlefield = Island
+Bot3.Graveyard = Mox Sapphire
