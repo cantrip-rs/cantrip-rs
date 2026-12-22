@@ -1,0 +1,50 @@
+# Dreadful as the Storm ({2}{U}, CR 613.4b, 611.2a, 701.54): Bot2's Ornithopter (0/2) has base power and toughness 5/5 until end of
+# turn, and the Ring tempts Bot1, who chooses Memnite. On Bot2's next turn the Ornithopter is 0/2 again. Bot1 pays {2}{U} with
+# Mox Sapphire (U) and two Islands.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Dreadful as the Storm
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dreadful as the Storm.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot2.Battlefield.Ornithopter.Power = 5
+? Bot2.Battlefield.Ornithopter.Toughness = 5
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
