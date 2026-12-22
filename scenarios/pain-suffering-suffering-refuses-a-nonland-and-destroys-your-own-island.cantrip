@@ -1,0 +1,43 @@
+# Suffering: "Destroy target land" refuses a nonland permanent (CR 115.1) but accepts a land you control. On turn 1 Bot1 plays an
+# Island and casts four Moxen; Bot2 casts Ornithopter on turn 2 and plays no land. On turn 3 Bot1 aims Suffering first at the
+# Ornithopter (refused), then at its own Island, which is destroyed. The Ornithopter and the Moxen stay.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Pain // Suffering
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Pain // Suffering.Cast(Bot2.Battlefield.Ornithopter; Ability: Suffering)
+Bot1.Hand.Pain // Suffering.Cast(Bot1.Battlefield.Island; Ability: Suffering)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Island = (absent)
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 0

@@ -1,0 +1,3 @@
+{"name": "Pain // Suffering", "oracleText": "", "halves": [
+{"name": "Pain", "manaCost": "{B}", "type": "Sorcery", "oracleText": "Target player discards a card."},
+{"name": "Suffering", "manaCost": "{3}{R}", "type": "Sorcery", "oracleText": "Destroy target land."}]}
