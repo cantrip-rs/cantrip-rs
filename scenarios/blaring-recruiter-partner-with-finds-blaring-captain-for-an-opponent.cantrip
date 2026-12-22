@@ -1,0 +1,37 @@
+# Partner with Blaring Captain (CR 702.124j): Bot1 targets Bot2, who takes the Blaring Captain out of its own library and
+# shuffles; the Blaring Recruiter there cannot be taken.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Blaring Recruiter
+Island x17
+
+[Bot2 Deck]
+Island x7
+Blaring Recruiter
+Blaring Captain
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blaring Recruiter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Blaring Recruiter)
+Bot2.Search(Blaring Captain)
+? Bot2.Revealed = Blaring Captain
+
+[Expect]
+Bot2.Hand.Blaring Captain.Power = 2
+Bot2.Hand.Count = 8
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0

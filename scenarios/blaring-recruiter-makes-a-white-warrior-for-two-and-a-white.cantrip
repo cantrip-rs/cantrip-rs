@@ -1,0 +1,50 @@
+# "{2}{W}: Create a 1/1 white Warrior creature token." With Mox Pearl tapped, Ruby, Emerald and Sapphire make three mana but
+# no white: refused. On turn 2, Bot2's, Pearl, Ruby and Emerald pay it exactly. The token has no abilities.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Blaring Recruiter
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blaring Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Blaring Recruiter.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Blaring Recruiter.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Warrior Token.Colors = White
+Bot1.Battlefield.Warrior Token.Power = 1
+Bot1.Battlefield.Warrior Token.Toughness = 1
+Bot1.Battlefield.Warrior Token.Subtypes = Warrior
+Bot1.Battlefield.Warrior Token.Keywords = (absent)
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Blaring Recruiter.Tapped = false
