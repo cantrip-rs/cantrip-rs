@@ -1,0 +1,39 @@
+# Skyrider Elf, converge: "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it." X is 3, so the
+# cost {X}{G}{U} is five mana in five colors (Moxen): it enters with five counters, a 5/5 with flying.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Skyrider Elf
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skyrider Elf.Cast(X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skyrider Elf.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Skyrider Elf.Power = 5
+Bot1.Battlefield.Skyrider Elf.Toughness = 5
+Bot1.Battlefield.Skyrider Elf.Keywords = Flying
+Bot1.Mana =
