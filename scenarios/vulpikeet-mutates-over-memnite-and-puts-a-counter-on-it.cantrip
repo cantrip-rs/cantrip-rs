@@ -1,0 +1,40 @@
+# Vulpikeet (2/3, mutate {2}{W}) is cast over Memnite on turn 5 with three Plains. "Whenever this creature mutates, put a +1/+1
+# counter on it" (CR 702.140d, 122.1) makes the merged creature 3/4 with Vulpikeet's characteristics on top. Memnite #2 is
+# untouched.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Vulpikeet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Vulpikeet.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vulpikeet.Power = 3
+Bot1.Battlefield.Vulpikeet.Toughness = 4
+Bot1.Battlefield.Count = 5
