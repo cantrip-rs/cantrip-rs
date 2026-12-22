@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, select, triggers};
+use cantrip_mechanics::{combat, effects, select, triggers};
 use cantrip_oracle as oracle;
 
 /// "At the beginning of your upkeep, unless you sacrifice an Island, sacrifice this creature and it deals 6 damage to you." (CR 608.2, 120.3, 701.21a).
@@ -19,12 +19,6 @@ fn unless_sacrifice_island_sacrifice_creature(
     Ok(())
 }
 
-/// "This creature can't be blocked by red creatures" (CR 509.1b): red read through the source's own text (CR 612).
-fn cant_be_blocked_by_red_creatures(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
-    source != attacker
-        || !(q.chars(blocker).is(CardType::Creature) && q.chars(blocker).colors.has(q.words(source).color(Color::Red)))
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -33,6 +27,6 @@ pub static CARD: CardDef = CardDef {
             "At the beginning of your upkeep, unless you sacrifice an Island, sacrifice this creature and it deals 6 damage to you.",
         ),
     ],
-    block_rules: &[cant_be_blocked_by_red_creatures],
+    block_rules: &[combat::cant_be_blocked_by_color::<{ Color::Red as u8 }>],
     ..oracle::ELDER_SPAWN
 };
