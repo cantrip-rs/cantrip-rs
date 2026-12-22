@@ -1,0 +1,11 @@
+{
+  "name": "Mayhem Patrol",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Devil Warrior",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever this creature attacks, target creature gets +1/+0 until end of turn.\nBlitz {1}{R} (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)",
+  "keywords": [
+    "Menace"
+  ]
+}

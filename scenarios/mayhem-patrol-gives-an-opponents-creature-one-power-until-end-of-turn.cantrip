@@ -1,0 +1,40 @@
+# Mayhem Patrol cast for {1}{R} has no haste and is not sacrificed. On turn 3 its trigger targets Bot2's Memnite, 2/1 for
+# the turn and 1/1 again after it. The Memnite alone cannot block the Patrol, which has menace.
+
+[Bot1 Deck]
+Mayhem Patrol
+Gleemox x2
+Island x4
+Island x12
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mayhem Patrol.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mayhem Patrol.Keywords = Menace
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Mayhem Patrol > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 1
+! Bot2.Block(Memnite > Mayhem Patrol)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mayhem Patrol.Power = 1
+Bot1.Battlefield.Mayhem Patrol.Toughness = 2
+Bot2.Life = 19
