@@ -1,0 +1,86 @@
+# Two Hired Poisoners die (ours, to our own Lightning Bolts on turns 1 and 7), so Dead Revels can return up to two creature cards.
+# On turn 7 no opponent has lost life, so spectacle is refused; the normal cost {3}{B} is paid with exactly four sources. Both
+# Poisoners return to hand, and the two Lightning Bolts stay in the graveyard, refused as targets.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Hired Poisoner
+Lightning Bolt
+Dead Revels
+Swamp
+Hired Poisoner
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Dead Revels.Cast(Ability: Spectacle)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dead Revels.Cast
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Hired Poisoner#1; Bot1.Graveyard.Hired Poisoner#2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 8
+Bot2.Life = 20

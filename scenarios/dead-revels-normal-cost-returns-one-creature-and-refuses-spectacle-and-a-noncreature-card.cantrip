@@ -1,0 +1,74 @@
+# Dead Revels at normal cost {3}{B} on turn 4, before any opponent has lost life, so spectacle {1}{B} is refused although its
+# mana is there. A Lightning Bolt in our graveyard is refused as a target: only a creature card of ours is legal. The one
+# creature card (Hired Poisoner, killed by our own Bolt on turn 1) returns to hand, and the pool is empty after the four mana.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Hired Poisoner
+Lightning Bolt
+Dead Revels
+Swamp
+Hired Poisoner
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Dead Revels.Cast(Ability: Spectacle)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dead Revels.Cast
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 9
+Bot2.Life = 20

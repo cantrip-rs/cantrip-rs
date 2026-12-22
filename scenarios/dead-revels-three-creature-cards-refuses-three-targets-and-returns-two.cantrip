@@ -1,0 +1,80 @@
+# Three Ornithopters die (ours, each to one of our own Lightning Bolts: turns 1, 4 and 10), so the graveyard holds three creature cards.
+# On turn 13 Dead Revels (normal cost {3}{B}, paid exactly by Mountain, Mox Jet (B), Mox Ruby and Mox Pearl) refuses three targets ("up to
+# two"), then takes two. Two Ornithopters return to hand; the graveyard keeps the third Ornithopter, the three Bolts and Dead Revels: five cards.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ornithopter
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Ornithopter
+Lightning Bolt
+Dead Revels
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dead Revels.Cast
+! Bot1.Target(Bot1.Graveyard.Ornithopter#1; Bot1.Graveyard.Ornithopter#2; Bot1.Graveyard.Ornithopter#3)
+Bot1.Target(Bot1.Graveyard.Ornithopter#1; Bot1.Graveyard.Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Count = 4

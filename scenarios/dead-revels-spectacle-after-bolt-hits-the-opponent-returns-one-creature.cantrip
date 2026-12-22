@@ -1,0 +1,80 @@
+# Spectacle {1}{B} on turn 7, after our second Lightning Bolt has hit Bot2 (Bot2 to 17). Before the Bolt, spectacle is refused
+# although its mana is there. Then Swamp and Mountain pay exactly {1}{B}, and the one creature card in our graveyard (Hired
+# Poisoner, killed on turn 1) returns to hand. The Bolt is in our graveyard and is not a legal target.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Pearl
+Hired Poisoner
+Lightning Bolt
+Dead Revels
+Swamp
+Hired Poisoner
+Lightning Bolt
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+! Bot1.Hand.Dead Revels.Cast(Ability: Spectacle)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dead Revels.Cast(Ability: Spectacle)
+Bot1.Target(Bot1.Graveyard.Hired Poisoner)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 8
+Bot2.Life = 17
