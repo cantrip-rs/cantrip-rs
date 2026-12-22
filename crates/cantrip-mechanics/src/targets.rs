@@ -1136,6 +1136,12 @@ fn artifact_or_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Targ
 /// "Target artifact" (CR 115.1). Abrade and Embereth Shieldbreaker print it.
 pub const ARTIFACT: TargetSpec = target(artifact_filter);
 
+/// "Target artifact or land" (CR 115.1): a permanent that is either. Icefall and Territory Forge print it.
+pub const ARTIFACT_OR_LAND: TargetSpec = target(artifact_or_land_filter);
+fn artifact_or_land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if on_battlefield(q, id) && (q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Land)))
+}
+
 fn other_artifact_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     artifact_filter(q, asker, t) && t != Target::Object(asker.source)
 }
