@@ -1,0 +1,8 @@
+{
+  "name": "Merciless Harlequin",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Assassin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Freerunning {1}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nWhen this creature enters, you draw a card and you lose 1 life."
+}
