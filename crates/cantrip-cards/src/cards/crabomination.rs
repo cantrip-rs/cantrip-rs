@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, targets};
+use cantrip_mechanics::{choose, emerge, targets};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::library::random_of;
 use cantrip_oracle as oracle;
@@ -34,7 +34,7 @@ fn plunder(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    ways: &[way(cantrip_mechanics::emerge::cost(mana("{5}{B}{B}"), cantrip_mechanics::targets::filters::artifact), ZoneKind::Hand, "Emerge from artifact {5}{B}{B}")],
+    ways: &[emerge::way(mana("{5}{B}{B}"), targets::filters::artifact, "Emerge from artifact {5}{B}{B}")],
     abilities: &[triggered(THIS_ENTERS, plunder, "When this creature enters, target opponent exiles the top card of their library, a card at random from their graveyard, and a card at random from their hand. You may cast a spell from among cards exiled this way without paying its mana cost.")
         .targets(&[targets::OPPONENT])],
     ..oracle::CRABOMINATION
