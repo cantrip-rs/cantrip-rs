@@ -2,15 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose_color, effects, prevention, targets};
 use cantrip_oracle as oracle;
 
-/// "As this Aura enters, choose a color. This Aura enters with a sleight counter on it. Prevent all damage that would be dealt to enchanted creature by sources of the last chosen color. {X}: Put a sleight counter on this Aura and choose a color. X is the number of sleight counters on this Aura." (CR 614.1c).
-fn put_sleight_counter_aura_choose_enters(
-    g: &mut dyn Game,
-    entering: &mut Entering,
-) -> Result<(), Suspend> {
-    entering.chosen_color = Some(choose_color(g, entering.controller, entering.object)?);
-    Ok(())
-}
-
 /// "{X}: Put a sleight counter on this Aura and choose a color. X is the number of sleight counters on this Aura." (CR 608.2, 122.1).
 fn put_sleight_counter_aura_choose(
     g: &mut dyn Game,
@@ -30,7 +21,7 @@ fn put_sleight_counter_aura_choose_x_is(q: &dyn Query, asker: &Asker, _targets: 
 
 /// "As this Aura enters, choose a color. This Aura enters with a sleight counter on it. Prevent all damage that would be dealt to enchanted creature by sources of the last chosen color. {X}: Put a sleight counter on this Aura and choose a color. X is the number of sleight counters on this Aura." (CR 614.1c).
 fn entering_all(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    put_sleight_counter_aura_choose_enters(g, entering)?;
+    effects::enters_choosing_a_color(g, entering)?;
     effects::enters_with_a_counter::<{ CounterKind::Sleight as usize }>(g, entering)?;
     Ok(())
 }

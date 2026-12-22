@@ -7,15 +7,10 @@ fn elephant(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     targets::permanent_of_any_subtype(q, asker, t, &[Subtype::Elephant])
 }
 
-fn regenerate_elephant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    regenerate::target(g, item, 0);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         mana_ability(TAP, add(Mana::C), "{T}: Add {C}."),
-        ability(TAP, regenerate_elephant, "{T}: Regenerate target Elephant.").targets(&[target(elephant)]),
+        ability(TAP, regenerate::target_effect, "{T}: Regenerate target Elephant.").targets(&[target(elephant)]),
     ],
     ..oracle::ELEPHANT_GRAVEYARD
 };

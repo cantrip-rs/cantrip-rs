@@ -1,15 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose_color, prevention, targets};
+use cantrip_mechanics::{effects, prevention, targets};
 use cantrip_oracle as oracle;
-
-/// "As this Aura enters, choose a color. Prevent all damage that would be dealt to enchanted creature by sources of the chosen color." (CR 614.1c).
-fn as_aura_enters_choose_color_enters(
-    g: &mut dyn Game,
-    entering: &mut Entering,
-) -> Result<(), Suspend> {
-    entering.chosen_color = Some(choose_color(g, entering.controller, entering.object)?);
-    Ok(())
-}
 
 pub static CARD: CardDef = CardDef {
     preventions: &[
@@ -20,7 +11,7 @@ pub static CARD: CardDef = CardDef {
             then: None,
         },
     ],
-    enters: Some(as_aura_enters_choose_color_enters),
+    enters: Some(effects::enters_choosing_a_color),
     enchant: Some(targets::CREATURE),
     ..oracle::PRISMATIC_WARD
 };

@@ -1,23 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cards_at_random_from_hand, library, targets};
+use cantrip_mechanics::{hand::name_and_discard_random_matches, targets};
 use cantrip_oracle as oracle;
 
-/// Name a card, reveal up to X random cards in the opponent's hand, then discard the matching revealed cards (CR 701.9c, 701.20a).
+/// Name a card, reveal up to X random cards in the opponent's hand, then discard the matching revealed cards (CR 701.9b, 701.20a).
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
-    let Answer::Name(Some(name)) = g.ask(item.controller, RequestKind::ChooseName {
-        source: item.object,
-        looked_at: Vec::new(),
-        suggestion: None,
-        kind: NameKind::ANY,
-    })? else { return Ok(()) };
-    g.end_sentence();
-    let shown = cards_at_random_from_hand(g, opponent, item.x as usize);
-    g.reveal(opponent, &shown);
-    g.end_sentence();
-    let matching: Vec<_> = shown.into_iter().filter(|&id| library::object_has_name(g, id, name)).collect();
-    g.discard_revealed(&matching);
-    Ok(())
+    name_and_discard_random_matches(g, item, opponent, item.x as usize)
 }
 
 pub static CARD: CardDef = CardDef {

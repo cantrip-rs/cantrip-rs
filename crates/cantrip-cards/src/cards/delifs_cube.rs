@@ -39,15 +39,6 @@ fn when_target_creature_control_attacks(
     Ok(())
 }
 
-/// "{2}, Remove a cube counter from this artifact: Regenerate target creature." (CR 608.2).
-fn regenerate_target_creature(
-    g: &mut dyn Game,
-    item: &StackItem,
-) -> Result<(), Suspend> {
-    regenerate::target(g, item, 0);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
@@ -58,7 +49,7 @@ pub static CARD: CardDef = CardDef {
             .targets(&[targets::CREATURE_YOU_CONTROL]),
         ability(
                 cost("{2}").and(remove_counters(CounterKind::Cube, 1)),
-                regenerate_target_creature,
+                regenerate::target_effect,
                 "{2}, Remove a cube counter from this artifact: Regenerate target creature.",
             )
             .targets(&[targets::CREATURE]),
