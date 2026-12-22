@@ -280,6 +280,17 @@ fn creature_or_land(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
 /// where it is. Lluwen, Imperfect Naturalist (from the cards milled) and Say Its Name (from the graveyard) print it.
 pub const CREATURE_OR_LAND: Part = part(&(creature_or_land as SelectFn), 0, "");
 
+fn artifact_creature_enchantment_or_land(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |card| {
+        let chars = q.chars(card);
+        chars.is(CardType::Artifact) || chars.is(CardType::Creature) || chars.is(CardType::Enchantment) || chars.is(CardType::Land)
+    })
+}
+
+/// "An artifact, creature, enchantment, or land card" (CR 205.2a): a card with any one of those four card types, judged by the
+/// types it has where it is. Hypergenesis prints it; a permanent card (`PERMANENT_CARD`) also takes planeswalkers and battles.
+pub const ARTIFACT_CREATURE_ENCHANTMENT_OR_LAND: Part = part(&(artifact_creature_enchantment_or_land as SelectFn), 0, "");
+
 /// "A creature or land card", up to one: the choice may be left empty.
 pub const CREATURE_OR_LAND_CARD: Selection = Selection::of(up_to(1), &[CREATURE_OR_LAND]).called("creature or land");
 
