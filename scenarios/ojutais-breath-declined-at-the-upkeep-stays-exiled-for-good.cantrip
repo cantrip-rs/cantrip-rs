@@ -1,0 +1,58 @@
+# Ojutai's Breath (CR 702.88a): "you may cast this card from exile without paying its mana cost" at the beginning of the
+# next upkeep. Bot1 casts it on turn 3 at Bot2's Elvish Mystic, and at turn 5's upkeep declines the free cast. It stays in
+# exile, is never offered again at turn 7's upkeep, and is not in the graveyard. The Mystic is still tapped through its
+# controller's next untap step (turn 4) and untaps in the one after (turn 6).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Ojutai's Breath
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ojutai's Breath.Cast(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+? Exile.Count = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+[T5 Bot1.Upkeep]
+Bot1.Decline
+? Stack.Count = 0
+? Exile.Count = 1
+? Bot1.Graveyard.Count = 0
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+? Exile.Count = 1
+? Bot1.Graveyard.Count = 0
+
+[Expect]
+Turn = 7
+Exile = Ojutai's Breath
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield.Elvish Mystic.Tapped = false
