@@ -1,0 +1,48 @@
+# Aid from the Cowl: "Otherwise, you may put it on the bottom of your library" also covers a permanent card its controller chose
+# not to put onto the battlefield (the ruling). Bot1 sacrifices Black Lotus, so revolt holds at the end step; Memnite is revealed,
+# Bot1 declines to put it onto the battlefield and then puts it on the bottom, so the card drawn on turn 5 is the Lightning Bolt
+# under it (CR 701.20a, 401.4).
+
+[Bot1 Deck]
+Black Lotus
+Aid from the Cowl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aid from the Cowl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Decline
+? Bot1.Revealed = Memnite
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main1]
+? Bot1.Hand = Forest; Forest; Forest; Forest; Lightning Bolt
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)

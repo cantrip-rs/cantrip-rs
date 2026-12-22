@@ -1,0 +1,53 @@
+# Aid from the Cowl: "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, reveal the
+# top card of your library. If it's a permanent card, you may put it onto the battlefield." Aid is already on the battlefield from turn 3, and on
+# turn 5 no permanent of Bot1's leaves the battlefield, so the end-step trigger never goes on the stack: no question is asked and no card is
+# revealed or moved (CR 207.2c, 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Aid from the Cowl
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aid from the Cowl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Count = 5
