@@ -1,0 +1,34 @@
+# The enters trigger targets the Redcap itself: 2 damage kills the 2/2, persist returns it with a -1/-1 counter as a 1/1 (CR 702.79), and
+# its return is a new object that enters, so its enters trigger deals 1 (its power now) to the opponent (CR 603.6a).
+[Bot1 Deck]
+Murderous Redcap
+Black Lotus
+Mox Pearl
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Murderous Redcap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Murderous Redcap)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Murderous Redcap.Power = 1
+Bot1.Battlefield.Murderous Redcap.Counters.MinusOneMinusOne = 1
