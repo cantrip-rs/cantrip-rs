@@ -1,0 +1,68 @@
+# Abundant Maw emerged on turn 9 for five mana, Grizzly Bears sacrificed. Its cast trigger is above the spell when Bot2 answers with
+# Counterspell aimed at the spell: the spell is countered, but the trigger still resolves, so Bot2 loses 3 (20 to 17) and Bot1 gains 3
+# (20 to 23). Bot2 plays an Island on each of its turns, so it has enough for {U}{U} by turn 9.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Swamp
+Grizzly Bears
+Abundant Maw
+Forest x13
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Abundant Maw.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Abundant Maw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Abundant Maw; Grizzly Bears
+Bot1.Life = 23
+Bot2.Life = 17
+Bot2.Graveyard = Counterspell
+Bot1.Mana =
+Stack.Count = 0
