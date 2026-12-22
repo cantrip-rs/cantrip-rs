@@ -1,0 +1,63 @@
+# Contest of Claws: Bot1's Craw Wurm (6/4) is to bite Bot2's Memnite (1/1). In response Bot2 kills its own Memnite with Lightning Bolt: with one
+# of its two targets illegal the spell still resolves, but no damage is dealt (CR 608.2b), so there is no excess and no discover. Ornithopter
+# stays on top of Bot1's library.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Craw Wurm
+Contest of Claws
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contest of Claws.Cast
+Bot1.Target(Bot1.Battlefield.Craw Wurm)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Contest of Claws
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Battlefield.Craw Wurm.Damage = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Library.Count = 13
