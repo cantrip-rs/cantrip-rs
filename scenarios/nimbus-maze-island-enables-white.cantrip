@@ -1,0 +1,20 @@
+# Nimbus Maze: "{T}: Add {W}. Activate only if you control an Island." and "{T}: Add {U}. Activate only if you control a Plains." (CR 605.1a,
+# 602.5). With an Island and no Plains on turn 3, the white ability adds W and the blue one is refused.
+[Bot1 Deck]
+Nimbus Maze
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Nimbus Maze.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Nimbus Maze.Activate(Ability: #3)
+Bot1.Battlefield.Nimbus Maze.Activate(Ability: #2)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Nimbus Maze.Tapped = true
