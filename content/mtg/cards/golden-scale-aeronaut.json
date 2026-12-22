@@ -1,0 +1,11 @@
+{
+  "name": "Golden-Scale Aeronaut",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Dwarf Pilot",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nFlying",
+  "keywords": [
+    "Flying"
+  ]
+}
