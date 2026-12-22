@@ -1,0 +1,47 @@
+# Clot Sliver: "All Slivers have "{2}: Regenerate this permanent."" (CR 613.1f; CR 701.19a: the shield replaces destruction, which lethal
+# damage causes, CR 704.5g). The Clot has it itself. Bot2's Shock on turn 4 is answered by Bot1 paying {2} from its two untapped Swamps
+# (played turns 1 and 3); the Clot survives, tapped (CR 701.19a), with its damage removed.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Clot Sliver
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Clot Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Clot Sliver)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Clot Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Clot Sliver.Tapped = true
+Bot1.Battlefield.Clot Sliver.Power = 1
+Bot1.Battlefield.Memnite.Tapped = false
