@@ -1,0 +1,6 @@
+{
+  "name": "Cauldron's Gift",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Adamant — If at least three black mana was spent to cast this spell, mill four cards.\nYou may choose a creature card in your graveyard. If you do, return it to the battlefield with an additional +1/+1 counter on it."
+}

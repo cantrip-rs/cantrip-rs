@@ -1,0 +1,42 @@
+# Cauldron's Gift: two black mana (a Swamp and a Mox Jet) among the five is one fewer than adamant asks: nothing is milled. The Walking
+# Ballista cast for X = 0 is in the graveyard; it comes back with the additional +1/+1 counter, a 1/1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Walking Ballista
+Cauldron's Gift
+Swamp x6
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Walking Ballista
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cauldron's Gift.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Walking Ballista)
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Walking Ballista.Power = 1
+Bot1.Library.Count = 6
+Bot1.Graveyard = Cauldron's Gift
