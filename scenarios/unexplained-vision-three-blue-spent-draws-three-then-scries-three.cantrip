@@ -1,0 +1,41 @@
+# Unexplained Vision, adamant: three blue mana (Black Lotus) with a black and a white pay {4}{U}. Bot1 draws the three Plains and then
+# scries 3: the three cards looked at are the ones under those drawn (Swamp, Mountain, Forest). Mountain and Forest stay on top, in the
+# order chosen, and Swamp goes to the bottom, under the Island.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Unexplained Vision
+Island
+Island
+Island
+Plains
+Plains
+Plains
+Swamp
+Mountain
+Forest
+Island
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unexplained Vision.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+Bot1.Arrange(Forest; Mountain | Swamp)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Plains; Plains; Plains
+Bot1.Library = Forest; Mountain; Island; Swamp
