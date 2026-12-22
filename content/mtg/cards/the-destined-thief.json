@@ -1,0 +1,11 @@
+{
+  "name": "The Destined Thief",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "The Destined Thief can't be blocked.\n{U}, {T}: Another target creature you control can't be blocked this turn.\nWhenever one or more creatures you control deal combat damage to one or more players, draw a card, then discard a card. If you have a full party, instead draw three cards.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
