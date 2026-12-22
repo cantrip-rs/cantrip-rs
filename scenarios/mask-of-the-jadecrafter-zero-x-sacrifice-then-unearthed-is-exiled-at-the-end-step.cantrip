@@ -1,0 +1,59 @@
+# Mask of the Jadecrafter's unearth costs {2}{G} (CR 702.84a). On turn 3 Bot1 activates it with X = 0: the Mask taps and is
+# sacrificed, and the 0/0 Golem dies to state-based actions (CR 704.5f), so the Mask is in the graveyard. Mox Emerald (the only
+# green source) is still in hand, so the unearth is refused with no green source available. Bot1 then casts Emerald and unearths the
+# Mask for {2}{G} with Emerald, Mox Jet and an Island. It returns, and the unearth exile removes it at the end step, so nothing is
+# left in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mask of the Jadecrafter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mask of the Jadecrafter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mask of the Jadecrafter.Activate(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mask of the Jadecrafter
+! Bot1.Graveyard.Mask of the Jadecrafter.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Mask of the Jadecrafter.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Exile = Mask of the Jadecrafter
+Bot1.Graveyard.Count = 0
