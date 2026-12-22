@@ -1,0 +1,43 @@
+# Boneyard Mycodrax's scavenge {4}{B} (CR 702.97a, 109.5): on turn 1 Faithless Looting makes Bot1 discard Mycodrax and Memnite, so the
+# graveyard holds Memnite as the only other creature card. Mycodrax's power as it last existed is 1 (it does not count itself),
+# so scavenge paid exactly ({4}{B}: Mox Jet's B, plus Mox Emerald, Mox Ruby and Mana Crypt's CC) puts 1 +1/+1 counter on Bot2's
+# Ornithopter (0/2, so 1/3), and Mycodrax is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Mox Jet
+Boneyard Mycodrax
+Faithless Looting
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Boneyard Mycodrax; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Boneyard Mycodrax.Activate(Ability: Scavenge; Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+
+[Expect]
+Exile = Boneyard Mycodrax
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
