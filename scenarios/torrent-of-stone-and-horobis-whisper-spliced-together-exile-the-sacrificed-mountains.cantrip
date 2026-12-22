@@ -1,0 +1,55 @@
+# CR 601.2h, the costs of a cast are paid in any order: with two Lotus Petals in Bot1's graveyard, Horobi's Whisper
+# ("Exile four cards from your graveyard") is spliced beside Torrent of Stone ("Sacrifice two Mountains"), whose
+# Mountains, sacrificed first, are the other two. Three targets: Kodama's Might pumps Bot2's Ornithopter, Torrent kills
+# Yoked Ox (0/4), and the Whisper, Bot1 controlling a Swamp, destroys Memnite.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Swamp
+Lotus Petal
+Kodama's Might
+Torrent of Stone
+Horobi's Whisper
+Lotus Petal
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Yoked Ox
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lotus Petal.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+? Bot1.Graveyard = Lotus Petal; Lotus Petal
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Torrent of Stone; Horobi's Whisper)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Lotus Petal; Lotus Petal; Mountain; Mountain
+Bot2.Graveyard = Yoked Ox; Memnite
+Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield = Swamp
+Bot1.Graveyard = Kodama's Might
+Bot1.Hand = Horobi's Whisper; Island; Torrent of Stone

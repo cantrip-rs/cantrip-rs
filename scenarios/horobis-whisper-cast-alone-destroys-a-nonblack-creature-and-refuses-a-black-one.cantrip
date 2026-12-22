@@ -1,0 +1,46 @@
+# Horobi's Whisper ({1}{B}{B}, no splice) with a Swamp under Bot1's control destroys Bot2's Memnite. Bot2's black Drudge
+# Skeletons and its Mox Jet, no creature, are no legal targets, though the Ornithopter is one too.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Horobi's Whisper
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Drudge Skeletons
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Horobi's Whisper.Cast(Bot2.Battlefield.Drudge Skeletons)
+! Bot1.Hand.Horobi's Whisper.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Horobi's Whisper.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Drudge Skeletons; Mox Jet; Ornithopter; Swamp
+Bot1.Graveyard = Horobi's Whisper
