@@ -1,0 +1,6 @@
+{
+  "name": "Runeflare Trap",
+  "manaCost": "{4}{R}{R}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent drew three or more cards this turn, you may pay {R} rather than pay this spell's mana cost.\nRuneflare Trap deals damage to target player equal to the number of cards in that player's hand."
+}

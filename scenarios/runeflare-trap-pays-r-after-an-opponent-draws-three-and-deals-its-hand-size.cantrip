@@ -1,0 +1,37 @@
+# Runeflare Trap: "If an opponent drew three or more cards this turn, you may pay {R} rather than pay this spell's mana
+# cost." On Bot1's turn 3 Bot2 draws exactly three, with Ancestral Recall and no turn draw. Bot1 pays {R} with Mox Ruby, and
+# the damage is the cards in Bot2's hand as the Trap resolves: 7 cards, plus the draw of turn 2, minus an Island, minus the
+# Recall, plus three = 9. Bot2 at 11.
+
+[Bot1 Deck]
+Mox Ruby
+Runeflare Trap
+Mountain x20
+
+[Bot2 Deck]
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Runeflare Trap.Cast(Bot2; Ability: Pay {R})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand.Count = 9
+Bot2.Life = 11
+Bot2.Graveyard = Ancestral Recall
+Bot1.Life = 20
+Bot1.Graveyard = Runeflare Trap

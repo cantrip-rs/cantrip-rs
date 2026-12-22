@@ -1,0 +1,32 @@
+# Runeflare Trap: on turn 3 Bot1's own Ancestral Recall draws Bot1 three cards, but the {R} alternative needs an opponent to have
+# drawn three; Bot2 drew nothing this turn, so the {R} cast is refused. Bot1's own draws do not count.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ancestral Recall
+Runeflare Trap
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Runeflare Trap.Cast(Bot2; Ability: Pay {R})
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Ancestral Recall
