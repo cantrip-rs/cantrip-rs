@@ -1,0 +1,50 @@
+# Skirsdag High Priest: before any creature has died this turn the ability cannot be activated, though Bot1 can pay for it. Once
+# Lightning Bolt has killed Bot2's Memnite it can: the Priest taps for {T}, and the Ornithopter and the Memnite cast this turn are
+# the two untapped creatures. A 5/5 black Demon with flying appears (CR 602.5, 302.6, 700.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Skirsdag High Priest
+Lightning Bolt
+Ornithopter
+Memnite
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skirsdag High Priest.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Battlefield.Skirsdag High Priest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Skirsdag High Priest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skirsdag High Priest.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Demon Token.Power = 5
+Bot1.Battlefield.Demon Token.Toughness = 5
+Bot1.Battlefield.Demon Token.Colors = Black
+Bot1.Battlefield.Demon Token.Keywords = Flying
+Bot1.Battlefield.Demon Token.Tapped = false
