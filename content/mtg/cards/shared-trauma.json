@@ -1,0 +1,6 @@
+{
+  "name": "Shared Trauma",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Join forces — Starting with you, each player may pay any amount of mana. Each player mills X cards, where X is the total amount of mana paid this way."
+}
