@@ -1,0 +1,44 @@
+# Protection from artifacts (CR 702.16b, 702.16d): Bot1's Cranial Plating, an artifact, can't be moved onto Tel-Jilad Chosen: its
+# equip ability is refused as it targets the Chosen, and then targets Bot1's Memnite. Memnite gets +1/+0 for each of Bot1's six
+# artifacts (four Moxen, the Plating and itself) and is 7/1; the Chosen stays 2/1.
+
+[Bot1 Deck]
+Tel-Jilad Chosen
+Cranial Plating
+Memnite
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tel-Jilad Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cranial Plating.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Cranial Plating.Activate(Tel-Jilad Chosen; Ability: Equip)
+Bot1.Battlefield.Cranial Plating.Activate(Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cranial Plating.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 7
+Bot1.Battlefield.Tel-Jilad Chosen.Power = 2
