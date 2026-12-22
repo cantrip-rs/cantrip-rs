@@ -1,0 +1,31 @@
+# Selvala, Explorer Returned: both players reveal a land, so there is no mana and no life, and "then each player draws a card" all the same.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Selvala, Explorer Returned
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Selvala, Explorer Returned.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Selvala, Explorer Returned.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Count = 15
+Bot2.Library.Count = 11

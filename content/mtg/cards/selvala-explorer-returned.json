@@ -1,0 +1,8 @@
+{
+  "name": "Selvala, Explorer Returned",
+  "manaCost": "{1}{G}{W}",
+  "type": "Legendary Creature — Elf Scout",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card. (Activate only as an instant.)"
+}
