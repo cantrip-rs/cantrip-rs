@@ -1,0 +1,50 @@
+# Ley Weaver's "Untap two target lands" takes exactly two target lands (CR 601.2c, 602.2b): on turn 3, with the single
+# Island#1 in play, the ability is not offered (refused). After Bot1 plays Island#2 it is offered and resolves, tapping Ley
+# Weaver. The positive case is ley-weaver-untaps-two-target-lands.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ley Weaver
+Mountain
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ley Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ley Weaver.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Ley Weaver.Activate
+Bot1.Target(Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Ley Weaver.Tapped = true
