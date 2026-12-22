@@ -9,9 +9,7 @@ fn vote_to_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let candidates: Vec<ObjectId> = g
         .state()
-        .zone(Zone::graveyard(you))
-        .iter()
-        .copied()
+        .graveyard_cards(you)
         .filter(|&card| {
             let chars = g.chars(card);
             chars.is(CardType::Artifact) || chars.is(CardType::Creature) || chars.is(CardType::Enchantment)

@@ -9,8 +9,8 @@ fn grace_or_condemnation(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     if vote::first_option_wins(g, item, &CARD)? {
         let mut returning: Vec<(ObjectId, PlayerId, bool, PlayerId)> = Vec::new();
         for player in g.state().apnap() {
-            let graveyard = g.state().zone(Zone::graveyard(player));
-            returning.extend(graveyard.iter().filter(|&&card| g.chars(card).is(CardType::Creature)).map(|&card| (card, player, false, player)));
+            let graveyard = g.state().graveyard_cards(player);
+            returning.extend(graveyard.filter(|&card| g.chars(card).is(CardType::Creature)).map(|card| (card, player, false, player)));
         }
         g.put_all_onto_battlefield_by(&returning, &[])?;
     } else {
