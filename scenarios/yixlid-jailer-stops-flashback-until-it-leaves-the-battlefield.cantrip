@@ -1,0 +1,46 @@
+# Yixlid Jailer: "Cards in graveyards lose all abilities." Think Twice in its controller's own graveyard has no flashback
+# while the Jailer is on the battlefield, with five mana there to pay for it. Fatal Push then destroys the Jailer, its effect
+# ends (CR 611.3a), and the same mana casts Think Twice for its flashback cost.
+
+[Bot1 Deck]
+Black Lotus x3
+Yixlid Jailer
+Think Twice
+Swamp
+Fatal Push
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Graveyard = Black Lotus; Think Twice; Black Lotus; Black Lotus
+! Bot1.Graveyard.Think Twice.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Yixlid Jailer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Think Twice
+Bot1.Graveyard = Fatal Push; Yixlid Jailer; Black Lotus; Black Lotus; Black Lotus
+Bot1.Hand = Island; Island

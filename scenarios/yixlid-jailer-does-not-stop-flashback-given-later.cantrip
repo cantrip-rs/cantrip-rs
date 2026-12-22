@@ -1,0 +1,48 @@
+# Yixlid Jailer's effect takes the abilities a card had at the Jailer's timestamp (CR 613.7). Snapcaster Mage, cast after
+# it, gives Think Twice in the graveyard flashback for its mana cost {1}{U}, and the card keeps that: it is cast for the two
+# mana left, one short of its own {2}{U}.
+
+[Bot1 Deck]
+Swamp
+Thoughtseize
+Think Twice
+Black Lotus
+Black Lotus
+Yixlid Jailer
+Snapcaster Mage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Think Twice)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Think Twice.Cast
+Bot1.Hand.Snapcaster Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Think Twice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Think Twice
+Bot1.Hand = Island
+Bot1.Battlefield = Swamp; Snapcaster Mage; Yixlid Jailer
+Bot1.Mana =

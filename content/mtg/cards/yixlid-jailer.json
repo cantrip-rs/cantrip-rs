@@ -1,0 +1,8 @@
+{
+  "name": "Yixlid Jailer",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Cards in graveyards lose all abilities."
+}
