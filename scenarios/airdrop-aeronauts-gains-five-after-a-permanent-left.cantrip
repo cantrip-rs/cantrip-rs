@@ -1,0 +1,41 @@
+# Airdrop Aeronauts: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, you gain 5 life." Bot1 sacrifices
+# its Black Lotus (WWW) on turn 3 and casts the 4/3 flyer for {3}{W}{W} with Lotus, Mox Pearl and Mox Jet; the trigger gains 5 (CR 207.2c, 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Airdrop Aeronauts
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Airdrop Aeronauts.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 25
+Bot1.Battlefield.Airdrop Aeronauts.Power = 4
+Bot1.Battlefield.Airdrop Aeronauts.Toughness = 3
+Bot1.Battlefield.Airdrop Aeronauts.Keywords = Flying
