@@ -1,0 +1,11 @@
+{
+  "name": "Wretched Gryff",
+  "manaCost": "{7}",
+  "type": "Creature — Eldrazi Hippogriff",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Emerge {5}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, draw a card.\nFlying",
+  "keywords": [
+    "Flying"
+  ]
+}
