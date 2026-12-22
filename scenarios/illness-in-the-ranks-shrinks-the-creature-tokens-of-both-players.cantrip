@@ -1,0 +1,60 @@
+# Illness in the Ranks: "Creature tokens get -1/-1", whoever controls them. Pongify turns a Memnite of each player into a 3/3 Ape token,
+# which is a 2/2. Savannah Lions is no token and stays a 2/1.
+
+[Bot1 Deck]
+Mox Jet
+Illness in the Ranks
+Memnite
+Savannah Lions
+Plains
+Mox Sapphire
+Pongify
+Island
+Pongify
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illness in the Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pongify.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ape Token.Power = 2
+? Bot1.Battlefield.Ape Token.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pongify.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ape Token.Power = 2
+Bot2.Battlefield.Ape Token.Toughness = 2
+Bot1.Battlefield.Ape Token.Power = 2
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1

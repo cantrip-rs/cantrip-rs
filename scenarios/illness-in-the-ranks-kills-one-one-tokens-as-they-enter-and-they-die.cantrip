@@ -1,0 +1,46 @@
+# A 1/1 token enters with toughness 0 and is put into its owner's graveyard (CR 704.5f), and what triggers on a creature dying does
+# (the ruling): Dragon Fodder's two Goblins die at once and Bot1's Blood Artist triggers twice.
+
+[Bot1 Deck]
+Mox Jet
+Illness in the Ranks
+Mox Ruby
+Mountain
+Dragon Fodder
+Black Lotus
+Blood Artist
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illness in the Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token = (absent)
+Bot1.Battlefield.Blood Artist.Toughness = 1
+Bot2.Life = 18
+Bot1.Life = 22
