@@ -1,0 +1,48 @@
+# Priest of Fell Rites' unearth {3}{W}{B} (CR 702.84a). Entomb, paid with Mox Jet, puts it into the graveyard. Black Lotus for
+# {G}{G}{G}, Mox Pearl and Mox Ruby make five mana, none of it black, so the unearth is refused; with a Swamp for the {B} it is paid
+# with exactly five mana and Mox Ruby stays untapped. It has haste and attacks for 2, and it is exiled at the beginning of the end
+# step.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Black Lotus
+Mox Pearl
+Mox Ruby
+Swamp
+Island
+Priest of Fell Rites
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Priest of Fell Rites)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Priest of Fell Rites.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Priest of Fell Rites.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Attack(Priest of Fell Rites > Bot2)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Exile = Priest of Fell Rites
+Bot1.Graveyard = Black Lotus; Entomb
