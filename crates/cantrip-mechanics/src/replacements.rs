@@ -655,6 +655,14 @@ pub const REVEAL_AND_SHUFFLE_INTO_LIBRARY_INSTEAD_OF_GRAVEYARD: ReplacementDef =
     replacement(ReplacementKind::ZoneChange, this_would_be_put_into_a_graveyard, reveal_and_shuffle_into_library, "shuffles it into its owner's library")
         .own_everywhere();
 
+/// "If [this card] would be put into a graveyard from anywhere, exile it instead." The back face of a card with disturb
+/// (CR 702.146) prints it: Gutter Shortcut, Distracting Geist's Clever Distraction and Hook-Haunt Drifter among them. It is
+/// an ability of that face alone, so it works only while that face is up - on the stack, where a countered spell or an Aura
+/// with no legal target is exiled, and on the battlefield (CR 712.6b, 712.6d) - and a card discarded or milled, its front face up
+/// (CR 712.6a), goes to the graveyard.
+pub const EXILE_INSTEAD_OF_GRAVEYARD: ReplacementDef =
+    replacement(ReplacementKind::ZoneChange, this_would_be_put_into_a_graveyard, exile_instead_apply, "exiles it").own_everywhere();
+
 /// "Lands you control enter untapped." (CR 614.1d), as Spelunking and The Wandering Minstrel print it: every land entering the
 /// battlefield under the asker's control, judged as it would exist there (CR 614.12), whether it would enter tapped as the event
 /// stands or not. So a land whose own "enters tapped" also applies has its controller order the two (CR 616.1): its own first,

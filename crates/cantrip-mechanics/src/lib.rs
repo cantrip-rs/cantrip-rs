@@ -119,6 +119,7 @@ pub mod manifest;
 pub mod manifest_dread;
 pub mod cloak;
 pub mod disguise;
+pub mod disturb;
 pub mod megamorph;
 pub mod morph;
 pub mod madness;
