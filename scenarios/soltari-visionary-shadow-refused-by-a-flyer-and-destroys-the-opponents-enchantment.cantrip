@@ -1,0 +1,40 @@
+# Soltari Visionary {1}{W}{W} 2/2 shadow (CR 702.28b): Bot2's Ornithopter has no shadow, so it cannot block (CR 509.1b). Its damage to
+# Bot2 (18) destroys the enchantment Bot2 controls: Air Nomad Legacy, cast with a Mox Pearl and the Lotus's blue (CR 603.3d, 701.8).
+# Bot2's graveyard: Lotus, Legacy.
+
+[Bot1 Deck]
+Black Lotus
+Soltari Visionary
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Air Nomad Legacy
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soltari Visionary.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Air Nomad Legacy.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Soltari Visionary > Bot2)
+! Bot2.Block(Ornithopter > Soltari Visionary)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 2

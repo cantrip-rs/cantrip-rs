@@ -1,0 +1,33 @@
+# Soltari Visionary's destroy target is an enchantment that the damaged player controls (CR 603.3d, 701.8): Bot2's Mox Pearl is an
+# artifact and not an enchantment, so the trigger has no legal target and the Mox stays. Bot2 can't block a creature with shadow and
+# takes 2 (20 to 18). Bot2's graveyard stays empty.
+
+[Bot1 Deck]
+Black Lotus
+Soltari Visionary
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Soltari Visionary.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Soltari Visionary > Bot2)
+! Bot2.Block(Ornithopter > Soltari Visionary)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0
