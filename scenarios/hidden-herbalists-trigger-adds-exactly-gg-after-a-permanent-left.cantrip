@@ -1,0 +1,44 @@
+# Hidden Herbalists: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, add {G}{G}." Bot1
+# sacrifices Black Lotus (GGG); Hidden Herbalists costs {1}{G}, leaving one G in the pool. Its trigger adds exactly GG, so three G are
+# floating and three Llanowar Elves can be cast; a fourth is refused. A trigger that adds GGG would leave four G and let the fourth
+# Elves be cast (CR 207.2c, 603.4, 106.4). Forest stays in hand: an untapped land would pay for the fourth Elves.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Hidden Herbalists
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hidden Herbalists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Black Lotus
