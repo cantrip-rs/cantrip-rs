@@ -1,0 +1,63 @@
+# "{R}, {T}: This creature deals 2 damage to target player or planeswalker." Turn 1: it came in this turn, so it cannot be
+# tapped (CR 302.6). Turn 3: Bot2's Memnite is no target; Bot2's Ashiok, Dream Render goes from five loyalty to three. Turn
+# 5: with Mox Ruby's mana gone, Mox Jet's black mana does not pay {R}; a Mountain does, and Bot2 is at 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Chakram Slinger
+Island x4
+Mountain
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Ashiok, Dream Render
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chakram Slinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chakram Slinger.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ashiok, Dream Render.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Chakram Slinger.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Chakram Slinger.Activate(Bot2.Battlefield.Ashiok, Dream Render)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ashiok, Dream Render.Counters.Loyalty = 3
+? Bot1.Battlefield.Chakram Slinger.Tapped = true
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Chakram Slinger.Activate(Bot2; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Chakram Slinger.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Ashiok, Dream Render.Counters.Loyalty = 3
+Bot1.Battlefield.Mox Jet.Tapped = false
