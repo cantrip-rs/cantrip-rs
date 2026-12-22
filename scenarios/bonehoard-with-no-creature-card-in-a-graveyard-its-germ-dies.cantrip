@@ -1,0 +1,27 @@
+# Bonehoard with no creature card in any graveyard: X is 0, so the 0/0 Germ dies as soon as it is made (CR 704.5f). A
+# token isn't a card, so it doesn't count itself either, and Bonehoard stays attached to nothing.
+
+[Bot1 Deck]
+Bonehoard
+Black Lotus
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonehoard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bonehoard; Mox Jet
+Bot1.Battlefield.Bonehoard.AttachedTo = (absent)
