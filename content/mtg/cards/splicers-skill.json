@@ -1,0 +1,6 @@
+{
+  "name": "Splicer's Skill",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create a 3/3 colorless Phyrexian Golem artifact creature token.\nSplice onto instant or sorcery {3}{W} (As you cast an instant or sorcery spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)"
+}

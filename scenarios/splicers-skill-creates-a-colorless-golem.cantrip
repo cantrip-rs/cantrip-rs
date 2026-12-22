@@ -1,0 +1,32 @@
+# Splicer's Skill cast alone for {2}{W}: Bot1 creates one 3/3 colorless Phyrexian Golem artifact creature token. The
+# lone card asks no splice question.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Splicer's Skill
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Splicer's Skill.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Phyrexian Golem Token; Plains
+Bot1.Battlefield.Phyrexian Golem Token.Types = Artifact; Creature
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Golem Token.Colors = (absent)
+Bot1.Graveyard = Splicer's Skill
