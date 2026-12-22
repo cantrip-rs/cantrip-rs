@@ -1,0 +1,8 @@
+{
+  "name": "Sage of Mysteries",
+  "manaCost": "{U}",
+  "type": "Creature — Human Wizard",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Constellation — Whenever an enchantment you control enters, target player mills two cards."
+}
