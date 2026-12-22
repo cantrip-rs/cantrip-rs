@@ -2401,6 +2401,13 @@ pub static WARRIOR_1_1_WHITE: CardDef = CardDef {
     ..token!(Warrior)
 };
 
+/// "Create a 1/1 white Warrior creature token with vigilance" as an ability's whole effect (CR 111.1, 701.7a): one, under its
+/// controller. The card file lists `WARRIOR_1_1_WHITE` in its `EXTRA`. Cartouche of Solidarity and Steward of Solidarity print it.
+pub fn create_a_vigilant_warrior(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &WARRIOR_1_1_WHITE, 1)?;
+    Ok(())
+}
+
 /// A 1/1 colorless Spirit creature token (CR 111). Sokenzan, Crucible of Defiance and the Architect of Restoration
 /// face of The Restoration of Eiganjo create this exact token.
 pub static SPIRIT_1_1_COLORLESS: CardDef = CardDef {
