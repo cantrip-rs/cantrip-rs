@@ -1,0 +1,39 @@
+# Protection from artifacts (CR 702.16f): Tel-Jilad Chosen can't be blocked by an artifact creature, so Bot2's Ornithopter (a flying artifact) may not block it, and Bot2 takes its 2 damage (20 -> 18).
+
+[Bot1 Deck]
+Tel-Jilad Chosen
+Mox Emerald
+Mox Pearl
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tel-Jilad Chosen.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tel-Jilad Chosen > Bot2)
+! Bot2.Block(Ornithopter > Tel-Jilad Chosen)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Tel-Jilad Chosen.Power = 2
