@@ -1,0 +1,64 @@
+# "Double the number of each kind of counter on target permanent" (CR 701.10e). Dockworker Drone has a +1/+1 counter, and Nesting
+# Grounds moves a mining counter from Gemstone Mine onto it. Once Gilder Bairn has attacked, green and blue mana pay
+# {2}{G/U}, and the Drone has two of each; the Mine, not the target, keeps its one.
+# Turn 5: the Mine itself, a permanent that is no creature, is the target and goes from one counter to two.
+
+[Bot1 Deck]
+Nesting Grounds
+Black Lotus
+Mox Pearl
+Mox Emerald
+Gilder Bairn
+Dockworker Drone
+Gemstone Mine
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gilder Bairn.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dockworker Drone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Gemstone Mine)
+Bot1.Target(Dockworker Drone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Gilder Bairn)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gemstone Mine.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gilder Bairn.Activate(Dockworker Drone; Spend: U, R, G)
+Bot1.Pass
+? Bot1.Battlefield.Gilder Bairn.Tapped = false
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Gemstone Mine.Counters.Mining = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Gilder Bairn)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gilder Bairn.Activate(Gemstone Mine; Spend: W, U, G)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Dockworker Drone.Counters.Mining = 2
+Bot1.Battlefield.Dockworker Drone.Power = 3
+Bot1.Battlefield.Gemstone Mine.Counters.Mining = 2
