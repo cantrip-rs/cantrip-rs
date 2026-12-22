@@ -1,0 +1,43 @@
+# Trailblazer's Torch ({4} Equipment): cast on turn 1 with four moxen. Its ETB takes the initiative; the venture into Undercity (Secret Entrance)
+# searches for a basic land, which Bot1 chooses as an Island.
+[Bot1 Deck]
+Trailblazer's Torch
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trailblazer's Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Stack.Count = 0
+Initiative = Bot1
+Bot1.Dungeon = Undercity: Secret Entrance
+Bot1.Mana =

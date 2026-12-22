@@ -1,0 +1,55 @@
+# Trailblazer's Torch is on the battlefield (cast on turn 3, so no upkeep venture comes before the attack) but not attached to Memnite. Memnite
+# attacks and Bot2's Ornithopter (0/2) blocks it. Nothing triggers (the Torch's trigger is for the equipped creature only), so the Ornithopter
+# survives with its 2 toughness and Bot2 stays at 20.
+[Bot1 Deck]
+Trailblazer's Torch
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trailblazer's Torch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Life = 20
