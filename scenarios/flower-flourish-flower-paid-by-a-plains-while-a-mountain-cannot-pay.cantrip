@@ -1,0 +1,47 @@
+# Flower, {G/W} (hybrid), with only a Mountain in play on turn 1: red cannot pay a green or white hybrid, so Flower is refused. On
+# turn 3 a Plains pays it (white), the Mountain stays untapped (off colour pays nothing), and Bot1 finds the Plains (CR 701.23).
+# The library goes 20 -> 13 (opening hand) -> 12 (turn 3 draw: Forest) -> 11 (Plains found) and hand 6 after the Plains is played.
+
+[Bot1 Deck]
+Plains
+Flower // Flourish
+Mountain
+Mountain
+Island
+Island
+Island
+Forest
+Mountain
+Plains
+Island x9
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Flower // Flourish.Cast(Ability: Flower; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Flower // Flourish.Cast(Ability: Flower)
+! Bot1.Search(Mountain)
+! Bot1.Search(Plains; Forest)
+Bot1.Search(Plains)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Mountain; Plains
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Revealed = Plains

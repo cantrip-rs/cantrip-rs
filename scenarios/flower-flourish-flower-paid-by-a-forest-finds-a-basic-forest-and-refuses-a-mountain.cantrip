@@ -1,0 +1,43 @@
+# Flower, {G/W} (hybrid: a green or a white mana pays it), on turn 3 paid by the Forest: the search is for a basic Forest or Plains card
+# (CR 205.4a, 305.6). Bot1 cannot find the Mountain in the library, and finds the Forest (CR 701.23). Turn 1's refusal has no mana yet
+# (no land in play). The library goes 20 -> 13 (opening hand) -> 12 (turn 3 draw: Plains) -> 11 (Forest found).
+
+[Bot1 Deck]
+Forest
+Flower // Flourish
+Mountain
+Mountain
+Island
+Island
+Island
+Plains
+Mountain
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Flower // Flourish.Cast(Ability: Flower; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flower // Flourish.Cast(Ability: Flower)
+! Bot1.Search(Mountain)
+Bot1.Search(Forest)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield = Forest
+Bot1.Revealed = Forest

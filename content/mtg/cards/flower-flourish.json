@@ -1,0 +1,3 @@
+{"name": "Flower // Flourish", "oracleText": "", "halves": [
+{"name": "Flower", "manaCost": "{G/W}", "type": "Sorcery", "oracleText": "Search your library for a basic Forest or Plains card, reveal it, put it into your hand, then shuffle."},
+{"name": "Flourish", "manaCost": "{4}{G}{W}", "type": "Sorcery", "oracleText": "Creatures you control get +2/+2 until end of turn."}]}
