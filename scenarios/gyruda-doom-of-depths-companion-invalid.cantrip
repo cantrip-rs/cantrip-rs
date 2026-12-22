@@ -1,0 +1,18 @@
+# One card with an odd mana value in the starting deck (Wind Drake, three) breaks Gyruda's condition, so Gyruda is not Bot1's
+# companion (CR 702.139a).
+
+[Bot1 Deck]
+Grizzly Bears
+Wind Drake
+Island x20
+
+[Bot1 Companion]
+Gyruda, Doom of Depths
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+
+[Expect]
+Bot1.Companion =

@@ -1,0 +1,57 @@
+# Gyruda, Doom of Depths: only "from among the milled cards". On turn 1 Bot1's Mire Triton mills Grizzly Bears and a Swamp.
+# On turn 3 Gyruda mills Ornithopter, Hill Giant and two Swamps from Bot1: the Bears (two, even) were milled by another
+# ability and are refused, and the Ornithopter (zero is even, CR 202.3) is put onto the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Mire Triton
+Gyruda, Doom of Depths
+Grizzly Bears
+Swamp
+Swamp
+Ornithopter
+Hill Giant
+Swamp x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mire Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gyruda, Doom of Depths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Swamp; Swamp; Hill Giant; Black Lotus; Swamp; Grizzly Bears
+Bot2.Graveyard.Count = 4

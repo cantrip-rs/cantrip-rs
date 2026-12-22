@@ -1,0 +1,40 @@
+# Gyruda, Doom of Depths: no creature card with an even mana value is among the eight milled (Wind Drake is three, the rest
+# are lands), so Bot1 can take none of them and nothing is put onto the battlefield (CR 609.3). All eight stay in their owners'
+# graveyards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Black Lotus
+Gyruda, Doom of Depths
+Swamp x2
+Wind Drake
+Swamp x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gyruda, Doom of Depths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wind Drake)
+Bot1.Choose()
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Gyruda, Doom of Depths; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Swamp; Swamp; Swamp; Wind Drake; Black Lotus
+Bot2.Graveyard = Island; Island; Island; Island
