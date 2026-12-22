@@ -3897,6 +3897,24 @@ pub fn deals_combat_damage_to_player_or_planeswalker(q: &dyn Query, source: Obje
 pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_OR_PLANESWALKER: Trigger =
     when(EventMask::DAMAGE, deals_combat_damage_to_player_or_planeswalker);
 
+/// "Whenever this creature deals combat damage to a player or battle" (CR 510.2, 603.2c): one triggering for each player or
+/// battle it dealt damage to, the one damaged as the trigger's subject with the amount it was dealt in bounded `data[0]`, so
+/// `.damage_amount()` gives "that many" for that one alone. Doomskar Warrior and Archpriest of Shadows print it. A creature
+/// dealing damage to a battle removes defense counters from it (CR 310.6), so it counts like a player; the planeswalker
+/// trigger above does not match battles.
+pub fn deals_combat_damage_to_player_or_battle_event(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: dealer, target, amount, kind, .. } if kind.is_combat() && *dealer == source && *amount > 0 => match target {
+            Target::Player(_) => Some(Fired { subject: *target, data: [*amount, 0] }),
+            Target::Object(id) if q.chars(*id).is(CardType::Battle) => Some(Fired { subject: *target, data: [*amount, 0] }),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+pub const DEALS_COMBAT_DAMAGE_TO_PLAYER_OR_BATTLE_EVENT: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_player_or_battle_event);
+
 /// "When enchanted creature dies" (CR 603.6c, 603.10a): inspect the attachment and creature on the board before
 /// the zone change. Return both the last battlefield object and the new graveyard object: Creature Bond needs the
 /// former's last characteristics and controller; Ferocity of the Hunt returns the latter.
