@@ -1,0 +1,78 @@
+# Artificial Evolution makes it "a Goblin or Arcane spell" (CR 612.2): Wandering Ones, a Spirit, gives nothing,
+# Tarfire, a Kindred Goblin, does, and Hex Magic, Arcane, does, a word that is no creature type and does not change.
+# The counter for Tarfire is declined; X = 1 then kills Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Skullmane Baku
+Mox Ruby
+Swamp
+Artificial Evolution
+Tarfire
+Swamp
+Hex Magic
+Wandering Ones
+Swamp x25
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skullmane Baku.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Skullmane Baku)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tarfire.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skullmane Baku.Counters.Ki = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hex Magic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skullmane Baku.Counters.Ki = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Skullmane Baku.Activate(X: 1; Memnite)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Life = 18
