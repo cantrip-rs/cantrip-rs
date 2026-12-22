@@ -1,0 +1,51 @@
+# Tempt with Mayhem targets Quick Study on the stack. Bot2 accepts: Bot2 copies it (draws two for Bot2), then Bot1 copies it once
+# plus once for Bot2, so Bot1 draws four from the copies and two from the original. Three copies and the original resolve.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Quick Study
+Tempt with Mayhem
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quick Study.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Mayhem.Cast(Quick Study)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Mox Jet
+Bot1.Library.Count = 14
+Bot2.Library.Count = 18
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,45 @@
+# Tempt with Mayhem (instant, {1}{R}{R}) targets Quick Study (instant, draws two) on the stack. Bot2 declines, so Bot1 alone copies
+# it once: the copy and the original each draw Bot1 two cards. Bot2 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Quick Study
+Tempt with Mayhem
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quick Study.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tempt with Mayhem.Cast(Quick Study)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Mox Jet
+Bot1.Library.Count = 16
+Bot2.Library.Count = 20
+Bot1.Graveyard.Count = 3
