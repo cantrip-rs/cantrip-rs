@@ -1,0 +1,52 @@
+# Cateran Persuader's {1} is real mana: on turn 5 a third Swamp is played and all three Swamps are tapped for mana in the main
+# phase. Passing priority empties the pool at the end of that phase, so in the beginning of combat nothing can pay the {1}. The
+# ability is then refused with "Mana: short" (CR 117.6, 605.3): Persuader is untapped and not summoning sick, and its cost is
+# only {1}, {T}. With a Swamp untapped it is offered (see the other Persuader scenario, which pays it on this same turn).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Cateran Persuader
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Llanowar Elves
+June, Bounty Hunter
+Hired Claw
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+Hired Claw
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Persuader.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cateran Persuader.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cateran Persuader.Tapped = false
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0
+Bot1.Battlefield.Hired Claw = (absent)
