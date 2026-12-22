@@ -1,0 +1,71 @@
+# Coercive Portal ({4}): "At the beginning of your upkeep, starting with you, each player votes for carnage or homage. If carnage gets
+# more votes, sacrifice this artifact and destroy all nonland permanents." Bot1 and Bot3 vote carnage. Every nonland permanent of
+# every player is destroyed but Bot2's indestructible Darksteel Myr, and the lands stay. Bot3's Mayhem Devil sees the one permanent
+# sacrificed, the Portal, and deals 1 damage to Bot1; Bot1 draws no card for the vote.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Coercive Portal
+Plains
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Darksteel Myr
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Mayhem Devil
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Coercive Portal.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Swamp.Play
+Bot3.Battlefield.Swamp.Activate
+Bot3.Hand.Mayhem Devil.Cast
+[T4 Bot1.Upkeep]
+Bot1.Modes(carnage)
+Bot2.Modes(homage)
+Bot3.Modes(carnage)
+Bot3.Target(Bot1)
+? Bot1.Library.Count = 19
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Plains
+Bot2.Battlefield = Darksteel Myr; Island
+Bot3.Battlefield = Swamp
+Bot1.Graveyard.Count = 6
+Bot1.Life = 19
