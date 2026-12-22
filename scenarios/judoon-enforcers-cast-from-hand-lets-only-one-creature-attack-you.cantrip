@@ -1,0 +1,93 @@
+# Judoon Enforcers cast from hand on turn thirteen for {5}{R}{W}, paid by seven lands (one Mountain, six Plains). Bot2 has two
+# Memnites: "No more than one creature can attack you each combat" (CR 508.1c) refuses a declaration sending both at Bot1, and
+# a declaration sending one goes through. Judoon Enforcers (8/8) blocks that 1/1 Memnite, so it dies and Bot1 takes no damage.
+# On turn fifteen Judoon attacks Bot2 and has trample: a Memnite blocks, and 7 of its 8 damage goes through, so Bot2 goes to 13.
+
+[Bot1 Deck]
+Judoon Enforcers
+Mountain
+Plains x18
+
+[Bot2 Deck]
+Memnite x2
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Hand.Judoon Enforcers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T14 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot2.Attack(Memnite#1 > Bot1)
+[T14 Bot2.Blockers]
+Bot1.Block(Judoon Enforcers > Memnite#1)
+[T14 Bot2.End]
+[T15 Bot1.Main1]
+Bot1.Attack(Judoon Enforcers > Bot2)
+[T15 Bot1.Blockers]
+Bot2.Block(Memnite > Judoon Enforcers)
+[T15 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Count = 2
+Bot2.Life = 13
+Bot1.Battlefield.Judoon Enforcers.Tapped = true
