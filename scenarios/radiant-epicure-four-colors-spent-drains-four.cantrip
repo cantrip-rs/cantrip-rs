@@ -1,0 +1,40 @@
+# Radiant Epicure, converge: Mox Jet (B), Mox Ruby (R), Mox Pearl (W), Mox Sapphire (U) and Island (U) pay {4}{B}: four colors, so X = 4.
+# The enter trigger makes Bot2 lose 4 (20 -> 16) and Bot1 gain 4 (20 -> 24).
+
+[Bot1 Deck]
+Radiant Epicure
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Radiant Epicure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Battlefield.Radiant Epicure.Power = 5

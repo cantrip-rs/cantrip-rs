@@ -1,0 +1,44 @@
+# Radiant Epicure: Bot2 exiles it with Swords to Plowshares while its trigger waits (Bot1 gains 5). X is the number of colors of mana spent
+# to cast that spell, which leaving the battlefield does not change: two (black and red), so Bot2 loses 2 and Bot1 gains 2 more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Swamp
+Radiant Epicure
+Swamp x10
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Radiant Epicure.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Radiant Epicure)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 25
+? Exile = Radiant Epicure
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 27
