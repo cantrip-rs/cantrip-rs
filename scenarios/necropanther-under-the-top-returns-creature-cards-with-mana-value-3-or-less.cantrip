@@ -1,0 +1,59 @@
+# Necropanther goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Necropanther's abilities each time (CR 702.140e), and "whenever this creature
+# mutates" triggers for each of the two (CR 702.140d). With Grizzly Bears (mana value 2), Centaur Courser (3), Hill Giant (4)
+# and Dark Ritual in Bot1's graveyard, neither the Giant nor the Ritual may be chosen; the first returns the Courser and the
+# second the Bears. The hybrid symbols of {2}{W/B}{W/B} are paid with white mana (CR 107.4e).
+
+[Bot1 Deck]
+Ornithopter
+Necropanther
+Sea-Dasher Octopus
+Swamp
+Dark Ritual
+Buried Alive
+Black Lotus
+Black Lotus
+Grizzly Bears
+Centaur Courser
+Hill Giant
+Black Lotus x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Grizzly Bears; Centaur Courser; Hill Giant)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Necropanther.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+! Bot1.Target(Bot1.Graveyard.Dark Ritual)
+Bot1.Target(Bot1.Graveyard.Centaur Courser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Centaur Courser; Ornithopter; Swamp
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Centaur Courser; Grizzly Bears; Sea-Dasher Octopus; Swamp
+Bot1.Graveyard = Black Lotus; Black Lotus; Buried Alive; Hill Giant; Dark Ritual
+Bot1.Hand.Count = 0
