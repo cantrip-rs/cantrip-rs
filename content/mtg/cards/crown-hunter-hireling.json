@@ -1,0 +1,8 @@
+{
+  "name": "Crown-Hunter Hireling",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Ogre Mercenary",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you become the monarch.\nThis creature can't attack unless defending player is the monarch."
+}

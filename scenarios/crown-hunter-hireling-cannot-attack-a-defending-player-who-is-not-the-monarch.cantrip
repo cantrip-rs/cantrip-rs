@@ -1,0 +1,45 @@
+# Bot1 casts Ornithopter and Crown-Hunter Hireling on turn 1 and becomes the monarch; Bot2 is not the monarch, so the Hireling cannot
+# attack Bot2 (CR 508.1c): the refusal is judged in a declaration that is offered, since Ornithopter may attack. Ornithopter deals 0.
+[Bot1 Deck]
+Crown-Hunter Hireling
+Mountain
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crown-Hunter Hireling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Monarch = Bot1
+! Bot1.Attack(Crown-Hunter Hireling > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Monarch = Bot1
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Crown-Hunter Hireling.Tapped = false
