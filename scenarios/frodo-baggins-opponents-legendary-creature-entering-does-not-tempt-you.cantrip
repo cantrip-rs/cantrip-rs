@@ -1,0 +1,45 @@
+# Frodo Baggins is on Bot1's battlefield as its Ring-bearer. Bot2 plays Plains on turns 2 and 4 and casts Belladonna Took, a legendary
+# creature, on turn 4: "you control" means Bot1's creatures only, so Frodo's trigger does not fire and the Ring does not tempt Bot1 again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Frodo Baggins
+Island x13
+
+[Bot2 Deck]
+Plains
+Plains
+Belladonna Took
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Frodo Baggins.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Frodo Baggins)
+? Bot1.RingTempted = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Belladonna Took.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Battlefield.Frodo Baggins.RingBearer = true
+Bot2.Battlefield.Belladonna Took.Power = 2

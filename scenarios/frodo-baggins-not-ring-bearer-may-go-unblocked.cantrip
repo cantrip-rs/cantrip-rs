@@ -1,0 +1,45 @@
+# Frodo Baggins enters with Memnite on the battlefield, and the Ring tempts Bot1 to choose Memnite, so Frodo is not the Ring-bearer.
+# Turn 3 Frodo attacks Bot2's Ornithopter: declining to block is accepted (no "must be blocked" requirement), and Frodo deals 1 to Bot2.
+
+[Bot1 Deck]
+Memnite
+Mox Emerald
+Mox Pearl
+Frodo Baggins
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Frodo Baggins.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Frodo Baggins > Bot2)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.RingBearer = true
