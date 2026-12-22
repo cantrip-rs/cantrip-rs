@@ -115,6 +115,9 @@ abilities: &[
   "Whenever you discover" listens to `EventMask::DISCOVERED` (`discover::YOU_DISCOVER`): `cantrip_mechanics::discover::discover` records
   `Event::Discovered { player, n }` once the process is complete (CR 701.57a), the library running out first included (CR
   701.57b), so every discover goes through it; the trigger's `data[0]` is the discover value.
+  "Whenever you win a clash" listens to `EventMask::CLASHED` (`clash::YOU_WIN_A_CLASH`): `cantrip_mechanics::clash` records
+  `Event::Clashed { player, won }` for each clashing player once the revealed cards are where those players put them (CR 701.30c-d),
+  so every clash goes through it; "whenever you clash" listens to the same event and reads `won` for its "if you won".
   "Whenever you waterbend, earthbend, firebend, or airbend" listens to `EventMask::BENT` and reads `Event::Bent { player, bending }`
   (`Bending::Water`/`Earth`/`Fire`/`Air`), so "if you've done all four this turn" is a history query on the same event. Each is
   recorded where the rules say it is done: a waterbend cost's payment however it was paid, including an X of 0 (CR 701.67c,

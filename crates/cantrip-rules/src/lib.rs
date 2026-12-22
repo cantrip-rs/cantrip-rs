@@ -4546,6 +4546,10 @@ impl cantrip_api::Game for Cx<'_> {
         self.emit(Event::Discovered { player, n });
     }
 
+    fn clashed(&mut self, player: PlayerId, won: bool) {
+        self.emit(Event::Clashed { player, won });
+    }
+
     fn bent(&mut self, player: PlayerId, bending: Bending) {
         self.emit(Event::Bent { player, bending });
     }

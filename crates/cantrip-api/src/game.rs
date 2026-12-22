@@ -2162,6 +2162,9 @@ pub trait Game: Query {
     /// Records that `player` discovered `n` (CR 701.57a): `cantrip_mechanics::discover` calls it once the process is complete, even
     /// when the library ran out first (CR 701.57b).
     fn discovered(&mut self, player: PlayerId, n: u32);
+    /// Records that `player` clashed, and whether they won (CR 701.30d): `cantrip_mechanics::clash` calls it for each clashing
+    /// player once the revealed cards have been put where those players chose.
+    fn clashed(&mut self, player: PlayerId, won: bool);
     /// Records that `player` bent (CR 701.65b, 701.66b, 702.189b): the earthbend, airbend or firebending in `cantrip_mechanics`
     /// calls it as the action is done. (A waterbend cost's payment records its own, CR 701.67c.)
     fn bent(&mut self, player: PlayerId, bending: Bending);

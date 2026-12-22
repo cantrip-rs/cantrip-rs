@@ -644,6 +644,10 @@ pub enum Event {
     /// or none when the library ran out first (CR 701.57b: it has still been discovered). `n` is the discover value (Curator of Sun's
     /// Creation's "for the same value").
     Discovered { player: PlayerId, n: u32 },
+    /// `player` clashed (CR 701.30), recorded for each clashing player once the revealed cards are where those players put them,
+    /// an empty library included: `won` is whether they revealed a card with a higher mana value than every other card revealed
+    /// in that clash (CR 701.30d). "Whenever you clash" and "whenever you win a clash" listen for it.
+    Clashed { player: PlayerId, won: bool },
     /// `player` proliferated (CR 701.34a), recorded once each proliferate is complete - one in which nothing was chosen, or
     /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
     /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
@@ -915,6 +919,7 @@ impl Event {
             | Event::ManifestedDread { player, .. }
             | Event::Explored { player, .. }
             | Event::Discovered { player, .. }
+            | Event::Clashed { player, .. }
             | Event::Proliferated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
@@ -1010,7 +1015,7 @@ impl Event {
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
+            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
         }
     }
 }
@@ -1153,6 +1158,8 @@ impl EventMask {
     pub const CHOSE: EventMask = EventMask(1 << 83);
     /// Day became night or night became day (CR 732.1a).
     pub const DAY_NIGHT_CHANGED: EventMask = EventMask(1 << 84);
+    /// A player clashed (CR 701.30).
+    pub const CLASHED: EventMask = EventMask(1 << 85);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -1282,6 +1289,7 @@ impl EventMask {
             Event::ManifestedDread { .. } => EventMask::MANIFESTED_DREAD,
             Event::Explored { .. } => EventMask::EXPLORED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
+            Event::Clashed { .. } => EventMask::CLASHED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
             Event::Bent { .. } => EventMask::BENT,
             Event::Foraged { .. } => EventMask::FORAGED,
