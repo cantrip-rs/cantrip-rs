@@ -1,0 +1,32 @@
+# Crystalline Crawler: "Remove a +1/+1 counter from this creature: Add one mana of any color." Cast with green and red it has two
+# counters (3/3); removing one for blue leaves one counter, a 2/2, and the pool holds exactly one blue mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Crystalline Crawler
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crystalline Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Crystalline Crawler.Activate(Ability: any color; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Crystalline Crawler.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Crystalline Crawler.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Crystalline Crawler.Power = 2
+Bot1.Battlefield.Crystalline Crawler.Toughness = 2
+Bot1.Mana = {U}
