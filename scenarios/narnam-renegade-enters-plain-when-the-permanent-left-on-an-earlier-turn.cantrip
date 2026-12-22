@@ -1,0 +1,30 @@
+# Narnam Renegade: Bot1 sacrifices its Black Lotus on turn 1 and casts the Renegade on turn 3. The permanent left on an earlier
+# turn, so the Renegade enters as a plain 1/2 (CR 207.2c: "this turn").
+
+[Bot1 Deck]
+Black Lotus
+Narnam Renegade
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Narnam Renegade.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Narnam Renegade.Power = 1
+? Bot1.Battlefield.Narnam Renegade.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Narnam Renegade.Counters.PlusOnePlusOne = (absent)

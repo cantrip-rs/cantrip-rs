@@ -1,0 +1,30 @@
+# Narnam Renegade: "Revolt - This creature enters with a +1/+1 counter on it if a permanent left the battlefield under your control
+# this turn." Bot1 sacrifices its Black Lotus for three green mana and casts the Renegade for {G} with one of them, leaving two
+# green in the pool. It enters as a 2/3 with deathtouch and one counter (CR 614.1c, 207.2c).
+
+[Bot1 Deck]
+Black Lotus
+Narnam Renegade
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Narnam Renegade.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+? Bot1.Battlefield.Narnam Renegade.Power = 2
+? Bot1.Battlefield.Narnam Renegade.Toughness = 3
+? Bot1.Battlefield.Narnam Renegade.Keywords = Deathtouch
+
+[Expect]
+Bot1.Battlefield.Narnam Renegade.Counters.PlusOnePlusOne = 1
