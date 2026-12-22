@@ -1,0 +1,56 @@
+# The last ability can't be activated until Bot1 has completed a dungeon, the Undercity on turn 9. It then exiles the
+# two Islands above Lightning Bolt and the Bolt, which Bot1 casts for free at Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Sarevok's Tome
+Swamp x4
+Island x7
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Forest x7
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sarevok's Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+[T3 Bot1.Upkeep]
+Bot1.Modes(Lost Well)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Upkeep]
+Bot1.Modes(Stash)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Sarevok's Tome.Activate(Ability: Exile)
+[T9 Bot1.Main1]
+? Bot1.DungeonsCompleted = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sarevok's Tome.Activate(Ability: Exile)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Life = 17
