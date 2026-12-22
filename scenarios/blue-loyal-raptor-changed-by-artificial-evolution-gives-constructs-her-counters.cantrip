@@ -1,0 +1,59 @@
+# Artificial Evolution changes Dinosaur to Construct in Blue's text (CR 612.2). With a single +1/+1 counter on her from
+# Luminarch Aspirant, Memnite enters with a +1/+1 counter and Raptor Companion with none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Blue, Loyal Raptor
+Mox Pearl
+Mox Ruby
+Artificial Evolution
+Luminarch Aspirant
+Memnite
+Raptor Companion
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blue, Loyal Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminarch Aspirant.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Target(Blue, Loyal Raptor)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Blue, Loyal Raptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Raptor Companion.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Raptor Companion.Power = 3
