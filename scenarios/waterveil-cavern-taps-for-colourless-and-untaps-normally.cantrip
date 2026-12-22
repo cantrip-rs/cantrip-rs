@@ -1,0 +1,25 @@
+# Waterveil Cavern: "{T}: Add {C}." has no untap clause: only the coloured ability carries the effect that the land doesn't untap. Turn 1 it taps
+# for {C} and the pool shows only that; on turn 3 it is untapped again (the untap step ran) and can tap for {C} once more.
+
+[Bot1 Deck]
+Waterveil Cavern
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Waterveil Cavern.Play
+Bot1.Battlefield.Waterveil Cavern.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Waterveil Cavern.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Waterveil Cavern.Tapped = false
+Bot1.Battlefield.Waterveil Cavern.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Waterveil Cavern.Tapped = true
