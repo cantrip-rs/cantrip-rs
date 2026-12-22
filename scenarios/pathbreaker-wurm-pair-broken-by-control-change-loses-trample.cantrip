@@ -1,0 +1,55 @@
+# Pathbreaker Wurm pairs with Memnite as it enters, both with trample (CR 702.95b). On turn 2 Bot2 gains control of Memnite with
+# Act of Treason: the pair is broken (CR 702.95e), so the Wurm loses trample. Act of Treason gives Memnite haste until end of
+# turn, and control returns in cleanup, so the turn 3 checks show Memnite without trample or pairing.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Pathbreaker Wurm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pathbreaker Wurm.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Pathbreaker Wurm.Keywords = Trample
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.PairedWith = (absent)
+? Bot1.Battlefield.Pathbreaker Wurm.PairedWith = (absent)
+? Bot1.Battlefield.Pathbreaker Wurm.Keywords = (absent)
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite.PairedWith = (absent)
+
+[Expect]
+Bot1.Battlefield.Pathbreaker Wurm.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)
