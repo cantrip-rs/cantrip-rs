@@ -1,0 +1,32 @@
+# With no card in hand there is nothing to reveal (CR 609.3): Retraced Image, Bot1's last card, resolves and does nothing.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Memnite
+Retraced Image
+Memnite x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Retraced Image.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Battlefield = Island; Mox Pearl; Mox Jet; Mox Ruby; Mox Emerald; Memnite
+Bot1.Library.Count = 10

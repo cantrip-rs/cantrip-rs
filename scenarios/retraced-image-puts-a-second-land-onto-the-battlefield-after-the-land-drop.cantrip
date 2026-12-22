@@ -1,0 +1,25 @@
+# The card is put onto the battlefield, not played (CR 305.4): Bot1 has played an Island this turn and reveals another, which enters untapped
+# as an Island is in play.
+
+[Bot1 Deck]
+Island x2
+Retraced Image
+Plains x14
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Retraced Image.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Island
+Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Hand = Plains; Plains; Plains; Plains
+Bot1.Graveyard = Retraced Image
