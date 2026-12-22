@@ -1,0 +1,12 @@
+{
+  "name": "Twice Upon a Time",
+  "manaCost": "{4}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Cast this spell only if you control two or more Doctors.\nTake an extra turn after this one. Exile Twice Upon a Time.",
+  "adventure": {
+    "name": "Unlikely Meeting",
+    "manaCost": "{2}{U}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Search your library for a Doctor card, reveal it, put it into your hand, then shuffle."
+  }
+}
