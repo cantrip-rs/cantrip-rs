@@ -3721,6 +3721,16 @@ pub fn target_creature_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackI
     Ok(())
 }
 
+/// "Target creature gets +`P`/+`T` until end of turn and can't be blocked this turn" (CR 611.2a, 509.1b): one instruction of two
+/// continuous effects on the ability's first target (CR 608.2b): both do nothing if it is no longer a legal target as the ability
+/// resolves. Temmet, Vizier of Naktamun (+1/+1) and Lore, Positronic Provocateur (+1/+0) print it.
+pub fn target_creature_gets_and_cant_be_blocked_this_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.one_instruction(&mut |g| {
+        target_creature_gets::<P, T>(g, item)?;
+        target_creature_cant_be_blocked_this_turn(g, item)
+    })
+}
+
 /// "This creature can't be blocked this turn" (CR 509.1b, 611.2): an effect on the source creature itself, for as long as it stays the
 /// same permanent (CR 611.2c, 400.7). Matterbending Mage and Snooping Page print it.
 pub fn this_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
