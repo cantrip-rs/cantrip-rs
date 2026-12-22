@@ -1,0 +1,44 @@
+# Root Cage {1}{G}: "Mercenaries don't untap during their controllers' untap steps" - every Mercenary permanent, not only
+# creatures (CR 109.2, 205.3m). Firdoch Core (a Kindred artifact with changeling, so a Mercenary, and not a creature) taps for
+# the green of the Cage on turn 1 and stays tapped in turn 3's untap step, while the Forest and Mox Jet that also paid untap.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Mox Ruby
+Firdoch Core
+Root Cage
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Firdoch Core.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Root Cage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Root Cage.Tapped = false
+? Bot1.Battlefield.Firdoch Core.Tapped = true
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact
+Bot1.Battlefield.Firdoch Core.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false

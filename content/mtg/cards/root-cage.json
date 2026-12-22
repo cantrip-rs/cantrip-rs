@@ -1,0 +1,6 @@
+{
+  "name": "Root Cage",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Mercenaries don't untap during their controllers' untap steps."
+}
