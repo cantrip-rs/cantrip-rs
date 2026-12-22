@@ -1,0 +1,47 @@
+# Maximize Velocity gives +1/+1 and haste: Memnite attacks on the turn it was cast and deals 2, while Ornithopter, cast the
+# same turn, can't attack. It can't be cast without red mana, nor on a noncreature artifact. Next turn Memnite is 1/1 again.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Sapphire
+Mox Jet
+Maximize Velocity
+Mox Ruby
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Maximize Velocity.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Maximize Velocity.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maximize Velocity.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Memnite)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Maximize Velocity
