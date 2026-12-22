@@ -1,0 +1,43 @@
+# Solemn Recruit: "At the beginning of your end step". Bot1 casts the Recruit on turn 3 with its Moxen and gets no counter then,
+# no permanent having left. On turn 4, Bot2's turn, Bot1 sacrifices its Black Lotus: a permanent has left under Bot1's control
+# this turn, but the end step is Bot2's, so nothing triggers; on turn 5 nothing has left that turn (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Plains
+Solemn Recruit
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Solemn Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Graveyard = Black Lotus
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Solemn Recruit.Power = 2
+Bot1.Battlefield.Solemn Recruit.Counters.PlusOnePlusOne = (absent)

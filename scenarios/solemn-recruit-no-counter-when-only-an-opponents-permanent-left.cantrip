@@ -1,0 +1,55 @@
+# Solemn Recruit: Bot2 sacrifices its own Black Lotus during Bot1's turn 3 upkeep; Bot1 pays {1}{W}{W} with Plains, Mox Pearl and
+# Mox Jet and no permanent of Bot1's left, so the end-step revolt trigger does nothing and the 2/2 has no counter (CR 603.4).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Plains
+Solemn Recruit
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Solemn Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Solemn Recruit.Power = 2
+Bot1.Battlefield.Solemn Recruit.Counters.PlusOnePlusOne = (absent)
