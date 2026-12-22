@@ -1,0 +1,6 @@
+{
+  "name": "Power Boost",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +1/+0."
+}
