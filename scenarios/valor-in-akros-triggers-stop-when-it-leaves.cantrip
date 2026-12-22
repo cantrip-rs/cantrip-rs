@@ -1,0 +1,59 @@
+# Once Bot2's Disenchant destroys Valor in Akros on turn 4, a creature entering later on turn 5 (Savannah Lions) gets no +1/+1 (CR 603.1).
+[Bot1 Deck]
+Valor in Akros
+Black Lotus
+Savannah Lions
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Disenchant
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valor in Akros.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Valor in Akros)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Valor in Akros = (absent)
+
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Valor in Akros = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Disenchant
