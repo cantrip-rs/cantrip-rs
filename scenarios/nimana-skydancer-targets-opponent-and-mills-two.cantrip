@@ -1,0 +1,46 @@
+# Nimana Skydancer (Flash, Flying): "When this creature enters, target opponent mills two cards." Bot1 casts it on turn 1 for {2}{B} with
+# three Moxes. Three players, so two opponents are legal targets (a single one would be picked by the engine itself): Bot1 targeting
+# itself is refused, and Bot3 is targeted, mills exactly two, Mox Pearl and Mox Ruby (CR 701.17a). Bot2, the other opponent, mills nothing.
+
+[Bot1 Deck]
+Nimana Skydancer
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp x10
+Island x3
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x7
+Mox Pearl
+Mox Ruby
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nimana Skydancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot3.Graveyard = Mox Ruby; Mox Pearl
+Bot3.Library.Count = 10
+Bot2.Library.Count = 13
+Bot1.Library.Count = 9
+Bot1.Battlefield.Nimana Skydancer.Power = 2
