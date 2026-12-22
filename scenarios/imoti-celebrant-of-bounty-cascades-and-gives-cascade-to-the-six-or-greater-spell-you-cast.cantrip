@@ -1,0 +1,70 @@
+# Imoti, Celebrant of Bounty: Imoti's own cascade on turn 1 reveals Llanowar Elves (mana value 1, cast free). On turn 3 Bot1 draws
+# Sire of Seven Deaths (mana value 7) and casts it with five Moxen, an Island and the Elves (7 mana). Imoti grants it cascade: the
+# reveal skips the Island (a land) and Hexplate Golem (mana value 7, not less than 7) and casts Memnite (mana value 0).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Imoti, Celebrant of Bounty
+Island
+Llanowar Elves
+Sire of Seven Deaths
+Island
+Hexplate Golem
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imoti, Celebrant of Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Sire of Seven Deaths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Imoti, Celebrant of Bounty.Power = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Sire of Seven Deaths.Power = 7
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Hexplate Golem = (absent)
+Bot1.Hand.Count = 0
