@@ -1,0 +1,40 @@
+# Flying (CR 702.9b): Bot2's Memnite has no flying or reach, so it cannot block the 5/5 riot Hellkite (CR 509.1b). Bot2 takes the
+# full 5 from 20 to 15.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Skarrgan Hellkite
+Mountain
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skarrgan Hellkite.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Skarrgan Hellkite > Bot2)
+! Bot2.Block(Memnite > Skarrgan Hellkite)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15

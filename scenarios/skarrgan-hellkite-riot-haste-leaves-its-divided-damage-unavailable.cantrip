@@ -1,0 +1,46 @@
+# Skarrgan Hellkite: riot choice of haste (CR 702.136a) puts no +1/+1 counter on it, so "Activate only if this creature has a +1/+1
+# counter on it" (CR 602.5) refuses the ability on turn 5 even with {3}{R} available. Bot2 stays at 20 and the Hellkite stays 4/4.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Skarrgan Hellkite
+Mountain
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skarrgan Hellkite.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Skarrgan Hellkite.Activate
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Skarrgan Hellkite.Power = 4
