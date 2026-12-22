@@ -1,0 +1,8 @@
+{
+  "name": "Zulaport Enforcer",
+  "manaCost": "{B}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Level up {4} ({4}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 1-2\n3/3\nLEVEL 3+\n5/5\nThis creature can't be blocked except by black creatures."
+}

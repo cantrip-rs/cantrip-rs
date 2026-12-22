@@ -1,0 +1,122 @@
+# Zulaport Enforcer (CR 711.2a, CR 702.87): 1/1 at level 0 (one below the first band), 3/3 at levels 1-2 (first and last of the band), and 5/5 at
+# level 3 (first of the next band) that "can't be blocked except by black creatures". At level 2 Bot2's colourless Ornithopter may block it
+# (it dies); at level 3 the same block is refused because the Ornithopter is not black, while Bot2's black Vampire Bats may block it
+# (and dies, so Bot2 takes no damage). Level up {4} is paid from Swamps and moxen.
+
+[Bot1 Deck]
+Swamp x2
+Zulaport Enforcer
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Vampire Bats
+Ornithopter x2
+Mountain x3
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zulaport Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zulaport Enforcer.Power = 1
+? Bot1.Battlefield.Zulaport Enforcer.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire Bats.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Zulaport Enforcer.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zulaport Enforcer.Counters.Level = 1
+? Bot1.Battlefield.Zulaport Enforcer.Power = 3
+? Bot1.Battlefield.Zulaport Enforcer.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Zulaport Enforcer.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zulaport Enforcer.Counters.Level = 2
+? Bot1.Battlefield.Zulaport Enforcer.Power = 3
+? Bot1.Battlefield.Zulaport Enforcer.Toughness = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Zulaport Enforcer > Bot2)
+Bot2.Block(Ornithopter > Zulaport Enforcer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+? Bot2.Life = 20
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Zulaport Enforcer.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zulaport Enforcer.Counters.Level = 3
+? Bot1.Battlefield.Zulaport Enforcer.Power = 5
+? Bot1.Battlefield.Zulaport Enforcer.Toughness = 5
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Zulaport Enforcer > Bot2)
+! Bot2.Block(Ornithopter > Zulaport Enforcer)
+Bot2.Block(Vampire Bats > Zulaport Enforcer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Graveyard.Count = 2
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Zulaport Enforcer.Counters.Level = 3
+Bot1.Battlefield.Zulaport Enforcer.Power = 5
+Bot1.Battlefield.Zulaport Enforcer.Toughness = 5
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2
