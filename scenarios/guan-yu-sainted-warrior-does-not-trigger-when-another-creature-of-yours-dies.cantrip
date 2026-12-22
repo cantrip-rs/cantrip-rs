@@ -1,0 +1,38 @@
+# Guan Yu, Sainted Warrior triggers only when Guan Yu itself is put into your graveyard (CR 603.2). Bot1's own Memnite dies to
+# Murder with Guan Yu on the battlefield: nothing triggers, and both cards stay where they are.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Guan Yu, Sainted Warrior
+Black Lotus
+Murder
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Guan Yu, Sainted Warrior.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Memnite.Power = 1
+Bot1.Battlefield.Guan Yu, Sainted Warrior.Power = 3
