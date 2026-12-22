@@ -352,8 +352,8 @@ pub fn all_creature_types(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.subtypes = chars.subtypes.union(SubtypeSet::CREATURE_TYPES);
 }
 
-/// "... has haste" (CR 702.10, layer 6) as a static ability's `StaticDef::apply`. Anger, Samut, Lavaspur Boots, Skateboard
-/// and dash's haste print it.
+/// "... has haste" (CR 702.10, layer 6) as a static ability's `StaticDef::apply`. Anger, Samut, Lavaspur Boots, Skateboard,
+/// dash's haste and blitz's print it.
 pub fn have_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Haste);
 }
@@ -362,7 +362,8 @@ pub fn have_haste(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// `delayed` list, given to the permanent in the first free slot. The card is the one the static ability is printed on as the
 /// source has it now (`LayerQuery::text_of`): a permanent that copies the card has it too (CR 707.2), and so does a merged
 /// permanent with the card under another (CR 702.140e), whose characteristics are its top card's. A station card's
-/// striations (`station::has`) and Fire Nation Cadets' conditional firebending 2 print it.
+/// striations (`station::has`) and Fire Nation Cadets' conditional firebending 2 print it, and blitz's
+/// draw (`blitz::HASTE_AND_DRAW`).
 pub fn has_delayed_ability<const INDEX: u8>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let card = view.text_of(source);
     if let Some(slot) = chars.abilities.iter().position(|a| a.is_none()) {
@@ -1287,8 +1288,8 @@ pub fn every_basic_land_type(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars)
 
 /// "Shares a creature type with" (CR 205.3m): whether the two sets of subtypes have a creature type in common. A changeling
 /// has every creature type, so it shares one with any creature that has one; an object with no creature type shares one with
-/// nothing; land types and the other subtypes never count. Shared Animosity, Heirloom Blade, Winnowing and Coat of Arms ask
-/// it - Coat of Arms for every pair of creatures on each layer pass, so it compares the sets word by word: `CREATURE_TYPES
+/// nothing; land types and the other subtypes never count. Shared Animosity, Heirloom Blade, Winnowing, Coat of Arms and
+/// prowl ask it - Coat of Arms for every pair of creatures on each layer pass, so it compares the sets word by word: `CREATURE_TYPES
 /// minus (CREATURE_TYPES minus a)` is `a`'s creature types, and those meet `b` exactly when some creature type is in both.
 pub fn shares_creature_type(a: SubtypeSet, b: SubtypeSet) -> bool {
     SubtypeSet::CREATURE_TYPES.minus(SubtypeSet::CREATURE_TYPES.minus(a)).intersects(b)
