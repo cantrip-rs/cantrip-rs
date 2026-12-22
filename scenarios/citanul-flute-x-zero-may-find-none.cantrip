@@ -1,0 +1,56 @@
+# Citanul Flute with X = 0 costs only {T}: a creature card with mana value 0 or less is searched for (CR 107.3, 202.3), and there
+# is none in this library, so the quality may find no card (CR 701.23b). Grizzly Bears (mana value 2) is refused, and Bot1
+# declines with Search(): nothing comes into hand and the library is shuffled. All five moxen stay untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Citanul Flute
+Island
+Island
+Sol Ring
+Alesha's Vanguard
+Serra Angel
+Grizzly Bears
+Forest
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Citanul Flute.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Citanul Flute.Activate(X: 0)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Citanul Flute.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Hand = Island; Island
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
