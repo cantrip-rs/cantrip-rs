@@ -1,0 +1,64 @@
+# Protection from blue and from black (CR 702.16f): Oversoul of Dusk, cast for its hybrid {G/W} x5 (Black Lotus's three white,
+# Mox Pearl's white, Mox Emerald's green), can't be blocked by Bot2's blue Faerie Miscreant or black Muck Rats. Green is not one
+# of its three colours, so Bot2's Llanowar Elves may block it, and dies to the 5 power.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Oversoul of Dusk
+Plains x14
+
+[Bot2 Deck]
+Island
+Swamp
+Faerie Miscreant
+Mox Emerald
+Llanowar Elves
+Muck Rats
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oversoul of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Faerie Miscreant.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Oversoul of Dusk > Bot2)
+! Bot2.Block(Faerie Miscreant > Oversoul of Dusk)
+! Bot2.Block(Muck Rats > Oversoul of Dusk)
+Bot2.Block(Llanowar Elves > Oversoul of Dusk)
+[T5 Bot1.Main2]
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Oversoul of Dusk.Power = 5
