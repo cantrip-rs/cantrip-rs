@@ -1,0 +1,69 @@
+# Throat Slitter's ninjutsu {2}{B} (CR 702.49a): on turn 5 Bot1's first Memnite is unblocked, and three Swamps pay {2}{B} exactly,
+# returning it to hand. The Slitter enters tapped and attacking and deals 2 combat damage to Bot2 (20 to 18). Its trigger ("target
+# nonblack creature that player controls") refuses Bot1's own Memnite and Bot2's black Bog Rats, and destroys Bot2's Llanowar Elves
+# (green, nonblack, not an artifact), which goes to the graveyard. Bot2's colourless Memnite (an artifact creature) stays.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Throat Slitter
+Swamp x17
+
+[Bot2 Deck]
+Memnite
+Llanowar Elves
+Forest
+Bog Rats
+Swamp
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Throat Slitter.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Bog Rats)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield.Count = 4
+Bot1.Battlefield.Count = 5

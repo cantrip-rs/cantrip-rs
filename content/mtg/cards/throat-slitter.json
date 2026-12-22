@@ -1,0 +1,8 @@
+{
+  "name": "Throat Slitter",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Rat Ninja",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Ninjutsu {2}{B} ({2}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, destroy target nonblack creature that player controls."
+}
