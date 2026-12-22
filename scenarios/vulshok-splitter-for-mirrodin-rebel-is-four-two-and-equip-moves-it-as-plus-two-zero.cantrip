@@ -1,0 +1,63 @@
+# Vulshok Splitter (For Mirrodin!): cast for exactly {3}{R} on turn one (Sol Ring CC, Mox Ruby R, Mox Jet B; empty pool after).
+# The trigger makes a 2/2 Rebel and attaches the Splitter, so the Rebel is a 4/2 on turn two (+2/+0 only: toughness stays 2).
+# On turn three the 4/2 attacks for 4 (20 -> 16). Equip is sorcery speed: refused in the declare attackers step with mana
+# untapped. In the second main phase equipping the Ornithopter for {2}{R} pays exactly three (empty pool afterwards): the Rebel
+# is a plain 2/2 and the Ornithopter is a 2/2 with flying (CR 702.6a, CR 702.163). Toughness 2 is unchanged by the bonus.
+
+[Bot1 Deck]
+Vulshok Splitter
+Ornithopter
+Sol Ring
+Mox Jet
+Mox Ruby
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vulshok Splitter.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Rebel Token.Power = 4
+? Bot1.Battlefield.Rebel Token.Toughness = 2
+? Bot1.Battlefield.Rebel Token.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot1.Attack(Rebel Token > Bot2)
+! Bot1.Battlefield.Vulshok Splitter.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Vulshok Splitter.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Battlefield = Mox Jet; Mox Ruby; Ornithopter; Plains; Rebel Token; Sol Ring; Vulshok Splitter
+Bot1.Battlefield.Vulshok Splitter.AttachedTo = Ornithopter
+Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Battlefield.Rebel Token.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying

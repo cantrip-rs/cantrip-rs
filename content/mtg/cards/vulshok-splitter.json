@@ -1,0 +1,6 @@
+{
+  "name": "Vulshok Splitter",
+  "manaCost": "{3}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +2/+0.\nEquip {2}{R} ({2}{R}: Attach to target creature you control. Equip only as a sorcery.)"
+}
