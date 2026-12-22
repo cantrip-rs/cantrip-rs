@@ -1,0 +1,56 @@
+# Magister of Worth ({4}{W}{B}) 4/4: "If grace gets more votes, each player returns each creature card from their graveyard to the
+# battlefield." Wheel of Fortune has put every hand into the graveyards. Bot1 and Bot3 vote grace: Savannah Lions returns under Bot1's
+# control, Memnite and Grizzly Bears under Bot2's and Hill Giant under Bot3's. Bot2's Lightning Bolt, no creature card, stays.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Mana Vault
+Wheel of Fortune
+Savannah Lions
+Magister of Worth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Magister of Worth.Cast
+Bot1.Modes(grace)
+Bot2.Modes(condemnation)
+Bot3.Modes(grace)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Mox Pearl; Mox Jet; Mana Vault; Magister of Worth; Savannah Lions
+Bot2.Battlefield = Memnite; Grizzly Bears
+Bot2.Graveyard.Count = 5
+Bot3.Battlefield = Hill Giant
+Bot3.Graveyard.Count = 6
+Bot2.Battlefield.Memnite.Tapped = false

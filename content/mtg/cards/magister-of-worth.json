@@ -1,0 +1,11 @@
+{
+  "name": "Magister of Worth",
+  "manaCost": "{4}{W}{B}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWill of the council — When this creature enters, starting with you, each player votes for grace or condemnation. If grace gets more votes, each player returns each creature card from their graveyard to the battlefield. If condemnation gets more votes or the vote is tied, destroy all creatures other than this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

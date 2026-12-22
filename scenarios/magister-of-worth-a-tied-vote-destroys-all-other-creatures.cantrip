@@ -1,0 +1,46 @@
+# Magister of Worth: "If condemnation gets more votes or the vote is tied, destroy all creatures other than this creature." Bot1 votes
+# grace and Bot2 condemnation, a tie: the Memnites of both players are destroyed, Bot1's own too, and the Magister and the Moxen stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Magister of Worth
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magister of Worth.Cast
+Bot1.Modes(grace)
+Bot2.Modes(condemnation)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald; Plains; Magister of Worth
+Bot1.Graveyard = Memnite
+Bot2.Battlefield =
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Magister of Worth.Keywords = Flying
