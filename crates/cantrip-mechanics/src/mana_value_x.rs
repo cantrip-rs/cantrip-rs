@@ -1,9 +1,10 @@
-//! The parts of an activated ability's cost whose X is a mana value of what they take (CR 107.3a, 202.3): "Sacrifice a creature
+//! The parts of an activated ability's or a spell's cost whose X is a mana value of what they take (CR 107.3a, 202.3): "Sacrifice a creature
 //! you control with mana value X" (Sidisi, Regent of the Mire), "Discard a card with mana value X" (Kozilek, the Great
 //! Distortion), "Exile one or more other artifacts you control with total mana value X" (Fabrication Foundry). A card gives one
 //! with `measured(&mana_value_x::SACRIFICE, filter)`, the filter saying what else the objects must be ("a creature", "other").
+//! "Exile a blue card with mana value X from your hand" (Disrupting Shoal) is one of a spell's alternative cost (CR 118.9).
 //!
-//! X is announced with the rest of the activation (CR 107.3a, 601.2b by way of 602.2b), up to the most what there is could pay it
+//! X is announced with the rest of the activation or the cast (CR 107.3a, 601.2b, 602.2b), up to the most what there is could pay it
 //! (`PayRule::most`: the greatest mana value there is, or the total of them all); what pays it is chosen as the cost is paid,
 //! after the mana abilities (CR 601.2g-h), each object's mana value read then and where it is (an {X} in a mana cost off the stack
 //! is 0, CR 107.3g, 202.3e). An X that what is there then can't pay is an announcement taken back (CR 734.1). X may be 0: a
@@ -32,19 +33,46 @@ pub static SACRIFICE: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
+/// The hand of the payer, the source apart, to take one card from that passes the filter and has mana value X.
+fn one_of_the_hand(q: &dyn Query, p: &Payment) -> Take {
+    let from = p.hand(q);
+    let eligible: Vec<ObjectId> = from.iter().copied().filter(|&c| p.passes(q, c)).collect();
+    let mut rule = p.exactly(1).with(mana_value_exactly(p.n));
+    rule.among = (eligible != from).then_some(eligible);
+    Take { from, rule, slots: Vec::new() }
+}
+
+/// "Exile a [kind of] card with mana value X from your hand" (CR 118.9): the five Shoals' alternative cost. One card of the
+/// payer's hand, the spell itself apart, that passes the filter and has mana value X. The spell's X is the one announced, so its
+/// mana value on the stack has it (CR 202.3e), whatever was paid.
+pub static EXILE_FROM_HAND: PayRule = PayRule {
+    does: Does::new(Act::Remove, Zones::HAND, Zones::EXILE),
+    takes: one_of_the_hand,
+    pay: chosen::EXILE_FROM_HAND.pay,
+    words: |_, p| format!("Exile a card with mana value {} from your hand", p.n),
+    governs: "the mana value of the card you exile",
+    most: Some(greatest),
+    ..PayRule::NOTHING
+};
+
+fn of_color<const COLOR: u8>(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.chars(id).colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize]))
+}
+
+/// "You may exile a [color] card with mana value X from your hand rather than pay this spell's mana cost" (CR 118.9): the way to
+/// cast the five Shoals print, `COLOR` being a `Color as u8`. The color word is read through the spell's own words (CR 612), and
+/// `text` is the way's as it is offered.
+pub const fn shoal<const COLOR: u8>(text: &'static str) -> WayDef {
+    way(measured(&EXILE_FROM_HAND, of_color::<COLOR>), ZoneKind::Hand, text)
+}
+
 /// "Discard a card with mana value X" (CR 701.9): one card of the payer's hand, the source apart, that passes the filter and has
 /// mana value X; the whole hand is shown. The instruction names a characteristic of the card, its mana value, so it is never
 /// put into the graveyard unrevealed (CR 701.9c). Shown only as the action is committed (RX-9: the core's, from `does`). None a
 /// resolving spell can't cause the payer to discard.
 pub static DISCARD: PayRule = PayRule {
     does: Does::new(Act::Remove, Zones::HAND, Zones::GRAVEYARD),
-    takes: |q, p| {
-        let from = p.hand(q);
-        let eligible: Vec<ObjectId> = from.iter().copied().filter(|&c| p.passes(q, c)).collect();
-        let mut rule = p.exactly(1).with(mana_value_exactly(p.n));
-        rule.among = (eligible != from).then_some(eligible);
-        Take { from, rule, slots: Vec::new() }
-    },
+    takes: one_of_the_hand,
     pay: |g, _, chosen| {
         g.discard_paying(chosen, chosen);
         Ok(Some(chosen.to_vec()))
