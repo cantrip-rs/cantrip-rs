@@ -1,0 +1,34 @@
+# Vivid Marsh: "This land enters tapped with two charge counters on it." Turn 1 it is tapped with two charge counters, and its {T}: Add {B}
+# ability is refused while it is tapped. Turn 3 it untaps, and "{T}, Remove a charge counter from this land: Add one mana of any
+# color" makes {W} (the colour named) and leaves one counter. Turn 5 it taps for {B} and keeps the counter.
+[Bot1 Deck]
+Vivid Marsh
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Vivid Marsh.Play
+? Bot1.Battlefield.Vivid Marsh.Tapped = true
+? Bot1.Battlefield.Vivid Marsh.Counters.Charge = 2
+! Bot1.Battlefield.Vivid Marsh.Activate(Ability: {T}: Add {B})
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Vivid Marsh.Activate(Ability: {T}, Remove a charge counter; Color: White)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Vivid Marsh.Counters.Charge = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vivid Marsh.Activate(Ability: {T}: Add {B})
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Vivid Marsh.Tapped = true
+Bot1.Battlefield.Vivid Marsh.Counters.Charge = 1
