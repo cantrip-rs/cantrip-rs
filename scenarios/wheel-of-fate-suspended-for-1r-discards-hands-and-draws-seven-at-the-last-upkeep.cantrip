@@ -1,0 +1,60 @@
+# Wheel of Fate has no mana cost, so it is cast only by suspending it for {1}{R} (CR 702.62a). It is suspended on turn three with
+# a Mountain and an Island, and its four time counters come off at the upkeeps of turns five, seven, nine and eleven. At the last
+# upkeep it is cast free: each player discards their hand and draws seven, so both hands hold seven cards afterwards.
+
+[Bot1 Deck]
+Wheel of Fate
+Mountain
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Wheel of Fate.Suspend
+? Bot1.Exile.Wheel of Fate.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
