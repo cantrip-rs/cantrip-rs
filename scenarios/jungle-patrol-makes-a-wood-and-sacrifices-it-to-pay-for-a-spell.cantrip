@@ -1,0 +1,39 @@
+# Jungle Patrol makes a 0/1 green Wall creature token with defender named Wood. "Sacrifice a token named Wood: Add {R}" is a mana ability
+# (CR 605.1a): Bot1 casts Lightning Bolt with no other mana and sacrifices the Wood while paying (CR 605.3a), though the Patrol is tapped.
+
+[Bot1 Deck]
+3 Black Lotus
+Jungle Patrol
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jungle Patrol.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Jungle Patrol.Activate(Ability: Create a 0/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jungle Patrol.Tapped = true
+? Bot1.Battlefield.Wood.Power = 0
+? Bot1.Battlefield.Wood.Toughness = 1
+? Bot1.Battlefield.Wood.Colors = Green
+? Bot1.Battlefield.Wood.Types = Creature
+? Bot1.Battlefield.Wood.Subtypes = Wall
+? Bot1.Battlefield.Wood.Keywords = Defender
+[T3 Bot1.Main2]
+? Bot1.Mana =
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Jungle Patrol.Activate(Ability: Sacrifice)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Jungle Patrol

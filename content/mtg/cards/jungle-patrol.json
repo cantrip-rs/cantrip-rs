@@ -1,0 +1,8 @@
+{
+  "name": "Jungle Patrol",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{1}{G}, {T}: Create a 0/1 green Wall creature token with defender named Wood.\nSacrifice a token named Wood: Add {R}."
+}
