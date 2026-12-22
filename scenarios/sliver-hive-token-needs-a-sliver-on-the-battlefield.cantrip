@@ -1,0 +1,38 @@
+# Sliver Hive: "{5}, {T}: Create a 1/1 colorless Sliver creature token. Activate only if you control a Sliver" (CR 602.5b).
+# With five Moxen untapped and the Hive untapped, the {5}, {T} ability is refused because no Sliver is on the battlefield,
+# so no token appears.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Sliver Hive
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sliver Hive.Play
+! Bot1.Battlefield.Sliver Hive.Activate(Ability: {5})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
