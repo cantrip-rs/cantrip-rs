@@ -1,0 +1,27 @@
+# Orochi Leafcaller: "{G}: Add one mana of any color." Turn 1 Bot1 casts the Leafcaller off Mox Emerald's G. Mox Jet is untapped, and its black cannot pay
+# {G}, so the ability is refused. On turn 3 Mox Emerald's G pays {G} and the ability makes red.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Orochi Leafcaller
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Orochi Leafcaller.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Orochi Leafcaller.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Orochi Leafcaller.Activate(Ability: {G}: Add one mana of any color; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Count = 3
