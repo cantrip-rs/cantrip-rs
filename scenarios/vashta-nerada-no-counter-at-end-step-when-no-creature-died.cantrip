@@ -1,0 +1,38 @@
+# Vashta Nerada: no creature dies on turn 3, so the morbid end-step trigger never goes on the stack and Vashta Nerada stays a 1/1 with no
+# counter (CR 603.4, 700.4). Bot2's Memnite is still on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Vashta Nerada
+Swamp x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vashta Nerada.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Vashta Nerada.Power = 1
+Bot1.Battlefield.Vashta Nerada.Counters.PlusOnePlusOne = (absent)
