@@ -1,0 +1,29 @@
+# Watcher of Hours: the surveil trigger on the first counter removal keeps the top card on top of the library, so the graveyard stays empty.
+
+[Bot1 Deck]
+Island
+Island
+Watcher of Hours
+Island
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Watcher of Hours.Suspend
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Arrange(Island |)
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Exile.Watcher of Hours.Counters.Time = 5

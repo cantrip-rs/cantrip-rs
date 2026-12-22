@@ -1,0 +1,44 @@
+# Watcher of Hours, ward {3} (CR 702.21a): after the Bolt Bot2 has two mana left of Black Lotus's three, one too few, so the
+# Bolt is countered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Watcher of Hours
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Watcher of Hours.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Watcher of Hours)
+! Bot2.PayCost
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Watcher of Hours.Damage = 0
+Bot2.Graveyard = Lightning Bolt; Black Lotus
