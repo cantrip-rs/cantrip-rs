@@ -1,0 +1,6 @@
+{
+  "name": "Sheltering Light",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target creature gains indestructible until end of turn. Scry 1. (Damage and effects that say \"destroy\" don't destroy the creature.)"
+}
