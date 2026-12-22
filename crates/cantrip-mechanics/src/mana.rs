@@ -185,6 +185,44 @@ pub fn add_chosen_and_hurt<const DAMAGE: u32>(g: &mut dyn Game, asker: &Asker, c
     Ok(())
 }
 
+/// "{T}: Add {A} or {B}. This land doesn't untap during your next untap step." (CR 605.1a, 608.2c, 611.2a, 502.3): the chosen
+/// color, named as the ability is activated, is added, then, as a separate instruction (CR 608.2c), this land doesn't untap
+/// during its controller's next untap step (`Duration::DuringNextUntapStepOf`), if it is still on the battlefield. Tranquil
+/// Garden, Vec Townships, Lantern-Lit Graveyard, Thalakos Lowlands, Mogg Hollows, Rootwater Depths, Waterveil Cavern, Cinder
+/// Marsh, Cloudcrest Lake and Pinecrest Ridge print it.
+pub fn add_chosen_and_doesnt_untap_next_untap_step(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
+    let Some(color) = color else { return Ok(()) };
+    g.add_mana(asker.controller, color.mana(), 1);
+    g.end_sentence();
+    if g.is_on_battlefield(asker.source) {
+        g.add_effect(asker.source, asker.source, EffectKind::DoesntUntap, Duration::DuringNextUntapStepOf(asker.controller));
+    }
+    Ok(())
+}
+
+/// "{T}, Remove a depletion counter from this land: Add {M}{M}. If there are no depletion counters on this land, sacrifice it."
+/// (CR 605.1a, 122.1): two mana of the type `MANA` (`Mana::X as usize`), then the sacrifice if the counter removed for the cost was the
+/// last (`sacrifice_if_no_counters`). Sandstone Needle, Hickory Woodlot, Remote Farm, Peat Bog and Saprazzan Skerry print it.
+pub const fn two_mana_and_sacrifice_if_no_depletion<const MANA: usize>() -> Adds {
+    add_n(Mana::ALL[MANA], 2).by(add_two_and_sacrifice_if_no_depletion::<MANA>)
+}
+
+fn add_two_and_sacrifice_if_no_depletion<const MANA: usize>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::ALL[MANA], 2);
+    sacrifice_if_no_counters(g, asker, CounterKind::Depletion);
+    Ok(())
+}
+
+/// "If there are no [kind] counters on this land, sacrifice it", the last instruction of a mana ability whose cost removes one (CR
+/// 608.2c, 701.21a): judged as the ability resolves, the cost already paid. A land no longer on the battlefield is left alone. Gemstone
+/// Mine prints it of mining counters, the depletion lands (`two_mana_and_sacrifice_if_no_depletion`) of depletion counters.
+pub fn sacrifice_if_no_counters(g: &mut dyn Game, asker: &Asker, kind: CounterKind) {
+    let land = asker.source;
+    if g.is_on_battlefield(land) && g.obj(land).counters(kind) == 0 {
+        g.sacrifice(asker.controller, &[land]);
+    }
+}
+
 /// The Urza's lands (CR 605.1a, 205.3i): "Add {C}. If you control an Urza's [A] and an Urza's [B], add `ALL` {C} instead", the
 /// two other lands named by `lands::sub(..)` and read through the words of the source's text (CR 612.2), held under any
 /// layer (CR 613). A mana ability's `add_by`: Urza's Mine (Power-Plant and Tower, 2), Urza's Power Plant (Mine and Tower, 2) and
@@ -499,41 +537,3 @@ pub const fn current_power_in_any_combination<const COLORS: u8>() -> Adds {
 /// counts its activations each turn. Gravestone Strider, Scarecrow Guide, Three Tree Mascot and Barrels of Blasting Jelly print it.
 pub const ONE_FOR_ANY_COLOR_ONCE_EACH_TURN: AbilityDef =
     mana_ability(cost("{1}"), add_any_color(1), "{1}: Add one mana of any color. Activate only once each turn.").once_each_turn();
-
-/// "{T}: Add {A} or {B}. This land doesn't untap during your next untap step." (CR 605.1a, 608.2c, 611.2a, 502.3): the chosen
-/// color, named as the ability is activated, is added, then, as a separate instruction (CR 608.2c), this land doesn't untap
-/// during its controller's next untap step (`Duration::DuringNextUntapStepOf`), if it is still on the battlefield. Tranquil
-/// Garden, Vec Townships, Lantern-Lit Graveyard, Thalakos Lowlands, Mogg Hollows, Rootwater Depths, Waterveil Cavern, Cinder
-/// Marsh, Cloudcrest Lake and Pinecrest Ridge print it.
-pub fn add_chosen_and_doesnt_untap_next_untap_step(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
-    let Some(color) = color else { return Ok(()) };
-    g.add_mana(asker.controller, color.mana(), 1);
-    g.end_sentence();
-    if g.is_on_battlefield(asker.source) {
-        g.add_effect(asker.source, asker.source, EffectKind::DoesntUntap, Duration::DuringNextUntapStepOf(asker.controller));
-    }
-    Ok(())
-}
-
-/// "{T}, Remove a depletion counter from this land: Add {M}{M}. If there are no depletion counters on this land, sacrifice it."
-/// (CR 605.1a, 122.1): two mana of the type `MANA` (`Mana::X as usize`), then the sacrifice if the counter removed for the cost was the
-/// last (`sacrifice_if_no_counters`). Sandstone Needle, Hickory Woodlot, Remote Farm, Peat Bog and Saprazzan Skerry print it.
-pub const fn two_mana_and_sacrifice_if_no_depletion<const MANA: usize>() -> Adds {
-    add_n(Mana::ALL[MANA], 2).by(add_two_and_sacrifice_if_no_depletion::<MANA>)
-}
-
-fn add_two_and_sacrifice_if_no_depletion<const MANA: usize>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    g.add_mana(asker.controller, Mana::ALL[MANA], 2);
-    sacrifice_if_no_counters(g, asker, CounterKind::Depletion);
-    Ok(())
-}
-
-/// "If there are no [kind] counters on this land, sacrifice it", the last instruction of a mana ability whose cost removes one (CR
-/// 608.2c, 701.21a): judged as the ability resolves, the cost already paid. A land no longer on the battlefield is left alone. Gemstone
-/// Mine prints it of mining counters, the depletion lands (`two_mana_and_sacrifice_if_no_depletion`) of depletion counters.
-pub fn sacrifice_if_no_counters(g: &mut dyn Game, asker: &Asker, kind: CounterKind) {
-    let land = asker.source;
-    if g.is_on_battlefield(land) && g.obj(land).counters(kind) == 0 {
-        g.sacrifice(asker.controller, &[land]);
-    }
-}
