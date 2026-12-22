@@ -1,0 +1,63 @@
+# Sakashima's Protege, flashed in during Bot2's turn 2 with five Moxen and an Island (6 mana) after Bot2's Llanowar Elves entered
+# this turn. Its cascade reveals an Island (a land: skipped) and Hexplate Golem (mana value 7, not less than 6: skipped), then casts
+# Memnite. Protege may enter as a copy of any permanent that entered this turn, so Bot1 copies Bot2's Llanowar Elves, which
+# entered this turn; the Forest Bot2 played this turn is a candidate too, but Bot1 chooses the Elves.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Sakashima's Protege
+Island
+Hexplate Golem
+Memnite
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sakashima's Protege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Sakashima's Protege = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
