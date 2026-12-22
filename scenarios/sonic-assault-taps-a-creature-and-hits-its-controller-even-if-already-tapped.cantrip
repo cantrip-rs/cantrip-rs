@@ -1,0 +1,57 @@
+# Sonic Assault taps target creature and deals 2 damage to that creature's controller. A noncreature artifact is no target.
+# Jump-started onto the same Memnite, now tapped, it still deals 2: Bot2 goes to 18, then to 16.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Sonic Assault
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Forest
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Hand.Sonic Assault.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sonic Assault.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+? Bot2.Life = 18
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Sonic Assault.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Life = 16
+Bot1.Life = 20
+Exile = Sonic Assault
+Bot1.Hand =
+Bot1.Graveyard = Forest

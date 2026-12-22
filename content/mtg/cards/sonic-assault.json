@@ -1,0 +1,6 @@
+{
+  "name": "Sonic Assault",
+  "manaCost": "{1}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Tap target creature. Sonic Assault deals 2 damage to that creature's controller.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+}
