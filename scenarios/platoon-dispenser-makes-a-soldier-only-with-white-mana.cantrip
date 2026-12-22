@@ -1,0 +1,59 @@
+# Platoon Dispenser, cast for {5}: "{3}{W}: Create a 1/1 colorless Soldier artifact creature token". On turn 3 Plains and Mox Pearl
+# are tapped in the upkeep, so Mox Ruby, Mox Emerald, Mox Jet and an Island make four mana without white: refused. A second Mox Pearl
+# pays the {W} with three of them, exactly, and the Island stays untapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Plains
+Platoon Dispenser
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Platoon Dispenser.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Platoon Dispenser.Activate(Ability: Create; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Platoon Dispenser.Activate(Ability: Create)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Platoon Dispenser.Tapped = false
+Bot1.Battlefield.Platoon Dispenser.Power = 4
+Bot1.Battlefield.Platoon Dispenser.Toughness = 6
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Colors = (absent)
+Bot1.Battlefield.Soldier Token.Types = Artifact; Creature
