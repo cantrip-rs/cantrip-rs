@@ -1,0 +1,38 @@
+# Scent of Nightshade, {1}{B} instant (CR 701.20a, 608.2d): "any number" may be none. Bot1 holds the black Soulshriek and reveals nothing, so
+# X is 0 and Memnite stays a 1/1.
+
+[Bot1 Deck]
+Memnite
+Scent of Nightshade
+Soulshriek
+Swamp
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scent of Nightshade.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Graveyard = Scent of Nightshade

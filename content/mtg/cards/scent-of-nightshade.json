@@ -1,0 +1,6 @@
+{
+  "name": "Scent of Nightshade",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Reveal any number of black cards in your hand. Target creature gets -X/-X until end of turn, where X is the number of cards revealed this way."
+}

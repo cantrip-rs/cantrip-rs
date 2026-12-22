@@ -1,0 +1,48 @@
+# Scent of Nightshade, {1}{B} instant: Sleight of Mind changes "black" to "green" in its text (CR 612.1, 612.2), so the black Soulshriek
+# can't be revealed and the green Llanowar Elves and Grizzly Bears can. Bot2's Leatherback Baloth (4/5) gets -2/-2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Scent of Nightshade
+Sleight of Mind
+Soulshriek
+Llanowar Elves
+Swamp
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Scent of Nightshade.Cast(Bot2.Battlefield.Leatherback Baloth)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Scent of Nightshade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Soulshriek)
+Bot1.Choose(Llanowar Elves; Grizzly Bears)
+? Bot1.Revealed = Llanowar Elves; Grizzly Bears
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 2
+Bot2.Battlefield.Leatherback Baloth.Toughness = 3
