@@ -1,0 +1,54 @@
+# Odds is {U}{R}: "Flip a coin. If it comes up heads, counter target instant or sorcery spell." Blue and black mana
+# don't cast it. Bot2's Memnite is a creature spell and is refused. The coin shows heads, and Bot2's Lightning Bolt is
+# countered.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Odds // Ends
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Lightning Bolt
+Plains x15
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Hand.Odds // Ends.Cast(Stack.Lightning Bolt; Ability: Odds; Mana: short)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Hand.Odds // Ends.Cast(Stack.Memnite; Ability: Odds)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Odds // Ends.Cast(Stack.Lightning Bolt; Ability: Odds)
+? Bot1.Mana =
+? Stack.Odds.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Graveyard = Odds // Ends

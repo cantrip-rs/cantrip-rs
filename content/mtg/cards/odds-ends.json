@@ -1,0 +1,3 @@
+{"name": "Odds // Ends", "oracleText": "", "halves": [
+{"name": "Odds", "manaCost": "{U}{R}", "type": "Instant", "oracleText": "Flip a coin. If it comes up heads, counter target instant or sorcery spell. If it comes up tails, copy that spell and you may choose new targets for the copy."},
+{"name": "Ends", "manaCost": "{3}{R}{W}", "type": "Instant", "oracleText": "Target player sacrifices two attacking creatures of their choice."}]}
