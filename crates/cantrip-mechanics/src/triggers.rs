@@ -325,6 +325,24 @@ pub fn cards_leave_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> O
 /// "Whenever a card leaves your graveyard": add `.once_per_batch()` only for "one or more".
 pub const CARDS_LEAVE_YOUR_GRAVEYARD: Trigger = when_asked(EventMask::ZONE_CHANGE, cards_leave_your_graveyard);
 
+/// "When[ever] a creature is put into your graveyard from the battlefield" (CR 603.10a, 404.1): a permanent that was a creature
+/// as it left, a token too, going to the graveyard of the ability's controller, who is its owner whoever controlled it. The
+/// subject is that permanent. Every card with recover (CR 702.59a, `recover::ability`) has it, and Enduring Renewal prints the same
+/// words.
+pub const CREATURE_PUT_INTO_YOUR_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, creature_put_into_your_graveyard_from_the_battlefield);
+
+fn creature_put_into_your_graveyard_from_the_battlefield(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, to, .. }
+            if from.is(ZoneKind::Battlefield) && *to == Zone::graveyard(me.controller) && q.chars(*old).is(CardType::Creature) =>
+        {
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever [one or more] [type] cards are put into your graveyard from anywhere" (CR 603.2c): each object that
 /// arrives in the ability's controller's graveyard, from any zone, that is a card of that type there - a card, so not a
 /// token (CR 111.1), even one that was a land or a creature a moment before. "From anywhere" is never a

@@ -154,6 +154,7 @@ pub mod prowl;
 pub mod rad;
 pub mod raid;
 pub mod ravenous;
+pub mod recover;
 pub mod recruit;
 pub mod reconfigure;
 pub mod regenerate;
