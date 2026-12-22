@@ -1,0 +1,26 @@
+# Woodland Wanderer: four green mana (Black Lotus's three and a Mox Emerald) are one color, so it enters with one counter: a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Woodland Wanderer
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Woodland Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Woodland Wanderer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Woodland Wanderer.Power = 3
+Bot1.Battlefield.Woodland Wanderer.Toughness = 3
