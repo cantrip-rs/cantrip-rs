@@ -1,0 +1,45 @@
+# Dichotomancy (CR 701.23b): one tapped Mox Ruby brings one search, not one for each Mox Ruby in Bot2's library, and Bot1 may
+# find nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Dichotomancy
+Island x17
+
+[Bot2 Deck]
+Mox Ruby
+Mountain x11
+Mox Ruby
+Mox Ruby
+Mountain x5
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dichotomancy.Suspend
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mox Ruby; Mox Ruby)
+Bot1.Search()
+! Bot1.Search
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot2.Library.Count = 9
+Bot1.Graveyard = Dichotomancy

@@ -1,0 +1,40 @@
+# Dichotomancy (CR 701.23a): Bot2's one tapped nonland permanent is a Mox Jet and its library holds no other. Bot1 still looks
+# through that library, and finds nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Dichotomancy
+Island x17
+
+[Bot2 Deck]
+Mox Jet
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dichotomancy.Suspend
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mountain)
+Bot1.Search()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot2.Library.Count = 10
