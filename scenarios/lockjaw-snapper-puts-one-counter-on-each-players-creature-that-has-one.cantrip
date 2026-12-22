@@ -1,0 +1,74 @@
+# Lockjaw Snapper's death trigger puts one -1/-1 counter on each creature that already has one, whoever controls it and however many it has
+# (CR 122.1): both players' Noxious Hatchlings go from four to five. Memnite and Phyrexian Walker, one on each side, have none and get none.
+[Bot1 Deck]
+Lockjaw Snapper
+Black Lotus
+Mox Jet
+Memnite
+Black Lotus
+Noxious Hatchling
+Island x20
+[Bot2 Deck]
+Noxious Hatchling
+Black Lotus
+Mox Jet
+Phyrexian Walker
+Mox Ruby
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lockjaw Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Noxious Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lockjaw Snapper)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Lockjaw Snapper = (absent)
+Bot1.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 5
+Bot2.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = (absent)
