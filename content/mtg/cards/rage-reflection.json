@@ -1,0 +1,6 @@
+{
+  "name": "Rage Reflection",
+  "manaCost": "{4}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have double strike."
+}

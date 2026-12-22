@@ -1,0 +1,60 @@
+# Rage Reflection: "Creatures you control have double strike." Turn 1: Bot1 pays Goblin Piker's {1}{R} with Mountain and Mox Ruby, and casts Black Lotus.
+# Turn 3: Bot1 plays a second Mountain and pays {4}{R}{R} with Black Lotus (RRR), Mox Ruby and both Mountains: the Piker is a 2/1 with double strike (CR 702.4).
+# Bot2's Savannah Lions is not Bot1's creature, so it has no keyword (CR 109.5). Piker stays home, so no combat is needed to show the keyword.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Black Lotus
+Rage Reflection
+Mountain
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rage Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Keywords = DoubleStrike
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Rage Reflection.Types = Enchantment
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Goblin Piker.Toughness = 1
+Bot1.Battlefield.Goblin Piker.Keywords = DoubleStrike
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)

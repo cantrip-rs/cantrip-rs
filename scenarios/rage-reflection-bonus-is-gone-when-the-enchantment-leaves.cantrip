@@ -1,0 +1,65 @@
+# Rage Reflection: "Creatures you control have double strike." Turn 1: Bot1 pays Goblin Piker's {1}{R} with Mountain and Mox Ruby, and casts Black Lotus.
+# Turn 3: Bot1 pays {4}{R}{R} with Black Lotus (RRR), Mox Ruby and both Mountains; the Piker has double strike. Turn 4: Bot2 pays {1}{W} with two Plains and
+# destroys the Reflection with Disenchant. The Piker is a 2/1 with no keyword, and the Reflection is in Bot1's graveyard, next to the Lotus that was sacrificed.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Black Lotus
+Rage Reflection
+Mountain
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rage Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Keywords = DoubleStrike
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Rage Reflection)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Rage Reflection = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Goblin Piker.Toughness = 1
+Bot1.Battlefield.Goblin Piker.Keywords = (absent)
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)
