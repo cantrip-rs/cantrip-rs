@@ -659,12 +659,6 @@ pub fn have_cant_be_blocked(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) 
     chars.keywords = chars.keywords.with(Keyword::CantBeBlocked);
 }
 
-/// "... can't be blocked by more than one creature" (CR 509.1b, layer 6) as a static ability's `StaticDef::apply`. Akawalli, the Seething
-/// Tower's descend 8 and Yuan Shao, the Indecisive's creatures print it.
-pub fn have_cant_be_blocked_by_more_than_one_creature(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::CantBeBlockedByMoreThanOne);
-}
-
 /// "... has nonbasic landwalk" (CR 702.14, layer 6) as a static ability's `StaticDef::apply`: it can't be blocked as long as the
 /// defending player controls a nonbasic land (CR 702.14c). Trailblazer's Boots prints it.
 pub fn have_nonbasic_landwalk(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {

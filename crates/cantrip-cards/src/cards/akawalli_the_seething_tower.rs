@@ -1,6 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics::{have_cant_be_blocked_by_more_than_one_creature, have_trample, itself_with_permanent_cards_in_your_graveyard, plus_pt};
+use cantrip_mechanics::statics::{have_trample, itself_with_permanent_cards_in_your_graveyard, plus_pt};
 use cantrip_oracle as oracle;
+
+/// "... can't be blocked by more than one creature" (CR 509.1b, layer 6) as a static ability's `StaticDef::apply`.
+fn have_cant_be_blocked_by_more_than_one_creature(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::CantBeBlockedByMoreThanOne);
+}
 
 /// "Descend 4 - As long as there are four or more permanent cards in your graveyard, Akawalli gets +2/+2 and has trample" and
 /// "Descend 8 - As long as there are eight or more permanent cards in your graveyard, Akawalli gets an additional +2/+2 and can't be

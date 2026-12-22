@@ -1,5 +1,5 @@
 # Yuan Shao, the Indecisive: "Each creature you control can't be blocked by more than one creature" (CR 509.1b). Bot1's Memnite was cast on turn 1,
-# before Yuan Shao existed, and the grant reaches it anyway once Yuan Shao is cast on turn 3. Bot2's two Ornithopters may not block the Memnite
+# before Yuan Shao existed, and the limit holds for it once Yuan Shao is cast on turn 3. Bot2's two Ornithopters may not block the Memnite
 # together, but one may block it alone. The Memnite is blocked, so Bot2 stays at 20.
 
 [Bot1 Deck]
