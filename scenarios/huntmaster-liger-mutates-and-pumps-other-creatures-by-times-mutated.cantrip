@@ -1,0 +1,40 @@
+# Huntmaster Liger (3/4, mutate {2}{W}) is cast over Memnite #1 on turn 5 with three Plains. "other creatures you control get
+# +X/+X until end of turn, where X is the number of times this creature has mutated" (CR 702.140d): X is 1, so Memnite #2 is 2/2
+# for the turn; the merged creature is Liger 3/4.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Huntmaster Liger
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Huntmaster Liger.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Huntmaster Liger.Toughness = 4
