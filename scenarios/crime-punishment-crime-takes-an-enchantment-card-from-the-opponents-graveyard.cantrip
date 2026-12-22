@@ -1,0 +1,47 @@
+# Crime, {3}{W}{B}, on turn 5 takes an enchantment card from an opponent's graveyard. Bot2 has no mana, so its hand of Anthem of
+# Champions cannot be cast; each of its cleanup steps (turns 2 and 4) discards one, leaving two in its graveyard. Crime targets
+# Anthem of Champions#1 and puts it onto the battlefield under Bot1's control. Mana: Black Lotus gives three white, Swamp the black,
+# and Island the last generic; Crime costs exactly five.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Island
+Island
+Crime // Punishment
+Mountain
+Island x14
+
+[Bot2 Deck]
+Anthem of Champions x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Crime // Punishment.Cast(Anthem of Champions#1; Ability: Crime)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 1

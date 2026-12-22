@@ -1,0 +1,48 @@
+# Punishment with X = 2, {2}{B}{G}, on turn 3 destroys an enchantment with mana value 2. Assault Formation ({1}{G}, mana value 2, no
+# target, no trigger) is cast on turn 1, paid by Mox Jet's black and Forest's green. On turn 3 Punishment is paid by Mox Jet (B),
+# Swamp (B), Mox Ruby (R) and Forest (G). Assault Formation is destroyed; Mox Jet and Mox Ruby (mana value 0 artifacts) and the
+# lands survive.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Assault Formation
+Swamp
+Crime // Punishment
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Assault Formation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Crime // Punishment.Cast(Ability: Punishment; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Swamp; Mox Jet; Mox Ruby
+Bot1.Graveyard.Count = 2
