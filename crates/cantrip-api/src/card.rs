@@ -4093,6 +4093,14 @@ pub type CompanionCondition = fn(&dyn Query, &StartingDeck) -> bool;
 /// being the source's controller (CR 701.15b).
 pub type GoadRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that requires creatures to attack if able (CR 508.1d): asked, while the object that has it is on the
+/// battlefield with its abilities, of each creature that could be declared an attacker; true makes one requirement on it, to
+/// attack anything. "Enchanted creature ... attacks each combat if able" (Mogis's Warhound) says something of the creature and
+/// gives it no ability (CR 613.11), so a creature that loses its abilities still must, and one with none still has none. An
+/// ability the creature itself has, printed or gained ("this creature attacks each combat if able"), is `Chars::must_attack`
+/// instead; a resolved spell or ability's requirement is `LastingRuleKind::MustAttack`.
+pub type AttackRequirement = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// A card: characteristics from the Oracle data, behavior as code.
 #[derive(Clone, Copy)]
 pub struct CardDef {
@@ -4464,6 +4472,9 @@ pub struct CardDef {
     /// Its static abilities that keep creatures from attacking, or from attacking a given player, planeswalker or battle
     /// (CR 508.1c), while it is on the battlefield.
     pub attack_rules: &'static [AttackRule],
+    /// Its static abilities that require creatures to attack (CR 508.1d), while it is on the battlefield with its abilities
+    /// (`AttackRequirement`).
+    pub attack_requirements: &'static [AttackRequirement],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
     /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
@@ -4829,6 +4840,7 @@ impl CardDef {
         must_be_blocked: &[],
         block_costs: &[],
         attack_rules: &[],
+        attack_requirements: &[],
         combat_groups: &[],
         attack_costs: &[],
         attack_cost_rules: &[],
@@ -5288,6 +5300,7 @@ rule_lists! {
         AbilityAlternatives => |d| d.ability_alternatives.len(),
         InstantActivation => |d| d.instant_activation.len(),
         BlockRequirements => |d| d.block_requirements.len(),
+        AttackRequirements => |d| d.attack_requirements.len(),
         MustBeBlocked => |d| d.must_be_blocked.len(),
         SkipSteps => |d| d.skip_steps.len(),
         CombatGroups => |d| d.combat_groups.len(),

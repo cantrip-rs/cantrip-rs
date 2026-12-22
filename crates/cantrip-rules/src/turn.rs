@@ -1756,7 +1756,8 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 }
 
 /// The requirements on a declaration of attackers by `eligible` among `targets` (CR 508.1d), one for each source: each
-/// instance of "attacks each combat if able" it has (printed or gained, `Chars::must_attack`); one for each "attacks if able"
+/// instance of "attacks each combat if able" it has (printed or gained, `Chars::must_attack`); one for each static ability of a
+/// permanent that says so of it (an Aura's, `static_rules::attack_requirements`); one for each "attacks if able"
 /// rule about a set that takes it in, and two for each that also says "attacks a player other than you if able"
 /// (`LastingRuleKind`); for each player who goaded it,
 /// two (CR 701.15b-c: attack, and attack a player other than that one), goad being an effect and no ability, which a creature
@@ -1766,7 +1767,7 @@ pub(crate) fn block_capacity(cx: &Cx, blocker: ObjectId, rule_sources: &[ObjectI
 /// ability sets (CR 508.1c); with the most of them any declaration obeys attacking for free, and one that does
 /// (`AttackRules::solve`).
 fn attack_rules(cx: &Cx, eligible: &[ObjectId], targets: &[Target], barred: Vec<(ObjectId, Target)>, costs: &[AttackCost]) -> AttackRules {
-    let mut required = Vec::new();
+    let mut required = crate::static_rules::attack_requirements(cx, eligible);
     // The static abilities that goad, found once for every creature.
     let goad_sources = crate::static_rules::goad_sources(cx, cx.cards());
     for &id in eligible {

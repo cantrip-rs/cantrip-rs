@@ -4317,7 +4317,9 @@ declaration illegal: everything since it is reverted, mana abilities included bu
 back an illegal action"), and attackers are declared again.
 Requirements on a declaration of attackers are counted as CR 508.1d says, as blocks are (below): `turn::attack_rules` puts
 one `RequiredAttack` per source in the question's `AttackRules` - each instance of "attacks each combat if able"
-(`Chars::must_attack` counts them, printed or gained in layer 6), two for each player who goaded the creature (attack; attack
+(`Chars::must_attack` counts them, printed or gained in layer 6), one for each static ability of another permanent that says so
+of the creature and gives it no ability (CR 613.11, `CardDef::attack_requirements`, read by `static_rules::attack_requirements`
+only while a permanent with one is on the battlefield with its abilities: Mogis's Warhound's enchanted creature), two for each player who goaded the creature (attack; attack
 a player other than that one, CR 701.15b-d - goad is an effect, read from the effects, so losing abilities keeps it), and one
 per "attacks [that player or permanent] if able" (`EffectKind::MustAttackAt`: Ursine Monstrosity's player this combat,
 `Duration::EndOfCombat`; Gideon, Battle-Forged's planeswalker during the creature's controller's next turn,

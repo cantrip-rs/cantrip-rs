@@ -1281,6 +1281,24 @@ pub fn goaders(q: &dyn Query, cards: &CardTable, creature: ObjectId) -> Vec<Play
     goaders_among(q, &goad_sources(q, cards), creature)
 }
 
+/// The requirements to attack that the static abilities of the permanents on the battlefield with their abilities (CR 613.1f)
+/// put on `eligible` (CR 508.1d, `CardDef::attack_requirements`: "enchanted creature ... attacks each combat if able"): one for
+/// each such ability and each creature it is about, so two on a creature make two. A board with no such permanent, nearly every
+/// board, makes none.
+pub fn attack_requirements(cx: &Cx, eligible: &[ObjectId]) -> Vec<RequiredAttack> {
+    let mut required = Vec::new();
+    for t in sources(cx, &[RuleList::AttackRequirements]) {
+        for (k, rule) in t.def.attack_requirements.iter().enumerate() {
+            for &attacker in eligible {
+                if rule(cx, &t.asker(cx, RuleList::AttackRequirements, k), attacker) {
+                    required.push(RequiredAttack { attacker, aim: AttackAim::Anything });
+                }
+            }
+        }
+    }
+    required
+}
+
 /// Whether every restriction of `restrictors` lets `creature` attack `at` (CR 508.1c).
 fn restrictors_allow(q: &dyn Query, restrictors: &[RuleText], creature: ObjectId, at: Target) -> bool {
     restrictors.iter().all(|t| t.def.attack_rules.iter().enumerate().all(|(k, rule)| rule(q, &t.asker(q, RuleList::AttackRules, k), creature, at)))

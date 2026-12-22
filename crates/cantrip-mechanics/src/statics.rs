@@ -391,7 +391,8 @@ pub fn plus_one_per_card_type_in_your_graveyard<const TYPE: u8>(view: &dyn Layer
 }
 
 /// "... attacks each combat if able" (CR 508.1d, layer 6) as a static ability's `StaticDef::apply`: one more requirement to attack
-/// (`Chars::must_attack`). Akoum Firebird, Alpine Guide, Anje's Ravager, Dragon's Rage Channeler (with delirium) and The Void, the
+/// (`Chars::must_attack`), an ability of the creature it is applied to. Another permanent's "enchanted creature attacks each combat
+/// if able" gives no ability: it is a `CardDef::attack_requirements` entry (CR 613.11). Akoum Firebird, Alpine Guide, Anje's Ravager, Dragon's Rage Channeler (with delirium) and The Void, the
 /// token The Sentry, Golden Guardian gives, print it.
 pub fn attacks_each_combat_if_able(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.must_attack += 1;
