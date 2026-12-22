@@ -2160,15 +2160,6 @@ pub fn add_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
-/// "Each player discards a card" (CR 701.9, 101.4): each player still in the game chooses in turn order from the active player
-/// (APNAP) and the cards are discarded together; one with no card in hand does not discard. Liliana of the Veil, Mindlash Sliver and
-/// Geier Reach Sanitarium (after a draw) print it.
-pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    crate::each_discards_a_card(g, &players, item.object)?;
-    Ok(())
-}
-
 /// "Target player discards N cards at random" (CR 701.9b, 608.2b): the first target. Gwendlyn Di Corci and Mindwhip Sliver print it
 /// of one, Hymn to Tourach of two.
 pub fn target_player_discards_at_random<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
