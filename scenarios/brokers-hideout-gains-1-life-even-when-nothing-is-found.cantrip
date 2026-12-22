@@ -1,0 +1,23 @@
+# Brokers Hideout: "search ... then shuffle and you gain 1 life" (CR 701.23). The life gain is part of the same reflexive effect, not
+# conditional on finding a card: the library holds no basic Forest, Plains or Island (only Swamps, a nonbasic Tundra and a Lightning Bolt),
+# so the search finds nothing, the library is still shuffled, and Bot1 still gains 1 life. No land enters the battlefield.
+
+[Bot1 Deck]
+Brokers Hideout
+Mountain x6
+Tundra
+Swamp x5
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Brokers Hideout.Play
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Brokers Hideout
+Bot1.Battlefield.Count = 0
+Bot1.Life = 21
+Bot1.Shuffles = 1
