@@ -1,0 +1,37 @@
+# Master of the Pearl Trident: "Other Merfolk creatures you control get +1/+1 and have islandwalk." A Merfolk cast after the
+# Master is a 2/2 with islandwalk (CR 611.3a); Bot2's Merfolk is a 1/1 without it.
+
+[Bot1 Deck]
+Black Lotus
+Master of the Pearl Trident
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Master of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 2
+Bot1.Battlefield.Merfolk of the Pearl Trident.Toughness = 2
+Bot1.Battlefield.Merfolk of the Pearl Trident.Keywords = Islandwalk
+Bot2.Battlefield.Merfolk of the Pearl Trident.Power = 1
+Bot2.Battlefield.Merfolk of the Pearl Trident.Keywords = (absent)

@@ -1,0 +1,60 @@
+# Master of the Pearl Trident: "Other Merfolk creatures you control get +1/+1 and have islandwalk." Bot1 casts a Coral Merfolk (2/1)
+# on turn 1 and the Trident on turn 3. On turn 3 the Coral Merfolk attacks as a 3/2 with islandwalk (CR 613.4c, 613.1f, 702.14):
+# Bot2 controls an Island (turn 2), so its Llanowar Elves may not block it (CR 702.14c), and it deals 3: Bot2 goes to 17. The
+# Trident itself is "other" to nothing and stays a 2/2 with no islandwalk. The Trident is summoning sick, so it does not attack.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Master of the Pearl Trident
+Coral Merfolk
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Llanowar Elves
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coral Merfolk.Power = 2
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Master of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master of the Pearl Trident.Power = 2
+? Bot1.Battlefield.Coral Merfolk.Power = 3
+Bot1.Attack(Coral Merfolk)
+! Bot2.Block(Llanowar Elves > Coral Merfolk)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Coral Merfolk.Power = 3
+Bot1.Battlefield.Coral Merfolk.Toughness = 2
+Bot1.Battlefield.Coral Merfolk.Keywords = Islandwalk
+Bot1.Battlefield.Master of the Pearl Trident.Power = 2
+Bot1.Battlefield.Master of the Pearl Trident.Toughness = 2
+Bot1.Battlefield.Master of the Pearl Trident.Keywords = (absent)
