@@ -1,0 +1,44 @@
+# {U/B} is paid with blue or black mana only (CR 107.4e): with a Mox Ruby and a Mox Emerald the tapped Merrow Grimeblotter is short of
+# mana; a Mox Jet in the Emerald's place pays, and the Emerald is left.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Merrow Grimeblotter
+Mox Jet
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Merrow Grimeblotter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Merrow Grimeblotter)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Merrow Grimeblotter.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Merrow Grimeblotter.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = -1
