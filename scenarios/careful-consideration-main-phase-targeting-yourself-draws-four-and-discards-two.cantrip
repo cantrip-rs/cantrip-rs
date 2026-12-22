@@ -1,0 +1,36 @@
+# Careful Consideration {2}{U}{U} cast by Bot1 in its main phase (turn 1) targeting Bot1 itself: Bot1 draws Plains, Plains, Island, Island
+# to eight cards in hand, then discards Mountain and Forest. Remaining: Island, Island, Island, Plains, Plains, Swamp. Mana: Black Lotus
+# (Blue) and Mox Pearl. Graveyard: Black Lotus, Careful Consideration, Mountain, Forest.
+
+[Bot1 Deck]
+Careful Consideration
+Black Lotus
+Mox Pearl
+Island
+Mountain
+Forest
+Swamp
+Plains
+Plains
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Careful Consideration.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain; Forest)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Plains; Plains; Swamp
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 10

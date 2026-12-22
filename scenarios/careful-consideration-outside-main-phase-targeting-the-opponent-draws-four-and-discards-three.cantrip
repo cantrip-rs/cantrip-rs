@@ -1,0 +1,51 @@
+# Careful Consideration {2}{U}{U} cast by Bot1 in the end step of Bot2's turn 2, so it is not cast during Bot1's main phase: Bot2 draws
+# four and discards three (the printed text, not the main-phase text). Bot2: 7 + 1 (turn-2 draw) + 4 - 3 = 9 in hand, 3 in graveyard,
+# 20 in library. Mana: Black Lotus (Blue) and Mox Pearl, both cast on turn 1 and activated in the end step.
+
+[Bot1 Deck]
+Careful Consideration
+Black Lotus
+Mox Pearl
+Island
+Mountain
+Forest
+Swamp
+Plains
+Plains
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Forest
+Swamp
+Plains
+Island
+Ornithopter
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Careful Consideration.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mountain; Forest; Swamp)
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain; Swamp
+Bot2.Hand.Count = 9
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 20
