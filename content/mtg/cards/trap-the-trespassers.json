@@ -1,0 +1,6 @@
+{
+  "name": "Trap the Trespassers",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Secret council — Each player secretly votes for a creature you don't control, then those votes are revealed. For each creature with one or more votes, put that many stun counters on it, then tap it. (If a permanent with a stun counter would become untapped, remove one from it instead.)"
+}
