@@ -1,0 +1,11 @@
+{
+  "name": "Toucan-Puffin",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, target creature you control gets +2/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
