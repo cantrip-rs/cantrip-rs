@@ -1,0 +1,31 @@
+# Svyelun of Sea and Sky: "Whenever Svyelun attacks, draw a card." On turn 3 Bot1 attacks with its other Merfolk alone and draws
+# nothing; on turn 5 Svyelun attacks and Bot1 draws one card (CR 508.1m, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Svyelun of Sea and Sky
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Svyelun of Sea and Sky.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Merfolk of the Pearl Trident > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Svyelun of Sea and Sky > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Life = 16

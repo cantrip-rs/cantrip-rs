@@ -1,0 +1,59 @@
+# Svyelun of Sea and Sky: "Other Merfolk you control have ward {1}" (CR 702.21a). On turn 2 Bot2's Lightning Bolt at Bot1's
+# other Merfolk is countered, as Bot2 has no mana left for the {1}. On turn 4 Bot2 pays {1} and a second Bolt kills it. On turn
+# 6 a Bolt at Svyelun herself triggers no ward and deals her 3 damage.
+
+[Bot1 Deck]
+Black Lotus
+Svyelun of Sea and Sky
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Svyelun of Sea and Sky.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Damage = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Merfolk of the Pearl Trident; Black Lotus
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Svyelun of Sea and Sky)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Svyelun of Sea and Sky.Damage = 3
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt; Lightning Bolt
