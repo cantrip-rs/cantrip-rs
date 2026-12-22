@@ -1,0 +1,44 @@
+# Flagstones of Trokair: "{T}: Add {W}. When it's put into a graveyard from the battlefield, you may search your library for
+# a Plains card, put it onto the battlefield tapped, then shuffle." Bot1 taps it for W on turn 1. Bot2 destroys it with Stone Rain on
+# turn 2. Bot1 accepts; a Tundra (a Plains card) is found and enters tapped, while an Island is refused.
+
+[Bot1 Deck]
+Flagstones of Trokair
+Island x6
+Tundra
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Stone Rain
+Island x20
+
+[Actions]
+Bot1.Hand.Flagstones of Trokair.Play
+Bot1.Battlefield.Flagstones of Trokair.Activate
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Flagstones of Trokair)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Tundra)
+
+[Expect]
+Bot1.Graveyard = Flagstones of Trokair
+Bot1.Battlefield.Tundra.Tapped = true
+Bot1.Shuffles = 1

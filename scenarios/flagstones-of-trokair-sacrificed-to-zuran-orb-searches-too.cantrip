@@ -1,0 +1,26 @@
+# Flagstones of Trokair: it triggers whenever it is put into a graveyard from the battlefield, not only when it is destroyed. Bot1
+# sacrifices it to Zuran Orb, gains 2 life, and finds a basic Plains, which enters tapped.
+
+[Bot1 Deck]
+Flagstones of Trokair
+Zuran Orb
+Island x5
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Flagstones of Trokair.Play
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Flagstones of Trokair)
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Turn = 1
+Bot1.Life = 22
+Bot1.Graveyard = Flagstones of Trokair
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Shuffles = 1

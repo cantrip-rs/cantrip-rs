@@ -1,0 +1,39 @@
+# Flagstones of Trokair: the search is a "may" (CR 603.5). Same destruction by Stone Rain, but Bot1 declines: nothing enters the
+# battlefield, the library keeps all eleven cards, and it is not shuffled.
+
+[Bot1 Deck]
+Flagstones of Trokair
+Island x6
+Tundra
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain
+Stone Rain
+Island x20
+
+[Actions]
+Bot1.Hand.Flagstones of Trokair.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Flagstones of Trokair)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Flagstones of Trokair
+Bot1.Library.Count = 11
+Bot1.Shuffles = 0
