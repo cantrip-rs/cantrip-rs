@@ -416,6 +416,14 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts Auras attached to it, and the synthetic boards hold no attachments; its scenarios show two controllers' Auras, removal of an Aura, an Equipment on it and an Aura on another creature",
     ),
     (
+        "Hold the Gates",
+        "its effect counts the Gates its controller controls, and the synthetic boards hold none; its scenarios show +0/+1 for each Gate it controls, none for an opponent's Gate, and nothing for an opponent's creature",
+    ),
+    (
+        "Knowledge Is Power",
+        "its effect counts the cards its controller has drawn this turn, and the synthetic history holds no draw; its scenarios show the +X/+X for each draw, none for an opponent's draws, and its end with the turn",
+    ),
+    (
         "Academy Instructor",
         "its effect counts Officer tokens its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+0 for itself as an Officer token",
     ),
