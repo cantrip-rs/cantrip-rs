@@ -1,0 +1,6 @@
+{
+  "name": "Rime Transfusion",
+  "manaCost": "{1}{B}",
+  "type": "Snow Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+1 and has \"{S}: This creature can't be blocked this turn except by snow creatures.\" ({S} can be paid with one mana from a snow source.)"
+}
