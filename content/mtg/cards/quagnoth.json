@@ -1,0 +1,11 @@
+{
+  "name": "Quagnoth",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nShroud (This creature can't be the target of spells or abilities.)\nWhen a spell or ability an opponent controls causes you to discard this card, return it to your hand.",
+  "keywords": [
+    "Shroud"
+  ]
+}

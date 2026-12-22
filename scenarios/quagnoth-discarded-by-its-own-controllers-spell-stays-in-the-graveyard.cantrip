@@ -1,0 +1,24 @@
+# Only a spell or ability an opponent controls returns Quagnoth: Bot1's own Faithless Looting makes it discard Quagnoth, and the
+# card stays in Bot1's graveyard (the card's text, CR 701.9a).
+
+[Bot1 Deck]
+Quagnoth
+Mountain
+Faithless Looting
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Quagnoth; Mountain)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Faithless Looting; Mountain; Quagnoth
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Mountain
