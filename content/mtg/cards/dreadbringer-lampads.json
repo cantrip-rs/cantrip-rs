@@ -1,0 +1,8 @@
+{
+  "name": "Dreadbringer Lampads",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment Creature — Nymph",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, target creature gains intimidate until end of turn. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)"
+}
