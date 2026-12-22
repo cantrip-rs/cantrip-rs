@@ -1,0 +1,58 @@
+# Sand Augury (CR 716.3b, 701.22, 121.1): "Scry 1, then draw a card." On turn 1 Bot1 casts the Adventure for {1}{U}, paid by Mox
+# Sapphire and an Island, and draws a card. The Adventure is exiled (CR 716.3d), and on turn 5 Bot1 casts Young Blue Dragon from
+# exile for its own cost {4}{U}: five mana from Mox Sapphire, Mox Jet and three Islands.
+
+[Bot1 Deck]
+Young Blue Dragon
+Mox Sapphire
+Mox Jet
+Island x4
+Forest
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Young Blue Dragon.Cast(Ability: Sand Augury)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Young Blue Dragon
+? Bot1.Library.Count = 15
+? Bot1.Library.Top = Mountain
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Exile.Young Blue Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Exile.Count = 0
+Bot1.Battlefield.Young Blue Dragon.Power = 3
+Bot1.Battlefield.Young Blue Dragon.Toughness = 3
