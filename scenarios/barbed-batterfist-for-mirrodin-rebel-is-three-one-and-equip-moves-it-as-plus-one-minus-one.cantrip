@@ -1,0 +1,55 @@
+# Barbed Batterfist (For Mirrodin!): cast for exactly {1}{R} on turn one (Mox Ruby R, Mox Jet B; empty pool after). The trigger
+# makes a 2/2 Rebel and attaches the Batterfist, so the Rebel is a 3/1 on turn two (+1/-1). On turn three the 3/1 attacks for 3
+# (20 -> 17). Equip is sorcery speed: refused in the declare attackers step with mana untapped. In the second main phase equipping
+# the Ornithopter for {1} pays exactly one (empty pool afterwards): the Rebel is back to a 2/2 and the Ornithopter is a 1/1
+# (CR 702.6a, CR 702.163). Both halves of the bonus are checked: the power rises by one and the toughness falls by one.
+
+[Bot1 Deck]
+Barbed Batterfist
+Ornithopter
+Mox Jet
+Mox Ruby
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barbed Batterfist.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Rebel Token.Power = 3
+? Bot1.Battlefield.Rebel Token.Toughness = 1
+? Bot1.Battlefield.Rebel Token.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot1.Attack(Rebel Token > Bot2)
+! Bot1.Battlefield.Barbed Batterfist.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Barbed Batterfist.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield = Barbed Batterfist; Mox Jet; Mox Ruby; Ornithopter; Plains; Rebel Token
+Bot1.Battlefield.Barbed Batterfist.AttachedTo = Ornithopter
+Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Battlefield.Rebel Token.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 1
