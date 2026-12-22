@@ -1,0 +1,55 @@
+# The Wedding of River Song ({2}{W}): Bot1 draws two and exiles Grizzly Bears from its hand with two time counters (a land
+# can't be chosen), then Bot2 draws two and exiles Hill Giant with four. Both gain suspend. Time travel reaches only the card
+# Bot1 owns: one counter comes off the Bears, and the last in turn 3's upkeep, where it is cast. The Giant loses one in Bot2's
+# upkeep.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+The Wedding of River Song
+Plains
+Plains
+Plains
+Grizzly Bears
+Plains x12
+
+[Bot2 Deck]
+Mountain x8
+Hill Giant
+Mountain x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.The Wedding of River Song.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Wedding of River Song.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Plains)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Hand.Count = 4
+Bot2.Choose(Hill Giant)
+? Bot2.Hand.Count = 8
+? Bot2.Exile.Hill Giant.Counters.Time = 4
+! Bot1.Target(Bot2.Exile.Hill Giant)
+Bot1.Target()
+Bot1.Target(Bot1.Exile.Grizzly Bears)
+? Bot1.Exile.Grizzly Bears.Counters.Time = 1
+[T2 Bot2.Main1]
+? Bot2.Exile.Hill Giant.Counters.Time = 3
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
