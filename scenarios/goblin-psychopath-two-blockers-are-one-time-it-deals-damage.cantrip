@@ -1,0 +1,34 @@
+# Goblin Psychopath blocked by two creatures: all the combat damage it deals at once is "the next time" it would deal some, so the whole 5 is Bot1's and both blockers live.
+
+[Bot1 Deck]
+Goblin Psychopath
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Psychopath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Psychopath > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Memnite > Goblin Psychopath; Phyrexian Walker > Goblin Psychopath)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Battlefield = Memnite; Phyrexian Walker
