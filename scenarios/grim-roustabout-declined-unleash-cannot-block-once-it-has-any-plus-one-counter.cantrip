@@ -1,0 +1,45 @@
+# Unleash's second part (CR 702.98a) asks only whether Grim Roustabout has a +1/+1 counter, however it got there. Bot1 declines the counter
+# as it enters. On turn 3 Snakeskin Veil puts one on it, so on turn 4 it can't block Memnite, though Ornithopter beside it could.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Grim Roustabout
+Ornithopter
+Mox Emerald
+Snakeskin Veil
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grim Roustabout.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Grim Roustabout)
+Bot1.Pass
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Grim Roustabout > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Grim Roustabout.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grim Roustabout.Power = 2
