@@ -1,0 +1,8 @@
+{
+  "name": "Trueheart Twins",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Jackal Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, creatures you control get +1/+0 until end of turn."
+}

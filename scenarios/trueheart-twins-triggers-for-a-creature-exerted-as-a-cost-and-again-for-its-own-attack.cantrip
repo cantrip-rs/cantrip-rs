@@ -1,0 +1,60 @@
+# Turn 5: Bot1 exerts Steward of Solidarity to pay for its ability (CR 701.43a). Trueheart Twins' trigger goes on the stack above that ability
+# and resolves first, so the Twins and the Steward get +1/+0 and the Warrior token made after it does not (CR 611.2c). Then the Twins attack and
+# are exerted too: a second trigger, and now the Twins are 6/4, the Steward 4/2 and the Warrior 2/1. Bot2 takes 6 (20 -> 14).
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Ruby
+Mountain
+Steward of Solidarity
+Trueheart Twins
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steward of Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trueheart Twins.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Steward of Solidarity.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Trueheart Twins.Power = 5
+? Bot1.Battlefield.Steward of Solidarity.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warrior Token.Power = 1
+Bot1.Attack(Trueheart Twins > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Exertions.Count = 2
+? Bot1.Battlefield.Trueheart Twins.Power = 6
+? Bot1.Battlefield.Steward of Solidarity.Power = 4
+? Bot1.Battlefield.Warrior Token.Power = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14

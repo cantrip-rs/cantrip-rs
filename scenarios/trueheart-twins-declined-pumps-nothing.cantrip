@@ -1,0 +1,33 @@
+# Bot1 declines to exert Trueheart Twins: nothing triggers, it deals its own 4 (20 -> 16) and untaps on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Trueheart Twins
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Trueheart Twins.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Trueheart Twins > Bot2)
+Bot1.Decline
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Trueheart Twins.Power = 4
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Trueheart Twins.Tapped = false
