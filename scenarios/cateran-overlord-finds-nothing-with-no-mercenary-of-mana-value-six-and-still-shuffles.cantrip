@@ -1,0 +1,86 @@
+# Cateran Overlord: "{6}, {T}: Search your library for a Mercenary permanent card with mana value 6 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24).
+# The library holds no Mercenary of mana value 6 or less: its only Mercenary is the Overlord copy (mana value 7), and Jhovall Queen (mana value 6)
+# is a Rebel. The search finds nothing, the library keeps its 6 cards, and the shuffle still happens.
+
+[Bot1 Deck]
+Cateran Overlord
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Balduvian Bears
+Forest
+Forest
+Forest
+Island
+Island
+Island
+Island
+Cateran Overlord
+Jhovall Queen
+Thermal Glider
+Swamp
+Island
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Cateran Overlord.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Cateran Overlord.Activate(Ability: Search)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Cateran Overlord)
+! Bot1.Search(Jhovall Queen)
+Bot1.Search()
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Cateran Overlord.Tapped = true
+Bot1.Library.Count = 6
+Bot1.Shuffles = 1
