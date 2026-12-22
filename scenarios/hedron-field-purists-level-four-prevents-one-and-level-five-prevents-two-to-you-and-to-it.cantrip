@@ -1,0 +1,143 @@
+# Hedron-Field Purists (CR 615.1, CR 711.2a): one level-up a turn while the mana allows (Plains, Mox Pearl, Mox Ruby). At level 4 it is
+# still the level-one-to-four band: a 1/4 that prevents 1 of each source's damage (Shock deals 1). At level 5 it is the first level of
+# the next band: a 2/5 that prevents 2 (Shock on it deals 0, and Shock on Bot1 leaves Bot1 at 20). Each level-up is paid from the pool.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Ruby
+Hedron-Field Purists
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Shock
+Shock
+Shock
+Mountain x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hedron-Field Purists.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hedron-Field Purists.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hedron-Field Purists.Counters.Level = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hedron-Field Purists.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hedron-Field Purists.Counters.Level = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hedron-Field Purists.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hedron-Field Purists.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hedron-Field Purists.Counters.Level = 4
+? Bot1.Battlefield.Hedron-Field Purists.Power = 1
+? Bot1.Battlefield.Hedron-Field Purists.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Hedron-Field Purists)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+? Bot1.Battlefield.Hedron-Field Purists.Damage = 1
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hedron-Field Purists.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hedron-Field Purists.Counters.Level = 5
+? Bot1.Battlefield.Hedron-Field Purists.Power = 2
+? Bot1.Battlefield.Hedron-Field Purists.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Hedron-Field Purists)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Hedron-Field Purists.Damage = 0
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 10
+Bot1.Life = 20
+Bot1.Battlefield.Hedron-Field Purists.Counters.Level = 5
+Bot1.Battlefield.Hedron-Field Purists.Power = 2
+Bot1.Battlefield.Hedron-Field Purists.Toughness = 5
