@@ -128,6 +128,10 @@ pub struct Entering {
     /// object it is by then (CR 400.7; `Query::made_by`). Made by the engine as it arrives, so an entry sent elsewhere makes
     /// none (`instead`, CR 614.1a), and `object`, what it is still leaving from, is never the name kept. Tibalt, Cosmic Impostor.
     pub emblem: Option<CardId>,
+    /// "If it's neither day nor night, it becomes day as this permanent enters" (CR 603.6d, 614.12, 732.1;
+    /// `cantrip_mechanics::day_night::becomes_day_as_enters`): done by the engine as it arrives, so an entry sent elsewhere
+    /// makes it nothing (`instead`, CR 614.1a).
+    pub becomes_day: bool,
     /// It enters attached to this permanent (CR 303.4f): an Aura entering from the stack, or choosing its host as it
     /// is put onto the battlefield (CR 303.4g).
     pub attach: Option<ObjectId>,
@@ -189,6 +193,7 @@ impl Entering {
             chosen_number: None,
             chosen_object: None,
             emblem: None,
+            becomes_day: false,
             attach: None,
             attach_player: None,
             x: 0,

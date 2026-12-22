@@ -1,11 +1,13 @@
 //! Day and night (CR 732), and the daybound and nightbound keyword abilities over them (CR 702.145).
 //!
 //! The designation belongs to the game, so everything about it is the rules' and nothing is a card's: the keywords
-//! only say which of the two abilities a face is. It changes in exactly three places, each calling in here: the untap
-//! step's own turn-based action (`check_untap_step`, CR 502.2, 732.2), a board of permanents with daybound or
-//! nightbound finding a game that is neither (`apply`, CR 702.145d and 702.145g), and an effect saying so outright
-//! (`become`, CR 732.1). A change always turns over whatever it has to before it returns, which is what makes
-//! CR 702.145c's "this happens immediately" exact.
+//! only say which of the two abilities a face is. A game that is neither gains one in here: from a board of permanents
+//! with daybound or nightbound (`apply`, CR 702.145d and 702.145g), from a permanent that says "if it's neither day nor
+//! night, it becomes day as this enters" (`as_it_arrives`), or from an effect saying so outright (`become_designation`, CR 732.1).
+//! Day becomes night and night becomes day in `become_designation` alone, for an effect and for the untap step's own turn-based
+//! action (`check_untap_step`, CR 502.2, 732.2), so that is where "whenever day becomes night or night becomes day"
+//! is told of it (`Event::DayNightChanged`, CR 732.1a). A change always turns over whatever it has to before it returns,
+//! which is what makes CR 702.145c's "this happens immediately" exact.
 
 use cantrip_api::*;
 
@@ -46,14 +48,31 @@ pub fn apply(cx: &mut Cx, bound: &[Bound]) -> R<bool> {
 
 /// CR 732.1: makes it day or night because something said so. Everything whose face now disagrees is turned over
 /// before this returns. Nothing happens when the game already has that designation; nothing here ever takes one away.
+/// Day becoming night, or night day, is one event however many permanents it turns over (CR 732.1a), told once they are
+/// turned: what watches for it is judged on the faces the change leaves up. A game that was neither has changed from
+/// nothing to one of them, which is no such event.
 pub fn become_designation(cx: &mut Cx, designation: DayNight) -> R<()> {
     if designation == DayNight::Neither || cx.s().turn.day_night == designation {
         return Ok(());
     }
+    let was = cx.s().turn.day_night;
     cx.st().update_turn(|t| t.day_night = designation);
     let bound = permanents(cx);
     turn_disagreeing(cx, &bound)?;
+    if was != DayNight::Neither {
+        cx.emit(Event::DayNightChanged { now: designation });
+    }
     Ok(())
+}
+
+/// "If it's neither day nor night, it becomes day as this permanent enters" (`Entering::becomes_day`, CR 603.6d, 614.12): as
+/// `entering` arrives, a game that is neither becomes day, before anything sees it arrive. Never a change from night, and so never
+/// a day/night event. A nightbound permanent already on the battlefield would have made it night (CR 702.145g), so there is
+/// none to turn over but one arriving in the same event, which `apply` does before anyone could act.
+pub fn as_it_arrives(cx: &mut Cx, entering: &Entering) {
+    if entering.becomes_day && cx.s().turn.day_night == DayNight::Neither {
+        cx.st().update_turn(|t| t.day_night = DayNight::Day);
+    }
 }
 
 /// The untap step's second turn-based action (CR 502.2, 732.2): if it is day and the previous turn's active player

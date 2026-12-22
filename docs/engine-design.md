@@ -713,6 +713,11 @@ searches only the values those players have. An activated ability's defined X is
   exist once the ones before it applied (CR 616.1f): a land's own "enters tapped" and Spelunking's "lands you control enter
   untapped" in either order, so it enters tapped or untapped (Spelunking's ruling). Where no other replacement could apply
   (`replace::zone_change_possible`) its own simply apply, and nothing is judged or asked.
+  "If it's neither day nor night, it becomes day as this enters" replaces nothing of the entry: the ability only sets
+  `Entering::becomes_day`, and `ops::arrive` gives the designation once the permanent is there (`day_night::as_it_arrives`), so an
+  entry sent elsewhere gives none. Every other change goes through `day_night::become_designation` - the untap step's check (CR 732.2),
+  an effect, a daybound permanent (CR 702.145d) - which turns the permanents over and then tells `Event::DayNightChanged`, once,
+  and only if the game was day or night before.
   A planeswalker's loyalty, a battle's defense and a Saga's lore counters (CR 306.5b, 310.4b, 715.3a, `Origin::Intrinsic`) are one
   of them, offered while the permanent as it would exist with the ones applied so far has that ability, its counters among what it
   is judged with: on his controller's turn Kaito, Bane of Nightmares is a creature from then on, so Deanna Troi's "other creatures
