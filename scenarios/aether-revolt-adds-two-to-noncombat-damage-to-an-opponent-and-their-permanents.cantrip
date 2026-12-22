@@ -1,0 +1,60 @@
+# Aether Revolt: with a permanent gone under its controller's control this turn (Bot1 sacrifices Black Lotus), "if a source you
+# control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2
+# instead". The trigger for {E}{E}{E} deals 5 to Bot2's Fortified Rampart, and Lightning Bolt deals 5 to Bot2 (CR 207.2c, 614.1a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Aether Revolt
+Black Lotus
+Galvanic Discharge
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Fortified Rampart
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Aether Revolt.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fortified Rampart.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Fortified Rampart)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Target(Bot2.Battlefield.Fortified Rampart)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Energy = 3
+Bot2.Life = 15
+Bot2.Battlefield.Fortified Rampart.Damage = 5

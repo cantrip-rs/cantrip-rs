@@ -1,0 +1,53 @@
+# Aether Revolt: "Whenever you get one or more {E}, this enchantment deals that much damage to any target." Galvanic Discharge
+# gives Bot1 {E}{E}{E} at once, and Bot1 pays none of it: one trigger deals 3 damage to Bot2. No permanent has left under Bot1's
+# control, so nothing is added (CR 603.2, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Aether Revolt
+Galvanic Discharge
+Mountain
+Mountain
+Mountain
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Fortified Rampart
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Aether Revolt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fortified Rampart.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Fortified Rampart)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Energy = 3
+Bot2.Life = 17
+Bot2.Battlefield.Fortified Rampart.Damage = 0
