@@ -1,0 +1,67 @@
+# Vile Consumption gives every creature, both players', the upkeep choice to pay 1 life or be sacrificed: Bot1 pays a life, Bot2 declines and loses the Memnite, and the Consumption itself has no such trigger (CR 118.1, 119.4, 611.3a).
+[Bot1 Deck]
+Vile Consumption
+Savannah Lions
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vile Consumption.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Toughness = 1
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Vile Consumption.Types = Enchantment
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
