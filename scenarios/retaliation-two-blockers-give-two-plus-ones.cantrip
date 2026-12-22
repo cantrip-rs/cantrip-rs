@@ -1,0 +1,55 @@
+# Retaliation (CR 509.3d, 611.3a): on turn 5 two Memnites block Bot1's Grizzly Bears. Each blocking creature makes the granted trigger go off once (CR 509.3d),
+# so Bears gets +1/+1 twice: 4/4 before damage. The two Memnites deal 2 damage in total, so Bears survives with 2 damage marked.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Retaliation
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Retaliation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite#1 > Grizzly Bears; Memnite#2 > Grizzly Bears)
+[T5 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Damage = 2
