@@ -1,0 +1,65 @@
+# Cascade Seer: "When this creature enters, scry X, where X is the number of creatures in your party." Bot1 controls Cabal Evangel
+# (a Cleric), Fugitive Wizard (a Wizard) and then Cascade Seer (a Wizard). The Wizard role is filled once (CR 700.8b), so the party
+# is Cleric + Wizard = two and the scry looks at two cards: Lightning Bolt stays on top, Counterspell goes to the bottom. Bot1 draws
+# on turns 3 and 5 (lines 8 and 9), so the top of the library when the scry resolves is Lightning Bolt (line 10).
+
+[Bot1 Deck]
+Island
+Fugitive Wizard
+Cabal Evangel
+Cascade Seer
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Lightning Bolt
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cascade Seer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Counterspell)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cascade Seer.Power = 3
+Bot1.Library = Lightning Bolt; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Counterspell
