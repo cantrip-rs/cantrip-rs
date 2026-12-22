@@ -1,0 +1,55 @@
+# Bot2, the monarch, controls the enchanted Memnite on turn 6. It can't attack Bot1, the Aura's controller, and it must
+# attack if able (CR 508.1c, 508.1d): Bot1's Jace is no player, so Bot2 has to send it there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Fealty to the Realm
+Black Lotus
+Jace, the Mind Sculptor
+Island x1
+Island x30
+
+[Bot2 Deck]
+Memnite
+Memnite
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Swamp x2
+Swamp x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fealty to the Realm.Cast(Bot2.Battlefield.Memnite#1)
+[T4 Bot2.Main1]
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jace, the Mind Sculptor.Cast
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite#1 > Bot1)
+! Bot2.Attack(Memnite#2 > Bot1; Alone: yes)
+Bot2.Attack(Memnite#1 > Jace, the Mind Sculptor; Memnite#2 > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 2

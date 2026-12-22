@@ -1,0 +1,6 @@
+{
+  "name": "Fealty to the Realm",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, you become the monarch.\nThe monarch controls enchanted creature.\nEnchanted creature attacks each combat if able and can't attack you."
+}
