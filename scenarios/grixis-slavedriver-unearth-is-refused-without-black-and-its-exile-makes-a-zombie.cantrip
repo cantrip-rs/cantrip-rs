@@ -1,0 +1,55 @@
+# Grixis Slavedriver's unearth {3}{B} (CR 702.84a) and "When this creature leaves the battlefield, create a 2/2 black Zombie
+# creature token" (CR 603.10a). Entomb, paid with Mox Jet, puts it into the graveyard. The other four Moxen make four mana, none of
+# it black, so the unearth is refused; with a Swamp for the {B} it is paid with exactly four mana and Mox Sapphire stays untapped.
+# It has haste and attacks for 4. The end step exiles it, which is leaving the battlefield too, so one Zombie is made.
+
+[Bot1 Deck]
+Mox Jet
+Entomb
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Swamp
+Grixis Slavedriver
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grixis Slavedriver)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Grixis Slavedriver.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Grixis Slavedriver.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Attack(Grixis Slavedriver > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp; Grixis Slavedriver
+[T2 Bot2.Main1]
+
+[Expect]
+Exile = Grixis Slavedriver
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp; Zombie Token
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
