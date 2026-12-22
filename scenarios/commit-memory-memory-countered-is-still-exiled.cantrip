@@ -1,0 +1,67 @@
+# Memory countered (aftermath, CR 702.127a): Bot1 casts Commit on Bot2's Lightning Bolt on turn 1, and Bolt goes into Bot2's library. On turn 3
+# Bot1 casts Memory from the graveyard, paid by four Moxen and two Islands. Bot2 answers with Counterspell, paid by Mox Sapphire and the Island it
+# played on turn 2. Memory is countered, so nothing is shuffled and Bot1 keeps its hand. Memory is still exiled, and Counterspell goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Island
+Commit // Memory
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Counterspell
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Commit // Memory.Cast(Stack.Lightning Bolt; Ability: Commit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Commit // Memory.Cast(Ability: Memory)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Memory)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Counterspell
+Bot1.Exile.Commit // Memory.Colors = Blue

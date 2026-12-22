@@ -1,0 +1,52 @@
+# Commit (Instant, {3}{U}, CR 401.2): "Put target spell or nonland permanent into its owner's library second from the top." Bot2 casts
+# Lightning Bolt at Bot1 on turn 1. Bot1 answers with Commit, paid by Mox Jet, Mox Pearl, Mox Ruby and Mox Sapphire (blue). The Bolt goes
+# into Bot2's library, under the Swamp on top of it, instead of its graveyard, so Bot1 stays at 20 and Bot2's graveyard stays empty. Memory, the aftermath half, is refused
+# from hand, and the split card is in the graveyard once Commit resolves.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Island
+Commit // Memory
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mox Sapphire
+Counterspell
+Island x4
+Swamp
+Plains
+Forest
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+! Bot1.Hand.Commit // Memory.Cast(Ability: Memory)
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Commit // Memory.Cast(Stack.Lightning Bolt; Ability: Commit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard.Count = 0
+Bot2.Library = Swamp; Lightning Bolt; Plains; Forest
+Bot1.Graveyard = Commit // Memory

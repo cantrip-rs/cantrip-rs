@@ -1,0 +1,19 @@
+{
+  "name": "Commit // Memory",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Commit",
+      "manaCost": "{3}{U}",
+      "type": "Instant",
+      "oracleText": "Put target spell or nonland permanent into its owner's library second from the top."
+    },
+    {
+      "name": "Memory",
+      "manaCost": "{4}{U}{U}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nEach player shuffles their hand and graveyard into their library, then draws seven cards.",
+      "aftermath": true
+    }
+  ]
+}
