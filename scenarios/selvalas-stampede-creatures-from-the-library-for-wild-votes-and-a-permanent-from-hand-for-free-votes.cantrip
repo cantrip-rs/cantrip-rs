@@ -1,0 +1,50 @@
+# Selvala's Stampede ({4}{G}{G}): "Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those
+# creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the
+# battlefield for each free vote." Two wild votes put Hill Giant and Memnite onto the battlefield, and Grizzly Bears below them stays in the
+# library. For the free vote Bot1 puts Juggernaut, not Lightning Bolt, which is no permanent card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Selvala's Stampede
+Juggernaut
+Lightning Bolt
+Island x2
+Hill Giant
+Forest
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Selvala's Stampede.Cast
+Bot1.Modes(wild)
+? Bot1.Chose = wild
+Bot2.Modes(free)
+Bot3.Modes(wild)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Juggernaut)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Emerald; Hill Giant; Memnite; Juggernaut
+Bot1.Hand = Lightning Bolt; Island
+Bot1.Library.Count = 23
+Bot1.Graveyard.Count = 2
+Bot1.Shuffles = 1
