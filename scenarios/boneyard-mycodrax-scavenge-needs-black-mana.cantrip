@@ -1,0 +1,43 @@
+# Boneyard Mycodrax's scavenge {4}{B} (CR 702.97a, 107.4): on turn 1 Faithless Looting discards Mycodrax and Memnite. On turn 3 Bot1 has
+# five mana (Mox Emerald's G, Mana Crypt's CC, Mox Ruby's R, Llanowar Elves' G) and no black source, so the scavenge {4}{B} is refused
+# (the cost's {B} cannot be paid), and Mycodrax stays in the graveyard. The Ornithopter gets no counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mana Crypt
+Llanowar Elves
+Boneyard Mycodrax
+Faithless Looting
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Boneyard Mycodrax; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+! Bot1.Graveyard.Boneyard Mycodrax.Activate(Ability: Scavenge; Bot2.Battlefield.Ornithopter; Mana: short)
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
