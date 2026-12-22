@@ -1,0 +1,49 @@
+# Parasitic Strix: its trigger is on the stack (Maggot Carrier is a black permanent, so the intervening-if held). Bot1 casts Sleight of Mind on the Strix, changing its "black" to "green" (CR 612.2), but the ability already on the stack is independent of its source and keeps the word "black" (CR 113.7a): it still checks black, Maggot is black, so it drains: Bot1 19 -> 21, Bot2 19 -> 17.
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Mox Sapphire
+Maggot Carrier
+Parasitic Strix
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maggot Carrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Parasitic Strix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Parasitic Strix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 17

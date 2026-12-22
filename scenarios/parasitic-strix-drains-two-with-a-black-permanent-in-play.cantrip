@@ -1,0 +1,39 @@
+# Parasitic Strix {2}{U} 2/2 flying artifact creature: "When this creature enters, if you control a black permanent, target player loses 2 life and you gain 2 life" (CR 603.4, 119.3). Maggot Carrier ({B}) is a black permanent; its own ETB makes each player lose 1, then Bot1 targets Bot2: Bot2 goes 19 -> 17 and Bot1 goes 19 -> 21.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Maggot Carrier
+Parasitic Strix
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maggot Carrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Parasitic Strix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 17

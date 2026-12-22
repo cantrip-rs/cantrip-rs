@@ -1,0 +1,46 @@
+# Parasitic Strix: Sleight of Mind changes the Strix spell's "black" to "green" while it is on the stack (CR 612.2), and the permanent it becomes keeps that change (CR 400.7a), so its text asks for a green permanent. None is there (Maggot is black, the Strix blue), so its trigger never goes on the stack and nothing drains: both stay at 19 from Maggot's ETB.
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Mox Sapphire
+Maggot Carrier
+Parasitic Strix
+Sleight of Mind
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maggot Carrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Parasitic Strix.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Parasitic Strix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Parasitic Strix.Power = 2
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
