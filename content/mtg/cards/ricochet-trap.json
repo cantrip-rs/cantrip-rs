@@ -1,0 +1,6 @@
+{
+  "name": "Ricochet Trap",
+  "manaCost": "{3}{R}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent cast a blue spell this turn, you may pay {R} rather than pay this spell's mana cost.\nChange the target of target spell with a single target."
+}
