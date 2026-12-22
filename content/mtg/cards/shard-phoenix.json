@@ -1,0 +1,11 @@
+{
+  "name": "Shard Phoenix",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Phoenix",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nSacrifice this creature: It deals 2 damage to each creature without flying.\n{R}{R}{R}: Return this card from your graveyard to your hand. Activate only during your upkeep.",
+  "keywords": [
+    "Flying"
+  ]
+}
