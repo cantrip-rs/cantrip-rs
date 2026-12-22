@@ -1,0 +1,6 @@
+{
+  "name": "Grim Reaper's Sprint",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Morbid — This spell costs {3} less to cast if a creature died this turn.\nEnchant creature\nWhen this Aura enters, untap each creature you control. If it's your main phase, there is an additional combat phase after this phase.\nEnchanted creature gets +2/+2 and has haste."
+}
