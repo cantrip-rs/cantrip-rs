@@ -1,0 +1,41 @@
+# Sight Beyond Sight (CR 608.2d): "Put one of them into your hand and the other on the bottom" takes exactly one of the two looked-at
+# cards. Taking both, or sending both to the bottom, is refused; taking the Bolt and bottoming the Lotus is the one accepted split.
+# The Lotus and the Bolt are the top two of a 22-card library.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Sight Beyond Sight
+Island
+Island
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sight Beyond Sight.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Black Lotus; Lightning Bolt | )
+! Bot1.Arrange( | Black Lotus; Lightning Bolt)
+Bot1.Arrange(Lightning Bolt | Black Lotus)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Library.Count = 21
+Exile.Count = 1

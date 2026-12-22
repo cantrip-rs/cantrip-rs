@@ -1,0 +1,50 @@
+# Sight Beyond Sight (CR 608.2d, 702.88a): "Look at the top two cards of your library. Put one of them into your hand and the other
+# on the bottom of your library. Rebound." Turn 1: four Mox Sapphires pay {3}{U}; the top two (Black Lotus, Lightning Bolt) are seen,
+# the Bolt goes to hand and the Lotus to the bottom (library 22 to 21). Turn 3's upkeep: the free cast sees two Islands above the
+# Lotus; one goes to hand, so the library holds 20 cards (the Lotus at the bottom). The draw step comes after the upkeep.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Sight Beyond Sight
+Island
+Island
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sight Beyond Sight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Black Lotus)
+? Bot1.Library.Count = 21
+? Exile.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Island)
+? Bot1.Library.Count = 20
+? Exile.Count = 0
+? Bot1.Graveyard = Sight Beyond Sight
+
+[Expect]
+Turn = 3
+Bot1.Library.Count = 20
+Bot1.Graveyard = Sight Beyond Sight
+Exile.Count = 0
