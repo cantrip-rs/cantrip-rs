@@ -1,0 +1,74 @@
+# Backup 1 (CR 702.165a) on Mother of Runes. In response to the trigger Bot2 Bolts Bola Slinger; what backup grants was fixed as the
+# trigger went on the stack (CR 702.165d), so Mother still gets the counter (2/2) and the attack trigger. As she attacks, the trigger may
+# target Bot2's Wall of Wood or its Mox Ruby, an artifact, but neither Bot1's own Mox nor Mother (CR 115.1). Bot1 taps the Mox. No
+# block, so Bot2 takes two (18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mother of Runes
+Bola Slinger
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Mox Ruby
+Lightning Bolt
+Mountain
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bola Slinger.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bola Slinger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Bola Slinger
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mother of Runes > Bot2)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+! Bot1.Target(Mother of Runes)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot2.Battlefield.Wall of Wood.Tapped = false
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mother of Runes.Power = 2
+Bot1.Graveyard = Bola Slinger
