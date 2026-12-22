@@ -1,0 +1,72 @@
+# Heavyweight Demolisher has menace (CR 702.111b). Corpse Connoisseur puts it into the graveyard on turn 1, and on turn 3 it is
+# unearthed and attacks. Memnite alone and Ornithopter alone may not block it; the two together may, so Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Island
+Mox Sapphire
+Corpse Connoisseur
+Black Lotus
+Heavyweight Demolisher
+Island x20
+Mox Emerald
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Corpse Connoisseur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Heavyweight Demolisher)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Heavyweight Demolisher.Activate(Ability: Unearth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Heavyweight Demolisher > Bot2)
+! Bot2.Block(Memnite > Heavyweight Demolisher)
+! Bot2.Block(Ornithopter > Heavyweight Demolisher)
+Bot2.Block(Memnite > Heavyweight Demolisher; Ornithopter > Heavyweight Demolisher)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Exile = Heavyweight Demolisher

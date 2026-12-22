@@ -1,0 +1,11 @@
+{
+  "name": "Heavyweight Demolisher",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Construct",
+  "power": 8,
+  "toughness": 6,
+  "oracleText": "Menace\nAt the beginning of your upkeep, tap this creature unless you pay {3}.\nUnearth {6}{R}{R} ({6}{R}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Menace"
+  ]
+}
