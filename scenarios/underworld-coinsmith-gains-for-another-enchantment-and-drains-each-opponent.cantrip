@@ -1,0 +1,64 @@
+# Underworld Coinsmith: "Whenever this creature or another enchantment you control enters, you gain 1 life" and "{W}{B}, Pay 1
+# life: Each opponent loses 1 life." Three players: Bot1 gains 1 as the Coinsmith enters and 1 for Exploration, then activates
+# twice, paying 1 life each time; Bot2 and Bot3 lose 2 each. With no {B} left a third activation can't be paid.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 1; maximum 30
+Bot3: hand 1; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Mox Emerald
+Underworld Coinsmith
+Exploration
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Underworld Coinsmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 22
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Underworld Coinsmith.Activate
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Underworld Coinsmith.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Underworld Coinsmith.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
