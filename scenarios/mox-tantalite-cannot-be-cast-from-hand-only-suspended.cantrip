@@ -1,0 +1,23 @@
+# Mox Tantalite has no mana cost, so casting it from hand is refused in main phase one (CR 118.6), even with no land in play to
+# pay for it. Suspending it for {0} is accepted in the same phase (the positive control), and it leaves the hand for exile.
+
+[Bot1 Deck]
+Mox Tantalite
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Mox Tantalite.Cast
+Bot1.Hand.Mox Tantalite.Suspend
+? Bot1.Exile.Mox Tantalite.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 0

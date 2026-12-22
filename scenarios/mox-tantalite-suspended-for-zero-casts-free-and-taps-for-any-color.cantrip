@@ -1,0 +1,45 @@
+# Mox Tantalite has no mana cost, so it is cast only by suspending it for {0} on turn one (CR 702.62a). Its three time counters
+# come off at the upkeeps of turns three, five and seven, and the last casts it free at the upkeep of turn seven; on turn seven
+# its ability taps it for mana. Bot1 has no land in play when it suspends, so the suspend is paid with nothing at all.
+
+[Bot1 Deck]
+Mox Tantalite
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Tantalite.Suspend
+? Bot1.Exile.Mox Tantalite.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Tantalite.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Mox Tantalite.Tapped = true

@@ -1,0 +1,50 @@
+# Mox Tantalite suspended for {0} on turn one, cast free at the turn-seven upkeep. On turn seven Bot1 has Mox Tantalite and one Swamp:
+# Mox gives one red and the Swamp one black, two mana in all. Rift Bolt costs {2}{R}, so it is refused. A Mox that gave two mana
+# would make three and the Rift Bolt would be cast (CR 106.4, 702.62a).
+
+[Bot1 Deck]
+Mox Tantalite
+Rift Bolt
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Tantalite.Suspend
+? Bot1.Exile.Mox Tantalite.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Tantalite.Activate(Color: Red)
+Bot1.Battlefield.Swamp#1.Activate
+! Bot1.Hand.Rift Bolt.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Mox Tantalite.Tapped = true
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0
