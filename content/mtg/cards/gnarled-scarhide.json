@@ -1,0 +1,8 @@
+{
+  "name": "Gnarled Scarhide",
+  "manaCost": "{B}",
+  "type": "Enchantment Creature — Minotaur",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Bestow {3}{B} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nThis creature can't block.\nEnchanted creature gets +2/+1 and can't block."
+}

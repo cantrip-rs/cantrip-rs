@@ -1,0 +1,54 @@
+# Gnarled Scarhide bestowed on Bot1's Memnite (CR 702.103): the enchanted creature "can't block", so Memnite cannot block Bot2's Llanowar Elves
+# on turn 4 (CR 509.1a, 509.1b). The rejected block leaves the Elves unblocked: Bot1 goes from 20 to 19.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Gnarled Scarhide
+Swamp
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarled Scarhide.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+! Bot1.Block(Memnite > Llanowar Elves)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Gnarled Scarhide.AttachedTo = Memnite
