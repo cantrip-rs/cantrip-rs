@@ -1,0 +1,8 @@
+{
+  "name": "Kentaro, the Smiling Cat",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nYou may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that spell's mana value."
+}

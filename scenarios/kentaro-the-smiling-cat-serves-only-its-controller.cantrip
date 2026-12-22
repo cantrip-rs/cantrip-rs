@@ -1,0 +1,52 @@
+# Kentaro, the Smiling Cat: "Samurai spells you cast". Bot2 has {C}{C} and Jade Avenger ({1}{G}) in hand on turn 2, and
+# Bot1's Kentaro does nothing for it. On turn 4 Bot2 takes Kentaro with Control Magic, and {C}{C} pays for the Avenger.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Kentaro, the Smiling Cat
+Plains x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Jade Avenger
+Control Magic
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kentaro, the Smiling Cat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+! Bot2.Hand.Jade Avenger.Cast(Ability: Pay {X})
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Kentaro, the Smiling Cat)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Jade Avenger.Cast(Ability: Pay {X})
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Jade Avenger.Power = 2

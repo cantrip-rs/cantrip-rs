@@ -1,0 +1,58 @@
+# Kentaro, the Smiling Cat: "You may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that
+# spell's mana value" (CR 118.9). Sol Ring's {C}{C} pays for Samurai of the Pale Curtain ({W}{W}), and not for Grizzly
+# Bears, no Samurai. It gives no other time to cast: Sensei Golden-Tail not on turn 4, Bot2's. On turn 7 Takeno, Samurai
+# General ({5}{W}) costs {6}, all of it colorless and black mana.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Sol Ring
+Kentaro, the Smiling Cat
+Samurai of the Pale Curtain
+Grizzly Bears
+Sensei Golden-Tail
+Takeno, Samurai General
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Kentaro, the Smiling Cat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Ability: Pay {X})
+Bot1.Hand.Samurai of the Pale Curtain.Cast(Ability: Pay {X})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Samurai of the Pale Curtain.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Sensei Golden-Tail.Cast(Ability: Pay {X})
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Takeno, Samurai General.Cast(Ability: Pay {X})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Takeno, Samurai General.Power = 3
