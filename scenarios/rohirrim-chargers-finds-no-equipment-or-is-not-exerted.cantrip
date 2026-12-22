@@ -1,0 +1,54 @@
+# Rohirrim Chargers exerts on turn 3 with no Equipment in the library (Memnite is an artifact, not an Equipment): every card is revealed and put back, five
+# of them, and nothing enters. The Chargers deal 4 (20 -> 16). On turn 7 Bot1 declines: nothing triggers, and 4 more are dealt (12).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Sol Ring
+Rohirrim Chargers
+Plains
+Plains
+Plains
+Plains
+Memnite
+Forest
+Island
+Swamp
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rohirrim Chargers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rohirrim Chargers > Bot2)
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 5
+? Bot1.Battlefield = Plains; Mox Ruby; Mox Pearl; Sol Ring; Rohirrim Chargers
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T7 Bot1.Main1]
+Bot1.Attack(Rohirrim Chargers > Bot2)
+Bot1.Decline
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Library.Count = 3
+Bot2.Life = 12

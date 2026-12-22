@@ -1,0 +1,49 @@
+# Bot1 exerts Steward of Solidarity to pay for its ability on turn 3. "That creature" is the one exerted, so Goldvein Pick enters attached to the
+# Steward (2/2 -> 3/3), not to Rohirrim Chargers, which stays 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Sol Ring
+Steward of Solidarity
+Rohirrim Chargers
+Plains
+Plains
+Plains
+Goldvein Pick
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Steward of Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rohirrim Chargers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Steward of Solidarity.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Goldvein Pick.AttachedTo = Steward of Solidarity
+? Bot1.Battlefield.Steward of Solidarity.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Rohirrim Chargers.Power = 4
+Bot1.Battlefield.Steward of Solidarity.Toughness = 3
