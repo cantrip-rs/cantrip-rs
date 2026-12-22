@@ -1,0 +1,8 @@
+{
+  "name": "Cloudshredder Sliver",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sliver creatures you control have flying and haste."
+}
