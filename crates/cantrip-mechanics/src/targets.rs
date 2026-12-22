@@ -190,6 +190,15 @@ fn nonlegendary_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool
 /// Mirrorweave and Yoshimaru, Scrappy Stray print it; checked again as the ability resolves (CR 608.2b).
 pub const NONLEGENDARY_CREATURE: TargetSpec = target(nonlegendary_creature_filter);
 
+fn nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).colors.has(q.words(asker.source).color(Color::Black)))
+}
+
+/// "Target nonblack creature" (CR 115.1, 105.2): a creature on the battlefield that is not black as the layers give it now, a
+/// colorless one included; the color is a word of the asking object's text (CR 612.2). Checked again as the ability resolves (CR
+/// 608.2b). Dark Banishing, Dark Withering and Snuff Out print it.
+pub const NONBLACK_CREATURE: TargetSpec = target(nonblack_creature_filter);
+
 fn nonlegendary_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     nonlegendary_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }

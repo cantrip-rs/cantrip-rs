@@ -1027,6 +1027,12 @@ pub fn cards_in_hand(q: &dyn Query, player: PlayerId) -> usize {
     q.hand_of(player).len()
 }
 
+/// "If you have no cards in hand" (CR 402.1, 109.5), as a condition: the hand of the asking ability's controller is empty. Bloodhall
+/// Priest, Case of the Crimson Pulse, Captain James T. Kirk and Gibbering Descent print it.
+pub fn you_have_no_cards_in_hand(q: &dyn Query, asker: &Asker) -> bool {
+    cards_in_hand(q, asker.controller) == 0
+}
+
 /// The zone a spell is cast from while its cost is worked out (CR 601.2f): the zone the card is in before it is cast,
 /// or the one it was cast from once it is on the stack. Bilbo, Thief in the Night, Norman Osborn and Aven Interrupter
 /// change what spells cast from certain zones cost.

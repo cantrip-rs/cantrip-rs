@@ -2566,6 +2566,13 @@ pub fn destroy_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
+/// "Destroy target [thing]. It can't be regenerated." (CR 701.8, 701.19c): the ability's first target, if it is still legal (CR
+/// 608.2b). Big Game Hunter, Dark Banishing, Putrefy, Terminate and Terror print it.
+pub fn destroy_first_target_no_regen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::destroy_target_no_regen(g, item, 0);
+    Ok(())
+}
+
 /// "Destroy target [thing]. You gain N life." (CR 701.8, 119.3, 608.2b): the life is gained whether or not the target was
 /// destroyed (indestructible, regenerated); with its only target illegal the spell does nothing at all, so no life is gained.
 /// Grapple with Death (one), Sephiroth's Intervention (two), Eriette's Lullaby (two) and Radiant Strike (three) print it.
@@ -3723,6 +3730,14 @@ pub fn that_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) 
     if let Target::Player(player) = item.subject {
         g.lose_life(player, N);
     }
+    Ok(())
+}
+
+/// "That player discards a card" (CR 701.9b): the player a trigger fired about (its subject), who chooses the card; nothing from an
+/// empty hand. Abyssal Specter, Helm of the Ghastlord and Necrogoyf print it.
+pub fn that_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = item.subject.player() else { return Ok(()) };
+    crate::discard_chosen(g, player, item.object, 1)?;
     Ok(())
 }
 
