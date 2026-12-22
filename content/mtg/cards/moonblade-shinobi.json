@@ -1,0 +1,8 @@
+{
+  "name": "Moonblade Shinobi",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Ninja",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, create a 1/1 blue Illusion creature token with flying."
+}
