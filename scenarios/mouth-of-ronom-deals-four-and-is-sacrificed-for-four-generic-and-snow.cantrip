@@ -1,0 +1,53 @@
+# Mouth of Ronom's {4}{S}, {T}, Sacrifice this land (CR 602.2): Bot1 pays with four non-snow Moxes for {4} and its Snow-Covered Forest
+# for {S}, so all five mana comes from other permanents and the pool is empty after. The land is sacrificed and deals 4 damage to Bot2's
+# Ornithopter (0/2), which dies. Mox Jet, Mox Sapphire, Mox Pearl and Mox Emerald are the four generic mana; the Forest's mana is snow.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mouth of Ronom
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mouth of Ronom.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mouth of Ronom.Activate(Bot2.Battlefield.Ornithopter; Ability: It deals)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Graveyard = Ornithopter
+? Bot1.Graveyard = Mouth of Ronom
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Mouth of Ronom

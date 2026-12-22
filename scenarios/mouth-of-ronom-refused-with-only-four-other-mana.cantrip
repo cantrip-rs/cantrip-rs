@@ -1,0 +1,45 @@
+# Mouth of Ronom's {4}{S} is five mana (CR 107.4b), and its own {T} cannot be paid by its own mana. Bot1 has the Snow-Covered Forest and
+# three Moxes, four mana from other permanents, so the Activate is refused with Cost: short, and the Ornithopter keeps its 2 toughness.
+# The Mouth stays on the battlefield, untapped.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mouth of Ronom
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mouth of Ronom.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Mouth of Ronom.Activate(Bot2.Battlefield.Ornithopter; Ability: It deals; Cost: short)
+? Bot1.Battlefield.Mouth of Ronom.Tapped = false
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Mouth of Ronom.Tapped = false

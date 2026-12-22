@@ -1,0 +1,69 @@
+# Mouth of Ronom ({4}{S}, {T}, sacrifice this land: "It deals 4 damage to target creature", CR 120.3, 602.2): on turn 13 its ability
+# deals 4 damage to Argothian Treefolk, a 3/5 that Bot1 controls. The Treefolk survives, so its Damage is exactly 4. Bot1 pays for the
+# Treefolk on turn 1 with Black Lotus, Mox Emerald and Mox Ruby. Five Snow-Covered Forests are played on turns 3 to 11, and each one is
+# tapped into the pool before the ability is activated, so the {S} of {4}{S} is snow mana. Mouth of Ronom is played on turn 13 and is
+# sacrificed by its own ability, which is a cost, not a source of mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Argothian Treefolk
+Mouth of Ronom
+Snow-Covered Forest
+Snow-Covered Forest
+Snow-Covered Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Argothian Treefolk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Mouth of Ronom.Play
+Bot1.Battlefield.Snow-Covered Forest#1.Activate
+Bot1.Battlefield.Snow-Covered Forest#2.Activate
+Bot1.Battlefield.Snow-Covered Forest#3.Activate
+Bot1.Battlefield.Snow-Covered Forest#4.Activate
+Bot1.Battlefield.Snow-Covered Forest#5.Activate
+Bot1.Battlefield.Mouth of Ronom.Activate(Target: Argothian Treefolk; Ability: 4 damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Argothian Treefolk.Damage = 4

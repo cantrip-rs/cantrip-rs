@@ -1,0 +1,26 @@
+# Mouth of Ronom's own {T}: Add {C} (CR 605.1a, 106.1b): tapped alone on turn 1 it adds one colorless mana, and nothing else is in
+# the pool. The mana empties at the end of the phase (CR 500.5), so the pool is empty on turn 3.
+
+[Bot1 Deck]
+Mouth of Ronom
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mouth of Ronom.Play
+Bot1.Battlefield.Mouth of Ronom.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
