@@ -1,0 +1,57 @@
+# Dead of Winter gives each nonsnow creature -X/-X where X is the snow permanents its controller controls (CR 611.2c, 205.4g): Bot1
+# has two Snow-Covered Swamps and Icehide Golem (a snow creature), so X is 3, and both Ornithopters (0/2) die. The Golem is snow and
+# keeps its 2/2. Dead of Winter costs {2}{B} and its black comes from Mox Jet.
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Snow-Covered Swamp
+Mox Jet
+Mox Sapphire
+Icehide Golem
+Ornithopter
+Dead of Winter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Snow-Covered Swamp#1.Activate
+Bot1.Hand.Dead of Winter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Icehide Golem.Power = 2
+? Bot1.Battlefield.Icehide Golem.Toughness = 2
+? Bot2.Graveyard = Ornithopter
+? Bot1.Graveyard = Ornithopter; Dead of Winter
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Icehide Golem.Power = 2
+Bot1.Battlefield.Icehide Golem.Toughness = 2
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Ornithopter; Dead of Winter
