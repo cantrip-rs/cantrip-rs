@@ -1,0 +1,39 @@
+# Strength of Isolation: "Enchanted creature gets +1/+2 and has protection from black." Cast on turn 3 with Mox Pearl's W and Mox Jet's
+# generic ({1}{W}) on Bot2's Llanowar Elves: a 2/3 that still carries the Aura. The Aura is white, so protection from black does not
+# make it fall off (CR 704.5m): it stays on the battlefield under Bot1's control.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Strength of Isolation
+Island x4
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Strength of Isolation.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Strength of Isolation
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Llanowar Elves.Toughness = 3
