@@ -1,0 +1,39 @@
+# Tavern Swindler with a losing flip (face 2): the 3 life is paid as the cost, and there is no gain: Bot1 goes 20 -> 17 and stays
+# there (CR 118.1, 705.1). The Swindler is tapped.
+[Bot1 Deck]
+Black Lotus
+Tavern Swindler
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tavern Swindler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tavern Swindler.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Battlefield.Tavern Swindler.Tapped = true

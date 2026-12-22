@@ -1,0 +1,23 @@
+# Tavern Swindler: a player with 2 life can't pay 3 (CR 119.4), so the ability can't be activated.
+
+[Bot1 Deck]
+Tavern Swindler
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Life]
+Bot1: 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tavern Swindler.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tavern Swindler.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 2
+Bot1.Battlefield.Tavern Swindler.Tapped = false
