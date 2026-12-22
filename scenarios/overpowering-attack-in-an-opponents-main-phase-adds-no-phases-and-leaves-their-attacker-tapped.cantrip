@@ -1,0 +1,44 @@
+# Bot1 has Omniscience (by Show and Tell) and Leyline of Anticipation on turn 1, so it may cast Overpowering Attack, a sorcery, in Bot2's
+# second main phase on turn 2, after Bot2's Memnite attacked. The Memnite is not a creature Bot1 controls and stays tapped, and it is not
+# Bot1's main phase, so no combat phase is added: Bot2's end step follows.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+Omniscience
+Leyline of Anticipation
+Overpowering Attack
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Leyline of Anticipation.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Life = 19
+Bot2.Pass
+Bot1.Hand.Overpowering Attack.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Overpowering Attack; Show and Tell; Black Lotus
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+? Step = End
+
+[Expect]
+Turn = 2
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Tapped = true
