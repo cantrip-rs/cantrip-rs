@@ -1,0 +1,68 @@
+# "Put into your graveyard" is about the creature's owner. Bot1 controls Bot2's Ornithopter with Control Magic; it dies into
+# Bot2's graveyard and Controvert's recover doesn't trigger. Bot2 controls Bot1's Memnite; it dies into Bot1's graveyard and
+# recover triggers. Bot1 doesn't pay, and Controvert is exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Controvert
+Memnite
+Black Lotus
+Mox Sapphire
+Control Magic
+Forest
+Plains
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x13
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Controvert; Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Ornithopter; Lightning Bolt; Black Lotus
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Exile = Controvert
+Bot1.Graveyard.Count = 5
