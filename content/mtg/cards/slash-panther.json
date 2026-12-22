@@ -1,0 +1,11 @@
+{
+  "name": "Slash Panther",
+  "manaCost": "{4}{R/P}",
+  "type": "Artifact Creature — Phyrexian Cat",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "({R/P} can be paid with either {R} or 2 life.)\nHaste",
+  "keywords": [
+    "Haste"
+  ]
+}
