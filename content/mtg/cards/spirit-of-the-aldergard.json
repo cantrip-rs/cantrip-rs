@@ -1,0 +1,8 @@
+{
+  "name": "Spirit of the Aldergard",
+  "manaCost": "{3}{G}",
+  "type": "Snow Creature — Bear Spirit",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "When this creature enters, search your library for a snow land card, reveal it, put it into your hand, then shuffle.\nThis creature gets +1/+0 for each other snow permanent you control."
+}
