@@ -1,0 +1,11 @@
+{
+  "name": "Time Beetle",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Alien Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Skulk (This creature can't be blocked by creatures with greater power.)\nParallel Universe — Whenever this creature deals combat damage to a player, time travel. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)",
+  "keywords": [
+    "Skulk"
+  ]
+}
