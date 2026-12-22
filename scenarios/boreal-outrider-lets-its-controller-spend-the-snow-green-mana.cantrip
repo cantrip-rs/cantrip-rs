@@ -1,0 +1,35 @@
+# Which mana pays for a creature spell is its caster's choice (CR 601.2h, 107.4h). Bot1 holds {G} from Snow-Covered Forest, {G}
+# from Mox Emerald and {U} from Mox Sapphire, one more than Grizzly Bears costs, and spends the snow {G} and the {U}: the Bears
+# enters with a +1/+1 counter, and the nonsnow {G} is left.
+
+[Bot1 Deck]
+Black Lotus
+Boreal Outrider
+Mox Sapphire
+Mox Emerald
+Snow-Covered Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boreal Outrider.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast(Spend: G Snow, U)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,33 @@
+# The other choice of boreal-outrider-lets-its-controller-spend-the-snow-green-mana: Bot1 spends Mox Emerald's {G} and Mox Sapphire's {U}
+# on Grizzly Bears and keeps the {G} from Snow-Covered Forest. No {S} was spent, so Boreal Outrider doesn't trigger (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Boreal Outrider
+Mox Sapphire
+Mox Emerald
+Snow-Covered Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boreal Outrider.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast(Spend: G NonSnow, U)
+? Stack = Grizzly Bears
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
