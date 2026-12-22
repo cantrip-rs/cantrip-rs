@@ -1,0 +1,11 @@
+{
+  "name": "Ramosian Sky Marshal",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Human Rebel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{7}, {T}: Search your library for a Rebel permanent card with mana value 6 or less, put it onto the battlefield, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
