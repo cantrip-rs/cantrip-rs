@@ -1,0 +1,52 @@
+# Doomskar Titan, foretold on turn 1 for {2} (CR 702.143a) with two Moxen, cast from exile on turn 3 for its foretell cost {4}{R}
+# with five Moxen (Ruby R). Its enter trigger (CR 603.2) makes it 5/4 with haste until the cleanup step of turn 3 (CR 611.2a, 514.2).
+# On turn 4 it is 4/4 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Doomskar Titan
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Doomskar Titan.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Doomskar Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Doomskar Titan.Power = 5
+? Bot1.Battlefield.Doomskar Titan.Keywords = Haste
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Doomskar Titan.Power = 4
+Bot1.Battlefield.Doomskar Titan.Toughness = 4
+Exile =
