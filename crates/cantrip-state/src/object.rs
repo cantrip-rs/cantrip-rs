@@ -2116,10 +2116,13 @@ pub enum EffectKind {
     /// is a new object (CR 400.7). `Target::None` for every other replacement effect.
     ///
     /// `into` is, for a redirection effect (CR 614.9) whose words name the new recipient of the damage as the effect was
-    /// made - a target of the spell or ability, neither its controller nor its source - that recipient: "that damage is
+    /// made - a target of the spell or ability, or the ability's own source (Opal-Eye) - that recipient: "that damage is
     /// dealt to target creature of an opponent's choice instead" (Nova Pentacle). Its card's functions read it
     /// (`Query::redirected_to`); damage redirected to an object that has left the battlefield or is no longer a creature,
-    /// planeswalker or battle is not redirected (CR 614.9). `Target::None` for every other replacement effect.
+    /// planeswalker or battle is not redirected (CR 614.9). Its `affected` object is the source of the damage, which such an
+    /// effect outlives as one with a `to` does, though it names no recipient the damage was to have: "the next time a source of
+    /// your choice would deal damage this turn, that damage is dealt to Opal-Eye instead" (Opal-Eye, Konda's Yojimbo).
+    /// `Target::None` for every other replacement effect.
     ///
     /// `value` is a number the effect's words fix as it is made (CR 608.2h), which each such effect keeps as its own, so
     /// two made by the same card are told apart (CR 616.1): the X of Aladdin's Lamp's "look at the top X cards of your
@@ -2326,7 +2329,7 @@ impl EffectKind {
                 | EffectKind::BlockersInstead { .. }
                 | EffectKind::ChoosesBlocks
         ) || matches!(self, EffectKind::Prevention { to, .. } if to.object().is_none())
-            || matches!(self, EffectKind::Replacement { to, .. } if to != Target::None)
+            || matches!(self, EffectKind::Replacement { to, into, .. } if to != Target::None || into != Target::None)
     }
 
     /// The number a lasting replacement effect's words fixed as it was made (`Replacement`'s `value`, CR 608.2h); 0 for
