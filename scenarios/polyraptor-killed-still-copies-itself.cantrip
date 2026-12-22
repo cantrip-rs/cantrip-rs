@@ -1,0 +1,59 @@
+# Shock and then Lightning Bolt: 5 damage in two events, two triggers (CR 603.2c). The Bolt kills Polyraptor (5/5), and its second trigger
+# still copies it, from the characteristics it last had on the battlefield (CR 113.7a, 608.2h, 707.2): two tokens.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Jet
+Mox Ruby
+Polyraptor
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Polyraptor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Polyraptor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Polyraptor#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Polyraptor; Black Lotus
+? Bot1.Battlefield.Polyraptor#2 = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Polyraptor; Black Lotus
+Bot1.Battlefield.Polyraptor#2.Power = 5
+Bot1.Battlefield.Polyraptor#2.Toughness = 5
+Bot1.Battlefield.Polyraptor#3 = (absent)
