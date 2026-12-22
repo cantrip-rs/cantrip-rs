@@ -1,0 +1,53 @@
+# Mangara's Tome under Panharmonicon: its enters ability resolves twice, and exiles two face-down piles of five cards, each shuffled by
+# itself. "The exiled pile" is each of them (CR 607.3): on turn 5 the one draw replaced puts the top card of both piles into Bot1's
+# hand, where Bot1 had played its only card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Panharmonicon
+Mangara's Tome
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Mangara's Tome.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island; Island; Island; Island; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island; Island; Island; Island; Island)
+? Exile.Count = 10
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mangara's Tome.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+
+[Expect]
+Exile.Count = 8
+Bot1.Hand = Island; Island

@@ -25,15 +25,32 @@ fn instead(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
     instead_of_drawing(q, asker, proposal);
 }
 
+/// The piles this ability's linked one has exiled that still have cards: one for each time it resolved (Panharmonicon, Strionic
+/// Resonator), each shuffled by itself. The cards of one resolution are those exiled with no spell or ability finishing its
+/// resolution between them, which the history tells.
+fn piles(q: &dyn Query, by: Linked) -> Vec<Vec<ObjectId>> {
+    let cards = q.exiled_with(by);
+    let (mut piles, mut pile) = (Vec::new(), Vec::new());
+    for record in q.history().all() {
+        match record.event {
+            Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Exile) && cards.contains(&new) => pile.push(new),
+            Event::Resolved { .. } if !pile.is_empty() => piles.push(std::mem::take(&mut pile)),
+            _ => {}
+        }
+    }
+    if !pile.is_empty() {
+        piles.push(pile);
+    }
+    piles
+}
+
 /// "Instead put the top card of the exiled pile into its owner's hand" (CR 607.2a): nobody has seen the order of the shuffled
 /// pile, so its top card is one of the cards left in it, at random. With none left the draw is still replaced, by nothing (the
-/// ruling).
+/// ruling). Where several piles were exiled, "the exiled pile" is each of them, and the top card of each is put there (CR 607.3).
 fn top_of_the_pile(g: &mut dyn Game, asker: &Asker, _: ObjectId, _: &[Replaced]) -> Vec<Together> {
-    let pile = g.exiled_with(g.linked_to(asker));
-    let top = g.choose_at_random(pile.len());
-    if let Some(&card) = pile.get(top) {
-        g.return_to_hand(&[card]);
-    }
+    let piles = piles(g, g.linked_to(asker));
+    let tops: Vec<ObjectId> = piles.iter().map(|pile| pile[g.choose_at_random(pile.len())]).collect();
+    g.return_to_hand(&tops);
     Vec::new()
 }
 
