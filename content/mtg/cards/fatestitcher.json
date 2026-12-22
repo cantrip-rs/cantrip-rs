@@ -1,0 +1,8 @@
+{
+  "name": "Fatestitcher",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Zombie Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: You may tap or untap another target permanent.\nUnearth {U} ({U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+}
