@@ -1,0 +1,30 @@
+# Frenzy 1 granted by Bot1's Frenzy Sliver (CR 613.1f, 603.2): on turn 3 Frenzy Sliver attacks Bot2, which has no creature,
+# so it is unblocked. Its trigger gives it +1/+0 until end of turn: it is a 2/1 that deals 2 (Bot2 from 20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Frenzy Sliver
+Forest
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Frenzy Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Frenzy Sliver > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Frenzy Sliver.Power = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Frenzy Sliver.Power = 2
