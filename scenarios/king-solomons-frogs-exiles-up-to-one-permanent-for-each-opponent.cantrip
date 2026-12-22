@@ -1,0 +1,67 @@
+# Cast with flash on Bot3's turn. For Bot2 only Centaur Courser is a legal choice: not Grizzly Bears, with mana value 2, or
+# Bot3's Jace. Bot1's own King Solomon's Frogs isn't a legal choice for Bot3. Both permanents are exiled and each one's
+# controller draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+King Solomon's Frogs
+Plains x4
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Grizzly Bears
+Mox Emerald
+Forest x3
+Forest x30
+
+[Bot3 Deck]
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Jace, the Mind Sculptor.Cast
+[T3 Bot3.End]
+? Bot2.Hand.Count = 3
+? Bot3.Hand.Count = 5
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.King Solomon's Frogs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot3.Battlefield.Jace, the Mind Sculptor)
+Bot1.Target(Bot2.Battlefield.Centaur Courser)
+! Bot1.Target(Bot1.Battlefield.King Solomon's Frogs)
+Bot1.Target(Bot3.Battlefield.Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Centaur Courser; Jace, the Mind Sculptor
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 4
+? Bot3.Hand.Count = 6
+[T4 Bot1.Main1]

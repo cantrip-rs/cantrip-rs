@@ -1,0 +1,45 @@
+# Bot1 targets nothing, so Bot2 keeps Centaur Courser and draws no card. For {3}, {T} and exiling King Solomon's Frogs,
+# Bot1 becomes the monarch.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+King Solomon's Frogs
+Black Lotus
+Plains x3
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Forest x5
+Forest x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.King Solomon's Frogs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Centaur Courser.Power = 3
+? Bot2.Hand.Count = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.King Solomon's Frogs.Activate
+? Bot1.Mana =
+? Exile = King Solomon's Frogs
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T3 Bot1.Main2]
