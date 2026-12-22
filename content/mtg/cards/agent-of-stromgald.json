@@ -1,0 +1,8 @@
+{
+  "name": "Agent of Stromgald",
+  "manaCost": "{R}",
+  "type": "Creature — Human Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}: Add {B}."
+}
