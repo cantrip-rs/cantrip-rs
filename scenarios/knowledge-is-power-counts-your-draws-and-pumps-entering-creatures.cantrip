@@ -1,0 +1,67 @@
+# Knowledge Is Power: "Creatures you control get +X/+X, where X is the number of cards you've drawn this turn" (CR 613.4c, 121.1).
+# Bot1 draws card 8 of its deck in its turn 3 draw step, so X is 1 on turn 3: Bot1's Savannah Lions (2/1) is 3/2 once Knowledge Is Power
+# resolves, while Bot2's own Savannah Lions stays 2/1. On turn 5 Bot1 draws Memnite (card 9) and casts it: X is still 1 (one draw this
+# turn), so the Memnite that enters later is a 2/2 (1/1 base), and the Lions is still 3/2.
+
+[Bot1 Deck]
+Knowledge Is Power
+Black Lotus
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Island
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Knowledge Is Power.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Savannah Lions.Toughness = 1
+
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Savannah Lions.Power = 3
+
+[Expect]
+Bot1.Battlefield.Knowledge Is Power.Types = Enchantment
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Savannah Lions.Power = 2

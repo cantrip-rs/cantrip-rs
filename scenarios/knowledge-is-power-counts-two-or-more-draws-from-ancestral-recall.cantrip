@@ -1,0 +1,55 @@
+# Knowledge Is Power: "Creatures you control get +X/+X, where X is the number of cards you've drawn this turn" (CR 613.4c, 121.1).
+# On turn 3 Bot1 draws its turn draw (card 8) and then Ancestral Recall draws three more, so X is 4: Savannah Lions (2/1) is 6/5.
+# The count is not capped at one: Lions would be 3/2 if only one card had been drawn.
+[Bot1 Deck]
+Knowledge Is Power
+Ancestral Recall
+Savannah Lions
+Black Lotus
+Mox Sapphire
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Knowledge Is Power.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 6
+? Bot1.Battlefield.Savannah Lions.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Knowledge Is Power.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Power = 6
+Bot1.Battlefield.Savannah Lions.Toughness = 5
