@@ -81,7 +81,7 @@ pub fn add_chosen_type(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) 
 /// control, and a creature card they own anywhere else that is not the battlefield (a hand, a library, a graveyard, exile,
 /// the stack under another player's control: a spell is a card there, CR 112.1, 108.2). A token or a copy of a card off
 /// the battlefield is no card; a card outside the game the layers leave alone (CR 400.11c). Arcane Adaptation, Conspiracy
-/// and Maskwood Nexus print it.
+/// and Maskwood Nexus print it; Rukarumel, Biologist does off the battlefield, with a clause of its own on it.
 pub fn your_creatures_spells_and_cards(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     if !so_far.is(CardType::Creature) {
         return false;

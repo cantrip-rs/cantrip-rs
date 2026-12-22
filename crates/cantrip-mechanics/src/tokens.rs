@@ -21,6 +21,30 @@ pub fn create_a_thopter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
+/// The 1/1 colorless Sliver creature token (CR 111). Thrumming Hivepool, Sliver Queen, Hive Stirrings and Rukarumel, Biologist
+/// make it; the card file lists it in its `EXTRA`.
+pub static SLIVER: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Sliver)
+};
+
+/// "Create a 1/1 colorless Sliver creature token" (CR 111.1): one `SLIVER` under `item`'s controller. Sliver Queen's ability
+/// and Rukarumel's print it.
+pub fn create_a_sliver(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SLIVER, 1)?;
+    Ok(())
+}
+
+/// "Create two 1/1 colorless Sliver creature tokens" (CR 111.1, 701.7a): both at once, as one event. Thrumming Hivepool's upkeep
+/// trigger and Hive Stirrings print it.
+pub fn create_two_slivers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SLIVER, 2)?;
+    Ok(())
+}
+
 /// The 1/1 colorless Drone artifact creature token with flying and "This token can block only creatures with flying." (CR 111).
 /// Pinnacle Emissary and Desculpting Blast create this exact token.
 pub static DRONE: CardDef = CardDef {
