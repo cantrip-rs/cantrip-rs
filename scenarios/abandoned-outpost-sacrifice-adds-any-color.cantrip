@@ -1,0 +1,19 @@
+# Abandoned Outpost: "{T}, Sacrifice this land: Add one mana of any color." is a mana ability (CR 605.1a) whose cost is the tap and the sacrifice.
+# On turn 3 Bot1 activates it once, choosing Black: that one mana is in the pool straight after, and the land is in the graveyard.
+[Bot1 Deck]
+Abandoned Outpost
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Abandoned Outpost.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Abandoned Outpost.Activate(Ability: #2; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Abandoned Outpost = (absent)
+Bot1.Graveyard = Abandoned Outpost
