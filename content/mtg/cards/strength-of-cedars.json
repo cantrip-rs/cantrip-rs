@@ -1,0 +1,6 @@
+{
+  "name": "Strength of Cedars",
+  "manaCost": "{4}{G}",
+  "type": "Instant — Arcane",
+  "oracleText": "Target creature gets +X/+X until end of turn, where X is the number of lands you control."
+}
