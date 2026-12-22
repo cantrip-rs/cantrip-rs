@@ -1,0 +1,56 @@
+# Boneyard Lurker (mutate {2}{B/G}{B/G}) is cast over Memnite #2 on turn 7 with four lands (Swamps pay the hybrid B/G, the
+# Mountain pays {2}). Memnite #1, a permanent card, was destroyed by Lightning Bolt on turn 3 and is in Bot1's graveyard.
+# "Whenever this creature mutates" returns it to Bot1's hand (CR 702.140, 603.1); it is the only legal target. The merged
+# creature is 4/4 as Lurker's characteristics, Lightning Bolt stays in the graveyard, and Memnite in hand has its power of 1.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Boneyard Lurker
+Lightning Bolt
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boneyard Lurker.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Boneyard Lurker.Power = 4
+Bot1.Battlefield.Boneyard Lurker.Toughness = 4
+Bot1.Hand.Memnite.Power = 1
+Bot1.Graveyard = Lightning Bolt
+Bot2.Battlefield.Count = 0
