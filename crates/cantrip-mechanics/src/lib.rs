@@ -323,8 +323,9 @@ pub fn choose_from_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, co
     choose::cards(g, player, source, Purpose::Discard, hand, count, false)
 }
 
-/// "Each [of these players] discards a card" (CR 701.9, 101.4): `each_discards_cards` of one. The cards discarded. Liliana of the
-/// Veil (each player) and Aclazotz, Deepest Betrayal (each opponent) print it.
+/// "Each [of these players] discards a card" (CR 701.9, 101.4): `each_discards_cards` of one. The cards discarded.
+/// `effects::each_player_discards_a_card` and `effects::each_opponent_discards_a_card` are this for every player and for each
+/// opponent; Fanatic of the Harrowing and Kefka, Court Mage read which cards went.
 pub fn each_discards_a_card(g: &mut dyn Game, players: &[PlayerId], source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
     each_discards_cards(g, players, source, 1)
 }
@@ -1113,6 +1114,17 @@ pub fn lands_you_control(q: &dyn Query, player: PlayerId) -> usize {
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Land)).count()
 }
 
+/// "The number of nonbasic lands [player] controls": the lands they control with no basic supertype (CR 205.4a), as the layers
+/// have them now, so counted as the effect that asks is applied (CR 608.2h). Anathemancer, Sunspine Lynx and Omega, Heartless
+/// Evolution count it.
+pub fn nonbasic_lands_controlled(q: &dyn Query, player: PlayerId) -> usize {
+    let nonbasic_land = |id: ObjectId| {
+        let c = q.chars(id);
+        c.is(CardType::Land) && !c.supertypes.basic
+    };
+    q.permanents_of(player).into_iter().filter(|&id| nonbasic_land(id)).count()
+}
+
 /// "If an opponent controls more lands than you" (CR 603.4, 109.4): the intervening "if" of an ability, true while some
 /// opponent controls more lands than the ability's controller, lands read through the layers. Checked as the ability would
 /// trigger and again as it resolves. Land Tax, Sunstar Expansionist and Ticket Tortoise print it.
@@ -1269,7 +1281,7 @@ pub fn top_of_library(g: &dyn Query, player: PlayerId, count: usize) -> Vec<Obje
 }
 
 /// "Half their library, rounded up" (CR 107.1a): the number of cards, counted as the ability or spell resolves. Ulamog, the Defiler
-/// exiles that many from the top and Kitsune's Technique mills them.
+/// exiles that many from the top; Kitsune's Technique and Terisian Mindbreaker mill them.
 pub fn half_of_library_rounded_up(g: &dyn Query, player: PlayerId) -> u32 {
     g.state().zone(Zone::library(player)).len().div_ceil(2) as u32
 }

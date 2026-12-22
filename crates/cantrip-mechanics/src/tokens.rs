@@ -1211,6 +1211,17 @@ pub static SOLDIER: CardDef = CardDef {
     ..token!(Soldier)
 };
 
+/// The 1/1 colorless Soldier artifact creature token (CR 111.4). Scrapwork Cohort ("When this creature enters, create a 1/1
+/// colorless Soldier artifact creature token") and Platoon Dispenser ("{3}{W}: Create a 1/1 colorless Soldier artifact creature
+/// token") and Third Path Iconoclast make it; each card file lists it in its `EXTRA`.
+pub static SOLDIER_ARTIFACT: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Soldier)
+};
+
 /// The 2/2 white Soldier creature token. Teeming Dragonstorm and Riling Dawnbreaker's omen, Signaling Roar, make it.
 pub static SOLDIER_2_2: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
@@ -2481,7 +2492,8 @@ mod tests {
 
 /// "Create a 2/2 black Zombie creature token" / "create `COUNT` 2/2 black Zombie creature tokens" (CR 111.1): `COUNT` of `ZOMBIE`
 /// under `item`'s controller, the card file listing it in its `EXTRA`. Embalmed Ascendant, Hour of Victory, Risen Necroregent and
-/// Liliana, Dreadhorde General print one; Maalfeld Twins's death trigger and Suspicious Shambler's graveyard ability two each.
+/// Liliana, Dreadhorde General and Grixis Slavedriver print one; Maalfeld Twins's death trigger and Suspicious Shambler's
+/// graveyard ability two each.
 pub fn create_zombies<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &ZOMBIE, COUNT)?;
     Ok(())
@@ -2506,6 +2518,13 @@ pub fn create_a_cat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// its `EXTRA`. Black Panther Vanguard's first mode and Resolute Reinforcements print it.
 pub fn create_a_soldier(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &SOLDIER, 1)?;
+    Ok(())
+}
+
+/// "Create a 1/1 colorless Soldier artifact creature token." (CR 111.1): one `SOLDIER_ARTIFACT` under `item`'s controller, the card
+/// file listing it in its `EXTRA`. Scrapwork Cohort, Platoon Dispenser and Third Path Iconoclast print it.
+pub fn create_a_soldier_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SOLDIER_ARTIFACT, 1)?;
     Ok(())
 }
 

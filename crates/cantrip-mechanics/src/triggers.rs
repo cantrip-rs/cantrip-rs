@@ -13,6 +13,16 @@ pub fn this_enters(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fir
     }
 }
 
+/// "When this creature enters from a graveyard" (CR 603.6a, 400.7): its own zone change onto the battlefield, as the move says where it
+/// came from. Unearthed, returned by a spell or played as a land from there counts; cast from the graveyard does not, for it then
+/// enters from the stack. Triarch Praetorian and Oscorp Industries print this trigger.
+pub fn this_enters_from_a_graveyard(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { from, .. } if from.is(ZoneKind::Graveyard) => this_enters(q, source, event),
+        _ => None,
+    }
+}
+
 /// "When this land enters untapped" (CR 603.6a, 603.6d): the land's own zone change to the battlefield, provided its
 /// entering replacement effects left it untapped. Dwarven Mine, Gingerbread Cabin, Idyllic Grange and Federation Outpost
 /// print this trigger.
@@ -3627,6 +3637,7 @@ fn time_counters_removed_from_this(_: &dyn Query, source: ObjectId, event: &Even
     }
 }
 pub const THIS_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, this_enters);
+pub const THIS_ENTERS_FROM_A_GRAVEYARD: Trigger = when(EventMask::ZONE_CHANGE, this_enters_from_a_graveyard);
 pub const THIS_ENTERS_UNTAPPED: Trigger = when(EventMask::ZONE_CHANGE, this_enters_untapped);
 pub const THIS_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, this_becomes_tapped);
 pub const ATTACHED_PERMANENT_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, attached_permanent_becomes_tapped);

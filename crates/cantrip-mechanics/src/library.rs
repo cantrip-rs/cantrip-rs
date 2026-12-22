@@ -1416,7 +1416,7 @@ pub fn exile_top_card_play_until_end_of_next_turn(g: &mut dyn Game, item: &Stack
 /// "Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card" as a
 /// resolving spell's or ability's whole effect (CR 406, 514.2): both cards are exiled together and only the chosen one may be played,
 /// a land under the ordinary land-play rules (CR 305.1), until the cleanup step of the controller's next turn. Heroes' Hangout,
-/// Riverwheel Sweep and Strongbox Raider print it.
+/// Mishra's Research Desk, Riverwheel Sweep and Strongbox Raider print it.
 pub fn exile_top_two_choose_one_play_until_end_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let grant = PlayGrant { instead: None, lands: true, expiry: Expiry::EndOfYourNextTurn, ..PlayGrant::CAST };
     exile_top_choose_one_may_play(g, item.controller, item.object, 2, grant)?;
