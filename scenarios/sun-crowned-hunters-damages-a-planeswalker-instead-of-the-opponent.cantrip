@@ -1,0 +1,50 @@
+# "Target opponent or planeswalker": Bot1 aims the trigger at Bot2's Tezzeret, Cruel Captain (loyalty 4), which loses 3 loyalty counters
+# (CR 120.3c), while Bot2 loses no life. A creature, Bot2's Ornithopter, is not a legal target (CR 115.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Sun-Crowned Hunters
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Mountain
+Tezzeret, Cruel Captain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sun-Crowned Hunters.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Tezzeret, Cruel Captain.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 4
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Sun-Crowned Hunters)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Tezzeret, Cruel Captain)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Tezzeret, Cruel Captain.Counters.Loyalty = 1
+Bot2.Life = 20
