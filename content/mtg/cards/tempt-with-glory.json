@@ -1,0 +1,6 @@
+{
+  "name": "Tempt with Glory",
+  "manaCost": "{5}{W}",
+  "type": "Sorcery",
+  "oracleText": "Tempting offer — Put a +1/+1 counter on each creature you control. Each opponent may put a +1/+1 counter on each creature they control. For each opponent who does, put a +1/+1 counter on each creature you control."
+}
