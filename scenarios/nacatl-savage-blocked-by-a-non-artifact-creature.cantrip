@@ -1,0 +1,38 @@
+# Protection from artifacts (CR 702.16f): only artifacts are barred from blocking Nacatl Savage, so Bot2's Llanowar Elves (a green creature that is not an artifact) may block it; the 2 damage kills it and Bot2 stays on 20.
+
+[Bot1 Deck]
+Nacatl Savage
+Mox Emerald
+Mox Pearl
+Plains x13
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nacatl Savage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nacatl Savage > Bot2)
+Bot2.Block(Llanowar Elves > Nacatl Savage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
