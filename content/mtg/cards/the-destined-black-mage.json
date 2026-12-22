@@ -1,0 +1,11 @@
+{
+  "name": "The Destined Black Mage",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Deathtouch\n{B}, {T}: Another target creature you control gains deathtouch until end of turn.\nWhenever you cast a noncreature spell, The Destined Black Mage deals 1 damage to each opponent. If you have a full party, it deals 3 damage to each opponent instead.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
