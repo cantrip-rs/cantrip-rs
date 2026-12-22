@@ -1,0 +1,6 @@
+{
+  "name": "Take Possession",
+  "manaCost": "{5}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nEnchant permanent\nYou control enchanted permanent."
+}
