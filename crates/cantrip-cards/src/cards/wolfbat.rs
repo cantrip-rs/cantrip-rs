@@ -8,7 +8,7 @@ static RETURN: Question =
 /// "You may pay {B}. If you do, return this card from your graveyard to the battlefield with a finality counter on it."
 /// (CR 122.6, 614.1c): the counter is there as it enters, so a Wolfbat that would die is exiled instead (CR 122.1h).
 fn pay_to_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::may_pay_to_return_this_to_the_battlefield(g, item, cost("{B}"), &RETURN, false, &[(CounterKind::Finality, 1)])
+    effects::may_pay_to_return_this_to_the_battlefield(g, item, cost("{B}"), &RETURN, &[(CounterKind::Finality, 1)])
 }
 
 pub static CARD: CardDef = CardDef {
