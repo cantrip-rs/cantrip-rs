@@ -1,0 +1,71 @@
+# Ramosian Captain: "{5}, {T}: Search your library for a Rebel permanent card with mana value 4 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24). It is cast on turn 5 for its 3 mana, and its ability is activated on turn 9
+# paid by 5 of the 5 lands in play, all untapped. Mighty Mutanimals (mana value 4, a Rebel) is found and enters untapped as printed.
+# Jhovall Rider (mana value 5) and Bog Smugglers (not a Rebel) are not on offer.
+
+[Bot1 Deck]
+Ramosian Captain
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Mighty Mutanimals
+Jhovall Rider
+Bog Smugglers
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Captain.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Captain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Jhovall Rider)
+! Bot1.Search(Bog Smugglers)
+Bot1.Search(Mighty Mutanimals)
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ramosian Captain.Tapped = true
+Bot1.Battlefield.Mighty Mutanimals.Tapped = false
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1

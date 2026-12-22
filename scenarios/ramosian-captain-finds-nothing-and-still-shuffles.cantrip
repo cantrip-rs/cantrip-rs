@@ -1,0 +1,68 @@
+# Ramosian Captain: its search finds nothing (CR 701.23b), but the library is still shuffled (CR 701.24a). Only Jhovall Rider and Bog Smugglers are in
+# the library, and neither is on offer: Jhovall Rider has mana value 5 and Bog Smugglers is not a Rebel.
+
+[Bot1 Deck]
+Ramosian Captain
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Jhovall Rider
+Bog Smugglers
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Captain.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Captain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Ramosian Captain.Tapped = true
+Bot1.Battlefield.Mighty Mutanimals = (absent)
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1
