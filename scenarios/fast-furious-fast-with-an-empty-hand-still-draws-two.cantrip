@@ -1,0 +1,38 @@
+# Fast ({2}{R}): "Discard a card, then draw two cards." (CR 701.9b, 121.1). Fast is Bot1's last card in hand once it is cast, so there is no
+# card to discard: nothing is asked and the draw of two still happens. Bot1 pays {2}{R} with Mox Ruby, Mox Jet and Mox Sapphire; the
+# Plains and Mox Pearl stay untapped, and the pool is empty after the cast, so the cost was exactly three.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Plains
+Fast // Furious
+Mox Emerald
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fast // Furious.Cast(Ability: Fast)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Fast // Furious
+Bot1.Battlefield = Plains; Mox Ruby; Mox Jet; Mox Sapphire; Mox Pearl; Mox Emerald
+Bot1.Life = 20

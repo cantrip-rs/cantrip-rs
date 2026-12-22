@@ -1,0 +1,18 @@
+{
+  "name": "Fast // Furious",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Fast",
+      "manaCost": "{2}{R}",
+      "type": "Instant",
+      "oracleText": "Discard a card, then draw two cards."
+    },
+    {
+      "name": "Furious",
+      "manaCost": "{3}{R}{R}",
+      "type": "Sorcery",
+      "oracleText": "Furious deals 3 damage to each creature without flying."
+    }
+  ]
+}

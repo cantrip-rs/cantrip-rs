@@ -1,0 +1,39 @@
+# Furious ({3}{R}{R}, sorcery): "Furious deals 3 damage to each creature without flying." (CR 120.3, 702.9). The {R}{R} is a coloured cost.
+# On turn 1 Bot1 makes five mana: Mox Pearl (W), Mox Emerald (G), Mox Sapphire (U), Mox Jet (B) and the Mountain (R). That is enough
+# mana in total but only one red, so Furious cannot be paid and the cast is refused as short on mana. The five mana stay in the pool
+# ({W}{U}{B}{R}{G}), and Bot2 is not hit.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mountain
+Fast // Furious
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Fast // Furious.Cast(Ability: Furious; Mana: short)
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Mox Jet; Mountain
+Bot1.Life = 20

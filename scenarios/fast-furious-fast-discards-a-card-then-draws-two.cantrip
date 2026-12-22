@@ -1,0 +1,36 @@
+# Fast ({2}{R}, instant): "Discard a card, then draw two cards." (CR 701.9, 121.1). On turn 1 Bot1 pays {2}{R} with Mox Ruby (the red),
+# Mox Jet and Mox Sapphire, then Fast makes Bot1 discard the Island in hand (chosen as it resolves) and draw two Islands. The hand goes from
+# Island, Ornithopter, Mox Emerald to Ornithopter, Mox Emerald, Island, Island: four cards, so the draw is not lost with the discard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Fast // Furious
+Island
+Ornithopter
+Mox Emerald
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fast // Furious.Cast(Ability: Fast)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Fast // Furious; Island
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Sapphire
+Bot1.Life = 20
