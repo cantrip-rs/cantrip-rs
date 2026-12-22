@@ -1,0 +1,60 @@
+# Terminus is the first card Bot1 draws on turn 3, so Bot1 may reveal it and cast it for its miracle cost {W} (CR 702.94a). With Mox
+# Jet's {B} in the pool the cast still owes {W}, which Plains pays. Every creature leaves the battlefield, the Moxen and lands stay.
+# Each player orders the creatures they own (CR 401.4), the active player first (CR 101.4): Bot1 orders three, among them the
+# Savannah Lions Bot2 took with Control Magic, and Bot2 orders two. The last card named is the lowest.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Mox Jet
+Memnite
+Ornithopter
+Plains x2
+Terminus
+Swamp
+Forest
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Memnite
+Phyrexian Walker
+Island x3
+Swamp
+Mountain
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Savannah Lions)
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Terminus
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter; Savannah Lions; Memnite)
+Bot2.Arrange(Phyrexian Walker; Memnite)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Library = Swamp; Forest; Ornithopter; Savannah Lions; Memnite
+Bot2.Library = Swamp; Mountain; Phyrexian Walker; Memnite
+Bot1.Battlefield = Mox Jet; Plains
+Bot2.Battlefield = Island
+Bot1.Graveyard = Terminus
+Bot2.Graveyard = Control Magic; Black Lotus
