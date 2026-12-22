@@ -1,0 +1,8 @@
+{
+  "name": "Regal Leosaur",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Dinosaur Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Mutate {1}{R/W}{R/W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nWhenever this creature mutates, other creatures you control get +2/+1 until end of turn."
+}
