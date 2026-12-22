@@ -1,0 +1,6 @@
+{
+  "name": "Chill to the Bone",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonsnow creature."
+}

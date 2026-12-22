@@ -1,0 +1,41 @@
+# Chill to the Bone's target is judged again as the spell resolves (CR 608.2b): Bot2 answers with Thermal Flux, Memnite is snow by then,
+# and the Chill is put into the graveyard without destroying it.
+
+[Bot1 Deck]
+Mox Jet
+Mana Vault
+Swamp
+Chill to the Bone
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Thermal Flux
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Mox Jet.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chill to the Bone.Cast(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Thermal Flux.Cast
+Bot2.Modes(becomes snow)
+Bot2.Target(Memnite)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite; Mox Sapphire
+Bot1.Graveyard = Chill to the Bone
