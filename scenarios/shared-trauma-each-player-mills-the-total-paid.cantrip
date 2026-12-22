@@ -1,0 +1,38 @@
+# Shared Trauma ({B}): "Each player mills X cards, where X is the total amount of mana paid this way." Bot1 and Bot3 pay one mana each
+# and Bot2 declines although its Mox could pay: each of the three players mills two cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Shared Trauma
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shared Trauma.Cast
+Bot1.PayCost(Times: 1)
+Bot2.Decline
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.PayCost(Times: 1)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard = Island; Island
+Bot3.Graveyard = Island; Island
