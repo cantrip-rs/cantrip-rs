@@ -1,0 +1,60 @@
+# Splice onto Arcane (CR 702.47c): Bot1 casts We Say Thee Nay! against Bot2's Lightning Bolt and splices Desperate Ritual. The total
+# {2}{U}{R} is paid exactly by four Moxen (Sapphire U, Ruby R, Jet and Pearl generic), so the pool is empty before it resolves. Bot2
+# cannot pay {2}: the Bolt is countered and Bot1 stays at 20. As the spell resolves the Ritual adds {R}{R}{R}. The spliced card stays
+# in hand: on turn 3 it is cast alone for {1}{R} from two Moxen and adds three more red.
+# The red is checked before the turn-2 step ends: the pool empties when a step ends (CR 106.4).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+We Say Thee Nay!
+Desperate Ritual
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.We Say Thee Nay!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Choose(Desperate Ritual)
+Bot1.Target(Stack.Lightning Bolt)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Mana = {R}{R}{R}
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Desperate Ritual.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Desperate Ritual; We Say Thee Nay!
