@@ -1,0 +1,52 @@
+# Colossal Dreadmask, Equip {3}{G}{G}: with only 6 black mana and one green to spend, as much as the cost or more but
+# one green short, the equip is refused for its cost: the Equipment stays on its token. With one green mana more it is
+# paid, and what is left in the pool shows that exactly 5 were spent. Bot2's Ornithopter is refused as its target: equip
+# takes only a creature you control (CR 702.6a, 601.2h).
+
+[Bot1 Deck]
+Colossal Dreadmask
+Black Lotus
+Black Lotus
+Memnite
+Mox Emerald
+Mox Emerald
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Colossal Dreadmask.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Colossal Dreadmask.AttachedTo = Phyrexian Germ Token
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}{G}
+! Bot1.Battlefield.Colossal Dreadmask.Activate(Bot2.Battlefield.Ornithopter; Ability: Equip)
+! Bot1.Battlefield.Colossal Dreadmask.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+? Bot1.Battlefield.Colossal Dreadmask.AttachedTo = Phyrexian Germ Token
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}{G}
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Colossal Dreadmask.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana = {B}{B}{B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Colossal Dreadmask.AttachedTo = Memnite
+Bot1.Battlefield.Phyrexian Germ Token = (absent)
