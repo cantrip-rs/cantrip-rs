@@ -1,0 +1,51 @@
+# Everquill Phoenix goes under Memnite, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is Memnite
+# and then the Octopus, but it has Everquill Phoenix's abilities each time (CR 702.140e), and "whenever this creature mutates"
+# triggers for each of the two (CR 702.140d). Each creates a Feather, a red artifact that is no creature and no Phoenix. Flying
+# comes from Everquill Phoenix alone.
+
+[Bot1 Deck]
+Memnite
+Everquill Phoenix
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Everquill Phoenix.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Black Lotus; Feather; Memnite; Mountain; Mountain
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Feather; Feather; Mountain; Mountain; Sea-Dasher Octopus
+Bot1.Battlefield.Feather#1.Types = Artifact
+Bot1.Battlefield.Feather#1.Colors = Red
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate
