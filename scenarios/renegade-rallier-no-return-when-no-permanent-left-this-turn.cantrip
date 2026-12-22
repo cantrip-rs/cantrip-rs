@@ -1,0 +1,42 @@
+# Renegade Rallier: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, return target permanent
+# card with mana value 2 or less from your graveyard to the battlefield." On turn 3 Bot1 sacrifices Black Lotus to pay for Lightning Bolt, so
+# Black Lotus is in the graveyard. On turn 5 no permanent of Bot1's left the battlefield, so the trigger never goes on the stack and Black Lotus
+# stays in the graveyard (CR 207.2c, 603.4). Rallier is paid for with three lands.
+
+[Bot1 Deck]
+Black Lotus
+Lightning Bolt
+Renegade Rallier
+Forest
+Plains
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Renegade Rallier.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Renegade Rallier.Power = 3
+Bot1.Graveyard = Lightning Bolt; Black Lotus

@@ -1,0 +1,33 @@
+# Renegade Rallier: "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, return target permanent
+# card with mana value 2 or less from your graveyard to the battlefield." Bot1 sacrifices Black Lotus (a permanent leaving without dying) for GGG,
+# which with Plains pays for Renegade Rallier; the trigger returns Black Lotus from the graveyard to the battlefield (CR 207.2c, 603.4, 608.2b, 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Renegade Rallier
+Plains
+Forest
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Renegade Rallier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Renegade Rallier.Power = 3
+Bot1.Graveyard.Count = 0
