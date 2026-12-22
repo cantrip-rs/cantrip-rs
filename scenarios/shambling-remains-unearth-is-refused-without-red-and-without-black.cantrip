@@ -1,0 +1,66 @@
+# Shambling Remains' unearth {B}{R} (CR 702.84a). It is cast with Mox Jet, Mox Ruby and an Island on turn 1 and Bolted on turn 2. On
+# turn 3 Mox Ruby is tapped in the upkeep, so Mox Jet and the Island make two mana without red: refused. Mox Jet then pays for Entomb
+# and a Mountain is played, so the Island and the Mountain make two mana without black: refused. A second Mox Jet and the Mountain pay
+# {B}{R}, the Island staying untapped. It has haste and attacks for 4, and it is exiled at the beginning of the end step.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Shambling Remains
+Island
+Entomb
+Mountain
+Mox Jet
+Swamp
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shambling Remains.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Shambling Remains)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Shambling Remains.Activate(Ability: Unearth; Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Shambling Remains.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Shambling Remains.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Tapped = false
+Bot1.Attack(Shambling Remains > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Exile = Shambling Remains
+Bot1.Graveyard = Entomb; Memnite
