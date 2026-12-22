@@ -1,0 +1,6 @@
+{
+  "name": "Merrow Commerce",
+  "manaCost": "{1}{U}",
+  "type": "Kindred Enchantment — Merfolk",
+  "oracleText": "At the beginning of your end step, untap all Merfolk you control."
+}
