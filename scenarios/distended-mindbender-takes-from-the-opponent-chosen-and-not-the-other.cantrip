@@ -1,0 +1,66 @@
+# "Target opponent reveals their hand", three players: Bot1 itself is refused as the target and Bot3 is chosen. Bot3's
+# Lightning Bolt and Hill Giant are discarded, and Bot2, who holds the same two, keeps them. Distended Mindbender emerges for
+# {B}{B} from the Autochthon Wurm that Show and Tell put onto the battlefield.
+
+[Bot1 Deck]
+Gleemox x5
+Show and Tell
+Autochthon Wurm
+Distended Mindbender
+Island x12
+
+[Bot2 Deck]
+Lightning Bolt
+Hill Giant
+Island x18
+
+[Bot3 Deck]
+Lightning Bolt
+Hill Giant
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+Bot3.Choose()
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Distended Mindbender.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Hill Giant)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot3.Graveyard = Hill Giant; Lightning Bolt
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 7
