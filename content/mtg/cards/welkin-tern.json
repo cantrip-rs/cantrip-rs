@@ -1,0 +1,11 @@
+{
+  "name": "Welkin Tern",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
