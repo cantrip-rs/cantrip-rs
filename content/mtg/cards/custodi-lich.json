@@ -1,0 +1,8 @@
+{
+  "name": "Custodi Lich",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Zombie Cleric",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you become the monarch.\nWhenever you become the monarch, target player sacrifices a creature of their choice."
+}
