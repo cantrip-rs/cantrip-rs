@@ -1,0 +1,14 @@
+{
+  "name": "Garenbrig Carver",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "",
+  "adventure": {
+    "name": "Shield's Might",
+    "manaCost": "{1}{G}",
+    "type": "Instant — Adventure",
+    "oracleText": "Target creature gets +2/+2 until end of turn. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
