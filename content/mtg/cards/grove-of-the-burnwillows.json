@@ -1,0 +1,5 @@
+{
+  "name": "Grove of the Burnwillows",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add {R} or {G}. Each opponent gains 1 life."
+}
