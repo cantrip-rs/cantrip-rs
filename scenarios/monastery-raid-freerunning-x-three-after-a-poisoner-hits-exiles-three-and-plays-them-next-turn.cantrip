@@ -1,0 +1,74 @@
+# Hired Poisoner (an Assassin, {B}) hits Bot2 on turn 4, so freerunning {X}{R} is offered for X = 3 (CR 702.173a); before the
+# hit the same cast is refused. Mox Jet, Mox Pearl, Mox Ruby and Mountain pay exactly {3}{R}, and the top three cards of the
+# library after Bot1's draws, Lightning Bolt, Swamp and Island, are exiled instead of two. Bot1 draws an Island on turn 1 and
+# another on turn 4 before the cast. On turn 7, Bot1's next turn after the cast, the exiled Swamp is played and Lightning Bolt
+# is cast from exile; the Island stays in exile, unplayed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Hired Poisoner
+Monastery Raid
+Mountain
+Swamp
+Island
+Island
+Island
+Lightning Bolt
+Swamp
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Monastery Raid.Cast(Ability: Freerunning; X: 3)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Monastery Raid.Cast(Ability: Freerunning; X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Exile.Count = 3
+[T7 Bot1.Main1]
+Bot1.Exile.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 16
+Exile = Island
+Bot1.Library.Count = 13
+Bot1.Graveyard = Lightning Bolt; Monastery Raid
