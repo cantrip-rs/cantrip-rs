@@ -62,6 +62,7 @@ pub mod harness;
 pub mod hexproof_from;
 pub mod keep_creatures;
 pub mod job_select;
+pub mod jump_start;
 pub mod hideaway_play;
 pub mod play_during_resolution;
 pub mod cleave;
