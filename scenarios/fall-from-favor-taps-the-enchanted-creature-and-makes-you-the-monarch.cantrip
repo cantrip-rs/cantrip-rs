@@ -1,0 +1,60 @@
+# Fall from Favor: on Bot1's turn 5 the Aura enchants Bot2's Ornithopter; its enters trigger taps the creature and makes Bot1 the monarch.
+[Bot1 Deck]
+Fall from Favor
+Island
+Island
+Island
+Ornithopter
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Fall from Favor.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Monarch = Bot1
+Bot2.Battlefield.Ornithopter.Tapped = true
