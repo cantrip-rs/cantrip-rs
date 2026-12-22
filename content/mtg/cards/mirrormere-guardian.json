@@ -1,0 +1,8 @@
+{
+  "name": "Mirrormere Guardian",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Dwarf Soldier",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature dies, the Ring tempts you."
+}

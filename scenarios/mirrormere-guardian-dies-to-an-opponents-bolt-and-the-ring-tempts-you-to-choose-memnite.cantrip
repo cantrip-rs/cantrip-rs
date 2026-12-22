@@ -1,0 +1,52 @@
+# Mirrormere Guardian (4/2) dies to Bot2's Lightning Bolt on turn 2: the Ring tempts its controller, Bot1, not Bot2. Bot1 chooses Memnite
+# (the Guardian is gone) and gets the emblem; Bot2 gets none.
+
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mirrormere Guardian
+Island x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mirrormere Guardian.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Mirrormere Guardian)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Emblems = The Ring
+Bot1.Battlefield.Mirrormere Guardian = (absent)
+Bot2.Emblems = 
