@@ -1,0 +1,52 @@
+# Bot1 is the monarch from its turn-3 Court of Ardenvale. Its Ornithopter was Lightning Bolted on turn 1; it is the only permanent card
+# in Bot1's graveyard with mana value 3 or less, so the upkeep trigger has one legal target and is chosen for it without a prompt. Bot1
+# is still the monarch as the ability resolves, so the Ornithopter returns to the battlefield, not to the hand.
+[Bot1 Deck]
+Court of Ardenvale
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Plains
+Ornithopter
+Lightning Bolt
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Court of Ardenvale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Lightning Bolt
