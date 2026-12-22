@@ -1,0 +1,56 @@
+# Spidersilk Armor: "Creatures you control get +0/+1 and have reach." Turn 1: Bot1 pays {2}{G} with Black Lotus (GGG) for the Armor. Turn 3: Bot1 casts Grizzly Bears,
+# a 2/3 with reach. Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and destroys the Armor with Disenchant: the Bears is a 2/2 with no reach again, and the
+# Armor is in Bot1's graveyard, next to the Lotus that was sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Spidersilk Armor
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spidersilk Armor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Reach
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Spidersilk Armor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Spidersilk Armor = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2

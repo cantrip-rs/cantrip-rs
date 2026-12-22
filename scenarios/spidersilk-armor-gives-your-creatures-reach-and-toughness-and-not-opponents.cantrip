@@ -1,0 +1,48 @@
+# Spidersilk Armor: "Creatures you control get +0/+1 and have reach." Turn 1: Bot1 pays {2}{G} with Black Lotus (GGG) for the Armor. Turn 2: Bot2 casts Llanowar
+# Elves. Turn 3: Bot1 casts Grizzly Bears after the Armor: a 2/3 with reach at once (CR 702.17, CR 613.4c). Bot2's Elves stays a 1/1 with no reach (CR 109.5).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Spidersilk Armor
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spidersilk Armor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Reach
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Spidersilk Armor.Types = Enchantment
+Bot1.Battlefield.Grizzly Bears.Keywords = Reach
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
