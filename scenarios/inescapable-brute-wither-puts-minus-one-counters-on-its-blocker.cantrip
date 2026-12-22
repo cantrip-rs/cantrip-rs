@@ -1,0 +1,54 @@
+# Inescapable Brute (3/3, wither): Bot1 casts it on turn 1 with four Moxen and Black Lotus (7 mana for {5}{R}). Turn 3 it attacks
+# and Bot2's Yoked Ox (0/4) blocks it. Wither (CR 702.80a) deals its 3 damage to the Ox as three -1/-1 counters, so the Ox is
+# -3/1 with three -1/-1 counters and stays on the battlefield. Damage would not show this: wither puts counters, not damage.
+# The Ox deals 0 damage, so Bot2 takes nothing and the Brute is untouched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Black Lotus
+Inescapable Brute
+Island x14
+
+[Bot2 Deck]
+Plains
+Yoked Ox
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Inescapable Brute.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Inescapable Brute > Bot2)
+Bot2.Block(Yoked Ox > Inescapable Brute)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Yoked Ox.Power = -3
+Bot2.Battlefield.Yoked Ox.Toughness = 1
+Bot2.Battlefield.Yoked Ox.Counters.MinusOneMinusOne = 3
+Bot1.Battlefield.Inescapable Brute.Power = 3
+Bot1.Battlefield.Inescapable Brute.Toughness = 3
