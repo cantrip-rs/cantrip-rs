@@ -1,0 +1,8 @@
+{
+  "name": "Rafter Demon",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Demon",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Spectacle {3}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nWhen this creature enters, if its spectacle cost was paid, each opponent discards a card."
+}

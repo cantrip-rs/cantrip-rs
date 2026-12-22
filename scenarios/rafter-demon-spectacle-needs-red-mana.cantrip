@@ -1,0 +1,49 @@
+# Spectacle {3}{B}{R} after Lightning Bolt hits Bot2: three green mana and two black are refused, and with a red the cast is
+# paid, one mana left over. Bot2, the one opponent, discards.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x4
+Lightning Bolt
+Rafter Demon
+Island x13
+
+[Bot2 Deck]
+Shock
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Rafter Demon.Cast(Ability: Spectacle; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Rafter Demon.Cast(Ability: Spectacle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock)
+
+[Expect]
+Bot2.Graveyard = Shock
+Bot1.Battlefield.Rafter Demon.Power = 4
