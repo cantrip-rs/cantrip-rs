@@ -1,0 +1,116 @@
+# Hada Spy Patrol (CR 711.2a, CR 702.87): 1/1 with no keywords at level 0 (one below the first band), 2/2 that can't be blocked at levels 1-2
+# (first and last of the band; no shroud yet), and 3/3 with shroud and can't be blocked at level 3 (first of the next band). It attacks
+# unblocked as a 2/2 on turn 3 and as a 3/3 on turn 5 while Bot2's Ornithopter stands by, then Bot2's Shock cannot target it (shroud)
+# and can target Bot1. Level up {2}{U} is paid from Islands and moxen.
+
+[Bot1 Deck]
+Island x2
+Hada Spy Patrol
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Shock
+Mountain x5
+Mountain x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hada Spy Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hada Spy Patrol.Power = 1
+? Bot1.Battlefield.Hada Spy Patrol.Toughness = 1
+? Bot1.Battlefield.Hada Spy Patrol.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hada Spy Patrol.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hada Spy Patrol.Counters.Level = 1
+? Bot1.Battlefield.Hada Spy Patrol.Power = 2
+? Bot1.Battlefield.Hada Spy Patrol.Toughness = 2
+? Bot1.Battlefield.Hada Spy Patrol.Keywords = CantBeBlocked
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hada Spy Patrol.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hada Spy Patrol.Counters.Level = 2
+? Bot1.Battlefield.Hada Spy Patrol.Power = 2
+? Bot1.Battlefield.Hada Spy Patrol.Toughness = 2
+? Bot1.Battlefield.Hada Spy Patrol.Keywords = CantBeBlocked
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hada Spy Patrol > Bot2)
+! Bot2.Block(Ornithopter > Hada Spy Patrol)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hada Spy Patrol.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hada Spy Patrol.Counters.Level = 3
+? Bot1.Battlefield.Hada Spy Patrol.Power = 3
+? Bot1.Battlefield.Hada Spy Patrol.Toughness = 3
+? Bot1.Battlefield.Hada Spy Patrol.Keywords = CantBeBlocked; Shroud
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hada Spy Patrol > Bot2)
+! Bot2.Block(Ornithopter > Hada Spy Patrol)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Hada Spy Patrol)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Battlefield.Hada Spy Patrol.Counters.Level = 3
+Bot1.Battlefield.Hada Spy Patrol.Power = 3
+Bot1.Battlefield.Hada Spy Patrol.Toughness = 3
+Bot2.Life = 15
+Bot1.Life = 18
