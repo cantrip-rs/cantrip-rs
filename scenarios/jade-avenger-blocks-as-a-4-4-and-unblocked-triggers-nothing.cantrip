@@ -1,0 +1,55 @@
+# Jade Avenger: "Whenever this creature blocks or becomes blocked" (CR 702.45a). On turn 4 it blocks Bot2's Hill Giant
+# (3/3): it triggers once, and as a 4/4 it survives the 3 damage and kills the Giant. It is a 2/2 again on turn 5 and
+# attacks; Bot2's Memnite could block and doesn't: nothing triggers and Bot2 loses 2.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Jade Avenger
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Hill Giant
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Jade Avenger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Jade Avenger > Hill Giant)
+? Stack.Count = 1
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot2.Graveyard = Hill Giant
+? Bot1.Battlefield.Jade Avenger.Damage = 3
+? Bot1.Battlefield.Jade Avenger.Power = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Jade Avenger > Bot2)
+Bot2.Block()
+? Stack.Count = 0
+? Bot1.Battlefield.Jade Avenger.Power = 2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Damage = 0
