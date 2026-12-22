@@ -1,0 +1,38 @@
+# Flame Jab deals 1 damage to any target (CR 120.3). Cast from hand on turn 3 with a Mountain at Bot2 (20 -> 19), then
+# retraced on turn 5 with {R} from a Mountain and an Island from hand discarded as the retrace cost, Bot2 19 -> 18. Flame
+# Jab returns to the graveyard with the Island under it.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Flame Jab
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Flame Jab.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Graveyard.Flame Jab.Cast(Bot2)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Flame Jab; Island

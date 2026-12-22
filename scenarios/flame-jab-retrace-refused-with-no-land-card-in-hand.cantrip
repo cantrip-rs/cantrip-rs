@@ -1,0 +1,33 @@
+# Flame Jab's retrace (CR 702.81a) needs a land card in hand. Bot1 cast it from hand on turn 3 at Bot2 (20 -> 19); the turn
+# 5 draw is a Lightning Bolt and both Mountains are played, so the retrace is refused with a Mountain untapped and a Bolt in
+# hand.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Flame Jab
+Lightning Bolt x6
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Flame Jab.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.Graveyard.Flame Jab.Cast(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Flame Jab
