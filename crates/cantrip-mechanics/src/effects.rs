@@ -3004,14 +3004,14 @@ pub fn may_draw_a_card_unless_that_player_pays(g: &mut dyn Game, item: &StackIte
 
 const MAY_LOOT: Question = Question::new("Draw", "draw a card?", "If you do, discard a card", "Draw and discard", "Don't draw");
 
-/// "You may draw a card. If you do, discard a card" (CR 121.3, 608.2c): the choice is not offered a player who can't draw
-/// (`may_draw`), and "if you do" is whether a card was drawn, not whether the player said yes, so a draw that a replacement
-/// took (CR 614.6) or an empty library made discards nothing. Smuggler's Copter, Jeskai Ascendancy and Duelist of the Mind
-/// print it.
+/// "You may draw a card. If you do, discard a card" (CR 118.12, 121.3, 608.2c): the choice is not offered a player who can't
+/// draw (`may_draw`), and "if you do" is whether the player chose to, "regardless of what events actually occurred", so a draw
+/// that a replacement took (CR 614.6) or an empty library made (CR 121.3) is still followed by the discard. Smuggler's Copter,
+/// Jeskai Ascendancy and Duelist of the Mind print it.
 pub fn may_draw_then_discard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
-    let before = g.history().drawn(player);
-    if may_draw(g, player, item.object, 1, &MAY_LOOT)? && g.history().drawn(player) > before {
+    if may_draw(g, player, item.object, 1, &MAY_LOOT)? {
+        g.end_sentence();
         crate::discard_chosen(g, player, item.object, 1)?;
     }
     Ok(())

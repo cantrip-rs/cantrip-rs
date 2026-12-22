@@ -1,6 +1,7 @@
-# "You may draw a card. If you do, discard a card": the discard follows a card actually drawn (CR 608.2c). Bot1's deck is its opening hand plus one Island, drawn on turn 3, so
-# its library is empty when Mox Jet triggers the loot. Bot1 accepts, the draw does nothing, and no discard is asked or made (nothing in the graveyard); Bot1 then loses
-# the game as state-based actions find the failed draw (CR 704.5b).
+# "You may draw a card. If you do, discard a card": "if you do" asks whether Bot1 chose to draw, regardless of what events
+# occurred (CR 118.12). Bot1's deck is its opening hand plus one Island, drawn on turn 3, so its library is empty when Mox Jet
+# triggers the loot. Bot1 may still choose to draw (CR 121.3): the draw does nothing, Bot1 discards an Island all the same, and
+# then loses the game as state-based actions find the failed draw (CR 704.5b).
 
 [Bot1 Deck]
 Ornithopter
@@ -36,4 +37,4 @@ Bot1.Accept
 
 [Expect]
 Result = Bot2 won
-Bot1.Graveyard.Count = 0
+Bot1.Graveyard = Island

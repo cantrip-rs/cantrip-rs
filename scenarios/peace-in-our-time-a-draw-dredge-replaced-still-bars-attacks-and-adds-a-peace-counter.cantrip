@@ -1,7 +1,7 @@
 # "That player may draw a card. If they do, they can't attack this turn and you put a peace counter on this enchantment."
-# "If they do" is whether a card was drawn, not whether the player said yes (CR 608.2c): Bot1 takes the draw at the
-# beginning of combat and dredges it away with Golgari Grave-Troll instead (CR 702.52a, 614.6), so no card is drawn and
-# no peace counter is put on the enchantment.
+# "If they do" asks whether the player chose to draw, regardless of what events occurred (CR 118.12): Bot1 takes the draw at
+# the beginning of combat and dredges it away with Golgari Grave-Troll instead (CR 702.52a, 614.6), so no card is drawn and a
+# peace counter is put on the enchantment all the same.
 
 [Bot1 Deck]
 Black Lotus
@@ -36,6 +36,6 @@ Bot1.Accept
 [T1 Bot1.Main2]
 
 [Expect]
-Bot1.Battlefield.Peace in Our Time.Counters.Peace = (absent)
+Bot1.Battlefield.Peace in Our Time.Counters.Peace = 1
 Bot1.Hand = Golgari Grave-Troll; Island
 Bot1.Library.Count = 14

@@ -11,13 +11,12 @@ const MAY_DRAW: Question = Question::new(
 );
 
 /// "That player may draw a card. If they do, they can't attack this turn and you put a peace counter on this enchantment."
-/// The draw is offered to that player alone; a card drawn is what makes the rest happen (CR 608.2c), not the yes - a draw a
-/// replacement took (CR 614.6) or an empty library stops is none - and the rule that keeps them from attacking is about the
+/// The draw is offered to that player alone; choosing it is what makes the rest happen, whatever became of the draw (CR
+/// 118.12: a replacement, CR 614.6, or an empty library, CR 121.3) - and the rule that keeps them from attacking is about the
 /// creatures they control as it is read (CR 611.2c), not only those they have now.
 fn draw_for_peace(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(that_player) = item.subject else { return Ok(()) };
-    let before = g.history().drawn(that_player);
-    if effects::may_draw(g, that_player, item.object, 1, &MAY_DRAW)? && g.history().drawn(that_player) > before {
+    if effects::may_draw(g, that_player, item.object, 1, &MAY_DRAW)? {
         g.end_sentence();
         g.add_lasting_rule(item, 0, Target::Player(that_player), Duration::EndOfTurn);
         g.end_sentence();

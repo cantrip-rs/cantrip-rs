@@ -1,0 +1,27 @@
+# Oblivious Bookworm: "If you do, discard a card" asks whether Bot1 chose to draw, regardless of what events occurred (CR
+# 118.12). Bot1's deck is its opening hand, so its library is empty when it accepts the turn-1 end-step draw (CR 121.3): nothing
+# is drawn, an Island is discarded all the same, and having tried to draw from an empty library Bot1 loses the game (CR
+# 704.5b).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Oblivious Bookworm
+Island x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oblivious Bookworm.Cast
+[T1 Bot1.End]
+Bot1.Accept
+
+[Expect]
+Result = Bot2 won
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Island

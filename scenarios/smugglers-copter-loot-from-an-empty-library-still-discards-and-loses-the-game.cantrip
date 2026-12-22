@@ -1,7 +1,7 @@
-# Smuggler's Copter: "If you do, discard a card" depends on a card actually being drawn (CR 608.2c). Bot1's library holds
-# one card, drawn in its turn-3 draw step, so when the crewed Copter attacks and Bot1 accepts the loot the library is empty:
-# nothing is drawn, so nothing is discarded (the hand is untouched), and Bot1, having tried to draw from an empty library,
-# loses the game (CR 704.5b).
+# Smuggler's Copter: "If you do, discard a card" asks whether Bot1 chose to draw, regardless of what events occurred (CR
+# 118.12). Bot1's library holds one card, drawn in its turn-3 draw step, so when the crewed Copter attacks the library is
+# empty: Bot1 may still choose to draw (CR 121.3), draws nothing, discards a card all the same, and, having tried to draw from
+# an empty library, loses the game (CR 704.5b).
 
 [Bot1 Deck]
 Mox Emerald
@@ -33,5 +33,5 @@ Bot1.Accept
 
 [Expect]
 Result = Bot2 won
-Bot1.Hand.Count = 3
-Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 1

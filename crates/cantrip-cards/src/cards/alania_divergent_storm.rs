@@ -24,20 +24,17 @@ fn first_instant_sorcery_or_otter_you_cast(q: &dyn Query, me: &Asker, event: &Ev
 }
 
 /// "You may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy." (CR 707.10,
-/// 707.10c): the opponent must still be a legal target. "If you do" is whether the opponent drew (CR 608.2c): a draw replaced
-/// (CR 614.6) or one they can't make is no draw, and makes no copy. The copy is the controller's and is not cast, and it goes on
-/// the stack above the spell that caused the trigger.
+/// 707.10c): the opponent must still be a legal target. The choice can't be taken where they can't draw (CR 121.3a), and "if
+/// you do" is whether it was taken, whatever became of the draw (CR 118.12: a replacement, CR 614.6, or their empty library).
+/// The copy is the controller's and is not cast, and it goes on the stack above the spell that caused the trigger.
 fn opponent_may_draw_then_copy_the_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
-    if !ask_may(g, item.controller, item.object, Purpose::Optional)? {
+    if g.cant_draw(opponent, 1) || !ask_may(g, item.controller, item.object, Purpose::Optional)? {
         return Ok(());
     }
-    let before = g.history().drawn(opponent);
     g.draw(opponent, 1);
-    if g.history().drawn(opponent) > before {
-        copy::copy_the_cast_spell(g, item)?;
-    }
-    Ok(())
+    g.end_sentence();
+    copy::copy_the_cast_spell(g, item)
 }
 
 pub static CARD: CardDef = CardDef {
