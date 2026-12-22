@@ -1,0 +1,69 @@
+# Pir's replacement applies only to permanents its controller's team controls (CR 614.1a, 102.1): Bot2's Toothy gets one
+# counter from its own draw on turn 4 and stays 2/2 (1/1 + 1), not 3/3. Pir is cast on turn 1 by Bot1 for {2}{G} from three
+# Moxen, so Bot1 has a live replacement effect when Bot2 places the counter. Bot2's Toothy is cast on turn 2 for {3}{U} from
+# four Moxen. Bot2's library: 20 - 7 - 2 = 11.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Pir, Imaginative Rascal
+Island x16
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Toothy, Imaginary Friend
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pir, Imaginative Rascal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Toothy, Imaginary Friend.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Toothy, Imaginary Friend.Power = 2
+
+[Expect]
+Bot2.Battlefield.Toothy, Imaginary Friend.Power = 2
+Bot2.Battlefield.Toothy, Imaginary Friend.Toughness = 2
+Bot2.Library.Count = 11
