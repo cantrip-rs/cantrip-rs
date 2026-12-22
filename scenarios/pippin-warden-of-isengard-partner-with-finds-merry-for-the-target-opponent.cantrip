@@ -1,0 +1,38 @@
+# Pippin's partner with Merry, Warden of Isengard (CR 702.124j): Bot1 targets Bot2 with the enters trigger, so Bot2 is
+# asked, finds Merry in its own library, reveals it and shuffles. Pippin is cast on turn 1 for {B}{G} from Mox Jet and Mox
+# Emerald. Bot2's library holds Merry at position 8, below its opening seven Islands.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Pippin, Warden of Isengard
+Island x17
+
+[Bot2 Deck]
+Island x7
+Merry, Warden of Isengard
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pippin, Warden of Isengard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Merry, Warden of Isengard)
+? Bot2.Revealed = Merry, Warden of Isengard
+
+[Expect]
+Bot1.Battlefield.Pippin, Warden of Isengard.Power = 2
+Bot1.Battlefield.Pippin, Warden of Isengard.Toughness = 2
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12
