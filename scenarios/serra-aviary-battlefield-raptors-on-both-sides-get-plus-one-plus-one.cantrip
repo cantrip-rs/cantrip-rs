@@ -1,0 +1,58 @@
+# Serra Aviary: "Creatures with flying get +1/+1" for both players (CR 613.4c, 611.3a). Each player's Battlefield Raptor (1/2 nonartifact flyer)
+# is 2/3, and Bot2's non-flying Memnite stays 1/1. Nothing here is an artifact, so the flying filter is the only thing that changes them.
+[Bot1 Deck]
+Serra Aviary
+Battlefield Raptor
+Black Lotus
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Battlefield Raptor
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra Aviary.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Battlefield Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Battlefield Raptor.Power = 2
+? Bot2.Battlefield.Battlefield Raptor.Toughness = 3
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battlefield Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battlefield Raptor.Power = 2
+? Bot1.Battlefield.Battlefield Raptor.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Battlefield Raptor.Power = 2
+Bot1.Battlefield.Battlefield Raptor.Toughness = 3
+Bot2.Battlefield.Battlefield Raptor.Power = 2
+Bot2.Battlefield.Battlefield Raptor.Toughness = 3
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
