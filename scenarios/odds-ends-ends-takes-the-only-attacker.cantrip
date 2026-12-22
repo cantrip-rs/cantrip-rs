@@ -1,0 +1,42 @@
+# Bot2 attacks with Memnite alone and has Phyrexian Walker at home: the one attacking creature is sacrificed, and the
+# Walker, though a second creature was asked for, is not.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Sol Ring
+Odds // Ends
+Mox Jet
+Island
+Island x14
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Plains x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Odds // Ends.Cast(Bot2; Ability: Ends)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield = Phyrexian Walker
+Bot2.Graveyard = Memnite
