@@ -1,0 +1,6 @@
+{
+  "name": "Permafrost Trap",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent had a green creature enter the battlefield under their control this turn, you may pay {U} rather than pay this spell's mana cost.\nTap up to two target creatures. Those creatures don't untap during their controller's next untap step."
+}
