@@ -1,0 +1,29 @@
+# Metalworker: "{T}: Reveal any number of artifact cards in your hand. Add {C}{C} for each card revealed this way." On turn 3 Bot1 holds
+# Ornithopter, Juggernaut, Mox Jet and Islands: an Island is no artifact card and can't be revealed, and Bot1 reveals two of the three
+# artifacts for four colorless. The cards stay in hand and Mox Jet was not shown.
+
+[Bot1 Deck]
+Black Lotus
+Metalworker
+Ornithopter
+Juggernaut
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Metalworker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Metalworker.Activate
+! Bot1.Choose(Island)
+Bot1.Choose(Ornithopter; Juggernaut)
+? Bot1.Mana = {C}{C}{C}{C}
+? Stack.Count = 0
+? Bot1.Revealed = Juggernaut; Ornithopter
+
+[Expect]
+Bot1.Hand = Ornithopter; Juggernaut; Mox Jet; Island; Island; Island

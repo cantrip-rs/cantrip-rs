@@ -1,0 +1,27 @@
+# Metalworker's ability is a mana ability (CR 605.1a), so it pays for a spell being cast (CR 605.3a). Juggernaut ({4}) is on the stack by
+# then and no longer a card in hand, so Ornithopter and Mox Jet are what Bot1 can reveal: the four colorless pay for it.
+
+[Bot1 Deck]
+Black Lotus
+Metalworker
+Ornithopter
+Juggernaut
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Metalworker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Metalworker.Activate
+! Bot1.Choose(Juggernaut)
+Bot1.Choose(Ornithopter; Mox Jet)
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Metalworker; Juggernaut
