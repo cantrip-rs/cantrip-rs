@@ -1,0 +1,60 @@
+# Elrond, Lord of Rivendell: the Ring tempts Bot1 the second time the ability resolves in a turn and not the third: Elrond, Memnite and
+# Ornithopter enter on turn 1 and Bot1 is tempted once. On turn 3 the count starts again: Crookshank Kobolds entering is the first time, a
+# scry and no more.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Elrond, Lord of Rivendell
+Memnite
+Ornithopter
+Crookshank Kobolds
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elrond, Lord of Rivendell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.RingTempted = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+Bot1.Choose(Elrond, Lord of Rivendell)
+? Bot1.RingTempted = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Stack.Count = 0
+? Bot1.RingTempted = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.RingTempted = 1
+Bot1.Battlefield.Elrond, Lord of Rivendell.RingBearer = true
