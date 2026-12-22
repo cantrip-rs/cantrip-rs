@@ -1,0 +1,61 @@
+# Verdant Touch costs {1}{G}; buyback costs {3}, so the kicked cast needs five mana: Forest (G) plus Mox Pearl, Mox Jet, Mox
+# Sapphire and Mox Ruby. "Target land becomes a 2/2 creature that's still a land." Bot2's Plains is the target; it then attacks Bot1
+# as a creature on turn 4 for two, and on turn 6 it is still a 2/2 creature and a land that taps for {W}. A non-land (Mox Jet) and a
+# player are refused. The buyback cost is paid, so the card returns to Bot1's hand as it resolves (CR 702.27a).
+
+[Bot1 Deck]
+Verdant Touch
+Forest
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Verdant Touch.Cast(Bot1.Battlefield.Mox Jet; Kicked: 1)
+! Bot1.Hand.Verdant Touch.Cast(Bot2; Kicked: 1)
+Bot1.Hand.Verdant Touch.Cast(Bot2.Battlefield.Plains; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+? Bot2.Battlefield.Plains.Power = 2
+? Bot2.Battlefield.Plains.Toughness = 2
+Bot2.Attack(Plains > Bot1)
+[T4 Bot2.Main2]
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Plains.Power = 2
+Bot2.Battlefield.Plains.Activate
+? Bot2.Mana = {W}
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Verdant Touch
+Bot1.Graveyard.Count = 0
+Bot1.Life = 18
+Bot2.Battlefield.Plains.Types = Land; Creature

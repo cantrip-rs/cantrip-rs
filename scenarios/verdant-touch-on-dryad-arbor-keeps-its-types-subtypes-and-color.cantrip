@@ -1,0 +1,30 @@
+# The land keeps what it was (CR 205.1b): Dryad Arbor, a green 1/1 Forest Dryad land creature, becomes 2/2 and is still a Forest and a
+# Dryad, still green, with no creature type gained.
+
+[Bot1 Deck]
+Verdant Touch
+Dryad Arbor
+Mox Emerald
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Verdant Touch.Cast(Bot1.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Power = 2
+Bot1.Battlefield.Dryad Arbor.Toughness = 2
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Forest
+Bot1.Battlefield.Dryad Arbor.Colors = Green
