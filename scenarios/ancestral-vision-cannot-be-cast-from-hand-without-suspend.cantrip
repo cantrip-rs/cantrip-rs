@@ -1,0 +1,20 @@
+# Ancestral Vision has no mana cost, and it is not cast from hand at all without suspend: a plain cast is refused on turn one,
+# so nothing is exiled and the card stays in hand. Only the suspend line in the suspended scenario moves it.
+
+[Bot1 Deck]
+Ancestral Vision
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Hand.Ancestral Vision.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 6

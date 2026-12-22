@@ -1,0 +1,40 @@
+# Ancestral Vision has no mana cost, so its only cast is suspend 4 (CR 702.62a): Bot1 pays {U} on turn one and the four
+# counters come off at turns three, five, seven and nine. The last removal casts it for free, targeting Bot1 itself, which draws
+# three cards: its hand is five Islands before the draw and eight after.
+
+[Bot1 Deck]
+Ancestral Vision
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ancestral Vision.Suspend
+? Bot1.Exile.Ancestral Vision.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Exile.Ancestral Vision.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Exile.Ancestral Vision.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Exile.Ancestral Vision.Counters.Time = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot1)
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand.Count = 8
