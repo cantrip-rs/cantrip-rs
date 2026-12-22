@@ -1,0 +1,8 @@
+{
+  "name": "Order of Whiteclay",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Kithkin Cleric",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{1}{W}{W}, {Q}: Return target creature card with mana value 3 or less from your graveyard to the battlefield. ({Q} is the untap symbol.)"
+}
