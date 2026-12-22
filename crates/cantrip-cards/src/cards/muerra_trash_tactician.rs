@@ -23,12 +23,6 @@ fn add_red_or_green_per_raccoon(g: &mut dyn Game, item: &StackItem) -> Result<()
     Ok(())
 }
 
-/// "Exile the top two cards of your library. Until the end of your next turn, you may play those cards." (CR 701.18b, 611.2a)
-fn exile_top_two_play_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::exile_top_play_until_end_of_next_turn(g, item.controller, 2);
-    Ok(())
-}
-
 /// "You gain 3 life." (CR 119.3)
 fn you_gain_3_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::gain_life(g, item, 3)
@@ -49,7 +43,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             expend::<8>(),
-            exile_top_two_play_them,
+            library::exile_top_two_cards_play_until_end_of_next_turn,
             "Whenever you expend 8, exile the top two cards of your library. Until the end of your next turn, you may play those cards.",
         ),
     ],

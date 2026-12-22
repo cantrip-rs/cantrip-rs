@@ -6,17 +6,12 @@ use cantrip_mechanics::triggers::{YOU_ATTACK, YOU_UNLOCK_THIS_LEFT_DOOR};
 use cantrip_mechanics::{effects, library};
 use cantrip_oracle as oracle;
 
-fn exile_top_two_play_until_end_of_next_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    library::exile_top_play_until_end_of_next_turn(g, item.controller, 2);
-    Ok(())
-}
-
 /// Painter's Studio: "When you unlock this door, exile the top two cards of your library. You may play them until the end of your
 /// next turn."
 pub static PAINTERS_STUDIO: CardDef = CardDef {
     abilities: &[triggered(
         YOU_UNLOCK_THIS_LEFT_DOOR,
-        exile_top_two_play_until_end_of_next_turn,
+        library::exile_top_two_cards_play_until_end_of_next_turn,
         "When you unlock this door, exile the top two cards of your library. You may play them until the end of your next turn.",
     )],
     ..oracle::PAINTERS_STUDIO
