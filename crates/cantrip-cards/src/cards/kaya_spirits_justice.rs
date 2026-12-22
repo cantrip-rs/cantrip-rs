@@ -2,8 +2,7 @@ use cantrip_api::*;
 use cantrip_mechanics::choose;
 use cantrip_mechanics::library::still_exiled;
 use cantrip_mechanics::select;
-use cantrip_mechanics::targets::{self, filters};
-use cantrip_mechanics::{effects, tokens};
+use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Whenever one or more creatures you control and/or creature cards in your graveyard are put into exile" (CR 603.2c, 603.10a):
@@ -54,15 +53,8 @@ fn create_a_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// The slot for one other player of "for each other player, exile up to one target creature that player controls" (CR 601.2c, 115.1):
-/// a creature that player controls, the core making a slot for each opponent and saying which it is (`Query::slot_opponent`).
-fn creature_the_slots_opponent_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::controlled_by_slot_opponent(q, id) && filters::creature(q, asker, id))
-}
-
-const FOR_EACH_OTHER_PLAYER: TargetSpec = target(creature_the_slots_opponent_controls)
-    .between(0, TargetSpec::EACH_OPPONENT)
-    .labelled("Exile up to one target creature {player} controls");
+const FOR_EACH_OTHER_PLAYER: TargetSpec =
+    targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.labelled("Exile up to one target creature {player} controls");
 
 /// "Exile target creature you control. For each other player, exile up to one target creature that player controls." Two
 /// sentences, so your creature is exiled first and then the others, together (CR 608.2c, 608.2b: each only if still legal).

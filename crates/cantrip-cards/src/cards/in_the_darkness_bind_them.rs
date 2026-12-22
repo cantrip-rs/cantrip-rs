@@ -1,6 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets::{self, filters};
-use cantrip_mechanics::{haste_until_end_of_turn, the_ring, tokens};
+use cantrip_mechanics::{haste_until_end_of_turn, targets, the_ring, tokens};
 use cantrip_oracle as oracle;
 
 /// I, II, III: "Create a 3/3 black Wraith creature token with menace. The Ring tempts you." (CR 111.1, 701.54a): two sentences,
@@ -10,15 +9,7 @@ fn wraith_then_the_ring_tempts_you(g: &mut dyn Game, item: &StackItem) -> Result
     the_ring::the_ring_tempts_you(g, item)
 }
 
-/// The slot for one opponent of "for each opponent, gain control of up to one target creature that player controls" (CR 601.2c,
-/// 115.1): a creature that opponent controls.
-fn creature_the_slots_opponent_controls(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    let Target::Object(id) = t else { return false };
-    targets::controlled_by_slot_opponent(q, id) && filters::creature(q, asker, id)
-}
-
-const FOR_EACH_OPPONENT: TargetSpec =
-    target(creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT).labelled("Creature {player} controls");
+const FOR_EACH_OPPONENT: TargetSpec = targets::UP_TO_ONE_CREATURE_OF_EACH_OPPONENT.labelled("Creature {player} controls");
 
 /// IV: "For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those
 /// creatures. They gain haste until end of turn. The Ring tempts you." (CR 613.1b, 611.2a, 608.2b, 701.54a): each target still

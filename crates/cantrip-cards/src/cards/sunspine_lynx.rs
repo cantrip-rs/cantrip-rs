@@ -1,24 +1,15 @@
 use cantrip_api::*;
+use cantrip_mechanics::nonbasic_lands_controlled;
 use cantrip_mechanics::statics::{damage_cant_be_prevented, players_cant_gain_life};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
-/// "It deals damage to each player equal to the number of nonbasic lands that player controls" (CR 120.2, 603.2c): each
-/// player's own count, as the ability resolves, dealt to every player at once. A land with no basic supertype is nonbasic
-/// (CR 205.4a); a player who controls none is dealt no damage (CR 120.8).
+/// "It deals damage to each player equal to the number of nonbasic lands that player controls" (CR 120.3): each player's own
+/// count, as the ability resolves (CR 608.2h), dealt to every player at once; a player who controls none is dealt no damage
+/// at all (CR 120.8).
 fn burn_each_player(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let hits: Vec<(ObjectId, Target, u32)> = g
-        .state()
-        .apnap()
-        .map(|p| {
-            let nonbasic = g.permanents_of(p).into_iter().filter(|&id| {
-                let c = g.chars(id);
-                c.is(CardType::Land) && !c.supertypes.basic
-            });
-            (item.object, Target::Player(p), count_u32(nonbasic.count()))
-        })
-        .filter(|&(_, _, n)| n > 0)
-        .collect();
+    let hits: Vec<(ObjectId, Target, u32)> =
+        g.state().apnap().map(|p| (item.object, Target::Player(p), count_u32(nonbasic_lands_controlled(g, p)))).collect();
     g.damage_together(&hits);
     Ok(())
 }
