@@ -1,0 +1,34 @@
+# Profane Tutor: declined at its last time counter on turn 5's upkeep, it stays in exile, no search happens, and the library keeps its 11 cards.
+
+[Bot1 Deck]
+Swamp
+Profane Tutor
+Swamp x5
+Swamp x6
+Lightning Bolt
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Profane Tutor.Suspend
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Decline
+
+
+? Exile.Count = 1
+? Bot1.Library.Count = 11
+
+[Expect]
+Exile.Count = 1
+Bot1.Library.Count = 11
