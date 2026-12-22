@@ -44,6 +44,8 @@ fn keyword_abilities() -> Vec<(&'static str, &'static str)> {
     vec![
         (text(warp::EXILE), "warp"),
         (text(dash::RETURN), "dash"),
+        (text(blitz::DELAYED[0]), "blitz"),
+        (text(blitz::DELAYED[1]), "blitz"),
         (text(unearth::EXILE), "unearth"),
         (text(mobilize::SACRIFICE), "mobilize"),
         (text(myriad::EXILE), "myriad"),
