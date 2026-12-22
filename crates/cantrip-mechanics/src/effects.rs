@@ -138,6 +138,28 @@ pub fn target_creature_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: 
     Ok(())
 }
 
+/// "Target creature gets +X/+0 until end of turn" (`P` 1, `T` 0) or "-X/-X" (both -1) (CR 107.3a, 611.2a): `P` and `T` times the X
+/// announced for the spell or ability, whichever cost was paid; nothing if the target is no longer legal as it resolves (CR 608.2b).
+/// Howl from Beyond, Slice from the Shadows, Blazing Shoal and Sickening Shoal print it.
+pub fn target_creature_gets_x_times<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(creature) = crate::targets::object(g, item, 0) {
+        let x = i32::try_from(item.x).unwrap_or(i32::MAX);
+        crate::pump(g, item.object, creature, P * x, T * x);
+    }
+    Ok(())
+}
+
+/// "[Source] deals X damage to each creature without flying and each player" (CR 107.3a, 120.3): one event for every creature
+/// without flying on the battlefield and each player, the spell's X to each. Earthquake and Molten Disaster print it.
+pub fn x_damage_to_each_creature_without_flying_and_each_player(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let grounded = |id: &ObjectId| g.chars(*id).is(CardType::Creature) && !g.chars(*id).keywords.has(Keyword::Flying);
+    let mut hits: Vec<(ObjectId, Target, u32)> =
+        g.state().battlefield().iter().copied().filter(grounded).map(|id| (item.object, Target::Object(id), item.x)).collect();
+    hits.extend(g.state().apnap().map(|p| (item.object, Target::Player(p), item.x)));
+    g.damage_together(&hits);
+    Ok(())
+}
+
 /// "Target creature gets -X/-X until end of turn, where X is the number of permanent cards in your graveyard" (CR 110.4a, 608.2h):
 /// X is counted once, as the ability resolves, in its controller's graveyard (CR 109.5: "your"), and is a fixed amount from then on
 /// (CR 611.2a). With the target illegal the core does not resolve the ability (CR 608.2b). Chupacabra Echo and Cloud of Darkness print it.

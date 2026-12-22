@@ -521,6 +521,14 @@ fn opponent_whose_turn_it_is_filter(q: &dyn Query, asker: &Asker, t: Target) -> 
 pub const OPPONENT_WHOSE_TURN_IT_IS: TargetSpec = target(opponent_whose_turn_it_is_filter);
 pub const SPELL: TargetSpec = target(spell_filter);
 
+fn spell_with_mana_value_x_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_filter(q, asker, t) && matches!(t, Target::Object(id) if mana_value_is_x(q, id))
+}
+
+/// "Target spell with mana value X" (CR 107.3a, 202.3e): the slot of a spell with {X} in its cost, whose card has
+/// `late_targets`, judged again on resolution with its own announced X (`mana_value_is_x`). Spell Blast and Spell Burst print it.
+pub const SPELL_WITH_MANA_VALUE_X: TargetSpec = target(spell_with_mana_value_x_filter);
+
 fn spell_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }
