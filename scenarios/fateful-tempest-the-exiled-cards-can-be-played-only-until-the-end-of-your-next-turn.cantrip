@@ -1,0 +1,37 @@
+# Fateful Tempest: "Until the end of your next turn, you may play the exiled cards." Both players vote present, so nothing is milled, no
+# damage is dealt, and Memnite and Ornithopter are exiled. Memnite is cast on turn 3; on turn 5 Ornithopter can't be cast any more.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Fateful Tempest
+Island x3
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fateful Tempest.Cast
+Bot1.Modes(present)
+Bot2.Modes(present)
+[T3 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+[T5 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Memnite
+Bot1.Graveyard = Fateful Tempest
+Bot2.Life = 20
+Exile = Ornithopter
