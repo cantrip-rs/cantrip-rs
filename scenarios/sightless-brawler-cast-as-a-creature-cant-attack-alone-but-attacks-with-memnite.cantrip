@@ -1,0 +1,47 @@
+# Sightless Brawler cast for {1}{W} as a creature (turn 3, two Plains) is a 3/2 that can't attack alone (CR 508.1c): on turn 5 it is refused
+# attacking by itself, and it attacks with Memnite (cast on turn 1, not summoning sick) for 3 + 1 = 4 damage to Bot2's empty board. The
+# Brawler's bestow cost is not paid; it is a creature spell, so the Aura static (+3/+2 to the enchanted creature) does nothing here.
+
+[Bot1 Deck]
+Plains
+Plains
+Sightless Brawler
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sightless Brawler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sightless Brawler.Power = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Sightless Brawler > Bot2; Alone: yes)
+Bot1.Attack(Sightless Brawler > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Sightless Brawler.Power = 3
+Bot1.Battlefield.Sightless Brawler.Toughness = 2

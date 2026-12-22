@@ -1,0 +1,42 @@
+# Sightless Brawler bestowed for {4}{W} (CR 702.103) on Bot1's Memnite (turn 3: Black Lotus for three White, two Plains for the rest). As an
+# Aura it gives the enchanted Memnite +3/+2 (CR 613.4c): 4/3. The enchanted creature can't attack alone (CR 508.1c), so Memnite is refused
+# attacking by itself on turn 3 and Bot2 stays at 20. Memnite was cast on turn 1, so it is not summoning sick.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Memnite
+Sightless Brawler
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sightless Brawler.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Memnite > Bot2; Alone: yes)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Sightless Brawler.AttachedTo = Memnite
+Bot2.Life = 20
