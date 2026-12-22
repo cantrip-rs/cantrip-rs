@@ -1,0 +1,6 @@
+{
+  "name": "Navigation Orb",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards and/or Gate cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle."
+}

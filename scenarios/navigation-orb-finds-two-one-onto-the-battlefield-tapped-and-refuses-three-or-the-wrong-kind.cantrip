@@ -1,0 +1,55 @@
+# Navigation Orb: "up to two basic land cards and/or Gate cards". Cast on turn 1 with three moxen, it is activated on turn 3 paid
+# from exactly two of them (the third stays untapped). Volcanic Island (a nonbasic land that is not a Gate) and Ornithopter (an
+# artifact) are refused alone, and three fitting cards at once (the limit is two) are refused. Plains and Azorius Guildgate
+# (a Gate) are found: the Plains goes onto the battlefield tapped, the Guildgate into hand. The Orb is sacrificed.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Navigation Orb
+Island
+Island
+Island
+Island
+Volcanic Island
+Ornithopter
+Azorius Guildgate
+Plains
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Navigation Orb.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Navigation Orb.Activate
+? Bot1.Mana =
+! Bot1.Search(Volcanic Island)
+! Bot1.Search(Ornithopter)
+! Bot1.Search(Plains; Azorius Guildgate; Island)
+Bot1.Search(Plains; Azorius Guildgate)
+Bot1.Choose(Plains)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Hand = Island; Island; Island; Island; Azorius Guildgate
+Bot1.Graveyard = Navigation Orb
+Bot1.Revealed = Plains; Azorius Guildgate
+Bot1.Library.Count = 5
