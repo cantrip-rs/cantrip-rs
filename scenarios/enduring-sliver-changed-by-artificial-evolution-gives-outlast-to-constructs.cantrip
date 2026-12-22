@@ -1,0 +1,62 @@
+# Artificial Evolution changes Enduring Sliver's word Sliver to Construct (CR 612.2): with {2} at hand Metallic Sliver has no
+# outlast, and Memnite, a Construct, has.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enduring Sliver
+Metallic Sliver
+Memnite
+Artificial Evolution
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enduring Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Enduring Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Metallic Sliver.Activate
+Bot1.Battlefield.Memnite.Activate(Ability: Outlast)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
