@@ -1,0 +1,62 @@
+# Bog Glider's search is for a Mercenary permanent card with mana value 2 or less (CR 701.23b: the searcher need not find one). This
+# library holds only Bog Smugglers (a Mercenary of mana value 3) and Balduvian Bears (mana value 2, not a Mercenary): neither is on
+# offer. The {T} and sacrifice of a Swamp are still paid, the search finds nothing, and the library is still shuffled (CR 701.24a).
+
+[Bot1 Deck]
+Bog Glider
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Bog Smugglers
+Balduvian Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Bog Glider.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Bog Glider.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bog Smugglers)
+Bot1.Search()
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Bog Glider.Tapped = true
+Bot1.Battlefield.Bog Smugglers = (absent)
+Bot1.Graveyard = Swamp
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

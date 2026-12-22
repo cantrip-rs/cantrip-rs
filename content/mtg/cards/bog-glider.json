@@ -1,0 +1,11 @@
+{
+  "name": "Bog Glider",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Mercenary",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{T}, Sacrifice a land: Search your library for a Mercenary permanent card with mana value 2 or less, put it onto the battlefield, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
