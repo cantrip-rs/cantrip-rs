@@ -1,0 +1,35 @@
+# Illuminate History {2}{R}{R}: "Discard any number of cards, then draw that many cards. Then if there are seven or more cards in your
+# graveyard, create a 3/2 red and white Spirit creature token." On turn 1 the graveyard holds only Black Lotus when the spell resolves
+# (with Island and Forest discarded, it is three), so no token. Mountain and Black Lotus (Red) pay {2}{R}{R}.
+
+[Bot1 Deck]
+Illuminate History
+Black Lotus
+Mountain
+Island
+Forest
+Plains
+Swamp
+Mox Ruby
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Illuminate History.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Forest)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Mox Jet; Mox Ruby; Plains; Swamp
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Count = 1

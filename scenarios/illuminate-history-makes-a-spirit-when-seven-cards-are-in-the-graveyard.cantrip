@@ -1,0 +1,41 @@
+# Illuminate History cast on turn 5 with six cards in hand besides itself. Black Lotus (Red) and Mountain pay {2}{R}{R}. All six cards
+# are discarded, so the graveyard holds Black Lotus plus six cards when the threshold is checked: seven, so a 3/2 red and white Spirit
+# token is created. Six Islands are drawn, so the hand ends with six Islands. Turn 3 draws Mox Ruby and turn 5 draws Mox Jet.
+
+[Bot1 Deck]
+Illuminate History
+Black Lotus
+Mountain
+Island
+Forest
+Plains
+Swamp
+Mox Ruby
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[Bot2.Main1]
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Illuminate History.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Forest; Plains; Swamp; Mox Ruby; Mox Jet)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Graveyard.Count = 8
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Spirit Token.Power = 3
+Bot1.Battlefield.Spirit Token.Toughness = 2
+Bot1.Battlefield.Spirit Token.Colors = Red; White

@@ -1,0 +1,34 @@
+# Illuminate History with "any number" chosen as zero: nothing is discarded, so nothing is drawn, and the graveyard holds only Black Lotus
+# and the spell after it resolves (two, below seven), so no token. Mountain and Black Lotus (Red) pay {2}{R}{R}.
+
+[Bot1 Deck]
+Illuminate History
+Black Lotus
+Mountain
+Island
+Forest
+Plains
+Swamp
+Mox Ruby
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Illuminate History.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Forest; Island; Plains; Swamp
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 1

@@ -1,0 +1,38 @@
+# A card Library of Leng puts on top of the library instead of into the graveyard was still discarded: Bot1 discards two Lightning
+# Bolts, puts one on top, and draws two, that Bolt and a Plains.
+
+[Bot1 Deck]
+Library of Leng
+Illuminate History
+Mox Jet
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Plains
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Library of Leng.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Illuminate History.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt; Lightning Bolt)
+Bot1.Accept
+Bot1.Decline
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Lightning Bolt; Plains
+Bot1.Graveyard = Illuminate History; Lightning Bolt; Black Lotus
