@@ -1,0 +1,12 @@
+{
+  "name": "Vadrok, Apex of Thunder",
+  "manaCost": "{U}{R}{W}",
+  "type": "Legendary Creature — Elemental Dinosaur Cat",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Mutate {1}{W/U}{R}{R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nFlying, first strike\nWhenever this creature mutates, you may cast target noncreature card with mana value 3 or less from your graveyard without paying its mana cost.",
+  "keywords": [
+    "Flying",
+    "FirstStrike"
+  ]
+}
