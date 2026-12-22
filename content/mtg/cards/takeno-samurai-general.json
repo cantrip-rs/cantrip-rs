@@ -1,0 +1,8 @@
+{
+  "name": "Takeno, Samurai General",
+  "manaCost": "{5}{W}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)\nEach other Samurai creature you control gets +1/+1 for each point of bushido it has."
+}

@@ -1,0 +1,61 @@
+# Artificial Evolution changes Samurai to Goblin in Takeno's text (CR 612.1): "Each other Goblin creature you control".
+# Sensei Golden-Tail, a Samurai with bushido 1, was a 3/2 and is a 2/1 again. Raging Goblin (1/1) has no bushido and gets
+# nothing, until the Sensei gives it bushido 1: 2/2.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Raging Goblin
+Sensei Golden-Tail
+Black Lotus
+Takeno, Samurai General
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sensei Golden-Tail.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Takeno, Samurai General.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sensei Golden-Tail.Power = 3
+? Bot1.Battlefield.Raging Goblin.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Takeno, Samurai General)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Samurai)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Sensei Golden-Tail.Power = 2
+? Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Sensei Golden-Tail.Activate(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Sensei Golden-Tail.Power = 2
+Bot1.Battlefield.Sensei Golden-Tail.Toughness = 1
