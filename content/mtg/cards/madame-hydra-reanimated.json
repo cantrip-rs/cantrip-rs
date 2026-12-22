@@ -1,0 +1,11 @@
+{
+  "name": "Madame Hydra, Reanimated",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Human Horror Villain",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nMadame Hydra gets +1/+1 for each creature card in your graveyard.\nWhenever Madame Hydra enters or attacks, mill two cards. (Put the top two cards of your library into your graveyard.)",
+  "keywords": [
+    "Menace"
+  ]
+}

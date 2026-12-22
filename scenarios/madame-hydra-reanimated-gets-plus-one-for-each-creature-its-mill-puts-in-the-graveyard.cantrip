@@ -1,0 +1,48 @@
+# Madame Hydra, Reanimated: "gets +1/+1 for each creature card in your graveyard" (CR 613.4c) and "whenever it enters or attacks, mill two"
+# (CR 701.17a). Bot1 casts it from four Moxes. It enters a 2/2 with nothing in its graveyard; the trigger mills two Ornithopters, so the
+# graveyard holds two creature cards and the layer gives it 4/4 at once: the size is taken after the mill.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Madame Hydra, Reanimated
+Swamp
+Swamp
+Ornithopter
+Ornithopter
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Madame Hydra, Reanimated.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Madame Hydra, Reanimated.Power = 4
+Bot1.Battlefield.Madame Hydra, Reanimated.Toughness = 4
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 9
