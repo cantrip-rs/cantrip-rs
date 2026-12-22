@@ -105,6 +105,18 @@ fn player_puts_subtype_onto_battlefield<const SUBTYPE: u16>(q: &dyn Query, asker
     None
 }
 
+/// "Move a counter from target [permanent] onto a second target [permanent]" (CR 122.5, 608.2d): the kind is chosen as the
+/// ability resolves, among the kinds on the first (the rulings), and one counter of it is removed from the first and put onto
+/// the second. If either target is illegal by now, no counter is removed or put (the rulings, CR 608.2b); a first permanent
+/// with no counters has nothing to move. Which permanents the two targets may be is the card's own. Nesting Grounds and Leech
+/// Bonder print it.
+pub fn move_a_counter_from_first_target_onto_second(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let (Some(from), Some(onto)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
+    let Some(kind) = g.choose_counter_kind(item.controller, item.object, from)? else { return Ok(()) };
+    g.move_counters(from, onto, kind, 1);
+    Ok(())
+}
+
 fn damage_player_unless_minus_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     static QUESTION: Question = Question::new(
         "PutCounter", "put a -1/-1 counter on a creature you control?",
