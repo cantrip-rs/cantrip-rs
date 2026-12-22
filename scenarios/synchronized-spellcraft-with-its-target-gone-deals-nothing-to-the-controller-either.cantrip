@@ -1,0 +1,42 @@
+# Synchronized Spellcraft doesn't resolve once its only target is gone (CR 608.2b): Bot2 sacrifices Memnite to Ashnod's Altar in
+# response, and though Universal Automaton is a party of one, Bot2 is not dealt the 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Synchronized Spellcraft
+Mountain
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Ashnod's Altar
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ashnod's Altar.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Synchronized Spellcraft.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Synchronized Spellcraft; Black Lotus
+Bot2.Life = 20

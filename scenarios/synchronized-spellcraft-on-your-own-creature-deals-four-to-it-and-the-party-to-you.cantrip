@@ -1,0 +1,39 @@
+# Synchronized Spellcraft: "that creature's controller" is whoever controls the target, here its own caster. Bot1 targets its Aegis
+# Turtle (0/5), which survives with exactly 4 damage marked, and two Universal Automatons are a party of two, so Bot1 loses 2 and
+# Bot2 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Universal Automaton
+Aegis Turtle
+Synchronized Spellcraft
+Black Lotus
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Aegis Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Synchronized Spellcraft.Cast(Bot1.Battlefield.Aegis Turtle)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aegis Turtle.Damage = 4
+Bot1.Life = 18
+Bot2.Life = 20
