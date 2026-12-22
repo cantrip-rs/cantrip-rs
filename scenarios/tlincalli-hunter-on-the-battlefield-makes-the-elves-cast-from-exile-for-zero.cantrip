@@ -1,0 +1,114 @@
+# Tlincalli Hunter (CR 118.9): "Once each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from
+# exile." Llanowar Elves dies to Bot2's Bolt on turn 2. On turn 5 Bot1 casts the Hunter from hand for 7. On turn 7 Retrieve Prey
+# exiles the Elves with a permission; the Elves are then cast from exile for {0} (the Hunter is on the battlefield). On turn 9 the
+# second Hunter (exiled by Retrieve Prey) is cast from exile for {0}; Altar of Bhaal, no creature spell, cannot be cast that way
+# from exile.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Tlincalli Hunter
+Forest
+Forest
+Tlincalli Hunter
+Altar of Bhaal
+Island x9
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tlincalli Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tlincalli Hunter.Power = 7
+? Bot1.Battlefield.Tlincalli Hunter.Keywords = Trample
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Tlincalli Hunter.Cast(Ability: Once each turn)
+Bot1.Hand.Tlincalli Hunter.Cast(Ability: Retrieve Prey; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Exile = Llanowar Elves; Tlincalli Hunter
+Bot1.Exile.Llanowar Elves.Cast(Ability: Once each turn)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Tlincalli Hunter.Cast(Ability: Once each turn)
+? Exile = Tlincalli Hunter
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Mana =
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Draw]
+! Bot1.Exile.Tlincalli Hunter.Cast(Ability: Once each turn)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Altar of Bhaal.Cast(Ability: Bone Offering)
+Bot1.Pass
+Bot2.Pass
+? Exile = Tlincalli Hunter; Altar of Bhaal
+! Bot1.Exile.Altar of Bhaal.Cast(Ability: Once each turn)
+Bot1.Exile.Tlincalli Hunter.Cast(Ability: Once each turn)
+Bot1.Pass
+Bot2.Pass
+? Exile = Altar of Bhaal
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Tlincalli Hunter#1.Power = 7
+Bot1.Battlefield.Tlincalli Hunter#2.Power = 7
+Exile = Altar of Bhaal

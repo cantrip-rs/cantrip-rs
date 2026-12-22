@@ -1,0 +1,17 @@
+{
+  "name": "Tlincalli Hunter",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Scorpion Scout",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nOnce each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile.",
+  "keywords": [
+    "Trample"
+  ],
+  "adventure": {
+    "name": "Retrieve Prey",
+    "manaCost": "{1}{G}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Exile target creature card from your graveyard. Until the end of your next turn, you may cast that card. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
