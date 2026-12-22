@@ -1,0 +1,60 @@
+# Auspicious Starrix goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Auspicious Starrix's abilities each time (CR 702.140e), and "whenever this
+# creature mutates" triggers for each of the two (CR 702.140d). X is 1, and then 2, the mutation under the top counted. The
+# first exiles Lightning Bolt and Mox Ruby and puts the Mox onto the battlefield; the second exiles Brainstorm, a Mountain, Dark
+# Ritual and Grizzly Bears, and puts the land and the Bears onto the battlefield (CR 110.4a). The three spells stay in exile,
+# and the Plains on top of the library.
+
+[Bot1 Deck]
+Ornithopter
+Auspicious Starrix
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Forest
+Lightning Bolt
+Mox Ruby
+Brainstorm
+Mountain
+Dark Ritual
+Grizzly Bears
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Auspicious Starrix.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+? Bot1.Battlefield = Black Lotus; Forest; Mox Ruby; Ornithopter
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+
+[Expect]
+Exile = Brainstorm; Dark Ritual; Lightning Bolt
+Bot1.Battlefield = Forest; Grizzly Bears; Mountain; Mox Ruby; Sea-Dasher Octopus
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Library.Count = 21

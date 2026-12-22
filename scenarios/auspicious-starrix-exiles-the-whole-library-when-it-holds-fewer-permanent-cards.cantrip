@@ -1,0 +1,53 @@
+# Auspicious Starrix goes over Ornithopter and finds Mox Ruby; Sea-Dasher Octopus goes over both, and X is 2, but the library
+# holds one permanent card more: Bot1 exiles Brainstorm, Grizzly Bears and Dark Ritual, all that is left, and puts the Bears
+# onto the battlefield.
+
+[Bot1 Deck]
+Ornithopter
+Auspicious Starrix
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Island
+Mox Ruby
+Brainstorm
+Grizzly Bears
+Dark Ritual
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Auspicious Starrix.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Auspicious Starrix.Power = 6
+? Bot1.Library.Count = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Auspicious Starrix; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 0
+Exile = Brainstorm; Dark Ritual
+Bot1.Battlefield = Forest; Grizzly Bears; Mox Ruby; Sea-Dasher Octopus
