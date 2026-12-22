@@ -1,0 +1,6 @@
+{
+  "name": "Into the Night",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "It becomes night. Discard any number of cards, then draw that many cards plus one."
+}
