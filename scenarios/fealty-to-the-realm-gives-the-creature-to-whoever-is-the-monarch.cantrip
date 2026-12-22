@@ -1,0 +1,56 @@
+# While Fealty to the Realm's enters trigger is on the stack there is no monarch, and the static ability does nothing
+# (CR 726.5): Memnite stays Bot2's. Then Bot1 becomes the monarch and controls it. When Bot2 becomes the monarch with
+# Throne of the High City, control goes back at once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Fealty to the Realm
+Island x3
+Island x30
+
+[Bot2 Deck]
+Memnite
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Swamp x3
+Swamp x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fealty to the Realm.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Monarch = (absent)
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Fealty to the Realm.Tapped = false
