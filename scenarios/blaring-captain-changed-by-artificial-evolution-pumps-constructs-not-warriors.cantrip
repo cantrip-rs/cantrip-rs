@@ -1,0 +1,54 @@
+# Artificial Evolution changes Warrior to Construct in Blaring Captain's text (CR 612.2), its type line as well as its
+# ability. Attacking Constructs get +1/+1: the Captain and Memnite do, Defiant Khenra, still a Warrior, does not: 3 + 2 + 2,
+# so Bot2 is at 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Blaring Captain
+Memnite
+Defiant Khenra
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blaring Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Defiant Khenra.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Blaring Captain)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Construct)
+Bot1.Attack(Blaring Captain > Bot2; Defiant Khenra > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Blaring Captain.Power = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Defiant Khenra.Power = 2
