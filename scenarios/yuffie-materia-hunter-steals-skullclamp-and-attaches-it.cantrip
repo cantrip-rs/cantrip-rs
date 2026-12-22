@@ -1,0 +1,46 @@
+# Yuffie's trigger takes Bot2's Skullclamp, an Equipment and a noncreature artifact, and "then" offers the Equipment Bot1 controls by
+# now: the stolen Skullclamp is attached to Yuffie, who deals 4 (20 to 16).
+
+[Bot1 Deck]
+Memnite
+Yuffie, Materia Hunter
+Mountain x20
+
+[Bot2 Deck]
+Skullclamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Skullclamp.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Yuffie, Materia Hunter.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Skullclamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Memnite; Mountain; Mountain; Mountain; Mountain
+Bot1.Battlefield = Mountain; Mountain; Yuffie, Materia Hunter; Skullclamp
+Bot1.Battlefield.Skullclamp.AttachedTo = Yuffie, Materia Hunter
+Bot2.Battlefield = Island

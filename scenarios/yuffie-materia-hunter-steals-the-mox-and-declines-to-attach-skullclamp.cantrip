@@ -1,0 +1,49 @@
+# Yuffie's trigger takes Bot2's Mox Ruby, "then you may attach an Equipment you control": Bot1 attaches none, so its Skullclamp stays
+# unattached and Yuffie deals her printed 3 (20 to 17).
+
+[Bot1 Deck]
+Memnite
+Skullclamp
+Yuffie, Materia Hunter
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Skullclamp.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Yuffie, Materia Hunter.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Memnite; Mountain; Mountain; Mountain
+Bot1.Battlefield = Mountain; Skullclamp; Mountain; Yuffie, Materia Hunter; Mox Ruby
+Bot1.Battlefield.Skullclamp.AttachedTo = (absent)
+Bot2.Battlefield = Island
