@@ -3129,8 +3129,8 @@ mana cost for spells that you cast" (Jodah, Archmage Eternal; Fist of Suns), "yo
 Zombie creature spells you cast" (Rooftop Storm), "you may cast spells from your hand without paying their mana costs"
 (Omniscience) and "you may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If
 you cast a spell this way, you may cast it as though it had flash" (Primal Prayers) are `CardDef::spell_alternatives`
-(`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana or energy (CR
-107.14), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
+(`SpellAlternative`: `applies(q, asker, spell, player)`, `cost`, an `InsteadOfManaCost` of nothing, mana, energy (CR
+107.14) or life equal to the mana value of the face cast (Access Maze, CR 119.4), and `flash`, CR 118.9, 601.2b). Such an ability is a way of paying, not a permission (CR 601.3): it stands beside every
 cast the player may already make of a face for that face's mana cost - from a hand, a graveyard (Yawgmoth's Will, the card's
 own say-so, aftermath, retrace, Lurrus), exile (an Adventure, `ExileCast`, a `PlayPermission`), a library's top - as an
 option of its own (`paid_by`), and the cast goes on as that face's own with that cost as `instead`. A `flash` one's casts are

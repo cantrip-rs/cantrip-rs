@@ -332,10 +332,11 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
             }
             let cost = if let Some((paid, total)) = alternative {
                 // Rooftop Storm's {0} is nothing paid as well; a face whose own cost is {0} is cast the same either way. Energy
-                // paid instead (Primal Prayers' {E}) is a cost, so no cast for nothing: the row's words say it.
+                // or life paid instead (Primal Prayers' {E}, Access Maze) is a cost, so no cast for nothing: the row's words
+                // say it.
                 let face = granted_face.unwrap_or(def);
                 m.without_paying_mana_cost =
-                    paid.energy() == 0 && paid.mana == ManaCost::ZERO && (face.cost != ManaCost::ZERO || !face.has_cost);
+                    paid.energy() == 0 && costs.for_life.is_none() && paid.mana == ManaCost::ZERO && (face.cost != ManaCost::ZERO || !face.has_cost);
                 m.cost_text = total.to_string();
                 paid.mana
             } else if let Some((way, total)) = granted {

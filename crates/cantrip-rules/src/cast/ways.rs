@@ -904,7 +904,7 @@ impl Way {
             way,
             additional: *route.additional,
             additional_choice: route.choice(),
-            life_for_mana_value: route.life(),
+            life_for_mana_value: route.life() || paid_by.is_some_and(|a| a.what.cost.life()),
             alternative: paid_by.map(|a| a.what.cost.cost()),
             paid_by: paid_by.map(|a| (a.grant, a.acquired)),
             flash_alternative: paid_by.filter(|a| a.what.flash).map(|a| a.grant),

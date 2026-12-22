@@ -2615,25 +2615,34 @@ pub enum InsteadOfManaCost {
     /// A cost with more in it than mana and energy: the web-slinging Amazing Spider-Man gives, "{G}{W}{U}, return a tapped
     /// creature you control to its owner's hand" (CR 702.188a). X is 0 (CR 107.3b).
     Cost(Cost),
+    /// "By paying life equal to its mana value rather than paying its mana cost" (Access Maze): life equal to the mana value
+    /// of the face cast (CR 119.4, 709.3a), no mana, and X is 0 (CR 107.3b). As `ExileCast::life_for_mana_value` pays.
+    LifeForManaValue,
 }
 
 impl InsteadOfManaCost {
     /// The mana paid rather than the mana cost.
     pub const fn mana(self) -> ManaCost {
         match self {
-            InsteadOfManaCost::WithoutPaying | InsteadOfManaCost::Energy(_) => ManaCost::ZERO,
+            InsteadOfManaCost::WithoutPaying | InsteadOfManaCost::Energy(_) | InsteadOfManaCost::LifeForManaValue => ManaCost::ZERO,
             InsteadOfManaCost::Mana(mana) => mana,
             InsteadOfManaCost::Cost(cost) => cost.mana,
         }
     }
 
-    /// The whole of what is paid rather than the mana cost: its mana, its energy and anything else it names.
+    /// The whole of what is paid rather than the mana cost: its mana, its energy and anything else it names, but for the life
+    /// `LifeForManaValue` names, which is known only of the spell cast for it (`life`).
     pub const fn cost(self) -> Cost {
         match self {
             InsteadOfManaCost::Energy(n) => Cost::pay_energy(n as u32),
             InsteadOfManaCost::Cost(cost) => cost,
             other => Cost::mana(other.mana()),
         }
+    }
+
+    /// Whether it is life equal to the mana value of the spell cast for it.
+    pub const fn life(self) -> bool {
+        matches!(self, InsteadOfManaCost::LifeForManaValue)
     }
 }
 

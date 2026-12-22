@@ -247,6 +247,19 @@ static FREE_ALTERNATIVE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "You may cast a spell by paying life equal to its mana value rather than paying its mana cost" (Access Maze's kind).
+static LIFE_ALTERNATIVE: CardDef = CardDef {
+    name: "Route Life Alternative",
+    spell_alternatives: &[SpellAlternative {
+        text: "Pay life equal to its mana value rather than its mana cost",
+        applies: spells_you_cast,
+        cost: InsteadOfManaCost::LifeForManaValue,
+        flash: false,
+        kind: WayKind::Other,
+    }],
+    ..FREE_ALTERNATIVE
+};
+
 /// An emblem (CR 114) that gives the spells its owner casts an alternative cost, as Tamiyo, Field Researcher's does.
 static FREE_EMBLEM: CardDef = CardDef { name: "Route Free Emblem", types: TypeSet::NONE, ..FREE_ALTERNATIVE };
 
@@ -647,6 +660,7 @@ fn table() -> &'static CardTable {
             &SELF_EXILE_PROBE,
             &FREE_ALTERNATIVE,
             &FREE_EMBLEM,
+            &LIFE_ALTERNATIVE,
             &SUSPEND_PROBE,
             &ABILITY_PROBE,
             &ABILITY_FREE,
@@ -1007,6 +1021,37 @@ fn each_permission_for_the_top_of_the_library_offers_each_split_half_at_its_own_
     resolve(&mut game);
     assert!(game.log.iter().any(|r| matches!(r.event, Event::Cast(c) if c.from == ZoneKind::Library && c.value(&game) == 4 && c.granted_by().is_some_and(|g| g.object == mana))));
     assert_eq!(game.state.player(ME).life, 20);
+}
+
+/// CR 118.9, 119.4, 709.3a: an alternative cost of life equal to the spell's mana value is offered for each half of a split
+/// card in hand, beside its mana cost, at that half's own mana value; the row says the life; the half cast for it pays that
+/// life and no mana, and one the player has too little life for is not paid.
+#[test]
+fn an_alternative_cost_of_life_is_the_mana_value_of_the_half_cast() {
+    let (mut game, card) = game_with("Route Split Probe", Zone::hand, 4);
+    let payer = put(&mut game, "Route Life Alternative", ME);
+    game.state.update_player(ME, |p| p.life = 3);
+    game.run();
+    let options = casts_of(&game, card);
+    let (for_life, for_mana): (Vec<_>, Vec<_>) = options.iter().partition(|o| o.paid_by.is_some_and(|g| g.object == payer));
+    assert_eq!((for_life.len(), for_mana.len()), (2, 2), "each half, either way");
+    assert!(for_mana.iter().all(|o| cantrip_rules::life_for_cast(&game, game.cards, ME, o).is_none()));
+    let half = |index: u8| (*for_life.iter().find(|o| o.index == index).expect("the half")).clone();
+    let (two, four) = (half(WAY_SPLIT_LEFT), half(WAY_SPLIT_RIGHT));
+    for (option, life) in [(&two, 2), (&four, 4)] {
+        assert_eq!(cantrip_rules::life_for_cast(&game, game.cards, ME, option), Some(life));
+        let costs = cantrip_rules::option_costs(&cantrip_rules::Advice::new(&game), ME, option);
+        assert_eq!((costs.for_life, costs.life), (Some(u32::from(life)), u32::from(life)));
+        assert_eq!(costs.base, ManaCost::ZERO);
+    }
+    assert!(looks(&game, &two) && !looks(&game, &four), "3 life pays 2 and not 4 (CR 119.4)");
+    assert!(!pays(&mut game, &four));
+    assert_eq!(game.state.player(ME).life, 3, "taken back whole (CR 734.1)");
+    take(&mut game, &two);
+    resolve(&mut game);
+    assert_eq!(game.state.player(ME).life, 1);
+    assert_eq!(game.state.player(ME).pool.0[Mana::C as usize], 4, "no mana paid");
+    assert!(game.log.iter().any(|r| matches!(r.event, Event::PaidAlternative { .. })));
 }
 
 /// CR 118.9a: a permission that names its own alternative cost (life for the mana value) opens no other; one that casts for

@@ -1329,7 +1329,8 @@ pub(crate) fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, oth
 }
 
 /// "Pay life equal to its mana value rather than pay its mana cost" (CR 118.9, 119.4): the life, as a cost, for a card or the
-/// face of it cast, its X counted as 0 (CR 107.3). Bolas's Citadel's rule and Inside Information's permission pay it.
+/// face of it cast, its X counted as 0 (CR 107.3). Bolas's Citadel's rule, Inside
+/// Information's permission and Access Maze's alternative cost pay it.
 pub(crate) fn life_for_mana_value(def: &CardDef) -> Cost {
     Cost::pay_life(def.cost.mana_value())
 }

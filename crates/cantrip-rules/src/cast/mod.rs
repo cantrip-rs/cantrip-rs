@@ -119,7 +119,8 @@ pub(crate) struct CastBy {
     additional: Cost,
     /// The ways of paying what that adds where it is one of several (`GrantedWay::additional_choice`): the caster chooses one.
     pub(crate) additional_choice: &'static [ExtraCost],
-    /// Life equal to the face's mana value rather than its mana cost (CR 118.9, 119.4): Inside Information, Bolas's Citadel.
+    /// Life equal to the face's mana value rather than its mana cost (CR 118.9, 119.4): Inside Information, Bolas's Citadel,
+    /// or the alternative cost another object gives (Access Maze).
     pub(crate) life_for_mana_value: bool,
     /// What an alternative cost another object gives has paid rather than the mana cost (CR 118.9, `ActionOption::paid_by`).
     alternative: Option<Cost>,

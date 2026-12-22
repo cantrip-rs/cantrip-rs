@@ -821,13 +821,13 @@ fn asked_player(state: &GameState) -> PlayerId {
 }
 
 /// The life a cast pays instead of its mana cost (CR 118.9, 119.4), for the menu row and the seats that weigh it: a
-/// permission's life equal to the face's mana value (Inside Information, Bolas's Citadel's for the top of the library). None
-/// for a cast paid in mana.
+/// permission's life equal to the face's mana value (Inside Information, Bolas's Citadel's for the top of the library), or
+/// that of an alternative cost another object gives (Access Maze). None for a cast paid in mana.
 pub fn life_for_cast(q: &dyn Query, cards: &CardTable, player: PlayerId, option: &ActionOption) -> Option<u8> {
     let card = option.source?;
-    let way = Way::named(q, cards, player, card, option.index, option.granted_by, None)?;
-    let By::Route(route) = way.by else { return None };
-    route.life().then(|| u8::try_from(life_for_mana_value(way.face).life()).unwrap_or(u8::MAX))
+    let way = Way::named(q, cards, player, card, option.index, option.granted_by, option.paid_by)?;
+    let life = way.paid_by.is_some_and(|a| a.what.cost.life()) || matches!(way.by, By::Route(route) if route.life());
+    life.then(|| u8::try_from(life_for_mana_value(way.face).life()).unwrap_or(u8::MAX))
 }
 
 /// The text an option is matched by and a menu row shows: an alternative cost's, a granted way's or an ability's. A cast a
