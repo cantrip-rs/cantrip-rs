@@ -1,0 +1,39 @@
+# Killer Whale ({3}{U}{U} 3/5; {U}: flying until end of turn). Cast on turn 1 with Black Lotus blue, a Mountain and Mox Ruby. On turn 3 the
+# Mountain and the Mox are the only sources untapped: {U} can't be paid from red mana, so the ability is refused (CR 602.2b). Bot1 then plays
+# an Island and pays {U} from it.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Killer Whale
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Killer Whale.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Killer Whale.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Killer Whale.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Killer Whale.Power = 3
+Bot1.Battlefield.Killer Whale.Toughness = 5

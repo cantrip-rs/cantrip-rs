@@ -1,0 +1,53 @@
+# Hold the Line ({1}{W}{W}, instant): "Blocking creatures get +7/+7 until end of turn." Bot2 blocks Bot1's attacking Ornithopter with
+# Ornithopter#1; the blocker becomes 7/9 and its unblocking twin Ornithopter#2 stays 0/2. Both return to 0/2 at cleanup (CR 509.1, 611.2c, 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Hold the Line
+Ornithopter
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+Bot2.Block(Ornithopter#1 > Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Hold the Line.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter#1.Power = 7
+? Bot2.Battlefield.Ornithopter#1.Toughness = 9
+? Bot2.Battlefield.Ornithopter#2.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter#1.Power = 0
+Bot2.Battlefield.Ornithopter#1.Toughness = 2
+Bot2.Battlefield.Ornithopter#2.Toughness = 2
+Bot2.Life = 20

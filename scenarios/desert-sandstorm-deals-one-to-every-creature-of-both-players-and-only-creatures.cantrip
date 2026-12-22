@@ -1,0 +1,50 @@
+# Desert Sandstorm ({2}{R}): "deals 1 damage to each creature." Bot1 has Memnite (1/1), Ornithopter (0/2) and Fanatic of Rhonas (1/4);
+# Bot2 casts it with its own Ornithopter in play. Memnite dies (1 is lethal to toughness 1), the Ornithopters and the Fanatic
+# survive with 1 damage each (1 is not lethal to 2 or 4), and no player or Mox (artifacts that are not creatures) is touched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Ornithopter
+Memnite
+Fanatic of Rhonas
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Ornithopter
+Desert Sandstorm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fanatic of Rhonas.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Desert Sandstorm.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Ornithopter; Fanatic of Rhonas
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Fanatic of Rhonas.Damage = 1
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Life = 20
+Bot2.Battlefield = Mountain; Mox Ruby; Mox Jet; Ornithopter
+Bot2.Graveyard = Desert Sandstorm
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Life = 20

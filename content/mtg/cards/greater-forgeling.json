@@ -1,0 +1,8 @@
+{
+  "name": "Greater Forgeling",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "{1}{R}: This creature gets +3/-3 until end of turn."
+}

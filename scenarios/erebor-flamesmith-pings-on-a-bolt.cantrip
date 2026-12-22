@@ -1,0 +1,36 @@
+# Erebor Flamesmith ({1}{R} 2/1): whenever you cast an instant or sorcery, it deals 1 damage to each opponent. Black Lotus red (three) plus
+# nothing else casts the Flamesmith on turn 1. On turn 3 Bot1 casts Lightning Bolt at Bot2 (3) and the Flamesmith trigger deals 1: Bot2 at 16.
+
+[Bot1 Deck]
+Black Lotus
+Erebor Flamesmith
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Erebor Flamesmith.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Erebor Flamesmith.Power = 2

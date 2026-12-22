@@ -1,0 +1,8 @@
+{
+  "name": "Killer Whale",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Whale",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "{U}: This creature gains flying until end of turn."
+}

@@ -1,0 +1,41 @@
+# Wall of Faith is defender: its {W} ability gives +0/+1 only until end of turn, and it still cannot attack (CR 611.2a, 702.3b).
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Wall of Faith
+Ornithopter
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wall of Faith.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+Bot1.Battlefield.Wall of Faith.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Faith.Toughness = 6
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Wall of Faith.Toughness = 5
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Faith > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[Expect]
+Bot1.Battlefield.Wall of Faith.Toughness = 5
+Bot2.Life = 20
+Bot1.Battlefield.Wall of Faith.Power = 0

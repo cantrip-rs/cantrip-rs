@@ -1,0 +1,32 @@
+# Hornet Sting (1 damage to any target) aimed at Bot1's own Returned Phalanx (3/3): it has exactly 1 damage marked and survives.
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Returned Phalanx
+Hornet Sting
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Returned Phalanx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hornet Sting.Cast(Bot1.Battlefield.Returned Phalanx)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Returned Phalanx.Damage = 1
+[Expect]
+Bot1.Battlefield.Returned Phalanx.Power = 3
+Bot1.Graveyard = Hornet Sting
+Bot2.Life = 20

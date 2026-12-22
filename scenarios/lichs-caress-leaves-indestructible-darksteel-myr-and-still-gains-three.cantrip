@@ -1,0 +1,44 @@
+# Lich's Caress targets an indestructible Darksteel Myr: the Myr survives the destroy, and Bot1 still gains 3 life (20 to 23).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Lich's Caress
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lich's Caress.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Toughness = 1
+Bot1.Life = 23

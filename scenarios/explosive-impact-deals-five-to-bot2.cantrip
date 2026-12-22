@@ -1,0 +1,30 @@
+# Explosive Impact ({5}{R}, 5 damage to any target). Lotus (Black, 3) plus Ruby, Pearl and Sapphire (3) pay six on turn 3. Bot2 goes 20 -> 15.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Explosive Impact
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explosive Impact.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 15

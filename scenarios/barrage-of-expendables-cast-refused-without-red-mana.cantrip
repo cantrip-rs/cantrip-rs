@@ -1,0 +1,24 @@
+# Barrage of Expendables ({R}): refused without red mana. Enough mana is on the battlefield for the whole cost (1 mana), but one of the red pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a red source is cast next and the Barrage of Expendables is paid for exactly.
+
+[Bot1 Deck]
+Barrage of Expendables
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Barrage of Expendables.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barrage of Expendables.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Barrage of Expendables.Tapped = false

@@ -1,0 +1,35 @@
+# Killing Kataki, War's Wage in response to Bot1's Memnite upkeep trigger does not remove the trigger (CR 113.7a). Bot1 has no mana to pay
+# the {1}, so the trigger resolves and sacrifices the Memnite even though Kataki is already in the graveyard. Bot2 uses Shock (red from Black Lotus).
+[Bot1 Deck]
+Black Lotus
+Kataki, War's Wage
+Memnite
+Island x17
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kataki, War's Wage.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Kataki, War's Wage)
+Bot2.Pass
+Bot1.Pass
+! Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard.Memnite.Power = 1
+Bot1.Graveyard.Kataki, War's Wage.Power = 2
+Bot1.Battlefield.Count = 0

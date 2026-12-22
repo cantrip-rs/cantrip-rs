@@ -1,0 +1,6 @@
+{
+  "name": "Fires of Undeath",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Fires of Undeath deals 2 damage to any target.\nFlashback {5}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

@@ -1,0 +1,33 @@
+# Boon of Emrakul ({2}{B}): Mox Jet (B) and Mox Sapphire (U) are the only sources, two mana, one short. Both are activated and nothing else is
+# left. The aura is refused and Bot2's Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Boon of Emrakul
+Island x17
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}
+! Bot1.Hand.Boon of Emrakul.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

@@ -1,0 +1,38 @@
+# Tremor with no creature on the battlefield resolves and does nothing but go to the graveyard (CR 608.2c).
+[Bot1 Deck]
+Mountain
+Tremor
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Tremor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Tremor

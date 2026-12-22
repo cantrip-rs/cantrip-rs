@@ -1,0 +1,33 @@
+# Cudgel Troll's regeneration costs {G} specifically (CR 107.4a, 602.2b). The Troll is cast on turn 1 with Mountain and Black Lotus (three green).
+# On turn 3 the Mountain's {R} is the only mana there is (Mox Emerald is still in hand), so the activation is refused although the Troll
+# is on the battlefield; once Mox Emerald is cast and adds {G} the activation is offered.
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Cudgel Troll
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cudgel Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Cudgel Troll.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Cudgel Troll.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Cudgel Troll.Power = 4

@@ -1,0 +1,47 @@
+# Inspiration ({3}{U}): "Target player draws two cards." (CR 121.1). Cast at Bot2 on turn 1, Bot2's hand of seven becomes nine; and at itself on turn 3 (Bot1's hand, three cards
+# (Inspiration, an Island and the turn's draw) before the cast, ends at four) while Bot2's Memnite, a permanent that is no player, is refused as the target (CR 115.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Inspiration
+Inspiration
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Inspiration.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 9
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Inspiration.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Hand.Count = 3
+Bot1.Hand.Inspiration.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Inspiration; Inspiration

@@ -1,0 +1,65 @@
+# Herd Gnarr (2/2) gets +2/+2 until end of turn when another creature its controller controls enters: Bot1's Elvish Mystic on
+# turn 3 makes it 4/4, while Bot2's Elvish Mystic on turn 2 does not touch it, and it is back to 2/2 on turn 5 (CR 603.2, 611.2a).
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Elvish Mystic
+Herd Gnarr
+Mox Sapphire
+Plains x8
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Herd Gnarr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herd Gnarr.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+? Bot1.Battlefield.Herd Gnarr.Power = 2
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herd Gnarr.Power = 4
+? Bot1.Battlefield.Herd Gnarr.Toughness = 4
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Herd Gnarr.Power = 2
+Bot1.Battlefield.Herd Gnarr.Toughness = 2
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Elvish Mystic.Toughness = 1
+Bot2.Battlefield.Elvish Mystic.Power = 1

@@ -1,0 +1,45 @@
+# Goblin Commando's trigger uses last-known information if its source has left (CR 608.2h, 113.7a): with the trigger on the stack,
+# Bot1 exiles the Commando with Swords to Plowshares (Bot1 gains its power, 2). The Ornithopter (0/2) still takes 2 and dies.
+[Bot1 Deck]
+Mox Pearl
+Mountain
+Black Lotus
+Goblin Commando
+Swords to Plowshares
+Mountain x4
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ornithopter)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Goblin Commando)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Goblin Commando
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 22

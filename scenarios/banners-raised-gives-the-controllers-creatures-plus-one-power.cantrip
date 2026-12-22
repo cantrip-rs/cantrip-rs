@@ -1,0 +1,45 @@
+# Banners Raised gives Bot1's creatures +1/+0 until end of turn, so Bot1's Memnite becomes 2/1 and Bot2's Memnite stays 1/1 (CR 611.2c); on turn 5 the bonus is gone and it is 1/1 again (CR 514.2).
+[Bot1 Deck]
+Mountain
+Banners Raised
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Banners Raised.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Power = 1

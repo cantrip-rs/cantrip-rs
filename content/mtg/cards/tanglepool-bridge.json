@@ -1,0 +1,8 @@
+{
+  "name": "Tanglepool Bridge",
+  "type": "Artifact Land",
+  "oracleText": "This land enters tapped.\nIndestructible\n{T}: Add {G} or {U}.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

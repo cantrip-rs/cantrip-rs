@@ -1,0 +1,54 @@
+# Durable Coilbug ({1}{B}): "{4}{B}: Return this card from your graveyard to your hand" (CR 113.6m). The Coilbug is cast on turn 1 with Mox Jet and Mox Pearl; Bot2's Lightning Bolt kills it on
+# turn 2. On turn 3 the two Moxen are the only mana ({B}{W}) and the ability is refused; Mox Ruby is cast (3 mana) and it is refused, Mox Sapphire is cast (4 mana, {B}{W}{R}{U}) and it is
+# refused, and with Mox Emerald, the fifth mana, it is paid exactly ({4}{B}) and the Coilbug is back in hand (the hand goes from 5 cards to 2 after the three Moxen, then 3) and out of the graveyard.
+
+[Bot1 Deck]
+Durable Coilbug
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Durable Coilbug.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Durable Coilbug)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Durable Coilbug
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.Durable Coilbug.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Durable Coilbug.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Durable Coilbug.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Durable Coilbug.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard =
+Bot1.Hand.Count = 3

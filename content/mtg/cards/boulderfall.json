@@ -1,0 +1,6 @@
+{
+  "name": "Boulderfall",
+  "manaCost": "{6}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Boulderfall deals 5 damage divided as you choose among any number of targets."
+}

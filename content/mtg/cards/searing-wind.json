@@ -1,0 +1,6 @@
+{
+  "name": "Searing Wind",
+  "manaCost": "{8}{R}",
+  "type": "Instant",
+  "oracleText": "Searing Wind deals 10 damage to any target."
+}

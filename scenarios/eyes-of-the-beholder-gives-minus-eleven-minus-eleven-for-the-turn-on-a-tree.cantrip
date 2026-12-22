@@ -1,0 +1,49 @@
+# Eyes of the Beholder ({4}{B}{B} instant): target creature gets -11/-11 until end of turn. Bot2's Tree of Perdition (0/13) is exactly -11/2 for the turn, so it survives, and is 0/13 again on turn 4
+# (CR 514.2); a player is refused (CR 115.1). Paid with a Black Lotus (BBB), Mox Jet, Mox Ruby and Mox Pearl (six mana).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Eyes of the Beholder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Tree of Perdition
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Tree of Perdition.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Eyes of the Beholder.Cast(Bot2)
+Bot1.Hand.Eyes of the Beholder.Cast(Bot2.Battlefield.Tree of Perdition)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Tree of Perdition.Power = -11
+? Bot2.Battlefield.Tree of Perdition.Toughness = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Tree of Perdition.Power = 0
+
+[Expect]
+Bot2.Battlefield.Tree of Perdition.Toughness = 13
+Bot1.Graveyard = Eyes of the Beholder; Black Lotus

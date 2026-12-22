@@ -1,0 +1,8 @@
+{
+  "name": "Jousting Dummy",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Scarecrow Knight",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{3}: This creature gets +1/+0 until end of turn."
+}

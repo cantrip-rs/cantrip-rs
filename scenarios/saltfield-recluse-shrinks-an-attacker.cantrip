@@ -1,0 +1,42 @@
+# Saltfield Recluse ({2}{W} 1/2; {T}: target creature gets -2/-0). Cast on turn 1 with Black Lotus mana (three white). On turn 3 a player
+# (Bot2) is refused as its target, and it taps to give Bot2's Grizzly Bears -2/-0, making them 0/2 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Saltfield Recluse
+Plains x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Saltfield Recluse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Saltfield Recluse.Activate(Bot2)
+Bot1.Battlefield.Saltfield Recluse.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Saltfield Recluse.Tapped = true

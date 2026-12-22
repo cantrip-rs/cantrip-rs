@@ -1,0 +1,43 @@
+# Wu Admiral's bonus counts only an opponent's Island: Bot1's own Islands leave it 3/3 while Bot2 plays only Mountains (CR 604.1, 613.4c).
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Wu Admiral
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wu Admiral.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Bot1.Battlefield.Wu Admiral.Power = 3
+? Bot1.Battlefield.Wu Admiral.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Wu Admiral.Power = 3
+[Expect]
+Bot1.Battlefield.Wu Admiral.Power = 3
+Bot1.Battlefield.Wu Admiral.Toughness = 3

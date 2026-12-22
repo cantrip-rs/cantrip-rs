@@ -1,0 +1,41 @@
+# Heavy Ballista's target must be an attacking or blocking creature. On turn 3 Bot2's Ornithopter is neither, so the activation
+# is refused even though the Ballista is untapped and no longer summoning sick (CR 601.2c, 115.1).
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Heavy Ballista
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heavy Ballista.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Heavy Ballista.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Heavy Ballista.Power = 2
+Bot1.Battlefield.Heavy Ballista.Damage = 0

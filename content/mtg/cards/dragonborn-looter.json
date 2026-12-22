@@ -1,0 +1,8 @@
+{
+  "name": "Dragonborn Looter",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Dragon Rogue",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}, {T}: Draw a card, then discard a card."
+}

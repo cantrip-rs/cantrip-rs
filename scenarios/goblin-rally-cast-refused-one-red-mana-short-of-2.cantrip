@@ -1,0 +1,38 @@
+# Goblin Rally ({3}{R}{R}): refused without red mana. Enough mana is on the battlefield for the whole cost (5 mana), but one of the red pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a red source is cast next and the Goblin Rally is paid for exactly.
+
+[Bot1 Deck]
+Goblin Rally
+Mox Pearl
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Goblin Rally.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Rally.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Goblin Rally
+Bot1.Battlefield.Goblin Token#4.Power = 1
+Bot1.Battlefield.Goblin Token#5 = (absent)

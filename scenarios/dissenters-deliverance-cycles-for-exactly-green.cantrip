@@ -1,0 +1,28 @@
+# Dissenter's Deliverance has "Cycling {G}" ({G}, Discard this card: Draw a card, CR 702.29a). With only a white source (Mox Pearl) the cycling is refused; once Mox Emerald is in play its single green mana pays it (CR 602.2b): the card is in the graveyard, a card is drawn (7 - 2 Moxen = 5 cards, cycling is discard one, draw one) and the pool is empty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Dissenter's Deliverance
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Dissenter's Deliverance.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Dissenter's Deliverance.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Dissenter's Deliverance
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Mox Pearl.Tapped = false

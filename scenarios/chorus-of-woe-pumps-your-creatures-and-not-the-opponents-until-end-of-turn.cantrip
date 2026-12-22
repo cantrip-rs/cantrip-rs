@@ -1,0 +1,53 @@
+# Chorus of Woe ({B}): "Creatures you control get +1/+0 until end of turn." It is a sorcery, so it is refused on Bot2's turn 4 and cast on turn 5. Bot1 and Bot2 each control a Grizzly Bears (2/2, Bot2's put in with Black Lotus). When it resolves Bot1's Bears is 3/2 and Bot2's stays 2/2 (CR 611.2c); on a later turn Bot1's Bears is 2/2 again (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Mox Pearl
+Chorus of Woe
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.Main1]
+! Bot1.Hand.Chorus of Woe.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chorus of Woe.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Chorus of Woe
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Scare Tactics",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +1/+0 until end of turn."
+}

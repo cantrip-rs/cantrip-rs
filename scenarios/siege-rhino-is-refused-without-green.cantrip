@@ -1,0 +1,29 @@
+# Siege Rhino ({1}{W}{B}{G}): with Mox Pearl, Mox Jet and Mox Sapphire all activated the pool is W B U, one short and with no green.
+# No other source is left (no Mox Emerald in the deck), so the cast is refused and both players stay at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Siege Rhino
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{B}
+! Bot1.Hand.Siege Rhino.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Siege Rhino = (absent)

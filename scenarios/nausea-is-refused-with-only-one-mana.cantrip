@@ -1,0 +1,20 @@
+# Nausea costs {1}{B}. Only Mox Jet is on the battlefield (1 mana), so the cast is refused and Ornithopter stays at toughness 2.
+[Bot1 Deck]
+Mox Jet
+Ornithopter
+Nausea
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Nausea.Cast(Mana: short)
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2

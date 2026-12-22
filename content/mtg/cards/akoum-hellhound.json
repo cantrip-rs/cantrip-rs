@@ -1,0 +1,8 @@
+{
+  "name": "Akoum Hellhound",
+  "manaCost": "{R}",
+  "type": "Creature — Elemental Dog",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn."
+}

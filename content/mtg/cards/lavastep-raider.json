@@ -1,0 +1,8 @@
+{
+  "name": "Lavastep Raider",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{2}{R}: This creature gets +2/+0 until end of turn."
+}

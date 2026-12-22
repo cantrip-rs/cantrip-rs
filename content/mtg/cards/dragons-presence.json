@@ -1,0 +1,6 @@
+{
+  "name": "Dragon's Presence",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Dragon's Presence deals 5 damage to target attacking or blocking creature."
+}

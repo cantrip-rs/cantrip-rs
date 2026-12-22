@@ -1,0 +1,28 @@
+# Elite Arrester ({W} 0/3; {1}{U}, {T}: tap target creature). Cast on turn 1 with a Plains, with Mox Sapphire and Mox Pearl untapped, so
+# {1}{U} could be paid. Its {T} ability is refused for all that: the Arrester came under Bot1's control this turn and is summoning sick
+# (CR 302.6), so nothing is tapped. The Arrester stays untapped.
+
+[Bot1 Deck]
+Plains
+Elite Arrester
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Arrester.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elite Arrester.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Elite Arrester.Tapped = false
+Bot1.Life = 20
+Bot2.Life = 20

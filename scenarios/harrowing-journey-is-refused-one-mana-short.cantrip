@@ -1,0 +1,30 @@
+# Harrowing Journey ({4}{B}): Black Lotus (BBB) and Mox Jet (B) give four black, one short, and every source is activated (Mox Pearl is not in
+# the deck). The cast is refused and Bot1 stays at 20 with 13 cards in the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Harrowing Journey
+Island x4
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{B}{B}{B}
+! Bot1.Hand.Harrowing Journey.Cast(Bot1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Count = 13

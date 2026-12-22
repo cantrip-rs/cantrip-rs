@@ -1,0 +1,43 @@
+# Arcane Encyclopedia ({3} artifact): {3}, {T}: draw a card. Cast on turn 1 with Black Lotus and two Moxen. On turn 3 the
+# ability is refused with two mana and no land in play, and paid with an Island played that turn (CR 602.2b, 602.5).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Arcane Encyclopedia
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Encyclopedia.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Arcane Encyclopedia.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Arcane Encyclopedia.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcane Encyclopedia.Tapped = true
+? Bot1.Hand.Count = 4

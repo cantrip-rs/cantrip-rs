@@ -1,0 +1,44 @@
+# Weaselback Redcap ({R}, 1/1): "{1}{R}: +2/+0 until end of turn." One pump on turn 3 (two of three mana) makes it 3/1; 1/1 on turn 4.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Weaselback Redcap
+Sol Ring
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Weaselback Redcap.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Weaselback Redcap.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Weaselback Redcap.Power = 3
+? Bot1.Battlefield.Weaselback Redcap.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Weaselback Redcap.Power = 1
+Bot1.Battlefield.Weaselback Redcap.Toughness = 1

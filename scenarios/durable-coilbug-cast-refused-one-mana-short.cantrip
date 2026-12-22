@@ -1,0 +1,24 @@
+# Durable Coilbug ({1}{B}): refused one mana short. The sources on the battlefield give 1 of the 2 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Durable Coilbug is then paid for exactly.
+
+[Bot1 Deck]
+Durable Coilbug
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Durable Coilbug.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Durable Coilbug.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Durable Coilbug.Tapped = false

@@ -1,0 +1,36 @@
+# Magma Spray deals 2 to Hematite Golem (1/4): it survives with 2 damage marked for this turn and is not exiled, since
+# it would not die (CR 120.3, 614.6). Cleanup removes the damage on turn 4.
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mountain
+Hematite Golem
+Magma Spray
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hematite Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Magma Spray.Cast(Bot1.Battlefield.Hematite Golem)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hematite Golem.Damage = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Hematite Golem.Damage = 0
+
+[Expect]
+Bot1.Battlefield.Hematite Golem.Toughness = 4

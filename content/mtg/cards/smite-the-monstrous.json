@@ -1,0 +1,6 @@
+{
+  "name": "Smite the Monstrous",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with power 4 or greater."
+}

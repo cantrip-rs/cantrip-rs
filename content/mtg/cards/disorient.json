@@ -1,0 +1,6 @@
+{
+  "name": "Disorient",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -7/-0 until end of turn."
+}

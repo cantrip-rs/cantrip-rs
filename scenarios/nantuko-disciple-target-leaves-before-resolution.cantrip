@@ -1,0 +1,49 @@
+# Nantuko Disciple's {G},{T} ability targets Bot2's Ornithopter; Bot2 Lightning Bolts its own Ornithopter in response, so the target is gone
+# when the ability resolves and it does nothing (CR 608.2b). The cost ({G} from Forest and the {T}) was already paid: the Disciple is tapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nantuko Disciple
+Forest
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Mountain
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nantuko Disciple.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Nantuko Disciple.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot1.Battlefield.Nantuko Disciple.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Nantuko Disciple.Tapped = true

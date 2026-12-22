@@ -1,0 +1,6 @@
+{
+  "name": "Explosive Impact",
+  "manaCost": "{5}{R}",
+  "type": "Instant",
+  "oracleText": "Explosive Impact deals 5 damage to any target."
+}

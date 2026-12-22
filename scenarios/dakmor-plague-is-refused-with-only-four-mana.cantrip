@@ -1,0 +1,29 @@
+# Dakmor Plague costs five mana: Black Lotus (BBB) and Mox Jet (B) make only four, and nothing else is on the battlefield, so the cast is refused.
+# Nothing is damaged and the Memnite stays on the battlefield.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Dakmor Plague
+Island x21
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Dakmor Plague.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Power = 1

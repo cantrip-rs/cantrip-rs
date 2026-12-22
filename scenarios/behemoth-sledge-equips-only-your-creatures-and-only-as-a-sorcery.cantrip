@@ -1,0 +1,58 @@
+# Behemoth Sledge ({1}{G}{W}, Equip {3}) equips only a creature its controller controls, and only at sorcery speed (CR
+# 702.6a, 701.3a). On Bot2's turn 2, while Bot2's Ornithopter spell is on the stack, Bot1 cannot equip its own Ornithopter
+# (sorcery speed) or Bot2's Ornithopter (not Bot1's creature). On turn 3 Bot1 cannot equip Bot2's Ornithopter, then equips its
+# own: the 0/2 becomes 2/4 (Behemoth Sledge gives +2/+2), so the power is 2.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Behemoth Sledge
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Behemoth Sledge.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Behemoth Sledge.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Behemoth Sledge.Activate(Bot2.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Behemoth Sledge.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

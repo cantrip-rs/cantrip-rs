@@ -1,0 +1,49 @@
+# Righteous Blow {W} deals 2 to target attacking or blocking creature (Oracle). Ageless Guardian (1/4) survives with 2 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Righteous Blow
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Ageless Guardian
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ageless Guardian > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Righteous Blow.Cast(Bot2.Battlefield.Ageless Guardian)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ageless Guardian.Damage = 2

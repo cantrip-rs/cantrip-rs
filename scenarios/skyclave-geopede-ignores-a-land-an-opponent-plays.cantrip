@@ -1,0 +1,27 @@
+# Skyclave Geopede's landfall needs a land "you control": Bot2's Island on turn 2 leaves Bot1's 3/1 Geopede unchanged.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Skyclave Geopede
+Island x3
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Skyclave Geopede.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Skyclave Geopede.Power = 3
+Bot1.Battlefield.Skyclave Geopede.Toughness = 1

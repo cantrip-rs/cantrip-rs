@@ -1,0 +1,56 @@
+# Flame-Blessed Bolt deals 2 damage to target creature or planeswalker; if that would die this turn it is exiled instead (CR 614.1a).
+# Bot2's Liliana of the Veil (loyalty 3) takes 2 and is left at 1. Lightning Bolt then deals 3 to her the same turn: she would die, so
+# she is exiled, not put in the graveyard. Bot2 casts her with Black Lotus (black x3) on turn 2.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Flame-Blessed Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Flame-Blessed Bolt.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Exile = Liliana of the Veil
+? Bot2.Graveyard = Black Lotus
+? Bot1.Graveyard = Lightning Bolt; Flame-Blessed Bolt
+[Expect]
+Exile = Liliana of the Veil
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard = Lightning Bolt; Flame-Blessed Bolt

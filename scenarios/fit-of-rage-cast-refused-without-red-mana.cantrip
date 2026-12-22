@@ -1,0 +1,32 @@
+# Fit of Rage ({1}{R}): refused without red mana. Enough mana is on the battlefield for the whole cost (2 mana), but one of the red pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a red source is cast next and the Fit of Rage is paid for exactly.
+
+[Bot1 Deck]
+Fit of Rage
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Fit of Rage.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fit of Rage.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Fit of Rage
+Bot2.Battlefield.Memnite.Power = 4

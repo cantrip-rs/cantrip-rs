@@ -1,0 +1,50 @@
+# Vedalken Entrancer mills a library with exactly one card: Bot2 has 10 cards, two draws by turn 4 leave one, and the
+# turn-5 activation mills that one card into the graveyard, and Bot2 does not lose (CR 701.17b, 704.5b: losing needs a draw from an empty library).
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Jet
+Vedalken Entrancer
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vedalken Entrancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot2.Library.Count = 1
+Bot1.Battlefield.Vedalken Entrancer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 0
+Bot2.Life = 20

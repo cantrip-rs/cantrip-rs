@@ -1,0 +1,34 @@
+# Steam Blast ({2}{R}): "deals 2 damage to each creature and each player." Mox Ruby (R), Mox Pearl (W) and Mox Sapphire (U) pay the three mana.
+# Bot1's Ornithopter (0/2) and Bot2's Memnite both die; both players go to 18 (CR 120.2, CR 704.5g).
+[Bot1 Deck]
+Ornithopter
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Steam Blast
+Island x20
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steam Blast.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Graveyard = Ornithopter; Steam Blast

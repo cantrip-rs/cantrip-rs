@@ -1,0 +1,32 @@
+# A creature that came under its controller's control this turn cannot use a {T} ability (CR 302.6).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Boa Constrictor
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boa Constrictor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Boa Constrictor.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Boa Constrictor.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boa Constrictor.Power = 6
+[Expect]
+Bot1.Battlefield.Boa Constrictor.Power = 6
+Bot1.Battlefield.Boa Constrictor.Tapped = true

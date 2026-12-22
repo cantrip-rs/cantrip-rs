@@ -1,0 +1,8 @@
+{
+  "name": "Centaur Nurturer",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Centaur Druid",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you gain 3 life.\n{T}: Add one mana of any color."
+}

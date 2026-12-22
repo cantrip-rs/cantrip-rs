@@ -1,0 +1,52 @@
+# Checkpoint Officer ({1}{W}, {T}: tap target creature): the Officer is cast on turn 1 with a Black Lotus (WWW, {1}{W} paid). On turn 3 only Mox Jet's {B} (one mana)
+# and then Mox Jet and Mox Ruby ({B}{R}, two mana but no white) are refused (CR 602.2b); the Mox Pearl is held back until after those refusals, because an untapped Pearl counts
+# as available mana. With Pearl's {W} added a player is still refused (CR 115.1) and Bot2's Ornithopter is tapped, the Officer tapped as part of the cost (CR 602.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Checkpoint Officer
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Checkpoint Officer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Checkpoint Officer.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Checkpoint Officer.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Checkpoint Officer.Activate(Bot2)
+Bot1.Battlefield.Checkpoint Officer.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Checkpoint Officer.Tapped = true
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,11 @@
+{
+  "name": "Devouring Swarm",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Insect",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nSacrifice a creature: This creature gets +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

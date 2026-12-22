@@ -1,0 +1,59 @@
+# State-based actions put an Equipment whose creature has left the battlefield unattached, not into the graveyard (CR
+# 704.5n). Behemoth Sledge makes the 0/2 Ornithopter a 2/4, so one Lightning Bolt (3) does not kill it: Bot2 casts two
+# (3 + 3 = 6 damage, lethal to 4 toughness), and the Ornithopter dies while Behemoth Sledge stays, attached to nothing.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Behemoth Sledge
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Behemoth Sledge.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Behemoth Sledge.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Behemoth Sledge.AttachedTo = Ornithopter
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Behemoth Sledge.AttachedTo = (absent)
+Bot1.Battlefield.Behemoth Sledge.Tapped = false

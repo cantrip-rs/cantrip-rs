@@ -1,0 +1,45 @@
+# Gravel-Hide Goblin (2/1, {1}{R}): "{3}{G}: This creature gets +2/+2 until end of turn." Cast with Black Lotus and Sol Ring;
+# one pump paid by Forest, Sol Ring and Mox Ruby makes it 4/3; the bonus is lost at cleanup (CR 602.2, 611.2a, 514.2).
+# With three mana in the pool (Forest, Sol Ring) and nothing else untapped the pump is one short and refused; Mox Ruby, cast only now, makes the fourth (CR 602.2b).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Sol Ring
+Mountain
+Gravel-Hide Goblin
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Gravel-Hide Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravel-Hide Goblin.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Gravel-Hide Goblin.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gravel-Hide Goblin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravel-Hide Goblin.Power = 4
+? Bot1.Battlefield.Gravel-Hide Goblin.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Gravel-Hide Goblin.Power = 2
+? Bot1.Battlefield.Gravel-Hide Goblin.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Gravel-Hide Goblin.Power = 2
+Bot1.Battlefield.Gravel-Hide Goblin.Toughness = 1

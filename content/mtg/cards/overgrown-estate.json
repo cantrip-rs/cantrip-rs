@@ -1,0 +1,6 @@
+{
+  "name": "Overgrown Estate",
+  "manaCost": "{W}{B}{G}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice a land: You gain 3 life."
+}

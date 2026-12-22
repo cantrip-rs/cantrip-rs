@@ -1,0 +1,6 @@
+{
+  "name": "Massive Might",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+2 and gains trample until end of turn."
+}

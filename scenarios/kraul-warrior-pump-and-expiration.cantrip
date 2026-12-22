@@ -1,0 +1,56 @@
+# Kraul Warrior ({1}{G}, 2/2): "{5}{G}: +3/+3 until end of turn." Turn 5 has six mana (three Forests, Mox Emerald, Sol Ring for two),
+# enough for one pump: 5/5 that turn and 2/2 on turn 6.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Kraul Warrior
+Sol Ring
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kraul Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Kraul Warrior.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kraul Warrior.Power = 5
+? Bot1.Battlefield.Kraul Warrior.Toughness = 5
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Kraul Warrior.Power = 2
+Bot1.Battlefield.Kraul Warrior.Toughness = 2

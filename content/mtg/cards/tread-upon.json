@@ -1,0 +1,6 @@
+{
+  "name": "Tread Upon",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+2 and gains trample until end of turn."
+}

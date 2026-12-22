@@ -1,0 +1,6 @@
+{
+  "name": "Dissenter's Deliverance",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact.\nCycling {G} ({G}, Discard this card: Draw a card.)"
+}

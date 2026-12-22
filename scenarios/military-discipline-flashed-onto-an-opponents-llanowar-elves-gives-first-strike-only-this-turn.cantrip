@@ -1,0 +1,47 @@
+# Military Discipline's Oracle: flash, "enchanted creature gains first strike until end of turn. Enchanted creature gets +1/+0." Bot1 flashes it
+# onto Bot2's Llanowar Elves (1/1) during Bot2's turn 2 with Mox Pearl's white. The Elves become 2/1 with first strike until the end of that turn;
+# the Aura's +1/+0 stays, so at the end Bot2's Elves are 2/1 and no longer first strike (CR 514.2). Bot1 controls the Aura, Bot2 the creature.
+
+[Bot1 Deck]
+Mox Pearl
+Military Discipline
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Military Discipline.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Keywords = FirstStrike
+
+[Expect]
+Bot1.Battlefield.Military Discipline.AttachedTo = Llanowar Elves
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Civic Stalwart",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Elephant Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, creatures you control get +1/+1 until end of turn."
+}

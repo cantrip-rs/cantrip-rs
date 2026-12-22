@@ -1,0 +1,29 @@
+# Devouring Swarm can sacrifice itself as the cost of its own ability: it leaves the battlefield before the +1/+1 resolves
+# and goes to the graveyard as a 2/1 (CR 701.17a, 608.2b). Black Lotus pays the cast on turn 1.
+[Bot1 Deck]
+Black Lotus
+Devouring Swarm
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Devouring Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Devouring Swarm.Activate(Sacrifice: Devouring Swarm)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Devouring Swarm.Power = 2
+
+[Expect]
+Bot1.Graveyard.Devouring Swarm.Power = 2

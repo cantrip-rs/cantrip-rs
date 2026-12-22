@@ -1,0 +1,40 @@
+# Geistflame (Flashback {3}{R}): cast from the graveyard it costs {3}{R} and is exiled afterwards instead of going back to the graveyard (CR 702.34a). Bot1 casts it from hand with a Mox Ruby
+# on turn 1 (Bot2 to 19). On turn 3 three Mox Rubies are tapped, one short of four, so the flashback is refused; with a fourth it is cast at Bot2 (18), the card is exiled and
+# Bot1's graveyard is empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Geistflame
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geistflame.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+! Bot1.Graveyard.Geistflame.Cast(Bot2; Ability: Flashback; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Graveyard.Geistflame.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Geistflame
+Bot1.Graveyard =

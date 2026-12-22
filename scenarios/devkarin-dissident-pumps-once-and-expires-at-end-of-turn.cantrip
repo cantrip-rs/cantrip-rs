@@ -1,0 +1,47 @@
+# Devkarin Dissident (2/2, {1}{G}): "{4}{G}: This creature gets +2/+2 until end of turn." Five mana (Mox Emerald, Sol Ring,
+# Forest, Island) pays one pump to 4/4; the bonus is lost at cleanup (CR 602.2, 611.2a, 514.2).
+# With four mana in the pool (Mox Emerald, Sol Ring, Forest) and the Island still in hand the pump is one short and refused; the Island makes the fifth (CR 602.2b).
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Sol Ring
+Forest
+Devkarin Dissident
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Devkarin Dissident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devkarin Dissident.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Devkarin Dissident.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Devkarin Dissident.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devkarin Dissident.Power = 4
+? Bot1.Battlefield.Devkarin Dissident.Toughness = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Devkarin Dissident.Power = 2
+? Bot1.Battlefield.Devkarin Dissident.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Devkarin Dissident.Power = 2
+Bot1.Battlefield.Devkarin Dissident.Toughness = 2

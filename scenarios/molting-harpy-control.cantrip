@@ -1,0 +1,51 @@
+# Control Magic ({2}{U}{U}, Aura) steals Molting Harpy for good: Bot2 is the new controller, so it is Bot2 who is asked to pay {2}
+# in Bot2's upkeep (CR 603.1, 701.17). Bot2 declines, the Harpy is sacrificed to its owner's graveyard, and Control Magic goes
+# to Bot2's graveyard with it (CR 704.5m).
+
+[Bot1 Deck]
+Swamp
+Molting Harpy
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Molting Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Molting Harpy)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Molting Harpy.Power = 2
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Molting Harpy
+Bot2.Battlefield.Molting Harpy = (absent)
+Bot2.Graveyard = Control Magic
+Bot1.Life = 20
+Bot2.Life = 20

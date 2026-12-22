@@ -1,0 +1,6 @@
+{
+  "name": "Square Up",
+  "manaCost": "{1}{G/U}",
+  "type": "Instant",
+  "oracleText": "Target creature has base power and toughness 4/4 until end of turn."
+}

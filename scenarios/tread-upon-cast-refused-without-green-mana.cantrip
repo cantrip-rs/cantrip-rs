@@ -1,0 +1,32 @@
+# Tread Upon ({1}{G}): refused without green mana. Enough mana is on the battlefield for the whole cost (2 mana), but one of the green pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a green source is cast next and the Tread Upon is paid for exactly.
+
+[Bot1 Deck]
+Tread Upon
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Tread Upon.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tread Upon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Tread Upon
+Bot2.Battlefield.Memnite.Power = 3

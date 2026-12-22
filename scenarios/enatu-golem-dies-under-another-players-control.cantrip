@@ -1,0 +1,58 @@
+# Enatu Golem ({6}, dies: gain 4) has "When this creature dies, you gain 4 life" (CR 700.4): its controller at death gains it. Bot2 casts it with
+# Black Lotus and 3 Mox(es) on its own turn. Bot1 steals it with Vengeful Possession and kills it under Bot1's control with
+# Diabolic Edict: Bot1 gains 4 life (20 -> 24), and Bot2, the owner, gets the card in its graveyard, gains nothing.
+
+[Bot1 Deck]
+Mountain
+Swamp
+Mox Ruby
+Mox Jet
+Mox Pearl
+Vengeful Possession
+Diabolic Edict
+Island x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Enatu Golem
+Forest x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Enatu Golem.Cast
+? Bot2.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vengeful Possession.Cast(Bot2.Battlefield.Enatu Golem)
+Bot1.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Enatu Golem.Power = 3
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Edict.Cast(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Enatu Golem; Black Lotus
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Graveyard = Diabolic Edict; Vengeful Possession

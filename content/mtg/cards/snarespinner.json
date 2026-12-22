@@ -1,0 +1,11 @@
+{
+  "name": "Snarespinner",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Spider",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Reach\nWhenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "Reach"
+  ]
+}

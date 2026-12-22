@@ -1,0 +1,27 @@
+# Durable Coilbug ({1}{B}): refused without black mana. Enough mana is on the battlefield for the whole cost (2 mana), but one of the black pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a black source is cast next and the Durable Coilbug is paid for exactly.
+
+[Bot1 Deck]
+Durable Coilbug
+Mox Pearl
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Durable Coilbug.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Durable Coilbug.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Durable Coilbug.Tapped = false

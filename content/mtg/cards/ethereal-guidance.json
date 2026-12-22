@@ -1,0 +1,6 @@
+{
+  "name": "Ethereal Guidance",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Creatures you control get +2/+1 until end of turn."
+}

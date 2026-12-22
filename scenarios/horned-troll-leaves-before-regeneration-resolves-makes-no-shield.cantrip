@@ -1,0 +1,31 @@
+# Shock on Horned Troll is cast in response to its regeneration ability: Shock resolves first and destroys the 2/2, so the
+# regeneration ability resolves afterwards with no Troll to shield (CR 400.7, 611.2a). The Troll is gone and no shield is kept.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Horned Troll
+Shock
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Horned Troll.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Horned Troll.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Horned Troll)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Horned Troll = (absent)
+Bot1.Graveyard = Horned Troll; Shock; Black Lotus

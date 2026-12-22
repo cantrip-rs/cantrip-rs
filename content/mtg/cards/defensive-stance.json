@@ -1,0 +1,6 @@
+{
+  "name": "Defensive Stance",
+  "manaCost": "{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets -1/+1."
+}

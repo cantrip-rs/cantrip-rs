@@ -1,0 +1,42 @@
+# Ancient Silverback (6/5, {4}{G}{G}): "{G}: Regenerate this creature." Bot1 casts it on turn 1 with a Black Lotus (three green) and Mox Pearl, Mox Jet and Mox Ruby.
+# On turn 3 those three Moxen are tapped for white, black and red: mana in the pool, none of it green, so the ability is refused (CR 602.2b, 107.4).
+# Mox Emerald is then cast and tapped and the ability is paid.
+
+[Bot1 Deck]
+Ancient Silverback
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ancient Silverback.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Ancient Silverback.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ancient Silverback.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ancient Silverback.Tapped = false

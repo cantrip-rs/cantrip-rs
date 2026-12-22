@@ -1,0 +1,32 @@
+# Ancestral Memories with a one-card library: Bot1 looks at the single card (Ponder) and takes it. Nothing else is moved.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Ancestral Memories
+Island
+Island
+Island
+Ponder
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ancestral Memories.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ponder | )
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Ponder
+Bot1.Graveyard = Ancestral Memories; Black Lotus
+Bot1.Library.Count = 0

@@ -1,0 +1,37 @@
+# Ancestral Memories with only five cards in the library: it looks at all five (Memnite, Ornithopter, Darksteel Myr, Island, Island),
+# Bot1 takes Memnite and Ornithopter, and the other three go to the graveyard; the library is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Ancestral Memories
+Island
+Island
+Island
+Memnite
+Ornithopter
+Darksteel Myr
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ancestral Memories.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite; Ornithopter | Darksteel Myr; Island; Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Memnite; Ornithopter
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 0

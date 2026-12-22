@@ -1,0 +1,6 @@
+{
+  "name": "Tower of Champions",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{8}, {T}: Target creature gets +6/+6 until end of turn."
+}

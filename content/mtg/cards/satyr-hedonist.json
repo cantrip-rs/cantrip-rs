@@ -1,0 +1,8 @@
+{
+  "name": "Satyr Hedonist",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Satyr",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{R}, Sacrifice this creature: Add {R}{R}{R}."
+}

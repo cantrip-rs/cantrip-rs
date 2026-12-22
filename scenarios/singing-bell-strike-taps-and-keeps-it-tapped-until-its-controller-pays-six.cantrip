@@ -1,0 +1,78 @@
+# Singing Bell Strike ({1}{U} Aura, enchant creature: a player and a Mox are refused as its target): when it enters, tap enchanted creature; the creature doesn't untap in its controller's
+# untap step, and it has "{6}: Untap this creature." Bot2's Grizzly Bears is tapped on turn 3 and stays tapped on turn 4. Bot2 pays {6} with six Moxen (CR 502.3, 113.1a, 602.2).
+# On turn 4 Bot2 has six Moxen untapped and pays {6} with all six; the pool is empty afterwards (a {5} cost would leave one).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Singing Bell Strike
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Singing Bell Strike.Cast(Bot2)
+! Bot1.Hand.Singing Bell Strike.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Singing Bell Strike.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Grizzly Bears.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = false

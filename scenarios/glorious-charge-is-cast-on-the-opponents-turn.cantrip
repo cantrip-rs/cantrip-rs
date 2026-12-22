@@ -1,0 +1,45 @@
+# Glorious Charge ({1}{W}) is an instant (CR 117.1a), so Bot1 casts it during Bot2's turn 2, after Bot2's Crimson Kobolds resolved: "Creatures you control get +1/+1 until end of turn."
+# Bot1's Crimson Kobolds (base 0/1) is 1/2 and Bot2's stays 0/1; on turn 3 Bot1's Kobolds is 0/1 again (CR 514.2).
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Pearl
+Mox Sapphire
+Glorious Charge
+Island x3
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glorious Charge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Kobolds.Power = 1
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 2
+? Bot2.Battlefield.Crimson Kobolds.Power = 0
+? Bot2.Battlefield.Crimson Kobolds.Toughness = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Glorious Charge
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Toughness = 1

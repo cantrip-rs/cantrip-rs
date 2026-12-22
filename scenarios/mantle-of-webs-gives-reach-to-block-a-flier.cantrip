@@ -1,0 +1,51 @@
+# Mantle of Webs gives +1/+3 and reach, so an enchanted Grizzly Bears blocks Wind Drake and survives (CR 702.5a, 702.17b).
+[Bot1 Deck]
+Island
+Black Lotus
+Grizzly Bears
+Mantle of Webs
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mantle of Webs.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake > Bot1)
+Bot1.Block(Grizzly Bears > Wind Drake)
+[T4 Bot2.EndCombat]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears.Damage = 2
+Bot2.Graveyard.Count = 2

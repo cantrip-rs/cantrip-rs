@@ -1,0 +1,8 @@
+{
+  "name": "Hedron Rover",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn."
+}

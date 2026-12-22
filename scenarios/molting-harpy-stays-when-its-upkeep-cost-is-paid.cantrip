@@ -1,0 +1,45 @@
+# Molting Harpy (2/1, flying) at the start of turn 3: Bot1 pays {2} with Swamp and Mox Jet, so it stays, and it attacks in the air
+# for 2 while Bot2 has no flier or reach (CR 702.9, 118.12).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Molting Harpy
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Molting Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Molting Harpy > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Molting Harpy.Power = 2
+Bot1.Battlefield.Molting Harpy.Keywords = Flying
+Bot2.Life = 18
+Bot1.Life = 20

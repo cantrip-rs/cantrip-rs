@@ -1,0 +1,45 @@
+# Veiled Shade ({2}{B}, 2/2): "{1}{B}: +1/+1 until end of turn." Cast on turn 1 with Black Lotus; one pump on turn 3 (two Swamps and Mox Jet)
+# makes it 3/3, and 2/2 again on turn 4.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Veiled Shade
+Mox Jet
+Sol Ring
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Veiled Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Veiled Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veiled Shade.Power = 3
+? Bot1.Battlefield.Veiled Shade.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Veiled Shade.Power = 2
+Bot1.Battlefield.Veiled Shade.Toughness = 2

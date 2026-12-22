@@ -1,0 +1,32 @@
+# Makindi Sliderunner (2/1, {1}{R}, Trample): "Landfall - Whenever a land you control enters, this creature gets +1/+1 until end of turn."
+# Mox Ruby (R) and Mox Sapphire pay {1}{R}. Bot1's Forest makes it 3/2 with trample; it is a 2/1 again at cleanup (CR 514.2).
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Makindi Sliderunner
+Forest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Makindi Sliderunner.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Makindi Sliderunner.Power = 2
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Makindi Sliderunner.Power = 3
+? Bot1.Battlefield.Makindi Sliderunner.Toughness = 2
+? Bot1.Battlefield.Makindi Sliderunner.Keywords = Trample
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Makindi Sliderunner.Power = 2
+Bot1.Battlefield.Makindi Sliderunner.Toughness = 1

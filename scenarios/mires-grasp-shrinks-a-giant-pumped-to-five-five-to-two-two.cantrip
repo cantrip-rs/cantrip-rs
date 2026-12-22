@@ -1,0 +1,52 @@
+# Mire's Grasp gives -3/-3 exactly. Bot2's Hill Giant (3/3, cast on turn 2 with its Black Lotus and Mountain) is first pumped by Give In to
+# Violence (+2/+2, lifelink) on turn 3 to a 5/5. Mire's Grasp then makes it 2/2 (not dead): Bot1 casts it with Mox Jet, Island, Swamp and Mox Emerald.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Give In to Violence
+Mire's Grasp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Give In to Violence.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 5
+? Bot2.Battlefield.Hill Giant.Toughness = 5
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mire's Grasp.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 2
+Bot2.Battlefield.Hill Giant.Toughness = 2
+Bot2.Graveyard.Count = 1
+Bot2.Life = 20
+Bot1.Life = 20

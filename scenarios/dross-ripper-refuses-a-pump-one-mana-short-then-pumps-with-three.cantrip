@@ -1,0 +1,46 @@
+# Dross Ripper (3/3 artifact, {4}): "{2}{B}: This creature gets +1/+1 until end of turn." Black Lotus and Mox Jet cast it on
+# turn 1. On turn 3, Mox Jet and Swamp (two mana) are one short of a pump; on turn 5 with Island the pump makes it 4/4 until cleanup.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Dross Ripper
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dross Ripper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dross Ripper.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Dross Ripper.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Dross Ripper.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dross Ripper.Power = 4
+? Bot1.Battlefield.Dross Ripper.Toughness = 4
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Dross Ripper.Power = 3
+? Bot1.Battlefield.Dross Ripper.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Dross Ripper.Power = 3
+Bot1.Battlefield.Dross Ripper.Toughness = 3

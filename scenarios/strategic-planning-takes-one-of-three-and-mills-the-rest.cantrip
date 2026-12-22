@@ -1,0 +1,37 @@
+# Strategic Planning ({1}{U}): paid with Mox Sapphire (blue) and Mox Ruby. It looks at the top three cards (Memnite, Ornithopter,
+# Darksteel Myr); Bot1 takes the Darksteel Myr and the other two go to the graveyard. Taking two is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Strategic Planning
+Island
+Island
+Island
+Island
+Memnite
+Ornithopter
+Darksteel Myr
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strategic Planning.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Darksteel Myr; Memnite | Ornithopter)
+! Bot1.Arrange(Shuffle)
+Bot1.Arrange(Darksteel Myr | Memnite; Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Darksteel Myr
+Bot1.Graveyard = Strategic Planning; Ornithopter; Memnite
+Bot1.Library.Count = 10

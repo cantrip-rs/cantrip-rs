@@ -1,0 +1,49 @@
+# Iridescent Blademaster ({1}{G}, 2/2): "{3}{G}: This creature gets +2/+2 until end of turn." On turn 5 Bot1 pays four mana
+# (Forest, Forest, Forest, Mox Emerald), so it is 4/4 for that turn and back to 2/2 on turn 6 (CR 611.2a, cleanup).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Iridescent Blademaster
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Iridescent Blademaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Iridescent Blademaster.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Iridescent Blademaster.Power = 4
+? Bot1.Battlefield.Iridescent Blademaster.Toughness = 4
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Iridescent Blademaster.Power = 2
+Bot1.Battlefield.Iridescent Blademaster.Toughness = 2

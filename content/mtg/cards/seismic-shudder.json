@@ -1,0 +1,6 @@
+{
+  "name": "Seismic Shudder",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Seismic Shudder deals 1 damage to each creature without flying."
+}

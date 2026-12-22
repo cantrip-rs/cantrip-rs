@@ -1,0 +1,34 @@
+# Mana Cylix makes the color chosen (Oracle): Mox Pearl pays its {1} and Cylix adds {W}. Corner case: Cylix is tapped after one use, so a second
+# activation in the same turn is refused and the pool holds only the one {W}.
+
+[Bot1 Deck]
+Mox Pearl
+Mana Cylix
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Cylix.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mana Cylix.Activate(Color: White)
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Mana Cylix.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mana Cylix.Tapped = true

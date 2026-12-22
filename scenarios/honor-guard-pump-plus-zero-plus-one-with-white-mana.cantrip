@@ -1,0 +1,33 @@
+# Honor Guard's {W} ability gives +0/+1 until end of turn; the Plains supplies the white.
+[Bot1 Deck]
+Mox Pearl
+Honor Guard
+Plains
+Island
+Island
+Island
+Island
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor Guard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Honor Guard.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Honor Guard.Toughness = 2
+? Bot1.Battlefield.Honor Guard.Power = 1
+! Bot1.Battlefield.Honor Guard.Activate(Mana: short)
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Honor Guard.Toughness = 1
+[Expect]
+Bot1.Battlefield.Honor Guard.Power = 1
+Bot1.Battlefield.Honor Guard.Toughness = 1

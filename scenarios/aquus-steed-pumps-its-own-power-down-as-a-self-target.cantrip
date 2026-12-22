@@ -1,0 +1,49 @@
+# Aquus Steed may target itself (CR 115.1): on turn 3 it taps to give itself -2/-0, so the 1/3 is -1/3 until cleanup, then 1/3 again.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Aquus Steed
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aquus Steed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Aquus Steed.Activate(Bot1.Battlefield.Aquus Steed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aquus Steed.Power = -1
+? Bot1.Battlefield.Aquus Steed.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Aquus Steed.Power = 1
+
+[Expect]
+Bot1.Battlefield.Aquus Steed.Power = 1
+Bot1.Battlefield.Aquus Steed.Toughness = 3
+Bot1.Life = 20

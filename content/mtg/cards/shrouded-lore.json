@@ -1,0 +1,6 @@
+{
+  "name": "Shrouded Lore",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent chooses a card in your graveyard. You may pay {B}. If you do, repeat this process except that opponent can't choose a card already chosen for Shrouded Lore. Then put the last chosen card into your hand."
+}

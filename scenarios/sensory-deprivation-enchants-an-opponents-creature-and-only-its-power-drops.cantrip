@@ -1,0 +1,27 @@
+# Sensory Deprivation (CR 702.5a, 613.4c): the Aura may enchant any creature, the opponent's included. The Ornithopter Bot2 casts
+# on its turn goes from 0 power to -3, and its toughness stays 2.
+[Bot1 Deck]
+Mox Sapphire
+Sensory Deprivation
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sensory Deprivation.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Sensory Deprivation.AttachedTo = Ornithopter
+Bot2.Battlefield.Ornithopter.Power = -3
+Bot2.Battlefield.Ornithopter.Toughness = 2

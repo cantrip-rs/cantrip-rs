@@ -1,0 +1,31 @@
+# Second Wind ({2}{U}): refused one mana short. The sources on the battlefield give 2 of the 3 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Second Wind is then paid for exactly.
+
+[Bot1 Deck]
+Second Wind
+Memnite
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+! Bot1.Hand.Second Wind.Cast(Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Second Wind.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Second Wind.Tapped = false

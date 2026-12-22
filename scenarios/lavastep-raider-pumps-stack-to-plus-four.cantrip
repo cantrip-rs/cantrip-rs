@@ -1,0 +1,59 @@
+# Lavastep Raider's {2}{R} pump stacks: on turn 5 six mana pays for two activations, so it is 5/2 that turn and 1/2 on turn 6.
+# Turn 3 spends Sol Ring's cast (one mana) so Sol Ring makes two more mana each turn from turn 5 on.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Lavastep Raider
+Sol Ring
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lavastep Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Lavastep Raider.Activate
+Bot1.Battlefield.Lavastep Raider.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lavastep Raider.Power = 5
+? Bot1.Battlefield.Lavastep Raider.Toughness = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Lavastep Raider.Power = 1
+Bot1.Battlefield.Lavastep Raider.Toughness = 2

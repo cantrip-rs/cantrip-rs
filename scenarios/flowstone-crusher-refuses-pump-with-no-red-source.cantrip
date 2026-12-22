@@ -1,0 +1,29 @@
+# Flowstone Crusher's {R} ability cannot be activated when no red mana is available (CR 602.2).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Flowstone Crusher
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flowstone Crusher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Flowstone Crusher.Activate(Mana: short)
+[Expect]
+Bot1.Battlefield.Flowstone Crusher.Power = 4
+Bot1.Battlefield.Flowstone Crusher.Toughness = 4

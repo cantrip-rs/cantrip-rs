@@ -1,0 +1,30 @@
+# Fires of Undeath ({2}{R}): 2 damage to any target. Cast from hand at Bot2 on turn 1 (Mox Ruby R, Mox Jet B, Mountain R pay
+# {2}{R}), it resolves and goes to Bot1's graveyard, not exile, because it was not cast with flashback (CR 608.2n).
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Fires of Undeath
+Black Lotus
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fires of Undeath.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Fires of Undeath
+Exile.Count = 0

@@ -1,0 +1,62 @@
+# Killer Whale ({3}{U}{U} 3/5; {U}: flying). Turn 1 Black Lotus is cast and kept. On turn 3 Bot1 plays a second Island and pays five: the Lotus
+# for three blue, plus two Islands. On turn 5 a third Island pays {U} for flying and the 3/5 attacks. Bot2's Grizzly Bears (cast with its
+# Black Lotus on turn 2) is untapped on the ground and cannot block the flyer: the block is refused. Bot2 takes 3 (17).
+
+[Bot1 Deck]
+Black Lotus
+Killer Whale
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Killer Whale.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Killer Whale.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Killer Whale > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Killer Whale)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Killer Whale.Power = 3
+Bot1.Battlefield.Killer Whale.Toughness = 5

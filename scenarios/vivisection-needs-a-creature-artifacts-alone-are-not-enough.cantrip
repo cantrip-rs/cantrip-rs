@@ -1,0 +1,31 @@
+# Vivisection's additional cost sacrifices a creature (CR 118.8). Mox Sapphire, Mox Jet, Mox Pearl and an Island are four mana
+# (one blue) with no creature anywhere on the battlefield: the cast is refused with Cost: short and Vivisection stays in hand.
+# Ornithopter is in hand and is never cast, so there is nothing to sacrifice.
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Vivisection
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Vivisection.Cast(Cost: short)
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Pearl
+Bot1.Hand = Island; Vivisection; Ornithopter

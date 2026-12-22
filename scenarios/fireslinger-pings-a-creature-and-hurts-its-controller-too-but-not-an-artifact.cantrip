@@ -1,0 +1,44 @@
+# Fireslinger ({1}{R}, {T}: 1 damage to any target and 1 damage to you). Cast on turn 1 with Mox Ruby and Mox Pearl; on turn 3 it marks exactly 1 damage on Bot2's Grizzly Bears (2/2, alive) and Bot1 loses
+# 1 life (20 -> 19); Bot2's life stays 20. Bot2's Mox Emerald (an artifact) is refused as the target (CR 115.1), and the Fireslinger, tapped as a cost, is refused a second time (CR 602.5).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Fireslinger
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fireslinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Fireslinger.Activate(Bot2.Battlefield.Mox Emerald)
+Bot1.Battlefield.Fireslinger.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+! Bot1.Battlefield.Fireslinger.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Fireslinger.Tapped = true

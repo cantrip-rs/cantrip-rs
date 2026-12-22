@@ -1,0 +1,41 @@
+# Bot2's Old Man of the Sea (summoning sick until Bot2's turn 4) taps on turn 5 to gain control of Bot1's Memnite (power 1 <= 2) in response to
+# the Memnite's upkeep trigger. The trigger then resolves under Bot1's control but Bot1 no longer controls the Memnite, so nothing is sacrificed
+# (CR 113.8, 701.21a). Turn 3: Bot1 pays {1} with Ancient Tomb to keep the Memnite.
+[Bot1 Deck]
+Black Lotus
+Kataki, War's Wage
+Memnite
+Ancient Tomb
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Old Man of the Sea
+Island x18
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kataki, War's Wage.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Old Man of the Sea.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.PayCost
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Old Man of the Sea.Activate(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Black Lotus

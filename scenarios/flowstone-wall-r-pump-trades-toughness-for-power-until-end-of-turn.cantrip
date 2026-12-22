@@ -1,0 +1,39 @@
+# Flowstone Wall's {R} gives +1/-1 only until end of turn: power rises and toughness falls, and both return on the next turn (CR 611.2a, 702.3b).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Flowstone Wall
+Ornithopter
+Island
+Island
+Island
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flowstone Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Flowstone Wall.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowstone Wall.Power = 1
+? Bot1.Battlefield.Flowstone Wall.Toughness = 5
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Flowstone Wall.Power = 0
+? Bot1.Battlefield.Flowstone Wall.Toughness = 6
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Flowstone Wall > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+[Expect]
+Bot1.Battlefield.Flowstone Wall.Power = 0
+Bot1.Battlefield.Flowstone Wall.Toughness = 6

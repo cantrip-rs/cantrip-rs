@@ -1,0 +1,6 @@
+{
+  "name": "Arcane Encyclopedia",
+  "manaCost": "{3}",
+  "type": "Artifact — Book",
+  "oracleText": "{3}, {T}: Draw a card."
+}

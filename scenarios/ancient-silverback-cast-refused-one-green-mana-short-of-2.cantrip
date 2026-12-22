@@ -1,0 +1,33 @@
+# Ancient Silverback ({4}{G}{G}): refused without green mana. Enough mana is on the battlefield for the whole cost (6 mana), but one of the green pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a green source is cast next and the Ancient Silverback is paid for exactly.
+
+[Bot1 Deck]
+Ancient Silverback
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Ancient Silverback.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Ancient Silverback.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ancient Silverback.Tapped = false

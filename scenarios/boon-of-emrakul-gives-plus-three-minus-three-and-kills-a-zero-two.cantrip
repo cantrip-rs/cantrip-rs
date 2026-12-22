@@ -1,0 +1,30 @@
+# Boon of Emrakul ({2}{B} aura): enchanted creature gets +3/-3. Black Lotus (BBB) pays the three on turn 3 aimed at Bot2's Ornithopter (0/2);
+# it becomes 3/-1 and dies to state-based actions, so it reaches Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Boon of Emrakul
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Boon of Emrakul.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter

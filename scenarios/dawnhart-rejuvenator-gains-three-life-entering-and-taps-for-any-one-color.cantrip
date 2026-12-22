@@ -1,0 +1,40 @@
+# Dawnhart Rejuvenator, {3}{G}: when it enters, its controller gains 3 life, and {T}: add one mana of any color (CR 119.3, 605.1a, 106.5). Bot1 casts it with four Moxen on turn 1 (Mox Emerald pays {G}). On turn 3 it adds exactly one
+# mana of the color chosen: {U} is the whole pool, so a mutant that adds two mana (or a color not chosen) is caught by the
+# exact mana checks (CR 106.4: the pool holds what was added, nothing more).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Dawnhart Rejuvenator
+Plains x15
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dawnhart Rejuvenator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dawnhart Rejuvenator.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Dawnhart Rejuvenator.Tapped = true
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Dawnhart Rejuvenator.Tapped = true

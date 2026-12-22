@@ -1,0 +1,50 @@
+# Diminish ({U}, CR 613.4b): base power and toughness 1/1 until end of turn overrides Tarmogoyf's characteristic-defining
+# ability (layer 7b beats 7a). Before it the Goyf is 1/2 (an instant, Bot2's Lightning Bolt, is in a graveyard); after it, 1/1,
+# and it stays on the battlefield since toughness 1 is not 0 (CR 704.5f). Bot1's Island pays {U}.
+
+[Bot1 Deck]
+Diminish
+Island x19
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Lightning Bolt
+Tarmogoyf
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Tarmogoyf.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Tarmogoyf.Power = 1
+? Bot2.Battlefield.Tarmogoyf.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diminish.Cast(Bot2.Battlefield.Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Tarmogoyf.Power = 1
+? Bot2.Battlefield.Tarmogoyf.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Tarmogoyf.Power = 1
+Bot2.Battlefield.Tarmogoyf.Toughness = 1
+Bot2.Graveyard = Lightning Bolt

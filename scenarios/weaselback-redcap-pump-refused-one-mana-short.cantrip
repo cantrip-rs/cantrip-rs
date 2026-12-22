@@ -1,0 +1,34 @@
+# Weaselback Redcap ({R} 1/1; {1}{R}: +2/+0 until end of turn). Cast on turn 1 with Mox Ruby. On turn 3 the Mox is the only source
+# untapped, so the {1}{R} pump is exactly one mana short and refused (CR 602.2b). Bot1 then plays a Mountain, pays {1}{R} from it and the
+# Mox, and the Redcap is 3/1.
+
+[Bot1 Deck]
+Mox Ruby
+Weaselback Redcap
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Weaselback Redcap.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Weaselback Redcap.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Weaselback Redcap.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Weaselback Redcap.Power = 3
+Bot1.Battlefield.Weaselback Redcap.Toughness = 1

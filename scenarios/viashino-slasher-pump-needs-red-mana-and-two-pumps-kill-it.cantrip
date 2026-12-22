@@ -1,0 +1,43 @@
+# Viashino Slasher (1/2, {1}{R}): "{R}: This creature gets +1/-1 until end of turn." Black Lotus pays its cost on turn 1. On turn 3 Bot1 taps its only source, Mox Pearl, for white: the pump is refused (CR 602.2b). With red mana (Mox Ruby) one pump makes it 2/1 (CR 611.2a), and a second pump with Mountain's red makes it 3/0, which the state-based action for toughness 0 puts into the graveyard (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Viashino Slasher
+Mox Pearl
+Mox Ruby
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Viashino Slasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Viashino Slasher.Activate(Mana: short)
+? Bot1.Battlefield.Viashino Slasher.Power = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Viashino Slasher.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Viashino Slasher.Power = 2
+? Bot1.Battlefield.Viashino Slasher.Toughness = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Viashino Slasher.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Viashino Slasher; Black Lotus
+Bot1.Battlefield.Viashino Slasher = (absent)

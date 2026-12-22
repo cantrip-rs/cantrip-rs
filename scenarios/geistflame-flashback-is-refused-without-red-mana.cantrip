@@ -1,0 +1,44 @@
+# Geistflame (Flashback {3}{R}): Bot1 casts it from hand on turn 1 with a Black Lotus (red) at Bot2, which goes to 19, so no red source stays on its battlefield.
+# On turn 3 Mox Pearl, Mox Jet, Mox Sapphire and Mox Emerald make four mana, none of it red: the flashback is refused (CR 118.9, 107.4).
+# Mox Ruby is then cast and tapped, and the flashback is cast at Bot2 (18): the card is exiled, not put in the graveyard (CR 702.34a).
+
+[Bot1 Deck]
+Geistflame
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Geistflame.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Geistflame.Cast(Bot2; Ability: Flashback; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Geistflame.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Geistflame

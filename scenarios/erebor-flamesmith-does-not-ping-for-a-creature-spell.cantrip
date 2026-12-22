@@ -1,0 +1,33 @@
+# Erebor Flamesmith ({1}{R} 2/1; whenever you cast an instant or sorcery spell, it deals 1 damage to each opponent). Bot1 casts Flamesmith on turn 3
+# with Black Lotus red and a Mountain, then casts Memnite (a creature spell). Only instants and sorceries trigger it: Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Erebor Flamesmith
+Mountain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Erebor Flamesmith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Erebor Flamesmith.Power = 2

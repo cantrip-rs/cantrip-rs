@@ -1,0 +1,63 @@
+# Patagia Golem ({4} artifact creature, 2/3). {3}: gains flying until end of turn. Paid on turn 3 with three of four Moxen,
+# the Golem attacks over Bot2's Grizzly Bears (which cannot block a flyer) for 2. On turn 4 the flying is gone (CR 702.9b, 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Patagia Golem
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Patagia Golem.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Patagia Golem.Power = 2
+? Bot1.Battlefield.Patagia Golem.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Patagia Golem.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Patagia Golem.Keywords = flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Patagia Golem > Bot2)
+! Bot2.Block(Grizzly Bears > Patagia Golem)
+[T4 Bot2.Main1]
+? Bot2.Life = 18
+? Bot1.Battlefield.Patagia Golem.Keywords = (absent)

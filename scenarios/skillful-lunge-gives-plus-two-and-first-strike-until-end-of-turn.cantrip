@@ -1,0 +1,36 @@
+# Skillful Lunge ({1}{W} instant): target creature gets +2/+0 and gains first strike until end of turn. Two Mox Pearls pay exactly {1}{W}
+# (WW). Ornithopter 0/2 flying becomes 2/2 with first strike and flying, then reverts to 0/2 at cleanup (CR 514.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Ornithopter
+Skillful Lunge
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Skillful Lunge.Cast(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying

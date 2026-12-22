@@ -1,0 +1,31 @@
+# Healer of the Pride's trigger is for "another" creature, so the Healer entering the battlefield itself gains no life. Cast on turn 1 with
+# Black Lotus white and a Plains: Bot1 stays at 20, and on turn 3 Bot1 has no other creature entering.
+
+[Bot1 Deck]
+Black Lotus
+Healer of the Pride
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healer of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Healer of the Pride.Toughness = 3

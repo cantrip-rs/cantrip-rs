@@ -1,0 +1,34 @@
+# Snarling Wolf works only once each turn: after one pump on turn 3, Mox Emerald#1 and Mox Pearl#2 would pay {1}{G} again, but the
+# second activation is not offered (CR 602.5b).
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Snarling Wolf
+Island x22
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Snarling Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Snarling Wolf.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snarling Wolf.Power = 3
+! Bot1.Battlefield.Snarling Wolf.Activate
+[Expect]
+Bot1.Battlefield.Snarling Wolf.Power = 3
+Bot1.Battlefield.Snarling Wolf.Toughness = 3

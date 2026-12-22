@@ -1,0 +1,24 @@
+# Makindi Sliderunner's landfall needs a land "you control": Bot2's Island on turn 2 leaves Bot1's 2/1 Sliderunner unchanged.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Makindi Sliderunner
+Island x4
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Makindi Sliderunner.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Makindi Sliderunner.Power = 2
+Bot1.Battlefield.Makindi Sliderunner.Toughness = 1

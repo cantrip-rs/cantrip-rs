@@ -1,0 +1,33 @@
+# Mistvault Bridge, an Artifact Land: "This land enters tapped. {T}: Add {U} or {B}." Played on turn 1 it enters tapped (CR 614.1d), so no mana of
+# either colour can be had from it that turn. On turn 3 it is untapped and a tap for blue or black mana is offered but white and red are not (CR 605.1a, 106.1):
+# it adds {U} and is tapped. On turn 5 it adds {B} the same way, so each of the two colours is shown as the one it adds.
+
+[Bot1 Deck]
+Mistvault Bridge
+Island
+Island x19
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mistvault Bridge.Play
+? Bot1.Battlefield.Mistvault Bridge.Tapped = true
+! Bot1.Battlefield.Mistvault Bridge.Activate(Color: Blue)
+! Bot1.Battlefield.Mistvault Bridge.Activate(Color: Black)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mistvault Bridge.Tapped = false
+! Bot1.Battlefield.Mistvault Bridge.Activate(Color: White)
+! Bot1.Battlefield.Mistvault Bridge.Activate(Color: Red)
+Bot1.Battlefield.Mistvault Bridge.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Mistvault Bridge.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Mana =
+Bot1.Battlefield.Mistvault Bridge.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Mistvault Bridge.Tapped = true
+Bot1.Mana = {B}

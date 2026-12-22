@@ -1,0 +1,43 @@
+# Legion's Judgment ({2}{W}): refused without white mana: three sources but none white (CR 601.2f, 118.3). With Mox Jet, Mox Sapphire, Mox Ruby on the battlefield the cast at Bot2's Alpine Grizzly (4/2) is refused; the withheld Mox Pearl is cast next and the spell is then paid for exactly and destroys the Grizzly (CR 701.8a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Legion's Judgment
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Legion's Judgment.Cast(Bot2.Battlefield.Alpine Grizzly; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Legion's Judgment.Cast(Bot2.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Alpine Grizzly; Black Lotus
+Bot1.Graveyard = Legion's Judgment

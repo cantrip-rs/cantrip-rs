@@ -1,0 +1,8 @@
+{
+  "name": "Healer of the Pride",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever another creature you control enters, you gain 2 life."
+}

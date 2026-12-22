@@ -1,0 +1,8 @@
+{
+  "name": "Stone Haven Medic",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{W}, {T}: You gain 1 life."
+}

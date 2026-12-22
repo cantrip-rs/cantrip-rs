@@ -1,0 +1,58 @@
+# Jungle Wurm (5/5, {3}{G}{G}): whenever it becomes blocked it gets -1/-1 for each creature blocking it beyond the first (CR 509.1h, 608.2h). Blocked by two Ornithopters (0/2, no power) it is
+# exactly 4/4 (-1/-1) for the turn, takes no damage, survives and kills both blockers (4 damage = 2 + 2). It is a 5/5 again on turn 5 (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Jungle Wurm
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jungle Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jungle Wurm > Bot2)
+Bot2.Block(Ornithopter#1 > Jungle Wurm; Ornithopter#2 > Jungle Wurm)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jungle Wurm.Power = 4
+? Bot1.Battlefield.Jungle Wurm.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Jungle Wurm.Power = 5
+? Bot1.Battlefield.Jungle Wurm.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Jungle Wurm.Power = 5
+Bot1.Battlefield.Jungle Wurm.Toughness = 5
+Bot1.Battlefield.Jungle Wurm.Damage = 0
+Bot2.Graveyard = Ornithopter; Ornithopter

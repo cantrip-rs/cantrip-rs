@@ -1,0 +1,38 @@
+# Sudden Strength ({3}{G}): with all four Moxen tapped for mana (four in the pool, exactly the cost), targeting Bot1's own Mox Pearl,
+# a noncreature, is refused. The spell then goes on Bot2's Ornithopter, which ends with power 3 and toughness 5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Sudden Strength
+Plains x2
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Sudden Strength.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Sudden Strength.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Toughness = 5
+Bot1.Graveyard = Sudden Strength

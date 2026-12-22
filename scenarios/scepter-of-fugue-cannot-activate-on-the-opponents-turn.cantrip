@@ -1,0 +1,43 @@
+# Scepter of Fugue's activation is refused on Bot2's turn and works on Bot1's next turn: "Activate only during your turn" (CR 602.2b, 602.5b).
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Scepter of Fugue
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scepter of Fugue.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Scepter of Fugue.Activate(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Scepter of Fugue.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard.Count = 1

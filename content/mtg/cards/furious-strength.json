@@ -1,0 +1,6 @@
+{
+  "name": "Furious Strength",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+2 and has menace. (It can't be blocked except by two or more creatures.)"
+}

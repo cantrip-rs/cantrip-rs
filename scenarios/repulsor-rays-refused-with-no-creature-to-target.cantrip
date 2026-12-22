@@ -1,0 +1,20 @@
+# Repulsor Rays ({R}, 3 damage to target creature) is refused with no creature on the battlefield while its {R} is available
+# from a Mountain, so only the missing creature target refuses it (CR 601.2c). The Rays stay in hand.
+[Bot1 Deck]
+Mountain
+Repulsor Rays
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Repulsor Rays.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Repulsor Rays; Island; Island; Island; Island; Island
+Bot2.Life = 20

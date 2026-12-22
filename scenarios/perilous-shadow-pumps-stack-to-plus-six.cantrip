@@ -1,0 +1,63 @@
+# Perilous Shadow's {1}{B} pump stacks three times: on turn 5 six mana (three Swamps, Mox Jet, Sol Ring) pays for three activations,
+# so it is 6/10 that turn and 0/4 on turn 6.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Perilous Shadow
+Mox Jet
+Sol Ring
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Perilous Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Perilous Shadow.Activate
+Bot1.Battlefield.Perilous Shadow.Activate
+Bot1.Battlefield.Perilous Shadow.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Perilous Shadow.Power = 6
+? Bot1.Battlefield.Perilous Shadow.Toughness = 10
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Perilous Shadow.Power = 0
+Bot1.Battlefield.Perilous Shadow.Toughness = 4

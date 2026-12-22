@@ -1,0 +1,37 @@
+# Afflict ({2}{B}) on Bot2's Memnite (1/1): -1/-1 makes it 0/0, so it dies and goes to Bot2's graveyard. With Mox Jet, Mox Pearl and
+# Mox Sapphire all tapped for mana (three in the pool, payable), targeting Bot1's Mox Pearl, a noncreature, is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Afflict
+Plains x3
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Afflict.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Afflict.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard = Afflict

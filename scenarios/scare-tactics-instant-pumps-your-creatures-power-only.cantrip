@@ -1,0 +1,37 @@
+# Scare Tactics ({B} instant): creatures you control get +1/+0 until end of turn. Bot1's Crimson Kobolds (0/1) becomes 1/1,
+# Bot2's stays 0/1, and the bonus is gone on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Mox Jet
+Crimson Kobolds
+Scare Tactics
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scare Tactics.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Crimson Kobolds.Power = 1
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+? Bot2.Battlefield.Crimson Kobolds.Power = 0
+? Bot2.Battlefield.Crimson Kobolds.Toughness = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Crimson Kobolds.Power = 0
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1

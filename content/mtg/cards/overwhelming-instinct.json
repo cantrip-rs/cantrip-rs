@@ -1,0 +1,6 @@
+{
+  "name": "Overwhelming Instinct",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you attack with three or more creatures, draw a card."
+}

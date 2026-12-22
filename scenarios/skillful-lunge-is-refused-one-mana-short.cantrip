@@ -1,0 +1,26 @@
+# Skillful Lunge ({1}{W}): one Mox Pearl is the only source in play, so the pool is W, one short. The Ornithopter stays 0/2 and the Lunge
+# stays in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Skillful Lunge
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Hand.Skillful Lunge.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

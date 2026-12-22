@@ -1,0 +1,49 @@
+# Cudgel Troll ({2}{G}{G} 4/3, {G}: Regenerate). Turn 1: Mox Emerald and Black Lotus (green) pay the cast. Turn 3: a Forest pays {G} for a
+# regeneration shield, which expires at cleanup of turn 3. Turn 4: two Shocks (2 damage each, 4 total) are lethal to the 3-toughness Troll
+# with no shield left (CR 701.19a, 611.2a, 514.2).
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Cudgel Troll
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Shock
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cudgel Troll.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Cudgel Troll.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Cudgel Troll)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Cudgel Troll)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Cudgel Troll.Power = 4

@@ -1,0 +1,6 @@
+{
+  "name": "Mantle of Webs",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +1/+3 and has reach. (It can block creatures with flying.)"
+}

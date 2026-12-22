@@ -1,0 +1,57 @@
+# Dukhara Peafowl ({4} 2/4 artifact creature; {U}: gains flying until end of turn). Turn 3 Bot1 casts it with Black Lotus blue (three)
+# and its Island (one). On turn 5 it pays {U} from the Island and attacks in the air. Bot2's Grizzly Bears (cast with its Black Lotus on
+# turn 2) is untapped on the ground and cannot block the flyer: the block is refused. Bot2 takes 2 (18).
+
+[Bot1 Deck]
+Black Lotus
+Dukhara Peafowl
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dukhara Peafowl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Dukhara Peafowl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Dukhara Peafowl > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Dukhara Peafowl)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dukhara Peafowl.Power = 2

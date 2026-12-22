@@ -1,0 +1,41 @@
+# Netcaster Spider (cost {2}{G}): Reach, and "Whenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn." Black Lotus's GGG pays all of {2}{G}, so the pool is empty.
+# It blocks Bot2's Suntail Hawk (1/1 flying): 4/3 with the toughness untouched, the Hawk dies, and it survives the Hawk's 1 damage.
+# On turn 5 it is 2/3 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Netcaster Spider
+Island x18
+
+[Bot2 Deck]
+Mox Pearl
+Suntail Hawk
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Netcaster Spider.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Suntail Hawk > Bot1)
+Bot1.Block(Netcaster Spider > Suntail Hawk)
+? Bot1.Battlefield.Netcaster Spider.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Netcaster Spider.Power = 4
+? Bot1.Battlefield.Netcaster Spider.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Netcaster Spider.Power = 2
+Bot1.Battlefield.Netcaster Spider.Toughness = 3
+Bot2.Graveyard = Suntail Hawk

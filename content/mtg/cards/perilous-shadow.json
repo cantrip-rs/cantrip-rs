@@ -1,0 +1,8 @@
+{
+  "name": "Perilous Shadow",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Insect Shade",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "{1}{B}: This creature gets +2/+2 until end of turn."
+}

@@ -1,0 +1,31 @@
+# Bull Rush ({R}, "Target creature gets +2/+0 until end of turn"): Bot1 targets its own Ornithopter (0/2), which becomes 2/2
+# for the turn and goes back to 0/2 at cleanup (CR 611.2a, 514.2). Toughness is unchanged, so it does not die.
+[Bot1 Deck]
+Mountain
+Ornithopter
+Bull Rush
+Mountain x17
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Bull Rush.Cast(Bot2)
+Bot1.Hand.Bull Rush.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Bull Rush

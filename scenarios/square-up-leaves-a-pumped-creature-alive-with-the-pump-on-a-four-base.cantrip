@@ -1,0 +1,49 @@
+# Square Up ({1}{G/U}, CR 613.4b): "base power and toughness 4/4" until end of turn, with Giant Growth's +3/+3 on top: the
+# Ornithopter (0/2) pumped to 3/5 becomes 7/7 (4 + 3), still alive. At cleanup both end and it is back to 0/2 (CR 611.2a).
+# Square Up's {1} is paid by Mox Jet and its {G/U} by the Island.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Jet
+Ornithopter
+Giant Growth
+Square Up
+Island x14
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 5
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Square Up.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 7
+? Bot1.Battlefield.Ornithopter.Toughness = 7
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Life = 20

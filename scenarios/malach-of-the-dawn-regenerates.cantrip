@@ -1,0 +1,45 @@
+# Three white mana ({W}{W}{W}) creates a regeneration shield before Infernal Grasp resolves, tapping and saving Malach of the Dawn.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Plains
+Plains
+Malach of the Dawn
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Infernal Grasp
+Plains x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Malach of the Dawn.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Malach of the Dawn)
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Malach of the Dawn.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Malach of the Dawn.Tapped = true
+Bot1.Battlefield.Malach of the Dawn.Damage = 0
+Bot2.Graveyard.Infernal Grasp.Colors = Black

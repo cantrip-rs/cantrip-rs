@@ -1,0 +1,37 @@
+# Loch Korrigan ({3}{B} 1/1; {U/B}: +1/+1 until end of turn). Cast on turn 1 with Black Lotus black and a Mountain. On turn 3 the Mountain is
+# the only source untapped, and red mana can pay neither {U} nor {B}: the pump is refused (CR 602.2b). Bot1 then plays a Swamp and pays
+# {U/B} from it: the Korrigan is 2/2.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Loch Korrigan
+Swamp
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Loch Korrigan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Loch Korrigan.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Loch Korrigan.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Loch Korrigan.Power = 2
+Bot1.Battlefield.Loch Korrigan.Toughness = 2

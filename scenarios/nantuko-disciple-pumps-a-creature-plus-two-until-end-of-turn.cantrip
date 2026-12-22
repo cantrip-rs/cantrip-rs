@@ -1,0 +1,45 @@
+# Nantuko Disciple ({3}{G} 2/2; "{G}, {T}: Target creature gets +2/+2 until end of turn."). Turn 1: Black Lotus (GGG) and Mox Emerald (G) pay {3}{G}.
+# Turn 3: Mox Emerald untaps and pays {G}; the Disciple (no longer summoning sick) taps to give Bot2's Ornithopter +2/+2, 2/4 until end of turn,
+# and it is 0/2 again on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nantuko Disciple
+Island x17
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nantuko Disciple.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Nantuko Disciple.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot1.Battlefield.Nantuko Disciple.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

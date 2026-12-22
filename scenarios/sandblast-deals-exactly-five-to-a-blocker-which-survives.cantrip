@@ -1,0 +1,67 @@
+# Sandblast {2}{W} deals 5 damage to target attacking or blocking creature (Oracle). Bot1's Savannah Lions attacks on turn 3 and Bot2 blocks
+# with Crystacean (1/6, flash). The 5 damage is exact: Crystacean has 5 damage marked and 6 toughness, so it survives the spell (CR 704.5g: lethal
+# only at damage >= toughness). The scenario ends before combat damage, so the 5 is the only damage on it.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Mox Ruby
+Mox Jet
+Sandblast
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Crystacean
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Crystacean.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot2.Block(Crystacean > Savannah Lions)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sandblast.Cast(Bot2.Battlefield.Crystacean)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Crystacean.Damage = 5
+
+[Expect]
+Bot2.Battlefield.Crystacean.Damage = 5
+Bot2.Battlefield.Crystacean.Toughness = 6
+Bot2.Graveyard.Count = 0

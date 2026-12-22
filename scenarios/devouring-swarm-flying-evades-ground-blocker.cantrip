@@ -1,0 +1,36 @@
+# Devouring Swarm (2/1 flying for {1}{B}{B}) attacks on turn 3. Bot2's Memnite has no flying, so it cannot block the Swarm (refused,
+# CR 702.9b), but it can block Bot1's ground Memnite (the control). Only the Swarm connects: Bot2 goes to 18.
+[Bot1 Deck]
+Black Lotus
+Devouring Swarm
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Devouring Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Devouring Swarm > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Devouring Swarm)
+Bot2.Block(Memnite > Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Graveyard.Memnite.Power = 1

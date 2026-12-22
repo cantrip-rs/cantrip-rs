@@ -1,0 +1,47 @@
+# Devouring Swarm's ability (sacrifice a creature: +1/+1 until end of turn) is paid by sacrificing one Ornithopter per activation. Two
+# sacrifices on turn 3 make the 2/1 Swarm a 4/3; the bonuses expire at cleanup, so on turn 4 it is 2/1 again (CR 602.2b, 611.2a, 514.2).
+[Bot1 Deck]
+Black Lotus
+Devouring Swarm
+Ornithopter
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Devouring Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Devouring Swarm.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devouring Swarm.Power = 3
+Bot1.Battlefield.Devouring Swarm.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devouring Swarm.Power = 4
+? Bot1.Battlefield.Devouring Swarm.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Devouring Swarm.Power = 2
+
+[Expect]
+Bot1.Battlefield.Devouring Swarm.Power = 2
+Bot1.Battlefield.Devouring Swarm.Toughness = 1
+Bot1.Graveyard.Count = 3

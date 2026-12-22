@@ -1,0 +1,8 @@
+{
+  "name": "Captain of Umbar",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{1}, {T}: Draw a card, then discard a card."
+}

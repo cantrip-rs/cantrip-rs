@@ -1,0 +1,6 @@
+{
+  "name": "Bar the Door",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +0/+4 until end of turn."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Wu Admiral",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature gets +1/+1 as long as an opponent controls an Island."
+}

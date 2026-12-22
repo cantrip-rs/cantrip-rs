@@ -1,0 +1,42 @@
+# Azimaet Drake's {U} pump (+1/+0, once each turn): on turn 1 a second activation is refused although blue mana is available.
+# The pump expires at cleanup, so on turn 3 the Drake is 1/3 again and pumps once more (CR 602.5b, 611.2a, 514.2).
+[Bot1 Deck]
+Azimaet Drake
+Black Lotus
+Mox Sapphire
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Azimaet Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Azimaet Drake.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azimaet Drake.Power = 2
+? Bot1.Battlefield.Azimaet Drake.Toughness = 3
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Azimaet Drake.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Azimaet Drake.Power = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Azimaet Drake.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azimaet Drake.Power = 2
+
+[Expect]
+Bot1.Battlefield.Azimaet Drake.Toughness = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Bewilder",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -3/-0 until end of turn.\nDraw a card."
+}

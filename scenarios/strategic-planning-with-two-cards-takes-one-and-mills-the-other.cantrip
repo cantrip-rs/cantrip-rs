@@ -1,0 +1,32 @@
+# Strategic Planning with only two cards in the library: it looks at both (Memnite and Ornithopter), Bot1 takes the Ornithopter,
+# and the Memnite goes to the graveyard. Paid with Mox Sapphire and Mox Ruby. The library is empty afterwards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Strategic Planning
+Island
+Island
+Island
+Island
+Memnite
+Ornithopter
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strategic Planning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Ornithopter | Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Ornithopter
+Bot1.Graveyard = Strategic Planning; Memnite
+Bot1.Library.Count = 0

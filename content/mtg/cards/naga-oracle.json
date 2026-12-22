@@ -1,0 +1,8 @@
+{
+  "name": "Naga Oracle",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Snake Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, surveil 3. (Look at the top three cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)"
+}

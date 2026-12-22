@@ -1,0 +1,6 @@
+{
+  "name": "Strangle",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Strangle deals 3 damage to target creature or planeswalker."
+}

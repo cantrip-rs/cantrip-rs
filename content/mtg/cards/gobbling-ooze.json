@@ -1,0 +1,8 @@
+{
+  "name": "Gobbling Ooze",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Ooze",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{G}, Sacrifice another creature: Put a +1/+1 counter on this creature."
+}

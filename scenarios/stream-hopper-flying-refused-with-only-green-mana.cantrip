@@ -1,0 +1,41 @@
+# Stream Hopper ({U/R} 1/1; {U/R}: flying until end of turn). Cast on turn 1 with Black Lotus red. On turn 3 Bot1 has only a Forest, which
+# can pay neither blue nor red: the ability is refused (CR 602.2b). On turn 5 an Island pays {U/R}.
+
+[Bot1 Deck]
+Black Lotus
+Stream Hopper
+Forest
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Stream Hopper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Stream Hopper.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Stream Hopper.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Stream Hopper.Power = 1
+Bot1.Battlefield.Stream Hopper.Toughness = 1

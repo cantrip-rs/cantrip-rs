@@ -1,0 +1,64 @@
+# A countered Opportunity never resolves (CR 701.6a): on turn 2 Bot2 casts Opportunity on itself, and Bot1, with two untapped
+# Mox Sapphires from turn 1, counters it with Counterspell ({U}{U}). Bot2 draws only its turn-2 card and no four cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island
+Opportunity
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opportunity.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Opportunity)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Counterspell
+Bot2.Graveyard = Opportunity
+Bot2.Hand.Count = 1

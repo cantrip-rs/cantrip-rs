@@ -1,0 +1,50 @@
+# Burn Bright ({2}{R}) is an instant (CR 117.1a), so Bot1 casts it during Bot2's turn 2, after Bot2's Crimson Kobolds resolved: "Creatures you control get +2/+0 until end of turn."
+# Bot1's Crimson Kobolds (base 0/1) is 2/1 and Bot2's stays 0/1; on turn 3 Bot1's Kobolds is 0/1 again (CR 514.2).
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Burn Bright
+Island x2
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burn Bright.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Kobolds.Power = 2
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+? Bot2.Battlefield.Crimson Kobolds.Power = 0
+? Bot2.Battlefield.Crimson Kobolds.Toughness = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Burn Bright
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Toughness = 1

@@ -1,0 +1,73 @@
+# Fiery Intervention, first mode: "Fiery Intervention deals 5 damage to target creature." Costs {4}{R}, a sorcery.
+# On turn 5 Bot1 taps Mountain (R) and four Moxen for five mana. Its target question refuses Bot2's Sol Ring (an artifact,
+# not a creature) and Bot2 as a player, then takes Ancient Silverback (a 6/5). Five damage is lethal to a toughness of 5, so
+# the Silverback dies. Bot2 tapped out on turn 4 for the Silverback, so it has no {G} to regenerate.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Fiery Intervention
+Fiery Intervention
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Sol Ring
+Ancient Silverback
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Ancient Silverback.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fiery Intervention.Cast
+Bot1.Modes(Fiery Intervention deals 5 damage to target creature.)
+! Bot1.Target(Bot2.Battlefield.Sol Ring)
+! Bot1.Target(Bot2)
+Bot1.Target(Ancient Silverback)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ancient Silverback
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Ancient Silverback
+Bot2.Battlefield.Sol Ring.Types = Artifact
+Bot1.Graveyard = Fiery Intervention

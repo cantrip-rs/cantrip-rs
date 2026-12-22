@@ -1,0 +1,8 @@
+{
+  "name": "Kataki, War's Wage",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "All artifacts have \"At the beginning of your upkeep, sacrifice this artifact unless you pay {1}.\""
+}

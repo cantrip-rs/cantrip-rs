@@ -1,0 +1,6 @@
+{
+  "name": "Hordeling Outburst",
+  "manaCost": "{1}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create three 1/1 red Goblin creature tokens."
+}

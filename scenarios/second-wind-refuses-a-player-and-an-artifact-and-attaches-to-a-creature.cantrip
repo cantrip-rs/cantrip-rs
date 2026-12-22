@@ -1,0 +1,46 @@
+# Second Wind ({2}{U} Aura, "Enchant creature"): the target must be a creature (CR 303.4a, 115.1). Bot2 as a player and Bot1's Mox Pearl (an artifact, not a creature) are refused with the
+# mana ready; Bot2's Grizzly Bears is the target. The aura's {T} (Ability #1) is available at once, because the aura is no creature (CR 302.6), and taps the Bears, which shows
+# the aura is attached to them.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Second Wind
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Second Wind.Cast(Bot2)
+! Bot1.Hand.Second Wind.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Second Wind.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Second Wind.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Second Wind.Tapped = true

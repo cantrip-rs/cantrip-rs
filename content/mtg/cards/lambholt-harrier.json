@@ -1,0 +1,8 @@
+{
+  "name": "Lambholt Harrier",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Wolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}{R}: Target creature can't block this turn."
+}

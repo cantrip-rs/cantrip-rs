@@ -1,0 +1,6 @@
+{
+  "name": "Mortal's Resolve",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/+1 and gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)"
+}

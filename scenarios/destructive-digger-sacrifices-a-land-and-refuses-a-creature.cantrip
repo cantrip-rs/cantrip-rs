@@ -1,0 +1,50 @@
+# Destructive Digger {2}{R} 3/2: "{3}, {T}, Sacrifice an artifact or land: Draw a card." (CR 602.2, 701.17.) Bot1 has Llanowar Elves on the battlefield (cast on turn 1 with a
+# Mox Emerald), so it is a real, untapped candidate; on turn 3 the sacrifice choice for the Digger's ability refuses the Elves, because a creature is neither an artifact nor a land.
+# Bot1 then sacrifices Island#1 (a land) and draws: the Island is in the graveyard, the Elves are still on the battlefield, and the three Moxen paid the {3}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Destructive Digger
+Llanowar Elves
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Destructive Digger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Destructive Digger.Activate
+! Bot1.Choose(Llanowar Elves)
+! Bot1.Choose(Destructive Digger)
+Bot1.Choose(Island#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Destructive Digger.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true

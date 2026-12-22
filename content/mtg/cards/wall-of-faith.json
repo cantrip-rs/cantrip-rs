@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Faith",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Defender (This creature can't attack.)\n{W}: This creature gets +0/+1 until end of turn.",
+  "keywords": [
+    "Defender"
+  ]
+}

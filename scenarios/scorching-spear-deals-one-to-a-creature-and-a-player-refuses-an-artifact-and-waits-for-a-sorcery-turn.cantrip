@@ -1,0 +1,48 @@
+# Scorching Spear ({R} sorcery): 1 damage to any target. Bot1 holds two Spears and two Mox Rubys. On Bot2's turn 2 the Spear is refused (a sorcery, CR 307.1) although the Mox Ruby from turn 1 is untapped.
+# On turn 3 Bot2's Mox Emerald (an artifact, not a creature or player, CR 115.1) is refused as a target; the first Spear marks exactly 1 damage on Bot2's Grizzly Bears (2/2: it survives),
+# and the second hits Bot2 for 1 (20 -> 19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Scorching Spear
+Scorching Spear
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Hand.Scorching Spear.Cast(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Hand.Scorching Spear.Cast(Bot2.Battlefield.Mox Emerald)
+Bot1.Hand.Scorching Spear.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot2.Life = 20
+Bot1.Hand.Scorching Spear.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Graveyard = Scorching Spear; Scorching Spear

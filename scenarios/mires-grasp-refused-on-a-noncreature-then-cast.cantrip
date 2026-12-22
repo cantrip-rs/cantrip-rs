@@ -1,0 +1,42 @@
+# Mire's Grasp can only enchant a creature. On turn 3 Bot1 tries to cast it targeting its own Mox Jet (not a creature), which is refused, and at Bot2 (a player), which is refused too.
+# Then Bot1 casts it on Bot2's Grizzly Bears, which dies.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mire's Grasp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Mire's Grasp.Cast(Bot1.Battlefield.Mox Jet)
+! Bot1.Hand.Mire's Grasp.Cast(Bot2)
+Bot1.Hand.Mire's Grasp.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Mox Jet.Tapped = true

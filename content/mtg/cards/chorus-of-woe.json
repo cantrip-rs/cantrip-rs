@@ -1,0 +1,6 @@
+{
+  "name": "Chorus of Woe",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Creatures you control get +1/+0 until end of turn."
+}

@@ -1,0 +1,43 @@
+# Keening Banshee ({2}{B}{B} 2/2 flying; ETB target creature gets -2/-2). Bot1 keeps Black Lotus from turn 1 (not activated), and on turn 3
+# it plays a Swamp, activates the Lotus for three black and taps its Swamp for the fourth mana, then casts Banshee targeting Bot2's Grizzly
+# Bears (2/2): the Bears die.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Keening Banshee
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Keening Banshee.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Keening Banshee.Tapped = false
+Bot1.Life = 20

@@ -1,0 +1,52 @@
+# Tiger Claws ({2}{G} aura, flash, +1/+1 and trample) on Bot2's Grizzly Bears (cast with its Black Lotus on turn 2). Bot1 pays {2}{G} from
+# three Forests on turn 5 and enchants the Bears (a player, Bot2, is refused as the target first): they become 3/3 and stay that way (Bot2 keeps them).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Tiger Claws
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+! Bot1.Hand.Tiger Claws.Cast(Bot2)
+Bot1.Hand.Tiger Claws.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Grizzly Bears.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 3
+Bot2.Battlefield.Grizzly Bears.Toughness = 3
+Bot2.Life = 20
+Bot1.Life = 20

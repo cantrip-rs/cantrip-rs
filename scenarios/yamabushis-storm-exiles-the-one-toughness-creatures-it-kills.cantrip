@@ -1,0 +1,47 @@
+# Yamabushi's Storm {1}{R}: "deals 1 damage to each creature. If a creature dealt damage this way would die this turn, exile it
+# instead" (CR 120.3, 614.1a replacement). Both players' Memnites (1/1) would die, so both are exiled, and the graveyard gets only the Storm.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Memnite
+Yamabushi's Storm
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yamabushi's Storm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Yamabushi's Storm
+Bot2.Graveyard.Count = 0
+Exile.Count = 2

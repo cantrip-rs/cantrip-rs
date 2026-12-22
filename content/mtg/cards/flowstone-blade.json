@@ -1,0 +1,6 @@
+{
+  "name": "Flowstone Blade",
+  "manaCost": "{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\n{R}: Enchanted creature gets +1/-1 until end of turn."
+}

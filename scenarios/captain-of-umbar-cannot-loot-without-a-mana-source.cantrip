@@ -1,0 +1,25 @@
+# Captain of Umbar's loot costs {1}: Black Lotus pays the cast on turn 1 and is sacrificed, leaving no mana source on turn 3, so the
+# ability is refused and nothing is drawn or discarded (library stays at 19 after the turn-3 draw).
+[Bot1 Deck]
+Black Lotus
+Captain of Umbar
+Island x25
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Captain of Umbar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Captain of Umbar.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Library.Count = 19
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Captain of Umbar.Tapped = false

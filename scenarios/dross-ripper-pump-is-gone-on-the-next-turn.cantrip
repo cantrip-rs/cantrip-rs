@@ -1,0 +1,59 @@
+# Dross Ripper (3/3 artifact, {4}; "{2}{B}: This creature gets +1/+1 until end of turn."). Black Lotus and Mox Jet cast it on turn 1.
+# Turn 5 Mox Jet, Swamp and Island pump it to 4/4 in Bot1's main phase; on Bot2's turn 6 it is 3/3 again, and so on Bot1's turn 7.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Dross Ripper
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dross Ripper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Dross Ripper.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dross Ripper.Power = 4
+? Bot1.Battlefield.Dross Ripper.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Dross Ripper.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Dross Ripper.Power = 3
+? Bot1.Battlefield.Dross Ripper.Toughness = 3
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Dross Ripper.Power = 3
+? Bot1.Battlefield.Dross Ripper.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Dross Ripper.Power = 3
+Bot1.Battlefield.Dross Ripper.Toughness = 3
+Bot1.Battlefield.Dross Ripper.Damage = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Kaysa",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Elf Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Green creatures you control get +1/+1."
+}

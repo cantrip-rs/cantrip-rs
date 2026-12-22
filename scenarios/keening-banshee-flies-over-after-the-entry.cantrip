@@ -1,0 +1,59 @@
+# Keening Banshee ({2}{B}{B} 2/2 flying; ETB target creature gets -2/-2 until end of turn). Bot2's Hill Giant (3/3, cast on turn 2 with its
+# Black Lotus and Mountain) is the target: it becomes 1/1 for turn 3 and is 3/3 again on turn 4. On turn 5 the 2/2 flyer attacks, and the
+# untapped Hill Giant cannot block it: the block is refused. Bot2 takes 2 (18).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Keening Banshee
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Keening Banshee.Cast
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 3
+? Bot2.Battlefield.Hill Giant.Toughness = 3
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.Attackers]
+Bot1.Attack(Keening Banshee > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Hill Giant > Keening Banshee)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Hill Giant.Power = 3

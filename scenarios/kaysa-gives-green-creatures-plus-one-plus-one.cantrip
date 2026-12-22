@@ -1,0 +1,37 @@
+# Kaysa ({3}{G}{G}): "Green creatures you control get +1/+1." Frilled Sandwalla (green, 1/1) cast on turn 1 is a 2/2 once Kaysa resolves
+# on turn 3, and stays one because the static ability lasts while Kaysa is on the battlefield (CR 611.3a, CR 613.4c).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Frilled Sandwalla
+Kaysa
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Frilled Sandwalla.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kaysa.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frilled Sandwalla.Power = 2
+? Bot1.Battlefield.Frilled Sandwalla.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Frilled Sandwalla.Power = 2
+Bot1.Battlefield.Frilled Sandwalla.Toughness = 2

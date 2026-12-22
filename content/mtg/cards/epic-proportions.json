@@ -1,0 +1,9 @@
+{
+  "name": "Epic Proportions",
+  "manaCost": "{4}{G}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +5/+5 and has trample.",
+  "keywords": [
+    "Flash"
+  ]
+}

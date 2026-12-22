@@ -1,0 +1,8 @@
+{
+  "name": "Gust-Skimmer",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Insect",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{U}: This creature gains flying until end of turn."
+}

@@ -1,0 +1,33 @@
+# Frilled Sandwalla ({G}, 1/1): "{1}{G}: +2/+2 until end of turn. Activate only once each turn." Emerald casts it on turn 1; on turn 3
+# Emerald and Mox Pearl pay one pump: 3/3. It is a 1/1 again on turn 4 (CR 514.2).
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Frilled Sandwalla
+Island x24
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Frilled Sandwalla.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Frilled Sandwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frilled Sandwalla.Power = 3
+? Bot1.Battlefield.Frilled Sandwalla.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Frilled Sandwalla.Power = 1
+Bot1.Battlefield.Frilled Sandwalla.Toughness = 1

@@ -1,0 +1,62 @@
+# Igneous Cur (1/2) attacks; Ornithopter (0/2) blocks. One {1}{R} pump after blockers makes it 3/2, so it kills the
+# blocker and takes no damage. The bonus is only for this turn (CR 509, 510.2, 611.2a).
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Igneous Cur
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Igneous Cur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Igneous Cur > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Igneous Cur)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Igneous Cur.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Igneous Cur.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Igneous Cur.Power = 1
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Igneous Cur.Damage = 0

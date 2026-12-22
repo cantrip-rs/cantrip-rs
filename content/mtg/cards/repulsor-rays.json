@@ -1,0 +1,6 @@
+{
+  "name": "Repulsor Rays",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Repulsor Rays deals 3 damage to target creature."
+}

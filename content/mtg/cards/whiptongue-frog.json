@@ -1,0 +1,8 @@
+{
+  "name": "Whiptongue Frog",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Frog",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{U}: This creature gains flying until end of turn."
+}

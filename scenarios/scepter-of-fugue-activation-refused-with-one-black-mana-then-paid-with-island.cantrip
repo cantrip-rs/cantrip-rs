@@ -1,0 +1,39 @@
+# Scepter of Fugue: "{1}{B}, {T}: Target player discards a card. Activate only during your turn." With only Mox Jet's black mana
+# the activation is refused (Mana: short; the Lotus is spent on the Scepter's {B}{B}); once an Island adds the {1}, it is paid and
+# Bot2 discards its one card (CR 602.2b, 118.3). The Scepter is tapped by the cost.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scepter of Fugue
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scepter of Fugue.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Scepter of Fugue.Activate(Bot2; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{B}
+Bot1.Battlefield.Scepter of Fugue.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1

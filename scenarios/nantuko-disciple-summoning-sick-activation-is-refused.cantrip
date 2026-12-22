@@ -1,0 +1,38 @@
+# Nantuko Disciple cast on turn 1 is summoning sick, so its {T} ability is refused even though {G} is available. Black Lotus (GGG) and Mox Emerald (G)
+# pay {3}{G}; a Forest played and tapped for {G} is still floating in the pool when the activation is tried, so the summoning sickness is the only
+# reason the {T} cost cannot be paid. The Disciple stays a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Nantuko Disciple
+Forest
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nantuko Disciple.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+! Bot1.Battlefield.Nantuko Disciple.Activate(Bot1.Battlefield.Nantuko Disciple; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nantuko Disciple.Power = 2
+Bot1.Battlefield.Nantuko Disciple.Toughness = 2

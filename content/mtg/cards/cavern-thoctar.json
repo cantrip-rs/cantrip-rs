@@ -1,0 +1,8 @@
+{
+  "name": "Cavern Thoctar",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "{1}{R}: This creature gets +1/+0 until end of turn."
+}

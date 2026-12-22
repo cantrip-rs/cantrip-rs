@@ -1,0 +1,45 @@
+# CR 404.3, 111.7: Desert Sandstorm kills Memnite and Lingering Souls's two 1/1 Spirit tokens at once. Shallow Grave is in the game,
+# but a token put into a graveyard ceases to exist there (CR 704.5d): one card arrives and there is nothing to arrange, so Bot1
+# is not asked. Ornithopter (0/2) survives 1 damage.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Memnite
+Ornithopter
+Lingering Souls
+Desert Sandstorm
+Shallow Grave
+Mountain
+Island x12
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lingering Souls.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Desert Sandstorm.Cast
+Bot1.Pass
+! Bot1.Arrange
+[T3 Bot1.Main2]
+
+? Bot1.Graveyard = Memnite; Desert Sandstorm; Lingering Souls
+? Bot1.Battlefield = Plains; Mox Pearl; Mox Emerald; Mox Ruby; Ornithopter
+[Expect]
+Bot1.Graveyard = Memnite; Desert Sandstorm; Lingering Souls
+Bot1.Battlefield = Plains; Mox Pearl; Mox Emerald; Mox Ruby; Ornithopter

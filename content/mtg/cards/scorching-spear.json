@@ -1,0 +1,6 @@
+{
+  "name": "Scorching Spear",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Scorching Spear deals 1 damage to any target."
+}

@@ -1,0 +1,60 @@
+# Fiery Finish deals exactly 7 (CR 120.3) to Bot2's Wall of Stone (0/8, cast on turn 2 with Black Lotus red): the Wall survives with
+# 7 damage marked, not 6 and not 8, and the damage wears off at cleanup (CR 514.2). Bot1 pays {4}{R}{R} on turn 5 with Mox Ruby,
+# Mox Jet, Mox Pearl, two Mountains and an Island.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Mountain
+Fiery Finish
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fiery Finish.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Damage = 7
+? Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Wall of Stone.Damage = 0
+? Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot2.Battlefield.Wall of Stone.Damage = 0

@@ -1,0 +1,47 @@
+# Leonin Sun Standard ({2} artifact): "{1}{W}: Creatures you control get +1/+1 until end of turn." The pump is paid from a Black Lotus
+# (WWW), which leaves exactly {W} in the pool. Bot1's Ornithopter (0/2) becomes 1/3; Bot2's Ornithopter stays 0/2; the Memnite cast after
+# the ability resolved is 1/1, not pumped (CR 611.2c).
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Ornithopter
+Leonin Sun Standard
+Black Lotus
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Leonin Sun Standard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Leonin Sun Standard.Activate
+? Bot1.Mana = {W}
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

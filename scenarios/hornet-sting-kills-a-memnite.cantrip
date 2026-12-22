@@ -1,0 +1,24 @@
+# Hornet Sting ({G}, 1 damage to any target). Mox Emerald pays G on turn 3; the 1 damage kills Bot2's Memnite.
+[Bot1 Deck]
+Mox Emerald
+Hornet Sting
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hornet Sting.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Hornet Sting

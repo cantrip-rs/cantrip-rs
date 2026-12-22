@@ -1,0 +1,23 @@
+# Honor Guard's {W} ability is refused when the controller has no white mana available (CR 602.2).
+[Bot1 Deck]
+Mox Pearl
+Honor Guard
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor Guard.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Honor Guard.Activate(Mana: short)
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Honor Guard.Power = 1
+Bot1.Battlefield.Honor Guard.Toughness = 1

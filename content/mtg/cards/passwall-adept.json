@@ -1,0 +1,8 @@
+{
+  "name": "Passwall Adept",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{U}: Target creature can't be blocked this turn."
+}

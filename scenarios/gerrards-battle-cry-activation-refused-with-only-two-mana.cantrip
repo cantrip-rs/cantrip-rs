@@ -1,0 +1,25 @@
+# Gerrard's Battle Cry costs {2}{W} to activate: after casting it from three white mana, two are left and the activation is refused.
+[Bot1 Deck]
+Black Lotus
+Gerrard's Battle Cry
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gerrard's Battle Cry.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{W}
+! Bot1.Battlefield.Gerrard's Battle Cry.Activate(Mana: short)
+[Expect]
+Bot1.Battlefield = Gerrard's Battle Cry

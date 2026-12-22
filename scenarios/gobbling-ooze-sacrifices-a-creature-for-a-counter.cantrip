@@ -1,0 +1,49 @@
+# Gobbling Ooze ({4}{G} 3/3; {G}, sacrifice another creature: +1/+1 counter). Memnite (0 cost) is cast on turn 1. On turn 3 the Ooze is cast with
+# Black Lotus green and two Forests. On turn 5 it sacrifices Memnite for {G} from a Forest: the Ooze gets a counter (4/4), and Memnite and
+# the Lotus go to the graveyard (two cards).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Gobbling Ooze
+Forest
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gobbling Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Gobbling Ooze.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gobbling Ooze.Power = 4
+Bot1.Battlefield.Gobbling Ooze.Toughness = 4
+Bot1.Graveyard.Count = 2

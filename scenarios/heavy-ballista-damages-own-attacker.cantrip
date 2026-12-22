@@ -1,0 +1,44 @@
+# Heavy Ballista's ability may target its controller's own attacking creature: Bot1's 0/2 Ornithopter (cast for {0}) attacks Bot2 on
+# turn 3, and the Ballista's {T} deals 2 damage to it after attackers are declared, so it dies (CR 115.1, 120.3). It deals no combat damage.
+# Black Lotus pays for the Ballista on turn 1; the creature dies later and is listed before the Lotus in the graveyard.
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Heavy Ballista
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heavy Ballista.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Battlefield.Heavy Ballista.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Ornithopter; Black Lotus
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot1.Battlefield.Heavy Ballista.Power = 2
+Bot1.Battlefield.Heavy Ballista.Toughness = 3

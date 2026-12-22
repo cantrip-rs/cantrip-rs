@@ -1,0 +1,61 @@
+# Greater Forgeling (3/4) attacks; Ornithopter (0/2) blocks. A {1}{R} pump after blockers makes it 6/1; it kills the blocker
+# and survives, since the blocker has no power. The -3 toughness lasts only this turn (CR 509, 510.2, 611.2a).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mountain
+Greater Forgeling
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Greater Forgeling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Greater Forgeling > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Ornithopter > Greater Forgeling)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Greater Forgeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greater Forgeling.Power = 6
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Greater Forgeling.Toughness = 4
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Greater Forgeling.Damage = 0

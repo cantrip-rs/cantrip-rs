@@ -1,0 +1,8 @@
+{
+  "name": "Zof Shade",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Shade",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{B}: This creature gets +2/+2 until end of turn."
+}

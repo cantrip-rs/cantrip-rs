@@ -1,0 +1,8 @@
+{
+  "name": "Aquus Steed",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Beast",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{U}, {T}: Target creature gets -2/-0 until end of turn."
+}

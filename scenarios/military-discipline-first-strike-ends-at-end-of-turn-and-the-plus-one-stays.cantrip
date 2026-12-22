@@ -1,0 +1,38 @@
+# Military Discipline's Oracle: flash, "When this Aura enters, enchanted creature gains first strike until end of turn. Enchanted creature gets +1/+0."
+# (Repairs the held file, which said +2/+0 and kept first strike.) Bot1 casts it on its own 0/2 flying Ornithopter on turn 1 with Mox Pearl's white:
+# first strike is there during turn 1 and is gone at cleanup on turn 2 (CR 514.2), while the Aura's +1/+0 stays (power 1, not 2).
+
+[Bot1 Deck]
+Mox Pearl
+Ornithopter
+Military Discipline
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Military Discipline.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Military Discipline.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying

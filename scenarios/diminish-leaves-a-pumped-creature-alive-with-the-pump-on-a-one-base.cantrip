@@ -1,0 +1,48 @@
+# Diminish ({U}, CR 613.4b): "base power and toughness 1/1" until end of turn is a layer 7b effect, and Giant Growth's +3/+3
+# (layer 7c, until end of turn) applies on top of that new base. So the Ornithopter (0/2) pumped to 3/5 becomes 4/4 (1 + 3),
+# still alive; at cleanup both effects end and it is back to 0/2 (CR 611.2a, 514.2).
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Jet
+Ornithopter
+Giant Growth
+Diminish
+Island x14
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 5
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Diminish.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 4
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Life = 20

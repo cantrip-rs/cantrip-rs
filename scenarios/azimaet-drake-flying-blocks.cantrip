@@ -1,0 +1,39 @@
+# Azimaet Drake (1/3 flying): Bot2's Elvish Mystic cannot block it (CR 702.9b), but Bot2's Ornithopter, which also flies, can.
+# The blocked Drake deals no damage to Bot2, so Bot2 stays at 20.
+[Bot1 Deck]
+Azimaet Drake
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Azimaet Drake.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Azimaet Drake > Bot2)
+! Bot2.Block(Elvish Mystic > Azimaet Drake)
+Bot2.Block(Ornithopter > Azimaet Drake)
+? Combat.Blocks.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20

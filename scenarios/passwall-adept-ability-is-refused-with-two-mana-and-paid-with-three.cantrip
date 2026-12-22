@@ -1,0 +1,42 @@
+# Passwall Adept ({1}{U}, 1/3): "{2}{U}: Target creature can't be blocked this turn." On turn 1 Bot1 casts the Adept with Mox Sapphire and Mox Pearl.
+# On turn 3 only those two Moxen (blue and white, two mana) are tapped: the ability needs three, so it is refused (CR 602.2b, 118.3). Mox Jet is then cast and
+# tapped, the ability is paid exactly with the Sapphire's blue and two others, and nothing is left in the pool once it resolves. A player is refused as its target, since Bot2 has an Ornithopter as a second creature.
+
+[Bot1 Deck]
+Passwall Adept
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Passwall Adept.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Passwall Adept.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Passwall Adept.Activate(Bot2)
+Bot1.Battlefield.Passwall Adept.Activate(Passwall Adept)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Passwall Adept.Tapped = false

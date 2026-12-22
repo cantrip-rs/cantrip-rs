@@ -1,0 +1,40 @@
+# Satyr Hedonist {1}{G} (Oracle: {R}, Sacrifice this creature: Add {R}{R}{R}). Mox Emerald and Mox Jet pay its cost on turn 1. On turn 3 Mox Ruby pays
+# the {R}, Satyr Hedonist is sacrificed, and the pool holds three red mana.
+
+[Bot1 Deck]
+Satyr Hedonist
+Mox Emerald
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Satyr Hedonist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Satyr Hedonist.Activate
+? Bot1.Mana = {R}{R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Satyr Hedonist

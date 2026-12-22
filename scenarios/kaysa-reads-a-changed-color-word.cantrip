@@ -1,0 +1,53 @@
+# Sleight of Mind changes Kaysa's own "Green" to "White" (CR 612.2): Kaysa no longer buffs herself, and Llanowar Elves (green) loses
+# the +1/+1 it had. Kaysa is 2/3 base, so 3/4 with her own buff before Sleight and 2/3 after. Kaysa is cast on turn 1 with five Moxen;
+# Elves and Sleight come on turn 3.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Kaysa
+Llanowar Elves
+Sleight of Mind
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kaysa.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Kaysa.Toughness = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Kaysa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+[Expect]
+Bot1.Battlefield.Kaysa.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

@@ -1,0 +1,27 @@
+# Arcane Encyclopedia ({3}): refused one mana short. The sources on the battlefield give 2 of the 3 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Arcane Encyclopedia is then paid for exactly.
+
+[Bot1 Deck]
+Arcane Encyclopedia
+Mox Pearl
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Arcane Encyclopedia.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Arcane Encyclopedia.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Arcane Encyclopedia.Tapped = false

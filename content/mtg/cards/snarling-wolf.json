@@ -1,0 +1,8 @@
+{
+  "name": "Snarling Wolf",
+  "manaCost": "{G}",
+  "type": "Creature — Wolf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn."
+}

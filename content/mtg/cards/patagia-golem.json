@@ -1,0 +1,8 @@
+{
+  "name": "Patagia Golem",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{3}: This creature gains flying until end of turn."
+}

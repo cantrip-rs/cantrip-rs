@@ -1,0 +1,39 @@
+# Tarmogoyf is 0/1 with an empty graveyard and gets toughness types+1. Once Hornet Sting (an instant) is in its owner's
+# graveyard the card type count is 1, so Goyf is 1/2 and 1 damage does not kill it (CR 704.5g). Corner: Goyf lives.
+
+[Bot1 Deck]
+Mox Emerald
+Hornet Sting
+Island x18
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Tarmogoyf
+Forest x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tarmogoyf.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hornet Sting.Cast(Bot2.Battlefield.Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Tarmogoyf.Damage = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Tarmogoyf.Power = 1
+Bot2.Battlefield.Tarmogoyf.Toughness = 2
+Bot2.Battlefield.Tarmogoyf.Damage = 1
+Bot1.Graveyard = Hornet Sting

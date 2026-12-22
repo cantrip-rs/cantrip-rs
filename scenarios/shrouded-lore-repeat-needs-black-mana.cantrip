@@ -1,0 +1,31 @@
+# Shrouded Lore ({B}): "You may pay {B}. If you do, repeat this process." Bot1's Lotus Petal (white) is in its graveyard, and Mox Jet's black pays the spell, leaving
+# only white mana in the pool. Bot2 chooses the Petal; the payment of {B} for the repeat is refused with white mana (CR 118.3, 107.4), Bot1 declines
+# and the Petal returns to its hand (the last card chosen), with no second choice made.
+
+[Bot1 Deck]
+Shrouded Lore
+Lotus Petal
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Lotus Petal.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shrouded Lore.Cast(Bot2)
+? Bot1.Mana = {W}{W}
+Bot2.Choose(Lotus Petal)
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.Graveyard = Shrouded Lore
+
+[Expect]
+Bot1.Graveyard = Shrouded Lore

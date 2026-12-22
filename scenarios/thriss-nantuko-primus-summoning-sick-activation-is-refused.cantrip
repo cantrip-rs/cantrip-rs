@@ -1,0 +1,52 @@
+# Thriss, Nantuko Primus cast on turn 1 is summoning sick: its {T} ability is refused although {G} could be paid. Black Lotus (GGG), Mox Emerald (G),
+# Mox Pearl (W), Mox Jet (B) and Mox Sapphire (U) pay all seven of {5}{G}{G}; the Forest played on turn 1 stays untapped and could pay {G}, so the
+# summoning sickness is the only reason the {T} cost cannot be paid. Thriss stays a 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Thriss, Nantuko Primus
+Forest
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thriss, Nantuko Primus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Thriss, Nantuko Primus.Activate(Bot1.Battlefield.Thriss, Nantuko Primus; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thriss, Nantuko Primus.Power = 5
+Bot1.Battlefield.Thriss, Nantuko Primus.Toughness = 5

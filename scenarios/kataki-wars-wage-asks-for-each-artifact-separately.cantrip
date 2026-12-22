@@ -1,0 +1,35 @@
+# Each artifact has its own copy of the granted upkeep ability and each asks for its own {1} (CR 113.2c, 603.2). Bot1's triggers go on the
+# stack in the order Memnite then Ornithopter, so the Ornithopter resolves first: Bot1 pays with Ancient Tomb for it and declines for the Memnite,
+# which is sacrificed. Only the artifact the trigger belongs to is sacrificed, never Kataki (CR 701.21a, 118.12a).
+[Bot1 Deck]
+Black Lotus
+Kataki, War's Wage
+Memnite
+Ornithopter
+Ancient Tomb
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kataki, War's Wage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.PayCost
+Bot1.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Kataki, War's Wage.Power = 2
+Bot1.Graveyard.Memnite.Power = 1

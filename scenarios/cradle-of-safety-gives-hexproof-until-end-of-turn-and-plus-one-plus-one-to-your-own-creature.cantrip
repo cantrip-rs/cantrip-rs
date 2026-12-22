@@ -1,0 +1,75 @@
+# Cradle of Safety's Oracle: "Flash. Enchant creature you control. When this Aura enters, enchanted creature gains hexproof until end of turn. Enchanted creature gets +1/+1."
+# (Repairs the held file, which wrongly said +1/+2.) Cost {1}{U}: Mox Sapphire and Mox Jet pay it. On Bot1's turn 3 the Aura on its own 0/2 Ornithopter
+# gives it hexproof (CR 702.11a) and makes it 1/3, so Bot2's Lightning Bolt is refused (CR 115.4). On Bot2's turn 4 the hexproof has ended and the Bolt
+# resolves: 3 damage on a 1/3 kills it. The toughness-3 check before the Bolt shows the +1/+1 is still there at that point.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ornithopter
+Memnite
+Memnite
+Cradle of Safety
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Cradle of Safety.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Cradle of Safety.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Life = 20

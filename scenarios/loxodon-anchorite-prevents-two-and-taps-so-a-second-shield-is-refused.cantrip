@@ -1,0 +1,52 @@
+# Loxodon Anchorite's {T} ability prevents the next 2 damage that would be dealt to any target this turn (CR 615.7). Plains and Black Lotus
+# pay {2}{W}{W} on turn 1. On Bot2's turn 3 Bot2 aims a Shock at Bot1: the Anchorite taps in response and prevents both damage, so Bot1 stays
+# at 20. Tapped, the Anchorite cannot be activated again this turn: the second activation is refused (CR 602.2b).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Loxodon Anchorite
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Shock
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Loxodon Anchorite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Battlefield.Loxodon Anchorite.Activate(Bot1)
+? Bot1.Battlefield.Loxodon Anchorite.Tapped = true
+! Bot1.Battlefield.Loxodon Anchorite.Activate(Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Loxodon Anchorite.Tapped = true
+Bot2.Graveyard = Shock

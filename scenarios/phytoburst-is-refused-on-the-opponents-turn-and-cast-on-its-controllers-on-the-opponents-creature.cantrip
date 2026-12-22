@@ -1,0 +1,43 @@
+# Phytoburst ({1}{G}) is a sorcery (CR 117.1a): on Bot2's turn 2, with Mox Emerald and Mox Pearl activated ({W}{G} in the pool), the cast on Bot2's
+# Ornithopter is refused; on Bot1's turn 3 it resolves ("Target creature gets +5/+5 until end of turn."): Bot2's Ornithopter (0/2) is 5/7.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Phytoburst
+Island x17
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{G}
+! Bot1.Hand.Phytoburst.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phytoburst.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 5
+? Bot2.Battlefield.Ornithopter.Toughness = 7
+
+[Expect]
+Bot1.Graveyard = Phytoburst

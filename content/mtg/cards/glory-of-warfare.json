@@ -1,0 +1,6 @@
+{
+  "name": "Glory of Warfare",
+  "manaCost": "{2}{R}{W}",
+  "type": "Enchantment",
+  "oracleText": "During your turn, creatures you control get +2/+0.\nDuring turns other than yours, creatures you control get +0/+2."
+}

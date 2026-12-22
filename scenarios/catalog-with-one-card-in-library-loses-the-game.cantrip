@@ -1,0 +1,35 @@
+# Catalog draws two cards (CR 121.1). With only one card in the library, the second draw is from an empty library and Bot1 loses
+# at the next state-based check (CR 704.5b), so Bot2 wins; the discard never happens.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Catalog
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Catalog.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won

@@ -1,0 +1,8 @@
+{
+  "name": "Thriss, Nantuko Primus",
+  "manaCost": "{5}{G}{G}",
+  "type": "Legendary Creature — Insect Druid",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "{G}, {T}: Target creature gets +5/+5 until end of turn."
+}

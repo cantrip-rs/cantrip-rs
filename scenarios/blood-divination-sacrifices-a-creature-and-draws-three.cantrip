@@ -1,0 +1,33 @@
+# Blood Divination's additional cost sacrifices a creature (CR 118.8) and the spell draws three cards. Ornithopter is on the battlefield
+# when the cast is paid with Black Lotus and a Swamp, so it is the creature sacrificed; it goes to the graveyard with the Lotus and the
+# spell, and the three cards are drawn into the hand. Bot1 is on the play, so the only draws come from the spell.
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Blood Divination
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Divination.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Swamp
+Bot1.Graveyard = Blood Divination; Ornithopter; Black Lotus
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 17

@@ -1,0 +1,33 @@
+# Geistflame ({R}): "Geistflame deals 1 damage to any target." (CR 120.3). Bot1's first Geistflame hits Bot2's face (20 to 19), its second Bot2's Ornithopter (0/2) on
+# turn 3 and leaves exactly 1 damage on it (2 damage would have killed it).
+
+[Bot1 Deck]
+Mox Ruby
+Geistflame
+Geistflame
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geistflame.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Geistflame.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Graveyard = Geistflame; Geistflame

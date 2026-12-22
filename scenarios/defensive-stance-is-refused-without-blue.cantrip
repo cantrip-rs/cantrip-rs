@@ -1,0 +1,30 @@
+# Defensive Stance ({U}): Mox Jet makes black, the wrong colour, so the one-mana aura is refused. Mox Jet is the only source and is activated;
+# the Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Mox Jet
+Defensive Stance
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+! Bot1.Hand.Defensive Stance.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

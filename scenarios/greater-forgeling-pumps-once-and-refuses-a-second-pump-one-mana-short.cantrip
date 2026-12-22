@@ -1,0 +1,43 @@
+# Greater Forgeling ({3}{R}{R}, base 3/4): "{1}{R}: This creature gets +3/-3 until end of turn." Five red mana casts it;
+# one pump (Mox Ruby and Mountain) makes it 6/1; with only Island left a second pump is refused one mana short (CR 602.2, 611.2a).
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mountain
+Greater Forgeling
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Greater Forgeling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greater Forgeling.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Greater Forgeling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greater Forgeling.Power = 6
+? Bot1.Battlefield.Greater Forgeling.Toughness = 1
+! Bot1.Battlefield.Greater Forgeling.Activate(Mana: short)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Greater Forgeling.Power = 3
+? Bot1.Battlefield.Greater Forgeling.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Greater Forgeling.Power = 3
+Bot1.Battlefield.Greater Forgeling.Toughness = 4

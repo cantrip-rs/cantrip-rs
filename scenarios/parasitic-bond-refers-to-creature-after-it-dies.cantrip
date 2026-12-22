@@ -1,0 +1,42 @@
+# Parasitic Bond ({3}{B} Aura): "At the beginning of the upkeep of enchanted creature's controller, this Aura deals 2 damage to that
+# player." Bot2 Lightning Bolts Bot1's enchanted Ornithopter while the upkeep trigger is on the stack: the Ornithopter dies, and the
+# trigger still resolves and deals 2 to Bot1, the controller it was put on the stack for (CR 603.3, 113.7a).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Ornithopter
+Parasitic Bond
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Parasitic Bond.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Ornithopter = (absent)

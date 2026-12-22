@@ -1,0 +1,51 @@
+# Dread of Night {B} (Oracle: White creatures get -1/-1.). On turn 3 it shrinks Bot2's white Ageless Guardian (1/4) to 0/3, and Bot1's green Grizzly
+# Bears (2/2, cast turn 1) keeps 2/2 (CR 613.1g: the -1/-1 applies only to white creatures). Bears is cast with Mox Emerald and Swamp on turn 1.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Grizzly Bears
+Dread of Night
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Ageless Guardian
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dread of Night.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Ageless Guardian.Power = 0
+Bot2.Battlefield.Ageless Guardian.Toughness = 3

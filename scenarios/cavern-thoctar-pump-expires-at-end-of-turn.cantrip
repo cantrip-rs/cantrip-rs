@@ -1,0 +1,41 @@
+# Cavern Thoctar's {1}{R} +1/+0 lasts until end of turn: pumped to 6/5 on turn 3, back to 5/5 on turn 5 (CR 514.2).
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Cavern Thoctar
+Mountain
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cavern Thoctar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cavern Thoctar.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cavern Thoctar.Power = 6
+? Bot1.Battlefield.Cavern Thoctar.Toughness = 5
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Cavern Thoctar.Power = 5
+
+[Expect]
+Bot1.Battlefield.Cavern Thoctar.Power = 5
+Bot1.Battlefield.Cavern Thoctar.Toughness = 5

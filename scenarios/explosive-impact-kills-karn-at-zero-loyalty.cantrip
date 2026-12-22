@@ -1,0 +1,46 @@
+# Explosive Impact deals 5 to Bot2's Karn, Scion of Urza (loyalty 5). Damage to a planeswalker removes loyalty counters (CR 120.3c),
+# so Karn goes to 0 loyalty and is put into Bot2's graveyard (CR 704.5i). Bot2's life stays 20.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Explosive Impact
+Island x20
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Mox Pearl
+Mox Ruby
+Karn, Scion of Urza
+Island x15
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Karn, Scion of Urza.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explosive Impact.Cast(Bot2.Battlefield.Karn, Scion of Urza)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Karn, Scion of Urza

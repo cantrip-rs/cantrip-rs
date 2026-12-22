@@ -1,0 +1,36 @@
+# Scepter of Fugue costs {1}{B} plus {T}: with Black Lotus paying {B}{B} and Mox Pearl paying the rest, Bot2 discards its only Mountain on Bot1's turn.
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Scepter of Fugue
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scepter of Fugue.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Scepter of Fugue.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Hand.Count = 6

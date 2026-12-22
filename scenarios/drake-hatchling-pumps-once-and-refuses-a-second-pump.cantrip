@@ -1,0 +1,40 @@
+# Drake Hatchling (1/3 flying, {2}{U}): "{U}: This creature gets +1/+0 until end of turn. Activate only once each turn." Black
+# Lotus (blue) pays the cast on turn 1. Turn 3: one pump to 2/3; a second activation with Mox Sapphire's blue is refused by the
+# once-each-turn restriction. The bonus is lost at cleanup (CR 602.2, 611.2a, 514.2).
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Drake Hatchling
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Drake Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drake Hatchling.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Drake Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drake Hatchling.Power = 2
+? Bot1.Battlefield.Drake Hatchling.Toughness = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Drake Hatchling.Activate
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Drake Hatchling.Power = 1
+
+[Expect]
+Bot1.Battlefield.Drake Hatchling.Power = 1
+Bot1.Battlefield.Drake Hatchling.Toughness = 3

@@ -1,0 +1,8 @@
+{
+  "name": "Facet Reader",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}, {T}: Draw a card, then discard a card."
+}

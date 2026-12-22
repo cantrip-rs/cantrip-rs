@@ -1,0 +1,38 @@
+# Devouring Swarm (2/1 flying, {1}{B}{B}): "Sacrifice a creature: This creature gets +1/+1 until end of turn." Black Lotus pays
+# the cast on turn 1; sacrificing Bot1's own Ornithopter on turn 3 makes it 3/2, and the bonus ends at cleanup (CR 602.2, 611.2a).
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Devouring Swarm
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Devouring Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devouring Swarm.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Devouring Swarm.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Ornithopter.Power = 0
+? Bot1.Battlefield.Devouring Swarm.Power = 3
+? Bot1.Battlefield.Devouring Swarm.Toughness = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Devouring Swarm.Power = 2
+? Bot1.Battlefield.Devouring Swarm.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Devouring Swarm.Power = 2
+Bot1.Battlefield.Devouring Swarm.Toughness = 1

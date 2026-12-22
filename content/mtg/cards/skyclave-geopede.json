@@ -1,0 +1,11 @@
+{
+  "name": "Skyclave Geopede",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Insect",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Trample\nLandfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

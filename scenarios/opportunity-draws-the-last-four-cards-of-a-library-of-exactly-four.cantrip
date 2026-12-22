@@ -1,0 +1,42 @@
+# Boundary, the positive control for the next case: a library of exactly four cards gives all four, and the player survives with
+# an empty library (the loss is for a draw from an empty library, CR 704.5b, not for emptying it).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Opportunity
+Island x20
+
+[Bot2 Deck]
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opportunity.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Bot2.Hand.Count = 11
+Bot2.Library.Count = 0

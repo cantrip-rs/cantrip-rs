@@ -1,0 +1,36 @@
+# Vineweft ({G}): "Enchant creature. Enchanted creature gets +1/+1." (CR 303.4, 613.4c). Bot1's Ornithopter (0/2) is enchanted and becomes 1/3 while
+# its Memnite (1/1) beside it stays 1/1; Bot1's Mox Emerald, a noncreature, is refused as the Aura's target.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Vineweft
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Vineweft.Cast(Bot1.Battlefield.Mox Emerald)
+! Bot1.Hand.Vineweft.Cast(Bot2)
+Bot1.Hand.Vineweft.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Vineweft.Tapped = false

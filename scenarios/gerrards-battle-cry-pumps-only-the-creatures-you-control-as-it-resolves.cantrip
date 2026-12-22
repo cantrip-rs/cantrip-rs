@@ -1,0 +1,46 @@
+# Gerrard's Battle Cry (enchantment, {W}): "{2}{W}: Creatures you control get +1/+1 until end of turn." Bot1's Ornithopter (0/2)
+# becomes 1/3; Bot2's Ornithopter is not "you control" and stays 0/2; the Memnite cast after the ability resolved (1/1) is not pumped,
+# since the effect only changes the creatures there when it resolves (CR 611.2c).
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Ornithopter
+Gerrard's Battle Cry
+Black Lotus
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Gerrard's Battle Cry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gerrard's Battle Cry.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

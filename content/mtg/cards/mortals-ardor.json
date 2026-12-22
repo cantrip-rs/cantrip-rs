@@ -1,0 +1,6 @@
+{
+  "name": "Mortal's Ardor",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +1/+1 and gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)"
+}

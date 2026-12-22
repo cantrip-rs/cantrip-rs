@@ -1,0 +1,41 @@
+# Lava Coil targets a creature only (Oracle), so an artifact that is not a creature (Mox Pearl) can't be targeted (CR 115.1a):
+# the cast is refused at no cost, the Mox stays on the battlefield, and Bot2 takes no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Lava Coil
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Lava Coil.Cast(Bot2.Battlefield.Mox Pearl)
+
+[Expect]
+Bot2.Battlefield = Mox Pearl
+Bot2.Life = 20

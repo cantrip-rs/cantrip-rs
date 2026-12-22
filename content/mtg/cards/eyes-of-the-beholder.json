@@ -1,0 +1,6 @@
+{
+  "name": "Eyes of the Beholder",
+  "manaCost": "{4}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Target creature gets -11/-11 until end of turn."
+}

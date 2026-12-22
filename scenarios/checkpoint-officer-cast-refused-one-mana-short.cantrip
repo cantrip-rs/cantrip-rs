@@ -1,0 +1,24 @@
+# Checkpoint Officer ({1}{W}): refused one mana short. The sources on the battlefield give 1 of the 2 mana the cost needs (the right colours otherwise) and no other source is untapped, so the cast is refused (CR 601.2f, 118.3); the withheld source is cast next and the Checkpoint Officer is then paid for exactly.
+
+[Bot1 Deck]
+Checkpoint Officer
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Checkpoint Officer.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Checkpoint Officer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Checkpoint Officer.Tapped = false

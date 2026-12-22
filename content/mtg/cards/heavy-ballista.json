@@ -1,0 +1,8 @@
+{
+  "name": "Heavy Ballista",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: This creature deals 2 damage to target attacking or blocking creature."
+}

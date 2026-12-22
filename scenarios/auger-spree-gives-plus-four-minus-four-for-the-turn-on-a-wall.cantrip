@@ -1,0 +1,43 @@
+# Auger Spree ({1}{B}{R} instant): target creature gets +4/-4 until end of turn. Bot2's Wall of Stone (0/8) is exactly 4/4 for the turn and a 0/8 again on turn 4 (CR 514.2); a player is refused
+# as the target (CR 115.1). Paid with Mox Jet, Mox Ruby and Mox Pearl.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Auger Spree
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Stone
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Auger Spree.Cast(Bot2)
+Bot1.Hand.Auger Spree.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Stone.Power = 4
+? Bot2.Battlefield.Wall of Stone.Toughness = 4
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Wall of Stone.Power = 0
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot1.Graveyard = Auger Spree

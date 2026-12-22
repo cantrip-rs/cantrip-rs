@@ -1,0 +1,23 @@
+# Explosive Impact needs six mana. Lotus (3) plus unactivated Ruby and Pearl make only five, so the cast is refused and Bot2 stays at 20.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Explosive Impact
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Explosive Impact.Cast(Mana: short)
+[Expect]
+Bot2.Life = 20

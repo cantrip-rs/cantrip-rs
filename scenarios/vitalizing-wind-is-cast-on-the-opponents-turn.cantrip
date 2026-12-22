@@ -1,0 +1,75 @@
+# Vitalizing Wind ({8}{G}) is an instant (CR 117.1a), so Bot1 casts it during Bot2's turn 10, after Bot2's second Crimson Kobolds resolved:
+# "Creatures you control get +7/+7 until end of turn." Five Forests, Mox Emerald and Black Lotus (GGG) were all left untapped on turn 9 and pay nine.
+# Bot1's Crimson Kobolds (base 0/1) is 7/8 and Bot2's stays 0/1; on turn 11 Bot1's Kobolds is 0/1 again (CR 514.2).
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Emerald
+Black Lotus
+Forest
+Forest
+Forest
+Vitalizing Wind
+Forest x3
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vitalizing Wind.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crimson Kobolds.Power = 7
+? Bot1.Battlefield.Crimson Kobolds.Toughness = 8
+? Bot2.Battlefield.Crimson Kobolds#1.Power = 0
+? Bot2.Battlefield.Crimson Kobolds#1.Toughness = 1
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot1.Battlefield.Crimson Kobolds.Toughness = 1
+Bot1.Graveyard = Vitalizing Wind; Black Lotus

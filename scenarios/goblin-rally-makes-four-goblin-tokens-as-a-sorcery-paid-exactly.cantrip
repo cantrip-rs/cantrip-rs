@@ -1,0 +1,45 @@
+# Goblin Rally ({3}{R}{R} sorcery): create four 1/1 red Goblin creature tokens. Paid on turn 3 with Mox Ruby, two Mountains and
+# two Moxen (exactly five mana, RR from the Mountains), so the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain
+Mountain
+Goblin Rally
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Goblin Rally.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Goblin Token#4.Power = 1
+? Bot1.Battlefield.Goblin Token#1.Toughness = 1
+? Bot1.Battlefield.Goblin Token#5 = (absent)

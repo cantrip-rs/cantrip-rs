@@ -1,0 +1,30 @@
+# Ransack the Lab with an empty library: there is nothing to look at, so Bot1 is not asked to arrange anything and the spell
+# finishes with no card moved. Paid with Mox Jet (black) and Mox Ruby; the pool is empty afterwards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Ransack the Lab
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ransack the Lab.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard = Ransack the Lab
+Bot1.Library.Count = 0

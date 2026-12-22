@@ -1,0 +1,39 @@
+# Balshan Collaborator ({3}{U}, 2/2 flying): "{B}: +1/+1 until end of turn." Lotus (blue) and Mox Sapphire cast it on turn 1; on turn 3
+# Mox Jet's black pays one activation, so it is a 3/3 flyer and hits for 3 (17). The pump ends at cleanup (CR 514.2): 2/2 on turn 4.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Balshan Collaborator
+Island x23
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Balshan Collaborator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Balshan Collaborator.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balshan Collaborator.Power = 3
+? Bot1.Battlefield.Balshan Collaborator.Toughness = 3
+Bot1.Attack(Balshan Collaborator > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Balshan Collaborator.Power = 2
+Bot1.Battlefield.Balshan Collaborator.Toughness = 2
+Bot2.Life = 17

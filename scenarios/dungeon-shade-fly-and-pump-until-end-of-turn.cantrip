@@ -1,0 +1,68 @@
+# Dungeon Shade costs {3}{B} and is a 1/1 flier. Its ability costs {B} (black mana only) and gives +1/+1 until end of turn, any
+# number of times. On turn 1 Bot1 casts it with Swamp, Mox Pearl, Mox Ruby and Mox Jet, then pays the one remaining black
+# (Mox Jet #2) for a pump: 2/2. Nothing is left, so a second pump is refused. On turn 3 another Swamp pays one pump, and the
+# 2/2 flier attacks past Bot2's Memnite (no flying) for 2 (20 -> 18). The bonus is gone by turn 4.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Dungeon Shade
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Dungeon Shade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Dungeon Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Dungeon Shade.Power = 2
+? Bot1.Battlefield.Dungeon Shade.Toughness = 2
+! Bot1.Battlefield.Dungeon Shade.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dungeon Shade.Power = 1
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Dungeon Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Dungeon Shade.Power = 2
+Bot1.Attack(Dungeon Shade > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dungeon Shade.Power = 1
+Bot1.Battlefield.Dungeon Shade.Toughness = 1

@@ -1,0 +1,27 @@
+# Drifting Shade's pump needs {B}: Black Lotus (black) and Mox Sapphire (blue) pay the cast on turn 1, so on turn 3 Mox Sapphire
+# makes only blue and the pump is refused. The Shade stays a 1/1.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Drifting Shade
+Island x24
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Drifting Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Drifting Shade.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Drifting Shade.Power = 1
+Bot1.Battlefield.Drifting Shade.Toughness = 1
