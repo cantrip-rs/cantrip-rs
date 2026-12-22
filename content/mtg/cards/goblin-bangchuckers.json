@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Bangchuckers",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Flip a coin. If you win the flip, this creature deals 2 damage to any target. If you lose the flip, this creature deals 2 damage to itself."
+}

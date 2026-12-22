@@ -1,0 +1,53 @@
+# Goblin Bangchuckers' won flip (face 1) deals 2 damage to the target player Bot2 (20 -> 18), and the Bangchuckers itself survives
+# (2/2, 2 damage would kill it) (CR 705.1, 120.3). Bot2's Ornithopter is untouched: the target was the player.
+[Bot1 Deck]
+Black Lotus
+Goblin Bangchuckers
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bangchuckers.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Goblin Bangchuckers.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Goblin Bangchuckers.Power = 2
+Bot2.Battlefield = Mox Pearl; Ornithopter

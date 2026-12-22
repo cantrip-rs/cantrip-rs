@@ -1,0 +1,59 @@
+# Goblin Bangchuckers' {T} ability: a won flip (face 1) deals 2 damage to the chosen target, here Bot2's Ornithopter (0/2), which
+# dies (CR 705.1, 120.3). The ability has no mana cost; afterwards the Bangchuckers is tapped. An
+# artifact that is not a creature is refused as a target (any target means a creature, a player or a planeswalker).
+[Bot1 Deck]
+Black Lotus
+Goblin Bangchuckers
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bangchuckers.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Goblin Bangchuckers.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Goblin Bangchuckers.Activate(Bot2.Battlefield.Ornithopter)
+? Bot1.Battlefield.Goblin Bangchuckers.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Bot2.Battlefield = Mox Pearl
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Mox Pearl
+Bot1.Battlefield.Goblin Bangchuckers.Tapped = true
+Bot1.Battlefield.Goblin Bangchuckers.Power = 2
