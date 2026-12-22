@@ -1,0 +1,48 @@
+# A chosen creature that is tapped already is goaded all the same (CR 701.15a, 701.26a), and an opponent with no
+# creature chooses nothing: Bot2's Memnite attacked Bot1 on turn 5 and is still tapped on turn 7, Bot3 has none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Memnite
+Fell Beast's Shriek
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+? Bot1.Life = 19
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fell Beast's Shriek.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot1.Graveyard = Fell Beast's Shriek
