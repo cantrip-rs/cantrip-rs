@@ -1,0 +1,66 @@
+# Kemba's Banner (For Mirrodin!): the same board as the turn-seven scenario, then on turn nine a fifth Plains pays {2}{W} for equip.
+# The equip target must be a creature you control: Bot2's Grizzly Bears is refused while the Ornithopter (and the Rebel) are
+# legal with mana untapped. Equipping the Ornithopter moves the bonus: the Ornithopter (0/2) is a 2/4, since Bot1 has two
+# creatures (the Rebel and the Ornithopter), and the Rebel is back to its printed 2/2 (CR 702.6a, CR 613.4c). The checks are made in
+# Bot2's upkeep on turn ten, after the equip has resolved.
+
+[Bot1 Deck]
+Kemba's Banner
+Ornithopter
+Mox Pearl
+Plains x11
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Swamp x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Kemba's Banner.Cast
+Bot1.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Kemba's Banner.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Kemba's Banner.Activate(Ornithopter)
+Bot1.Pass
+? Bot1.Mana =
+[T10 Bot2.Upkeep]
+? Bot1.Battlefield.Rebel Token.Power = 2
+? Bot1.Battlefield.Ornithopter.Power = 2
+[Expect]
+Turn = 10
+Bot1.Battlefield.Kemba's Banner.AttachedTo = Ornithopter
+Bot1.Battlefield.Rebel Token.Power = 2
+Bot1.Battlefield.Rebel Token.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot2.Battlefield.Grizzly Bears.Power = 2
