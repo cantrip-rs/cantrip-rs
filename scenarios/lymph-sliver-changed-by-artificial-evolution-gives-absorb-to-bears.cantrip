@@ -1,0 +1,46 @@
+# Lymph Sliver with its word Sliver changed to Bear (CR 612.2): of Pyroclasm's 2 damage, 1 is prevented for Grizzly Bears
+# and none for Venser's Sliver.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lymph Sliver
+Artificial Evolution
+Grizzly Bears
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Venser's Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Venser's Sliver)
+Bot1.Hand.Lymph Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Lymph Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Bear)
+Bot1.Hand.Pyroclasm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Grizzly Bears.Damage = 1
+Bot2.Battlefield.Venser's Sliver.Damage = 2
