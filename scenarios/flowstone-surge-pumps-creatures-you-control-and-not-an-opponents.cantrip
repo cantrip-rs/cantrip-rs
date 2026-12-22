@@ -1,0 +1,46 @@
+# Flowstone Surge, {1}{R} enchantment: "Creatures you control get +1/-1." A static ability (CR 604.1) in layer 7c (CR 613.4c). Turn 1: Bot1 pays {1}{R} with
+# Mountain and Mox Ruby, then Grizzly Bears, cast after the Surge resolves, is a 3/1 at once (CR 611.3a). Bot2's Llanowar Elves, which Bot1 does not control,
+# stays a 1/1 and survives: a -1 toughness applied to it would have killed it (CR 109.5: "you" is the Surge's controller).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Jet
+Flowstone Surge
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flowstone Surge.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Flowstone Surge.Types = Enchantment
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

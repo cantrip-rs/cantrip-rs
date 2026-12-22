@@ -1,0 +1,6 @@
+{
+  "name": "Flowstone Surge",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +1/-1."
+}
