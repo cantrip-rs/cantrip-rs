@@ -1,0 +1,54 @@
+# Linvala, Shield of Sea Gate and three Universal Automatons are a full party as combat begins, so she triggers on Bot2's Ornithopter.
+# Bot2's Lightning Bolt kills an Automaton in response: the party is three as the ability resolves, the "if" is no longer true
+# (CR 603.4), and Ornithopter blocks.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Linvala, Shield of Sea Gate
+Black Lotus
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Linvala, Shield of Sea Gate.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Universal Automaton#3)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Universal Automaton#1 > Bot2)
+Bot2.Block(Ornithopter > Universal Automaton#1)
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Universal Automaton; Black Lotus; Black Lotus

@@ -1,0 +1,48 @@
+# Linvala, Shield of Sea Gate with two Universal Automatons is a party of three, not full: at the beginning of combat her ability does not
+# trigger (CR 603.4), so Bot2's Ornithopter, the only permanent she could choose, blocks. Sacrificed for the other choice, she gives
+# the creatures Bot1 controls indestructible; Ornithopter gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Universal Automaton
+Linvala, Shield of Sea Gate
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Linvala, Shield of Sea Gate.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+? Bot1.Battlefield.Linvala, Shield of Sea Gate.Keywords = Flying
+Bot1.Battlefield.Linvala, Shield of Sea Gate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(indestructible)
+Bot1.Attack(Universal Automaton#1 > Bot2)
+Bot2.Block(Ornithopter > Universal Automaton#1)
+
+[Expect]
+Bot1.Battlefield.Universal Automaton#1.Keywords = Changeling; Indestructible
+Bot1.Battlefield.Universal Automaton#2.Keywords = Changeling; Indestructible
+Bot2.Battlefield.Ornithopter.Keywords = Flying

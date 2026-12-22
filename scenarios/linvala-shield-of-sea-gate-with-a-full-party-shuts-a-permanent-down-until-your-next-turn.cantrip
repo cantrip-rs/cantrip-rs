@@ -1,0 +1,74 @@
+# Linvala, Shield of Sea Gate (Angel Wizard) with three Universal Automatons (changelings, one role each) is a full party (CR 700.8c), so
+# at the beginning of combat Bot1 chooses Bot2's Llanowar Elves; a land and a permanent of its own are refused. Linvala is then
+# sacrificed for hexproof, and the restriction lasts all the same (the ruling): the Elves can't block or tap for mana on turn 3, nor
+# attack or tap for mana on turn 4. Turn 5 is Bot1's next turn, and the Elves make {G} again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Linvala, Shield of Sea Gate
+Black Lotus
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Llanowar Elves
+Triton Shorethief
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Triton Shorethief.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Linvala, Shield of Sea Gate.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Universal Automaton#1)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Linvala, Shield of Sea Gate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(hexproof)
+? Bot1.Battlefield.Universal Automaton#1.Keywords = Changeling; Hexproof
+? Bot1.Graveyard = Linvala, Shield of Sea Gate; Black Lotus; Black Lotus
+Bot1.Attack(Universal Automaton#1 > Bot2)
+! Bot2.Block(Llanowar Elves > Universal Automaton#1)
+Bot1.Pass
+! Bot2.Battlefield.Llanowar Elves.Activate
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Universal Automaton#1.Keywords = Changeling
+! Bot2.Battlefield.Llanowar Elves.Activate
+! Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Attack(Triton Shorethief > Bot1)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Mana = {G}
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 19
