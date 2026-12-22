@@ -1,0 +1,41 @@
+# Pir's partner with Toothy, Imaginary Friend (CR 702.124j): Pir enters on turn 1, Bot1 targets Bot2, and Bot2 accepts. Bot2
+# finds Toothy at deck position 8 (below its seven opening Islands), reveals it and shuffles. Pir is cast for {2}{G} from
+# three Moxen.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Pir, Imaginative Rascal
+Island x16
+
+[Bot2 Deck]
+Island x7
+Toothy, Imaginary Friend
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pir, Imaginative Rascal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Island)
+Bot2.Search(Toothy, Imaginary Friend)
+? Bot2.Revealed = Toothy, Imaginary Friend
+
+[Expect]
+Bot1.Battlefield.Pir, Imaginative Rascal.Power = 1
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12
