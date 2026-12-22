@@ -1,0 +1,6 @@
+{
+  "name": "Time Lord Regeneration",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target Time Lord you control gains \"When this creature dies, reveal cards from the top of your library until you reveal a Time Lord creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\""
+}

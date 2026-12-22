@@ -1,0 +1,60 @@
+# "Target Time Lord you control": with {U} ready and its own Universal Automaton a legal target, Bot1 is refused Bot2's Universal
+# Automaton and its own Llanowar Elves, an Elf. Bot2 kills Bot1's with Lightning Bolt, and the ability is still Bot1's: it reveals a Memnite, a creature card that is no
+# Time Lord, then Changeling Outcast, which enters; the Memnite goes to the bottom.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Universal Automaton
+Time Lord Regeneration
+Forest
+Llanowar Elves
+Island
+Memnite
+Changeling Outcast
+Island
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Universal Automaton
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Universal Automaton.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Time Lord Regeneration.Cast(Bot2.Battlefield.Universal Automaton)
+! Bot1.Hand.Time Lord Regeneration.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Hand.Time Lord Regeneration.Cast(Bot1.Battlefield.Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Universal Automaton)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Mox Ruby; Forest; Llanowar Elves; Changeling Outcast
+Bot1.Graveyard = Universal Automaton; Time Lord Regeneration
+Bot1.Library = Island; Memnite
+Bot2.Battlefield = Mox Ruby; Mox Pearl; Universal Automaton
