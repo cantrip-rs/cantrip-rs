@@ -1,0 +1,44 @@
+# Grim Roustabout's "{1}{B}: Regenerate this creature." (CR 701.19a): Bot2's Memnite blocks the 1/1 Roustabout, and both would die.
+# Bot1 pays {1}{B} with two Swamps after blockers are declared; the shield replaces the destruction from lethal combat damage, so
+# the Roustabout is tapped and removed from combat, and stays on the battlefield. The Memnite dies to the Roustabout's 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Grim Roustabout
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grim Roustabout.Cast
+Bot1.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Attackers]
+Bot1.Attack(Grim Roustabout > Bot2)
+Bot2.Block(Memnite > Grim Roustabout)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Grim Roustabout.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Grim Roustabout.Power = 1
+Bot1.Battlefield.Grim Roustabout.Tapped = true
+Bot2.Battlefield.Memnite = (absent)
