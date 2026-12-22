@@ -1,0 +1,56 @@
+# Scale Deflection (CR 716.3b) cast from hand for {3}{G} on turn 3, after Bot1's Grizzly Bears attacked unblocked and is tapped. It
+# targets the Bears: two +1/+1 counters make it a 4/4 (CR 122.1), it is untapped (CR 701.26b), and it gains hexproof until end of
+# turn. Dread Linnorm is then exiled as the Adventure (CR 716.3d), ready to be cast later from exile.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Grizzly Bears
+Dread Linnorm
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dread Linnorm.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Scale Deflection)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Dread Linnorm
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
