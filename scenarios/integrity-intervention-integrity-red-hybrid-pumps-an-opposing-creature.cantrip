@@ -1,0 +1,38 @@
+# Integrity ({R/W}) paid with Mountain (R) gives Bot2's Ornithopter (0/2) +2/+2 until end of turn: 2/4. Before Bot1 plays the
+# Mountain, a Swamp's black mana does not pay the hybrid cost, so the cast is refused. Mountain is the only source that pays it.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Integrity // Intervention
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Integrity // Intervention.Cast(Bot2.Battlefield.Ornithopter; Ability: Integrity; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Integrity // Intervention.Cast(Bot2.Battlefield.Ornithopter; Ability: Integrity)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Ornithopter.Toughness = 4
