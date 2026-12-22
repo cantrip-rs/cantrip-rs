@@ -1,0 +1,54 @@
+# Trapjaw Tyrant (5/5) attacks on turn 3 and is blocked by three Grizzly Bears: 6 combat damage at once is lethal (CR 510.2, 704.5g).
+# Its enrage trigger still resolves with Trapjaw in the graveyard, but "until this creature leaves the battlefield" has already
+# ended, so nothing is exiled (CR 610.3b): Bot2's last Grizzly Bears stays on the battlefield untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Trapjaw Tyrant
+Island x3
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Trapjaw Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Trapjaw Tyrant > Bot2)
+Bot2.Block(Grizzly Bears#1 > Trapjaw Tyrant; Grizzly Bears#2 > Trapjaw Tyrant; Grizzly Bears#3 > Trapjaw Tyrant)
+Bot1.AssignDamage(Trapjaw Tyrant > Grizzly Bears#1: 2; Trapjaw Tyrant > Grizzly Bears#2: 2; Trapjaw Tyrant > Grizzly Bears#3: 1)
+[T3 Bot1.CombatDamage]
+? Bot1.Graveyard = Trapjaw Tyrant; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Trapjaw Tyrant; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Graveyard = Grizzly Bears; Grizzly Bears; Black Lotus; Black Lotus

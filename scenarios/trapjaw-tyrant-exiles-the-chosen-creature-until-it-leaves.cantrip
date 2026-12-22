@@ -1,0 +1,55 @@
+# Trapjaw Tyrant (5/5) survives Shock and exiles the one of Bot2's two creatures that Bot1 chooses; Bot1's own Ornithopter is refused (CR
+# 115.1). When Swords to Plowshares later makes the Tyrant leave the battlefield, Bot2's Ornithopter returns to it (CR 610.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Trapjaw Tyrant
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Ornithopter
+Memnite
+Plains
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Trapjaw Tyrant.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Trapjaw Tyrant)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Trapjaw Tyrant.Damage = 2
+? Exile = Ornithopter
+? Bot2.Battlefield = Mountain; Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Trapjaw Tyrant)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Trapjaw Tyrant
+Bot1.Life = 25
+Bot2.Battlefield = Mountain; Memnite; Plains; Ornithopter
