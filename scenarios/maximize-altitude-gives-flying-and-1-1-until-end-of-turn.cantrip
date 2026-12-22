@@ -1,0 +1,54 @@
+# Maximize Altitude gives Memnite +1/+1 and flying: the opponent's Steel Wall can't block it, and it deals 2. It can't be
+# cast without blue mana, nor on a noncreature artifact. Both effects end with the turn: on turn 5 Memnite is 1/1 again and
+# the Wall blocks it.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Maximize Altitude
+Mox Sapphire
+Forest
+Island x14
+
+[Bot2 Deck]
+Steel Wall
+Mox Pearl
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Maximize Altitude.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Maximize Altitude.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maximize Altitude.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Attack(Memnite)
+! Bot2.Block(Steel Wall > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Attack(Memnite)
+Bot2.Block(Steel Wall > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Steel Wall.Damage = 1
+Bot1.Graveyard = Maximize Altitude
