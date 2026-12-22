@@ -1,0 +1,45 @@
+# Necroskitter watches creatures an opponent controls: Bot1's own Noxious Hatchling dies with four -1/-1 counters on it, and nothing
+# triggers, so it stays in Bot1's graveyard (CR 603.2).
+[Bot1 Deck]
+Necroskitter
+Black Lotus
+Black Lotus
+Mox Jet
+Noxious Hatchling
+Mox Ruby
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necroskitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 4
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Noxious Hatchling)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Noxious Hatchling = (absent)
+Bot1.Graveyard.Count = 4

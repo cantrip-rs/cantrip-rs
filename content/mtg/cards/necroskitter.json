@@ -1,0 +1,11 @@
+{
+  "name": "Necroskitter",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Elemental",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever a creature an opponent controls with a -1/-1 counter on it dies, you may return that card to the battlefield under your control.",
+  "keywords": [
+    "Wither"
+  ]
+}

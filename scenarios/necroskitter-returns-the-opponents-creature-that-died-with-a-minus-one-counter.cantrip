@@ -1,0 +1,48 @@
+# Necroskitter (CR 702.80, 700.4, 400.7e): Bot1 casts it on turn 1 with Black Lotus (black for {1}{B}{B}). On turn 3 it attacks and
+# Bot2's Llanowar Elves (1/1) blocks it; the wither damage puts a -1/-1 counter on Llanowar and it dies. Llanowar was an opponent's
+# creature with a -1/-1 counter on it, so Bot1 may return that card to the battlefield under its control: Bot1 says yes, and
+# Llanowar Elves is Bot1's 1/1 with no counters.
+
+[Bot1 Deck]
+Black Lotus
+Necroskitter
+Swamp x15
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necroskitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Necroskitter > Bot2)
+Bot2.Block(Llanowar Elves > Necroskitter)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves = (absent)
+[T3 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Necroskitter.Power = 1
