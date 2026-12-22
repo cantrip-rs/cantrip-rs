@@ -406,10 +406,12 @@ searches only the values those players have. An activated ability's defined X is
   hands at once: settling is held over it as over an exchange, `ops::as_one_instruction`, so one batch of `ControlChanged`
   events is looked at once, CR 603.2c, 603.10d) and static abilities of `Layer::Control` made with `control_changing(affects,
   text)` ("You control enchanted creature": Mind Control, Treachery), whose source's controller gains what they affect,
-  judged on what layer 1 made it, at the source's timestamp (an Aura's is when it became attached, 613.7e). Layer 2 is
+  judged on what layer 1 made it, at the source's timestamp (an Aura's is when it became attached, 613.7e);
+  `control_given_to(affects, to, text)` is the same ability for the player `to` names, or no one ("the monarch controls enchanted
+  creature": Fealty to the Realm, 726.5). Layer 2 is
   ordered as every layer is (`layers::control_order`): one control-changing effect depends on another if applying the other
   changes what it applies to (a reach that reads control through `LayerQuery::controller`, which in layer 2 is the
-  controller the effects applied so far leave) or whom it gives control to (its source's controller), a dependency loop is
+  controller the effects applied so far leave) or whom it gives control to (its source's controller, or the player it names), a dependency loop is
   broken by timestamp order (RX-3), and each permanent starts from whoever controlled it before any effect did. Its result
   is written to the stored controller (`ops::write_controller`); new control is new for summoning sickness and takes the
   permanent out of combat. `ops::settle_control` writes it for every permanent at every event and added effect and at the
@@ -2118,6 +2120,9 @@ change or erase a source's history. A failed counter placement never stops the r
 "Your life total can't change" (CR 119.7, 119.8) is `EffectKind::LifeTotalCantChange`, a player effect `ops::change_life`
 asks before any replacement (nothing replaces what can't happen) and `pay::bans::can_pay_life` asks of a cost of more than 0
 life. Damage is still dealt; only its loss of life doesn't happen.
+
+"You can't become the monarch this turn" (CR 726.1, 726.4) is `EffectKind::CantBecomeMonarch`, a player effect that
+`designations` asks of a player about to become the monarch and of the one a leaving monarch would hand it to.
 
 ### Exiled or phased out until a permanent leaves
 

@@ -2049,6 +2049,11 @@ pub enum EffectKind {
     /// (the rulings). Damage is still dealt to them; only the loss of life it would cause doesn't happen. About the player,
     /// so it outlives its `affected` object, which is only the source.
     LifeTotalCantChange(PlayerId),
+    /// The player can't become the monarch (CR 101.2, 726.1): Jared Carthalion, True Heir's "you can't become the monarch this
+    /// turn". An effect that would make them the monarch does nothing, so whoever is the monarch stays it, and they are passed
+    /// over as a monarch leaves the game (CR 726.4). It takes nothing from a player who is the monarch already. About the
+    /// player, so it outlives its `affected` object, which is only the source.
+    CantBecomeMonarch(PlayerId),
     /// The player can't cast spells from these zones (CR 101.2, 601.3, 611.2c): Avatar's Wrath's "until your next turn, your
     /// opponents can't cast spells from anywhere other than their hands", one effect for each player affected, who are the
     /// opponents as it resolves - every zone but their own hand, another player's hand among them (`CastZones`, CR 400.3).
@@ -2296,6 +2301,7 @@ impl EffectKind {
                 | EffectKind::ExtraLandPlays(_)
                 | EffectKind::CantGainLife(_)
                 | EffectKind::LifeTotalCantChange(_)
+                | EffectKind::CantBecomeMonarch(_)
                 | EffectKind::CantCastSpellsFrom(..)
                 | EffectKind::ReplacementRule { .. }
                 | EffectKind::CreaturesAssignDamageByToughness

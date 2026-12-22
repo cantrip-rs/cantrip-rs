@@ -3590,7 +3590,7 @@ pub fn apply_contract_check(cards: &'static CardTable) -> ApplyContract {
                         .collect();
                     let ask = |state: &GameState| {
                         let view = View { controllers: Some(&held), ..View::new(cards, state, &log, Layer::Control) };
-                        (st.affects)(&view, source, object, &first)
+                        ((st.affects)(&view, source, object, &first), st.gives_to.map(|to| to(&view, source)))
                     };
                     let before = ask(&state);
                     let flip = |p: PlayerId| PlayerId(1 - p.0.min(1));
@@ -3863,11 +3863,12 @@ pub fn control_order_waiting(
         match *c {
             Control::Effect { affected, to } => vec![(affected, to, stopped(affected, to, timestamp))],
             Control::Static { source, st, by } => {
-                let who = controllers.get(&source).copied().unwrap_or(state.obj(source).controller);
-                if !state.in_game(who) {
-                    return Vec::new();
-                }
                 let view = View { controllers: Some(controllers), ..View::new(cards, state, log, Layer::Control) }.as_text(by);
+                let who = match st.gives_to {
+                    Some(to) => to(&view, source),
+                    None => Some(controllers.get(&source).copied().unwrap_or(state.obj(source).controller)),
+                };
+                let Some(who) = who.filter(|&who| state.in_game(who)) else { return Vec::new() };
                 objects
                     .iter()
                     .copied()

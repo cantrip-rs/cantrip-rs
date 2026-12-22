@@ -1091,6 +1091,7 @@ impl<'a> Projector<'a> {
                 EffectKind::LifeTotalCantChange(q) if q == p => {
                     format!("{} life total can't change", if p == self.viewer { "Your" } else { "Their" })
                 }
+                EffectKind::CantBecomeMonarch(q) if q == p => format!("{you} can't become the monarch"),
                 // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no
                 // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
                 EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),
