@@ -1,0 +1,46 @@
+# Ironclad Revolutionary: "you may sacrifice an artifact" is one artifact, and one you control (CR 701.21a). With three
+# Moxen and a Swamp on its side and Bot2's Mox Ruby on the other, Bot1 is refused two Moxen at once, the Swamp and the Mox
+# Ruby, and then sacrifices Mox Emerald.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Ironclad Revolutionary
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ironclad Revolutionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Emerald; Mox Jet)
+! Bot1.Choose(Swamp)
+! Bot1.Choose(Mox Ruby)
+Bot1.Choose(Mox Emerald)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Ironclad Revolutionary.Power = 6
+Bot1.Graveyard = Mox Emerald; Black Lotus
+Bot2.Battlefield = Mox Ruby

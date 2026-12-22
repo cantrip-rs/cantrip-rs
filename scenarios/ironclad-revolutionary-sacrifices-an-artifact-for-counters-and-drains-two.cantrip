@@ -1,0 +1,45 @@
+# Ironclad Revolutionary {4}{B}{B} 4/4: "When this creature enters, you may sacrifice an artifact. If you do, put two +1/+1
+# counters on this creature and each opponent loses 2 life" (CR 603.6a, 701.21a, 608.2c). In a game of three, Bot1
+# sacrifices Mox Emerald: the Revolutionary is a 6/6, both opponents go from 20 to 18 and Bot1 gains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Ironclad Revolutionary
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ironclad Revolutionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Mox Emerald)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Ironclad Revolutionary.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ironclad Revolutionary.Power = 6
+Bot1.Battlefield.Ironclad Revolutionary.Toughness = 6
+Bot1.Graveyard = Mox Emerald; Black Lotus
