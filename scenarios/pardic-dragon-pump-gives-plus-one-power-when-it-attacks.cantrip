@@ -1,0 +1,40 @@
+# Pardic Dragon ({R}: +1/+0 until end of turn): the pump is activated before the haste attack on turn 7, so the
+# flying attacker is 5 power and Bot2 takes 5 instead of 4.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Pardic Dragon
+Mountain x17
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Pardic Dragon.Suspend
+? Bot1.Exile.Pardic Dragon.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Pardic Dragon.Counters.Time = 1
+[T7 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Pardic Dragon#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pardic Dragon.Toughness = 4
+Bot1.Attack(Pardic Dragon > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Pardic Dragon.Tapped = true
