@@ -1,0 +1,65 @@
+# Soulbright Flamekin: the same three resolutions as the accepted scenario, but Bot1 declines the "may" on the third, so the pool stays empty.
+# Turn 1 Bot1 casts the Flamekin off Mox Jet and Mox Ruby. On turn 3 Bot1 resolves the {2} ability three times: the first two give trample and add
+# nothing, and the third asks whether to add {R}x8; Bot1 declines and the pool is still empty.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Soulbright Flamekin
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soulbright Flamekin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Soulbright Flamekin.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Mana =
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Soulbright Flamekin.Activate(Bot1.Battlefield.Soulbright Flamekin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulbright Flamekin.Keywords = Trample
+? Bot1.Mana =
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Soulbright Flamekin.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Keywords = Trample
+Bot1.Battlefield.Soulbright Flamekin.Keywords = Trample

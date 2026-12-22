@@ -1,0 +1,8 @@
+{
+  "name": "Soulbright Flamekin",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{2}: Target creature gains trample until end of turn. If this is the third time this ability has resolved this turn, you may add {R}{R}{R}{R}{R}{R}{R}{R}."
+}
