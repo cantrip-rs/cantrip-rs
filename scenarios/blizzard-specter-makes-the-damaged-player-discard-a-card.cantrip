@@ -1,0 +1,39 @@
+# Blizzard Specter (CR 702.9b, 700.2, 701.9a): a flyer connects, and Bot1 chooses the discard mode. Bot2 chooses the card to discard
+# from its hand, here an Island it has not played, so the Ornithopter stays in hand and the Island goes to the graveyard.
+
+[Bot1 Deck]
+Blizzard Specter
+Black Lotus
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blizzard Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blizzard Specter > Bot2)
+Bot1.Modes(That player discards a card.)
+Bot2.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Island
+Bot2.Battlefield = Island
+Bot2.Hand.Count = 6
