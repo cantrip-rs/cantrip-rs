@@ -1,0 +1,49 @@
+# Vanishment is cast from hand for its mana cost {4}{U} (Black Lotus, Island, Mox Pearl). Bot2 took Bot1's Savannah Lions with Control
+# Magic on turn 2: the Lions go on top of the library of their owner, Bot1, and Bot2's library is as it was.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Mox Pearl
+Vanishment
+Island
+Plains
+Plains
+Swamp
+Forest
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Island x4
+Island
+Swamp
+Forest
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Savannah Lions)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vanishment.Cast(Bot2.Battlefield.Savannah Lions)
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Savannah Lions; Swamp; Forest
+Bot2.Library = Swamp; Forest
+Bot2.Battlefield = Island
+Bot2.Graveyard = Control Magic; Black Lotus

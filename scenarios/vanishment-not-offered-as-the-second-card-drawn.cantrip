@@ -1,0 +1,32 @@
+# Vanishment is the second card Bot1 draws on turn 3: the draw step takes a Plains, then Ancestral Recall draws three, and
+# Vanishment is the first of those. Miracle is offered only for the first card drawn in a turn (CR 702.94a), so no reveal is
+# asked and Vanishment stays in hand; Bot2's Ornithopter remains on the battlefield.
+
+[Bot1 Deck]
+Island
+Ancestral Recall
+Plains x5
+Plains
+Vanishment
+Plains x20
+[Bot2 Deck]
+Mountain
+Ornithopter
+Mountain x18
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Draw]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main1]
+[Expect]
+Bot2.Battlefield = Mountain; Ornithopter
+Bot1.Hand.Count = 9
+Bot1.Graveyard = Ancestral Recall

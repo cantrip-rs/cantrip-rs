@@ -1,0 +1,41 @@
+# Vanishment is the first card Bot1 draws on turn 3, so Bot1 may reveal it and cast it for its miracle cost {U} (CR 702.94a). With Mox
+# Jet's {B} in the pool the cast still owes {U}, which Island pays. A land, Bot2's Mountain, is no target; of Bot2's Ornithopter
+# and Sol Ring Bot1 takes the Sol Ring, which goes on top of Bot2's library, over the Swamp that was there.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Plains x5
+Vanishment
+Plains x12
+[Bot2 Deck]
+Mountain
+Ornithopter
+Sol Ring
+Mountain x5
+Swamp
+Forest
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Vanishment
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Library = Sol Ring; Swamp; Forest
+Bot2.Battlefield = Mountain; Ornithopter
+Bot1.Graveyard = Vanishment
