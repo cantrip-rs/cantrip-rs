@@ -1,0 +1,8 @@
+{
+  "name": "Rathi Fiend",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Phyrexian Horror Mercenary",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, each player loses 3 life.\n{3}, {T}: Search your library for a Mercenary permanent card with mana value 3 or less, put it onto the battlefield, then shuffle."
+}
