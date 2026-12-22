@@ -1,0 +1,60 @@
+# Destined // Lead, Lead half (CR 702.127a, aftermath): Destined is cast on T3 and the card goes to the graveyard. On T5 Bot1 casts Lead from the
+# graveyard for {3}{G}, targeting its Grizzly Bears: all creatures able to block it must block. Bot2's only creature able to block is Llanowar
+# Elves, so declining is refused (positive control: the Elves' block is legal). The Elves die to the Bears' 2 damage. Lead is exiled afterwards.
+
+[Bot1 Deck]
+Swamp
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Destined // Lead
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Destined)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Lead)
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 20
+Exile = Destined // Lead

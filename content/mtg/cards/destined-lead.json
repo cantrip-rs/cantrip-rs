@@ -1,0 +1,19 @@
+{
+  "name": "Destined // Lead",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Destined",
+      "manaCost": "{1}{B}",
+      "type": "Instant",
+      "oracleText": "Target creature gets +1/+0 and gains indestructible until end of turn."
+    },
+    {
+      "name": "Lead",
+      "manaCost": "{3}{G}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nAll creatures able to block target creature this turn do so.",
+      "aftermath": true
+    }
+  ]
+}

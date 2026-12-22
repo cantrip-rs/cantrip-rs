@@ -1,0 +1,60 @@
+# Destined // Lead, Lead half (CR 702.127a, 115.1, 601.2c): Lead is cast from the graveyard on T5 for {3}{G} and targets Bot2's Llanowar Elves, an
+# opponent's creature. Lead is a sorcery: no combat follows, so the Elves stay at Power 1 and Bot1's Grizzly Bears is unchanged. Lead is exiled
+# afterwards (CR 702.127a).
+
+[Bot1 Deck]
+Swamp
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Destined // Lead
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Destined)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Destined // Lead.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Lead)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 20
+Exile = Destined // Lead

@@ -1,0 +1,55 @@
+# Destined // Lead, Destined half (CR 611.2a, 702.12): "Target creature gets +1/+0 and gains indestructible until end of turn." Destined
+# costs {1}{B}: Swamp and Mox Jet. Bot1's Grizzly Bears becomes a 3/2 indestructible attacker, and Bot2's Grizzly Bears blocks it. The Bears
+# takes 2 lethal damage, but indestructible keeps it on the battlefield. Bot2's Grizzly Bears takes 3 and dies.
+
+[Bot1 Deck]
+Swamp
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Destined // Lead
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Destined // Lead.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Destined)
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Grizzly Bears > Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Bot1.Graveyard = Destined // Lead
