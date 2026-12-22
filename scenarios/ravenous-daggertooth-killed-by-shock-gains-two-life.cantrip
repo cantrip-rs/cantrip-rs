@@ -1,0 +1,38 @@
+# Ravenous Daggertooth (3/2, {2}{G}) cast with Black Lotus (GGG). Shock kills it on turn 2 (CR 704.5g). Enrage still
+# resolves (CR 113.7a) and its controller gains 2 life: 20 -> 22 (CR 119.3).
+
+[Bot1 Deck]
+Black Lotus
+Ravenous Daggertooth
+Island x5
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ravenous Daggertooth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravenous Daggertooth.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ravenous Daggertooth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Graveyard = Ravenous Daggertooth; Black Lotus
