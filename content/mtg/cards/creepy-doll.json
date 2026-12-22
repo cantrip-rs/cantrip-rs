@@ -1,0 +1,11 @@
+{
+  "name": "Creepy Doll",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Indestructible\nWhenever this creature deals combat damage to a creature, flip a coin. If you win the flip, destroy that creature.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
