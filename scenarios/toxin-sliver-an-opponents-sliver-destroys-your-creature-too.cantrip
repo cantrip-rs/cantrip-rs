@@ -1,0 +1,45 @@
+# Toxin Sliver: "Whenever a Sliver deals combat damage to a creature" names no controller. Bot2's Quick Sliver attacks and
+# Bot1's Grizzly Bears blocks it: the 1 combat damage does not kill a 2/2, but Bot1's own Toxin Sliver destroys the Bears.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Toxin Sliver
+Grizzly Bears
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Toxin Sliver)
+Bot2.Choose(Quick Sliver)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Attack(Quick Sliver > Bot1)
+Bot1.Block(Grizzly Bears > Quick Sliver)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Grizzly Bears; Show and Tell; Black Lotus
+Bot2.Graveyard = Quick Sliver
+Bot1.Life = 20
