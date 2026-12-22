@@ -1,0 +1,57 @@
+# "Target permanent you own" (CR 108.3): Bot2 has taken Bot1's Memnite with Control Magic, and Bot1 may still target it, but
+# not Bot2's own Ornithopter. The Memnite goes to Bot1's library, the Island is passed over and Bot1's Storm Crow enters
+# under Bot1's control.
+
+[Bot1 Deck]
+Reality Scramble
+Memnite
+Black Lotus
+Mountain
+Swamp
+Swamp
+Swamp
+Plains
+Island
+Storm Crow
+Island
+Island
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Island
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Control Magic; Island; Memnite; Ornithopter
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Reality Scramble.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Reality Scramble.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield = Mountain; Storm Crow
+Bot2.Battlefield = Island; Ornithopter
+Bot2.Graveyard = Control Magic; Black Lotus
+Bot1.Library.Count = 4

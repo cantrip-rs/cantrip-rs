@@ -1,0 +1,45 @@
+# The Goblin token Reality Scramble puts into the library is no card (CR 111.6) and can't come back (CR 111.8). With no
+# creature card in the library all of it is revealed, nothing enters, and it is all put on the bottom.
+
+[Bot1 Deck]
+Reality Scramble
+Dragon Fodder
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain
+Lightning Bolt
+Island
+Memory Lapse
+Island
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Reality Scramble.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield = Goblin Token; Mox Ruby; Mox Ruby
+Bot1.Library.Count = 4
+Bot1.Graveyard = Reality Scramble; Black Lotus; Dragon Fodder

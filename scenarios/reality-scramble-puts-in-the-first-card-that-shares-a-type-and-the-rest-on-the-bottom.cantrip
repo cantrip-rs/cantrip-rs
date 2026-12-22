@@ -1,0 +1,58 @@
+# Reality Scramble's {2}{R}{R} is refused with one red mana among four and paid exactly with two. Only a permanent Bot1 owns
+# may be the target, so not Bot2's Memnite. Bot1's Memnite, an artifact creature, goes to the bottom of the library;
+# Lightning Bolt and Island are revealed and share no type with it; Grizzly Bears, the first creature card, enters, and the
+# Storm Crow under it is never reached. The Bolt and the Island go to the bottom.
+
+[Bot1 Deck]
+Reality Scramble
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Memnite
+Swamp
+Lightning Bolt
+Island
+Grizzly Bears
+Storm Crow
+Plains
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Reality Scramble.Cast(Bot1.Battlefield.Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Reality Scramble.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Reality Scramble.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mountain; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Memnite
+Bot1.Library.Count = 5
+Bot1.Graveyard = Reality Scramble
+Bot1.Hand = Swamp

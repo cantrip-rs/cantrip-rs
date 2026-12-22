@@ -1,0 +1,42 @@
+# Mishra's Factory is an artifact creature as well as a land when Reality Scramble puts it into the library. The types it
+# last had on the battlefield count (its ruling, CR 608.2h), so Storm Crow, a creature card revealed after Lightning Bolt
+# and before the Island, enters.
+
+[Bot1 Deck]
+Reality Scramble
+Mishra's Factory
+Black Lotus
+Mox Ruby
+Mox Jet
+Swamp
+Swamp
+Lightning Bolt
+Storm Crow
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reality Scramble.Cast(Bot1.Battlefield.Mishra's Factory)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Storm Crow
+Bot1.Library.Count = 4
