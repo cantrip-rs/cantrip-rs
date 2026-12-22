@@ -1,0 +1,44 @@
+# Malakir Blood-Priest: X is the number of creatures in your party (CR 700.8a, 700.8b). Samut, Hazoret's Champion is a Human
+# Warrior Cleric, so it can fill the Warrior role, leaving the Cleric role for Malakir: a party of two, so each opponent loses 2
+# and Bot1 gains 2 (Bot1 22, Bot2 18). A count that let Samut take the Cleric role first would find one Cleric and drain 1.
+# Malakir is cast on turn 3 with Mox Jet's B and a Swamp's B, which pays {1}{B} exactly; the pool is empty straight after.
+
+[Bot1 Deck]
+Samut, Hazoret's Champion
+Malakir Blood-Priest
+Mox Jet
+Mox Pearl
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Samut, Hazoret's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malakir Blood-Priest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
