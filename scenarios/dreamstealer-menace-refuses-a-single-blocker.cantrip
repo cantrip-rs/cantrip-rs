@@ -1,0 +1,47 @@
+# Dreamstealer's menace (CR 702.111b): it can't be blocked except by two or more creatures. On turn 3 it attacks Bot2, who has Ornithopter
+# and Llanowar Elves. Blocking with Ornithopter alone is refused and blocking with both is allowed, so Bot2 takes no damage and
+# Dreamstealer takes 1 from the Elves.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Dreamstealer
+Island x19
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dreamstealer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Dreamstealer > Bot2)
+! Bot2.Block(Ornithopter > Dreamstealer)
+Bot2.Block(Ornithopter > Dreamstealer; Llanowar Elves > Dreamstealer)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Dreamstealer.Damage = 1

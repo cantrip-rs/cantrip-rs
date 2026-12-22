@@ -1,0 +1,38 @@
+# Dreamstealer (1/2, menace): "Whenever this creature deals combat damage to a player, that player discards that many cards" (CR 510.2,
+# 603.2, 701.9a). Cast on turn 1 with Mox Jet, Mox Ruby and Mox Pearl ({2}{B}), it attacks Bot2 on turn 3 with no blockers. The 1 combat
+# damage makes Bot2 discard one card, which Bot2 chooses: 20 to 19 life, and Bot2 holds six cards (seven after its turn 2 land, less one).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Dreamstealer
+Island x19
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dreamstealer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Dreamstealer > Bot2)
+Bot2.Choose(Island)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Dreamstealer.Power = 1

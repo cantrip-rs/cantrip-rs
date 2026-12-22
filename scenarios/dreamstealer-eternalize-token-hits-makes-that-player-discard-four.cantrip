@@ -1,0 +1,62 @@
+# Dreamstealer's eternalize {4}{B}{B} (CR 702.129a, 107.4): discarded to Faithless Looting on turn 1, it is eternalized on turn 3 with six
+# mana (Mox Ruby, two Mox Jets for BB, Mox Emerald, Mox Pearl, Mox Sapphire). The 4/4 black Zombie Human Wizard token attacks Bot2 on turn 5
+# and deals 4 combat damage, so Bot2 discards four cards, not one: 20 to 16 life, and Bot2 holds three cards (seven, less four).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Faithless Looting
+Dreamstealer
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Dreamstealer; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Dreamstealer.Activate(Ability: Eternalize)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Dreamstealer > Bot2)
+Bot2.Choose(Island; Island; Island; Island)
+
+[T5 Bot1.Main2]
+[Expect]
+Turn = 5
+Exile = Dreamstealer
+Bot2.Life = 16
+Bot2.Hand.Count = 3
+Bot1.Battlefield.Dreamstealer.Power = 4
+Bot1.Battlefield.Dreamstealer.Toughness = 4
+Bot1.Battlefield.Dreamstealer.Colors = Black
+Bot1.Battlefield.Dreamstealer.Subtypes = Human; Wizard; Zombie
