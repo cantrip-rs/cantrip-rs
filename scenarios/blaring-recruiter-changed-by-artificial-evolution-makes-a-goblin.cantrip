@@ -1,0 +1,48 @@
+# Artificial Evolution changes Warrior to Goblin in Blaring Recruiter's text (CR 612.2), so the token its ability makes is a
+# 1/1 white Goblin, named Goblin Token (CR 111.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Blaring Recruiter
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Artificial Evolution
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blaring Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Blaring Recruiter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Blaring Recruiter.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token.Subtypes = Goblin
+Bot1.Battlefield.Goblin Token.Colors = White
+Bot1.Battlefield.Goblin Token.Power = 1
