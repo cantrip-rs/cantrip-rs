@@ -1,0 +1,8 @@
+{
+  "name": "Scorn-Blade Berserker",
+  "manaCost": "{B}",
+  "type": "Creature — Human Berserker",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\n{1}, Sacrifice this creature: Draw a card."
+}
