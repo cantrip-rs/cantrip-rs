@@ -1,0 +1,49 @@
+# Skulking Killer {3}{B}: "target creature an opponent controls gets -2/-2 until end of turn if that opponent controls no other creatures."
+# Bot2's only creature is Dour Port-Mage (1/3), so the target is not asked (lone target, CR 115.1), and the condition holds; it becomes -1/1 and
+# survives (CR 704.5f); on turn 4 it is 1/3 again (CR 514.2). Mox Jet and Black Lotus (black) pay the four mana.
+
+[Bot1 Deck]
+Skulking Killer
+Mox Jet
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Dour Port-Mage
+Mox Sapphire
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dour Port-Mage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skulking Killer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Dour Port-Mage.Power = -1
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Dour Port-Mage.Power = 1
+? Bot2.Battlefield.Dour Port-Mage.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Dour Port-Mage.Power = 1
+Bot2.Battlefield.Dour Port-Mage.Toughness = 3
+Bot1.Battlefield.Skulking Killer.Power = 4
