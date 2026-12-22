@@ -30,7 +30,8 @@ pub const EXILED_AS_IT_LEAVES_THE_STACK: GrantedReplacementDef = granted_replace
     would_leave_the_stack,
     replacements::exile_instead_apply_granted,
     "exiled as it leaves the stack",
-);
+)
+.text("Then exile this card.");
 
 fn would_leave_the_stack(_: &dyn Query, _: &Asker, spell: ObjectId, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ZoneChange(z) if z.object == spell && z.from.is(ZoneKind::Stack) && !z.to.is(ZoneKind::Exile))
