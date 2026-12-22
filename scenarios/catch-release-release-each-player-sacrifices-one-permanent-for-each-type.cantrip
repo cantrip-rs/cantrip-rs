@@ -1,0 +1,69 @@
+# Release, {4}{R}{W}. Bot1, the active player, chooses first. Its Memnite is its only creature, so it can't be the artifact (a player sacrifices as
+# close to five permanents as possible, the ruling): refused, and Mox Ruby goes. Then Memnite, Plains of its two lands, and Ajani Resolute.
+# Bot2 has no planeswalker. Of Ornithopter, Phyrexian Walker and Kalonian Tusker it gives the Ornithopter as its artifact, which then can't be its
+# creature too, and the Tusker as its creature; Hardened Scales and its only Forest follow. The Walker stays: one permanent for each type.
+
+[Bot1 Deck]
+Sol Ring
+Mox Ruby
+Mox Pearl
+Mountain
+Ajani Resolute
+Memnite
+Catch // Release
+Plains
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Kalonian Tusker
+Hardened Scales
+Forest
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ajani Resolute.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kalonian Tusker.Cast
+Bot2.Pass
+Bot2.Hand.Hardened Scales.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Catch // Release.Cast(Ability: Release)
+? Stack.Release.ManaValue = 6
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Mox Ruby)
+Bot1.Choose(Plains)
+Bot2.Choose(Ornithopter)
+! Bot2.Choose(Ornithopter)
+Bot2.Choose(Kalonian Tusker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Pearl; Sol Ring
+Bot2.Battlefield = Phyrexian Walker
