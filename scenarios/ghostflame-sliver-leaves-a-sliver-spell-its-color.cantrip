@@ -1,0 +1,40 @@
+# Slivers are permanents (CR 109.2): with Ghostflame Sliver on the battlefield a Dormant Sliver spell is still blue, and Red
+# Elemental Blast ("counter target blue spell") counters it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ghostflame Sliver
+Dormant Sliver
+Red Elemental Blast
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Ghostflame Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dormant Sliver.Cast(Ability: Without paying)
+Bot1.Hand.Red Elemental Blast.Cast(Ability: Without paying)
+Bot1.Modes(1)
+Bot1.Target(Stack.Dormant Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Ghostflame Sliver; Omniscience

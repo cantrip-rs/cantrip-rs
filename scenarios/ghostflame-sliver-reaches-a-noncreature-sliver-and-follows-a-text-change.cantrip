@@ -1,0 +1,52 @@
+# "All Slivers", not Sliver creatures: Bitterblossom, a black Faerie enchantment, is colorless once Artificial Evolution makes
+# it a Sliver. A second Artificial Evolution changes Ghostflame Sliver's own word Sliver to Bear (CR 612.2): Grizzly Bears are
+# colorless and Bitterblossom is black again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ghostflame Sliver
+Bitterblossom
+Artificial Evolution
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Ghostflame Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bitterblossom.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bitterblossom.Colors = Black
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Bitterblossom; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+Bot1.Modes(Sliver)
+? Bot1.Battlefield.Bitterblossom.Colors = (absent)
+? Bot2.Battlefield.Grizzly Bears.Colors = Green
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ghostflame Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Bear)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bitterblossom.Colors = Black
+Bot2.Battlefield.Grizzly Bears.Colors = (absent)
