@@ -1,0 +1,45 @@
+# Faithless Salvaging (CR 701.9, 702.88a): "Discard a card, then draw a card. Rebound." Turn 1: Bot1 casts it for {1}{R} with Mox Ruby and
+# a Mountain, discards an Island and draws the Forest (the library top). Turn 3's upkeep: the free cast discards the Forest and draws
+# the Plains, so the hand is four cards at the end of the rebound and the Salvaging is in the graveyard after the Island and Forest.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Faithless Salvaging
+Island
+Plains
+Lightning Bolt
+Mox Ruby
+Forest
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Salvaging.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Graveyard = Island
+? Bot1.Hand.Count = 4
+? Exile.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Hand.Count = 4
+? Exile.Count = 0
+? Bot1.Graveyard = Faithless Salvaging; Forest; Island
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Faithless Salvaging; Forest; Island
+Bot1.Hand.Count = 4
+Exile.Count = 0
