@@ -1,0 +1,35 @@
+# Sinuous Striker's {U}: This creature gets +1/-1 until end of turn (CR 602.2, 613.4c): cast on turn 3 with three Mox Sapphires and an
+# Island (4 mana), it spends its spare {U} once, so its 2/2 becomes 3/1. A second activation with no mana left is refused.
+
+[Bot1 Deck]
+Mox Sapphire x3
+Sinuous Striker
+Island x18
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sinuous Striker.Cast
+Bot1.Pass
+Bot1.Battlefield.Sinuous Striker.Activate
+Bot1.Pass
+! Bot1.Battlefield.Sinuous Striker.Activate(Mana: short)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sinuous Striker.Power = 3
+Bot1.Battlefield.Sinuous Striker.Toughness = 1

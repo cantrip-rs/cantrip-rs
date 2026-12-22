@@ -1,0 +1,44 @@
+# Sinuous Striker's eternalize {3}{U}{U}, Discard a card (CR 702.129a, 107.4): on turn 3 there are five mana, but only one of it is blue
+# (a Mox Sapphire, with two Mox Rubies, Mox Emerald and Mox Jet). The two blue pips can't both be paid, and the Jet's black can't stand in
+# for one of them, so the eternalize is refused and the Striker stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Sinuous Striker
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Island x17
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Sinuous Striker; Island)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Sinuous Striker.Activate(Ability: Eternalize; Mana: short)
+
+[T3 Bot1.Main2]
+[Expect]
+Turn = 3
+Exile.Count = 0
