@@ -1,0 +1,8 @@
+{
+  "name": "Striking Sliver",
+  "manaCost": "{R}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sliver creatures you control have first strike. (They deal combat damage before creatures without first strike.)"
+}

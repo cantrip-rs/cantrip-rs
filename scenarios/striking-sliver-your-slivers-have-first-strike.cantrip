@@ -1,0 +1,65 @@
+# Striking Sliver: "Sliver creatures you control have first strike." Bot1 casts it on turn 1 with four Moxes and a Forest
+# (five mana). Its own copy has the keyword ("you control" includes it). On turn 3 Bot1 casts two more creatures: Metallic
+# Sliver has the keyword too, and Memnite, which is no Sliver, has none. Bot2's Plated Sliver has none either.
+
+[Bot1 Deck]
+Striking Sliver
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest x2
+Metallic Sliver
+Memnite
+Forest x19
+
+[Bot2 Deck]
+Plated Sliver
+Mox Pearl
+Plains x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Striking Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Striking Sliver.Keywords = FirstStrike
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plated Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Metallic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Metallic Sliver.Keywords = FirstStrike
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Striking Sliver.Keywords = FirstStrike
+Bot2.Battlefield.Plated Sliver.Keywords = (absent)
