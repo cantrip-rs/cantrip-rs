@@ -1,0 +1,44 @@
+# Virulent Swipe (CR 702.88a, 611.2a): "Target creature gets +2/+0 and gains deathtouch until end of turn."
+# Turn 3: Bot1 pays {B} with a Swamp; the Forest on the battlefield (Bot2's) is refused as a target, and so is Bot2 as a player.
+# Bot2's Elvish Mystic (1/1) is accepted, though Bot1 does not control it: it is 3/1 with deathtouch, and Bot1's Ornithopter is unchanged.
+
+[Bot1 Deck]
+Ornithopter
+Virulent Swipe
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Virulent Swipe.Cast(Bot2.Battlefield.Forest)
+! Bot1.Hand.Virulent Swipe.Cast(Bot2)
+Bot1.Hand.Virulent Swipe.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 3
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+? Bot2.Battlefield.Elvish Mystic.Keywords = Deathtouch
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Exile.Count = 1
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Elvish Mystic.Keywords = Deathtouch
+Exile.Count = 1
