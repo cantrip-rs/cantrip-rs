@@ -1,0 +1,43 @@
+# Frenzied Rage {1}{R}: in the main phase of turn 3 only 1 of the 2 mana the cost needs are on the battlefield, untapped (Mox Ruby), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 2nd; a player is not a legal target (refused), then it is cast and enchants the Memnite, which gets +2/+1.
+
+[Bot1 Deck]
+Frenzied Rage
+Memnite
+Mox Ruby
+Island
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Frenzied Rage.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Frenzied Rage.Cast(Bot2)
+Bot1.Hand.Frenzied Rage.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Frenzied Rage.AttachedTo = Memnite

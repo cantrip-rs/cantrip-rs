@@ -1,0 +1,6 @@
+{
+  "name": "Nature's Chant",
+  "manaCost": "{1}{G/W}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment."
+}

@@ -1,0 +1,59 @@
+# Zhur-Taa Ancient: "Whenever a player taps a land for mana, that player adds one mana of any type that land produced" (CR
+# 106.12a, 605.1b). Turn 4: Bot2's Forest taps for {G}{G} into Bot2's own pool (the trigger's mana goes to "that player";
+# Bot1's pool stays empty). Turn 7: Bot1's Azorius Chancery produces {W}{U}, two types, so Bot1 chooses one ("If you tap a
+# land for more than one mana, you choose one type that was produced", its ruling): {U}, for {W}{U}{U}. Choosing both is
+# refused (`! Bot1.Modes(1; 2)`). Zhur-Taa Ancient is cast on turn 3 with Black Lotus, Mountain and Forest.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Zhur-Taa Ancient
+Azorius Chancery
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}{G}
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Azorius Chancery.Play
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Azorius Chancery.Activate
+! Bot1.Modes(1; 2)
+Bot1.Modes({U})
+? Bot1.Mana = {W}{U}{U}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Zhur-Taa Ancient.Power = 7
+Bot2.Battlefield.Llanowar Elves.Tapped = false

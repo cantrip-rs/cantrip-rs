@@ -1,0 +1,8 @@
+{
+  "name": "Cackling Fiend",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each opponent discards a card."
+}

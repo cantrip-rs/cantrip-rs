@@ -1,0 +1,49 @@
+# Squall Line ({X}{G}{G} instant): "deals X damage to each creature with flying and each player" (CR 120.3, 608.2h). Bot2's Ornithopter (0/2 flying) takes 2
+# and dies; Bot1's Grizzly Bears (no flying) takes nothing and survives; each player goes 20 -> 18.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Squall Line
+Black Lotus
+Forest
+Forest
+Forest x33
+
+[Bot2 Deck]
+Ornithopter
+Forest x39
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Squall Line.Cast(X: 2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 18
+Bot1.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Damage = 0

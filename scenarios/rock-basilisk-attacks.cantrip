@@ -1,0 +1,46 @@
+# Basilisk prelude (turn 1): six Moxen pay {4}{R}{G} for Rock Basilisk. Turn 3 the Basilisk attacks and Bot2's Kraken Hatchling (0/4) blocks.
+# The Basilisk's 4 combat damage kills the 0/4 Kraken in combat, so this file does NOT show the end-of-combat trigger (CR 511.1);
+# the trigger is isolated by rock-basilisk-protection-from-green.cantrip, where the blocker takes no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Rock Basilisk
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Rock Basilisk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rock Basilisk > Bot2)
+Bot2.Block(Kraken Hatchling > Rock Basilisk)
+[T3 Bot1.EndCombat]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling = (absent)
+Bot2.Graveyard = Kraken Hatchling

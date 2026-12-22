@@ -1,0 +1,38 @@
+# Magus of the Jar was cast on turn 1, so on turn 2 its {T} sacrifice is refused (summoning sick). On turn 3 it works: Bot1 holds 4 cards
+# before the activation and 4 after the end step returns them.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Magus of the Jar
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magus of the Jar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Magus of the Jar.Activate(Cost: short)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Magus of the Jar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.End]
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7

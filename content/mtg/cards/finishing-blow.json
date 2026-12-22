@@ -1,0 +1,6 @@
+{
+  "name": "Finishing Blow",
+  "manaCost": "{4}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature or planeswalker."
+}

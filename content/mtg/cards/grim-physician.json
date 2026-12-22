@@ -1,0 +1,8 @@
+{
+  "name": "Grim Physician",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, target creature an opponent controls gets -1/-1 until end of turn."
+}

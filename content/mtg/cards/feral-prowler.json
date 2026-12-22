@@ -1,0 +1,8 @@
+{
+  "name": "Feral Prowler",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Cat",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature dies, draw a card."
+}

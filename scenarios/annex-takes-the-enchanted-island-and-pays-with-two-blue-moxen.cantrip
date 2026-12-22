@@ -1,0 +1,42 @@
+# Annex {2}{U}{U}: "You control enchanted land." On turn 3 Bot1 enchants Bot2's only Island and controls it; Bot2's Mox Pearl is not
+# enchanted and stays Bot2's, so Bot2 is left with the Mox alone. Annex costs {2}{U}{U}: Mox Sapphire x2 (UU) plus Mox Ruby and Mox Jet.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Annex
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Annex.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Annex.AttachedTo = Island
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield = Mox Pearl

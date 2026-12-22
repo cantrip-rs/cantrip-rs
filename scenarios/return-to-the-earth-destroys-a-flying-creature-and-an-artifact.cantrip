@@ -1,0 +1,59 @@
+# Return to the Earth {3}{G}: destroy target artifact, enchantment, or creature with flying. Bot2's Birds of Paradise has flying
+# and is destroyed on turn 3 (Forest pays G, Mox Emerald, Mox Ruby, Mox Jet pay the rest). Bot2's Mox Pearl is an artifact and
+# is destroyed on turn 5. The ground-creature refusal is covered by return-to-the-earth-refuses-a-ground-creature-target.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Return to the Earth
+Return to the Earth
+Forest x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Birds of Paradise
+Llanowar Elves
+Mox Pearl
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Return to the Earth.Cast(Bot2.Battlefield.Birds of Paradise)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Return to the Earth.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 4

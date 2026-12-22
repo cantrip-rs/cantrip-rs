@@ -1,0 +1,8 @@
+{
+  "name": "Heavy Infantry",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, tap target creature an opponent controls."
+}

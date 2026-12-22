@@ -1,0 +1,8 @@
+{
+  "name": "Boreal Druid",
+  "manaCost": "{G}",
+  "type": "Snow Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {C}."
+}

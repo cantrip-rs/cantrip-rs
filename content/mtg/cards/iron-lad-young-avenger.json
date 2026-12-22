@@ -1,0 +1,11 @@
+{
+  "name": "Iron Lad, Young Avenger",
+  "manaCost": "{2}{U/R}",
+  "type": "Legendary Artifact Creature — Human Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nNoncreature spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Flying"
+  ]
+}

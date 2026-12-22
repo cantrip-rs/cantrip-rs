@@ -1,0 +1,46 @@
+# Trumpet Blast {2}{R} (instant): attacking creatures get +2/+0. Memnite attacks on turn 3, Trumpet Blast resolves in the
+# declare attackers step, and the 3-power Memnite deals 3 to Bot2 (20 -> 17).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Trumpet Blast
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trumpet Blast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Toughness = 1

@@ -1,0 +1,40 @@
+# Rain of Tears ({1}{B}{B}: "Destroy target land"): Bot1 pays {1}{B}{B} on turn 3 with Swamp (B), Mox Jet (B) and Mox Pearl. Bot2's
+# Island is destroyed and goes to Bot2's graveyard; Bot1 keeps its life total.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Rain of Tears
+Swamp
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate(Ability: {B})
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rain of Tears.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Island
+Bot1.Graveyard = Rain of Tears
+Bot1.Life = 20

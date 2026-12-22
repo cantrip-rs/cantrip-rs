@@ -1,0 +1,8 @@
+{
+  "name": "Weaver of Currents",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Snake Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add {C}{C}."
+}

@@ -1,0 +1,43 @@
+# Dispel costs {U}: "Counter target instant spell." Bot1's only blue source, Mox Sapphire, is tapped on turn 1 and stays tapped through Bot2's
+# turn 2 (the mana empties at the end of the phase), leaving Mox Ruby's {R}: Dispel is refused against Bot2's Lightning Bolt for want of blue
+# (CR 601.2f, 118.3), and the Bolt resolves, so Bot1 is at 17. On turn 4 Mox Sapphire is untapped and pays: the second Bolt is countered.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Dispel
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot1.Hand.Dispel.Cast(Stack.Lightning Bolt; Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dispel.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Dispel
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

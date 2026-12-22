@@ -1,0 +1,30 @@
+# Healing Leaves's first mode: "Target player gains 3 life" (CR 119.3). Bot1 chooses it and targets Bot2, who gains the
+# 3, not Healing Leaves's controller.
+
+[Bot1 Deck]
+Mox Emerald
+Healing Leaves
+Ornithopter
+Island x24
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Healing Leaves.Cast
+Bot1.Modes(Target player gains 3 life)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2)
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 23
+Bot1.Graveyard = Healing Leaves
+Prevented = (absent)

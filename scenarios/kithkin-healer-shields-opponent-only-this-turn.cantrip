@@ -1,0 +1,46 @@
+# The Healer's shield on Bot2 lasts only the turn it is made (CR 514.2): on turn 3 it shields Bot2 and nothing is dealt, so the shield
+# expires at cleanup. On turn 5 Bot1's Shock deals its full 2 to Bot2 (20 -> 18), so the unused shield did not carry over.
+
+[Bot1 Deck]
+Kithkin Healer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Shock
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kithkin Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kithkin Healer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Stack.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Verdigris",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact."
+}

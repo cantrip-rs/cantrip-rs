@@ -1,0 +1,45 @@
+# Aspect of Manticore has flash: on Bot2's turn 2, after Bot2 casts Llanowar Elves (1/1), Bot1 casts Aspect on it with
+# Mountain (R), Mox Ruby and Mox Jet. The Aura makes it a 3/1 and gives first strike until end of turn; Bot1 controls
+# the Aura but not the creature.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Aspect of Manticore
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x6
+Island x6
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aspect of Manticore.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Aspect of Manticore.AttachedTo = Llanowar Elves
+Bot2.Battlefield.Llanowar Elves.Power = 3
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

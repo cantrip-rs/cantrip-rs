@@ -1,0 +1,6 @@
+{
+  "name": "Tempest of Light",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy all enchantments."
+}

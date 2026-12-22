@@ -1,0 +1,41 @@
+# Inspired Insurgent {1}{W} 2/2; "{1}, Sacrifice Inspired Insurgent: Destroy target artifact or enchantment." (CR 602.2). Turn 1 Black
+# Lotus (sacrificed, WWW) casts it. Turn 3 Bot1 has no mana until it draws and plays a Forest: with no lands the ability is refused, and
+# once the Forest pays {1} it destroys Bot2's Ornithopter (an artifact creature).
+
+[Bot1 Deck]
+Black Lotus
+Inspired Insurgent
+Island
+Island
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Inspired Insurgent.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Inspired Insurgent.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Inspired Insurgent.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Inspired Insurgent; Black Lotus
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Forest

@@ -1,0 +1,53 @@
+# Removing Spined Fluke in response does not remove its enters trigger; its controller still sacrifices a creature (CR 113.7a).
+# Spined Fluke costs {2}{B} from Mox Jet (B) and two Islands played on turns 1 and 3. Bot2's Lightning Bolt kills it (5/1) in
+# response to the trigger, and Bot1 still sacrifices Memnite, its only other creature.
+
+[Bot1 Deck]
+Mox Jet
+Spined Fluke
+Memnite
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Spined Fluke.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack = Spined Fluke
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spined Fluke)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Spined Fluke.Power = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Spined Fluke.Power = 5
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Graveyard.Lightning Bolt.Colors = Red

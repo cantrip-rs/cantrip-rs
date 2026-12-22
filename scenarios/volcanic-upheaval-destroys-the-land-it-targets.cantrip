@@ -1,0 +1,38 @@
+# Volcanic Upheaval, {3}{R} instant: "Destroy target land." Bot2's Island goes to its graveyard (CR 701.8a). Four Moxen (Mox Ruby gives R)
+# pay on turn 3, exactly {3}{R}; the Upheaval is cast on Bot2's Island.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Volcanic Upheaval
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Volcanic Upheaval.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Island = (absent)
+Bot2.Graveyard = Island
+Bot1.Graveyard = Volcanic Upheaval

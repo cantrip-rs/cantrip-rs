@@ -1,0 +1,33 @@
+# Phyrexian Lens: "{T}, Pay 1 life: Add one mana of any color" (CR 605.1a). Turn 1 Black Lotus's three blue pay its {3} cost; on turn 3
+# Bot1 taps the Lens for black, paying 1 life (20 to 19), and the Lens is then tapped.
+[Bot1 Deck]
+Black Lotus
+Phyrexian Lens
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x7
+Island x13
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Lens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Phyrexian Lens.Activate(Color: Black)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Phyrexian Lens.Tapped = true

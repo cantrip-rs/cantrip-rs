@@ -1,0 +1,6 @@
+{
+  "name": "Concentrate",
+  "manaCost": "{2}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards."
+}

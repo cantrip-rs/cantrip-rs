@@ -1,0 +1,33 @@
+# Llanowar Dead ({B}{G}, 2/2): "{T}: Add {B}" (CR 605.1a). Cast on turn 1 with Mox Jet (B) and Forest (G), it has summoning sickness
+# until its controller's next turn (CR 302.6), so a {T} ability cannot be activated on turn 1 (CR 602.5a) and the refusal is plain.
+# Its controller stays untapped and the Forest and Mox Jet are used for the cast.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Llanowar Dead
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Dead.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Llanowar Dead.Activate
+
+[Expect]
+Bot1.Battlefield.Llanowar Dead.Tapped = false
+Bot1.Battlefield.Llanowar Dead.Power = 2
+Stack.Count = 0

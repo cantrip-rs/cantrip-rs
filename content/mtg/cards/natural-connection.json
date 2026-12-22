@@ -1,0 +1,6 @@
+{
+  "name": "Natural Connection",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+}

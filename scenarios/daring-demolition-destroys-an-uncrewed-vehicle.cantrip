@@ -1,0 +1,44 @@
+# Daring Demolition: "Destroy target creature or Vehicle". An uncrewed Vehicle is not a creature (CR 301.7a), but it is a legal target
+# as a Vehicle. Bot2 casts Ripclaw Wrangler ({3}{B}, no creature to crew it) with Black Lotus (BBB) and Mox Jet (B); its ETB makes Bot1
+# discard a Swamp. On turn 3 Bot1 pays {2}{B}{B} with Black Lotus (BBB) and the Swamp it plays.
+[Bot1 Deck]
+Black Lotus
+Daring Demolition
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Ripclaw Wrangler
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ripclaw Wrangler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Daring Demolition.Cast(Bot2.Battlefield.Ripclaw Wrangler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Mox Jet
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 3

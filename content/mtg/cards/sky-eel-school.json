@@ -1,0 +1,11 @@
+{
+  "name": "Sky-Eel School",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Fish",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, draw a card, then discard a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

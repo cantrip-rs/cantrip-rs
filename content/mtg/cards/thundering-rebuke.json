@@ -1,0 +1,6 @@
+{
+  "name": "Thundering Rebuke",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Thundering Rebuke deals 4 damage to target creature or planeswalker."
+}

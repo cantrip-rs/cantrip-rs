@@ -1,0 +1,8 @@
+{
+  "name": "Joraga Visionary",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Wizard",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card."
+}

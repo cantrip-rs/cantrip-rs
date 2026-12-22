@@ -1,0 +1,8 @@
+{
+  "name": "Giltgrove Stalker",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Merfolk Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked by creatures with power 2 or less."
+}

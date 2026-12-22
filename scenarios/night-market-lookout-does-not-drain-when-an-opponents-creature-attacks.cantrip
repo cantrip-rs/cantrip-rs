@@ -1,0 +1,44 @@
+# Night Market Lookout {B} 1/1: "Whenever Night Market Lookout becomes tapped..." does not trigger when Bot2's Memnite taps to attack.
+# Turn 4: Bot2's Memnite attacks Bot1 for 1 (Bot1 20 -> 19) and nothing drains: Bot2 stays at 20 and Bot1 gains nothing.
+
+[Bot1 Deck]
+Mox Jet
+Night Market Lookout
+Mox Ruby
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night Market Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Night Market Lookout.Tapped = false

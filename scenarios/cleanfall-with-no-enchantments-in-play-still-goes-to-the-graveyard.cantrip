@@ -1,0 +1,30 @@
+# Cleanfall with no enchantments on the battlefield destroys nothing and still resolves to the graveyard (CR 701.8a).
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Cleanfall
+Ornithopter
+Island x20
+[Bot2 Deck]
+Mox Pearl
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cleanfall.Cast
+? Bot1.Mana =
+Bot1.Pass
+[Expect]
+Bot1.Graveyard = Cleanfall; Black Lotus
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0

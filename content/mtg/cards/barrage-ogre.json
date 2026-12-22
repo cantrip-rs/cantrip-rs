@@ -1,0 +1,8 @@
+{
+  "name": "Barrage Ogre",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice an artifact: This creature deals 2 damage to any target."
+}

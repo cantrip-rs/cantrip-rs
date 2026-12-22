@@ -1,0 +1,50 @@
+# Khenra Charioteer {1}{R}{G} 3/3 (cast turn 1 with Mox Ruby, Mox Emerald, Mox Pearl): it has its own trample. Attacking on turn 3,
+# Bot2's Ornithopter (0/2) blocks it: 2 damage is lethal to the blocker and 1 tramples over (Bot2 20 -> 19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Khenra Charioteer
+Island
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Khenra Charioteer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Khenra Charioteer > Bot2)
+Bot2.Block(Ornithopter > Khenra Charioteer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Khenra Charioteer.Keywords = Trample

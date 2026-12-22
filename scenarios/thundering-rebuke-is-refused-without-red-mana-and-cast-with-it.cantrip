@@ -1,0 +1,55 @@
+# Thundering Rebuke {1}{R}: 2 sources are on the battlefield untapped (Mox Pearl, Mox Pearl), enough mana for 2 but only 0 of the 1 red the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Ruby adds the missing red: a player and a land are not legal targets (both refused), then it is cast and deals 4 damage to the Grizzly Bears, which dies.
+
+[Bot1 Deck]
+Thundering Rebuke
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast(Spend: G, G)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Thundering Rebuke.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Thundering Rebuke.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard.Count = 1

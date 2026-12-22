@@ -1,0 +1,6 @@
+{
+  "name": "Prism Ring",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, choose a color.\nWhenever you cast a spell of the chosen color, you gain 1 life."
+}

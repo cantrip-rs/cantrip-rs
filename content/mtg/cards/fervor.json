@@ -1,0 +1,6 @@
+{
+  "name": "Fervor",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Imi Statue",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Players can't untap more than one artifact during their untap steps."
+}

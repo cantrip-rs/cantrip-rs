@@ -1,0 +1,50 @@
+# Kami of False Hope: after Bot2's Savannah Lions blocks Bot1's attacking Memnite, Bot1 sacrifices the Kami and all combat damage this turn is prevented,
+# so the Memnite and the Lions both survive (CR 615.1, 611.2a). The prevention lasts this turn only: on turn 4 the Lions attacks and deals 2 damage to Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Kami of False Hope
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kami of False Hope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Savannah Lions > Memnite)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Kami of False Hope.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Kami of False Hope
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Life = 20
+Bot1.Life = 18

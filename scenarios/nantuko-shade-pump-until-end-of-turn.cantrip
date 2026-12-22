@@ -1,0 +1,46 @@
+# Nantuko Shade (2/1, {B}{B}; "{B}: +1/+1 until end of turn"). Black mana pumps it for the turn (CR 611.2a): two black pumps on turn 3 make it 4/3, a blue
+# Island cannot pay the pump (refused), and the pumps wear off by turn 4 so it is 2/1 again.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Nantuko Shade
+Island
+Island
+Island
+Island
+Swamp
+Island x32
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nantuko Shade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nantuko Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nantuko Shade.Power = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nantuko Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nantuko Shade.Power = 4
+! Bot1.Battlefield.Nantuko Shade.Activate(Mana: short)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Nantuko Shade.Power = 2
+Bot1.Battlefield.Nantuko Shade.Toughness = 1

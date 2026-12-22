@@ -1,0 +1,58 @@
+# Giltgrove Stalker (2/1, {1}{G}; CR 509.1b): "can't be blocked by creatures with power 2 or less". Bot2's only creature is a
+# Grizzly Bears (2/2), which may not block it, so the block is refused and the 2 damage goes through: Bot2 20 -> 18.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Giltgrove Stalker
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giltgrove Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Giltgrove Stalker > Bot2)
+Bot1.Pass
+! Bot2.Block(Grizzly Bears > Giltgrove Stalker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Giltgrove Stalker.Damage = 0

@@ -1,0 +1,8 @@
+{
+  "name": "Crooked Custodian",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Ogre Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "This creature enters tapped."
+}

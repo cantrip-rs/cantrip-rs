@@ -1,0 +1,6 @@
+{
+  "name": "Tail Slash",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control."
+}

@@ -1,0 +1,51 @@
+# Three blockers give +2/+2 (CR 702.23a) that lasts until cleanup (CR 514.2): Horrible Hordes is a 4/4 in Bot1's second main phase, and
+# back to a 2/2 on Bot1's next turn. Bot2 needs three Ornithopters; Turn 1 pays the {3} as in the other files.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Island
+Horrible Hordes
+Mox Ruby
+Island
+Island
+Island x13
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island
+Island
+Island
+Island
+Island x13
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Horrible Hordes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horrible Hordes > Bot2)
+Bot2.Block(Ornithopter#1 > Horrible Hordes; Ornithopter#2 > Horrible Hordes; Ornithopter#3 > Horrible Hordes)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Horrible Hordes.Power = 4
+? Bot1.Battlefield.Horrible Hordes.Toughness = 4
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Horrible Hordes.Power = 2
+Bot1.Battlefield.Horrible Hordes.Toughness = 2

@@ -1,0 +1,34 @@
+# Giant Ladybug (4/1 Reach), {2}{G}: "When this creature enters, you may search your library for a basic land card, reveal it, then
+# shuffle and put that card on top." Bot1 searches for a Forest and draws it on turn 3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Giant Ladybug
+Island x3
+Ornithopter
+Forest
+Ornithopter x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Giant Ladybug.Cast
+Bot1.Accept
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Giant Ladybug.Power = 4

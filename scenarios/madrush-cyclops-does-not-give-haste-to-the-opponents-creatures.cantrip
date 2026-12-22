@@ -1,0 +1,41 @@
+# Madrush Cyclops {1}{B}{R}{G} 3/4: "Creatures you control have haste" (CR 613.1f, layer 6). The static is for its controller's creatures
+# only: Bot2's Ornithopter, cast on turn 2 with Madrush on the battlefield, has no haste; it shows only its own flying keyword.
+
+[Bot1 Deck]
+Madrush Cyclops
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Madrush Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.SummoningSick = true
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Madrush Cyclops.Keywords = Haste

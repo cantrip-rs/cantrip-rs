@@ -1,0 +1,43 @@
+# Touch of Brilliance ({3}{U}, sorcery, "Draw two cards"): it is refused in Bot2's turn 2 main phase even with four mana available
+# (three Moxen and an Island, all activated in that phase), because a sorcery can be cast only in its controller's main phase with
+# an empty stack (CR 307.1). Timing alone is the reason, so the plain refusal is correct. Bot1's hand and library are unchanged.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Touch of Brilliance
+Island
+Island
+Island
+Plains
+Forest
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Touch of Brilliance.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 3
+Bot1.Hand = Touch of Brilliance; Island; Island
+Bot1.Library.Count = 13
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Daring Demolition",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature or Vehicle."
+}

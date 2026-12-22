@@ -1,0 +1,8 @@
+{
+  "name": "Mesa Enchantress",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Druid",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an enchantment spell, you may draw a card."
+}

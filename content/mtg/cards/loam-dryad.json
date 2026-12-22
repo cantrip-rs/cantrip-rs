@@ -1,0 +1,8 @@
+{
+  "name": "Loam Dryad",
+  "manaCost": "{G}",
+  "type": "Creature — Dryad Horror",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}, Tap an untapped creature you control: Add one mana of any color."
+}

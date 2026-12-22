@@ -1,0 +1,8 @@
+{
+  "name": "Dauntless Survivor",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put a +1/+1 counter on target creature."
+}

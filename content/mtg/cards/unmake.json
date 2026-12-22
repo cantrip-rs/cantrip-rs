@@ -1,0 +1,6 @@
+{
+  "name": "Unmake",
+  "manaCost": "{W/B}{W/B}{W/B}",
+  "type": "Instant",
+  "oracleText": "Exile target creature."
+}

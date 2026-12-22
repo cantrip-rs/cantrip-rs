@@ -1,0 +1,31 @@
+# Stony Silence ({1}{W}): "Activated abilities of artifacts can't be activated." Bot1's Sol Ring cannot tap for mana while Stony Silence
+# is in play, though a Plains (a land, not an artifact) still taps (CR 602.5, 605.1a). Sol Ring stays untapped (CR 602.5).
+
+[Bot1 Deck]
+Plains
+Sol Ring
+Plains
+Stony Silence
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Stony Silence.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Graveyard =

@@ -1,0 +1,8 @@
+{
+  "name": "Dire Fleet Hoarder",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Rusted Sentinel",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "This creature enters tapped."
+}

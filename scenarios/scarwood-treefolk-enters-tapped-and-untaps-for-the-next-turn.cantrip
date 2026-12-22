@@ -1,0 +1,26 @@
+# Scarwood Treefolk {3}{G} 3/5 enters tapped (CR 614.1d): tapped on the turn it is cast, untapped on turn 3 and attacks for 3 (Bot2 20 to 17).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Scarwood Treefolk
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scarwood Treefolk.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scarwood Treefolk.Tapped = true
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Scarwood Treefolk.Tapped = false
+Bot1.Attack(Scarwood Treefolk > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

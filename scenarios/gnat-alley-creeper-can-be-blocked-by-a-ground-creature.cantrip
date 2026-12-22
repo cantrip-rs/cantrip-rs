@@ -1,0 +1,45 @@
+# Only flying blockers are refused: Bot2's Grizzly Bears (2/2, turn 2) blocks the 3/1 Creeper. Both die in combat; the Creeper goes to Bot1's
+# graveyard and the Bears to Bot2's.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Gnat Alley Creeper
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gnat Alley Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gnat Alley Creeper > Bot2)
+Bot2.Block(Grizzly Bears > Gnat Alley Creeper)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Gnat Alley Creeper
+Bot2.Graveyard = Grizzly Bears

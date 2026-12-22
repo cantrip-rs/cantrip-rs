@@ -1,0 +1,57 @@
+# Seal Away {1}{W}: on turn 4 Bot2 attacks with two Ornithopters but Bot1 has a single Plains, so the cast is refused (Mana: short, CR 601.2f).
+# Bot1's second Plains arrives on turn 5, when its own Ornithopter attacks; on turn 6 Bot2 attacks again and Seal Away refuses the untapped
+# Ornithopter, Bot1's own tapped Ornithopter and a player ("tapped creature an opponent controls", CR 115.1, 115.4), then exiles a tapped
+# attacker until the enchantment leaves the battlefield (CR 610.3).
+
+[Bot1 Deck]
+Plains
+Plains
+Ornithopter
+Seal Away
+Plains x3
+Plains x15
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Island x4
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Bot2.Battlefield.Ornithopter#1 > Bot1; Bot2.Battlefield.Ornithopter#2 > Bot1)
+! Bot1.Hand.Seal Away.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Ornithopter > Bot2)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Bot2.Battlefield.Ornithopter#1 > Bot1; Bot2.Battlefield.Ornithopter#2 > Bot1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Seal Away.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter#3)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Exile.Count = 1
+Bot1.Battlefield.Ornithopter.Tapped = true

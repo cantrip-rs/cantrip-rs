@@ -1,0 +1,11 @@
+{
+  "name": "Nightshade Stinger",
+  "manaCost": "{B}",
+  "type": "Creature — Faerie Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can't block.",
+  "keywords": [
+    "Flying"
+  ]
+}

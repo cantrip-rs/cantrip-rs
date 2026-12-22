@@ -1,0 +1,17 @@
+# Boreal Druid is a creature, so its {T} mana ability cannot be activated on the turn it is cast (CR 302.6). Once the spell resolves, the ability is refused.
+[Bot1 Deck]
+Forest
+Boreal Druid
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Boreal Druid.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Boreal Druid.Activate
+[Expect]
+Bot1.Battlefield.Boreal Druid.Tapped = false
+Bot1.Mana =

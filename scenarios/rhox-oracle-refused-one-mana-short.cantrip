@@ -1,0 +1,31 @@
+# Rhox Oracle ({4}{G}, 4/2): "When this creature enters, draw a card." Black Lotus (three green) and a Forest make four mana, one short of the five
+# the Oracle costs, so the cast is refused with the Lotus and Forest tapped. Nothing enters and nothing is drawn (CR 601.2f, 603.6a).
+
+[Bot1 Deck]
+Black Lotus
+Rhox Oracle
+Forest
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Rhox Oracle.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Rhox Oracle; Island; Island; Island; Island

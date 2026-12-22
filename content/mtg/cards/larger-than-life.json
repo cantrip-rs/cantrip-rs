@@ -1,0 +1,6 @@
+{
+  "name": "Larger Than Life",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +4/+4 and gains trample until end of turn."
+}

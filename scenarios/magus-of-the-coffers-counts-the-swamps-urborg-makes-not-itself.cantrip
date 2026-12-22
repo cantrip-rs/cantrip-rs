@@ -1,0 +1,43 @@
+# Magus of the Coffers {4}{B} with Urborg, Tomb of Yawgmoth: every land is a Swamp too (CR 305.6, 613.1d), so Urborg and the
+# Island count. Magus is a creature, not a land, so it is not counted: its ability ({2}, {T}: add {B} per Swamp you control)
+# adds {B}{B} for Urborg and the Island only. Turn 1 pays {4}{B} with Urborg (B) and four moxen; turn 3 pays {2} with two moxen.
+
+[Bot1 Deck]
+Magus of the Coffers
+Urborg, Tomb of Yawgmoth
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urborg, Tomb of Yawgmoth.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Urborg, Tomb of Yawgmoth.Activate
+Bot1.Hand.Magus of the Coffers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Magus of the Coffers.Activate
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Magus of the Coffers.Tapped = true
+Bot1.Battlefield.Urborg, Tomb of Yawgmoth.Types = Land

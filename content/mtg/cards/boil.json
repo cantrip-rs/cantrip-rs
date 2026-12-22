@@ -1,0 +1,6 @@
+{
+  "name": "Boil",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy all Islands."
+}

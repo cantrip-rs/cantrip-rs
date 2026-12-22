@@ -1,0 +1,28 @@
+# Bayou is a Swamp Forest (CR 305.6), so it is a Forest to sacrifice: Bot1 gets three red mana, all of one color as the
+# "any combination" allows. Turn 1: Black Lotus (three red) and Mox Ruby pay for the Clearcutter ({3}{R}).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Clearcutter
+Bayou
+Island x3
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Clearcutter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+Bot1.Battlefield.Goblin Clearcutter.Activate(Sacrifice: Bayou; Colors: R,R,R)
+[Expect]
+Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Bayou = (absent)

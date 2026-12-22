@@ -1,0 +1,47 @@
+# Builder's Blessing ({3}{W}): refused one mana short. Turn 1: 3 of the 4 mana the cost needs are on the battlefield, untapped (Mox Pearl, Mox Jet, Mox Ruby), so the cast is refused with the card still in hand. Turn 3: the drawn Mox Sapphire makes 4, all are tapped and the Builder's Blessing is cast.
+
+[Bot1 Deck]
+Builder's Blessing
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Builder's Blessing.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Builder's Blessing.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Builder's Blessing.Tapped = false

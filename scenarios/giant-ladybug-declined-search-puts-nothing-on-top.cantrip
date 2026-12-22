@@ -1,0 +1,32 @@
+# The search is optional: Bot1 declines it, so the library's top card (an Ornithopter, the first card after the seven-card hand) is the
+# turn-3 draw and no Forest appears in hand. Bot1 keeps Giant Ladybug on the battlefield (4/1).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Giant Ladybug
+Island x3
+Ornithopter
+Forest
+Ornithopter x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Giant Ladybug.Cast
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Giant Ladybug.Power = 4
+Bot1.Hand = Island; Island; Island; Ornithopter

@@ -1,0 +1,35 @@
+# Warrior's Oath: "Take an extra turn after this one. At the beginning of that turn's end step, you lose the game." (CR 500.7, 603.7).
+# Bot1 casts it in turn 1's first main phase with two Mox Rubies. Turn 1's end step comes first and is not "that turn's": Bot1 is still in
+# the game at turn 2's upkeep, which is Bot1's extra turn. At the beginning of turn 2's end step the delayed ability triggers, and Bot1
+# loses as it resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Warrior's Oath
+Mountain x12
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Warrior's Oath.Cast
+Bot1.Pass
+Bot2.Pass
+? Delayed = Warrior's Oath
+[T2 Bot1.Upkeep]
+? ActivePlayer = Bot1
+? Result = InProgress
+[T2 Bot1.End]
+? Stack = Warrior's Oath
+? Result = InProgress
+
+[Expect]
+Turn = 2
+Result = Bot2 won
+Bot1.LostTo = Effect
+Delayed.Count = 0

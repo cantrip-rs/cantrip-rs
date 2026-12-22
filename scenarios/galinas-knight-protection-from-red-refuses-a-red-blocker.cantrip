@@ -1,0 +1,41 @@
+# Galina's Knight {W}{U} 2/2, protection from red (CR 702.16f): a red creature cannot block it. Bot2's Goblin Piker (red) is refused as a
+# blocker of the attacking Knight, so the Knight is unblocked and deals 2 to Bot2.
+
+[Bot1 Deck]
+Galina's Knight
+Mox Pearl
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Goblin Piker
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Galina's Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Galina's Knight > Bot2)
+! Bot2.Block(Goblin Piker > Galina's Knight)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

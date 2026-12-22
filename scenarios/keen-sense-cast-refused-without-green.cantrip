@@ -1,0 +1,42 @@
+# Keen Sense ({G}): refused for lack of green. Turn 1: 1 sources are untapped (Mox Pearl), enough in number but with 0 green for the 1 the cost needs, so the cast is refused (Mana: short). Turn 3: the drawn Mox Emerald supplies the green and the Keen Sense is cast.
+
+[Bot1 Deck]
+Keen Sense
+Mox Pearl
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Keen Sense.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Keen Sense.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Keen Sense.Tapped = false

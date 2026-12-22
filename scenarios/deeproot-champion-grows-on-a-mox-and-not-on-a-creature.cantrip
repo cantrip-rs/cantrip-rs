@@ -1,0 +1,44 @@
+# Deeproot Champion {1}{G} 1/1: "Whenever you cast a noncreature spell, put a +1/+1 counter on this creature." Bot1 casts Memnite on turn 3 (a
+# creature spell, no counter; still 1/1), then Mox Pearl (noncreature: +1/+1, 2/2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Deeproot Champion
+Memnite
+Mox Pearl
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deeproot Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deeproot Champion.Power = 1
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Deeproot Champion.Power = 2
+Bot1.Battlefield.Deeproot Champion.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1

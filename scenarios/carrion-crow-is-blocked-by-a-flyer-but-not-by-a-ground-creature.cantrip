@@ -1,0 +1,43 @@
+# Carrion Crow's flying (CR 702.9b): attacking on turn 3, Bot2's Memnite, which has neither flying nor reach, can't block it,
+# while Bot2's Ornithopter (0/2 flying) can. The Fly deals its 2 damage to the Ornithopter, which dies, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Carrion Crow
+Island x19
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Crow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Carrion Crow > Bot2)
+! Bot2.Block(Memnite > Carrion Crow)
+Bot2.Block(Ornithopter > Carrion Crow)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Carrion Crow.Tapped = true

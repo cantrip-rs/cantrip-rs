@@ -1,0 +1,6 @@
+{
+  "name": "War Horn",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Attacking creatures you control get +1/+0."
+}

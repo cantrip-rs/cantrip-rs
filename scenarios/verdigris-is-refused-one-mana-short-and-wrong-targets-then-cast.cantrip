@@ -1,0 +1,53 @@
+# Verdigris {2}{G}: in the main phase of turn 3 only 2 of the 3 mana the cost needs are on the battlefield, untapped (Mox Emerald, Mox Pearl), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 3rd; a player and a nonartifact land are not legal targets (both refused), then it is cast and destroys the Memnite.
+
+[Bot1 Deck]
+Verdigris
+Mox Emerald
+Mox Pearl
+Island
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Verdigris.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Verdigris.Cast(Bot2)
+! Bot1.Hand.Verdigris.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Verdigris.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Verdigris

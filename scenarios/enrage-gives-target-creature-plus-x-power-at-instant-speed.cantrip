@@ -1,0 +1,30 @@
+# Enrage, {X}{R} instant: "Target creature gets +X/+0 until end of turn." (CR 107.3, 611.2a). Black Lotus, set to red, pays
+# X=2 with three red: Bot1's Savannah Lions (2/1) becomes 4/1 and its toughness is unchanged.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Black Lotus
+Enrage
+Island x36
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Enrage.Cast(Bot1.Battlefield.Savannah Lions; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Graveyard = Enrage; Black Lotus

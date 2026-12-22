@@ -1,0 +1,39 @@
+# Impale {2}{B}{B} (sorcery): "Destroy target creature" (CR 701.8a). Turn 3 pays with Black Lotus (sacrificed for three black) and Mox Jet:
+# B B B B for the four mana. Bot2's Memnite is destroyed; Bot1's Black Lotus goes to its graveyard with Impale.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Impale
+Mountain
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Impale.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Impale; Black Lotus
+Stack.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Smelt",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact."
+}

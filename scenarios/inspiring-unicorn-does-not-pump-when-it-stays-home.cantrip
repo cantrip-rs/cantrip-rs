@@ -1,0 +1,33 @@
+# Inspiring Unicorn ({2}{W}{W}, 2/2): the pump is an attack trigger (condition not met). Bot1 casts it on turn 1 (Black Lotus WWW plus
+# Plains), then on turn 3 declares no attackers: the Unicorn stays 2/2 all turn, and Bot2 takes no damage.
+[Bot1 Deck]
+Plains
+Black Lotus
+Inspiring Unicorn
+Plains x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Inspiring Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inspiring Unicorn.Power = 2
+? Bot1.Battlefield.Inspiring Unicorn.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Inspiring Unicorn.Power = 2
+Bot1.Battlefield.Inspiring Unicorn.Toughness = 2

@@ -1,0 +1,31 @@
+# The Sailor's Treasure is sacrificed on turn 3 for blue mana chosen as "any color": Bot1's pool holds {U} and the Treasure is gone.
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Sailor of Means
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sailor of Means.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue)
+? Bot1.Mana = {U}
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Sailor of Means.Power = 1

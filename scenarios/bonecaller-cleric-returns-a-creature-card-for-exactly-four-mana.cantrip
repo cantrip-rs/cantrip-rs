@@ -1,0 +1,42 @@
+# Bonecaller Cleric: {3}{B}, sacrifice it: return target creature card from your graveyard to the battlefield (sorcery speed).
+[Bot1 Deck]
+Giver of Runes
+Bonecaller Cleric
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Giver of Runes.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bonecaller Cleric.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Giver of Runes)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonecaller Cleric.Activate(Bot1.Graveyard.Giver of Runes)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Giver of Runes.Power = 1
+Bot1.Graveyard = Bonecaller Cleric
+Bot2.Graveyard = Lightning Bolt

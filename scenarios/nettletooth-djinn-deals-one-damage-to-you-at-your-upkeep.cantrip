@@ -1,0 +1,43 @@
+# Nettletooth Djinn ({3}{G}, 4/4): "At the beginning of your upkeep, this creature deals 1 damage to you." It triggers only on its
+# controller's upkeep (CR 503.1a), so Bot1 takes 1 at each of its upkeeps (turns 3 and 5), and Bot2's upkeep (turn 4) costs
+# Bot2 nothing. Mana: Black Lotus makes GGG and one Mountain pays the generic {1}, so {3}{G} is exactly paid.
+
+[Bot1 Deck]
+Nettletooth Djinn
+Black Lotus
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nettletooth Djinn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+[T4 Bot2.Main1]
+? Bot2.Life = 20
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Nettletooth Djinn.Power = 4
+Bot1.Battlefield.Nettletooth Djinn.Toughness = 4

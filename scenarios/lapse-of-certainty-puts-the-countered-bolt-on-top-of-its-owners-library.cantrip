@@ -1,0 +1,57 @@
+# Lapse of Certainty (instant, {2}{W}): "Counter target spell. If that spell is countered this way, put it on top of its
+# owner's library instead of into that player's graveyard." Bot1 casts Lightning Bolt at Bot2 on turn 3; Bot2 answers with
+# Lapse of Certainty paid by two Moxen and a Plains (all on battlefield since turn 2). The Bolt is on top of Bot1's library,
+# not in Bot1's graveyard, so Bot1 draws it on turn 5: its hand is six Islands and the Bolt (the only Bolt in the deck), its graveyard is empty, and Bot2 is at 20.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Lapse of Certainty
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lapse of Certainty.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 7
+? Bot1.Graveyard.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Lapse of Certainty
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 7
+Bot1.Hand = Island; Island; Island; Island; Island; Island; Lightning Bolt

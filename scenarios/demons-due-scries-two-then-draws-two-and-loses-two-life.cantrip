@@ -1,0 +1,48 @@
+# Demon's Due ({3}{B}, instant): scry 2, then draw two cards, then Bot1 loses 2 life (CR 701.22a, 121.1, 119.3). The top two cards
+# are Lightning Bolt and Counterspell; Bot1 puts Counterspell on top and Bolt on the bottom, so the draws take Counterspell and
+# Giant Growth. Four Moxen pay {3}{B} exactly; Bot1 goes 20 to 18 and Bot2 keeps 20 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Demon's Due
+Swamp
+Swamp
+Lightning Bolt
+Counterspell
+Giant Growth
+Dark Ritual
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Demon's Due.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Graveyard = Demon's Due
+Bot1.Hand = Swamp; Swamp; Counterspell; Giant Growth
+Bot1.Library.Count = 12
+Bot1.Mana =

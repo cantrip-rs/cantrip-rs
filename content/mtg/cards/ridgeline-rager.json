@@ -1,0 +1,8 @@
+{
+  "name": "Ridgeline Rager",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Beast",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn."
+}

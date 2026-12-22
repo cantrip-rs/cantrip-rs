@@ -1,0 +1,39 @@
+# Cyclops of Eternal Fury {4}{R}{R} 5/3, "Creatures you control have haste" (CR 613.1f, 702.10): it is cast on turn 1 with Black Lotus
+# (three red), Mox Ruby, Mox Jet and Mox Emerald for six mana, and attacks the turn it comes under Bot1's control. Bot2 takes 5 and
+# has no blocker.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Cyclops of Eternal Fury
+Mountain
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cyclops of Eternal Fury.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Cyclops of Eternal Fury > Bot2)
+? Bot1.Battlefield.Cyclops of Eternal Fury.Keywords = Haste
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Cyclops of Eternal Fury.Power = 5
+Bot1.Battlefield.Cyclops of Eternal Fury.Toughness = 3

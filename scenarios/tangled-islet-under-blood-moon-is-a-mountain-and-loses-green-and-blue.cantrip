@@ -1,0 +1,41 @@
+# Blood Moon makes nonbasic lands Mountains (CR 305.7): Tangled Islet stops being a Forest Island and loses the "{T}: Add {G}" and "{T}: Add {U}" of its
+# types (CR 305.6), tapping for {R} only. On turn 3, before the Moon, it taps for {G} (the positive control); on turn 5
+# Blood Moon is cast and it is a Mountain whose {G} and {U} are refused while its {R} is offered.
+
+[Bot1 Deck]
+Tangled Islet
+Mox Ruby
+Mountain
+Mountain
+Blood Moon
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Tangled Islet.Play
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Tangled Islet.Activate(Ability: {G})
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Blood Moon.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tangled Islet.Activate(Ability: {G})
+! Bot1.Battlefield.Tangled Islet.Activate(Ability: {U})
+Bot1.Battlefield.Tangled Islet.Activate(Ability: {R})
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Tangled Islet.Types = Land
+Bot1.Battlefield.Tangled Islet.Subtypes = Mountain

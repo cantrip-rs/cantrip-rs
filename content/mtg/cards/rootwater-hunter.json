@@ -1,0 +1,8 @@
+{
+  "name": "Rootwater Hunter",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: This creature deals 1 damage to any target."
+}

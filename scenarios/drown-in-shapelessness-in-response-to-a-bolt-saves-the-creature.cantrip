@@ -1,0 +1,39 @@
+# Bot2's Lightning Bolt targets Bot1's Ornithopter; Bot1 answers with Drown in Shapelessness on it, returning it to hand. Bolt
+# has no legal target when it resolves, so it fizzles (CR 608.2b) and goes to Bot2's graveyard; Bot1 takes no damage.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Ornithopter
+Drown in Shapelessness
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate(Ability: {U})
+Bot1.Hand.Drown in Shapelessness.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Hand.Ornithopter.Colors =
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Drown in Shapelessness

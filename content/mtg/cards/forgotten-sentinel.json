@@ -1,0 +1,8 @@
+{
+  "name": "Forgotten Sentinel",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "This creature enters tapped."
+}

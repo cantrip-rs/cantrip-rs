@@ -1,0 +1,8 @@
+{
+  "name": "Rotting Legion",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "This creature enters tapped."
+}

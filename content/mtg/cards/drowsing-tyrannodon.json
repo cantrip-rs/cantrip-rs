@@ -1,0 +1,11 @@
+{
+  "name": "Drowsing Tyrannodon",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Defender (This creature can't attack.)\nAs long as you control a creature with power 4 or greater, this creature can attack as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}

@@ -1,0 +1,42 @@
+# "Any target" includes a player: Flame Javelin on Bot2 deals exactly 4 damage, so Bot2 goes from 20 to 16 (CR 120.3a),
+# and Bot1's own life is untouched. Flame Javelin costs {2/R}{2/R}{2/R}: on turn 3 Mountain, Mountain and Mox Ruby pay the three red
+# pips, and Mox Jet, Mox Sapphire and Sol Ring are spare. Turn 1 Mountain pays for Sol Ring.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sol Ring
+Flame Javelin
+Mountain x2
+Mountain x10
+
+[Bot2 Deck]
+Swamp x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Flame Javelin.Cast(Bot2)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Graveyard = Flame Javelin

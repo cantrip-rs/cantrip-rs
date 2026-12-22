@@ -1,0 +1,36 @@
+# Vinelasher Kudzu {1}{G}, a 1/1: Landfall puts a +1/+1 counter on it when a land Bot1 controls enters (CR 603.6a, 122.1).
+# Bot1 casts the Kudzu before any land, so no landfall happens on turn 1; the Forest on turn 3 makes it a 2/2 that attacks for 2.
+
+[Bot1 Deck]
+Black Lotus
+Vinelasher Kudzu
+Forest x5
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vinelasher Kudzu.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vinelasher Kudzu.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vinelasher Kudzu.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vinelasher Kudzu > Bot2)
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Vinelasher Kudzu.Counters.PlusOnePlusOne = 1

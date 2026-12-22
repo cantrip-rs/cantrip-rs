@@ -1,0 +1,45 @@
+# Utrom Monitor (3/3 flying, {4}{U}; affinity for artifacts): with Bot1's three Moxen it costs {1}{U}, paid by two floated
+# Moxen on turn 1. Bot2's Grizzly Bears can't block it on turn 3, so Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Utrom Monitor
+Island x3
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Grizzly Bears
+Island x4
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Utrom Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Utrom Monitor > Bot2)
+! Bot2.Block(Grizzly Bears > Utrom Monitor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Utrom Monitor.Power = 3
+Bot1.Battlefield.Utrom Monitor.Toughness = 3
+Bot2.Life = 17

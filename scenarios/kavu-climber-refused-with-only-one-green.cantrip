@@ -1,0 +1,27 @@
+# Kavu Climber ({3}{G}{G}, 3/3): "When this creature enters, draw a card." Mox Sapphire (blue), Black Lotus (three blue) and a Forest (one green) make
+# five mana but only one of it green. The cost needs two green, so the cast is refused with every source tapped (CR 601.2f, 107.4).
+[Bot1 Deck]
+Black Lotus
+Kavu Climber
+Forest
+Mox Sapphire
+Island
+Island
+Island
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Kavu Climber.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Forest; Mox Sapphire
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Kavu Climber; Island; Island; Island

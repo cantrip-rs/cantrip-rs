@@ -1,0 +1,8 @@
+{
+  "name": "Blisterstick Shaman",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, it deals 1 damage to any target."
+}

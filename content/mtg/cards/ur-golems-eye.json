@@ -1,0 +1,6 @@
+{
+  "name": "Ur-Golem's Eye",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}{C}."
+}

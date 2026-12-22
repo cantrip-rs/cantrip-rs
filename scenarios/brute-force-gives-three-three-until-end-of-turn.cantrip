@@ -1,0 +1,37 @@
+# Brute Force ({R}, instant): "Target creature gets +3/+3 until end of turn." Bot1's Llanowar Elves (1/1) becomes 4/4 when Mox Ruby
+# pays {R}; the bonus ends in cleanup of turn 3 (CR 514.2), so on turn 5 it is a 1/1 again.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Brute Force
+Mountain
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 4
+? Bot1.Battlefield.Llanowar Elves.Toughness = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Ruby; Llanowar Elves

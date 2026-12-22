@@ -1,0 +1,8 @@
+{
+  "name": "Wistful Selkie",
+  "manaCost": "{G/U}{G/U}{G/U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card."
+}

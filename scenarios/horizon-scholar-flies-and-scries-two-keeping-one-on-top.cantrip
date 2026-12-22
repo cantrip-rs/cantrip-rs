@@ -1,0 +1,38 @@
+# Horizon Scholar: a 4/4 creature with flying and "When this creature enters, scry 2" (CR 701.22a). Lightning Bolt stays on top, Black Lotus goes to the bottom, below everything else.
+[Bot1 Deck]
+Horizon Scholar
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+Plains
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Horizon Scholar.Cast
+Bot1.Pass
+Bot1.Arrange(Lightning Bolt | Black Lotus)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Horizon Scholar.Keywords = Flying
+Bot1.Battlefield.Horizon Scholar.Power = 4
+Bot1.Battlefield.Horizon Scholar.Toughness = 4
+Bot1.Library = Lightning Bolt; Counterspell; Mountain; Plains; Black Lotus

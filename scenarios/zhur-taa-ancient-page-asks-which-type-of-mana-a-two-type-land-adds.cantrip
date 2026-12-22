@@ -1,0 +1,41 @@
+# Zhur-Taa Ancient's "one mana of any type that land produced" (CR 106.12a) when the land produced two types: Azorius
+# Chancery's {W}{U}. The choice offers exactly the two types the land produced, and Bot1 picks {U}; the pool then holds
+# {W}{U} from the Chancery plus {U} from the trigger. Zhur-Taa Ancient is cast on turn 3 with Black Lotus, Mountain and Forest.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Zhur-Taa Ancient
+Azorius Chancery
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Azorius Chancery.Play
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Azorius Chancery.Activate
+Bot1.Modes({U})
+? Bot1.Mana = {W}{U}{U}
+
+[Expect]
+Turn = 7
+Bot1.Mana = {W}{U}{U}

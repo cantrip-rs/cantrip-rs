@@ -1,0 +1,36 @@
+# Raffine's Informant connives (CR 701.50a): Bot1 draws the top card, a Plains, and discards a Plains, a land. Since the discarded card
+# is not a nonland card, no +1/+1 counter goes on the Informant: it stays a 2/1 (CR 701.50a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Raffine's Informant
+Plains
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raffine's Informant.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Bot1.Battlefield.Raffine's Informant.Power = 2
+Bot1.Battlefield.Raffine's Informant.Toughness = 1
+Bot1.Battlefield.Raffine's Informant.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Plains
+Bot1.Hand = Plains; Plains; Plains; Plains

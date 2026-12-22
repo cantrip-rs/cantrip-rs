@@ -1,0 +1,30 @@
+# Ravages of War ("Destroy all lands.") destroys the lands of both players, the caster's Island and Bot2's Mountain (CR 701.8a), and nothing else: the Mox Pearl, an artifact, stays on the battlefield, tapped for the mana.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Ravages of War
+Island x20
+
+[Bot2 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravages of War.Cast
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Ravages of War; Island; Black Lotus
+Bot2.Graveyard = Mountain
+Bot1.Battlefield.Mox Pearl.Tapped = true

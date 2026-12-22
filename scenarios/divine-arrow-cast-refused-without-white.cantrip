@@ -1,0 +1,60 @@
+# Divine Arrow ({1}{W}, an instant): refused for lack of white. Turn 2: Bot2's Mass Hysteria gives its Ornithopter haste and it attacks, so there is a legal target; Mox Jet and Mox Ruby are untapped, enough in number but with 0 white for the 1 the cost needs, so the cast is refused with the card still in hand. Turn 3 the drawn Mox Pearl supplies the white, and on turn 4, with the Ornithopter attacking again, the Divine Arrow is cast and kills it.
+
+[Bot1 Deck]
+Divine Arrow
+Mox Jet
+Mox Ruby
+Memnite
+Memnite
+Memnite
+Memnite
+Mox Pearl
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Mass Hysteria
+Ornithopter
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mass Hysteria.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Hand.Divine Arrow.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Divine Arrow.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Hand.Divine Arrow = (absent)
+Bot1.Life = 20

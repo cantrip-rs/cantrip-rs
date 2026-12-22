@@ -1,0 +1,31 @@
+# Flamekin Brawler: with no untapped red source the {R} pump cannot be activated (CR 602.2, 117.1). Turn 1's only Mountain pays for the
+# creature, Mox Ruby stays in hand, and the untapped Mox Jet and Mox Sapphire make only black and blue, so on turn 2 the pump is refused and the creature stays 0/2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Flamekin Brawler
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Flamekin Brawler.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Flamekin Brawler.Power = 0
+Bot1.Battlefield.Flamekin Brawler.Toughness = 2

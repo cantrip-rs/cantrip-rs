@@ -1,0 +1,8 @@
+{
+  "name": "Unhallowed Phalanx",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie Soldier",
+  "power": 1,
+  "toughness": 13,
+  "oracleText": "This creature enters tapped."
+}

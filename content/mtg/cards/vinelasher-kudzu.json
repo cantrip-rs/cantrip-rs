@@ -1,0 +1,8 @@
+{
+  "name": "Vinelasher Kudzu",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature."
+}

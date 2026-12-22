@@ -1,0 +1,11 @@
+{
+  "name": "Pit Imp",
+  "manaCost": "{B}",
+  "type": "Creature — Imp",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\n{B}: This creature gets +1/+0 until end of turn. Activate no more than twice each turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

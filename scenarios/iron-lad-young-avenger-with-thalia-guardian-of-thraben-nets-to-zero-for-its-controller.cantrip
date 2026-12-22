@@ -1,0 +1,54 @@
+# Thalia ("Noncreature spells cost {1} more to cast", everyone's) and Iron Lad ("Noncreature spells you cast cost {1} less"), both
+# Bot1's. Turn 1: Iron Lad is paid by Island, Mox Pearl and Mox Jet; Mox Ruby is left untapped. Thalia ({1}{W}) cannot be cast with
+# only Mox Ruby, so it waits. Turn 3: Thalia is paid by Island and Mox Pearl. Lightning Greaves ({2}) then costs {2} for Bot1
+# (+1 Thalia, -1 Iron Lad), paid by Mox Jet and Mox Ruby with the pool checked empty: a missing tax or discount leaves mana or owes some.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Thalia, Guardian of Thraben
+Iron Lad, Young Avenger
+Lightning Greaves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron Lad, Young Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Greaves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lightning Greaves.Tapped = false
+Bot1.Battlefield.Thalia, Guardian of Thraben.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true

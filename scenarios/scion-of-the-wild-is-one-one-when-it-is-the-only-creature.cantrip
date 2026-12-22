@@ -1,0 +1,38 @@
+# Scion of the Wild {1}{G}{G} */*: power and toughness each equal the number of creatures you control. Cast alone on turn 1 (Forest
+# and Mox Emerald give GG, Mox Pearl the generic), it counts only itself: a 1/1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Scion of the Wild
+Forest
+Forest
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scion of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Scion of the Wild.Power = 1
+Bot1.Battlefield.Scion of the Wild.Toughness = 1

@@ -1,0 +1,26 @@
+# Mind Shatter ({X}{B}{B}, sorcery): "Target player discards X cards at random." For X = 2 Bot1 pays {2}{B}{B} with Black Lotus
+# (three black) and Mox Jet. Bot2 has seven cards in hand and discards two, leaving five.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mind Shatter
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mind Shatter.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Mind Shatter; Black Lotus

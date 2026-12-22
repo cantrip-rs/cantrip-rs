@@ -1,0 +1,18 @@
+# Carven Caryatid costs {1}{G}{G}: with only Mox Pearl (white) and an Island, it is refused for lack of green mana.
+[Bot1 Deck]
+Mox Pearl
+Carven Caryatid
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Carven Caryatid.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Mox Pearl; Island

@@ -1,0 +1,8 @@
+{
+  "name": "Narstad Scrapper",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}: This creature gets +1/+0 until end of turn."
+}

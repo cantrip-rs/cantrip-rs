@@ -1,0 +1,43 @@
+# Boon Reflection doubles the gain from the simultaneous life exchange (CR 701.12c, 614.1a). Two Black Lotuses pay the Magus's
+# {4}{B}{B}; two more White pay Boon Reflection's {4}{W}. Bot1 at 5 would gain 7 from the exchange: doubled, to 19.
+
+[Life]
+Bot1: 5
+Bot2: 12
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Magus of the Mirror
+Boon Reflection
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Magus of the Mirror.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boon Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 5
+Bot1.Graveyard.Count = 5

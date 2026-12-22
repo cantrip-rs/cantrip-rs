@@ -1,0 +1,41 @@
+# Avalanche ("destroy X target snow lands") is the one place the Snow supertype of the ten snow dual lands (Alpine Meadow, Arctic
+# Treeline, Glacial Floodplain, Highland Forest, Ice Tunnel, Rimewood Falls, Snowfield Sinkhole, Sulfurous Mire, Volatile Fjord,
+# Woodland Chasm and the snow Tresserhorn Sinks) is shown, with Arctic Treeline: with X=1 the target question takes Arctic Treeline
+# and refuses Bot2's nonsnow Contaminated Aquifer (CR 205.4g, 701.8a). The Lotus and two Moxen pay the five mana of {1}{2}{R}{R}.
+
+[Bot1 Deck]
+Arctic Treeline
+Black Lotus
+Mox Ruby
+Mox Jet
+Avalanche
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Contaminated Aquifer
+Island x19
+
+[Actions]
+Bot1.Hand.Arctic Treeline.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Contaminated Aquifer.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Avalanche.Cast(X: 1)
+! Bot1.Target(Bot2.Battlefield.Contaminated Aquifer)
+Bot1.Target(Bot1.Battlefield.Arctic Treeline)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Avalanche; Arctic Treeline; Black Lotus
+Bot2.Battlefield.Contaminated Aquifer.Tapped = true
+Bot2.Graveyard.Count = 0

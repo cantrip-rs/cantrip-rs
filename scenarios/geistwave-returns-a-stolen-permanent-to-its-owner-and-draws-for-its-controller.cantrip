@@ -1,0 +1,56 @@
+# Geistwave: "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card."
+# Bot1 takes Bot2's Mox Pearl with Dack Fayden (-2), controls it, then bounces it with Geistwave: it goes to its owner Bot2's
+# hand (not Bot1's), and Bot1, who controlled it, draws one card. Turn 3 mana: Sapphire (U) + Jet (1) for Dack {1}{U}{R}
+# needs Ruby too, so Dack is paid with Sapphire, Ruby, Jet; Geistwave with the second Sapphire (U) and a Plains (1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Dack Fayden
+Geistwave
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Mox Pearl
+Plains x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dack Fayden.Cast
+Bot1.Battlefield.Dack Fayden.Activate(Bot2.Battlefield.Mox Pearl; Ability: Gain control)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Geistwave.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 7
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Geistwave

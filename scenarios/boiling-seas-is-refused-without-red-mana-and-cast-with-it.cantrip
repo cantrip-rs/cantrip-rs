@@ -1,0 +1,57 @@
+# Boiling Seas {3}{R}: 4 sources are on the battlefield untapped (Mox Pearl, Mox Pearl, Mox Pearl, Mox Pearl), enough mana for 4 but only 0 of the 1 red the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Ruby adds the missing red: then it is cast and destroys the Island.
+
+[Bot1 Deck]
+Boiling Seas
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Boiling Seas.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boiling Seas.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Island = (absent)
+Bot2.Graveyard = Island

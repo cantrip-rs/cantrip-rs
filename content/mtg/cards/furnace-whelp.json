@@ -1,0 +1,11 @@
+{
+  "name": "Furnace Whelp",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,36 @@
+# Inside Out costs {1}{U/R}: white and black mana (Mox Pearl, Mox Jet) cannot pay the hybrid part, so the cast is refused on turn 3 (CR 107.4e);
+# after Mox Ruby is cast, Mox Pearl pays {1} and Mox Ruby pays the hybrid with red, and Giver of Runes (1/2) is switched to 2/1 (CR 613.4d).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Giver of Runes
+Inside Out
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Giver of Runes.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Inside Out.Cast(Bot1.Battlefield.Giver of Runes; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inside Out.Cast(Bot1.Battlefield.Giver of Runes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Giver of Runes.Power = 2
+Bot1.Battlefield.Giver of Runes.Toughness = 1
+Bot1.Graveyard = Inside Out

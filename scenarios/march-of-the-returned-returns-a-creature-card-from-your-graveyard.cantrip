@@ -1,0 +1,58 @@
+# March of the Returned: "Return up to two target creature cards from your graveyard to your hand" (CR 608.2b). Turn 1 Flamekin Brawler is cast and turn 3
+# Explosive Shot kills it (4 damage, CR 120.3). On turn 5, four sources pay {3}{B} and March of the Returned returns the Brawler: graveyard is
+# March of the Returned and Explosive Shot, and March of the Returned is no longer in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Flamekin Brawler
+Explosive Shot
+March of the Returned
+Mountain
+Mountain
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explosive Shot.Cast(Bot1.Battlefield.Flamekin Brawler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.March of the Returned.Cast
+! Bot1.Target(Bot1.Graveyard.Explosive Shot)
+Bot1.Target(Bot1.Graveyard.Flamekin Brawler)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = March of the Returned; Explosive Shot
+Bot1.Hand.Count = 2

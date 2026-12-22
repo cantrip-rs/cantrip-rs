@@ -1,0 +1,6 @@
+{
+  "name": "Aang's Defense",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target blocking creature you control gets +2/+2 until end of turn.\nDraw a card."
+}

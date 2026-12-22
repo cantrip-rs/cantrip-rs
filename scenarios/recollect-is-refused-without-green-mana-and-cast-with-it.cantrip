@@ -1,0 +1,60 @@
+# Recollect {2}{G}: 3 sources are on the battlefield untapped (Mox Pearl, Mox Pearl, Mox Pearl), enough mana for 3 but only 0 of the 1 green the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Emerald adds the missing green: the Lotus Petal in Bot2's graveyard is not a legal target, only your own graveyard's (refused), then it is cast and returns Bot1's own Lotus Petal to its hand.
+
+[Bot1 Deck]
+Recollect
+Lotus Petal
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island
+Island
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Lotus Petal
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Recollect.Cast(Bot1.Graveyard.Lotus Petal; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Recollect.Cast(Bot1.Graveyard.Lotus Petal)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Recollect
+Bot2.Graveyard = Lotus Petal

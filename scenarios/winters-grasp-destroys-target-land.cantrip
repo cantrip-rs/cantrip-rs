@@ -1,0 +1,29 @@
+# Winter's Grasp, {1}{G}{G}: destroy target land. Mox Emerald x2 supply GG, Mox Pearl the generic on turn 3. Bot2's Island is destroyed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Winter's Grasp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Winter's Grasp.Cast(Bot2.Battlefield.Island)
+
+[Expect]
+Bot2.Graveyard = Island

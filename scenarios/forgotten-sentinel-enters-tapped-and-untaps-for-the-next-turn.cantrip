@@ -1,0 +1,26 @@
+# Forgotten Sentinel {4} 4/3 enters tapped (CR 614.1d): tapped on the turn it is cast, untapped on turn 3 and attacks for 4 (Bot2 20 to 16).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Forgotten Sentinel
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forgotten Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forgotten Sentinel.Tapped = true
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Forgotten Sentinel.Tapped = false
+Bot1.Attack(Forgotten Sentinel > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16

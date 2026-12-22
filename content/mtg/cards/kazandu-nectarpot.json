@@ -1,0 +1,8 @@
+{
+  "name": "Kazandu Nectarpot",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Landfall — Whenever a land you control enters, you gain 1 life."
+}

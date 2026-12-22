@@ -1,0 +1,35 @@
+# Natural Connection: "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle." Bot1's library
+# holds a Temple Garden (a nonbasic land, refused beside the basic Forest, the positive control) and a Forest. Three Moxen pay {2}{G}
+# (Mox Emerald's G, Mox Emerald and Mox Pearl for the generic). The Forest arrives tapped and the spell goes to the graveyard;
+# Bot1's hand gained no card (a search puts the land onto the battlefield, not into the hand).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Natural Connection
+Island
+Island
+Island
+Temple Garden
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Natural Connection.Cast
+! Bot1.Search(Temple Garden)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Natural Connection
+Bot1.Hand.Count = 3

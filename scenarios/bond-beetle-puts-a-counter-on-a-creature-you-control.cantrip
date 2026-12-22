@@ -1,0 +1,45 @@
+# Bond Beetle ({G} 0/1): its enters trigger puts a +1/+1 counter on the target creature (CR 603.6a, 122.1a). Bot1 targets its own Grizzly Bears (2/2 -> 3/3);
+# Bond Beetle keeps no counter of its own, and Bot2's Ornithopter (0/2, cast for {0} on turn 2) is untouched. A wrong counter or a wrong target fails the Expect.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Bond Beetle
+Forest
+Forest
+Forest
+Forest x33
+
+[Bot2 Deck]
+Ornithopter
+Forest x39
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bond Beetle.Cast
+Bot1.Pass
+Bot1.Target(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Bond Beetle.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bond Beetle.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2

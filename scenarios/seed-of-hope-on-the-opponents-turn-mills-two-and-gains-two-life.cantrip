@@ -1,0 +1,28 @@
+# Seed of Hope is an instant: on turn 2, Bot2's turn, Bot1 casts it with the Mox Emerald it cast on turn 1 (Bot1 has not yet had a turn
+# 3 draw), mills the top two cards (two Islands, permanent cards) and takes neither, then gains 2 life (CR 701.17, 119.1).
+
+[Bot1 Deck]
+Mox Emerald
+Seed of Hope
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Seed of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Turn = 2
+Bot1.Life = 22
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Count = 5

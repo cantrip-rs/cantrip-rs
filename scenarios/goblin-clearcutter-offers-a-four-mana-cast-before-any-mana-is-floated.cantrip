@@ -1,0 +1,42 @@
+# Goblin Clearcutter's "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}" is advertised to the payment
+# planner as three (CR 605.1a). On turn 3 Bot1 has only a Forest and the Clearcutter, and nothing floated: Anger ({3}{R}) is
+# cast first, so the planner must offer it from the sources alone (Forest 1 + Clearcutter 3 = 4). Only then are the Forest
+# tapped and the Clearcutter activated during the payment, sacrificing that tapped Forest, and Anger resolves as a 2/2.
+# A planner counting the Clearcutter as two would not offer the cast at all.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Goblin Clearcutter
+Anger
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Clearcutter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Anger.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Goblin Clearcutter.Activate(Sacrifice: Forest; Colors: R,R,G)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Anger.Power = 2
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Goblin Clearcutter.Tapped = true
+Bot1.Graveyard = Forest; Black Lotus

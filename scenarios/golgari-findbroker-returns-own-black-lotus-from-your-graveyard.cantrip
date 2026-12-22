@@ -1,0 +1,47 @@
+# Golgari Findbroker's enters trigger: "return target permanent card from your graveyard to your hand" (CR 603.3, 110.4). Bot1 sacrifices
+# its Black Lotus on turn 1 for BBB, so the Lotus (a permanent card) is in its graveyard. On turn 3 Findbroker costs {B}{B}{G}{G}: Mox Jet and
+# Swamp pay the black, Mox Emerald and Forest the green. It returns the Lotus to hand, and Findbroker is a 3/4.
+
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Mox Emerald
+Swamp
+Golgari Findbroker
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Golgari Findbroker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Forest; Mox Jet; Mox Emerald; Swamp; Golgari Findbroker
+Bot1.Battlefield.Golgari Findbroker.Power = 3
+Bot1.Battlefield.Golgari Findbroker.Toughness = 4

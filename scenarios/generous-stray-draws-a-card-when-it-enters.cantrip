@@ -1,0 +1,29 @@
+# Generous Stray ({2}{G}, 1/2): "When this creature enters, draw a card." Black Lotus gives three green mana, exactly its cost;
+# the trigger draws the top card (a Plains): the hand holds the five Islands and the Plains, the library one card fewer (CR 603.6a).
+
+[Bot1 Deck]
+Black Lotus
+Generous Stray
+Island x5
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Generous Stray.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Generous Stray
+Bot1.Hand = Island; Island; Island; Island; Island; Plains
+Bot1.Library.Count = 10

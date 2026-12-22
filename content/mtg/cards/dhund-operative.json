@@ -1,0 +1,8 @@
+{
+  "name": "Dhund Operative",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "As long as you control an artifact, this creature gets +1/+0 and has deathtouch."
+}

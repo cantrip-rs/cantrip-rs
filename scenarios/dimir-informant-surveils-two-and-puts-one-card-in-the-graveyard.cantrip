@@ -1,0 +1,33 @@
+# Dimir Informant (1/4), {2}{U}: "When this creature enters, surveil 2." The top two cards of the library are an Ornithopter and a Forest.
+# Bot1 puts the Ornithopter in the graveyard and keeps the Forest on top, so the turn-3 draw is the Forest.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Dimir Informant
+Island x3
+Ornithopter
+Forest
+Ornithopter x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dimir Informant.Cast
+Bot1.Arrange(Forest | Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Dimir Informant.Toughness = 4

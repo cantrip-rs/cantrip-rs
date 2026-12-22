@@ -1,0 +1,47 @@
+# Annex {2}{U}{U} (Aura, enchant land): you control enchanted land. On turn 3 Bot1 is refused Annex on Bot2's Memnite (not a land), then
+# pays with Mox Sapphire (U), Island (U), Mox Pearl and Mox Jet and enchants Bot2's Island: Bot2 has no Island left on its battlefield,
+# and its Memnite is still there.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Annex
+Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Annex.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Annex.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Island = (absent)
+Bot2.Battlefield.Memnite.Power = 1

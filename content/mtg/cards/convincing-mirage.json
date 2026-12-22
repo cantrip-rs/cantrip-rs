@@ -1,0 +1,6 @@
+{
+  "name": "Convincing Mirage",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant land\nAs this Aura enters, choose a basic land type.\nEnchanted land is the chosen type."
+}

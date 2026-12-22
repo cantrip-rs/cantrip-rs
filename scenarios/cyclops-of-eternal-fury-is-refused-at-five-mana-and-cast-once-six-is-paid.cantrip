@@ -1,0 +1,38 @@
+# Cyclops of Eternal Fury {4}{R}{R} 5/3 (CR 601.2f, 202.2): the cost is six mana with two of it red. Black Lotus (three red), Mox Jet and
+# Mox Emerald make five: the cast is refused, the pool is kept, and Mox Ruby's red makes six, so the cast is paid and Cyclops (5/3) is
+# on the battlefield. Its own haste lets it attack for 5 at once; Bot2 is at 15.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Cyclops of Eternal Fury
+Mountain
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Cyclops of Eternal Fury.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cyclops of Eternal Fury.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Cyclops of Eternal Fury > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Cyclops of Eternal Fury.Power = 5
+Bot1.Battlefield.Cyclops of Eternal Fury.Toughness = 3

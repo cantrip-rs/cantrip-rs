@@ -1,0 +1,11 @@
+{
+  "name": "Carrion Crow",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Bird",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nThis creature enters tapped.",
+  "keywords": [
+    "Flying"
+  ]
+}

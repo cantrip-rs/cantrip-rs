@@ -1,0 +1,34 @@
+# Daring Demolition {2}{B}{B}: "Destroy target creature or Vehicle." Bot1's own Memnite is a legal target (CR 115.1; it is not limited to
+# opponents' creatures). Black Lotus (BBB) and Mox Jet (B) pay exactly four mana. Bot1's Mox Jet is an artifact that is neither a creature
+# nor a Vehicle, so that target is refused before any mana is paid.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mox Jet
+Daring Demolition
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Daring Demolition.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Daring Demolition.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard.Count = 3

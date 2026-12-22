@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Tunneler",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature with power 2 or less can't be blocked this turn."
+}

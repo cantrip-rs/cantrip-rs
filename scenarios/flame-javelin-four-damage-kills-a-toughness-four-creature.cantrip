@@ -1,0 +1,49 @@
+# Flame Javelin deals exactly 4 damage to target creature (CR 120.3e, 704.5g): Concealing Curtains (0/4) has lethal damage
+# and dies; the 4 is not 3, so it would survive one point less. Flame Javelin costs {2/R}{2/R}{2/R}: on turn 3 two Mountains and Mox Ruby
+# pay the three red pips, with Mox Jet, Mox Sapphire and Sol Ring spare. Turn 1 Mountain pays for Sol Ring.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sol Ring
+Flame Javelin
+Mountain x2
+Mountain x10
+
+[Bot2 Deck]
+Swamp
+Concealing Curtains
+Swamp x5
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Concealing Curtains.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Flame Javelin.Cast(Bot2.Battlefield.Concealing Curtains)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Concealing Curtains
+Bot1.Graveyard = Flame Javelin
+Bot2.Life = 20
+Stack.Count = 0

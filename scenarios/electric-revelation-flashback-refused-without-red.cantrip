@@ -1,0 +1,37 @@
+# Electric Revelation's flashback costs {3}{R} (CR 702.34a, 118.8). Black Lotus's three blue and a Mox Sapphire make four mana, but none of it is red.
+# The card is in the graveyard after being cast from the hand (discarding Memnite) and the hand holds the two drawn cards, so the refusal is about mana only.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Electric Revelation
+Memnite
+Black Lotus
+Mox Sapphire
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Electric Revelation.Cast
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Electric Revelation.Cast(Ability: Flashback; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Electric Revelation; Memnite
+Exile.Count = 0

@@ -1,0 +1,62 @@
+# Satyr Enchanter's "you" is its controller (CR 109.5), not its owner. Bot1 casts Satyr on turn 1 ({1}{G}{W}: Black Lotus,
+# Mox Pearl, Mox Jet), then Harmless Offering ({2}{R}: Mox Ruby, Mox Sapphire, Mox Pearl on turn 3) hands it to Bot2. On turn 4
+# Bot2 casts its Flood ({U}, enchantment): Bot2 controls Satyr, so Bot2 draws a card (CR 603.1). Bot2's Sapphire on turn 2
+# draws nothing: Bot1 still controlled Satyr then, and it is no enchantment.
+
+[Bot1 Deck]
+Satyr Enchanter
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Harmless Offering
+Flood
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Flood
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Satyr Enchanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Satyr Enchanter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Satyr Enchanter.Power = 2
+Bot2.Hand.Count = 8

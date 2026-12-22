@@ -1,0 +1,36 @@
+# The Clue from Drownyard Explorers is sacrificed on turn 3 for {2} and draws a card. Turn 1: Island, Black Lotus, Mox Sapphire and the
+# Explorers leave three Islands in hand. Turn 3: draw (4), play an Island (3), sacrifice the Clue with two Islands (draw: 4 in hand).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Drownyard Explorers
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Drownyard Explorers.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Hand.Count = 4

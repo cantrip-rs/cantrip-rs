@@ -1,0 +1,8 @@
+{
+  "name": "Flamekin Brawler",
+  "manaCost": "{R}",
+  "type": "Creature — Elemental Warrior",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn."
+}

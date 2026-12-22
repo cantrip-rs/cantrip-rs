@@ -1,0 +1,41 @@
+# Hellkite Punisher's {R}: "This creature gets +1/+0 until end of turn." On turn 5 the only untapped source Bot1 has is a Mox Pearl, which makes
+# white mana only, so the pump is refused (Mana: short, CR 602.2b, 106.1a). After a Mountain is played and tapped the red pays for it once: the
+# Punisher is 7/6 this turn and 6/6 again after the end step (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Hellkite Punisher
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hellkite Punisher.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Hellkite Punisher.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hellkite Punisher.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hellkite Punisher.Power = 7
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Hellkite Punisher.Power = 6
+Bot1.Battlefield.Hellkite Punisher.Toughness = 6

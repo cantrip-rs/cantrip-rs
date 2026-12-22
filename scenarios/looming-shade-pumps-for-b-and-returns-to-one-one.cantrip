@@ -1,0 +1,47 @@
+# Looming Shade ({2}{B}, 1/1): "{B}: This creature gets +1/+1 until end of turn." Black Lotus gives three black mana for the cast.
+# Swamp and Mox Jet each pay one {B} for a pump, so two pumps make it 3/3 (CR 613.4c); a third pump is refused with the pool empty.
+# On the next turn it is back to 1/1 (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Looming Shade
+Mox Jet
+Swamp
+Swamp
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Looming Shade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Looming Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Looming Shade.Power = 2
+Bot1.Battlefield.Looming Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Looming Shade.Power = 3
+? Bot1.Battlefield.Looming Shade.Toughness = 3
+! Bot1.Battlefield.Looming Shade.Activate(Mana: short)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Looming Shade.Power = 1
+? Bot1.Battlefield.Looming Shade.Toughness = 1
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Looming Shade

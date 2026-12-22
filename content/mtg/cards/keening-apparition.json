@@ -1,0 +1,8 @@
+{
+  "name": "Keening Apparition",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: Destroy target enchantment."
+}

@@ -1,0 +1,43 @@
+# Scion of the Wild {1}{G}{G} (*/* = creatures you control): Memnite and Scion make 2 creatures, so Scion is 2/2. Bot2's
+# Ornithopter is not Bot1's creature and does not count.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+Scion of the Wild
+Island
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scion of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Scion of the Wild.Power = 2
+Bot1.Battlefield.Scion of the Wild.Toughness = 2

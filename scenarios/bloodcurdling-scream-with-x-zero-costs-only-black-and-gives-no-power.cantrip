@@ -1,0 +1,30 @@
+# Bloodcurdling Scream with X = 0 (CR 107.3): the cost is {B} alone, and "+0/+0" changes nothing. Black Lotus pays it, leaving
+# two black in the pool that are not spent; Bot1's Savannah Lions stays at its printed 2/1.
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Black Lotus
+Bloodcurdling Scream
+Island x36
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodcurdling Scream.Cast(Bot1.Battlefield.Savannah Lions; X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Graveyard = Bloodcurdling Scream; Black Lotus

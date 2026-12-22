@@ -1,0 +1,24 @@
+# Qilin's Blessing costs {W}. Bot1's only source is an Island, which makes blue, so the spell cannot be cast on its Ornithopter
+# (refused, CR 107.4). The Ornithopter stays 0/2 and Qilin's Blessing stays in hand.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Qilin's Blessing
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate(Ability: {U})
+! Bot1.Hand.Qilin's Blessing.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard =

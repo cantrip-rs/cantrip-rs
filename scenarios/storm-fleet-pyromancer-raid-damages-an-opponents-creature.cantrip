@@ -1,0 +1,55 @@
+# Storm Fleet Pyromancer ({4}{R}, 3/2): "Raid — When this creature enters, if you attacked this turn, it deals 2 damage to any target."
+# Llanowar Elves attacks on turn 3 (Bot2 20 to 19); Black Lotus (red), Mox Ruby and a Mountain pay {4}{R}, and the trigger is aimed at
+# Bot2's Ornithopter (0/2): 2 damage kills it (CR 603.4, 120.3). Bot2's life stays 19.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Black Lotus
+Storm Fleet Pyromancer
+Mountain
+Island x14
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Block(Count: 0)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Storm Fleet Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 19

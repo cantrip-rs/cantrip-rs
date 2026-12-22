@@ -1,0 +1,40 @@
+# Borderland Ranger's search is optional (CR 603.5): Bot1 declines, so no basic land is taken and the library keeps its 10 cards.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Borderland Ranger
+Island
+Mountain
+Plains
+Mountain
+Island
+Swamp
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Borderland Ranger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Mox Emerald; Forest; Island; Borderland Ranger
+Stack.Count = 0

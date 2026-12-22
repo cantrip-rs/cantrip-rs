@@ -1,0 +1,37 @@
+# Phyrexian Lens: "{T}, Pay 1 life: Add one mana of any color." Bot1 taps Mox Sapphire, Mox Pearl and a Plains to cast the
+# Lens (3), then taps it for blue, paying 1 life (20 -> 19). The blue pays for Ancestral Recall, which draws three.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Plains
+Phyrexian Lens
+Ancestral Recall
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phyrexian Lens.Cast
+Bot1.Battlefield.Phyrexian Lens.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Life = 19
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot1.Graveyard = Ancestral Recall
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Phyrexian Lens.Tapped = true

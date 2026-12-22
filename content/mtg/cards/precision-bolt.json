@@ -1,0 +1,6 @@
+{
+  "name": "Precision Bolt",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Precision Bolt deals 3 damage to any target."
+}

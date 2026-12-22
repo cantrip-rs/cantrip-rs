@@ -1,0 +1,49 @@
+# CR 702.18a: "You have shroud" stops abilities as well as spells from targeting Ivory Mask's controller. Bot2's Prodigal Sorcerer ({T}: 1 damage to any target) can't target Bot1 on turn 4 (refused; it is untapped and no longer summoning sick), but can target Bot2 itself, the positive control.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Ivory Mask
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Prodigal Sorcerer
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ivory Mask.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield.Prodigal Sorcerer.Tapped = true

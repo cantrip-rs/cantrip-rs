@@ -1,0 +1,37 @@
+# Skulltap is a sorcery (CR 117.1a): on Bot2's turn 2, with Mox Jet and Mox Pearl untapped and an Ornithopter to sacrifice, the cast is refused;
+# on Bot1's turn 3 it sacrifices the Ornithopter and draws two cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ornithopter
+Skulltap
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Skulltap.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skulltap.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Skulltap; Ornithopter
+Bot1.Hand.Count = 6

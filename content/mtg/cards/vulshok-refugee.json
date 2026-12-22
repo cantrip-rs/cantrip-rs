@@ -1,0 +1,8 @@
+{
+  "name": "Vulshok Refugee",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Protection from red"
+}

@@ -1,0 +1,29 @@
+# Scatter Ray {1}{U}: with two Mountains untapped Bot1 has two mana but no blue, so countering Bot2's Mox Jet is refused (Mana: short, CR 202.1, 601.2h)
+# and the artifact spell resolves.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Scatter Ray
+Mountain x4
+Mountain x15
+
+[Bot2 Deck]
+Mox Jet
+Swamp x7
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+? Stack = Mox Jet
+! Bot1.Hand.Scatter Ray.Cast(Mox Jet; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Jet
+Bot1.Graveyard =

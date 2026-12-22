@@ -1,0 +1,50 @@
+# Flamekin Brawler: "{R}: This creature gets +1/+0 until end of turn" (CR 611.2a). Base 0/2.
+# Turn 1: Mountain pays {R} to cast the 0/2. Turn 3: three red sources (Mox Ruby, Mountain, Mountain) pay for three activations, each resolved
+# before the next, so the Brawler is 3/2 at the end of turn 3 and back to base 0/2 on turn 4.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Flamekin Brawler
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Flamekin Brawler.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Flamekin Brawler.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Flamekin Brawler.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Flamekin Brawler.Power = 3
+? Bot1.Battlefield.Flamekin Brawler.Toughness = 2
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Flamekin Brawler.Power = 0
+Bot1.Battlefield.Flamekin Brawler.Toughness = 2

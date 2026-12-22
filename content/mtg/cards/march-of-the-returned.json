@@ -1,0 +1,6 @@
+{
+  "name": "March of the Returned",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Return up to two target creature cards from your graveyard to your hand."
+}

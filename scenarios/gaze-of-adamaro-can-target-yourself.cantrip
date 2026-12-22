@@ -1,0 +1,32 @@
+# Gaze of Adamaro can target its controller. On turn 3 Bot1 holds Gaze and two Islands after drawing (four cards), plays an Island (three),
+# and casts Gaze at itself: its hand is two cards, so Bot1 takes 2 (life 18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mountain
+Gaze of Adamaro
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gaze of Adamaro.Cast(Bot1)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

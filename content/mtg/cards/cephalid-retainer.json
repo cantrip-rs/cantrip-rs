@@ -1,0 +1,8 @@
+{
+  "name": "Cephalid Retainer",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Octopus",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{U}{U}: Tap target creature without flying."
+}

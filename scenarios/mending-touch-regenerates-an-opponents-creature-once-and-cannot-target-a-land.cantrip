@@ -1,0 +1,62 @@
+# Mending Touch regenerates Bot2's Grizzly Bears, which is a 2/2 that Shock's two damage would destroy. The first Shock is replaced:
+# the Bears is tapped with no damage. The shield is used up, so a second Shock destroys it (CR 701.19a, 704.5g). The Mountain is not a
+# creature, so the spell cannot target it (CR 115.1a).
+
+[Bot1 Deck]
+Mox Emerald
+Mountain
+Mountain
+Mending Touch
+Shock
+Shock
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Mending Touch.Cast(Bot1.Battlefield.Mountain#1)
+! Bot1.Hand.Mending Touch.Cast(Bot2)
+! Bot1.Hand.Mending Touch.Cast(Bot1)
+Bot1.Hand.Mending Touch.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Graveyard = Shock; Shock; Mending Touch

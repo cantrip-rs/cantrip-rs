@@ -1,0 +1,8 @@
+{
+  "name": "Wakandan Tusker",
+  "manaCost": "{1}{G/W}",
+  "type": "Creature — Elephant",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes tapped, you gain 1 life and scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

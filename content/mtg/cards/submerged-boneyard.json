@@ -1,0 +1,5 @@
+{
+  "name": "Submerged Boneyard",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {U} or {B}."
+}

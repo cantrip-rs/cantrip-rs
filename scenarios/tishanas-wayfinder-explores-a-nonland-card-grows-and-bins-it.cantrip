@@ -1,0 +1,50 @@
+# Tishana's Wayfinder (2/2) explores a nonland card (CR 701.44a): the Lightning Bolt revealed on top gets the Wayfinder a +1/+1
+# counter (3/3), and Bot1 puts the Bolt into the graveyard. Hand 5 (no land gained); library 20 -> 17 (two draws, one explore).
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Tishana's Wayfinder
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tishana's Wayfinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Tishana's Wayfinder.Power = 3
+Bot1.Battlefield.Tishana's Wayfinder.Toughness = 3
+Bot1.Battlefield.Tishana's Wayfinder.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 17

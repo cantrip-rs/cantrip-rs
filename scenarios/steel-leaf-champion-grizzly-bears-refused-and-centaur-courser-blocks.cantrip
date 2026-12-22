@@ -1,0 +1,71 @@
+# Steel Leaf Champion (5/4, {G}{G}{G}; CR 509.1b): the Grizzly Bears (power 2) is refused as a blocker and the Centaur Courser (3/3)
+# may block. The Courser takes 5 and dies; the Champion takes 3 and survives with 3 damage. Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Steel Leaf Champion
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Centaur Courser
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steel Leaf Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Centaur Courser.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Steel Leaf Champion > Bot2)
+Bot1.Pass
+! Bot2.Block(Grizzly Bears > Steel Leaf Champion)
+Bot2.Block(Centaur Courser > Steel Leaf Champion)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Centaur Courser
+Bot1.Battlefield.Steel Leaf Champion.Damage = 3

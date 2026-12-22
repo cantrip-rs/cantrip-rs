@@ -1,0 +1,28 @@
+# Dhund Operative ({1}{B}, 2/2): "As long as you control an artifact, it gets +1/+0 and has deathtouch." Mox Jet (an artifact) and a
+# Swamp pay {1}{B}; with Mox Jet on the battlefield Dhund is a 3/2 with deathtouch (CR 613.1d, 613.1f).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Dhund Operative
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dhund Operative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dhund Operative.Power = 3
+? Bot1.Battlefield.Dhund Operative.Toughness = 2
+? Bot1.Battlefield.Dhund Operative.Keywords = Deathtouch
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Dhund Operative

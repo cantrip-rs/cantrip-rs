@@ -1,0 +1,43 @@
+# Apothecary Initiate ({W} 1/1): "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life" (CR 603.1, 118.1, 119.3). On turn 3 Bot1
+# casts Savannah Lions (white); the trigger's {1} is paid from a spare white mana and Bot1 gains 1 (20 -> 21). The Initiate is cast on turn 1 before
+# the spells that matter; its own cast is not a trigger.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Apothecary Initiate
+Savannah Lions
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Apothecary Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Apothecary Initiate.Power = 1

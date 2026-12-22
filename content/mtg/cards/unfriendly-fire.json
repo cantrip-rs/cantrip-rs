@@ -1,0 +1,6 @@
+{
+  "name": "Unfriendly Fire",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Unfriendly Fire deals 4 damage to any target."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Ghirapur Gearcrafter",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying. (A creature with flying can't be blocked except by creatures with flying or reach.)"
+}

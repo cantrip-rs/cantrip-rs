@@ -1,0 +1,61 @@
+# Strangling Spores {3}{B}: in the main phase of turn 3 only 3 of the 4 mana the cost needs are on the battlefield, untapped (Mox Jet, Mox Pearl, Mox Pearl), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 4th; a player and a land are not legal targets (both refused), then it is cast and gives the Grizzly Bears -3/-3, so it dies.
+
+[Bot1 Deck]
+Strangling Spores
+Mox Jet
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast(Spend: G, G)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Strangling Spores.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+! Bot1.Hand.Strangling Spores.Cast(Bot2)
+! Bot1.Hand.Strangling Spores.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Strangling Spores.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard.Count = 1

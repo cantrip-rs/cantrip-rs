@@ -1,0 +1,71 @@
+# Slum Reaper's enter trigger makes each player sacrifice ONE creature of their choice (CR 701.21a, 101.4), its controller as well. Bot1
+# controls Memnite and the Reaper and chooses Memnite, so the Reaper stays (it is on the battlefield as the trigger resolves, CR 603.6a, so it may be the one, but need not be).
+# Bot2 controls Crimson Kobolds, Ornithopter and Ajani Resolute: the planeswalker is no creature and is not offered, Bot2 gives up the
+# Kobolds and keeps the Ornithopter - exactly one each, never two. Slum Reaper costs {3}{B}: three Moxen give {W}{U}{G}, short of black
+# and one mana short, so the cast is refused until Mox Jet is added.
+
+[Bot1 Deck]
+Slum Reaper
+Memnite
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Crimson Kobolds
+Ornithopter
+Ajani Resolute
+Island x2
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Slum Reaper.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slum Reaper.Cast(Spend: B, W, U, G)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Slum Reaper.Power = 4
+? Bot1.Battlefield.Slum Reaper.Toughness = 2
+! Bot1.Choose(Ajani Resolute)
+Bot1.Choose(Memnite)
+! Bot2.Choose(Ajani Resolute)
+Bot2.Choose(Crimson Kobolds)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Slum Reaper
+Bot1.Graveyard = Memnite
+Bot2.Battlefield = Ajani Resolute; Mox Emerald; Mox Pearl; Ornithopter
+Bot2.Graveyard = Crimson Kobolds

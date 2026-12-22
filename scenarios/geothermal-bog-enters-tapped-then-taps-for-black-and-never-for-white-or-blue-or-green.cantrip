@@ -1,0 +1,31 @@
+# Geothermal Bog, a Swamp Mountain land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Swamp type taps it for {B} and the colors of types it lacks ({W}, {U}, {G}) are refused. It is a colorless Land with no
+# power or toughness.
+
+[Bot1 Deck]
+Geothermal Bog
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Geothermal Bog.Play
+? Bot1.Battlefield.Geothermal Bog.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Geothermal Bog.Activate(Ability: {W})
+! Bot1.Battlefield.Geothermal Bog.Activate(Ability: {U})
+! Bot1.Battlefield.Geothermal Bog.Activate(Ability: {G})
+Bot1.Battlefield.Geothermal Bog.Activate(Ability: {B})
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Geothermal Bog.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Geothermal Bog.Tapped = true
+Bot1.Battlefield.Geothermal Bog.Types = Land
+Bot1.Battlefield.Geothermal Bog.Subtypes = Mountain; Swamp
+Bot1.Battlefield.Geothermal Bog.Supertypes = (absent)
+Bot1.Battlefield.Geothermal Bog.Colors = (absent)
+Bot1.Battlefield.Geothermal Bog.Power = (absent)
+Bot1.Battlefield.Geothermal Bog.Toughness = (absent)

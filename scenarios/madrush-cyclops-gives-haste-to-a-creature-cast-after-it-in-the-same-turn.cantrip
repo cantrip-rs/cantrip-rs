@@ -1,0 +1,41 @@
+# Madrush Cyclops {1}{B}{R}{G} 3/4, "Creatures you control have haste" (CR 613.1f, layer 6; CR 702.10). Cast on turn 1 with three Moxen and
+# an Island, it has haste itself. Memnite, cast afterwards in the same turn, is summoning sick when it enters (CR 302.6) but the static
+# applies to it, so it has haste when attackers are declared: both attack and Bot2 takes 3 + 1 = 4.
+
+[Bot1 Deck]
+Madrush Cyclops
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Madrush Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Madrush Cyclops; Memnite > Bot2)
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Madrush Cyclops.Power = 3
+Bot1.Battlefield.Madrush Cyclops.Toughness = 4
+Bot1.Battlefield.Madrush Cyclops.Keywords = Haste

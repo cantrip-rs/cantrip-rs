@@ -1,0 +1,38 @@
+# Reflexes ({R}): refused one mana short. Turn 1: 0 of the 1 mana the cost needs are untapped. The cast is refused (the Reflexes stays in hand). Turn 3: the drawn Mox Ruby completes the cost and the Reflexes is cast.
+
+[Bot1 Deck]
+Reflexes
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Reflexes.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reflexes.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Reflexes.Tapped = false

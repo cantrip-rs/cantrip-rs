@@ -1,0 +1,25 @@
+# Dhund Operative ({1}{B}, 2/2): with no artifact under its controller it stays a 2/2 with no deathtouch (CR 613.1d). Swamp and Island pay
+# {1}{B}. Black Lotus is an artifact only until it is sacrificed for mana, so it is not around when Dhund is cast.
+
+[Bot1 Deck]
+Swamp
+Island
+Dhund Operative
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dhund Operative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dhund Operative.Power = 2
+? Bot1.Battlefield.Dhund Operative.Toughness = 2
+
+[Expect]
+Bot1.Battlefield = Swamp; Island; Dhund Operative

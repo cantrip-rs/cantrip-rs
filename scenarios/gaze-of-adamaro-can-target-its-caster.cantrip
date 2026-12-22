@@ -1,0 +1,33 @@
+# Gaze of Adamaro can target its caster (CR 115.1a): Bot1 casts it at itself for {2}{R}{R}, paid by Black Lotus (RRR) and Mox Pearl (W).
+# The three Forests left in Bot1's hand are counted on resolution (CR 608.2h), so Bot1 takes 3. Bot2 stays at 20.
+[Bot1 Deck]
+Black Lotus
+Gaze of Adamaro
+Mox Pearl
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gaze of Adamaro.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2

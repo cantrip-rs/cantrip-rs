@@ -1,0 +1,6 @@
+{
+  "name": "Shunt",
+  "manaCost": "{1}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Change the target of target spell with a single target."
+}

@@ -1,0 +1,16 @@
+# Snow-Covered Wastes is a basic snow land with no land type: it enters untapped (no "enters tapped" text) and can tap for {C} the turn it is played.
+[Bot1 Deck]
+Snow-Covered Wastes
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Snow-Covered Wastes.Play
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Snow-Covered Wastes
+Bot1.Battlefield.Snow-Covered Wastes.Types = Land
+Bot1.Battlefield.Snow-Covered Wastes.Supertypes = Basic; Snow
+Bot1.Battlefield.Snow-Covered Wastes.Subtypes = (absent)
+Bot1.Battlefield.Snow-Covered Wastes.Tapped = false

@@ -1,0 +1,50 @@
+# Mob ({4}{B}): "Convoke. Destroy target creature." (CR 702.51a, 701.8a). Bot1 casts two Memnites and two Ornithopters this very turn (a convoking
+# creature need not be free of summoning sickness) and pays {B} with Mox Jet and {4} by tapping the four colourless creatures. Bot2's Memnite is destroyed;
+# a player is not a legal target (CR 115.1), so naming Bot2 is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mob
+Memnite
+Memnite
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Mob.Cast(Bot2; Convoke: Memnite#1, Memnite#2, Ornithopter#1, Ornithopter#2)
+Bot1.Hand.Mob.Cast(Bot2.Battlefield.Memnite; Convoke: Memnite#1, Memnite#2, Ornithopter#1, Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Mob
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot2.Life = 20

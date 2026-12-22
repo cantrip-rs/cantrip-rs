@@ -1,0 +1,37 @@
+# Carven Caryatid enters and draws one; Splash Portal exiles it (leaving the battlefield draws nothing) and returns it as a new object (CR 400.7), so its enters trigger fires again (CR 603.6a) and draws one more. Carven costs {1}{G}{G}: Forest, Mox Emerald and Mox Pearl pay it on turn 1; Mox Sapphire pays Splash Portal's {U}. Hand: 7 cards - 6 plays and casts + 2 draws = 3 (the exile draws nothing).
+[Bot1 Deck]
+Carven Caryatid
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Splash Portal
+Forest
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carven Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Splash Portal.Cast(Bot1.Battlefield.Carven Caryatid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Carven Caryatid
+Exile =
+Bot1.Hand.Count = 3

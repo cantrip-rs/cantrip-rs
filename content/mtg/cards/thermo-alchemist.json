@@ -1,0 +1,11 @@
+{
+  "name": "Thermo-Alchemist",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\n{T}: This creature deals 1 damage to each opponent.\nWhenever you cast an instant or sorcery spell, untap this creature.",
+  "keywords": [
+    "Defender"
+  ]
+}

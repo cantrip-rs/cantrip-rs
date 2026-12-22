@@ -1,0 +1,49 @@
+# "At the beginning of the next end step": Bot1 sacrifices the Jar in its own turn-3 end step, so the next end step is turn 4's,
+# Bot2's. Bot1 has no Mountain or other card drawn to exile but a Swamp: that Swamp is exiled, and Bot1 draws seven Swamps. Bot2's
+# seven Islands are exiled and it draws seven Forests (plus its turn-4 draw, eight cards); at turn 4's end step each discards its hand and gets its exiled
+# cards back. Bot1's Swamp is returned to its hand; the seven Swamps it drew go to the graveyard with the Jar.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Magus of the Jar
+Mountain
+Swamp x12
+
+[Bot2 Deck]
+Island x7
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Magus of the Jar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.End]
+Bot1.Battlefield.Magus of the Jar.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Step = End
+Exile.Count = 0
+Bot1.Hand = Swamp
+Bot1.Graveyard.Count = 8
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 8

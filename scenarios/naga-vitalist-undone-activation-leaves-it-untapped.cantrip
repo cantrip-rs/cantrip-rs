@@ -1,0 +1,38 @@
+# Bot1.Undo takes back the Vitalist's mana ability (CR 106.7 as its activation): after choosing green, Bot1 undoes it, so the
+# Vitalist is untapped again and the pool is empty.
+
+[Bot1 Deck]
+Forest
+Island
+Naga Vitalist
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Naga Vitalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Naga Vitalist.Activate
+Bot1.Modes(G)
+Bot1.Undo
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Naga Vitalist.Tapped = false

@@ -1,0 +1,52 @@
+# Tishana's Wayfinder (2/2, {2}{G}) explores a nonland card (CR 701.44a): the Lightning Bolt on top of the library is revealed,
+# the Wayfinder gets its +1/+1 counter (a 3/3), and Bot1, offered the card, declines to put it into the graveyard, so the Bolt
+# stays on top. Nothing went into the hand or the graveyard. Mana: Forest, three Moxen cast on turns 1-2, Island on turn 3.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Ruby
+Tishana's Wayfinder
+Island
+Mountain
+Mountain
+Lightning Bolt
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tishana's Wayfinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Tishana's Wayfinder.Power = 3
+Bot1.Battlefield.Tishana's Wayfinder.Toughness = 3
+Bot1.Battlefield.Tishana's Wayfinder.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard =

@@ -1,0 +1,31 @@
+# Homestead Courage's flashback costs {W}: with Bot1's only Plains tapped (its mana from turn 3 main phase 1 has emptied by main phase 2), casting it from the graveyard is refused one mana short (CR 118.3, 702.34). On turn 5 the Plains has untapped and pays for it, and the spell is exiled afterwards. The Ornithopter ends with two +1/+1 counters.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Homestead Courage
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Homestead Courage.Cast(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+[T3 Bot1.Main2]
+! Bot1.Graveyard.Homestead Courage.Cast(Bot1.Battlefield.Ornithopter; Ability: Flashback; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Homestead Courage.Cast(Bot1.Battlefield.Ornithopter; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Exile = Homestead Courage
+Bot1.Graveyard.Count = 0

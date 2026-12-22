@@ -1,0 +1,8 @@
+{
+  "name": "Satyr Enchanter",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Satyr Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an enchantment spell, draw a card."
+}

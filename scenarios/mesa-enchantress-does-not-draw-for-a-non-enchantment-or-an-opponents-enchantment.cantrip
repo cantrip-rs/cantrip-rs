@@ -1,0 +1,43 @@
+# Mesa Enchantress triggers only on enchantment spells you cast (CR 603.2): Bot1's own Ornithopter (an artifact creature) on turn 1 and
+# Bot2's Fang of Shigeki (an enchantment creature) on turn 2 offer no draw, so Bot1 keeps its two Islands only.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mesa Enchantress
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Fang of Shigeki
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mesa Enchantress.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+! Bot1.Accept
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Fang of Shigeki.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Island; Island

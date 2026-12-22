@@ -1,0 +1,43 @@
+# Affinity for artifacts (CR 702.41a): Qumulox costs {6}{U}{U} less {1} per artifact Bot1 controls. With Mox Pearl, Mox Sapphire and
+# Mox Ruby (three artifacts) it costs {3}{U}{U}: Islands on turns 1 and 3 plus the three moxen make the five mana exactly.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island
+Qumulox
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Qumulox.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Qumulox.Power = 5
+Bot1.Battlefield.Qumulox.Toughness = 4

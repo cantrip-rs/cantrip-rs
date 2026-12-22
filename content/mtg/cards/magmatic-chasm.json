@@ -1,0 +1,6 @@
+{
+  "name": "Magmatic Chasm",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Creatures without flying can't block this turn."
+}

@@ -1,0 +1,22 @@
+# Snow-Covered Wastes is a basic snow land with no land type: it taps for {C} by its own ability, and that mana pays Sol Ring's {1} exactly.
+[Bot1 Deck]
+Snow-Covered Wastes
+Sol Ring
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Snow-Covered Wastes.Play
+Bot1.Battlefield.Snow-Covered Wastes.Activate
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield = Sol Ring; Snow-Covered Wastes
+Bot1.Battlefield.Snow-Covered Wastes.Types = Land
+Bot1.Battlefield.Snow-Covered Wastes.Supertypes = Basic; Snow
+Bot1.Battlefield.Snow-Covered Wastes.Subtypes = (absent)
+Bot1.Battlefield.Snow-Covered Wastes.Tapped = true

@@ -1,0 +1,6 @@
+{
+  "name": "Return to the Earth",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact, enchantment, or creature with flying."
+}

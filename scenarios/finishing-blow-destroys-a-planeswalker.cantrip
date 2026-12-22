@@ -1,0 +1,43 @@
+# "Destroy target creature or planeswalker": Bot2's Wrenn and Six (cast on turn 2 with Mox Ruby and Mox Emerald for {R}{G})
+# is a legal target; Bot1 pays {4}{B} on turn 3 and destroys it (CR 701.8a, 306.5).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Island
+Finishing Blow
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Finishing Blow.Cast(Bot2.Battlefield.Wrenn and Six)
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Wrenn and Six
+Bot1.Graveyard = Finishing Blow

@@ -1,0 +1,35 @@
+# "You may search": Bot1 declines, so there is no search, nothing is revealed and no card moves: the library is still in the order
+# the decklist gave, a Swamp (a legal find) in it. The Ranger still enters.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Sylvan Ranger
+Island
+Plains
+Mountain
+Island
+Forest
+Swamp
+Taiga
+Llanowar Elves
+Mountain
+Plains x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sylvan Ranger.Cast
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Plains; Mountain; Island
+Bot1.Battlefield = Mox Emerald; Forest; Sylvan Ranger
+Bot1.Library = Forest; Swamp; Taiga; Llanowar Elves; Mountain; Plains; Plains; Plains; Plains; Plains; Plains

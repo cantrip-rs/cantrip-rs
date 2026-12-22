@@ -1,0 +1,8 @@
+{
+  "name": "Timberland Guide",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, put a +1/+1 counter on target creature."
+}

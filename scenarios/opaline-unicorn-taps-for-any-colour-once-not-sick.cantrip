@@ -1,0 +1,28 @@
+# Opaline Unicorn ({3}, 1/2 artifact creature): "{T}: Add one mana of any color." Black Lotus pays {3} on turn 1, so the Unicorn is
+# summoning sick and a tap is refused; on turn 3 it taps for green (CR 302.6, 605.1a).
+
+[Bot1 Deck]
+Black Lotus
+Opaline Unicorn
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Opaline Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Opaline Unicorn.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Opaline Unicorn.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Opaline Unicorn

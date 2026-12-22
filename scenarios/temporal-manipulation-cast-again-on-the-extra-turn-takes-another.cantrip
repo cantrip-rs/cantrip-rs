@@ -1,0 +1,47 @@
+# Two Temporal Manipulations in hand. Turn 1 casts the first (five Moxen); turn 2, Bot1's extra turn, untaps the Moxen and casts the
+# second, so turn 3 is also Bot1's and turn 4 goes to Bot2. Each cast is one extra turn; they stack.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Temporal Manipulation
+Temporal Manipulation
+Island x10
+
+[Bot2 Deck]
+Swamp x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temporal Manipulation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temporal Manipulation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? ActivePlayer = Bot1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+ActivePlayer = Bot2
+Bot1.Graveyard.Count = 2

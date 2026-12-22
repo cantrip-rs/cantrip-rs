@@ -1,0 +1,8 @@
+{
+  "name": "Hedron Crawler",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "{T}: Add {C}. ({C} represents colorless mana.)"
+}

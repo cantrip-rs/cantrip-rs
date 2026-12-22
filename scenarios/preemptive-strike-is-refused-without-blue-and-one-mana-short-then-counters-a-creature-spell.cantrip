@@ -1,0 +1,64 @@
+# Preemptive Strike costs {1}{U}: "Counter target creature spell." Bot1's Mox Sapphire and Island are tapped on turn 1 and stay tapped through
+# turn 2, leaving Mox Ruby and Mox Jet - two mana but no blue - so the counter is refused against Bot2's Llanowar Elves (CR 601.2f, 118.3).
+# On turn 3 only Mox Sapphire is left untapped: blue, but one mana short, so it is refused against Memnite. On turn 6 all of them have untapped
+# and pay: Ornithopter, an artifact creature spell, is countered and never reaches the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Preemptive Strike
+Island x3
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Ornithopter
+Forest x3
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack = Llanowar Elves
+! Bot1.Hand.Preemptive Strike.Cast(Llanowar Elves; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack = Memnite
+! Bot1.Hand.Preemptive Strike.Cast(Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Preemptive Strike.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Preemptive Strike
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Llanowar Elves; Memnite

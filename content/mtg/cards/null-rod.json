@@ -1,0 +1,6 @@
+{
+  "name": "Null Rod",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Activated abilities of artifacts can't be activated."
+}

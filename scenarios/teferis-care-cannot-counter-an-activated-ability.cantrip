@@ -1,0 +1,38 @@
+# The counter ability targets enchantment spells, not an enchantment's activated ability (CR 113.1, 115.1c).
+# Holy Strength is sacrificed to activate the first ability; two Lotuses provide sufficient mana for the counter ability.
+[Bot1 Deck]
+Teferi's Care
+Black Lotus x3
+Mox Pearl
+Mox Sapphire
+Memnite
+Holy Strength
+Plains x15
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teferi's Care.Cast
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Teferi's Care.Activate(Bot1.Battlefield.Teferi's Care; Ability: Sacrifice)
+Bot1.Choose(Holy Strength)
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Teferi's Care.Activate(Stack.Teferi's Care; Ability: Counter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Teferi's Care; Black Lotus; Black Lotus; Holy Strength; Black Lotus

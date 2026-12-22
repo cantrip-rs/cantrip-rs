@@ -1,0 +1,11 @@
+{
+  "name": "Jungle Barrier",
+  "manaCost": "{2}{G}{U}",
+  "type": "Creature — Plant Wall",
+  "power": 2,
+  "toughness": 6,
+  "oracleText": "Defender (This creature can't attack.)\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

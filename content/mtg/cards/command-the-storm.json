@@ -1,0 +1,6 @@
+{
+  "name": "Command the Storm",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Command the Storm deals 5 damage to target creature."
+}

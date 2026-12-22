@@ -1,0 +1,38 @@
+# Voidslime ({G}{U}{U}) can counter an activated ability (CR 115.1, 701.6). Bot2's Walking Ballista (X=1) pays its counter to ping Bot1;
+# Bot1 answers with Voidslime paid by Black Lotus (UU) and Mox Emerald (G), targeting that ability on the stack. The ability is countered,
+# so Bot1 stays at 20 life, and the Ballista, which already paid its counter as the cost, is a 0/0 in Bot2's graveyard.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Voidslime
+Island x18
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Walking Ballista
+Island x17
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Walking Ballista.Activate(Bot1; Ability: Remove)
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Voidslime.Cast(Stack.Walking Ballista)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Walking Ballista

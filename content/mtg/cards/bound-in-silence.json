@@ -1,0 +1,6 @@
+{
+  "name": "Bound in Silence",
+  "manaCost": "{2}{W}",
+  "type": "Kindred Enchantment — Rebel Aura",
+  "oracleText": "Enchant creature\nEnchanted creature can't attack or block."
+}

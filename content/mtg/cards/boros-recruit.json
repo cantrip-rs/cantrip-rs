@@ -1,0 +1,11 @@
+{
+  "name": "Boros Recruit",
+  "manaCost": "{R/W}",
+  "type": "Creature — Goblin Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "({R/W} can be paid with either {R} or {W}.)\nFirst strike",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

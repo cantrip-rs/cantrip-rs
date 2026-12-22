@@ -1,0 +1,35 @@
+# After a draw, Spirit of the Labyrinth prevents another draw from the Enchantress that turn (CR 121.2b, 609.3). Mesa Enchantress ({1}{W}{W}) is cast with Black Lotus (White); Spirit of the Labyrinth ({1}{W}) is paid by Mox Pearl and Mox Sapphire; its cast draws one card (Shock), and Fang of Shigeki ({G}) cast after it draws nothing.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mesa Enchantress
+Spirit of the Labyrinth
+Fang of Shigeki
+Shock
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mesa Enchantress.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Pass
+! Bot1.Accept
+[Expect]
+Bot1.Hand = Shock

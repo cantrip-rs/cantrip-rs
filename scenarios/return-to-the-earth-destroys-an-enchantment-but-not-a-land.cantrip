@@ -1,0 +1,47 @@
+# Return to the Earth {3}{G}: "Destroy target artifact, enchantment, or creature with flying." Bot2's Oath of Druids, an
+# enchantment, is a legal target and is destroyed. Bot1 pays with Forest, Mox Emerald, Mox Ruby and Island; before casting it on the
+# Oath, the same payable cast is refused on a land of its own (Island) and a land of the opponent's (Forest).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Return to the Earth
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Oath of Druids
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Oath of Druids.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Return to the Earth.Cast(Bot1.Battlefield.Island)
+! Bot1.Hand.Return to the Earth.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Return to the Earth.Cast(Bot2.Battlefield.Oath of Druids)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Oath of Druids
+Bot1.Graveyard = Return to the Earth

@@ -1,0 +1,44 @@
+# Dimir Informant {2}{U}, 1/4: when it enters it surveils 2 (CR 701.25). Of the Island, Swamp and Forest on top of the library, only the
+# top two are looked at: Bot1 puts the Island into the graveyard and keeps the Swamp on top. The turn-3 draw is the Swamp, the turn-5
+# draw the Forest, which was not looked at (nothing was milled past two).
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Dimir Informant
+Plains x3
+Island
+Swamp
+Forest
+Plains x10
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dimir Informant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | Island)
+? Bot1.Graveyard = Island
+? Bot1.Battlefield.Dimir Informant.Power = 1
+? Bot1.Battlefield.Dimir Informant.Toughness = 4
+[T3 Bot1.Main1]
+? Bot1.Hand = Plains; Plains; Plains; Swamp
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Swamp; Forest
+Bot1.Graveyard = Island

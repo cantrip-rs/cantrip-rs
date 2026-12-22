@@ -1,0 +1,59 @@
+# Thud: "deals damage equal to the sacrificed creature's power" - a power of 0 deals no damage (CR 120.8). Bot1 sacrifices Ornithopter
+# (0/2), the additional cost (CR 601.2h): it goes to the graveyard, Thud is cast at Bot2 and Bot2 stays at 20; the second Thud, with another
+# Ornithopter sacrificed, is cast at Bot2's Memnite (1/1) and it is not hurt.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Ornithopter
+Thud
+Thud
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thud.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thud.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Graveyard = Thud; Ornithopter; Thud; Ornithopter
+Bot1.Battlefield.Ornithopter = (absent)

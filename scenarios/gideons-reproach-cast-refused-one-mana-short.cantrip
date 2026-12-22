@@ -1,0 +1,56 @@
+# Gideon's Reproach ({1}{W}, an instant): refused one mana short. Turn 2: Bot2's Mass Hysteria gives its Ornithopter haste and it attacks, so there is a legal target; only Mox Pearl is on the battlefield, 1 of the 2 mana the cost needs, so the cast is refused with the card still in hand. Turn 3 the drawn Mox Jet makes 2, and on turn 4, with the Ornithopter attacking again, the Gideon's Reproach is cast and kills it (4 damage to a 0/2).
+
+[Bot1 Deck]
+Gideon's Reproach
+Mox Pearl
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Mox Jet
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Mass Hysteria
+Ornithopter
+Island x17
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mass Hysteria.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Hand.Gideon's Reproach.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gideon's Reproach.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Hand.Gideon's Reproach = (absent)
+Bot1.Life = 20

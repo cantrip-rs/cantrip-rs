@@ -1,0 +1,41 @@
+# Touch of Invisibility ({3}{U}, sorcery) may target an opponent's creature (CR 115.1): on turn 3 Bot1 pays with four Mox
+# Sapphires, the target is Bot2's Memnite, and the spell still resolves and draws (CR 608.2c). Library: 14 after the turn-3 draw,
+# 13 after Touch's draw.
+# Touch of Invisibility: Target creature can't be blocked this turn. Draw a card.
+
+[Bot1 Deck]
+Mox Sapphire x4
+Touch of Invisibility
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Library.Count = 14
+Bot1.Hand.Touch of Invisibility.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 13
+
+[Expect]
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 13

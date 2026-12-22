@@ -1,0 +1,8 @@
+{
+  "name": "Council of Advisors",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Advisor",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, draw a card."
+}

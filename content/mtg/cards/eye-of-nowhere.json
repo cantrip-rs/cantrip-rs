@@ -1,0 +1,6 @@
+{
+  "name": "Eye of Nowhere",
+  "manaCost": "{U}{U}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Return target permanent to its owner's hand."
+}

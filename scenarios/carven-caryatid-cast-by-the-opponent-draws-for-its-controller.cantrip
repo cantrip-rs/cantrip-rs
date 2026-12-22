@@ -1,0 +1,32 @@
+# Carven Caryatid's "When this creature enters, draw a card" goes to its controller: cast by Bot2 with Mox Emerald and Black Lotus (green), Bot2 draws; Bot1 keeps its hand.
+[Bot1 Deck]
+Island x20
+[Bot2 Deck]
+Carven Caryatid
+Mox Emerald
+Black Lotus
+Island x4
+Island x14
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Carven Caryatid.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Hand.Count = 5
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 6
+[Expect]
+Bot2.Battlefield = Mox Emerald; Carven Caryatid
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 7

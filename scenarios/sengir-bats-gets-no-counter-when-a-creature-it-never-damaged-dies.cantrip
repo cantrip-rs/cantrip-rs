@@ -1,0 +1,56 @@
+# Sengir Bats: the counter needs a creature "dealt damage by this creature this turn". Bats attack on turn 3 and Hover Barrier blocks them (damaged by them, and not destroyed);
+# Go for the Throat then destroys Bot2's other creature, Elvish Mystic, which the Bats never damaged: no counter, the Bats stay a 1/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Sengir Bats
+Go for the Throat
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Hover Barrier
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Sengir Bats.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Hover Barrier.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sengir Bats > Bot2)
+Bot2.Block(Hover Barrier > Sengir Bats)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Go for the Throat.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sengir Bats.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Sengir Bats.Power = 1
+Bot2.Graveyard = Elvish Mystic; Black Lotus

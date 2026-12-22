@@ -1,0 +1,68 @@
+# Tattered Drake {4}{U}: Flying, and "{B}: Regenerate this creature." Bot1 pays all five mana from five Moxen and keeps one
+# Mox Jet untapped to pay {B} for the regeneration shield (CR 701.19a). Bot2's Grizzly Bears cannot block the flyer (CR 702.9b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Tattered Drake
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Grizzly Bears
+Go for the Throat
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tattered Drake.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Tattered Drake.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Tattered Drake)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tattered Drake.Tapped = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tattered Drake > Bot2)
+! Bot2.Block(Grizzly Bears > Tattered Drake)
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot1.Battlefield.Tattered Drake.Tapped = true
+Bot2.Life = 18

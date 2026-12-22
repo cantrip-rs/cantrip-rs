@@ -1,0 +1,45 @@
+# Trait Doctoring replaces the basic land type Forest with Island in Goblin Clearcutter's text until end of turn (CR 612.1):
+# it now says "Sacrifice an Island". Bot1 has no Forest, only Islands, and sacrifices one of them for three mana.
+# Turn 1: Black Lotus (three red) and Mox Ruby pay for Clearcutter ({3}{R}). Turn 3: Mox Sapphire pays for Trait Doctoring ({U}); Mox Ruby is tapped too, unused.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Goblin Clearcutter
+Island
+Trait Doctoring
+Island
+Island x14
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Clearcutter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trait Doctoring.Cast(Goblin Clearcutter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a basic land type)
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Battlefield.Goblin Clearcutter.Activate(Sacrifice: Island; Colors: R,R,G)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Island; Black Lotus
+Bot1.Battlefield.Goblin Clearcutter.Tapped = true

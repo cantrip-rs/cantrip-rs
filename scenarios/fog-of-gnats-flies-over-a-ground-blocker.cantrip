@@ -1,0 +1,44 @@
+# Fog of Gnats has flying (CR 702.9b): Bot2's Grizzly Bears has neither flying nor reach, so it may not block the 1/1 Fog of Gnats
+# attacking on Bot1's turn 3. The block is refused and the 1 damage goes through: Bot2 20 -> 19.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Swamp
+Fog of Gnats
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fog of Gnats.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fog of Gnats > Bot2)
+Bot1.Pass
+! Bot2.Block(Grizzly Bears > Fog of Gnats)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Grizzly Bears.Damage = 0
+Bot1.Battlefield.Fog of Gnats.Tapped = true

@@ -1,0 +1,46 @@
+# Monstrous Growth {1}{G}: 2 sources are on the battlefield untapped (Mox Pearl, Mox Pearl), enough mana for 2 but only 0 of the 1 green the cost needs, so the cast is refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Emerald adds the missing green: a player is not a legal target (refused), then it is cast and gives the Memnite +4/+4 until end of turn.
+
+[Bot1 Deck]
+Monstrous Growth
+Memnite
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Monstrous Growth.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Monstrous Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Graveyard = Monstrous Growth

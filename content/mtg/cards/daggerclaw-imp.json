@@ -1,0 +1,11 @@
+{
+  "name": "Daggerclaw Imp",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Imp",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature can't block.",
+  "keywords": [
+    "Flying"
+  ]
+}

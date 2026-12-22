@@ -1,0 +1,47 @@
+# Beaming Defiance {1}{W} instant: +2/+2 and hexproof until end of turn. Bot2 casts Lightning Bolt at Bot1's Ornithopter on
+# turn 2; Bot1 answers with Defiance (Plains pays 1, Mox Pearl pays W). Hexproof makes the Bolt's target illegal on
+# resolution, so it fizzles. The Ornithopter is 0/2 again on turn 3.
+
+[Bot1 Deck]
+Ornithopter
+Mox Pearl
+Beaming Defiance
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Beaming Defiance.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Beaming Defiance

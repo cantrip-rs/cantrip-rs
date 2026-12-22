@@ -1,0 +1,25 @@
+# Prism Ring ({1}): refused with no mana at all (the one mana the cost needs is not on the battlefield), so the cast is refused with the card still in hand. Turn 3: Mox Pearl is cast and tapped, and the Prism Ring is cast.
+
+[Bot1 Deck]
+Prism Ring
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+! Bot1.Hand.Prism Ring.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prism Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Prism Ring.Tapped = false

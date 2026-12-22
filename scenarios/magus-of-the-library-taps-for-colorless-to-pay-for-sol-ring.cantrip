@@ -1,0 +1,42 @@
+# Magus of the Library ({G}{G} 1/1): "{T}: Add {C}" is a mana ability. Cast on turn 3, it is untapped on turn 5 and taps for {C} to pay for Sol Ring (CR 605.1a).
+# A second tap of the Magus in the same turn is refused, because it is tapped (CR 602.2b). Bot1 has 5 cards in hand after casting the Magus and draws
+# to 6 on turn 5, then 5 after Sol Ring.
+
+[Bot1 Deck]
+Forest
+Forest
+Magus of the Library
+Sol Ring
+Plains x36
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Magus of the Library.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Magus of the Library.Activate(Ability: #1)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Magus of the Library.Activate(Ability: #1)
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Magus of the Library.Tapped = true
+Bot1.Hand.Count = 5

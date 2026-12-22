@@ -1,0 +1,57 @@
+# Magus of the Mirror targets an opponent and exchanges unequal life totals after tapping and sacrificing it (CR 701.12c). It is refused on
+# turns 1 and 2 because it is summoning sick (CR 302.6); the upkeep-only restriction is tested by the main-phase scenario. Black Lotus (set to black), two Moxen and Mox Jet pay its {4}{B}{B}.
+# Bot2's Lightning Bolt takes Bot1 from 20 to 17 first, so the exchange gives Bot1 20 and Bot2 17.
+
+[Bot1 Deck]
+Magus of the Mirror
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magus of the Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+[T2 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Magus of the Mirror.Activate(Bot1)
+Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+? Bot1.Graveyard = Magus of the Mirror; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

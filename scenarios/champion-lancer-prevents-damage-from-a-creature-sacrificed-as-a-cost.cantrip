@@ -1,0 +1,40 @@
+# Tinder Wall is sacrificed as the cost of its ability that damages Champion Lancer; the damage is dealt by a creature as it last existed on the battlefield (CR 608.2h), so Champion Lancer's prevention (CR 615.1) still applies, though the source is by then a card in the graveyard.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Champion Lancer
+Plains
+Island x25
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Tinder Wall
+Island x25
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Champion Lancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tinder Wall.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Champion Lancer > Bot2)
+Bot2.Block(Tinder Wall > Champion Lancer)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Tinder Wall.Activate(Bot1.Battlefield.Champion Lancer; Ability: 2 damage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Champion Lancer.Damage = 0
+[Expect]
+Bot2.Graveyard.Tinder Wall.Power = 0

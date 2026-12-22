@@ -1,0 +1,46 @@
+# Flesh to Dust {3}{B}{B} instant: "Destroy target creature. It can't be regenerated." (CR 701.8a). Turn 1 Bot1 casts five Moxen (two Jets
+# give BB, plus Ruby, Pearl, Emerald). Turn 3 it taps all five for exactly five mana. A Mox is refused as the target (not a creature);
+# Bot2's Llanowar Elves (cast turn 2 with its Forest) is destroyed and goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Flesh to Dust
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Flesh to Dust.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Flesh to Dust.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Count = 5

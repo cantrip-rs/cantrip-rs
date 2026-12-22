@@ -1,0 +1,46 @@
+# Infiltrate ({U} instant: "Target creature can't be blocked this turn."): Bot1's Grizzly Bears, paid for with Mox Emerald and an Island on
+# turn 1, is unblockable once Infiltrate resolves on turn 3, so Bot2's flying 0/2 Ornithopter cannot block it and two damage gets through
+# (CR 509.1b). Bot2's Ornithopter is not a legal blocker for it.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Grizzly Bears
+Infiltrate
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Infiltrate.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Ornithopter > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Graveyard = Infiltrate

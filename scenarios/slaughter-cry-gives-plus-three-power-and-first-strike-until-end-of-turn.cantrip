@@ -1,0 +1,48 @@
+# Slaughter Cry {2}{R} instant: target creature gets +3/+0 and first strike until end of turn. Turn 1: four Mox Rubies, Bot1 casts
+# Ornithopter and Slaughter Cry on it: three Rubies pay {2}{R}, so Bot1's Ornithopter is 3/2 until end of turn. Turn 3: Bot1 casts a
+# second Slaughter Cry on Bot2's Ornithopter, which is 3/2 until end of turn; Bot1's own Ornithopter is back to 0 power by then (CR 514.2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Ornithopter
+Slaughter Cry
+Slaughter Cry
+Mountain x14
+
+[Bot2 Deck]
+Ornithopter
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Slaughter Cry.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Slaughter Cry.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 2

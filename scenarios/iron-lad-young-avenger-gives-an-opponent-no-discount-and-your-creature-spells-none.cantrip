@@ -1,0 +1,62 @@
+# Iron Lad, Young Avenger's discount is for its controller's noncreature spells only. Turn 1: Bot1 casts Iron Lad off Island, Mox Pearl
+# and Mox Sapphire. On turn 2 Bot2 casts Lightning Greaves ({2}, noncreature) off Mox Jet and Mox Ruby and pays all of it: an empty pool
+# is checked, so a discount would leave one mana floating. On turn 3 Bot1 casts Samut ({1}{R}, a creature spell) at full price off
+# Mountain and Island; a discount would leave one mana floating.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Iron Lad, Young Avenger
+Mountain
+Samut, Hazoret's Champion
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Lightning Greaves
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Iron Lad, Young Avenger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Greaves.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Samut, Hazoret's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Mox Ruby; Lightning Greaves
+Bot1.Battlefield.Samut, Hazoret's Champion.Tapped = false
+Bot1.Battlefield.Mountain.Tapped = true

@@ -1,0 +1,6 @@
+{
+  "name": "Bloodcurdling Scream",
+  "manaCost": "{X}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +X/+0 until end of turn."
+}

@@ -1,0 +1,36 @@
+# Thermo-Alchemist {1}{R}, 0/3: "{T}: This creature deals 1 damage to each opponent." Its {T} cost cannot be paid the turn it enters (CR 302.6, 602.5a): the ping
+# is refused on turn 1 and offered on turn 3, hitting only the opponent (Bot2 20 to 19, Bot1 untouched). It has defender (CR 702.3b): on turn 3 it is refused as an attacker while untapped, and Memnite attacks (Bot2 takes 1 more) before the ping.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Thermo-Alchemist
+Memnite
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thermo-Alchemist.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Thermo-Alchemist.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Thermo-Alchemist > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Thermo-Alchemist.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

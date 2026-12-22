@@ -1,0 +1,6 @@
+{
+  "name": "Demon's Grasp",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets -5/-5 until end of turn."
+}

@@ -1,0 +1,33 @@
+# Bonded Construct: "This creature can't attack alone" (CR 508.1c) restricts only itself. On turn 3 the Memnite attacks alone with the Construct left
+# home (Bot2 19). On turn 5 the Construct alone is refused, but declared together with just one other attacker, the Memnite, it
+# is legal: two attackers are enough, and together they deal 2 + 1 (Bot2 16).
+
+[Bot1 Deck]
+Memnite
+Bonded Construct
+Mox Jet
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonded Construct.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Bonded Construct > Bot2; Alone: yes)
+Bot1.Attack(Bonded Construct > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Bonded Construct.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true

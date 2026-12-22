@@ -1,0 +1,45 @@
+# Beaming Defiance {1}{W}: the targeted Memnite becomes 3/3 with hexproof until end of turn (CR 702.11b). Once it resolves,
+# Bot2's Lightning Bolt cannot target it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Memnite
+Beaming Defiance
+Island
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Island x4
+Plains x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beaming Defiance.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot2.Life = 20

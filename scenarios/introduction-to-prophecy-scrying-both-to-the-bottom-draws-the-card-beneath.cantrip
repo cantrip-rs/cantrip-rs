@@ -1,0 +1,41 @@
+# Introduction to Prophecy: scry 2 with both cards put on the bottom (CR 701.22a). The top two are Mountain and Island; both go
+# to the bottom (Mountain below Island), so the draw takes the Swamp, the next card; the library goes from 25 to 24.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Introduction to Prophecy
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+Island
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Introduction to Prophecy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain; Island)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Introduction to Prophecy
+Bot1.Hand = Lightning Bolt; Black Lotus; Counterspell; Swamp
+Bot1.Library.Count = 24

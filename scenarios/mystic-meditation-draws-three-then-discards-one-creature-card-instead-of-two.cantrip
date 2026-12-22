@@ -1,0 +1,48 @@
+# Mystic Meditation {3}{U}: draw three, then discard two cards unless you discard a creature card (CR 701.9, 608.2d). Turn 3 Bot1 pays with
+# Sapphire, Jet, Pearl and Ruby (four mana) and draws Island, Island, Plains. Hand: Llanowar Elves, Island, Island, Plains. Choosing the
+# creature-card mode discards only Llanowar Elves: one card, not two. Choosing an Island in that mode is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mystic Meditation
+Plains
+Plains
+Llanowar Elves
+Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mystic Meditation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+! Bot1.Choose(Island)
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Bot1.Graveyard = Mystic Meditation; Llanowar Elves
+Bot1.Hand = Island; Island; Plains
+Bot1.Hand.Count = 3

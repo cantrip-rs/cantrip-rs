@@ -1,0 +1,28 @@
+# Hedron Scrabbler's landfall counts only lands Bot1 controls: Bot2 plays an Island on turn 2 and the Scrabbler stays 1/1.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Hedron Scrabbler
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hedron Scrabbler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Hedron Scrabbler.Power = 1
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Hedron Scrabbler.Power = 1
+Bot1.Battlefield.Hedron Scrabbler.Toughness = 1

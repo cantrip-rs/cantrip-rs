@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Coffers",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{2}, {T}: Add {B} for each Swamp you control."
+}

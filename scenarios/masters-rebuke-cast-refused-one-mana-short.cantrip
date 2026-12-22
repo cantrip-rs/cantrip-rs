@@ -1,0 +1,49 @@
+# Master's Rebuke ({1}{G}): refused one mana short. Turn 3 (Bot2's Ornithopter is out, so the Rebuke has both its targets): 1 of the 2 mana the cost needs are on the battlefield, untapped (Mox Emerald), so the cast is refused with the card still in hand. Then the drawn Mox Pearl makes 2, all are tapped and the Master's Rebuke is cast.
+
+[Bot1 Deck]
+Master's Rebuke
+Mox Emerald
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Master's Rebuke.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Master's Rebuke.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Memnite.Damage = 0

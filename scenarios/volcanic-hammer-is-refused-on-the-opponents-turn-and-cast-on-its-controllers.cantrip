@@ -1,0 +1,38 @@
+# Volcanic Hammer ({1}{R}) is a sorcery (CR 307.1, 117.1a): with all 2 mana sources untapped it is refused on turn 2, the opponent's turn, and cast on turn 3, Bot1's own main phase with an empty stack.
+
+[Bot1 Deck]
+Volcanic Hammer
+Mox Ruby
+Mox Emerald
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Volcanic Hammer.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Volcanic Hammer

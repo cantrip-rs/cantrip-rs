@@ -1,0 +1,32 @@
+# Elvish Visionary: "When this creature enters, draw a card." Its {1}{G} is paid here with two green mana (a Forest and a Mox
+# Emerald: the {1} takes any mana, the {G} needs green, CR 202.1), the pool empty after the cast; it enters and its trigger draws
+# the top card (a Plains): the hand holds the four Islands and the Plains, the library one card fewer (CR 121.1, 603.6a).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Elvish Visionary
+Island x4
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Visionary.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Elvish Visionary
+Bot1.Hand = Island; Island; Island; Island; Plains
+Bot1.Library.Count = 10

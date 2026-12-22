@@ -1,0 +1,8 @@
+{
+  "name": "Metathran Zombie",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Metathran Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}: Regenerate this creature."
+}

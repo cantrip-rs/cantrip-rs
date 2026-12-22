@@ -1,0 +1,38 @@
+# Silver Myr ({2}, 1/1 artifact creature): "{T}: Add {U}" (CR 605.1a). Cast on turn 1 with the two Moxen's mana. On turn 3 it is no
+# longer summoning sick and taps for one blue mana, which stays in the pool, and it is then tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Silver Myr
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silver Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Silver Myr.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Silver Myr.Tapped = true
+Bot1.Battlefield.Silver Myr.Power = 1
+Bot1.Battlefield.Silver Myr.Toughness = 1

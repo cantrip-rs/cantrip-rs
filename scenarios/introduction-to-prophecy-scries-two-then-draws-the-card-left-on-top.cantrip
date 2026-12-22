@@ -1,0 +1,44 @@
+# Introduction to Prophecy ({3}, sorcery): scry 2, then draw a card (CR 701.22a). The top two cards are Mountain and Island;
+# Bot1 puts the Island on top and the Mountain on the bottom, so the one draw takes the Island. The library goes from 25 to 24.
+# Mana: Mox Sapphire, Mox Ruby and the Island played this turn make exactly the three mana {3} needs.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Introduction to Prophecy
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+Island
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}{R}
+Bot1.Hand.Introduction to Prophecy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Mountain)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Mana =
+Bot1.Graveyard = Introduction to Prophecy
+Bot1.Hand = Lightning Bolt; Black Lotus; Counterspell; Island
+Bot1.Library.Count = 24

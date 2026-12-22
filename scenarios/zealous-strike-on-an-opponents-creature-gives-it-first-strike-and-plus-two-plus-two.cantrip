@@ -1,0 +1,51 @@
+# Zealous Strike targets "target creature", which includes an opponent's creature (CR 115.1): Bot1 pumps Bot2's Grizzly Bears (2/2) to 4/4 with first strike
+# until end of turn; Bot1's Savannah Lions is unchanged at 2/1 with no keywords.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Zealous Strike
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Forest x4
+Forest x33
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zealous Strike.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Grizzly Bears.Toughness = 4
+Bot2.Battlefield.Grizzly Bears.Keywords = FirstStrike
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)

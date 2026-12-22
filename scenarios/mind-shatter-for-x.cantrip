@@ -1,0 +1,47 @@
+# Mind Shatter ({X}{B}{B}, sorcery) for X = 2 is paid by four Swamps: two black and two generic. Bot2 has seven cards
+# in hand, discards two at random, and keeps five. Its three hand-size discards on its own turns are counted too.
+
+[Bot1 Deck]
+Mind Shatter
+Swamp x6
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mind Shatter.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Mind Shatter
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 5

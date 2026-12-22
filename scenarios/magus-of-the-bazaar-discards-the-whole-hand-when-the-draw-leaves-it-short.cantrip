@@ -1,0 +1,51 @@
+# Magus of the Bazaar: "{T}: Draw two cards, then discard three cards." Turn 3 the hand holds a single Island when the ability is
+# activated; it draws two more Islands, so the three cards it then discards are the whole hand. Turn 1 spends Mox Sapphire
+# and Mox Pearl (Sapphire pays U, Pearl pays the generic) for Magus; Mox Ruby pays for Lightning Bolt on turn 3.
+
+[Bot1 Deck]
+Magus of the Bazaar
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Magus of the Bazaar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Magus of the Bazaar.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 6

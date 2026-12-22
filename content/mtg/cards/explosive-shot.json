@@ -1,0 +1,6 @@
+{
+  "name": "Explosive Shot",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Explosive Shot deals 4 damage to target creature."
+}

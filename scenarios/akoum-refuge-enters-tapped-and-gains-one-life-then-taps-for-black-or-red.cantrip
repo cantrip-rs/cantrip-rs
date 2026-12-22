@@ -1,0 +1,29 @@
+# Akoum Refuge enters tapped (CR 614.1d) and its enters trigger gains Bot1 1 life (CR 603.6a): 20 -> 21, Bot2 stays at 20. The turn it is played neither {B} nor {R} can be had from it, nor any other color. After the next untap step it taps for {R} (turn 3) and for {B} (turn 5).
+
+[Bot1 Deck]
+Akoum Refuge
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Akoum Refuge.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 20
+? Bot1.Battlefield.Akoum Refuge.Tapped = true
+! Bot1.Battlefield.Akoum Refuge.Activate(Color: Black)
+! Bot1.Battlefield.Akoum Refuge.Activate(Color: Red)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Akoum Refuge.Activate(Color: Green)
+! Bot1.Battlefield.Akoum Refuge.Activate(Color: Colorless)
+Bot1.Battlefield.Akoum Refuge.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Akoum Refuge.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Life = 21

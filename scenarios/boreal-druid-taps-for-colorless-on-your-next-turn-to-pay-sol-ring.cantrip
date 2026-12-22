@@ -1,0 +1,29 @@
+# Boreal Druid is a snow creature: it taps for {C} on Bot1's next turn (no summoning sickness by then) and that mana pays Sol Ring's {1}.
+[Bot1 Deck]
+Forest
+Boreal Druid
+Sol Ring
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Boreal Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Boreal Druid.Activate
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Forest; Boreal Druid; Sol Ring
+Bot1.Battlefield.Boreal Druid.Types = Creature
+Bot1.Battlefield.Boreal Druid.Subtypes = Druid; Elf
+Bot1.Battlefield.Boreal Druid.Supertypes = Snow
+Bot1.Battlefield.Boreal Druid.Power = 1
+Bot1.Battlefield.Boreal Druid.Toughness = 1
+Bot1.Battlefield.Boreal Druid.Tapped = true

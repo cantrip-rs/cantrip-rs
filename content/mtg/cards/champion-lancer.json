@@ -1,0 +1,8 @@
+{
+  "name": "Champion Lancer",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Human Knight",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Prevent all damage that would be dealt to this creature by creatures."
+}

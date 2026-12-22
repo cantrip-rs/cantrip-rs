@@ -1,0 +1,29 @@
+# Root Snare: {1}{G} needs two sources including a green one (CR 117.1). On turn 2 Mox Sapphire and the Forest are both tapped from the
+# turn-1 setup, so Root Snare is refused with "Mana: short" and stays in hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Root Snare
+Forest
+Forest
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Root Snare.Cast(Mana: short)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20

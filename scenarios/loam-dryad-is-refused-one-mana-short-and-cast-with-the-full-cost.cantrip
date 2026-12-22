@@ -1,0 +1,34 @@
+# Loam Dryad {G}: in the main phase of turn 3 only 0 of the 1 mana the cost needs are on the battlefield, untapped (nothing), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Emerald makes the 1st; then it is cast and Loam Dryad is on the battlefield with its printed power and toughness.
+
+[Bot1 Deck]
+Loam Dryad
+Island
+Island
+Island
+Island
+Island
+Island
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Loam Dryad.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Loam Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Loam Dryad.Power = 1
+Bot1.Battlefield.Loam Dryad.Toughness = 2

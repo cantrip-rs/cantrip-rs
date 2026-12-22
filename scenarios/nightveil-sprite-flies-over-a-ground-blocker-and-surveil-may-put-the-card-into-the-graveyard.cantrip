@@ -1,0 +1,33 @@
+# Nightveil Sprite: "Flying" and "Whenever this creature attacks, surveil 1" (CR 702.9b, 701.25a). On turn 3 Bot1 draws Mountain and attacks; the surveil shows the Swamp, which Bot1 puts into the graveyard. Bot2's Memnite has no flying or reach, so it is refused as a blocker and the Sprite deals 1 damage to Bot2.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Nightveil Sprite
+Island x4
+Mountain
+Swamp
+Plains x12
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nightveil Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Nightveil Sprite > Bot2)
+Bot1.Arrange( | Swamp)
+! Bot2.Block(Memnite > Nightveil Sprite)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Swamp
+Bot2.Life = 19
+Bot2.Battlefield.Memnite.Damage = 0

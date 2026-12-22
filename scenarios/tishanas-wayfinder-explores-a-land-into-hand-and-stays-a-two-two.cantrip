@@ -1,0 +1,50 @@
+# Tishana's Wayfinder ({2}{G}, 2/2): "When this creature enters, it explores" (CR 701.44a). Cast on turn 5 with Forest, Island and
+# Island. Its explore reveals an Island: a land, so it goes to the hand and the Wayfinder gets no counter (stays 2/2).
+# Hand 7 -> 6 (Forest) -> 7 (turn-3 draw) -> 6 (Island) -> 7 (turn-5 draw) -> 6 (Island) -> 5 (Wayfinder) -> 6 (explored Island).
+# Library 20 -> 17 (two draws, one explore).
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Tishana's Wayfinder
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tishana's Wayfinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Tishana's Wayfinder.Power = 2
+Bot1.Battlefield.Tishana's Wayfinder.Toughness = 2
+Bot1.Battlefield.Tishana's Wayfinder.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 17

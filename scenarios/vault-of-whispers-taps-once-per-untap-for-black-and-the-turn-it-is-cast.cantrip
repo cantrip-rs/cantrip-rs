@@ -1,0 +1,34 @@
+# Vault of Whispers, "{T}: Add {B}": played as the turn-1 land (an artifact land, not a creature: no summoning
+# sickness) and tapped for exactly {B}, which pays for a Duress. Once tapped it offers no second activation that turn (! Activate; the
+# first activation and the untapped one on turn 3 are the positive controls), and it untaps for turn 3.
+
+[Bot1 Deck]
+Vault of Whispers
+Duress
+Duress
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Vault of Whispers.Play
+Bot1.Battlefield.Vault of Whispers.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Duress.Cast(Bot2)
+! Bot1.Battlefield.Vault of Whispers.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vault of Whispers.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Vault of Whispers.Tapped = false
+Bot1.Battlefield.Vault of Whispers.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Duress; Duress
+Bot1.Battlefield.Vault of Whispers.Tapped = true

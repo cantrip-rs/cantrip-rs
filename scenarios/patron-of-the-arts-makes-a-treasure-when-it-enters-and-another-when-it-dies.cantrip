@@ -1,0 +1,40 @@
+# Patron of the Arts: "When this creature enters or dies, create a Treasure token." It enters (a Treasure) and dies to Bot2's Lightning Bolt
+# (a second Treasure, CR 603.10a). Its {2}{R} is paid with Mox Ruby for the red and Mox Emerald and Mox Jet for the generic.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Patron of the Arts
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Patron of the Arts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Patron of the Arts; Treasure Token
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Patron of the Arts)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Treasure Token; Treasure Token
+Bot1.Graveyard = Patron of the Arts

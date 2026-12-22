@@ -1,0 +1,8 @@
+{
+  "name": "Unworthy Dead",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Phyrexian Skeleton",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}: Regenerate this creature."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Phyrexian Archivist",
+  "manaCost": "{6}",
+  "type": "Artifact Creature — Phyrexian Construct",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Reach\n{2}, {T}: Put target card from a graveyard on the bottom of its owner's library.",
+  "keywords": [
+    "Reach"
+  ]
+}

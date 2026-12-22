@@ -1,0 +1,38 @@
+# Fault Line with X=0 ({R}{R} only, paid with Mox Ruby and Mountain) deals 0 damage: both Memnites survive, and no player loses life.
+[Bot1 Deck]
+Fault Line
+Mox Ruby
+Mountain
+Memnite
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Memnite
+Island x19
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fault Line.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

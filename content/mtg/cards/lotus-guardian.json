@@ -1,0 +1,11 @@
+{
+  "name": "Lotus Guardian",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\n{T}: Add one mana of any color.",
+  "keywords": [
+    "Flying"
+  ]
+}

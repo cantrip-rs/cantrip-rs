@@ -1,0 +1,8 @@
+{
+  "name": "Ravenous Rats",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Rat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target opponent discards a card."
+}

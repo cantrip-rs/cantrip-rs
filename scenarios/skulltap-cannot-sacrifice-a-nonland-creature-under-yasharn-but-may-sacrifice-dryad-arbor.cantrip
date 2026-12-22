@@ -1,0 +1,53 @@
+# Yasharn, Implacable Earth: players can't sacrifice nonland permanents to cast spells (CR 101.2, 118.3). On turn 3 Bot1 draws Memnite,
+# a nonland creature Yasharn protects. Dryad Arbor (a land creature, which Yasharn leaves alone) is played, and Skulltap (a sorcery,
+# 'as an additional cost, sacrifice a creature') sacrifices the Arbor and draws two; Memnite and Yasharn stay.
+# Before Dryad Arbor is played, Yasharn and Memnite are the only nonland creatures, so Skulltap's sacrifice cannot be paid
+# even with {U}{B} floating from the two Moxen: the cast is refused, and Dryad Arbor is then played and sacrificed.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Yasharn, Implacable Earth
+Skulltap
+Mox Jet
+Mox Sapphire
+Dryad Arbor
+Memnite
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yasharn, Implacable Earth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yasharn, Implacable Earth.Tapped = false
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}
+! Bot1.Hand.Skulltap.Cast
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Skulltap.Cast
+Bot1.Choose(Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Skulltap; Dryad Arbor; Black Lotus
+Bot1.Battlefield = Mox Pearl; Yasharn, Implacable Earth; Mox Jet; Mox Sapphire; Memnite
+Bot1.Hand = Island; Island; Island

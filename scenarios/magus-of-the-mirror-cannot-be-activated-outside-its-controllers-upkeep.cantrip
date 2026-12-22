@@ -1,0 +1,43 @@
+# Magus of the Mirror's exchange: refused on turn 1 and in Bot2's upkeep on turn 2 (the Magus is summoning sick until Bot1's turn 3,
+# so those two refusals do not test "Activate only during your upkeep"; the main-phase scenario does), offered in Bot1's upkeep on turn 3. Bot2 Bolts Bot1 on turn 2 (17), so the exchange gives Bot1 20 and Bot2 17.
+[Bot1 Deck]
+Black Lotus
+Magus of the Mirror
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island x13
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Magus of the Mirror.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+! Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Magus of the Mirror.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

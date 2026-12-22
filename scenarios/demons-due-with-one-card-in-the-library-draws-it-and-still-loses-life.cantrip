@@ -1,0 +1,41 @@
+# Demon's Due ({3}{B}, instant): "Scry 2, then draw two cards. You lose 2 life." (CR 701.22a, 121.1) With one card left in the library,
+# the scry looks at only that card (Mox Emerald), kept on top; the first draw takes it, the second draw finds nothing and Bot1 loses
+# for drawing from an empty library (CR 704.5b). The life is lost whatever the draws did (CR 119.3): 20 -> 18.
+# Before that, the cost is pinned: three Moxen make only three of the four mana, so the cast is one short (CR 601.2g); the Swamp is then played for the fourth mana.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Swamp
+Demon's Due
+Dark Ritual
+Lightning Bolt
+Mox Emerald
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Demon's Due.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Demon's Due.Cast
+Bot1.Arrange(Mox Emerald | )
+
+[Expect]
+Bot1.Life = 18
+Bot1.Status = Lost
+Stack.Count = 0

@@ -1,0 +1,39 @@
+# Sylvok Explorer: "{T}: Add one mana of any color that a land an opponent controls could produce" (CR 605.1a, 106.1). Bot1 holds a Plains
+# and casts Mox Pearl (white) to pay {1}{G} alongside its Forest, but Bot2's only coloured land is a Mountain, so on turn 3
+# Activate(Color: White) is refused and Activate(Color: Red) succeeds. A second tap in the same turn is refused as tapped.
+
+[Bot1 Deck]
+Forest
+Sylvok Explorer
+Mox Pearl
+Plains
+Island x10
+
+[Bot2 Deck]
+Mountain
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sylvok Explorer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sylvok Explorer.Activate(Color: White)
+Bot1.Battlefield.Sylvok Explorer.Activate(Color: Red)
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Sylvok Explorer.Activate(Color: Red)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sylvok Explorer.Power = 1
+Bot1.Battlefield.Sylvok Explorer.Toughness = 1

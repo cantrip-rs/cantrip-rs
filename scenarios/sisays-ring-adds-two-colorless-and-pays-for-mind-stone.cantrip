@@ -1,0 +1,33 @@
+# Sisay's Ring, {4}: "{T}: Add {C}{C}." Four Moxen (cost 0) pay for the Ring on turn 1. Ring.Activate yields two colorless, enough for
+# Mind Stone ({2}); the Ring is tapped afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Sisay's Ring
+Mind Stone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sisay's Ring.Cast
+Bot1.Battlefield.Sisay's Ring.Activate
+? Bot1.Mana = {C}{C}
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Sisay's Ring.Tapped = true
+Bot1.Battlefield.Mind Stone.Types = Artifact

@@ -1,0 +1,6 @@
+{
+  "name": "Gaea's Anthem",
+  "manaCost": "{1}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +1/+1."
+}

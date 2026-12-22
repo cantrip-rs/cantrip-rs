@@ -1,0 +1,6 @@
+{
+  "name": "Winter's Grasp",
+  "manaCost": "{1}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land."
+}

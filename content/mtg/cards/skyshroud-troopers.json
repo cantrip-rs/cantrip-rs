@@ -1,0 +1,8 @@
+{
+  "name": "Skyshroud Troopers",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Druid Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}: Add {G}."
+}

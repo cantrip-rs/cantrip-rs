@@ -1,0 +1,46 @@
+# Senate Griffin ({2}{W/U}{W/U}, 3/2 flying): Flying (CR 702.9b). Black Lotus (white) and a Plains pay four mana on turn 1 (the scry sends
+# a Mountain to the bottom). On turn 3 Bot2 has a ground creature (Elvish Mystic) and a flier (Ornithopter): the Mystic's block is
+# refused, the Ornithopter's is allowed, so the Griffin is blocked (1 block) and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Senate Griffin
+Plains
+Island
+Island
+Island
+Island
+Mountain
+Island x13
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Forest x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Senate Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Senate Griffin > Bot2)
+! Bot2.Block(Elvish Mystic > Senate Griffin)
+Bot2.Block(Ornithopter > Senate Griffin)
+? Combat.Blocks.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20

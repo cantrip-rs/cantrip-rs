@@ -1,0 +1,6 @@
+{
+  "name": "Shielded Passage",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Prevent all damage that would be dealt to target creature this turn."
+}

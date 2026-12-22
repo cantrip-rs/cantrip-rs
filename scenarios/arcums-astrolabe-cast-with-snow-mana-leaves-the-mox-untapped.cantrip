@@ -1,0 +1,35 @@
+# Arcum's Astrolabe costs {S}: one mana from a snow source (CR 107.4). Mox Sapphire is on the battlefield untapped, and the cast is
+# paid by the Snow-Covered Island alone, so the Mox is still untapped afterwards. The ETB trigger draws one card: library 20 -> 19,
+# hand 7 -> 6 (Island played) -> 5 (Astrolabe cast) -> 6 (draw).
+
+[Bot1 Deck]
+Mox Sapphire
+Snow-Covered Island
+Arcum's Astrolabe
+Lightning Bolt
+Mountain
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Arcum's Astrolabe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Arcum's Astrolabe.Tapped = false
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 19

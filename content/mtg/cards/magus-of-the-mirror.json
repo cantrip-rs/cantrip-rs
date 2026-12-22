@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Mirror",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice this creature: Exchange life totals with target opponent. Activate only during your upkeep."
+}

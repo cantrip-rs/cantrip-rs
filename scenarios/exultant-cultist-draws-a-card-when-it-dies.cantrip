@@ -1,0 +1,50 @@
+# Exultant Cultist (2/2, {2}{U}): "When this creature dies, draw a card." Cultist trades with Bot2's Grizzly Bears on turn 3. Bot1 draws
+# the card when Cultist dies: hand goes from 3 cards (after the land drop) to 4 (the Ornithopter on top of the library).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Exultant Cultist
+Island x3
+Ornithopter
+Ornithopter
+Ornithopter x10
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Exultant Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Exultant Cultist > Bot2)
+Bot2.Block(Grizzly Bears > Exultant Cultist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Exultant Cultist
+Bot2.Graveyard = Grizzly Bears
+Bot1.Hand.Count = 4

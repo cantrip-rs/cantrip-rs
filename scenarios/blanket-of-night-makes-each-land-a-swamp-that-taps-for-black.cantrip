@@ -1,0 +1,46 @@
+# Blanket of Night {1}{B}{B} (enchantment): "Each land is a Swamp in addition to its other land types" (CR 205.3i, 305.6, layer 4 for
+# the type change). Cast on turn 1 with Mox Jet (B), the Swamp played that turn (B), and Mox Pearl for the generic {1}. Bot1's Island
+# played on turn 3 is then an Island Swamp: it taps for {B} with the Swamp ability, and keeps its own {U}. Bot2's Island is an Island
+# Swamp too.
+
+[Bot1 Deck]
+Blanket of Night
+Mox Jet
+Swamp
+Mox Pearl
+Island
+Island x15
+
+[Bot2 Deck]
+Island
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blanket of Night.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Island.Subtypes = Island; Swamp
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate(Ability: Add {B})
+? Bot1.Mana = {B}
+Bot1.Battlefield.Island.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island.Subtypes = Island; Swamp
+Bot1.Battlefield.Swamp.Subtypes = Swamp
+Bot2.Battlefield.Island.Subtypes = Island; Swamp
+Bot1.Battlefield.Blanket of Night.Tapped = false

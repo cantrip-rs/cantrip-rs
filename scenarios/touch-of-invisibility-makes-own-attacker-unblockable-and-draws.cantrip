@@ -1,0 +1,50 @@
+# Touch of Invisibility: "Target creature can't be blocked this turn. Draw a card." (CR 509.1b, 121.1). On turn 3 Bot1 casts it on its own
+# Memnite (cast turn 1) with four Moxen, draws a card, and attacks; Bot2's Memnite cannot block it, so Bot2 goes from 20 to 19.
+# Library 22 -> 21 (turn 3 draw step) -> 20 (Touch's draw).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Memnite
+Touch of Invisibility
+Island x22
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 21
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Touch of Invisibility.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Library.Count = 20

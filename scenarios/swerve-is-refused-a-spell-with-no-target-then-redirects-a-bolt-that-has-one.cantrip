@@ -1,0 +1,47 @@
+# Swerve: "Change the target of target spell with a single target" (CR 115.7a). With {U}{R} paid for, it is refused Bot1's Ornithopter spell as its target: that spell has no target at all (CR 115.1). Then Bot1's Lightning Bolt, aimed at Bot2, is a legal target; Swerve's controller changes the Bolt's target to Bot1, so Bot1 is at 17 and Bot2 at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Swerve
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Swerve.Cast(Stack.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Hand.Swerve.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Swerve

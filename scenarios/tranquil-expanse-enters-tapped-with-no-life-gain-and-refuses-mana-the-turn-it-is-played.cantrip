@@ -1,0 +1,23 @@
+# Tranquil Expanse: "This land enters tapped." (CR 614.1d). Played on turn 1 it is tapped and cannot make mana that turn, and it has no life-gain trigger: Bot1 stays at 20 (the Refuges' trigger is not printed here).
+# Once it untaps on turn 3 it taps for {G}.
+
+[Bot1 Deck]
+Tranquil Expanse
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tranquil Expanse.Play
+? Bot1.Battlefield.Tranquil Expanse.Tapped = true
+! Bot1.Battlefield.Tranquil Expanse.Activate(Color: Green)
+! Bot1.Battlefield.Tranquil Expanse.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tranquil Expanse.Activate(Color: Green)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Mana = {G}

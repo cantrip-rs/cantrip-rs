@@ -1,0 +1,8 @@
+{
+  "name": "Firescreamer",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Kavu",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn."
+}

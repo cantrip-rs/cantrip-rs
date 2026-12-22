@@ -1,0 +1,47 @@
+# Conclave Naturalists ({4}{G}, 4/4): "When this creature enters, you may destroy target artifact or enchantment." The target is
+# any artifact or enchantment, so Bot1 may pick its own Mox Ruby even though Bot2's Ornithopter is also a legal target. Bot1
+# targets the Mox and declines on resolution (CR 603.5): Mox Ruby stays (tapped, it paid for the spell) and Bot2's Ornithopter
+# is untouched. Only the sacrificed Black Lotus is in Bot1's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Forest
+Conclave Naturalists
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Conclave Naturalists.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Conclave Naturalists.Power = 4

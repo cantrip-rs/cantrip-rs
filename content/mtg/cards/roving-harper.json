@@ -1,0 +1,8 @@
+{
+  "name": "Roving Harper",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Elf Scout",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card."
+}

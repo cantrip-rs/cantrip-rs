@@ -1,0 +1,32 @@
+# Glacial Floodplain, a snow Plains Island land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Island type taps it for {U} and the colors of types it lacks ({B}, {R}, {G}) are refused. It is a colorless Land with no
+# power or toughness, and its Snow supertype is covered once by Avalanche in a separate scenario.
+
+[Bot1 Deck]
+Glacial Floodplain
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Glacial Floodplain.Play
+? Bot1.Battlefield.Glacial Floodplain.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Glacial Floodplain.Activate(Ability: {B})
+! Bot1.Battlefield.Glacial Floodplain.Activate(Ability: {R})
+! Bot1.Battlefield.Glacial Floodplain.Activate(Ability: {G})
+Bot1.Battlefield.Glacial Floodplain.Activate(Ability: {U})
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Glacial Floodplain.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Glacial Floodplain.Tapped = true
+Bot1.Battlefield.Glacial Floodplain.Types = Land
+Bot1.Battlefield.Glacial Floodplain.Subtypes = Island; Plains
+Bot1.Battlefield.Glacial Floodplain.Supertypes = Snow
+Bot1.Battlefield.Glacial Floodplain.Colors = (absent)
+Bot1.Battlefield.Glacial Floodplain.Power = (absent)
+Bot1.Battlefield.Glacial Floodplain.Toughness = (absent)

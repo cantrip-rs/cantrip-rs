@@ -1,0 +1,67 @@
+# Engulfing Eruption ({2}{R}{R} sorcery) deals exactly 5 damage (CR 120.3): Bot2's Baloth Prime (10/10) survives with 5 damage marked.
+# Bot1 pays {2}{R}{R} with two Mountains (the {R}s) and Mox Jet and Mox Sapphire, on turn 3.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Engulfing Eruption
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Baloth Prime
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Baloth Prime.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Engulfing Eruption.Cast(Target: Baloth Prime)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Baloth Prime.Damage = 5
+Bot2.Battlefield.Baloth Prime.Toughness = 10
+Bot1.Graveyard = Engulfing Eruption
+Stack.Count = 0

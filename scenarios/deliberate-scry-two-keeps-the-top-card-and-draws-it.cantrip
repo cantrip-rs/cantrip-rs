@@ -1,0 +1,30 @@
+# Deliberate ({1}{U}, "Scry 2, then draw a card."): Mox Sapphire and Mox Jet pay on turn 1. The top two are Mox Ruby and Lightning Bolt;
+# Bot1 keeps Lightning Bolt on top and puts Mox Ruby on the bottom, then draws the Bolt: the hand is four Islands and the Bolt.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Deliberate
+Island
+Island
+Island
+Island
+Mox Ruby
+Lightning Bolt
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deliberate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Mox Ruby)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt
+Bot1.Library.Count = 14

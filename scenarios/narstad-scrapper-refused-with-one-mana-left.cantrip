@@ -1,0 +1,47 @@
+# Narstad Scrapper ({2}: +1/+0): Bot1 casts Narstad on turn 1 with five sources (Island and four moxen). On turn 3 two pumps are paid
+# from the pool (two mana each, four of the five sources), leaving Mox Sapphire's single mana against {2}: the third activation is
+# refused (`!`). Power is 5 mid-turn and 3 once the pumps wear off (CR 514.2).
+[Bot1 Deck]
+Narstad Scrapper
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Island x14
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Narstad Scrapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Narstad Scrapper.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Narstad Scrapper.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Narstad Scrapper.Power = 5
+! Bot1.Battlefield.Narstad Scrapper.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Narstad Scrapper.Power = 3
+Bot1.Battlefield.Narstad Scrapper.Toughness = 3

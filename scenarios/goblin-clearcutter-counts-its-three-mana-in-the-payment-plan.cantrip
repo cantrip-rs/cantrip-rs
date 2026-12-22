@@ -1,0 +1,42 @@
+# Goblin Clearcutter's three mana (advertised to the payment planner as exactly three, Adds.any) decides what Bot1 can offer.
+# Turn 1: Black Lotus (three red) and the Forest pay {3}{R} for Clearcutter. Turn 3: Forest (one mana, tapped first) plus
+# Clearcutter's three (sacrificing the tapped Forest) is exactly four, so Barrage Ogre ({3}{R}{R}) is refused and Anger
+# ({3}{R}) is paid with nothing left over. A four-yield planner would offer Ogre; a two-yield planner would refuse Anger.
+[Bot1 Deck]
+Black Lotus
+Forest
+Goblin Clearcutter
+Anger
+Barrage Ogre
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Clearcutter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Barrage Ogre.Cast(Mana: short)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Goblin Clearcutter.Activate(Sacrifice: Forest; Colors: R,R,G)
+Bot1.Hand.Anger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Anger.Power = 2
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Goblin Clearcutter.Tapped = true
+Bot1.Graveyard = Forest; Black Lotus

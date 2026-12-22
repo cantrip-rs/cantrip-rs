@@ -1,0 +1,44 @@
+# Protection from red does not stop a white creature from blocking Vulshok Refugee (CR 702.16b): Bot2's white Eager Cadet blocks the
+# 3/2 Refugee and dies, and no damage reaches Bot2.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Ruby
+Vulshok Refugee
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Plains
+Eager Cadet
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vulshok Refugee.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vulshok Refugee > Bot2)
+Bot2.Block(Eager Cadet > Vulshok Refugee)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Eager Cadet = (absent)
+Bot1.Battlefield.Vulshok Refugee.Power = 3

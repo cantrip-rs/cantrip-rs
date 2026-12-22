@@ -1,0 +1,6 @@
+{
+  "name": "Touch of Invisibility",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target creature can't be blocked this turn.\nDraw a card."
+}

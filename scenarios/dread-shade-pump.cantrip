@@ -1,0 +1,36 @@
+# Dread Shade gets +1/+1 until end of turn for {B} (CR 611.2a). Its printed 3/3 (cost {B}{B}{B}) becomes 4/4 with one pump on turn 1;
+# the pump wears off at cleanup, so on turn 3 it is back to 3/3, and a pump with only blue mana in the pool is refused.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Dread Shade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dread Shade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dread Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dread Shade.Power = 4
+? Bot1.Battlefield.Dread Shade.Toughness = 4
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Dread Shade.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Dread Shade.Power = 3
+Bot1.Battlefield.Dread Shade.Toughness = 3

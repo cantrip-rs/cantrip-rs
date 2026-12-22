@@ -1,0 +1,8 @@
+{
+  "name": "Vodalian Merchant",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card, then discard a card."
+}

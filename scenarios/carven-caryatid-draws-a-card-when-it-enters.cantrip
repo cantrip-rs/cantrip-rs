@@ -1,0 +1,23 @@
+# Carven Caryatid's "When this creature enters, draw a card" (CR 603.6a, 121.1): cast for {1}{G}{G} with Mox Emerald and Black Lotus (green), it draws one.
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Carven Caryatid
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Carven Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Carven Caryatid.Toughness = 5
+Bot1.Hand.Count = 5

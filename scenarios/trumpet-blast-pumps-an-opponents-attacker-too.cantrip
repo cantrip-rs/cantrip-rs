@@ -1,0 +1,49 @@
+# Trumpet Blast {2}{R} (instant): "Attacking creatures get +2/+0 until end of turn." It is not limited to your own creatures: on turn 4
+# Bot2's Savannah Lions (2/1) attacks Bot1, Bot1 pays with three untapped moxen and casts Trumpet Blast, and the 4-power Lions deal
+# 4 instead of 2 (20 -> 16).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Trumpet Blast
+Island
+Island
+Plains x14
+
+[Bot2 Deck]
+Savannah Lions
+Plains x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trumpet Blast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 16
+Bot1.Graveyard = Trumpet Blast

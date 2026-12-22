@@ -1,0 +1,37 @@
+# Porcelain Legionnaire, {2}{W/P} 3/1 first strike artifact creature (CR 702.7b), cast with Black Lotus's white mana. Attacking on
+# turn 3 it is blocked by Bot2's Wind Drake (2/2): its 3 first-strike damage kills the Drake before the Drake deals any, so the
+# Legionnaire takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Porcelain Legionnaire
+Plains x22
+
+[Bot2 Deck]
+Black Lotus
+Wind Drake
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Porcelain Legionnaire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Porcelain Legionnaire.Power = 3
+? Bot1.Battlefield.Porcelain Legionnaire.Toughness = 1
+? Bot1.Battlefield.Porcelain Legionnaire.Keywords = FirstStrike
+? Bot1.Battlefield.Porcelain Legionnaire.Types = Artifact; Creature
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Porcelain Legionnaire > Bot2)
+Bot2.Block(Wind Drake > Porcelain Legionnaire)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Wind Drake; Black Lotus
+Bot1.Battlefield.Porcelain Legionnaire.Damage = 0

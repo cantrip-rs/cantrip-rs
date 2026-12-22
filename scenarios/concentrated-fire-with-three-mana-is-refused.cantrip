@@ -1,0 +1,43 @@
+# Concentrated Fire costs {3}{R}, four mana. With only three Moxen on Bot1's turn three (Ruby, Jet, Emerald) the cast is refused
+# for lack of mana, so Bot2's 10/10 Baloth Prime takes no damage (CR 601.2f, 120.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Concentrated Fire
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Baloth Prime
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Baloth Prime.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Concentrated Fire.Cast(Bot2.Battlefield.Baloth Prime; Mana: short)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Baloth Prime.Damage = 0
+Bot1.Graveyard =

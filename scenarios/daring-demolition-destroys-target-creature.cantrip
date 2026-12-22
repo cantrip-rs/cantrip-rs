@@ -1,0 +1,40 @@
+# Daring Demolition, {2}{B}{B}: destroy target creature or Vehicle. Bot2's Grizzly Bears (cast turn 2 with Mox Emerald and a Forest)
+# is destroyed on turn 3 by Bot1's two Mox Jets, Mox Pearl and Mox Emerald.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Emerald
+Daring Demolition
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Daring Demolition.Cast(Bot2.Battlefield.Grizzly Bears)
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears

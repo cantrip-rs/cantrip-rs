@@ -1,0 +1,46 @@
+# Swaggering Corsair ({2}{R}, 2/2): "Raid -- This creature enters with a +1/+1 counter on it if you attacked this turn." Repaired from the held-back
+# file, which expected a 4/3 from a 2/2 base. Here Bot1 attacks on turn 3 with Llanowar Elves, then on turn 5 casts the Corsair with Black Lotus
+# and no attack that turn: the raid condition reads this turn only (CR 603.4 / replacement on entry), so it enters a 2/2 with no counter.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Black Lotus
+Swaggering Corsair
+Mountain
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Swaggering Corsair.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swaggering Corsair.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Swaggering Corsair.Power = 2
+? Bot1.Battlefield.Swaggering Corsair.Toughness = 2
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Ruby; Mountain; Llanowar Elves; Swaggering Corsair
+Bot2.Life = 19

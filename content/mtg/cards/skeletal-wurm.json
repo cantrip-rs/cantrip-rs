@@ -1,0 +1,8 @@
+{
+  "name": "Skeletal Wurm",
+  "manaCost": "{7}{B}",
+  "type": "Creature — Skeleton Wurm",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "{B}: Regenerate this creature."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Enrage",
+  "manaCost": "{X}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +X/+0 until end of turn."
+}

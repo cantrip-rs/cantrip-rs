@@ -1,0 +1,26 @@
+# Brilliant Plan costs {4}{U} (CR 601.2f): with Black Lotus (three blue) and one Mox the caster has only four mana, one short,
+# and no other untapped source. The cast is refused, so nothing is drawn and the Plan stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Brilliant Plan
+Island x4
+Island x33
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Brilliant Plan.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 33
+Bot1.Hand = Brilliant Plan; Island; Island; Island; Island

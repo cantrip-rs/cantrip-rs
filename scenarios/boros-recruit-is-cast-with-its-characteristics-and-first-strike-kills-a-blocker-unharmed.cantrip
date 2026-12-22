@@ -1,0 +1,44 @@
+# Boros Recruit (1/1, {R/W}, first strike), cast with Black Lotus (W). On turn 3 it attacks and Bot2 blocks with Vivid Flying Fish (1/1, cast on turn 2
+# with Lotus blue). First-strike damage kills the Fish before it deals any (CR 702.7b), so the Recruit takes no damage. The Fish is not flying while blocking.
+
+[Bot1 Deck]
+Black Lotus
+Boros Recruit
+Plains x38
+
+[Bot2 Deck]
+Black Lotus
+Vivid Flying Fish
+Island x38
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Boros Recruit.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boros Recruit.Power = 1
+? Bot1.Battlefield.Boros Recruit.Toughness = 1
+? Bot1.Battlefield.Boros Recruit.Keywords = FirstStrike
+? Bot1.Battlefield.Boros Recruit.Colors = Red; White
+? Bot1.Battlefield.Boros Recruit.Types = Creature
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Vivid Flying Fish.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Boros Recruit > Bot2)
+Bot2.Block(Vivid Flying Fish > Boros Recruit)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Vivid Flying Fish; Black Lotus
+Bot1.Battlefield = Boros Recruit
+Bot1.Battlefield.Boros Recruit.Damage = 0

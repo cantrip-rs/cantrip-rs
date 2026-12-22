@@ -1,0 +1,39 @@
+# Phyrexian Lens: "{T}, Pay 1 life: Add one mana of any color." It taps for blue on Bot1's first turn (20 -> 19), and while it
+# is tapped a second activation is not offered. It untaps in Bot1's untap step, then taps for red, 19 -> 18.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Plains
+Phyrexian Lens
+Mountain
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Phyrexian Lens.Cast
+Bot1.Battlefield.Phyrexian Lens.Activate(Color: Blue)
+? Bot1.Life = 19
+! Bot1.Battlefield.Phyrexian Lens.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Phyrexian Lens.Activate(Color: Red)
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Phyrexian Lens.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = false

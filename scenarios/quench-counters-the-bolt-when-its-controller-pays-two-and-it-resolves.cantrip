@@ -1,0 +1,52 @@
+# Quench {1}{U} (CR 118.12, 701.6): "Counter target spell unless its controller pays {2}." Bot2 casts Lightning Bolt at Bot1 with a
+# Mountain and then pays {2} with Mox Jet and Mox Ruby (Mountain#2 is still untapped too), so the counter does not happen: the Bolt
+# resolves for 3 (Bot1 at 17), Quench goes to the graveyard, and both Moxen are tapped by the payment.
+
+[Bot1 Deck]
+Island
+Island
+Quench
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Quench.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost
+? Bot2.Battlefield.Mox Jet.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Quench
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield.Mox Ruby.Tapped = true

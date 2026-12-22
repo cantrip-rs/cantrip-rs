@@ -1,0 +1,11 @@
+{
+  "name": "Fog of Gnats",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{B}: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

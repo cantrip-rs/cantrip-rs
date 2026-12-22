@@ -1,0 +1,6 @@
+{
+  "name": "Flame Javelin",
+  "manaCost": "{2/R}{2/R}{2/R}",
+  "type": "Instant",
+  "oracleText": "({2/R} can be paid with any two mana or with {R}. This card's mana value is 6.)\nFlame Javelin deals 4 damage to any target."
+}

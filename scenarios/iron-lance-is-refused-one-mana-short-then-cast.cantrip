@@ -1,0 +1,30 @@
+# Iron Lance ({2}): refused one mana short. Turn 1: 1 of the 2 mana the cost needs are on the battlefield, untapped (Mox Pearl), so the cast is refused with the card still in hand. Turn 3: the Mox Sapphire makes 2, all are tapped and the Iron Lance is cast.
+
+[Bot1 Deck]
+Iron Lance
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Iron Lance.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Iron Lance.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Iron Lance.Tapped = false

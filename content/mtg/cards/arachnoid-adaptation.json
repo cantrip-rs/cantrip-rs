@@ -1,0 +1,6 @@
+{
+  "name": "Arachnoid Adaptation",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+2 and gains reach until end of turn. Untap it."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Nettletooth Djinn",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Djinn",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "At the beginning of your upkeep, this creature deals 1 damage to you."
+}

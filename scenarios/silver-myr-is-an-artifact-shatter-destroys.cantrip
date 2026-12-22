@@ -1,0 +1,47 @@
+# Silver Myr is an artifact creature ({2}, Artifact Creature - Myr), not a land, so Shatter ("Destroy target artifact.",
+# {1}{R}) can target and destroy it (CR 205.2a). Bot2's own Mox Ruby is a second artifact on the battlefield, so the target
+# is a real choice and not the only legal one taken without a question. Bot1 pays Silver Myr's {2} with two Moxen on turn 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Silver Myr
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silver Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+? Bot2.Mana = {R}{R}
+! Bot2.Hand.Shatter.Cast(Bot2.Battlefield.Mountain)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Silver Myr)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Silver Myr = (absent)
+Bot1.Graveyard = Silver Myr
+Bot2.Graveyard = Shatter
+Bot2.Battlefield.Mox Ruby.Tapped = true

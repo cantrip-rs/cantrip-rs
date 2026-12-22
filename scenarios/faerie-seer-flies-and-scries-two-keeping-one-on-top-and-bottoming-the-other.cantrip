@@ -1,0 +1,32 @@
+# Faerie Seer ({U}, a 1/1 blue Faerie Wizard creature with flying): cast with an Island on turn 1, its enters trigger scries 2
+# (CR 701.22a). The top two cards, Lightning Bolt and Black Lotus, are looked at; Lightning Bolt stays on top and Black Lotus goes
+# to the bottom, so the library is Lightning Bolt, Counterspell, Mountain, Black Lotus.
+
+[Bot1 Deck]
+Faerie Seer
+Island x6
+Lightning Bolt
+Black Lotus
+Counterspell
+Mountain
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate(Ability: {U})
+Bot1.Hand.Faerie Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Black Lotus)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Faerie Seer.Keywords = Flying
+Bot1.Battlefield.Faerie Seer.Power = 1
+Bot1.Battlefield.Faerie Seer.Toughness = 1
+Bot1.Battlefield.Faerie Seer.Types = Creature
+Bot1.Battlefield.Faerie Seer.Subtypes = Faerie; Wizard
+Bot1.Battlefield.Faerie Seer.Colors = Blue
+Bot1.Library = Lightning Bolt; Counterspell; Mountain; Black Lotus

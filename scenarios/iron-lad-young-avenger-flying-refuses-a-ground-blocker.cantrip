@@ -1,0 +1,42 @@
+# Iron Lad, Young Avenger ({2}{U/R}, 2/2 flying): Flying (CR 702.9b). Black Lotus (red) pays its three mana on turn 1. On turn 3 Bot2 has
+# a ground creature (Elvish Mystic) and a flier (Ornithopter): the Mystic's block is refused, the Ornithopter's is allowed, so Iron Lad
+# is blocked (1 block) and Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Iron Lad, Young Avenger
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Iron Lad, Young Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Iron Lad, Young Avenger > Bot2)
+! Bot2.Block(Elvish Mystic > Iron Lad, Young Avenger)
+Bot2.Block(Ornithopter > Iron Lad, Young Avenger)
+? Combat.Blocks.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20

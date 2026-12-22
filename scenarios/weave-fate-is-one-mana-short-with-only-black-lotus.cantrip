@@ -1,0 +1,38 @@
+# Weave Fate ({3}{U}, instant) needs four mana. In Bot2's turn 2 main phase Black Lotus gives three U and no Island was played on turn 1,
+# so Bot1 is exactly one mana short and the cast is refused (CR 601.2f, mana short). The Lotus is sacrificed in the activation, so it is
+# in the graveyard, and Weave Fate stays in Bot1's hand with nothing drawn.
+
+[Bot1 Deck]
+Black Lotus
+Weave Fate
+Island
+Island
+Island
+Island
+Counterspell
+Mountain
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}
+! Bot1.Hand.Weave Fate.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Black Lotus
+Bot1.Hand = Weave Fate; Island; Island; Island; Island; Counterspell
+Bot1.Library.Count = 24
+Bot1.Mana =

@@ -1,0 +1,33 @@
+# Gaze of Adamaro, {2}{R}{R}: damage to target player equal to the cards in that player's hand. Bot2 draws on turn 2 (8 cards) and plays an
+# Island (7). Bot1 pays with Mox Ruby (R), Mountain (R), Mox Sapphire and Mox Pearl; Gaze deals 7, so Bot2 goes to 13.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mountain
+Gaze of Adamaro
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gaze of Adamaro.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 13

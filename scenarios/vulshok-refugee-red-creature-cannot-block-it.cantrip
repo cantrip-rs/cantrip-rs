@@ -1,0 +1,44 @@
+# Vulshok Refugee (3/2, {1}{R}{R}, "Protection from red"): protection from red means a red creature cannot block it (CR 702.16b). Bot1 pays
+# {1}{R}{R} on turn 1 with two Mox Rubies and an Island, and on turn 3 Refugee attacks. Bot2's red Mons's Goblin Raiders may not block it,
+# so the full three damage goes through.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Ruby
+Vulshok Refugee
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mons's Goblin Raiders
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vulshok Refugee.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vulshok Refugee > Bot2)
+! Bot2.Block(Mons's Goblin Raiders > Vulshok Refugee)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 1

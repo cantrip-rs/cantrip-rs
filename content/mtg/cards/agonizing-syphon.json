@@ -1,0 +1,6 @@
+{
+  "name": "Agonizing Syphon",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Agonizing Syphon deals 3 damage to any target and you gain 3 life."
+}

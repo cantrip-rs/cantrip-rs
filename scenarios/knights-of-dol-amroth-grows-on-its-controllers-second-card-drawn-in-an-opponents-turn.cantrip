@@ -1,0 +1,41 @@
+# Knights of Dol Amroth {3}{U} 3/3: "Whenever you draw your second card each turn, put a +1/+1 counter on this creature" (CR 121.2, 603.2).
+# "Each turn" is every turn: on turn 2 Bot2's Ancestral Recall makes Bot1 draw three cards; the second gives one counter, the third none.
+# Turn 1 pays {3}{U} with Black Lotus (sacrificed for three blue) and Mox Sapphire. Power 3 + 1 = 4, toughness 3 + 1 = 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Knights of Dol Amroth
+Island x18
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Knights of Dol Amroth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Knights of Dol Amroth.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Knights of Dol Amroth.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Knights of Dol Amroth.Power = 4
+Bot1.Battlefield.Knights of Dol Amroth.Toughness = 4

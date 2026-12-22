@@ -1,0 +1,42 @@
+# Quench {1}{U} (CR 118.12): "Counter target spell unless its controller pays {2}." Bot2 has one Mountain untapped after it casts
+# Lightning Bolt (the Bolt's {R} comes from the same Mountain), so it cannot pay {2}: no payment is offered and the Bolt is countered
+# with no question asked. Bot1 takes no damage and the Bolt goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Island
+Quench
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Quench.Cast(Lightning Bolt)
+! Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Quench
+Bot2.Graveyard = Lightning Bolt

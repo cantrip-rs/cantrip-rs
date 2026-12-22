@@ -1,0 +1,8 @@
+{
+  "name": "Loam Larva",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top."
+}

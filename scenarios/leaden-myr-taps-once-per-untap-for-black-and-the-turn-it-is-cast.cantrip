@@ -1,0 +1,40 @@
+# Leaden Myr ({2}, a 1/1 artifact creature, "{T}: Add {B}"): Black Lotus pays its {2} on turn 1 and the Myr is summoning sick, so
+# its tap is refused that turn (! Activate). It taps for exactly {B} on turn 3, which pays for a Duress, and then it is tapped
+# until it untaps. The {B} left over from the Lotus pays the turn-1 Duress.
+
+[Bot1 Deck]
+Black Lotus
+Leaden Myr
+Duress
+Duress
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Leaden Myr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Leaden Myr.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Leaden Myr.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Leaden Myr.Tapped = true

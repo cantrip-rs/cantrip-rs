@@ -1,0 +1,11 @@
+{
+  "name": "Nylea's Forerunner",
+  "manaCost": "{4}{G}",
+  "type": "Enchantment Creature — Beast",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Trample\nOther creatures you control have trample.",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,52 @@
+# "Bathe in Dragonfire deals 4 damage to target creature." On turn 1 no creature is on the battlefield, so it cannot be cast (CR 601.2c) although Mountain, Mox Ruby and Mox Jet could pay {2}{R}. On turn 3
+# Bot2's Questing Beast, a 4/4, is there: the same cast is offered and the Beast takes exactly lethal damage and dies. A player is not a legal target
+# (`!` on Bot2 right before the real cast).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Bathe in Dragonfire
+Mountain x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Gleemox
+Mox Pearl
+Questing Beast
+Forest x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Hand.Bathe in Dragonfire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Questing Beast.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bathe in Dragonfire.Cast(Bot2)
+Bot1.Hand.Bathe in Dragonfire.Cast(Questing Beast)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Questing Beast
+Bot1.Graveyard = Bathe in Dragonfire

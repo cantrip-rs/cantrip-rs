@@ -1,0 +1,56 @@
+# The life a cost asks is paid with the rest of the cost once the mana is (CR 601.2g-h), and only with that much life
+# (CR 119.4). Bot1, at 4 life, casts Dismember ({1}{B/P}{B/P}) paying the {1} with Phyrexian Lens ("{T}, Pay 1 life", cast on
+# turn 1 with Black Lotus) and both {B/P} with life: at 3 life the 4 can't be paid, so the cast is taken back, Dismember returns
+# to the hand and the Lens's life is given back to 4. Cast again with the {1} from the Lens (1 life), one {B/P} paid with 2 life
+# and the other with Mox Jet's {B}: it is paid, Bot1 ends at 1.
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+Black Lotus
+Phyrexian Lens
+Mox Jet
+Dismember
+Island x3
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Phyrexian Lens.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Dismember.Cast(Elvish Mystic)
+Bot1.Modes(1; 2)
+Bot1.Battlefield.Phyrexian Lens.Activate(Color: Black)
+? Bot1.Hand.Count = 5
+? Bot1.Life = 4
+? Stack.Count = 0
+? Bot1.Battlefield.Phyrexian Lens.Tapped = false
+Bot1.Hand.Dismember.Cast(Elvish Mystic)
+Bot1.Modes(1)
+Bot1.Battlefield.Phyrexian Lens.Activate(Color: Black)
+? Bot1.Life = 3
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Life = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 1
+Bot2.Graveyard = Elvish Mystic
+Bot1.Graveyard = Dismember; Black Lotus

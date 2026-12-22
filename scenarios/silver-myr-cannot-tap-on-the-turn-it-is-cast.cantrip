@@ -1,0 +1,33 @@
+# Silver Myr is summoning sick on the turn it is cast (CR 302.6, 605.1a): cast on turn 1, its {T} ability is refused on turn 1 and
+# the Myr stays untapped. Its mana is available only from turn 3, which the other Silver Myr scenario shows.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Silver Myr
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silver Myr.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Silver Myr.Activate
+
+[Expect]
+Bot1.Battlefield.Silver Myr.Tapped = false
+Stack.Count = 0

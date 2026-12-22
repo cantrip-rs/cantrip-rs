@@ -1,0 +1,34 @@
+# Arcum's Astrolabe ({S}, snow artifact): "When this artifact enters, draw a card." Its {S} is paid by the Snow-Covered Island's
+# snow mana (CR 107.4 / snow mana). The ETB trigger draws exactly one card (CR 603.2): the hand goes 7 -> 6 (Island played) ->
+# 5 (Astrolabe cast) -> 6 (one draw), and the library goes from 20 to 19.
+# With the Island tapped and nothing floating, the Astrolabe's own {1} is not payable, so its mana ability is refused (Cost: short).
+
+[Bot1 Deck]
+Snow-Covered Island
+Arcum's Astrolabe
+Lightning Bolt
+Mountain
+Forest
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Arcum's Astrolabe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Arcum's Astrolabe.Activate(Color: Red; Cost: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Arcum's Astrolabe.Tapped = false
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 19
+Bot1.Mana =

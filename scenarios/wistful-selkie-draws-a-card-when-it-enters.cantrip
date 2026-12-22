@@ -1,0 +1,30 @@
+# Wistful Selkie ({G/U}{G/U}{G/U}, 2/2): "When this creature enters, draw a card." Each hybrid symbol is paid with one blue mana
+# of Black Lotus (CR 107.4e), the pool empty after the cast. The trigger draws the top card (a Plains): the hand holds the five
+# Islands and the Plains, the library one card fewer (CR 603.6a).
+
+[Bot1 Deck]
+Black Lotus
+Wistful Selkie
+Island x5
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wistful Selkie.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Wistful Selkie
+Bot1.Hand = Island; Island; Island; Island; Island; Plains
+Bot1.Library.Count = 10

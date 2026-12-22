@@ -1,0 +1,17 @@
+# With no creatures on the battlefield, the state trigger sacrifices Porphyry Nodes (CR 603.8).
+[Bot1 Deck]
+Mox Pearl
+Porphyry Nodes
+Plains x18
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Porphyry Nodes.Cast
+? Bot1.Mana =
+Bot1.Pass
+[Expect]
+Bot1.Graveyard = Porphyry Nodes
+Bot1.Battlefield = Mox Pearl

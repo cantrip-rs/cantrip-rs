@@ -1,0 +1,6 @@
+{
+  "name": "Peek",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Look at target player's hand.\nDraw a card."
+}

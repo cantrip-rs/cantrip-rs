@@ -1,0 +1,11 @@
+{
+  "name": "Tattered Drake",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Zombie Drake",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{B}: Regenerate this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

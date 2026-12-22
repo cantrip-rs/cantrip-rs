@@ -1,0 +1,6 @@
+{
+  "name": "Persuasion",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)\nYou control enchanted creature."
+}

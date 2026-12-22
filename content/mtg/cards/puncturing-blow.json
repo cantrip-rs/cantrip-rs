@@ -1,0 +1,6 @@
+{
+  "name": "Puncturing Blow",
+  "manaCost": "{2}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Puncturing Blow deals 5 damage to target creature. If that creature would die this turn, exile it instead."
+}

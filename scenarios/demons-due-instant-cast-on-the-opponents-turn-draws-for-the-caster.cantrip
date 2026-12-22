@@ -1,0 +1,49 @@
+# Demon's Due is an instant: Bot1 holds it through its own turn and casts it in Bot2's turn 2 main phase with the four Moxen
+# (untapped since turn 1). The scry and both draws are Bot1's, so Bot1 draws Counterspell and Giant Growth and loses 2 life (18),
+# while Bot2 draws only its own turn-2 card (CR 117.1, 121.1). The same card on its own turn would be the sorcery-speed case.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Demon's Due
+Swamp
+Swamp
+Lightning Bolt
+Counterspell
+Giant Growth
+Dark Ritual
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Demon's Due.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Hand = Swamp; Swamp; Counterspell; Giant Growth
+Bot1.Library.Count = 12
+Bot2.Hand.Count = 8

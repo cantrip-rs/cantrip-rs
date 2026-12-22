@@ -1,0 +1,11 @@
+{
+  "name": "Nim Shrieker",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature gets +1/+0 for each artifact you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

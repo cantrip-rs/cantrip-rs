@@ -1,0 +1,8 @@
+{
+  "name": "Workshop Assistant",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature dies, return another target artifact card from your graveyard to your hand."
+}

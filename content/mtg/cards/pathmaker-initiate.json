@@ -1,0 +1,8 @@
+{
+  "name": "Pathmaker Initiate",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Target creature with power 2 or less can't be blocked this turn."
+}

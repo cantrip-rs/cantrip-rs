@@ -1,0 +1,32 @@
+# Final Flourish ({1}{B}): refused without black mana. Enough mana is on the battlefield for the whole cost (2 mana), but one of the black pips is covered by white mana instead, so the cast is refused (CR 601.2f, 107.4); a black source is cast next and the Final Flourish is paid for exactly.
+
+[Bot1 Deck]
+Final Flourish
+Mox Pearl
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Final Flourish.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Final Flourish.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Final Flourish

@@ -1,0 +1,40 @@
+# Rhox Oracle ({4}{G}, 4/2): "When this creature enters, draw a card." Five mana in all: Black Lotus's three green, a Forest and Mox Emerald one
+# each. With Black Lotus and the Forest (four mana, Mox Emerald still in hand) it is refused; after Mox Emerald is cast and tapped the
+# fifth mana pays it. The trigger draws the top card (a Plains): the hand holds the three Islands and the Plains, the library one card
+# fewer (CR 601.2f, 603.6a).
+
+[Bot1 Deck]
+Black Lotus
+Rhox Oracle
+Forest
+Mox Emerald
+Island x3
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Rhox Oracle.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rhox Oracle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Rhox Oracle
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Library.Count = 10

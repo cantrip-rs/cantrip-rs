@@ -1,0 +1,53 @@
+# Magus of the Bazaar's ability does not depend on its source (CR 608.3, 113.7): Bot2 kills the Magus (0/1) with Lightning Bolt in
+# response to the ability. The ability still resolves: two cards are drawn and three are discarded, chosen from Bot1's hand.
+# Bot1 draws Plains on turn 3; the ability draws Counterspell and Plains; hand Island x4 + Plains + Counterspell + Plains.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Magus of the Bazaar
+Island
+Island
+Island
+Island
+Plains
+Counterspell
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magus of the Bazaar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magus of the Bazaar.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Magus of the Bazaar)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island; Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Magus of the Bazaar = (absent)
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard = Lightning Bolt

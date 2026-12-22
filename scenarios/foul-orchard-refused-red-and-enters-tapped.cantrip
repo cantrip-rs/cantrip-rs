@@ -1,0 +1,31 @@
+# Foul Orchard (a land): "This land enters tapped. {T}: Add {B} or {G}." Repaired from the held-back file: its "Town" subtype check is dropped
+# (the card's type line does not carry it). It enters tapped and a tap on turn 1 is refused. On turn 3 it taps for {B}; on turn 5 a red tap
+# is refused while the land is untapped, and then it taps for {G} (CR 614.1d, 305.6).
+
+[Bot1 Deck]
+Foul Orchard
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Foul Orchard.Play
+? Bot1.Battlefield.Foul Orchard.Tapped = true
+! Bot1.Battlefield.Foul Orchard.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Foul Orchard.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Foul Orchard.Activate(Color: Red)
+Bot1.Battlefield.Foul Orchard.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield = Foul Orchard

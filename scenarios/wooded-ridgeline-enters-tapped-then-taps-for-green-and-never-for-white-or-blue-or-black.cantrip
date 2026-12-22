@@ -1,0 +1,32 @@
+# Wooded Ridgeline, a Mountain Forest land, enters tapped (CR 614.1d) and has the mana abilities of its two basic land types (CR 305.6), so on
+# turn 3 its Forest type taps it for {G} and the colors of types it lacks ({W}, {U}, {B}) are refused. It is a colorless Land with no
+# power or toughness.
+
+[Bot1 Deck]
+Wooded Ridgeline
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wooded Ridgeline.Play
+? Bot1.Battlefield.Wooded Ridgeline.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Wooded Ridgeline.Activate(Ability: {W})
+! Bot1.Battlefield.Wooded Ridgeline.Activate(Ability: {U})
+! Bot1.Battlefield.Wooded Ridgeline.Activate(Ability: {B})
+Bot1.Battlefield.Wooded Ridgeline.Activate(Ability: {G})
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Wooded Ridgeline.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Wooded Ridgeline.Tapped = true
+Bot1.Battlefield.Wooded Ridgeline.Types = Land
+Bot1.Battlefield.Wooded Ridgeline.Subtypes = Forest; Mountain
+Bot1.Battlefield.Wooded Ridgeline.Supertypes = (absent)
+Bot1.Battlefield.Wooded Ridgeline.Colors = (absent)
+Bot1.Battlefield.Wooded Ridgeline.Power = (absent)
+Bot1.Battlefield.Wooded Ridgeline.Toughness = (absent)

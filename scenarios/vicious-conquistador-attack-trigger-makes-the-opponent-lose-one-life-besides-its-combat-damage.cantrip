@@ -1,0 +1,27 @@
+# Vicious Conquistador: "Whenever this creature attacks, each opponent loses 1 life." (CR 508.1m, 120.3) Attacking on turn 3 it makes Bot2 lose 1
+# life the moment it attacks (19), before blockers; unblocked, its 1 combat damage then takes Bot2 to 18. Bot1 loses nothing.
+
+[Bot1 Deck]
+Mox Jet
+Vicious Conquistador
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vicious Conquistador.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vicious Conquistador > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

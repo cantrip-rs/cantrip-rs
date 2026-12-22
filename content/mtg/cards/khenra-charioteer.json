@@ -1,0 +1,11 @@
+{
+  "name": "Khenra Charioteer",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Jackal Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nOther creatures you control have trample.",
+  "keywords": [
+    "Trample"
+  ]
+}

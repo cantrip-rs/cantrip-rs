@@ -1,0 +1,62 @@
+# Tattered Drake {4}{U}: "{B}: Regenerate this creature." Bot1 pays for the Drake with Jet, Jet, Sapphire, Ruby and Emerald and leaves
+# only Mox Pearl untapped. Pearl makes {W}, not {B}, so the {B} for regeneration is refused with `!` (the cost is coloured: one untapped
+# source that cannot make {B} is not enough), and Go for the Throat destroys the Drake for good (CR 701.19a: without a shield,
+# destruction is final).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Tattered Drake
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Go for the Throat
+Island x20
+Black Lotus
+Island x2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tattered Drake.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Tattered Drake)
+! Bot1.Battlefield.Tattered Drake.Activate(Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Tattered Drake
+Bot1.Battlefield.Mox Pearl.Tapped = false

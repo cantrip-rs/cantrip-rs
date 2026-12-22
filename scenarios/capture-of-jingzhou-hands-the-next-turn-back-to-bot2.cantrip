@@ -1,0 +1,40 @@
+# Capture of Jingzhou, {3}{U}{U} sorcery: take an extra turn after this one. Corner: the extra turn is Bot1's turn 2; after it ends, turn 3
+# belongs to Bot2 (not Bot1 again). Bot2's turn-3 Island enters untapped and Bot2 is still at 20 life.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Capture of Jingzhou
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Capture of Jingzhou.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot2.Main1]
+Bot2.Hand.Island.Play
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = false
+Bot2.Life = 20

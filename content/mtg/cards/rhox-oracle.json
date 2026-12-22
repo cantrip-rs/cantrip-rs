@@ -1,0 +1,8 @@
+{
+  "name": "Rhox Oracle",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Rhino Monk",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card."
+}

@@ -1,0 +1,39 @@
+# Naga Vitalist ({1}{G}, 1/2): "{T}: Add one mana of any type that a land you control could produce" (CR 106.7). Bot1's only
+# lands are Islands, so one type is available and the mana is blue with no question asked. Mox Emerald pays the {G}.
+# Cast on turn 3, the Vitalist is summoning sick (its {T} is refused at once, CR 302.6); on turn 5 it taps and stays tapped.
+
+[Bot1 Deck]
+Island
+Naga Vitalist
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Naga Vitalist.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Naga Vitalist.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Naga Vitalist.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Naga Vitalist.Tapped = true

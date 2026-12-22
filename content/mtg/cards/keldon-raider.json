@@ -1,0 +1,8 @@
+{
+  "name": "Keldon Raider",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may discard a card. If you do, draw a card."
+}

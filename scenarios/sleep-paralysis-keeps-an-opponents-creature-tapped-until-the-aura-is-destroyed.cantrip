@@ -1,0 +1,53 @@
+# Sleep Paralysis {3}{U} Aura: tap enchanted creature when it enters; it doesn't untap in its controller's untap step while the Aura is
+# attached (CR 502.3). Turn 3 Bot1 pays {3}{U} with four moxen and enchants Bot2's Ornithopter. Turn 4 Bot2 pays {1}{W} (Mox
+# Pearl, Island) for Disenchant on the Aura, so on turn 6 the Ornithopter untaps.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Sleep Paralysis
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Pearl
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sleep Paralysis.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Sleep Paralysis)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Sleep Paralysis

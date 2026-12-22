@@ -1,0 +1,27 @@
+# Somber Hoverguard costs {5}{U} less one per artifact Bot1 controls. With two Moxen it costs {3}{U} = 4. Bot1 has exactly
+# three mana (two Moxen and an Island), so the cast is refused: one mana short. With one artifact fewer counted (cost 5) it
+# would still be refused, and with one more (cost 3) it would be offered: the two-artifact count is exact.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Somber Hoverguard
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Somber Hoverguard.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4

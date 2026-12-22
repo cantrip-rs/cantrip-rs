@@ -1,0 +1,8 @@
+{
+  "name": "Molten Ravager",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn."
+}

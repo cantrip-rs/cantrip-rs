@@ -1,0 +1,8 @@
+{
+  "name": "Outland Boar",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Boar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "This creature can't be blocked by creatures with power 2 or less."
+}

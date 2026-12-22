@@ -1,0 +1,6 @@
+{
+  "name": "Rain of Tears",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land."
+}

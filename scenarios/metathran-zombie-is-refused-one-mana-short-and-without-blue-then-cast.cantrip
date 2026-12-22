@@ -1,0 +1,41 @@
+# Metathran Zombie costs {1}{U}. Turn 1: 2 Moxen (Mox Pearl, Mox Jet) give 2 mana but no blue, so the cast is refused (CR 601.2f, 118.3). Turn 3: after the missing source (Mox Sapphire) joins, two Moxen are tapped away (their mana empties at the end of the phase), leaving 1 sources, one mana short, so it is refused again. Turn 5: all sources have untapped and pay for it.
+
+[Bot1 Deck]
+Metathran Zombie
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Metathran Zombie.Cast(Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+! Bot1.Hand.Metathran Zombie.Cast(Mana: short)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Metathran Zombie.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Metathran Zombie.Tapped = false

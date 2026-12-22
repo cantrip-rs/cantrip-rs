@@ -1,0 +1,44 @@
+# Strangling Spores {3}{B}: "Target creature gets -3/-3 until end of turn" (CR 611.2a). Bot2's Fanatic of Rhonas (1/4) is hit on turn 3 with the full {3}{B}: it becomes -2/1, exactly -3 power and -3 toughness,
+# and survives with toughness 1 (state-based actions, CR 704.5f, kill it only at 0 or less). A player is refused as a target. The Spores end at cleanup (CR 514.2): on turn 4 the Fanatic is a 1/4 again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Strangling Spores
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Fanatic of Rhonas
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fanatic of Rhonas.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Strangling Spores.Cast(Bot2)
+Bot1.Hand.Strangling Spores.Cast(Bot2.Battlefield.Fanatic of Rhonas)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fanatic of Rhonas.Power = -2
+? Bot2.Battlefield.Fanatic of Rhonas.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Fanatic of Rhonas.Power = 1
+Bot2.Battlefield.Fanatic of Rhonas.Toughness = 4
+Bot2.Life = 20

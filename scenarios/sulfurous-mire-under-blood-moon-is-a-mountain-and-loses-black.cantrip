@@ -1,0 +1,41 @@
+# Sulfurous Mire is a Snow Land Swamp Mountain (same mana and entry as Geothermal Bog, plus the Snow supertype): the derived Expect checks it.
+# Blood Moon makes nonbasic lands Mountains (CR 305.7): Sulfurous Mire stops being a Swamp Mountain and loses the "{T}: Add {B}" of
+# its Swamp type (CR 305.6), tapping for {R} only. On turn 3, before the Moon, it taps for {B} (the positive control); on turn 5
+# Blood Moon ({2}{R}) is cast and the Bog's {B} is refused while its {R} is offered.
+
+[Bot1 Deck]
+Sulfurous Mire
+Mox Ruby
+Mountain
+Mountain
+Blood Moon
+Plains
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Sulfurous Mire.Play
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sulfurous Mire.Activate(Ability: {B})
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Blood Moon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sulfurous Mire.Activate(Ability: {B})
+Bot1.Battlefield.Sulfurous Mire.Activate(Ability: {R})
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Sulfurous Mire.Types = Land
+Bot1.Battlefield.Sulfurous Mire.Subtypes = Mountain

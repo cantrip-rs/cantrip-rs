@@ -1,0 +1,30 @@
+# The search can find nothing (CR 701.23b): Bot1's library holds only a Temple Garden (nonbasic, refused) and Ornithopters. Three Moxen pay
+# {2}{G}; Natural Connection resolves, the battlefield keeps just the three Moxen, and the spell goes to the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Natural Connection
+Ornithopter
+Ornithopter
+Ornithopter
+Temple Garden
+Ornithopter x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Natural Connection.Cast
+! Bot1.Search(Temple Garden)
+
+[Expect]
+Bot1.Graveyard = Natural Connection
+Bot1.Battlefield.Count = 3

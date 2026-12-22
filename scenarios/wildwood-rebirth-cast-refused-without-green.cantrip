@@ -1,0 +1,52 @@
+# Wildwood Rebirth ({1}{G}): refused for lack of green. Turn 1: 2 sources are untapped, enough in number but with 0 green for the 1 the cost needs. The cast is refused on turn 3 once the opponent's turn has set up the target (the Wildwood Rebirth stays in hand). Turn 3: the drawn Mox Emerald completes the cost and the Wildwood Rebirth is cast.
+
+[Bot1 Deck]
+Wildwood Rebirth
+Mox Ruby
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Wildwood Rebirth.Cast(Bot1.Graveyard.Ornithopter; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wildwood Rebirth.Cast(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wildwood Rebirth

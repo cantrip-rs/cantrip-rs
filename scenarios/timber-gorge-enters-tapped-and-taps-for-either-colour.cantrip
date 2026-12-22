@@ -1,0 +1,25 @@
+# Timber Gorge: "enters tapped" and "{T}: Add {G} or {R}." It enters tapped on turn 1 (CR 614.1c), so tapping it then is refused; on turn 3
+# it taps for Green and, on turn 5, for Red (CR 605.1a).
+
+[Bot1 Deck]
+Timber Gorge
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Timber Gorge.Play
+? Bot1.Battlefield.Timber Gorge.Tapped = true
+! Bot1.Battlefield.Timber Gorge.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Timber Gorge.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Timber Gorge.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield = Timber Gorge

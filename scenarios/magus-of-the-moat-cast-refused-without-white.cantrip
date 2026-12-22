@@ -1,0 +1,50 @@
+# Magus of the Moat ({2}{W}{W}): refused for lack of white. Turn 1: 4 sources are untapped, enough in number but with 1 white for the 2 the cost needs. The cast is refused (the Magus of the Moat stays in hand). Turn 3: the drawn Mox Pearl completes the cost and the Magus of the Moat is cast.
+
+[Bot1 Deck]
+Magus of the Moat
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Ornithopter
+Ornithopter
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Magus of the Moat.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Magus of the Moat.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Magus of the Moat.Tapped = false

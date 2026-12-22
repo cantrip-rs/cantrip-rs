@@ -1,0 +1,52 @@
+# Dreadful Apathy {2}{W} (Aura): enchanted creature can't attack or block; {2}{W}: exile enchanted creature. Cast on turn 3 on
+# Bot2's Memnite with Mox Pearl, Mox Ruby and Mox Jet; on turn 5 the exile ability is paid with the same three moxen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Dreadful Apathy
+Island
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Island x6
+Plains x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dreadful Apathy.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dreadful Apathy.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)

@@ -1,0 +1,43 @@
+# Zhur-Taa Ancient adds one mana of any type the tapped land produced (CR 106.12a), with no restriction (its ruling). Cavern
+# of Souls (naming Merfolk) tapped for its restricted {U} gives one {U} for a Merfolk spell, and Zhur-Taa Ancient adds a
+# second {U} with no restriction. Lord of Atlantis's {U}{U} is paid by the one Cavern tap alone. Zhur-Taa Ancient is cast
+# on turn 3 with Black Lotus (three red), Mountain and Forest.
+
+[Bot1 Deck]
+Mountain
+Forest
+Black Lotus
+Zhur-Taa Ancient
+Cavern of Souls
+Lord of Atlantis
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Cavern of Souls.Play
+Bot1.Modes(Merfolk)
+Bot1.Battlefield.Cavern of Souls.Activate(Ability: any color; Color: Blue)
+Bot1.Hand.Lord of Atlantis.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Lord of Atlantis.Power = 2
+Bot1.Battlefield.Cavern of Souls.Tapped = true
+Bot1.Graveyard = Black Lotus

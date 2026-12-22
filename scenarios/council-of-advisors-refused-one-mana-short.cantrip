@@ -1,0 +1,29 @@
+# Council of Advisors ({2}{U}, 1/1): "When this creature enters, draw a card." Repaired from the held-back file, which gave it hybrid costs
+# it does not have. Island and Mox Sapphire make two blue, one short of the three the Council costs, so the cast is refused with every
+# source tapped. Nothing enters, nothing is drawn (CR 601.2f).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Council of Advisors
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Council of Advisors.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Hand = Council of Advisors; Island; Island; Island; Island

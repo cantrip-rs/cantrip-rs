@@ -1,0 +1,43 @@
+# Scythe Leopard ({G}, 1/1): "Landfall - Whenever a land you control enters, this creature gets +1/+1 until end of turn."
+# Bot1 casts it with Mox Emerald (Mox Ruby is tapped too but unused) and plays a Forest on turn 1: 2/2 once the trigger resolves. Bot2's own land entering gives it
+# nothing ("you control"), and on turn 2 the turn-1 pump has ended (a 1/1 again, CR 514.2). A Forest on turn 3 pumps it to 2/2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Scythe Leopard
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scythe Leopard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scythe Leopard.Power = 2
+? Bot1.Battlefield.Scythe Leopard.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Scythe Leopard.Power = 1
+? Bot1.Battlefield.Scythe Leopard.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scythe Leopard.Power = 2
+
+[Expect]
+Bot1.Battlefield.Scythe Leopard.Power = 2
+Bot1.Battlefield.Scythe Leopard.Toughness = 2

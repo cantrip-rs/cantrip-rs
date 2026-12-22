@@ -1,0 +1,46 @@
+# "Explosive Shot deals 4 damage to target creature." On turn 1 no creature is on the battlefield, so it cannot be cast (CR 601.2c); Mox Ruby and
+# the Mountain make the {1}{R}, so the missing target is the only reason for the refusal. On turn 3 Bot2's Questing Beast, a 4/4, is there: a
+# player is still not a legal target (`!` Cast(Bot2)), and the same cast on the Beast is offered and deals exactly lethal damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Explosive Shot
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Gleemox
+Mox Pearl
+Questing Beast
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Explosive Shot.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Questing Beast.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.Hand.Explosive Shot.Cast(Bot2)
+Bot1.Hand.Explosive Shot.Cast(Questing Beast)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Questing Beast
+Bot1.Graveyard = Explosive Shot

@@ -1,0 +1,26 @@
+# Shire Terrace's sacrifice ability costs {1}, {T} and a sacrifice: the Terrace cannot pay its own {1} and tap, so alone it is refused (CR 602.2b).
+# With an Island paying the {1} it fetches a basic land and the land enters tapped (CR 701.23).
+
+[Bot1 Deck]
+Shire Terrace
+Island
+Plains x18
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Shire Terrace.Play
+! Bot1.Battlefield.Shire Terrace.Activate(Ability: Sacrifice this land; Mana: short)
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Shire Terrace.Activate(Ability: Sacrifice this land)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Graveyard = Shire Terrace

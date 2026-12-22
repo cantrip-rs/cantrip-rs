@@ -1,0 +1,42 @@
+# Stony Silence stops activated abilities of artifacts only while the artifact is on the battlefield (CR 109.2, 602.5). Indatha
+# Crystal in hand has cycling {2}, an ability of an artifact card in the hand: it is not stopped. Bot1 casts Stony Silence on
+# turn 1 with Mox Pearl and Mox Jet; the Moxen are then refused for mana on turn 3, and two Islands pay the {2} for cycling.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Stony Silence
+Indatha Crystal
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stony Silence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate(Ability: {U})
+Bot1.Battlefield.Island#2.Activate(Ability: {U})
+Bot1.Hand.Indatha Crystal.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stony Silence.Types = Enchantment
+Bot1.Graveyard = Indatha Crystal
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 8

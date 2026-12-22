@@ -1,0 +1,34 @@
+# Mardu Heart-Piercer ({3}{R}, 2/3): "Raid -- When this creature enters, if you attacked this turn, it deals 2 damage to any target." Black Lotus
+# (red) and a Forest pay its four mana on turn 1, when no attack has happened: the raid trigger does not happen, so no target is chosen and
+# Bot2 stays on 20 life (CR 603.4 intervening if).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mardu Heart-Piercer
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mardu Heart-Piercer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Mardu Heart-Piercer.Power = 2
+
+[Expect]
+Bot1.Battlefield = Forest; Mardu Heart-Piercer
+Bot1.Graveyard = Black Lotus
+Bot2.Life = 20

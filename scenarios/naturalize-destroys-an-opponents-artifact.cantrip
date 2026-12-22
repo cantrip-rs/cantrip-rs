@@ -1,0 +1,28 @@
+# Naturalize targets an artifact or enchantment: Bot2's Mox Ruby is destroyed on Bot1's second turn, and the two
+# Forest that paid for it are tapped.
+
+[Bot1 Deck]
+Forest
+Forest
+Naturalize
+Forest x30
+
+[Bot2 Deck]
+Mox Ruby
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Naturalize.Cast(Bot2.Battlefield.Mox Ruby)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Naturalize
+Bot2.Graveyard = Mox Ruby
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,40 @@
+# Naga Vitalist ({1}{G}, 1/2): "{T}: Add one mana of any type that a land you control could produce" (CR 106.7). Once it has tapped on
+# turn 5 it cannot tap again that turn (CR 602.2b, a {T} cost needs an untapped permanent), so the second activation is refused.
+# Setup as in the working Vitalist scenario: only Islands make blue, Mox Emerald pays {G}.
+
+[Bot1 Deck]
+Island
+Naga Vitalist
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Naga Vitalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Naga Vitalist.Activate
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Naga Vitalist.Activate
+
+[Expect]
+Bot1.Battlefield.Naga Vitalist.Tapped = true
+Bot1.Mana = {U}

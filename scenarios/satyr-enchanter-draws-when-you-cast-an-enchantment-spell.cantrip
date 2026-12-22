@@ -1,0 +1,40 @@
+# Satyr Enchanter {1}{G}{W}: "Whenever you cast an enchantment spell, draw a card" (CR 603.1). Turn 1: Mox Pearl (W), Mox Emerald (G), Mox
+# Ruby (1) pay for the Satyr. Mox Sapphire pays {U} for Flood, an enchantment, so the trigger draws Bot1 its top card, an Island (library 10 -> 9).
+# Only the Flood draws: it is the one spell cast after the Satyr is on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Satyr Enchanter
+Flood
+Mox Sapphire
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Satyr Enchanter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Library.Count = 9
+Bot1.Hand = Island
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Ruby; Mox Sapphire; Mox Jet; Satyr Enchanter; Flood
+Stack.Count = 0

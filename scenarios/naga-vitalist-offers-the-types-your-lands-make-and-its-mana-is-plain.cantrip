@@ -1,0 +1,37 @@
+# Naga Vitalist ({1}{G} 1/2): "{T}: Add one mana of any type that a land you control could produce" (CR 106.7). Bot1 controls a Forest and
+# an Island, so the choice is green or blue and it is asked. Bot1 picks green: the mana is {G}, and the Vitalist is tapped.
+
+[Bot1 Deck]
+Forest
+Island
+Naga Vitalist
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Naga Vitalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Naga Vitalist.Activate
+Bot1.Modes(G)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Naga Vitalist.Tapped = true

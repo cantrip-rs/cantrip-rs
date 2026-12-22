@@ -1,0 +1,8 @@
+{
+  "name": "Fiery Hellhound",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Elemental Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}: This creature gets +1/+0 until end of turn."
+}

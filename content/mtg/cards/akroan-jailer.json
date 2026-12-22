@@ -1,0 +1,8 @@
+{
+  "name": "Akroan Jailer",
+  "manaCost": "{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{W}, {T}: Tap target creature."
+}

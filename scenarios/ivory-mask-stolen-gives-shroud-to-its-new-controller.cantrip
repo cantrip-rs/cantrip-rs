@@ -1,0 +1,67 @@
+# CR 702.18a, 613.1b: "You" in Ivory Mask's "You have shroud" is its controller. An enchantment can't be stolen by Control Magic or Act of Treason (creatures only), so Bot1 gives it away with Harmless Offering ("target opponent gains control of target permanent you control") on turn 3. Then Bot2 has shroud and Bot1 does not: on turn 4 Bot2's Lightning Bolt can target Bot1 (3 damage), and on turn 5 Bot1's Ancestral Recall is refused against Bot2 (the Sapphire mana is there) but can target Bot1.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ivory Mask
+Harmless Offering
+Mox Ruby
+Ancestral Recall
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ivory Mask.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Ivory Mask)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield = Mountain; Ivory Mask
+Bot1.Graveyard = Ancestral Recall; Harmless Offering
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,6 @@
+{
+  "name": "Blessed Light",
+  "manaCost": "{4}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature or enchantment."
+}

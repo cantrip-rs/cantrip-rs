@@ -1,0 +1,47 @@
+# Golgari Findbroker returns a permanent card from YOUR graveyard only (CR 603.3, 115.1). Bot2 sacrifices its Black Lotus on turn 2 (its
+# graveyard holds it), and Bot1 has its own Lotus in its graveyard from turn 1. On turn 3 Findbroker's trigger has only Bot1's Lotus as a
+# legal target, so it returns that one; Bot2's Lotus stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Mox Emerald
+Swamp
+Golgari Findbroker
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Golgari Findbroker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard.Count = 0

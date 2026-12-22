@@ -1,0 +1,52 @@
+# Basilisk prelude (turn 1): six Moxen pay {4}{R}{G}. Turn 2 Bot2 casts Cerulean Wyvern ({4}{U}: Black Lotus for UUU plus two Sapphires),
+# which has protection from green. Turn 3 the Wyvern blocks the Basilisk: protection prevents the combat damage, but the Basilisk's
+# untargeted trigger still destroys it at end of combat (CR 702.16, 511.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Rock Basilisk
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Cerulean Wyvern
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Rock Basilisk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Cerulean Wyvern.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rock Basilisk > Bot2)
+Bot2.Block(Cerulean Wyvern > Rock Basilisk)
+[T3 Bot1.EndCombat]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Cerulean Wyvern = (absent)
+Bot2.Graveyard = Cerulean Wyvern; Black Lotus

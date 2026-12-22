@@ -1,0 +1,41 @@
+# Magus of the Bazaar {1}{U} 0/1: "{T}: Draw two cards, then discard three cards." The ability is not a mana ability, so it waits on
+# the stack; on resolution the two cards come off the top (Counterspell and a Plains) before the three discards are chosen from the
+# whole hand, drawn cards included. Turn 3: hand Island x4 + Lightning Bolt; 4 + 2 = 7 cards, discard three, keep four.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Magus of the Bazaar
+Island
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magus of the Bazaar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magus of the Bazaar.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Counterspell; Plains; Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Lightning Bolt
+Bot1.Graveyard.Count = 3
+Bot1.Library.Count = 10

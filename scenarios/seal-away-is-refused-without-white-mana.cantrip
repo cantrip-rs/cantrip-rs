@@ -1,0 +1,33 @@
+# Seal Away {1}{W}: with two Mountains untapped there are two mana but no white, so casting it on Bot2's tapped attacking Ornithopter
+# is refused (Mana: short, CR 202.1, 601.2h) and the Ornithopter is not exiled.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Seal Away
+Mountain x4
+Mountain x15
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Bot2.Battlefield.Ornithopter > Bot1)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Seal Away.Cast(Mana: short)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Exile.Count = 0
+Bot1.Battlefield = Mountain; Mountain

@@ -1,0 +1,52 @@
+# Epitaph Golem (3/5): "{2}: Put target card from your graveyard on the bottom of your library." Bot2's Lotus Petal is in Bot2's
+# graveyard from turn 2, and Bot1's own Petal is in Bot1's. On turn 3, with four Moxen untapped, Bot1 cannot target Bot2's card
+# (refused, though the mana is there); it targets its own, and Bot2's card stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Lotus Petal
+Mox Sapphire
+Mox Jet
+Epitaph Golem
+Lotus Petal
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Lotus Petal
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Hand.Epitaph Golem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Black)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Epitaph Golem.Activate(Bot2.Graveyard.Lotus Petal)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Epitaph Golem.Activate(Bot1.Graveyard.Lotus Petal)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 1
+Bot1.Library.Count = 30

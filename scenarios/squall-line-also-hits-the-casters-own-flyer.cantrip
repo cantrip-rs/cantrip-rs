@@ -1,0 +1,36 @@
+# Squall Line ({X}{G}{G} instant): "deals X damage to each creature with flying and each player" (CR 120.3, 608.2h) - the caster's own flyer is not spared.
+# Bot1's Ornithopter (0/2 flying, cast for {0} on turn 1) takes 2 from X=2 and dies, and each player goes 20 -> 18.
+[Bot1 Deck]
+Forest
+Ornithopter
+Squall Line
+Black Lotus
+Forest
+Forest
+Forest
+Forest x33
+[Bot2 Deck]
+Forest x40
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Squall Line.Cast(X: 2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 3
+Bot1.Life = 18
+Bot2.Life = 18

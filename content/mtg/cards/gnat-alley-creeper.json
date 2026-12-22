@@ -1,0 +1,8 @@
+{
+  "name": "Gnat Alley Creeper",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Rogue",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "This creature can't be blocked by creatures with flying."
+}

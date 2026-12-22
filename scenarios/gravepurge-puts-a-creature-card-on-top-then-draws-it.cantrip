@@ -1,0 +1,55 @@
+# Gravepurge (instant, {2}{B}): "Put any number of target creature cards from your graveyard on top of your library. Draw a card."
+# Turn 3 Flamekin Brawler dies to Explosive Shot, so it is in the graveyard with Explosive Shot. On turn 4 Gravepurge targets only the Brawler: it
+# goes on top of the library and the draw takes it back, so the hand holds the Brawler and the graveyard keeps Gravepurge and Explosive Shot.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Flamekin Brawler
+Explosive Shot
+Gravepurge
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explosive Shot.Cast(Bot1.Battlefield.Flamekin Brawler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+? Bot1.Graveyard = Flamekin Brawler; Explosive Shot
+Bot1.Hand.Gravepurge.Cast
+Bot1.Target(Bot1.Graveyard.Flamekin Brawler)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Flamekin Brawler
+Bot1.Graveyard = Gravepurge; Explosive Shot

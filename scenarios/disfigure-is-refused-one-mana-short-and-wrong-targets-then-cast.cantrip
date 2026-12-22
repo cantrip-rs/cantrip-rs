@@ -1,0 +1,38 @@
+# Disfigure {B}: in the main phase of turn 3 only 0 of the 1 mana the cost needs are on the battlefield, untapped (nothing), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Jet makes the 1st; a player is not a legal target (refused), then it is cast and gives the Memnite -2/-2 so it dies.
+
+[Bot1 Deck]
+Disfigure
+Memnite
+Island
+Island
+Island
+Island
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Disfigure.Cast(Bot2)
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Memnite = (absent)

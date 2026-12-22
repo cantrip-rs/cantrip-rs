@@ -1,0 +1,8 @@
+{
+  "name": "Oraxid",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Crab Beast",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Protection from red"
+}

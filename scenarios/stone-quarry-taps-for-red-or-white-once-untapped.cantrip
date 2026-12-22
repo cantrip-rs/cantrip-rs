@@ -1,0 +1,25 @@
+# Stone Quarry enters tapped (it cannot make mana on the turn it is played), then, once it has untapped, taps for {R} on one turn and {W} on
+# the next (the color is chosen as the ability is activated, CR 605.1a), never for another color or for colorless.
+
+[Bot1 Deck]
+Stone Quarry
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Stone Quarry.Play
+? Bot1.Battlefield.Stone Quarry.Tapped = true
+! Bot1.Battlefield.Stone Quarry.Activate(Color: Red)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Stone Quarry.Activate(Color: Blue)
+! Bot1.Battlefield.Stone Quarry.Activate(Color: Colorless)
+Bot1.Battlefield.Stone Quarry.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Stone Quarry.Activate(Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Stone Quarry.Tapped = true

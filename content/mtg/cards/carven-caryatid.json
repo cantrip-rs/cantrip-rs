@@ -1,0 +1,11 @@
+{
+  "name": "Carven Caryatid",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Defender (This creature can't attack.)\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

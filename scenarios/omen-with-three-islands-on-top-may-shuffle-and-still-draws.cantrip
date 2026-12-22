@@ -1,0 +1,30 @@
+# Omen ({1}{U} sorcery): "You may shuffle." Bot1 chooses to shuffle the library of Islands (so which card is drawn cannot matter),
+# and Omen still draws a card: the hand ends with five cards and the library with twelve.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Omen
+Plains
+Plains
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Omen.Cast
+Bot1.Arrange(Shuffle)
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Omen
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 12

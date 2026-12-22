@@ -1,0 +1,11 @@
+{
+  "name": "Giant Ladybug",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Insect",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "Reach\nWhen this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.",
+  "keywords": [
+    "Reach"
+  ]
+}

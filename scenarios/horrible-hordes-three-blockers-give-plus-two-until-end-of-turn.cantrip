@@ -1,0 +1,47 @@
+# Horrible Hordes (2/2, Rampage 1): blocked by THREE Ornithopters it gets +1/+1 for each blocker beyond the first, so +2/+2
+# to 4/4 when the trigger resolves. The bonus is until end of turn: on Bot2's turn 4 it is back to 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Horrible Hordes
+Island x16
+
+[Bot2 Deck]
+Ornithopter x4
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Horrible Hordes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horrible Hordes > Bot2)
+Bot2.Block(Ornithopter#1 > Horrible Hordes; Ornithopter#2 > Horrible Hordes; Ornithopter#3 > Horrible Hordes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horrible Hordes.Power = 4
+? Bot1.Battlefield.Horrible Hordes.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Horrible Hordes.Power = 2
+? Bot1.Battlefield.Horrible Hordes.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Horrible Hordes.Power = 2
+Bot1.Battlefield.Horrible Hordes.Toughness = 2
+Bot2.Life = 20

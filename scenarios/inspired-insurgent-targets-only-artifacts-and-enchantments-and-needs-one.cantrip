@@ -1,0 +1,57 @@
+# Inspired Insurgent {1}{W} 2/2; "{1}, Sacrifice: Destroy target artifact or enchantment." Turn 5 Bot1 pays {1} with a Forest; the
+# ability is refused for Bot2's Elvish Mystic (a creature) and for Bot1's own Forest (a land), then destroys Bot2's Fastbond (an
+# enchantment) (CR 115.1). Insurgent is sacrificed as a cost.
+
+[Bot1 Deck]
+Black Lotus
+Inspired Insurgent
+Forest
+Island
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Fastbond
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Inspired Insurgent.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Inspired Insurgent.Activate(Bot2.Battlefield.Elvish Mystic)
+! Bot1.Battlefield.Inspired Insurgent.Activate(Bot1.Battlefield.Forest#1)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Inspired Insurgent.Activate(Bot2.Battlefield.Fastbond)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Inspired Insurgent; Black Lotus
+Bot2.Graveyard = Fastbond
+Bot2.Battlefield = Forest; Forest; Elvish Mystic

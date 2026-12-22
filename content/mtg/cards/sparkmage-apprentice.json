@@ -1,0 +1,8 @@
+{
+  "name": "Sparkmage Apprentice",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, it deals 1 damage to any target."
+}

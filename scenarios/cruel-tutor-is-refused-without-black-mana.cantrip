@@ -1,0 +1,29 @@
+# Cruel Tutor costs {2}{B}: with three mana available on turn 1 but none of it black (Mox Pearl W, Mox Ruby R, Plains W), the cast is refused for the
+# missing {B}, not for the total (CR 601.2f). Nothing leaves the library, Bot1 stays at 20, and Cruel Tutor stays in hand.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Plains
+Plains
+Cruel Tutor
+Mox Jet
+Plains
+Plains x33
+[Bot2 Deck]
+Island x40
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Cruel Tutor.Cast(Mana: short)
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Count = 33
+Bot1.Hand.Count = 4

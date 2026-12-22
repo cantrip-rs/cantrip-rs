@@ -1,0 +1,8 @@
+{
+  "name": "Sylvok Explorer",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add one mana of any color that a land an opponent controls could produce."
+}

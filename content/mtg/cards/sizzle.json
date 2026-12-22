@@ -1,0 +1,6 @@
+{
+  "name": "Sizzle",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Sizzle deals 3 damage to each opponent."
+}

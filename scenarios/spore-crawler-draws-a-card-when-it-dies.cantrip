@@ -1,0 +1,50 @@
+# Spore Crawler (3/2, {2}{G}): "When this creature dies, draw a card." Mox Emerald pays G on turn 1. Crawler attacks on turn 3 and Bot2's
+# Grizzly Bears block; both die, and the draw adds a card to Bot1's hand (four cards in all).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Spore Crawler
+Island x3
+Ornithopter
+Ornithopter
+Ornithopter x10
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spore Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spore Crawler > Bot2)
+Bot2.Block(Grizzly Bears > Spore Crawler)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Spore Crawler
+Bot2.Graveyard = Grizzly Bears
+Bot1.Hand.Count = 4

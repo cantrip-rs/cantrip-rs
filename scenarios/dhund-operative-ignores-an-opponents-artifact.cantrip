@@ -1,0 +1,29 @@
+# Dhund Operative ({1}{B}, 2/2): "As long as you control an artifact, it gets +1/+0 and has deathtouch." Bot2 controls an artifact (Ornithopter)
+# but Bot1 does not, so Bot1's Operative stays a 2/2 with no deathtouch; the condition is "you control", not "a player controls" (CR 613.1d).
+[Bot1 Deck]
+Swamp
+Island
+Dhund Operative
+Island x17
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dhund Operative.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dhund Operative.Power = 2
+? Bot1.Battlefield.Dhund Operative.Toughness = 2
+[Expect]
+Bot1.Battlefield = Swamp; Island; Dhund Operative

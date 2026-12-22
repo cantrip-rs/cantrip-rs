@@ -1,0 +1,8 @@
+{
+  "name": "Lorescale Coatl",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Snake",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you draw a card, put a +1/+1 counter on this creature."
+}

@@ -1,0 +1,32 @@
+# Putrid Leech (2/2, {B}{G}): "Pay 2 life: +2/+2 until end of turn. Activate only once each turn." On turn 3 it attacks, is pumped
+# once (4/4, 18 life after the 2 paid), a second activation that turn is refused (CR 602.5b), and the 4 damage goes through (Bot2 20 to 16).
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Putrid Leech
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Putrid Leech.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Putrid Leech > Bot2)
+Bot1.Battlefield.Putrid Leech.Activate
+? Stack.Count = 1
+! Bot1.Battlefield.Putrid Leech.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Putrid Leech.Power = 4
+? Bot1.Battlefield.Putrid Leech.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16

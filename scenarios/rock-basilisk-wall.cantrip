@@ -1,0 +1,53 @@
+# Basilisk prelude (turn 1): six Moxen pay {4}{R}{G}. Turn 3 Bot2's Wall of Stone (0/8, {1}{R}{R}) blocks the Basilisk. The ability
+# excludes Walls, so no end-of-combat destruction happens; the Wall takes 4 damage and survives (CR 603.2, 511.1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Rock Basilisk
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Wall of Stone
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Rock Basilisk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Stone.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rock Basilisk > Bot2)
+Bot2.Block(Wall of Stone > Rock Basilisk)
+[T3 Bot1.EndCombat]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Wall of Stone.Toughness = 8
+Bot2.Graveyard.Count = 0

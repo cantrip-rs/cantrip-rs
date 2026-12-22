@@ -1,0 +1,6 @@
+{
+  "name": "Bathe in Dragonfire",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Bathe in Dragonfire deals 4 damage to target creature."
+}

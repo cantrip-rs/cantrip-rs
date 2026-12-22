@@ -1,0 +1,44 @@
+# Quench {1}{U} (CR 118.12): "Counter target spell unless its controller pays {2}." Bot2 casts Ornithopter (cost {0}) on turn 4 with two
+# Moxen untapped, and declines the {2}: Quench counters the creature spell in response, so it never reaches the battlefield and goes to
+# the graveyard. Bot2's Moxen stay untapped.
+
+[Bot1 Deck]
+Island
+Island
+Quench
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Quench.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Mox Jet.Tapped = false
+Bot2.Battlefield.Mox Ruby.Tapped = false

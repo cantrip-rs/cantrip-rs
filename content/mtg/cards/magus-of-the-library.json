@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Library",
+  "manaCost": "{G}{G}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {C}.\n{T}: Draw a card. Activate only if you have exactly seven cards in hand."
+}

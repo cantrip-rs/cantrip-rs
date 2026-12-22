@@ -1,0 +1,8 @@
+{
+  "name": "Mardu Heart-Piercer",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Archer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Raid — When this creature enters, if you attacked this turn, this creature deals 2 damage to any target."
+}

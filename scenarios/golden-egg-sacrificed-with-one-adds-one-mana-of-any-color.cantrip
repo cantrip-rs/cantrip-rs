@@ -1,0 +1,36 @@
+# Golden Egg's mana ability costs {1}, {T} and a sacrifice and adds one mana of the chosen color (CR 605.1a,
+# 106.1b). On turn three Bot1 floats {B}{R}{U} from three Moxen and spends the {B} on the {1}: the pool is left holding
+# {R}{U} beside the {G} the Egg makes, so exactly one mana was paid, and the Egg is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Golden Egg
+Plains x16
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Golden Egg.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}{R}
+Bot1.Battlefield.Golden Egg.Activate(Ability: Add; Color: Green; Spend: B)
+
+[Expect]
+Bot1.Mana = {U}{R}{G}
+Bot1.Graveyard = Golden Egg
+Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Life = 20

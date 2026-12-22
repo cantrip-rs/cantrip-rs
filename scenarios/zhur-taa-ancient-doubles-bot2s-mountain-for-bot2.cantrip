@@ -1,0 +1,47 @@
+# Zhur-Taa Ancient is on Bot1's battlefield; the trigger applies to every player. On turn 4 Bot2, who played a Mountain
+# on turn 2, taps it for {R}; the trigger adds a second {R} to Bot2's pool. Bot2 has no Zhur-Taa Ancient of its own.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Zhur-Taa Ancient
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Mountain
+Island x6
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Zhur-Taa Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+? Bot2.Mana = {R}{R}
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zhur-Taa Ancient.Power = 7
+Bot2.Battlefield.Mountain.Tapped = true

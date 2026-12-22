@@ -1,0 +1,26 @@
+# Manalith ({3}, artifact): "{T}: Add one mana of any color." It is not a creature, so no summoning sickness: Black Lotus pays {3}
+# and the Manalith taps the same turn for green (CR 302.6, 605.1a).
+
+[Bot1 Deck]
+Black Lotus
+Manalith
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Manalith.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Manalith.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Manalith

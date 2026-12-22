@@ -1,0 +1,47 @@
+# Viashino Fangtail ({2}{R}{R}, 3/3): "{T}: This creature deals 1 damage to any target." It pings a player (Bot2, then Bot1
+# itself, the same turn it is untapped again), and an activation with a land as the target is not offered (CR 115.4). The
+# four mana are Black Lotus (three red) and Mox Ruby (one red), which pay {2}{R}{R} exactly.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Viashino Fangtail
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{R}{R}{R}
+Bot1.Hand.Viashino Fangtail.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Viashino Fangtail.Activate(Bot1.Battlefield.Mountain)
+Bot1.Battlefield.Viashino Fangtail.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Viashino Fangtail.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield.Viashino Fangtail.Tapped = true
+Bot1.Mana =

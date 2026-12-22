@@ -1,0 +1,43 @@
+# Phyrexian Monitor ({3}{B}, 2/2, {B}: regenerate). Bot1 casts it on turn 1 with Swamp (B) and moxen, keeping Mox Jet untapped
+# for the black regeneration. Bot2's Shock (lethal) is answered by regenerating: the creature is tapped and its damage removed.
+[Bot1 Deck]
+Phyrexian Monitor
+Swamp
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x14
+[Bot2 Deck]
+Black Lotus
+Shock
+Island x18
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Monitor)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Phyrexian Monitor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Monitor.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Phyrexian Monitor.Tapped = true
+Bot1.Battlefield.Phyrexian Monitor.Damage = 0

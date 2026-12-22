@@ -1,0 +1,51 @@
+# Cackling Fiend {2}{B}{B} Creature 2/1: "When this creature enters, each opponent discards a card." Bot1 pays {2}{B}{B} with a Swamp,
+# Mox Jet (black) and Mox Ruby and Mox Pearl for the generic two, and the enter trigger makes both of its opponents (Bot2 and Bot3, a
+# three-player game) choose and discard one card each. Bot1 keeps its own hand. The Fiend is a 2/1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Cackling Fiend
+Mountain x17
+
+[Bot2 Deck]
+Island
+Lightning Bolt
+Island x18
+
+[Bot3 Deck]
+Mountain
+Counterspell
+Mountain x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cackling Fiend.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Lightning Bolt)
+Bot3.Choose(Counterspell)
+
+[Expect]
+Bot1.Battlefield.Cackling Fiend.Power = 2
+Bot1.Battlefield.Cackling Fiend.Toughness = 1
+Bot2.Graveyard = Lightning Bolt
+Bot3.Graveyard = Counterspell
+Bot2.Hand.Count = 6
+Bot3.Hand.Count = 6

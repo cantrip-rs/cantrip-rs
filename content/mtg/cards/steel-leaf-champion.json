@@ -1,0 +1,8 @@
+{
+  "name": "Steel Leaf Champion",
+  "manaCost": "{G}{G}{G}",
+  "type": "Creature — Elf Knight",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "This creature can't be blocked by creatures with power 2 or less."
+}

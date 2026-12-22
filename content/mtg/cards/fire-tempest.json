@@ -1,0 +1,6 @@
+{
+  "name": "Fire Tempest",
+  "manaCost": "{5}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Fire Tempest deals 6 damage to each creature and each player."
+}

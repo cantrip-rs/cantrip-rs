@@ -1,0 +1,38 @@
+# Knight's Pledge ({1}{W}, Aura): "Enchant creature. Enchanted creature gets +2/+2." Mox Pearl (cast on turn 3) and a Plains pay {1}{W};
+# Llanowar Elves (1/1) becomes 3/3 and stays 3/3 on the next turn while the Aura is attached (CR 613.4c).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Llanowar Elves
+Knight's Pledge
+Plains
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight's Pledge.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Pearl; Plains; Llanowar Elves; Knight's Pledge

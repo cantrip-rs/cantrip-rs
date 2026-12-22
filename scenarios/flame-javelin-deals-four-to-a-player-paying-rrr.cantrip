@@ -1,0 +1,37 @@
+# Flame Javelin {2/R}{2/R}{2/R} (instant): each hybrid symbol is paid with {R} or two generic mana (CR 107.4f). Turn 3 Bot1 pays RRR: Mox Ruby, and
+# the Mountains played on turns 1 and 3 (three red sources). 4 damage to Bot2 at any target: 20 -> 16. The mana value (6) does not matter.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Flame Javelin
+Mountain
+Mountain
+Mox Jet
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flame Javelin.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Flame Javelin
+Stack.Count = 0

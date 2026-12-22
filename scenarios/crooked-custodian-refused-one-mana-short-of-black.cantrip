@@ -1,0 +1,17 @@
+# Crooked Custodian ({1}{B}, 3/2, enters tapped): Bot1 activates its only source, Mox Jet (one mana, B), so the {1}{B} cast is one
+# mana short and refused (`!`). The Custodian stays in hand and never reaches the battlefield.
+[Bot1 Deck]
+Mox Jet
+Crooked Custodian
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Crooked Custodian.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crooked Custodian = (absent)

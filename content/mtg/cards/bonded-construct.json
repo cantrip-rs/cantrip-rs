@@ -1,0 +1,8 @@
+{
+  "name": "Bonded Construct",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "This creature can't attack alone."
+}

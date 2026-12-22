@@ -1,0 +1,27 @@
+# Silver Raven ({U}, 1/1 flying): "When this creature enters, scry 1." An Island pays {U}. The top card of the library is a Mountain; the scry
+# puts it on the bottom (Arrange( | Mountain)), so the turn 3 draw is an Island and the hand holds no Mountain (CR 701.22a, 603.6a).
+[Bot1 Deck]
+Island
+Silver Raven
+Island
+Island
+Island
+Island
+Island
+Mountain
+Island x14
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Raven.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silver Raven.Keywords = Flying
+Bot1.Arrange( | Mountain)
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Island; Island; Island; Island
+[Expect]
+Bot1.Battlefield = Island; Silver Raven
+Bot1.Hand = Island; Island; Island; Island; Island; Island

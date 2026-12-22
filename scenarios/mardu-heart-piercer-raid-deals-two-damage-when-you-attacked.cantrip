@@ -1,0 +1,47 @@
+# Mardu Heart-Piercer ({3}{R}, 2/3): "Raid — When this creature enters, if you attacked this turn, it deals 2 damage to any target."
+# Llanowar Elves attacks on turn 3 (no blockers, 1 damage to Bot2), then Black Lotus (red) and Mox Ruby pay {3}{R}: the trigger deals
+# 2 to Bot2 (19 -> 17) (CR 603.4, 120.3).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mox Ruby
+Black Lotus
+Mardu Heart-Piercer
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mardu Heart-Piercer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Ruby; Mountain; Llanowar Elves; Mardu Heart-Piercer
+Bot2.Life = 17

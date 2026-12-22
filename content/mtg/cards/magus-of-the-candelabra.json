@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Candelabra",
+  "manaCost": "{G}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{X}, {T}: Untap X target lands."
+}

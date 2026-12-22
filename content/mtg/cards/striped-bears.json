@@ -1,0 +1,8 @@
+{
+  "name": "Striped Bears",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Bear",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, draw a card."
+}

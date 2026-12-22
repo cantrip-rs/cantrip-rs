@@ -1,0 +1,39 @@
+# Chandra's Pyrohelix {1}{R}: in the main phase of turn 3 only 1 of the 2 mana the cost needs are on the battlefield, untapped (Mox Ruby), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 2nd; then it is cast and deals 1 damage to each player.
+
+[Bot1 Deck]
+Chandra's Pyrohelix
+Mox Ruby
+Island
+Island
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Chandra's Pyrohelix.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chandra's Pyrohelix.Cast
+Bot1.Divide(Bot2: 1; Bot1: 1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 19

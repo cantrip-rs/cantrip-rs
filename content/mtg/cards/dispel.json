@@ -1,0 +1,6 @@
+{
+  "name": "Dispel",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target instant spell."
+}

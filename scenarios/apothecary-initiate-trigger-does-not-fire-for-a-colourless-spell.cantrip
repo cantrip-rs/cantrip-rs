@@ -1,0 +1,35 @@
+# Apothecary Initiate triggers only on a WHITE spell (CR 608.2h, 105.2): Bot1 casts Mox Ruby (colourless) on turn 3, no trigger, no prompt, life stays 20.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Apothecary Initiate
+Mox Ruby
+Plains
+Plains
+Plains
+Plains x33
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Apothecary Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby.Types = Artifact

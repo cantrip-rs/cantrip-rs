@@ -1,0 +1,38 @@
+# Swaggering Corsair ({2}{R}, 2/2): "Raid — When this creature enters, if you attacked this turn, put a +1/+1 counter on it." Llanowar
+# Elves attacks on turn 3 (no blockers), then Black Lotus (red) pays {2}{R} in the second main phase: the Corsair is 3/3 (CR 603.4, 122.1a).
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Swaggering Corsair
+Mountain
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Swaggering Corsair.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swaggering Corsair.Power = 3
+? Bot1.Battlefield.Swaggering Corsair.Toughness = 3
+
+[Expect]
+Bot1.Battlefield = Forest; Mountain; Llanowar Elves; Swaggering Corsair

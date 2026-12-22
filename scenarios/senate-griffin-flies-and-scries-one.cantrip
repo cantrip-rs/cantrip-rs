@@ -1,0 +1,35 @@
+# Senate Griffin ({2}{W/U}{W/U}, 3/2 flying): "When this creature enters, scry 1." Black Lotus (white) and a Plains pay four mana. The top
+# card of the library is a Mountain; the scry puts it on the bottom, so the turn 3 draw is an Island (CR 701.22a, 702.9).
+
+[Bot1 Deck]
+Black Lotus
+Senate Griffin
+Plains
+Island
+Island
+Island
+Island
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Senate Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Senate Griffin.Keywords = Flying
+Bot1.Arrange( | Mountain)
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Island; Island; Island
+
+[Expect]
+Bot1.Battlefield = Plains; Senate Griffin
+Bot1.Hand = Island; Island; Island; Island; Island

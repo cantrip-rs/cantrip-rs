@@ -1,0 +1,48 @@
+# Akki Drillmaster {2}{R} 2/2: "{T}: Target creature gains haste until end of turn." Turn 1 it is summoning sick and cannot pay its {T}.
+# Turn 3: Bot1's Memnite (cast that turn, no haste of its own) is given haste by the Drillmaster and attacks Bot2 for 1 (20 -> 19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Akki Drillmaster
+Memnite
+Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Akki Drillmaster.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akki Drillmaster.Power = 2
+! Bot1.Battlefield.Akki Drillmaster.Activate(Akki Drillmaster; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Akki Drillmaster.Activate(Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Akki Drillmaster.Tapped = true

@@ -1,0 +1,58 @@
+# Phase Dolphin ({2}{U}, 1/4): "Whenever this creature attacks, another target attacking creature can't be blocked this turn." On turn 3 it attacks with Bot1's Memnite
+# and Ornithopter. The trigger refuses the Dolphin itself, Bot2's Phyrexian Walker (a creature that is not attacking) and Bot2 (a player), and is aimed at the Ornithopter.
+# Bot2's Walker (0/3) cannot block the Ornithopter, but can block the Memnite, which it does.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Phase Dolphin
+Memnite
+Ornithopter
+Island
+Island x13
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phase Dolphin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phase Dolphin > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+! Bot1.Target(Bot1.Battlefield.Phase Dolphin)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+! Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot2.Block(Phyrexian Walker > Ornithopter)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Damage = 0

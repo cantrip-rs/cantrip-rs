@@ -1,0 +1,8 @@
+{
+  "name": "Raging Kronch",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "This creature can't attack alone."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Scion of the Wild",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Avatar",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Scion of the Wild's power and toughness are each equal to the number of creatures you control."
+}

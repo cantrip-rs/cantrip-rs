@@ -1,0 +1,42 @@
+# Sengir Bats {1}{B}{B}: in the main phase of turn 3 only 2 of the 3 mana the cost needs are on the battlefield, untapped (Mox Jet, Mox Jet), so the cast is offered but refused (Mana: short) and the card stays in hand (CR 601.2f, 106.1). The drawn Mox Pearl makes the 3rd; then it is cast and Sengir Bats is on the battlefield with its printed power and toughness.
+
+[Bot1 Deck]
+Sengir Bats
+Mox Jet
+Mox Jet
+Island
+Island
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Sengir Bats.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sengir Bats.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sengir Bats.Power = 1
+Bot1.Battlefield.Sengir Bats.Toughness = 2

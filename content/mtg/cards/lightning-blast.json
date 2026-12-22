@@ -1,0 +1,6 @@
+{
+  "name": "Lightning Blast",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Lightning Blast deals 4 damage to any target."
+}

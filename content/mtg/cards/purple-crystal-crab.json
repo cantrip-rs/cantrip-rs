@@ -1,0 +1,8 @@
+{
+  "name": "Purple-Crystal Crab",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Crab",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, draw a card."
+}

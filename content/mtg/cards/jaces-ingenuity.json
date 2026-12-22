@@ -1,0 +1,6 @@
+{
+  "name": "Jace's Ingenuity",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Draw three cards."
+}

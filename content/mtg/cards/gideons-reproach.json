@@ -1,0 +1,6 @@
+{
+  "name": "Gideon's Reproach",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Gideon's Reproach deals 4 damage to target attacking or blocking creature."
+}

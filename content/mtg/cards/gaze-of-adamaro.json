@@ -1,0 +1,6 @@
+{
+  "name": "Gaze of Adamaro",
+  "manaCost": "{2}{R}{R}",
+  "type": "Instant — Arcane",
+  "oracleText": "Gaze of Adamaro deals damage to target player equal to the number of cards in that player's hand."
+}

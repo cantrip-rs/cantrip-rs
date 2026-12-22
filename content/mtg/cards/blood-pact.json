@@ -1,0 +1,6 @@
+{
+  "name": "Blood Pact",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Target player draws two cards and loses 2 life."
+}

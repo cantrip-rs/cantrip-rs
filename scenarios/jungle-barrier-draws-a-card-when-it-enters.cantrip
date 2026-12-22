@@ -1,0 +1,34 @@
+# Jungle Barrier ({2}{G}{U}): "When this creature enters, draw a card." (CR 603.6a, 121.1). Bot1 casts four Moxen and the Barrier from a seven-card hand (the
+# Barrier, four Moxen and two Islands), leaving two cards in hand; the Barrier's enters trigger draws one, so Bot1 holds three.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Jungle Barrier
+Island x20
+
+[Bot2 Deck]
+Island x1
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jungle Barrier.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Jungle Barrier.Tapped = false

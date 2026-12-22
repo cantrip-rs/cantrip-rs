@@ -1,0 +1,69 @@
+# Spined Fluke, {2}{B} 5/1: its enters trigger makes its controller sacrifice one creature (CR 701.21), and a black regeneration
+# shield (CR 701.19) saves it from a Lightning Bolt. Turn 1: Ornithopter costs {2} from Island and Mox Jet. Turn 3: Mox Jet (B),
+# Mox Pearl (W) and Island (U) pay {2}{B}. Bot1 sacrifices Memnite (Ornithopter is kept) and regenerates with its Mox Jet's black.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Spined Fluke
+Memnite
+Ornithopter
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spined Fluke.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack = Spined Fluke
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+! Bot1.Choose(Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Memnite)
+? Bot1.Graveyard.Memnite.Power = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+! Bot1.Battlefield.Spined Fluke.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spined Fluke)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Spined Fluke.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spined Fluke.Tapped = true
+Bot1.Battlefield.Spined Fluke.Damage = 0
+Bot1.Graveyard.Memnite.Power = 1
+Bot2.Graveyard.Lightning Bolt.Colors = Red

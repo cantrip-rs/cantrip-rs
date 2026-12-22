@@ -1,0 +1,42 @@
+# War Horn ({3}): attacking creatures get +1/+0. Turn 1: Aviation Pioneer (Moxen) and its Thopter (1/1 flying). Turn 3: Mox Ruby, Island and
+# the drawn Island pay for War Horn; the Pioneer (1/2 -> 2/2) attacks alone for 2 (Bot2 20 -> 18). Its Thopter stays home.
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Aviation Pioneer
+War Horn
+Mox Ruby
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aviation Pioneer.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.War Horn.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aviation Pioneer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
