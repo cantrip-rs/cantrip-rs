@@ -1,0 +1,63 @@
+# Hookhand Mariner at night (CR 702.145c, 732.1): Bot2 casts Llanowar Elves on turn 2, so turn 3 is day. Bot1 casts no spell on turn 3,
+# so turn 4 is night and the Mariner turns over into Riphook Raider, 6/4 with Nightbound; the front is gone. Riphook "can't be blocked by
+# creatures with power 2 or less", so Llanowar Elves (power 1) is refused as a blocker and the 6 damage reaches Bot2 (20 to 14).
+
+[Bot1 Deck]
+Black Lotus
+Hookhand Mariner
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hookhand Mariner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Riphook Raider.Power = 6
+? Bot1.Battlefield.Riphook Raider.Toughness = 4
+? Bot1.Battlefield.Riphook Raider.Keywords = Nightbound
+? Bot1.Battlefield.Riphook Raider.Transformed = true
+? Bot1.Battlefield.Hookhand Mariner = (absent)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Night
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Riphook Raider > Bot2)
+[T5 Bot1.Blockers]
+! Bot2.Block(Llanowar Elves > Riphook Raider)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+DayNight = Night
+Bot1.Battlefield.Riphook Raider.Power = 6
+Bot1.Battlefield.Riphook Raider.Toughness = 4
+Bot1.Battlefield.Riphook Raider.Transformed = true
+Bot2.Life = 14
+Bot2.Battlefield = Forest; Llanowar Elves

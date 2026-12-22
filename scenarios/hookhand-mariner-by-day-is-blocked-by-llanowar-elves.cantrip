@@ -1,0 +1,54 @@
+# Hookhand Mariner by day (CR 702.145c): Bot1's Mariner enters on turn 1 and makes it day (CR 702.145d). Bot2 casts Llanowar Elves on
+# turn 2, so turn 3 stays day. The front face is a plain 4/4 with Daybound; its "can't be blocked by creatures with power 2 or less"
+# is on the back only, so Llanowar Elves (1/1, power 1) may block it. The Elves dies to 4 damage, the Mariner takes 1 and stays 4/4,
+# and no damage reaches Bot2 (20).
+
+[Bot1 Deck]
+Black Lotus
+Hookhand Mariner
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hookhand Mariner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Hookhand Mariner.Power = 4
+? Bot1.Battlefield.Hookhand Mariner.Toughness = 4
+? Bot1.Battlefield.Hookhand Mariner.Keywords = Daybound
+? Bot1.Battlefield.Hookhand Mariner.Transformed = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hookhand Mariner > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Llanowar Elves > Hookhand Mariner)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Hookhand Mariner.Power = 4
+Bot1.Battlefield.Hookhand Mariner.Toughness = 4
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 20
