@@ -3654,11 +3654,8 @@ impl DamagePlan {
         let player = affected(cx, &Proposal::Damage(*damage));
         (self.eligible.contains(&DamageScope::of(damage)) && !self.sourced.contains(&player)).then_some(player)
     }
-    /// `player` chooses which damage their shields prevent first (CR 615.7), if they have not yet: whether they had it to choose.
-    fn order_sources(&mut self, cx: &mut Cx, events: &[DamageEvent], player: PlayerId) -> bool {
-        if self.shields.is_empty() || self.sourced.contains(&player) {
-            return false;
-        }
+    /// `player` chooses which damage their shields prevent first (CR 615.7), as their turn for it comes (`unsourced`).
+    fn order_sources(&mut self, cx: &mut Cx, events: &[DamageEvent], player: PlayerId) {
         self.sourced.push(player);
         let places = |scopes: &[DamageScope]| -> Vec<usize> {
             scopes.iter().filter_map(|scope| events.iter().position(|e| DamageScope::of(e) == *scope)).collect()
@@ -3668,7 +3665,6 @@ impl DamagePlan {
         let scopes = |places: Vec<usize>| places.into_iter().map(|i| DamageScope::of(&events[i])).collect();
         self.order = scopes(plan.order);
         self.established = scopes(plan.established);
-        true
     }
     fn shields(cx: &Cx) -> Vec<u32> {
         cx.s()
@@ -3782,8 +3778,8 @@ fn damage_event_inner(
                         }
                     }
                 }
-                let player = affected(cx, &Proposal::Damage(events[at]));
-                if current.order_sources(cx, &events, player) {
+                if let Some(player) = current.unsourced(cx, &events[at]) {
+                    current.order_sources(cx, &events, player);
                     sourced = true;
                     break;
                 }

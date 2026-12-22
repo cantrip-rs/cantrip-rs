@@ -93,7 +93,7 @@ static OTHER: CardDef = CardDef {
 };
 static LASTING: CardDef = CardDef {
     name: "Asking order lasting",
-    granted_replacements: &[granted_replacement(ReplacementKind::Damage, damage_to_a_creature, no_damage, "no damage").optional(&MAY)],
+    granted_replacements: &[granted_replacement(ReplacementKind::Damage, damage_to_a_creature, no_damage, "no damage").optional(&MAY), granted_replacement(ReplacementKind::Damage, damage_to_a_creature, no_damage, "no damage")],
     granted_preventions: &[GrantedPreventionDef { hint: "prevent the next damage", damage: "damage", of_it: None, applies: all_damage, portion: None, then: None, gain_prevented: false, text: "" }],
     ..CardDef::BLANK
 };
@@ -218,6 +218,31 @@ fn a_shields_sources_are_chosen_after_an_earlier_players_replacements() {
     assert!(matches!(asked[1], Request { player: FIRST, kind: RequestKind::ChooseCards { .. }, .. }), "{asked:?}");
     assert!(asked[1..].iter().all(|r| r.player == FIRST));
     assert_eq!(asked.iter().filter(|r| matches!(r.kind, RequestKind::ChooseCards { .. })).count(), 1, "asked once");
+}
+
+/// An effect that asks nobody, on other damage dealt what is a player's, brings no choice of their shields' ahead of their turn.
+#[test]
+fn a_shields_sources_wait_for_an_earlier_players_choice_whatever_else_applies_to_its_players_damage() {
+    let mut game = game(&[]);
+    let sources = [0; 2].map(|_| put(&mut game, &CREATURE, FIRST, Zone::BATTLEFIELD));
+    let (theirs, actives) = (put(&mut game, &CREATURE, FIRST, Zone::BATTLEFIELD), put(&mut game, &CREATURE, ACTIVE, Zone::BATTLEFIELD));
+    let card = game.cards.id_of(&LASTING);
+    let effects = [
+        (FIRST, EffectKind::Prevention { card, index: 0, to: Target::Player(FIRST), shield: Shield::Next(1) }),
+        (FIRST, EffectKind::Replacement { card, index: 1, value: 0, into: Target::None, to: Target::Object(theirs) }),
+        (ACTIVE, EffectKind::Replacement { card, index: 0, value: 0, into: Target::None, to: Target::Object(actives) }),
+    ];
+    for (timestamp, (controller, kind)) in (1..).zip(effects) {
+        game.state.effect_push(ContinuousEffect { source: sources[0], affected: sources[0], controller, timestamp, duration: Duration::EndOfTurn, words: Words::NONE, kind });
+    }
+    let hits = [
+        (sources[0], Target::Object(theirs), 3),
+        (sources[0], Target::Player(FIRST), 3),
+        (sources[1], Target::Player(FIRST), 3),
+        (sources[0], Target::Object(actives), 3),
+    ];
+    let asked = questions(&game, |cx| { damage_together(cx, &hits); });
+    assert!(matches!(asked[..], [Request { player: ACTIVE, kind: RequestKind::May { .. }, .. }, Request { player: FIRST, kind: RequestKind::ChooseCards { .. }, .. }]), "{asked:?}");
 }
 
 #[test]
