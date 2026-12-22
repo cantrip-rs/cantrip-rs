@@ -1,0 +1,70 @@
+# Twisted Riddlekeeper: "Emerge {5}{C}{U}" (CR 702.119a) sacrificing Grizzly Bears (mana value 2) makes the total
+# {3}{C}{U}: five lands, Wastes for {C} and an Island for {U}. On turn 7 Bot1 has four lands, one short, so emerge is
+# refused. On turn 9 it emerges and taps Bot2's Memnite and its Island ("target permanents", lands too), each with a stun
+# counter (CR 122.1d). The trigger resolves while Twisted Riddlekeeper is still on the stack (CR 601.2i, 603.3).
+
+[Bot1 Deck]
+Forest
+Island
+Wastes
+Forest
+Island
+Grizzly Bears
+Twisted Riddlekeeper
+Forest x4
+Island x4
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Twisted Riddlekeeper.Cast(Ability: Emerge; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Twisted Riddlekeeper.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Island; Bot1.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Twisted Riddlekeeper = (absent)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Twisted Riddlekeeper.Power = 5
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Island.Tapped = true
+Bot2.Battlefield.Island.Counters.Stun = 1
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Mana =
+Stack.Count = 0

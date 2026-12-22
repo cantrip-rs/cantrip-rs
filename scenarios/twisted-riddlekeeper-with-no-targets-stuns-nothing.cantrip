@@ -1,0 +1,61 @@
+# Twisted Riddlekeeper's "tap up to two target permanents" with no target named (CR 115.1): Bot1 chooses none, so nothing of Bot2's is tapped or stunned.
+# Same board as the two-target scenario: Bot2 has Memnite and Ornithopter; emerges on turn 9 by sacrificing Grizzly Bears.
+[Bot1 Deck]
+Forest
+Island
+Wastes
+Forest
+Island
+Grizzly Bears
+Twisted Riddlekeeper
+Forest x4
+Island x4
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Twisted Riddlekeeper.Cast(Ability: Emerge; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Twisted Riddlekeeper.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Twisted Riddlekeeper.Power = 5
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Mana =
+Stack.Count = 0
