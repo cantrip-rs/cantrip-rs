@@ -1,0 +1,60 @@
+# Synchronized Spellcraft ({4}{R}, instant): 4 damage to target creature and X to its controller, X the creatures in your party. Cabal
+# Evangel (Cleric) is the party: X is 1. Bot2's Triton Shorethief (1/2) dies to the 4; Bot2 takes 1. Five mana from three Moxen, Swamp and
+# Mountain pays it on T3.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Cabal Evangel
+Synchronized Spellcraft
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Triton Shorethief
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Synchronized Spellcraft.Cast(Bot2.Battlefield.Triton Shorethief)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Triton Shorethief
+Bot2.Life = 19
