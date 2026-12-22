@@ -1,0 +1,75 @@
+# Surveyor's Scope in a three-player game. Bot1 has no land: it casts the Scope with Mox Pearl and Mox Jet for its {2}. Bot2 plays
+# two Islands (turns 2 and 5), two more lands than Bot1 (none), so it counts; Bot3 has one Island and two moxen, one land short, so it
+# does not. X is 1 on turn 7: Bot1 refuses two basic lands (Mountain; Plains) and Lightning Bolt, a non-land card, and finds the Forest, untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Surveyor's Scope
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Grizzly Bears
+Forest
+Lightning Bolt
+Mountain
+Plains
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x3
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Surveyor's Scope.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Surveyor's Scope.Activate
+! Bot1.Search(Mountain; Plains)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
