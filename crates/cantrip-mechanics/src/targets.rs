@@ -711,6 +711,12 @@ pub fn mana_value_is_x(q: &dyn Query, id: ObjectId) -> bool {
     q.announced_x().is_none_or(|x| q.mana_value(id) == x)
 }
 
+/// "With mana value X or less" in a target filter (CR 107.3a, 202.3): `mana_value_is_x`, the X announced being the most allowed and
+/// not the only one. Agadeem's Awakening, Fabrication Foundry, March of Otherworldly Light and Quillmane Baku print it.
+pub fn mana_value_is_x_or_less(q: &dyn Query, id: ObjectId) -> bool {
+    q.announced_x().is_none_or(|x| q.mana_value(id) <= x)
+}
+
 /// "A spell that targets only a single [thing]" (CR 115.1, 601.2c): the spell's stack item (on the stack, or as it last was when
 /// it has left it, CR 608.2h) and the one object that every target it was announced with is, however many times it is chosen. A
 /// player or a second object among the targets, or no target at all, disqualifies it (`None`). The caller adds its own

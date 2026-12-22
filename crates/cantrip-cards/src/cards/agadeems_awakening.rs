@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// A card in a graveyard with {X} in its cost has X of 0 (CR 202.3e), which `Query::mana_value` reads.
 fn creature_card_in_your_graveyard_with_mana_value_x_or_less(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     targets::card_in_your_graveyard(q, asker, t, &[CardType::Creature])
-        && t.object().is_some_and(|id| q.announced_x().is_none_or(|x| q.mana_value(id) <= x))
+        && t.object().is_some_and(|id| targets::mana_value_is_x_or_less(q, id))
 }
 
 pub static BACK: CardDef = CardDef {
