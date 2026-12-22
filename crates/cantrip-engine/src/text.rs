@@ -538,6 +538,7 @@ mod tests {
             "Cockatrice | Cockatrice | not in its text | -",
             "Forest | Forest | not in its text | -",
             "Homarid | Homarid | not in its text | -",
+            "Illusion | Illusion | not in its text | -",
             "Island | Island | not in its text | -",
             "Jackal, Genius Geneticist | Jackal | Then put a +1/+1 counter on [Jackal]. (The copy becomes a to | name",
             "Jackal, Genius Geneticist | Jackal | ll with mana value equal to [Jackal]'s power, copy that spel | name",
