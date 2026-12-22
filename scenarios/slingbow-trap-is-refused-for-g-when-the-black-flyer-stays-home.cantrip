@@ -1,0 +1,52 @@
+# Slingbow Trap: "If a black creature with flying is attacking". Bot2's Basilica Screecher (black, flying) stays home while
+# an Ornithopter and a Memnite attack: the {G} way is refused with {G} floating. For the full {3}{G}, "target attacking
+# creature with flying" is neither the Screecher (not attacking) nor the Memnite (no flying), only the Ornithopter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Slingbow Trap
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Basilica Screecher
+Ornithopter
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Basilica Screecher.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1; Memnite > Bot1)
+Bot1.Battlefield.Mox Emerald#1.Activate
+! Bot1.Hand.Slingbow Trap.Cast(Bot2.Battlefield.Ornithopter; Ability: Pay {G})
+? Bot1.Mana = {G}
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+! Bot1.Hand.Slingbow Trap.Cast(Bot2.Battlefield.Basilica Screecher)
+! Bot1.Hand.Slingbow Trap.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Slingbow Trap.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 19

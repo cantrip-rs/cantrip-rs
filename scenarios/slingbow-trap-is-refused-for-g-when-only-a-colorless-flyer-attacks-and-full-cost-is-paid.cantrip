@@ -1,0 +1,41 @@
+# Slingbow Trap: an attacking Ornithopter is colorless, so "a black creature with flying is attacking" is false and the {G} cost is
+# refused. Bot1's four Mox Emeralds then pay the full {3}{G} and destroy the Ornithopter, which is the only attacker and is a flyer.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Slingbow Trap
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter)
+Bot1.Battlefield.Mox Emerald#1.Activate
+! Bot1.Hand.Slingbow Trap.Cast(Bot2.Battlefield.Ornithopter; Ability: Pay {G})
+? Bot1.Mana = {G}
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Mox Emerald#4.Activate
+Bot1.Hand.Slingbow Trap.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Life = 20
