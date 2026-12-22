@@ -1,0 +1,47 @@
+# Bot1 controls Bot2's Memnite through Act of Treason as Lightning Bolt kills it: Cosmic Intervention exiles it, a permanent Bot1 controls, and it
+# returns under the control of its owner, Bot2.
+
+[Bot1 Deck]
+Cosmic Intervention
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosmic Intervention.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Cosmic Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Memnite = (absent)

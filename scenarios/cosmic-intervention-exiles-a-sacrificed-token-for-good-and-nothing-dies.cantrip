@@ -1,0 +1,51 @@
+# After Cosmic Intervention Bot1 sacrifices a Goblin token to Village Rites. It is exiled instead of dying, so Blood Artist does not trigger, and a
+# token in exile ceases to exist (CR 111.7): it does not come back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blood Artist
+Mox Pearl
+Mox Jet
+Cosmic Intervention
+Village Rites
+Dragon Fodder
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosmic Intervention.Foretell
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Cosmic Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Village Rites.Cast
+Bot1.Choose(Goblin Token#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Blood Artist; Goblin Token; Mox Jet; Mox Pearl
+Exile =

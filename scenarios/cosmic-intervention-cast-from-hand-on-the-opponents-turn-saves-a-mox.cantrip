@@ -1,0 +1,48 @@
+# Cosmic Intervention covers any permanent. Cast from hand for {3}{W} in response to Bot2's Disenchant on turn 2, it exiles Bot1's Mox Ruby, which
+# returns at the end step of the same turn, Bot2's.
+
+[Bot1 Deck]
+Cosmic Intervention
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Disenchant
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Mox Ruby)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cosmic Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Mox Ruby
+? Bot2.Graveyard = Disenchant
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Exile =
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Exile =
