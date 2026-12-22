@@ -1,0 +1,64 @@
+# Batterbone (living weapon): its ETB trigger creates a 0/0 Germ and attaches Batterbone to it, so the Germ is a 1/1 with vigilance
+# and lifelink once the trigger has resolved (checked in Bot2's upkeep on turn two). On turn three the Germ attacks, gains Bot1 one
+# life through lifelink (20 -> 21) and stays untapped (vigilance). Equip is sorcery speed: refused in the declare attackers step
+# with all five mana sources untapped. In the second main phase equipping the Ornithopter for {5} pays the whole pool (an empty
+# pool afterwards proves the cost) and moves Batterbone off the Germ, a 0/0 that dies (CR 704.5f); the Ornithopter becomes a 1/3
+# with flying, vigilance and lifelink. Before the equip the Ornithopter is a plain 0/2, so the Equipment's bonus is not spread.
+
+[Bot1 Deck]
+Batterbone
+Ornithopter
+Sol Ring
+Mox Jet
+Mox Pearl
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Batterbone.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Keywords = Lifelink; Vigilance
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Pass
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+! Bot1.Battlefield.Batterbone.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot1.Battlefield.Phyrexian Germ Token.Tapped = false
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Batterbone.Activate(Ornithopter; Ability: Equip)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield = Batterbone; Mox Jet; Mox Pearl; Ornithopter; Plains; Sol Ring
+Bot1.Battlefield.Batterbone.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Lifelink; Vigilance
