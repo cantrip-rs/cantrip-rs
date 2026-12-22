@@ -1,0 +1,41 @@
+# Shade of Trokair ({W}: +1/+1 until end of turn): the pump is activated before the haste attack on turn 9, so the
+# attacker is 2/2 and Bot2 takes 2 instead of 1. Same suspend line as the cast-free scenario.
+
+[Bot1 Deck]
+Plains
+Plains
+Shade of Trokair
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Shade of Trokair.Suspend
+? Bot1.Exile.Shade of Trokair.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Shade of Trokair.Counters.Time = 2
+[T7 Bot1.Main1]
+? Bot1.Exile.Shade of Trokair.Counters.Time = 1
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Shade of Trokair#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shade of Trokair.Toughness = 3
+Bot1.Attack(Shade of Trokair > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Shade of Trokair.Tapped = true
