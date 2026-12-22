@@ -1,0 +1,46 @@
+# Latchkey Faerie's prowl {2}{U} is open once a Faerie that is no Rogue, Scryb Sprites, has dealt combat damage to a player:
+# refused with three black mana, and {B} is left once the blue is there. As it enters Bot1 draws a card.
+
+[Bot1 Deck]
+Scryb Sprites
+Latchkey Faerie
+Gleemox x4
+Island
+Hill Giant
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Scryb Sprites.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Latchkey Faerie.Cast(Ability: Prowl)
+Bot1.Attack(Scryb Sprites > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Latchkey Faerie.Cast(Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Latchkey Faerie.Cast(Ability: Prowl)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Hand = Craw Wurm; Hill Giant; Island
+Bot1.Battlefield.Latchkey Faerie.Keywords = Flying
+Bot1.Battlefield.Latchkey Faerie.Power = 3
+Bot1.Battlefield.Latchkey Faerie.Toughness = 1
