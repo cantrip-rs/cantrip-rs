@@ -1,0 +1,44 @@
+# {1}{S} needs one snow mana: with two Swamps and Mox Jet untapped, Grim Draugr's activation is refused and it stays 3/2 with no
+# menace (CR 107.4h). Once a Snow-Covered Swamp is played, the same activation pays {1}{S}: 4/2 (CR 613.4c).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Grim Draugr
+Swamp
+Snow-Covered Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grim Draugr.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Grim Draugr.Activate(Cost: short)
+? Bot1.Battlefield.Grim Draugr.Power = 3
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Grim Draugr.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Draugr.Power = 4
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grim Draugr.Power = 4
+Bot1.Battlefield.Grim Draugr.Toughness = 2

@@ -1,0 +1,68 @@
+# {1}{S}: Grim Draugr gets +1/+0 and gains menace until end of turn (CR 611.2a, 702.111b). On turn 5 a Snow-Covered Swamp pays
+# {S} and a Swamp pays {1}: the 3/2 becomes 4/2, Bot2's lone Elite Vanguard can't block it, and Bot2 goes to 16. On turn 6 it is
+# 3/2 without menace.
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Mox Jet
+Grim Draugr
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Elite Vanguard
+Plains x26
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grim Draugr.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Grim Draugr.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grim Draugr.Power = 4
+? Bot1.Battlefield.Grim Draugr.Toughness = 2
+
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grim Draugr > Bot2)
+
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Elite Vanguard > Grim Draugr)
+
+[T5 Bot1.End]
+
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Life = 16
+Bot1.Battlefield.Grim Draugr.Power = 3
+Bot1.Battlefield.Grim Draugr.Keywords = (absent)
