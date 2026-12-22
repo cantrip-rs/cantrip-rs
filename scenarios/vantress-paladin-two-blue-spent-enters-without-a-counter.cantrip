@@ -1,0 +1,32 @@
+# Vantress Paladin: two blue mana (an Island and a Mox Sapphire) with a Mox Ruby and a Mox Pearl is two of blue: a 2/2 flier, no counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Vantress Paladin
+Island x10
+
+[Bot2 Deck]
+Swamp x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vantress Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vantress Paladin.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vantress Paladin.Power = 2
+Bot1.Battlefield.Vantress Paladin.Toughness = 2
+Bot1.Mana =
