@@ -1,0 +1,54 @@
+# Hope Tender's exert ability ({1}, {T}, Exert) untaps two target lands on turn 5: Bot1 taps two Forests, pays {1} with one of the two mana, and both
+# Forests untap. A creature, one land alone and three lands are each refused as the targets. The Tender is exerted, so it is still tapped on turn 7 and untaps on turn 9.
+
+[Bot1 Deck]
+Forest
+Hope Tender
+Forest x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hope Tender.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Hope Tender.Activate(Ability: Exert)
+! Bot1.Target(Bot1.Battlefield.Hope Tender)
+! Bot1.Target(Bot1.Battlefield.Forest#1)
+! Bot1.Target(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2; Bot1.Battlefield.Forest#3)
+Bot1.Target(Bot1.Battlefield.Forest#1; Bot1.Battlefield.Forest#2)
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Forest#1.Tapped = true
+? Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Forest#1.Tapped = false
+? Bot1.Battlefield.Forest#2.Tapped = false
+? Bot1.Exertions.Count = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Hope Tender.Tapped = true
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Hope Tender.Tapped = false
+
+[Expect]
+Turn = 9
