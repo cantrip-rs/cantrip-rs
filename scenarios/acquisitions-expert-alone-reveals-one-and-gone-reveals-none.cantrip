@@ -1,0 +1,61 @@
+# Acquisitions Expert counts the party as its ability resolves. On turn 1 the Expert, a Rogue, is a party of one: Bot2 reveals one card
+# of its own choice, Memnite, and that is the card discarded. The second Expert, on turn 3, comes down beside no other: Bot2's
+# Pyroclasm, cast on turn 2, killed the first, and Bot2 kills the second with Lightning Bolt in response to the trigger. The party is
+# then zero, and Bot2 reveals and discards nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Acquisitions Expert
+Acquisitions Expert
+Swamp
+Island x15
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Pyroclasm
+Lightning Bolt
+Memnite
+Counterspell
+Ornithopter
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Acquisitions Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Memnite; Counterspell)
+Bot2.Choose(Memnite)
+[T1 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acquisitions Expert.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Acquisitions Expert)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Hand = Counterspell; Ornithopter; Island
+Bot2.Graveyard = Lightning Bolt; Pyroclasm; Black Lotus; Memnite
