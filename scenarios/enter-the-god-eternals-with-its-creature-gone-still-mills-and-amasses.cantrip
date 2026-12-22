@@ -1,0 +1,45 @@
+# Enter the God-Eternals has two targets, each judged on its own (CR 608.2b). Bot2 kills the targeted Memnite with Shock in
+# response: no damage and no life, but Bot2 still mills four and Bot1 amasses Zombies 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Enter the God-Eternals
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Enter the God-Eternals.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard.Count = 6
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 4
