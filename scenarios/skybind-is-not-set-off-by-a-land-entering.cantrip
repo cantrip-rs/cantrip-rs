@@ -1,0 +1,62 @@
+# Skybind: its constellation trigger is for enchantments only, so a land entering does not trigger it. Turn 1 is as in
+# skybind-exiles-a-permanent-until-the-next-end-step: Skybind exiles Mox Jet, which returns at the end step of turn 1. Turn 3: Bot1 plays
+# Island; no trigger goes on the stack, so nothing else is exiled and Mox Jet stays on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Skybind
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skybind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Types = Artifact
+Bot1.Battlefield.Skybind.Types = Enchantment
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Mox Sapphire.Types = Artifact
+Bot1.Battlefield.Mox Ruby.Types = Artifact
+Bot1.Battlefield.Plains.Types = Land
+Bot1.Battlefield.Island.Types = Land
