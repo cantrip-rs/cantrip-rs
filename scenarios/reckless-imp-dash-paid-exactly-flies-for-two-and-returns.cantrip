@@ -1,0 +1,31 @@
+# Reckless Imp's dash {1}{B} (CR 702.109a): cast on turn 1 for its dash cost, paid exactly by a Swamp's {B} and Mox Pearl's generic (the
+# pool ends empty), it has haste and flies over for 2, and it is returned to its owner's hand at the beginning of the next end step.
+# With one Swamp alone the dash cast is refused.
+
+[Bot1 Deck]
+Reckless Imp
+Swamp
+Mox Pearl
+Island x4
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Reckless Imp.Cast(Ability: Dash; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reckless Imp.Cast(Ability: Dash)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Attack(Reckless Imp > Bot2)
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Swamp; Mox Pearl
+Bot1.Hand = Reckless Imp; Island; Island; Island; Island
