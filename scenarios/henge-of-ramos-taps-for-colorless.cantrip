@@ -1,0 +1,20 @@
+# Henge of Ramos: "{T}: Add {C}." (CR 605.1a) adds colorless. Its filter "{2}, {T}: Add one mana of any color." (CR 605.1a) is refused on turn 3
+# because Bot1 has no other mana to pay the 2; a refused activation taps nothing, so the land then taps for {C}.
+[Bot1 Deck]
+Henge of Ramos
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Henge of Ramos.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Henge of Ramos.Activate(Ability: #2; Mana: short)
+? Bot1.Battlefield.Henge of Ramos.Tapped = false
+Bot1.Battlefield.Henge of Ramos.Activate(Ability: #1)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Henge of Ramos.Tapped = true

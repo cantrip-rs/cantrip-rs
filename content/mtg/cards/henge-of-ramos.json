@@ -1,0 +1,5 @@
+{
+  "name": "Henge of Ramos",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Add one mana of any color."
+}
