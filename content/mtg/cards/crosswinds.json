@@ -1,0 +1,6 @@
+{
+  "name": "Crosswinds",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures with flying get -2/-0."
+}

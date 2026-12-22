@@ -1,0 +1,52 @@
+# Once Crosswinds is destroyed the flying Ornithopter is back to 0 power (CR 611.3b).
+[Bot1 Deck]
+Crosswinds
+Savannah Lions
+Black Lotus
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Disenchant
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crosswinds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Power = -2
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Crosswinds)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Crosswinds = (absent)
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Disenchant
