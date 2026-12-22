@@ -1,0 +1,45 @@
+# Cobra Trap: "If a noncreature permanent under your control was destroyed this turn by a spell or ability an opponent
+# controlled, you may pay {G} rather than pay this spell's mana cost." Before anything is destroyed the {G} way is refused
+# with {G} floating. Bot2's Shatter destroys Bot1's Mox Pearl; Bot1 pays {G} and creates four 1/1 green Snakes.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Cobra Trap
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Cobra Trap.Cast(Ability: Pay {G})
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cobra Trap.Cast(Ability: Pay {G})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Snake Token#1.Power = 1
+Bot1.Battlefield.Snake Token#1.Toughness = 1
+Bot1.Battlefield.Snake Token#1.Colors = Green
+Bot1.Battlefield.Snake Token#1.Types = Creature
+Bot1.Battlefield.Snake Token#4.Token = true
+Bot1.Graveyard = Cobra Trap; Mox Pearl

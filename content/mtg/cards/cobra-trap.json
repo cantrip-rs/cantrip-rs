@@ -1,0 +1,6 @@
+{
+  "name": "Cobra Trap",
+  "manaCost": "{4}{G}{G}",
+  "type": "Instant — Trap",
+  "oracleText": "If a noncreature permanent under your control was destroyed this turn by a spell or ability an opponent controlled, you may pay {G} rather than pay this spell's mana cost.\nCreate four 1/1 green Snake creature tokens."
+}

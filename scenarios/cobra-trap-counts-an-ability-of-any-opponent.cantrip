@@ -1,0 +1,37 @@
+# Cobra Trap: "by a spell or ability an opponent controlled". In a three-player game Bot3, not the next player after Bot1,
+# casts Reclamation Sage on turn 3, whose triggered ability destroys Bot1's Mox Pearl. Bot1 pays {G} and creates four
+# Snakes.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Cobra Trap
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Reclamation Sage
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Reclamation Sage.Cast
+Bot3.Target(Bot1.Battlefield.Mox Pearl)
+Bot3.Accept
+? Bot1.Graveyard = Mox Pearl
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cobra Trap.Cast(Ability: Pay {G})
+? Bot1.Mana =
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot3.Battlefield.Count = 1
