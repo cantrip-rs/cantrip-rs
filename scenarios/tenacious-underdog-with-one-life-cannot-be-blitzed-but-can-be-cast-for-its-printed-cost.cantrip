@@ -1,0 +1,48 @@
+# With 1 life Bot1 cannot pay the 2 life of Tenacious Underdog's blitz cost (CR 119.4). Cast for {1}{B} it is a plain 3/2:
+# no haste, no sacrifice at the end step, and no card when Bot2's Shock kills it. From the graveyard it may be cast only for
+# its blitz cost, which Bot1 still cannot pay.
+
+[Bot1 Deck]
+Tenacious Underdog
+Gleemox x4
+Island x2
+Island x12
+
+[Bot2 Deck]
+Shock
+Gleemox
+Forest x5
+Forest x12
+
+[Life]
+Bot1: 1
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Tenacious Underdog.Cast(Ability: Blitz; Cost: short)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tenacious Underdog.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tenacious Underdog.Keywords = (absent)
+? Bot1.Battlefield.Tenacious Underdog.Power = 3
+? Bot1.Battlefield.Tenacious Underdog.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Tenacious Underdog)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+! Bot1.Graveyard.Tenacious Underdog.Cast(Cost: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Tenacious Underdog
+Bot1.Life = 1

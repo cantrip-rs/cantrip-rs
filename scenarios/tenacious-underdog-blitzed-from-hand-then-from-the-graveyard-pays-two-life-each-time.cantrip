@@ -1,0 +1,58 @@
+# Tenacious Underdog's blitz costs {2}{B}{B} and 2 life: with one black among the first four mana it is refused, and {U} is
+# left once the second is there. It attacks, is sacrificed at the end step and draws a card. From the graveyard it may be
+# cast again for blitz (CR 702.152a, 601.3e): not in Bot2's upkeep, as it is a creature spell (CR 302.1), but in Bot1's next
+# main phase, for the same mana and 2 more life.
+
+[Bot1 Deck]
+Tenacious Underdog
+Gleemox x5
+Island
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Tenacious Underdog.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tenacious Underdog.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Tenacious Underdog > Bot2)
+[T2 Bot2.Upkeep]
+? Bot1.Graveyard = Tenacious Underdog
+? Bot1.Hand.Count = 2
+? Bot2.Life = 17
+! Bot1.Graveyard.Tenacious Underdog.Cast(Ability: Blitz)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Graveyard.Tenacious Underdog.Cast(Ability: Blitz)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+? Bot1.Life = 16
+? Bot1.Battlefield.Tenacious Underdog.Keywords = Haste
+Bot1.Attack(Tenacious Underdog > Bot2)
+[T3 Bot1.End]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Tenacious Underdog
+Bot1.Hand.Count = 4
+Bot1.Life = 16
