@@ -1,0 +1,54 @@
+# Harpoon Sniper: "target attacking or blocking creature", and X counts the Merfolk you control. On turn 4 Bot2's Elvish Warrior
+# attacks and its Merfolk stays home: the Merfolk is refused as a target, and the Warrior takes 1, since Bot1 controls one
+# Merfolk and Bot2's does not count (CR 109.5). On turn 5 that Merfolk blocks: the Warrior, tapped and not in combat, is
+# refused, and the blocker takes 1 and dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Harpoon Sniper
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Warrior
+Merfolk of the Pearl Trident
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Harpoon Sniper.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Warrior.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Elvish Warrior > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Harpoon Sniper.Activate(Bot2.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Battlefield.Harpoon Sniper.Activate(Bot2.Battlefield.Elvish Warrior)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Warrior.Damage = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Merfolk of the Pearl Trident > Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Harpoon Sniper.Activate(Bot2.Battlefield.Elvish Warrior)
+Bot1.Battlefield.Harpoon Sniper.Activate(Bot2.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Merfolk of the Pearl Trident; Black Lotus
+Bot2.Battlefield.Elvish Warrior.Damage = 0
+Bot1.Battlefield.Memnite.Damage = 0
