@@ -1,0 +1,6 @@
+{
+  "name": "Meteoric Mace",
+  "manaCost": "{4}{R}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +4/+0 and has trample.\nEquip {4}\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+}
