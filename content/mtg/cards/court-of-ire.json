@@ -1,0 +1,6 @@
+{
+  "name": "Court of Ire",
+  "manaCost": "{3}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, this enchantment deals 2 damage to any target. If you're the monarch, it deals 7 damage instead."
+}
