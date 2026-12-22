@@ -1,0 +1,61 @@
+# Rags // Riches, aftermath refusal (CR 702.127a): on T5 Bot1 has seven mana from Moxen and lands, enough for Riches's {5}{U}{U}, but the
+# card is in hand, so Riches is refused. Rags, the other half, is cast from hand with the same mana (positive control). Bot2's Grizzly
+# Bears from T2 dies to it, and the card goes to the graveyard whole, Riches never cast.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Rags // Riches
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Rags // Riches.Cast(Ability: Riches)
+Bot1.Hand.Rags // Riches.Cast(Ability: Rags)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Rags // Riches
+Bot1.Hand.Count = 1
