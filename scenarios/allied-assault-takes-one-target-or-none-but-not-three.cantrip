@@ -1,0 +1,44 @@
+# Allied Assault: "Up to two target creatures". With three creatures to choose from, all three at once are refused. The first is cast
+# on one Universal Automaton alone, which gets +2/+2 for the party of two; the second is cast with no target and does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Universal Automaton
+Universal Automaton
+Memnite
+Allied Assault
+Allied Assault
+Black Lotus
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Allied Assault.Cast
+! Bot1.Target(Universal Automaton#1; Universal Automaton#2; Memnite)
+Bot1.Target(Universal Automaton#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Allied Assault.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Universal Automaton#1.Power = 3
+Bot1.Battlefield.Universal Automaton#1.Toughness = 3
+Bot1.Battlefield.Universal Automaton#2.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard.Count = 5
