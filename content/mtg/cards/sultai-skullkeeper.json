@@ -1,0 +1,8 @@
+{
+  "name": "Sultai Skullkeeper",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Snake Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, mill two cards."
+}
