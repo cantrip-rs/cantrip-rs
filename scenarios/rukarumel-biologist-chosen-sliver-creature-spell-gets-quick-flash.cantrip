@@ -1,0 +1,80 @@
+# Rukarumel, Biologist (chose Sliver): "Slivers you control and nontoken creatures you control are the chosen type ... The same is true for
+# creature spells you control." On turn 1 Bot1 casts Rukarumel (all five moxes). On turn 4, during Bot2's turn, Bot2's Quick Sliver lets any
+# player cast Sliver spells with flash. Bot1's Grizzly Bears is a creature spell that Rukarumel makes a Sliver while on the stack, so Bot1
+# can cast it at instant speed on Bot2's turn and it resolves. Without the stack clause the Bears spell would not be a Sliver and the flash
+# cast would be refused.
+
+[Bot1 Deck]
+Rukarumel, Biologist
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rukarumel, Biologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Quick Sliver.Power = 1
+Bot2.Life = 20
+Bot1.Life = 20

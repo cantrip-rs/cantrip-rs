@@ -1,0 +1,80 @@
+# Rukarumel, Biologist: "The same is true for creature spells you control and creature cards you own that aren't on the
+# battlefield." The chosen type is Vampire. Bot1's Grizzly Bears is a Bear Vampire in hand, on the stack and, after Bot2's
+# Swords to Plowshares, in exile, and Llanowar Elves is a Vampire too in Bot1's library and, after Entomb, in the graveyard.
+# Bitterblossom, cast as a noncreature Faerie spell, stays a Faerie alone. Bot2's Bears are a Bear alone in hand and as a
+# spell.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Rukarumel, Biologist
+Grizzly Bears
+Entomb
+Bitterblossom
+Mountain
+Llanowar Elves
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Pearl
+Swords to Plowshares
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Forest)
+? Bot1.Hand.Grizzly Bears.Subtypes = Bear
+Bot1.Hand.Rukarumel, Biologist.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+? Bot1.Hand.Grizzly Bears.Subtypes = Bear; Vampire
+? Bot2.Hand.Grizzly Bears.Subtypes = Bear
+? Bot1.Library.Llanowar Elves.Subtypes = Druid; Elf; Vampire
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Llanowar Elves)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+? Stack.Grizzly Bears.Subtypes = Bear; Vampire
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bitterblossom.Cast(Ability: Without paying)
+? Stack.Bitterblossom.Subtypes = Faerie
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack.Grizzly Bears.Subtypes = Bear
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Exile.Grizzly Bears.Subtypes = Bear; Vampire
+Bot1.Graveyard.Llanowar Elves.Subtypes = Druid; Elf; Vampire
+Bot2.Battlefield.Grizzly Bears.Subtypes = Bear

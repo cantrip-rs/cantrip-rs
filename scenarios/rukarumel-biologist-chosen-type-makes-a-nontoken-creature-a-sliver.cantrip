@@ -1,0 +1,63 @@
+# Rukarumel, Biologist: "As Rukarumel enters, choose a creature type." and "Slivers you control and nontoken creatures you control are the
+# chosen type in addition to their other creature types." Bot1 chooses Sliver. Its Ornithopter (a nontoken creature, not a Sliver) becomes
+# a Sliver, so Predatory Sliver (drawn on turn 3, "Sliver creatures you control get +1/+1") pumps it: 0/2 -> 1/3.
+
+[Bot1 Deck]
+Rukarumel, Biologist
+Ornithopter
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Predatory Sliver
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rukarumel, Biologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Predatory Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Predatory Sliver.Power = 2
+Bot1.Battlefield.Rukarumel, Biologist.Power = 4
