@@ -1,0 +1,45 @@
+# Star Whale (Suspend 6-{1}{U}, CR 702.62a): 6 time counters on it when exiled on turn 3; one comes off at each of Bot1's
+# upkeeps; the last comes off on turn 15 and it is cast without paying its mana cost. It has haste, so it attacks that turn.
+
+[Bot1 Deck]
+Island
+Island
+Star Whale
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Star Whale.Suspend
+? Bot1.Exile.Star Whale.Counters.Time = 6
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Star Whale.Counters.Time = 5
+[T7 Bot1.Main1]
+? Bot1.Exile.Star Whale.Counters.Time = 4
+[T9 Bot1.Main1]
+? Bot1.Exile.Star Whale.Counters.Time = 3
+[T11 Bot1.Main1]
+? Bot1.Exile.Star Whale.Counters.Time = 2
+[T13 Bot1.Main1]
+? Bot1.Exile.Star Whale.Counters.Time = 1
+[T15 Bot1.Upkeep]
+Bot1.Accept
+[T15 Bot1.Main1]
+Bot1.Pass
+? Bot1.Battlefield.Star Whale.Keywords = Flying; Haste; Suspend; Vigilance
+Bot1.Attack(Star Whale > Bot2)
+[T15 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Star Whale.Tapped = false
