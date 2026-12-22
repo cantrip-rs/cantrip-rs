@@ -1,0 +1,87 @@
+# Taunting Sliver enters and its own trigger goads (CR 701.15) a creature an opponent controls: not Bot1's Memnite, but Bot2's.
+# Then Bot1's Metallic Sliver enters and goads Bot3's Metallic Sliver. Bot1's Memnite and Bot3's second Metallic Sliver trigger
+# nothing. On turn 2 Bot2's Memnite can't attack Bot1 while it could attack Bot3, and on turn 3 Bot3's Metallic Sliver must
+# turn on Bot2. On Bot1's next turn neither is goaded.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Taunting Sliver
+Metallic Sliver
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Metallic Sliver
+Mox Jet
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot3.Choose(Metallic Sliver)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Taunting Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.GoadedBy = Bot1
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3.Battlefield.Metallic Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Metallic Sliver.GoadedBy = Bot1
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack(Memnite > Bot1)
+Bot2.Attack(Memnite > Bot3)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Metallic Sliver.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot3.DeclareAttackers]
+! Bot3.Attack(Metallic Sliver#1 > Bot1)
+Bot3.Attack(Metallic Sliver#1 > Bot2)
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
+Bot2.Battlefield.Memnite.GoadedBy = (absent)
+Bot3.Battlefield.Metallic Sliver#1.GoadedBy = (absent)

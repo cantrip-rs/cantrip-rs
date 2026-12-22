@@ -1,0 +1,60 @@
+# Firdoch Core, a Sliver but no creature, triggers nothing as it enters. Artificial Evolution changes Taunting Sliver's word
+# Sliver to Construct (CR 612.2): Metallic Sliver enters and nothing triggers; Memnite, a Construct, goads Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Taunting Sliver
+Firdoch Core
+Artificial Evolution
+Metallic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Taunting Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Taunting Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Construct)
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.GoadedBy = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Grizzly Bears.GoadedBy = Bot1
