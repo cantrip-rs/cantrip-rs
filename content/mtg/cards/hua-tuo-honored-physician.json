@@ -1,0 +1,8 @@
+{
+  "name": "Hua Tuo, Honored Physician",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Human",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Put target creature card from your graveyard on top of your library. Activate only during your turn, before attackers are declared."
+}
