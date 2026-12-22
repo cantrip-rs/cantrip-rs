@@ -1,0 +1,46 @@
+# Child of the Pack's activated ability, "{2}{R}{G}: Create a 2/2 green Wolf creature token." Four Black Lotus on turn 1 make
+# twelve mana (six red, six green). The Child is cast with {2}{R}{G}, then one activation of the same cost is paid in the same
+# main phase, since mana empties between steps. Bot2 casts Black Lotus on turn 2, so turn 3 stays day. Bot1 then has a
+# 2/2 green Wolf token (CR 111.1, 111.4), and the Child is still on the battlefield.
+
+[Bot1 Deck]
+Black Lotus x4
+Child of the Pack
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#4.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Child of the Pack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Child of the Pack.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Child of the Pack.Power = 2
+? Bot1.Battlefield.Wolf Token.Power = 2
+? Bot1.Battlefield.Wolf Token.Toughness = 2
+? Bot1.Battlefield.Wolf Token.Colors = Green
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Child of the Pack.Power = 2
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Toughness = 2

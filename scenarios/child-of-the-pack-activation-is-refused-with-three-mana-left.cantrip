@@ -1,0 +1,40 @@
+# Child of the Pack's activation, "{2}{R}{G}", needs four mana (CR 602.2b, 601.2f). Two Black Lotus and a Forest make seven mana
+# on turn 1 (three red, three green, one green from the Forest). The Child is cast with {2}{R}{G}, leaving three mana in the pool,
+# so the activation is refused: a fourth mana is what it lacks. Bot2 casts Black Lotus on turn 2, so turn 3 stays day, and no
+# Wolf token exists on turn 3.
+
+[Bot1 Deck]
+Black Lotus x2
+Child of the Pack
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Child of the Pack.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Child of the Pack.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Child of the Pack.Power = 2
+? Bot1.Battlefield.Wolf Token = (absent)
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Child of the Pack.Power = 2

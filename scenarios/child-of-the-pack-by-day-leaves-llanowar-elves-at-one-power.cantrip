@@ -1,0 +1,48 @@
+# Child of the Pack, the daybound front face (2/5, "{2}{R}{G}: Create a 2/2 green Wolf creature token."), cast with two Black
+# Lotus on turn 1, so it is day from its entry (CR 702.145d). Bot2 casts Black Lotus on turn 2, so turn 3 stays day. On turn 3
+# Bot1 plays a Forest and casts Llanowar Elves: by day, the front face has no "other creatures you control get +1/+0", so the
+# Elves is 1/1, not 2/1 (the back face's static must not reach the front).
+
+[Bot1 Deck]
+Black Lotus x2
+Child of the Pack
+Llanowar Elves
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Child of the Pack.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Child of the Pack.Power = 2
+? Bot1.Battlefield.Child of the Pack.Toughness = 5
+? Bot1.Battlefield.Child of the Pack.Keywords = Daybound
+? Bot1.Battlefield.Child of the Pack.Transformed = (absent)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Child of the Pack.Power = 2
+Bot1.Battlefield.Child of the Pack.Toughness = 5
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

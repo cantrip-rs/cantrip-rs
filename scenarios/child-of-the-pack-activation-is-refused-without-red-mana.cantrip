@@ -1,0 +1,64 @@
+# Child of the Pack, "{2}{R}{G}: Create a 2/2 green Wolf creature token." (CR 602.2b): on turn 3 four mana with no red in it is refused,
+# and on turn 5 exactly {R}{G}{C}{C} pays for one Wolf and leaves the pool empty.
+
+[Bot1 Deck]
+Black Lotus x2
+Child of the Pack
+Sol Ring
+Forest
+Mox Emerald
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus x2
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Child of the Pack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {G}{G}{C}{C}
+! Bot1.Battlefield.Child of the Pack.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? DayNight = Day
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Child of the Pack.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+DayNight = Day
+Bot1.Battlefield.Wolf Token.Power = 2
+Bot1.Battlefield.Wolf Token.Toughness = 2
+Bot1.Battlefield.Wolf Token#2 = (absent)
