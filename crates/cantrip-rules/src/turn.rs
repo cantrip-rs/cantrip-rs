@@ -2402,7 +2402,7 @@ fn combat_damage(cx: &mut Cx) -> R<()> {
     let attackers = attackers_dealing_now(cx, first_strike_step);
     let blockers = blockers_dealing_now(cx, first_strike_step);
 
-    let assignments = assign_combat_damage(cx, &attackers, &blockers)?;
+    let assignments = cx.at_once(|cx| assign_combat_damage(cx, &attackers, &blockers))?;
     deal_combat_damage(cx, &assignments);
     Ok(())
 }
@@ -2463,7 +2463,7 @@ fn blocker_divisions(cx: &Cx, blockers: &[ObjectId]) -> Vec<(PlayerId, DamageDiv
 /// its divisions asked of them. A player who leaves the game as one is asked (CR 104.3a) takes what is theirs with them (CR
 /// 800.4a), and what is still to be announced is worked out again without it (CR 800.4e). What was assigned by then is, and
 /// is dealt with the rest (CR 510.2), though its source has left - to whatever is still there to be dealt it
-/// (`ops::damage_source_order`).
+/// (`ops::damage_source_order`). Each player knows the divisions announced before theirs (CR 101.4b, `Cx::at_once`).
 fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectId]) -> R<Vec<(ObjectId, Target, u32)>> {
     let divisions_now = |cx: &Cx| {
         let mut divisions = attacker_divisions(cx, attackers);
@@ -2499,6 +2499,19 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
             divisions.iter().filter(|(by, d)| *by == player && !divided.contains(&d.source)).map(|(_, d)| d.clone()).collect();
         divided.extend(mine.iter().map(|d| d.source));
         if let Some(Answer::Shares(shares)) = cx.ask_rule(player, RequestKind::AssignCombatDamage { divisions: mine })? {
+            if cx.publishes_choices_of(player) {
+                for &(source, to, amount) in shares.iter().filter(|share| share.2 > 0) {
+                    let to = to.map_or_else(|| attackers.iter().find(|a| a.id == source).map_or(Target::None, |a| a.target), Target::Object);
+                    let assigned = match to {
+                        Target::Object(object) => ChoiceMade::Object(object),
+                        Target::Player(p) => ChoiceMade::Player(p),
+                        Target::Ability(_) | Target::None => continue,
+                    };
+                    for choice in [assigned, ChoiceMade::Number(amount)] {
+                        cx.tell_choice(Event::Chose { player, source, choice, to: ChosenTo::AssignDamage });
+                    }
+                }
+            }
             chosen.extend(shares);
         }
     }
@@ -2537,6 +2550,12 @@ fn blocker_would_assign(cx: &Cx, blocker: ObjectId) -> bool {
 #[cold]
 #[inline(never)]
 fn combat_damage_announced_in_turn(cx: &mut Cx, first_strike_step: bool) -> R<()> {
+    let assignments = cx.at_once(|cx| assignments_in_turn(cx, first_strike_step))?;
+    deal_combat_damage(cx, &assignments);
+    Ok(())
+}
+
+fn assignments_in_turn(cx: &mut Cx, first_strike_step: bool) -> R<Vec<(ObjectId, Target, u32)>> {
     let would: Vec<ObjectId> =
         attackers_dealing_now(cx, first_strike_step).iter().filter(|a| attacker_would_assign(cx, a)).map(|a| a.id).collect();
     for creature in would {
@@ -2552,8 +2571,7 @@ fn combat_damage_announced_in_turn(cx: &mut Cx, first_strike_step: bool) -> R<()
     }
     let blockers = blockers_dealing_now(cx, first_strike_step);
     assignments.extend(assign_combat_damage(cx, &[], &blockers)?);
-    deal_combat_damage(cx, &assignments);
-    Ok(())
+    Ok(assignments)
 }
 
 /// CR 510.1/800.4e: assignments are legal before damage or its replacements are attempted.

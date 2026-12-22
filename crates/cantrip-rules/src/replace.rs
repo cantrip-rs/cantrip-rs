@@ -1495,12 +1495,31 @@ fn choose_among(cx: &mut Cx, proposal: &Proposal, found: &[Candidate], parts: &[
             _ => ObjectId::NONE,
         }),
         to: ChosenTo::ApplyFirst,
-        shape: crate::Shape::Effects(sets.iter().map(|&(i, _)| effect_chosen(cx, proposal, &found[i])).collect()),
+        shape: crate::Shape::Effects(effects_chosen(cx, proposal, sets.iter().map(|&(i, _)| found[i]))),
     });
     match cx.ask_publishing(player, ask, publishes) {
         Ok(Answer::Index(i)) if (i as usize) < sets.len() => Some(sets[i as usize].0),
         _ => Some(0),
     }
+}
+
+/// Whether `z` moves a card out of a hidden zone to somewhere other than the battlefield: it may still be unseen once it has
+/// moved (a card discarded with Library of Leng), so nothing told of the event may say which card it is (CR 101.4a).
+fn may_stay_hidden(cx: &Cx, z: &ZoneChange) -> bool {
+    cx.s().obj(z.object).zone.kind().is_hidden() && !z.to.is(ZoneKind::Battlefield)
+}
+
+/// The effects `offered` for `proposal`, each as a player's choice of it is told. Of a card that may stay hidden, its own effect
+/// (madness) is no part of what is told, nor that there was a choice where it is one of only two effects: a card without one would
+/// have had none.
+fn effects_chosen(cx: &Cx, proposal: &Proposal, offered: impl Iterator<Item = Candidate> + Clone) -> Vec<Option<(ChoiceMade, Option<u32>)>> {
+    let hidden = match proposal {
+        Proposal::ZoneChange(z) if may_stay_hidden(cx, z) => Some(z.object),
+        _ => None,
+    };
+    let told = |c: &Candidate| hidden != Some(c.source);
+    let chooses = hidden.is_none() || offered.clone().filter(told).count() > 1;
+    offered.map(|c| (chooses && told(&c)).then(|| effect_chosen(cx, proposal, &c))).collect()
 }
 
 /// The effect `c` as a player's choice of it is told (`ChoiceMade::Effect`), and the number its hint names, if any.
@@ -1527,7 +1546,18 @@ fn takes(cx: &mut Cx, you: PlayerId, source: ObjectId, question: &'static Questi
         Some(Proposal::ZoneChange(z)) => Purpose::AskMove(question, z.object),
         _ => Purpose::Ask(question),
     };
-    !matches!(cx.ask_told(you, RequestKind::May { source, purpose }), Ok(Answer::No))
+    let ask = RequestKind::May { source, purpose };
+    // An effect of something everyone sees, asked of whatever card it is (Library of Leng), says nothing of which card that is:
+    // what is chosen is known, the card is not (CR 101.4a-b). A hidden card's own effect (a commander's) would say it.
+    let publishes = match about {
+        Some(Proposal::ZoneChange(z)) if may_stay_hidden(cx, z) => {
+            (cx.publishes_choices_of(you) && !cx.s().obj(source).zone.kind().is_hidden())
+                .then_some(crate::Publishes { source, to: ChosenTo::Choose, shape: crate::Shape::May(Target::Object(z.object)) })
+        }
+        _ if cx.publishes_choices_of(you) => crate::publishes(cx.s(), &ask),
+        _ => None,
+    };
+    !matches!(cx.ask_publishing(you, ask, publishes), Ok(Answer::No))
 }
 
 /// Runs what an effect does to the game besides reshaping the event (`ReplacementThen`): the modified event, every part of

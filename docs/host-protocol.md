@@ -638,7 +638,12 @@ what it does, `Number` the number that text names where the effect fixed one, an
 none for a player's own; an effect of a card the seat may not look at is `ViewHandle.None` with neither text nor number, which
 would say what the card is; for the event effects apply to first, a change of life is the option ("gain 3 life") with no object,
 and a permanent the object with no option. With `May`, `Objects` or `Players` is what the question was about where that is not
-its source.
+its source. Of a card that moves from a hidden zone and may stay unseen (one discarded with Library of Leng), its own effect is
+never told, nor that there was a choice of what applies first where it is one of only two.
+
+How each player divides combat damage (CR 510.1) is sent as the next player with a division to make is asked: an event for each
+thing assigned any, `Source` the creature dealing it, `Objects` or `Players` the one thing it is assigned to, `Number` how much,
+`Purpose` `Choose`.
 
 **A bounded X paid as a spell or ability resolves.** Protocol 252 adds `MostX` (key 24) to `UnlessPaysPromptMessage`:
 while `ChoosingX`, the most X may be where the card's text bounds it ("X can't be greater than the amount of life you

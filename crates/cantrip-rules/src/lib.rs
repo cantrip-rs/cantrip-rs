@@ -1866,8 +1866,9 @@ pub(crate) enum Shape {
     /// Each label as the choice it is: a card's, in the words of the text offering it (`Label::WordedCard`) as the player is
     /// asked, or a card name.
     Options(Vec<Option<ChoiceMade>>),
-    /// The effects offered, each with the number its hint names, if any (`RequestKind::ChooseReplacement`).
-    Effects(Vec<(ChoiceMade, Option<u32>)>),
+    /// The effects offered, each with the number its hint names, if any (`RequestKind::ChooseReplacement`); none for one whose
+    /// choice is told to nobody (`replace::effects_chosen`).
+    Effects(Vec<Option<(ChoiceMade, Option<u32>)>>),
     Events(Vec<ReplacementOccurrence>),
 }
 
@@ -2508,7 +2509,7 @@ impl<'a> Cx<'a> {
             (Shape::Quality, Answer::Name(Some(card))) => chose(self, ChoiceMade::Name(*card)),
             (Shape::Quality, Answer::Subtype(subtype)) => chose(self, ChoiceMade::Subtype(*subtype)),
             (Shape::Effects(effects), Answer::Index(i)) => {
-                if let Some(&(effect, value)) = effects.get(usize::from(*i)) {
+                if let Some(&Some((effect, value))) = effects.get(usize::from(*i)) {
                     chose(self, effect);
                     if let Some(n) = value {
                         chose(self, ChoiceMade::Number(n));
@@ -3644,7 +3645,7 @@ fn changes_zones(purpose: Purpose) -> bool {
         | ChosenTo::PutOnBottom
         | ChosenTo::PutIntoGraveyard => true,
         // What is kept is what does not move.
-        ChosenTo::Choose | ChosenTo::Keep | ChosenTo::Tap | ChosenTo::Untap | ChosenTo::Reveal | ChosenTo::Vote | ChosenTo::ApplyFirst => false,
+        ChosenTo::Choose | ChosenTo::Keep | ChosenTo::Tap | ChosenTo::Untap | ChosenTo::Reveal | ChosenTo::Vote | ChosenTo::ApplyFirst | ChosenTo::AssignDamage => false,
     }
 }
 

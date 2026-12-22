@@ -1252,6 +1252,29 @@ mod tests {
         }
     }
 
+    /// Which of two effects applies first to a discarded card is asked only where there are two: that one of them is the card's
+    /// own (madness) would say which card it is, and Library of Leng puts it on top of the library unrevealed (CR 101.4a). The
+    /// Library's own question is asked of any card: what was chosen is known to the player asked after (CR 101.4b).
+    #[test]
+    fn an_effect_of_a_discarded_card_that_stays_hidden_is_not_told_of() {
+        let text = "[Bot1 Deck]\nLibrary of Leng\nBlack Lotus\nMox Jet\nLiliana of the Veil\nBasking Rootwalla\nIsland x20\n\
+            [Bot2 Deck]\nLibrary of Leng\nIsland x20\n\
+            [Actions]\nBot1.Hand.Mox Jet.Cast\nBot1.Battlefield.Mox Jet.Activate\nBot1.Hand.Library of Leng.Cast\nBot1.Hand.Black Lotus.Cast\n\
+            [T2 Bot2.Main1]\nBot2.Hand.Island.Play\nBot2.Battlefield.Island.Activate\nBot2.Hand.Library of Leng.Cast\n\
+            [T3 Bot1.Main1]\nBot1.Battlefield.Black Lotus.Activate(Color: Black)\nBot1.Hand.Liliana of the Veil.Cast\n\
+            Bot1.Battlefield.Liliana of the Veil.Activate(Ability: Each player)\nBot1.Choose(Basking Rootwalla)\nBot2.Choose(Island)\n\
+            Bot1.Replace(Library of Leng)\nBot1.Accept\nBot2.Accept\n[Expect]\nBot1.Library.Top = Basking Rootwalla\n";
+        let steps = steps_driving(text, &[1, 2]);
+        assert_eq!(steps.last().unwrap()["Scenario"]["Verdict"]["Passed"], true, "{}", steps.last().unwrap()["Scenario"]);
+        let heard = heard_in(&steps);
+        for seat in ["0", "2"] {
+            let chosen: Vec<&Value> = heard[seat].iter().filter(|e| e["$type"] == "ChoiceMadeEvent" && e["Player"] == 1).collect();
+            assert!(chosen.iter().all(|e| e["Purpose"] != "OrderSimultaneous"), "{chosen:?}");
+            let on_top: Vec<&&Value> = chosen.iter().filter(|e| e["May"] == true).collect();
+            assert!(matches!(on_top[..], [e] if e["Objects"] == json!([0]) && e["Source"] != 0), "{chosen:?}");
+        }
+    }
+
     /// What the active player chose for the permanent Show and Tell puts in for them reaches the other seat with the question
     /// about theirs (CR 101.4b), though nothing of the event is published yet; it is told once, and not of which card, still
     /// in the chooser's hand (CR 101.4a).

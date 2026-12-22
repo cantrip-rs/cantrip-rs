@@ -716,7 +716,7 @@ pub enum Event {
     /// sacrificed together), recorded the moment they made it: every player knows it from then on, as the players choosing
     /// after them do (CR 101.4b). Inside `Game::choosing_in_turn`, and of what one event asks several players before any of it
     /// happens - how permanents enter, which replacement effect applies first, whether an optional one does, which damage a
-    /// shield prevents, which legend is kept - where a choice is recorded as another player is about to be asked, and the
+    /// shield prevents, which legend is kept, how combat damage is divided - where a choice is recorded as another player is about to be asked, and the
     /// last player's not at all: what happens next shows it. One player's choice as their own spell or ability
     /// resolves is announced by nothing but what it does, and a choice made in secret is never asked inside it. One record for
     /// each object, player, quality, option or number chosen (`ChoiceMade`), one for a choice that chose nothing, one for a
@@ -786,6 +786,9 @@ pub enum ChosenTo {
     Vote,
     /// The effect that applies first, or the event effects apply to first (CR 616.1).
     ApplyFirst,
+    /// What a creature, the record's source, assigns combat damage to as its player divides it (CR 510.1): one record, with
+    /// the `Number` it assigns after it, for each thing assigned any.
+    AssignDamage,
 }
 
 impl ChosenTo {

@@ -304,6 +304,9 @@ public sealed class LogWriterTests
                 "You choose [Island] first.",
                 "Bot 2 chooses yes for [Swamp] about [Island].",
                 "Bot 2 chooses no for [Swamp] about you.",
+                "Bot 2 chooses yes for [Swamp] about a card.",
+                "Bot 2 assigns 2 combat damage from [Swamp] to [Island].",
+                "You assign 1 combat damage from [Swamp] to Bot 2.",
             ],
             Lines(
                 new ChoiceMadeEvent { Player = Rival, Options = ["Bear"] },
@@ -312,7 +315,10 @@ public sealed class LogWriterTests
                 new ChoiceMadeEvent { Player = Me, Options = ["gain 3 life"], Purpose = First },
                 new ChoiceMadeEvent { Player = Me, Objects = [Hidden], Purpose = First },
                 new ChoiceMadeEvent { Player = Rival, Source = Swamp, Objects = [Hidden], May = true },
-                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Players = [Me], May = false }));
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Players = [Me], May = false },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Objects = [ViewHandle.None], May = true },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Objects = [Hidden], Number = 2, Purpose = CardChoicePurposeView.Choose },
+                new ChoiceMadeEvent { Player = Me, Source = Swamp, Players = [Rival], Number = 1, Purpose = CardChoicePurposeView.Choose }));
     }
 
     private static List<string> Lines(params GameEventView[] events) =>

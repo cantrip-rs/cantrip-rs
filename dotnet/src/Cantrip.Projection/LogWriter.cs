@@ -301,6 +301,14 @@ public static class LogWriter
                 return $"{Does(chose.Player, "choose", "chooses")} {(yes ? "yes" : "no")}{For()}{of}.";
             }
 
+            // How a creature's combat damage is divided (CR 510.1): one line for each thing it is assigned to.
+            if (chose.Number is { } damage && chose.Objects.Count + chose.Players.Count == 1)
+            {
+                string assignedTo = chose.Players.Count == 1 ? Seated(chose.Players[0]) : Known(chose.Objects[0]) ? Card(chose.Objects[0]) : "a card";
+                string from = chose.Source.IsNone ? string.Empty : $" from {Card(chose.Source)}";
+                return $"{Does(chose.Player, "assign", "assigns")} {damage} combat damage{from} to {assignedTo}.";
+            }
+
             List<string> chosen = [.. chose.Objects.Where(Known).Select(Card)];
             int unseen = chose.Objects.Count(handle => !Known(handle));
             if (unseen > 0)

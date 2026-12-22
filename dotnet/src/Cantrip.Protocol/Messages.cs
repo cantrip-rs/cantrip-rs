@@ -265,7 +265,8 @@ public sealed class SurveilledEvent : GameEventView
 /// CR 101.4a); the <see cref="Players"/> chosen; the <see cref="Options"/> chosen of the card's own answers, by their text, or
 /// the colors, card name or subtype; the <see cref="Number"/> chosen; with <see cref="Paid"/>, whether a payment the resolution asked of the player was made
 /// or declined (CR 118.12); with <see cref="May"/>, whether a "you may" was answered yes, the object or player being what it
-/// was about where that is not the source. All of them empty is a choice that
+/// was about where that is not the source. A <see cref="Number"/> with one object or player, <see cref="Purpose"/>
+/// <see cref="CardChoicePurposeView.Choose"/>, is the combat damage <see cref="Source"/> assigns it (CR 510.1). All of them empty is a choice that
 /// chose nothing ("you may put a card from your hand onto the battlefield").
 /// </summary>
 [MessagePackObject]

@@ -435,6 +435,13 @@ public static class GameText
             return $"{Seat(client, chose.Player)} chose to apply {applied}{value} first{source}.";
         }
 
+        // How a creature's combat damage is divided (CR 510.1), a line for each thing it is assigned to.
+        if (chose.Number is { } damage && chose.Objects.Count + chose.Players.Count == 1)
+        {
+            string assignedTo = chose.Players.Count == 1 ? Seat(client, chose.Players[0]) : Named(client, chose.Objects[0]);
+            return $"{Seat(client, chose.Player)} assigned {damage} combat damage from {Named(client, chose.Source)} to {assignedTo}.";
+        }
+
         List<string> chosen =
         [
             .. chose.Objects.Select(card => card == ViewHandle.None ? "a card" : Named(client, card)),

@@ -2613,7 +2613,8 @@ pub struct SurveilledEvent {
 /// answer: the `objects` chosen, each none to a seat that may not see which card it is (a card in a hand: it was chosen face
 /// down, CR 101.4a), for `purpose`; the `players` chosen; the `options` chosen of the card's own answers, by their text, or the
 /// colors, card name or subtype; the `number` chosen; with `paid`, whether a payment the resolution asked of the player was made or declined (CR 118.12); with
-/// `may`, whether a "you may" was answered yes, the object or player being what it was about where not the source. All of them empty is a choice that chose nothing ("you may put a card from
+/// `may`, whether a "you may" was answered yes, the object or player being what it was about where not the source. A `number` with one object or player, `purpose` `Choose`,
+/// is the combat damage `source` assigns it (CR 510.1). All of them empty is a choice that chose nothing ("you may put a card from
 /// your hand onto the battlefield").
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "PascalCase")]

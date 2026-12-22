@@ -265,10 +265,11 @@ impl Tracker {
             Event::Chose { player, source, choice, to } => {
                 // The records of one answer come one after another: an object, player or option chosen joins the line of the
                 // one before it from the same question; a number or a payment is a line of its own.
-                // The number an effect's hint names is of that effect's line.
-                let of_effect = matches!(choice, ChoiceMade::Number(_)) && to == ChosenTo::ApplyFirst;
+                // The number an effect's hint names is of that effect's line, and the combat damage assigned of what it is assigned to.
+                let own_line = matches!(to, ChosenTo::ApplyFirst | ChosenTo::AssignDamage);
+                let of_line = matches!(choice, ChoiceMade::Number(_)) && own_line;
                 let several = matches!(choice, ChoiceMade::Object(_) | ChoiceMade::Player(_) | ChoiceMade::Option(..) | ChoiceMade::Color(_) | ChoiceMade::Name(_) | ChoiceMade::Subtype(_));
-                let joins = (of_effect || several && to != ChosenTo::ApplyFirst)
+                let joins = (of_line || several && !own_line)
                     && matches!(out.last(), Some(Proto::Chose { player: p, source: s, to: t, objects, players, options, number: None, paid: None, may: None })
                         if *p == player && *s == source && *t == to && !(objects.is_empty() && players.is_empty() && options.is_empty()));
                 if !joins {
@@ -479,6 +480,7 @@ fn chosen_to_view(to: ChosenTo) -> CardChoicePurposeView {
         ChosenTo::Reveal => V::Reveal,
         ChosenTo::Vote => V::Vote,
         ChosenTo::ApplyFirst => V::OrderSimultaneous,
+        ChosenTo::AssignDamage => V::Choose,
     }
 }
 

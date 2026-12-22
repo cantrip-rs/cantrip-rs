@@ -1560,8 +1560,11 @@ made before the next player's (`ops::players_in_turn`).
 Each player knows what those before them chose (CR 101.4b). The choice is recorded as `Event::Chose`: at once inside
 `Game::choosing_in_turn`, and for one event's questions (`Cx::one_event`, or `Cx::at_once` around those that each take a
 concession where it is asked) kept in `Game::choices_waiting` until another player is about to be asked (`Cx::tell_waiting`),
-so an event that asks one player, or nobody, records nothing. The core asks through `Cx::ask_told`. The host tells such a
-record ahead of the rest of the event (`Session::told_choices`).
+so an event that asks one player, or nobody, records nothing. Where a player concedes, what was waiting is recorded before they
+leave, so a run redone never changes the history already told. Combat damage divided by several players (CR 510.1) is one such
+event. Of a card that may stay hidden, neither its own replacement effect nor a choice only that effect makes is recorded
+(`replace::effects_chosen`). The core asks through `Cx::ask_told`. The host tells such a
+record ahead of the rest of the event (`Session::told_choices`), and one made again as it was, once a concession has the event worked out again, is not told twice.
 
 Damage uses that same life preparation and application within the existing `ops::DamageBatch`, with the four phases
 of CR 120.4 kept distinct. Once every damage replacement and prevention has applied, the batch finalizes actual damage
