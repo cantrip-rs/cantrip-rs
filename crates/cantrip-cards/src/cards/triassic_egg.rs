@@ -8,19 +8,13 @@ fn put_hatchling_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
-/// You may put a creature card from your hand onto the battlefield (CR 608.2d).
-fn put_creature_from_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    hand::may_put_onto_battlefield(g, item.controller, item.object, |c| c.is(CardType::Creature))?;
-    Ok(())
-}
-
 fn has_two_hatchling_counters(q: &dyn Query, asker: &Asker) -> bool {
     q.obj(asker.source).counters(CounterKind::Hatchling) >= 2
 }
 
 static HATCH_MODES: ModalDef = modes(
     &[
-        mode(put_creature_from_hand, "You may put a creature card from your hand onto the battlefield."),
+        mode(hand::may_put_a_creature_card_onto_battlefield, "You may put a creature card from your hand onto the battlefield."),
         mode(effects::return_first_target_to_battlefield, "Return target creature card from your graveyard to the battlefield.")
             .targets(&[targets::CREATURE_CARD_IN_YOUR_GRAVEYARD]),
     ],

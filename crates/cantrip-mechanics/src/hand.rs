@@ -165,6 +165,13 @@ pub fn exile_owner_may_play_for_two_more(g: &mut dyn Game, card: ObjectId) {
     }
 }
 
+/// "You may put a creature card from your hand onto the battlefield" as an ability's whole effect (CR 608.2d):
+/// `may_put_onto_battlefield` for its controller. Akul the Unrepentant, Champion of Rhonas and Monster Manual print it.
+pub fn may_put_a_creature_card_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_put_onto_battlefield(g, item.controller, item.object, |c| c.is(CardType::Creature))?;
+    Ok(())
+}
+
 /// "You may put a [kind of] card from your hand onto the battlefield" (CR 608.2d, 101.4): one card of the hand that passes
 /// `eligible`, chosen as an "up to one" with the whole hand shown, then put onto the battlefield under the player's control
 /// (an Aura chooses what it enchants as it enters, CR 303.4f). Asked whenever the hand has a card, even with none eligible:
