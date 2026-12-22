@@ -1,0 +1,41 @@
+# Amass's creature type is a word of the card (CR 612.2, 701.47a): with Zombie changed to Goblin on the stack by Artificial
+# Evolution, Invade the City makes a Goblin Army. Shock and Artificial Evolution, both instants, are in the graveyard as it
+# resolves, so X is 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Shock
+Invade the City
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Invade the City.Cast
+Bot1.Hand.Artificial Evolution.Cast(Stack.Invade the City)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Goblin Army Token.Subtypes = Army; Goblin
+Bot1.Battlefield.Goblin Army Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Zombie Army Token = (absent)
