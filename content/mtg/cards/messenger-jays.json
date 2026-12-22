@@ -1,0 +1,11 @@
+{
+  "name": "Messenger Jays",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nCouncil's dilemma — When this creature enters, starting with you, each player votes for feather or quill. Put a +1/+1 counter on this creature for each feather vote and draw a card for each quill vote. For each card drawn this way, discard a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,35 @@
+# Messenger Jays: both players vote feather, so it gets two +1/+1 counters, and Bot1 neither draws nor discards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Messenger Jays
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Messenger Jays.Cast
+Bot1.Modes(feather)
+Bot2.Modes(feather)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Messenger Jays.Counters.PlusOnePlusOne = 2
+Bot1.Hand = Memnite
+Bot1.Library.Count = 20
