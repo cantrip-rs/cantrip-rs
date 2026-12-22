@@ -1,0 +1,12 @@
+{
+  "name": "Needle Specter",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Specter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever this creature deals combat damage to a player, that player discards that many cards.",
+  "keywords": [
+    "Flying",
+    "Wither"
+  ]
+}
