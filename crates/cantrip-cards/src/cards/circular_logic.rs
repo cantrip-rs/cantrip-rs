@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// the spell resolves, while this spell is still on the stack and not yet in the graveyard (CR 608.2n), so it is not counted.
 /// The payment is asked even when it is {0} (CR 118.5). Nothing happens if the target is no longer legal (CR 608.2b).
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let cards = g.state().zone(Zone::graveyard(item.controller)).len() as u32;
+    let cards = g.state().graveyard_cards(item.controller).count() as u32;
     counter_unless_pays(g, item, 0, generic(cards))?;
     Ok(())
 }

@@ -25,9 +25,8 @@ const NAMED_KEYWORDS: [Keyword; 11] = [
 fn gain_keywords_of_creature_cards_in_your_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cards: Vec<Chars> = g
         .state()
-        .zone(Zone::graveyard(item.controller))
-        .iter()
-        .map(|&id| g.chars(id))
+        .graveyard_cards(item.controller)
+        .map(|id| g.chars(id))
         .filter(|c| c.is(CardType::Creature))
         .collect();
     let present: Vec<Keyword> = NAMED_KEYWORDS.iter().copied().filter(|&k| cards.iter().any(|c| c.has(k))).collect();

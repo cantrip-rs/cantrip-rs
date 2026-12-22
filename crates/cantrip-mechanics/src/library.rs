@@ -448,7 +448,7 @@ pub fn exile_all_named_from_graveyard_hand_and_library(
     names: &[&'static str],
 ) -> Result<u32, Suspend> {
     let has_name = |q: &dyn Query, c: ObjectId| object_names(q, c).iter().any(|n| names.contains(n));
-    let must: Vec<ObjectId> = g.state().zone(Zone::graveyard(owner)).iter().copied().filter(|&c| has_name(g, c)).collect();
+    let must: Vec<ObjectId> = g.state().graveyard_cards(owner).filter(|&c| has_name(g, c)).collect();
     exile_named_from_graveyard_hand_and_library(g, searcher, owner, source, crate::select::ANY_NUMBER, has_name, must)
 }
 

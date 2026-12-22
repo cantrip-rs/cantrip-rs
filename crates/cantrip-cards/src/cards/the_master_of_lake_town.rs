@@ -17,7 +17,7 @@ fn a_player_loses_life(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired>
 /// the cards the first ability milled, and this creature itself, are in them. A graveyard of a player who has left the game
 /// is empty.
 fn draw_for_big_graveyards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let big = g.state().seats().filter(|&p| g.state().zone(Zone::graveyard(p)).len() >= 7).count();
+    let big = g.state().seats().filter(|&p| g.state().graveyard_cards(p).count() >= 7).count();
     g.draw(item.controller, big as u32);
     Ok(())
 }

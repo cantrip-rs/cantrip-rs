@@ -41,7 +41,7 @@ fn token_becomes_a_copy_with_flying(g: &mut dyn Game, item: &StackItem) -> Resul
 /// the cards the surveil put there included; it is not a target.
 fn surveil_then_exile_a_card_from_a_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::surveil(g, item, 2)?;
-    let cards: Vec<ObjectId> = g.state().apnap().flat_map(|p| g.state().zone(Zone::graveyard(p)).to_vec()).collect();
+    let cards: Vec<ObjectId> = g.state().apnap().flat_map(|p| g.state().graveyard_cards(p)).collect();
     let chosen = choose::select(g, item.controller, item.object, Purpose::Exile, cards, select::cards(select::as_many_as_can(1)))?;
     g.exile_all(&chosen);
     Ok(())

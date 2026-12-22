@@ -9,7 +9,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let count = [Zone::exile(item.controller), Zone::graveyard(item.controller)]
         .into_iter()
         .flat_map(|zone| g.state().zone(zone).iter())
-        .filter(|&&card| library::instant_or_sorcery_card(g, card))
+        .filter(|&&card| g.obj(card).is_card() && library::instant_or_sorcery_card(g, card))
         .count();
     damage_target(g, item, 0, count as u32);
     Ok(())

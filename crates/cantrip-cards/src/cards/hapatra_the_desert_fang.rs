@@ -8,9 +8,8 @@ use cantrip_oracle as oracle;
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = g
         .state()
-        .zone(Zone::graveyard(item.controller))
-        .iter()
-        .map(|&id| g.mana_value(id))
+        .graveyard_cards(item.controller)
+        .map(|id| g.mana_value(id))
         .max()
         .unwrap_or(0) as i32;
     let puts: Vec<(ObjectId, CounterKind, i32)> = targets::legal_objects(g, item).into_iter().map(|id| (id, CounterKind::MinusOne, x)).collect();

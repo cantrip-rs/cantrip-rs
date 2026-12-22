@@ -7,9 +7,7 @@ fn return_all(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let cards: Vec<(ObjectId, PlayerId)> = g
         .state()
-        .zone(Zone::graveyard(you))
-        .iter()
-        .copied()
+        .graveyard_cards(you)
         .filter(|&card| g.chars(card).is(CardType::Artifact) || g.chars(card).is(CardType::Enchantment))
         .map(|card| (card, you))
         .collect();

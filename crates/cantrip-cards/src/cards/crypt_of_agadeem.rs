@@ -8,9 +8,7 @@ fn add_for_each_black_creature_in_graveyard(g: &mut dyn Game, asker: &Asker, _: 
     let black = g.words(asker.source).color(Color::Black);
     let count = g
         .state()
-        .zone(Zone::graveyard(asker.controller))
-        .iter()
-        .copied()
+        .graveyard_cards(asker.controller)
         .filter(|&id| g.chars(id).is(CardType::Creature) && g.chars(id).colors.has(black))
         .count();
     g.add_mana(asker.controller, Mana::B, count as u32);

@@ -109,13 +109,13 @@ fn opposing_creatures(g: &dyn Game, payer: PlayerId) -> Vec<ObjectId> {
 
 /// The cards of `owner`'s graveyard but for those of `chosen`.
 fn graveyard_but(g: &dyn Game, owner: PlayerId, chosen: &[ObjectId]) -> Vec<ObjectId> {
-    g.state().zone(Zone::graveyard(owner)).iter().copied().filter(|card| !chosen.contains(card)).collect()
+    g.state().graveyard_cards(owner).filter(|card| !chosen.contains(card)).collect()
 }
 
 /// Whether `age` payments of two cards from a single graveyard can all be made: each takes two cards of one graveyard, so a
 /// graveyard of k cards gives k / 2 of them.
 fn graveyards_cover(g: &dyn Game, age: u32) -> bool {
-    g.state().seats().map(|p| g.state().zone(Zone::graveyard(p)).len() as u32 / 2).sum::<u32>() >= age
+    g.state().seats().map(|p| g.state().graveyard_cards(p).count() as u32 / 2).sum::<u32>() >= age
 }
 
 /// `pay` of the cost `of`, if there is one that fits; no payment, otherwise.

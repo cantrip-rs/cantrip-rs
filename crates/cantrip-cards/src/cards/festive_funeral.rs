@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// graveyard as the spell resolves (CR 608.2h, 109.5: "your"); a count is never negative, so no clamp is needed.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let x = g.state().zone(Zone::graveyard(item.controller)).len() as i32;
+    let x = g.state().graveyard_cards(item.controller).count() as i32;
     instruction(g, |g| {
         pump(g, item.object, creature, -x, -x);
     });

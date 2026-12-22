@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// can be cast.
 fn recast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     // "An artifact, instant, or sorcery spell": the spell the card would be cast as is judged, with every effect that would apply to
     // it on the stack (CR 601.3e, `Game::chars_as_cast`).
     choose::cast_up_to_among(
