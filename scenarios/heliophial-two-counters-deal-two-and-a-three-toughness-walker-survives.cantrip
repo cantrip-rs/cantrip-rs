@@ -1,0 +1,49 @@
+# Heliophial: "{2}, Sacrifice this artifact: It deals damage equal to the number of charge counters on it to any target." Cast on turn 3
+# for {5} with Black Lotus (three blue), Island (blue) and Mox Jet (black): two colors, so two counters. Sol Ring pays {2} on turn 5 and the
+# artifact deals two damage to Bot2's Phyrexian Walker (0/3), which survives with 2 damage.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Sol Ring
+Heliophial
+Island x10
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Heliophial.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Heliophial.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Heliophial = (absent)
