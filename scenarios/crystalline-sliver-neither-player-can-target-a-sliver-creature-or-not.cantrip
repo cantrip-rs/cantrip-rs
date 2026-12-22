@@ -1,0 +1,66 @@
+# "All Slivers have shroud" (CR 702.18): no player's spell can target Crystalline Sliver, Bot1's Firdoch Core, a Sliver that is
+# no creature, or Bot2's Metallic Sliver, their own controller's no more than the other's. Grizzly Bears, no Sliver, and
+# Omniscience can be targeted.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Crystalline Sliver
+Firdoch Core
+Disenchant
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Metallic Sliver
+Grizzly Bears
+Disenchant
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Crystalline Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Firdoch Core; Ability: Without paying)
+! Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Metallic Sliver; Ability: Without paying)
+! Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Metallic Sliver; Ability: Without paying)
+! Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Crystalline Sliver; Ability: Without paying)
+[T3 Bot1.Main1]
+! Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Firdoch Core; Ability: Without paying)
+! Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Metallic Sliver; Ability: Without paying)
+! Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Crystalline Sliver; Ability: Without paying)
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Omniscience; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Grizzly Bears.Power = 5
+Bot2.Battlefield = Grizzly Bears; Metallic Sliver
+Bot1.Battlefield.Firdoch Core.ManaValue = 3
+Bot2.Battlefield.Metallic Sliver.Power = 1
