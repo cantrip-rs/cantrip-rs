@@ -1,0 +1,34 @@
+# Singer of Swift Rivers: "You may cast Merfolk spells as though they had flash." On Bot1's turn 3 Bot2, with an untapped
+# Island, can't cast its Merfolk (CR 109.5, 307.5); on its own turn 4 it can.
+
+[Bot1 Deck]
+Black Lotus
+Singer of Swift Rivers
+Forest
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Singer of Swift Rivers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Merfolk of the Pearl Trident
