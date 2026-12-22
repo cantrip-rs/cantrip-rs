@@ -322,6 +322,23 @@ pub fn may_cast_a_copy_paying_costs(g: &mut dyn Game, player: PlayerId, of: Obje
     Ok(false)
 }
 
+const COPY_THE_EXILED_CARD: Question = Question::new("Copy", "copy the exiled card?", "If you do, you may then cast the copy without paying its mana cost", "Copy it", "Don't copy");
+
+/// "You may copy the exiled card. If you do, you may cast the copy without paying its mana cost" (CR 707.12, 608.2g): the cards
+/// exiled with the source (CR 607.2a), still there as the ability resolves, whether or not the source is (the rulings). With no such
+/// card (it has left exile, CR 400.7) nothing is copied. An imprint that triggered more than once (Panharmonicon, CR 603.2d) exiles a
+/// card with each instance, and "the exiled card" is then each of them (CR 607.3): one "you may" copies them all, and each copy may be
+/// cast in any order, none, some or all, without paying its mana cost (CR 707.12a); a copy not cast ceases to exist (CR 707.10a, 704.5e).
+/// Isochron Scepter's activated ability and Spellbinder's combat damage trigger print it.
+pub fn copy_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let exiled = g.exiled_with(g.linked(item));
+    if exiled.is_empty() || !crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&COPY_THE_EXILED_CARD))? {
+        return Ok(());
+    }
+    let copies: Vec<ObjectId> = exiled.into_iter().filter_map(|card| g.create_copy_in_exile(card, item.controller)).collect();
+    crate::choose::cast_any_number_free(g, item.controller, item.object, &copies)
+}
+
 /// "Create a token that's a copy of target [permanent]" (CR 707.2, 111.1): the copiable values of the first target, for
 /// the ability's or spell's controller. Nothing happens if that target is no longer legal (CR 608.2b). Esika's Chariot,
 /// Octomancer, Three Steps Ahead and Caretaker's Talent print it.
