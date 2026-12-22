@@ -1,0 +1,37 @@
+# Vodalian Wave-Knight: "Whenever you draw a card" (CR 603.2, 121.1) is its controller's draw only. On turn 4, in Bot2's turn,
+# Bot2 draws its card in the draw step and Bot1's Mindspring Merfolk, a Merfolk the Wave-Knight would count, gets no counter.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Vodalian Wave-Knight
+Plains
+Mindspring Merfolk
+Ornithopter
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vodalian Wave-Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mindspring Merfolk.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Vodalian Wave-Knight.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Mindspring Merfolk.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vodalian Wave-Knight.Counters.PlusOnePlusOne = (absent)
