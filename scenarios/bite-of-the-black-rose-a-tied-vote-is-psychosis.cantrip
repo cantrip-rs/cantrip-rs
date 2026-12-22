@@ -1,0 +1,37 @@
+# Bite of the Black Rose: "If psychosis gets more votes or the vote is tied, each opponent discards two cards." Bot1 votes sickness and
+# Bot2 psychosis, a tie, so Bot2 discards two cards and its Memnite is not shrunk.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bite of the Black Rose
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bite of the Black Rose.Cast
+Bot1.Modes(sickness)
+Bot2.Modes(psychosis)
+Bot2.Choose(Island; Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Island; Island
