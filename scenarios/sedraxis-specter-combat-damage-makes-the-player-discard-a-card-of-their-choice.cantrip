@@ -1,0 +1,53 @@
+# Sedraxis Specter: when it deals combat damage to a player (CR 510.2), that player discards a card, and the discarding player chooses
+# which card (CR 701.9b). Mox Sapphire, Mox Jet and Mox Ruby pay {U}{B}{R} on turn 1. The 3-power flier is unblocked on turn 3, so Bot2
+# goes to 17 and chooses to discard the Memnite from its hand.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Sedraxis Specter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{B}{R}
+Bot1.Hand.Sedraxis Specter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sedraxis Specter.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sedraxis Specter > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Graveyard = Memnite; Island
+Bot2.Battlefield.Count = 0
