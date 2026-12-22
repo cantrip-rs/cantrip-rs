@@ -1,0 +1,43 @@
+# Alex's enters trigger is for a creature you cast from outside your hand (CR 603.2, 601.2a). Turn 3: Black Lotus, cast on
+# turn 1, is sacrificed for BBB, which with Plains pays Lurrus ({1}{W/B}{W/B}); Mountain and Plains then pay Alex Wilder
+# from hand ({1}{R}). Lurrus then recasts Black Lotus (MV 0, a permanent) from the graveyard. It is cast from outside the
+# hand and enters under Bot1's control, but it is not a creature: no trigger, so the stack is empty.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mountain
+Lurrus of the Dream-Den
+Alex Wilder, Runaway
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lurrus of the Dream-Den.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alex Wilder, Runaway.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Black Lotus.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Alex Wilder, Runaway.Power = 1
+Bot1.Battlefield.Alex Wilder, Runaway.Toughness = 3
+Bot1.Graveyard.Count = 0

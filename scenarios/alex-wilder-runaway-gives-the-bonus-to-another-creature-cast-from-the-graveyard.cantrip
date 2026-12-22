@@ -1,0 +1,54 @@
+# Alex's trigger is also for another creature Bot1 casts from outside their hand (CR 603.2, 601.2a). On turn 1 Faithless
+# Looting discards Memnite. On turn 3 Bot1 casts Lurrus and Alex Wilder from hand, then Memnite from the graveyard with
+# Lurrus: Memnite, not Alex, gets +2/+0 and haste, and is a 3/1 that can attack at once (20 to 17).
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Black Lotus
+Lurrus of the Dream-Den
+Alex Wilder, Runaway
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lurrus of the Dream-Den.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alex Wilder, Runaway.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Memnite.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Alex Wilder, Runaway.Power = 1
+? Bot1.Battlefield.Alex Wilder, Runaway.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17

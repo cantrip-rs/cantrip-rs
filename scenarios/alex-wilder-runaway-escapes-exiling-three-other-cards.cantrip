@@ -1,0 +1,52 @@
+# Alex Wilder escapes for {2}{R} and exiles three *other* cards (CR 702.138a). Turn 1 pays one Faithless Looting, which
+# discards Alex and an Island; turn 3 pays a second Looting, which discards two Islands, so five other cards are in the
+# graveyard. Turn 5: a Mountain and Sol Ring pay {2}{R}; three others are exiled and two remain. Alex was cast from the
+# graveyard, so its own enters trigger gives it +2/+0 until end of turn: it is a 3/3 with no counters (it escapes with no
+# counter of its own).
+
+[Bot1 Deck]
+Alex Wilder, Runaway
+Faithless Looting
+Faithless Looting
+Mountain
+Mountain
+Sol Ring
+Island
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Alex Wilder, Runaway; Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Graveyard.Alex Wilder, Runaway.Cast(Ability: Escape)
+Bot1.Choose(Faithless Looting#1; Island#1; Island#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Alex Wilder, Runaway.Power = 3
+Bot1.Battlefield.Alex Wilder, Runaway.Toughness = 3
+Bot1.Battlefield.Alex Wilder, Runaway.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard.Count = 2
+Exile.Count = 3
+Bot2.Life = 20
