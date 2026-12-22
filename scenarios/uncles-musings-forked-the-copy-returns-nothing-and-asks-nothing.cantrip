@@ -1,0 +1,44 @@
+# Uncle's Musings, converge, copied: no mana was spent to cast the copy Fork makes (CR 707.10), so X is 0: Bot1 is asked nothing and no card
+# comes back. The spell itself, paid with green alone, then returns the one card, and goes to exile; the copy is a card in no zone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mountain
+Uncle's Musings
+Fork
+Mountain x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Uncle's Musings.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fork.Cast(Stack.Uncle's Musings)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Uncle's Musings
+? Exile.Count = 0
+? Bot1.Graveyard = Fork; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Black Lotus)
+
+[Expect]
+Stack.Count = 0
+Exile = Uncle's Musings
+Bot1.Graveyard = Fork
+Bot1.Hand.Count = 2

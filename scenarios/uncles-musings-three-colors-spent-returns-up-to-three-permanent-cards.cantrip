@@ -1,0 +1,53 @@
+# Uncle's Musings, converge: X is the number of colors spent to cast it. Mox Emerald (G), Forest (G), Mox Ruby (R) and Mox Sapphire (U)
+# pay {2}{G}{G}: three colors, X = 3. Two Black Lotus in the graveyard are permanent cards, so both return, and Lightning Bolt, an instant, is not
+# offered. The spell is on the stack while Bot1 chooses, and then in exile, not in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Lightning Bolt
+Uncle's Musings
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Uncle's Musings.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Uncle's Musings
+? Exile.Count = 0
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Black Lotus; Black Lotus)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Uncle's Musings
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand.Count = 2
