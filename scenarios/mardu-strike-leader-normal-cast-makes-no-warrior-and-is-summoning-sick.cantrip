@@ -1,0 +1,39 @@
+# Mardu Strike Leader's normal cost {2}{B}, paid exactly by a Swamp, Mox Jet and Mox Pearl on turn 3. It has no haste: its attack is
+# refused that turn (CR 302.6). Memnite, there since turn 1, attacks instead, and no Warrior is made, for only the Leader's own attack
+# makes one. It was not dashed, so it is still on the battlefield in the next turn.
+
+[Bot1 Deck]
+Mardu Strike Leader
+Swamp
+Mox Jet
+Mox Pearl
+Memnite
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mardu Strike Leader.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mardu Strike Leader.SummoningSick = true
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Mardu Strike Leader > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl; Memnite; Mardu Strike Leader

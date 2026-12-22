@@ -1,0 +1,47 @@
+# Mardu Strike Leader's dash {3}{B} (CR 702.109a): turn 3, paid exactly by two Swamps, Mox Jet and Mox Pearl (four mana, pool empty), it
+# has haste and attacks for 3. Its attack trigger creates one 2/1 black Warrior token (CR 111.1); the token stays when the Leader returns
+# to its owner's hand at the beginning of the next end step.
+
+[Bot1 Deck]
+Mardu Strike Leader
+Swamp
+Swamp
+Mox Jet
+Mox Pearl
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mardu Strike Leader.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Attack(Mardu Strike Leader > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warrior Token.Power = 2
+? Bot1.Battlefield.Warrior Token.Toughness = 1
+? Bot1.Battlefield.Warrior Token.Colors = Black
+[Bot1.End]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Mox Pearl; Warrior Token
+Bot1.Hand = Mardu Strike Leader; Swamp; Island; Island
