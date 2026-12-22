@@ -1,0 +1,47 @@
+# "You control enchanted permanent" for as long as Take Possession is attached to it (CR 611.3a, 613.1b): Bot1 still controls
+# Bot2's Mox Emerald on turn 6, until Bot2's Disenchant destroys Take Possession.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Take Possession
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Plains
+Disenchant
+Plains x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Take Possession.Cast(Bot2.Battlefield.Mox Emerald)
+[T6 Bot2.Main1]
+? Bot2.Battlefield = Mox Pearl; Plains
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Take Possession)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Mox Pearl; Plains
+Bot1.Graveyard = Take Possession; Black Lotus
