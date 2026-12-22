@@ -23,6 +23,34 @@ pub fn enters_with_a_plus_one_counter_for_each_color_spent(g: &mut dyn Game, ent
     Ok(())
 }
 
+/// Adamant (an ability word, CR 207.2c): "if at least three [color] mana was spent to cast this spell". `M` is the kind of mana as a
+/// `Mana` (`spent::three::<{ Mana::R as u8 }>`), colorless included, counted over the whole payment, generic costs too (CR 601.2h).
+/// A copy of the spell was not cast and has had nothing spent (CR 707.10). Slaying Fire, Outmuscle and Unexplained Vision print it
+/// of a color, Desecrate Reality of colorless mana.
+pub fn three<const M: u8>(q: &dyn Query, object: ObjectId) -> bool {
+    q.obj(object).spent.get(Mana::ALL[M as usize]) >= 3
+}
+
+/// Adamant for any one color (CR 207.2c): "if at least three mana of the same color was spent to cast" the object. Three of one color,
+/// whichever it is, not three colors; colorless is not a color (CR 105.1), so three colorless mana are not enough. An object that was not
+/// cast has had nothing spent (CR 601.2h). Henge Walker and Clockwork Servant print it.
+pub fn three_of_one_color(q: &dyn Query, object: ObjectId) -> bool {
+    let spent = q.obj(object).spent;
+    [Mana::W, Mana::U, Mana::B, Mana::R, Mana::G].iter().any(|&color| spent.get(color) >= 3)
+}
+
+/// Adamant (an ability word, CR 207.2c): "If at least three [color] mana was spent to cast this spell, this creature enters with a
+/// +1/+1 counter on it" (CR 614.1c, 122.6). `M` is the colour as a `Mana` (`spent::adamant_plus_one_counter::<{ Mana::G as u8 }>`):
+/// the mana of that colour spent on the payment of the spell (CR 601.2h), a count of three or more. A creature put onto the
+/// battlefield without being cast, or a copy of one (CR 707.10), has had no mana spent, so it enters with none. Garenbrig, Locthwain,
+/// Ardenvale, Vantress and Embereth Paladin print it.
+pub fn adamant_plus_one_counter<const M: u8>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    if three::<M>(g, entering.object) {
+        entering.counters[CounterKind::PlusOne as usize] += 1;
+    }
+    Ok(())
+}
+
 /// Opus (an ability word, CR 207.2c): "if five or more mana was spent to cast that spell", where the spell is the one the
 /// ability triggered on (`item.subject`). Its mana spent (CR 601.2h) is read from the spell's own object, so it still answers once
 /// the spell has been countered or has left the stack (CR 608.2h); a spell cast without paying its mana cost has had none spent.
