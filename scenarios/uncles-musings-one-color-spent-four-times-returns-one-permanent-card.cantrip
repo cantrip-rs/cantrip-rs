@@ -1,0 +1,43 @@
+# Uncle's Musings, converge: four green mana (Black Lotus's three and Mox Emerald) are one color, so X = 1. Three Black Lotus are in the
+# graveyard by then; Bot1 takes one, and choosing two is refused. The spell ends in exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Uncle's Musings
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Uncle's Musings.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Black Lotus; Black Lotus)
+Bot1.Choose(Black Lotus)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Uncle's Musings
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 3
