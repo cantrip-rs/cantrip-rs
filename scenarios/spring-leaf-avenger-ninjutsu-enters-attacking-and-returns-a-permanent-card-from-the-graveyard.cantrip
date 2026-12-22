@@ -1,0 +1,50 @@
+# Spring-Leaf Avenger's ninjutsu {3}{G} (CR 702.49a): on turn 3 Bot1's Memnite is unblocked. Black Lotus is sacrificed for GGG in the
+# declare-blockers step, a Forest pays the last G, and the Avenger enters tapped and attacking, returning the Memnite to hand. Its
+# combat damage (6) takes Bot2 from 20 to 14, and its trigger returns the Lotus from Bot1's graveyard to Bot1's hand.
+# The Lotus is the one legal target: Giant Growth, cast on turn 1, is no permanent card (CR 110.4a) and stays in the graveyard.
+
+[Bot1 Deck]
+Memnite
+Spring-Leaf Avenger
+Black Lotus
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Spring-Leaf Avenger.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand = Black Lotus; Forest; Forest; Memnite
+Bot1.Battlefield = Forest; Forest; Spring-Leaf Avenger
+Bot1.Graveyard = Giant Growth
