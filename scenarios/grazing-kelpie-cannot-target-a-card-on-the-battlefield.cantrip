@@ -1,0 +1,36 @@
+# Grazing Kelpie's ability targets a card in a graveyard: Bot2's Ornithopter is on the battlefield, so with mana available the activation is refused and nothing is sacrificed.
+
+[Bot1 Deck]
+Grazing Kelpie
+Black Lotus
+Mox Emerald
+Forest x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grazing Kelpie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Grazing Kelpie.Activate(Bot2.Battlefield.Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Grazing Kelpie.Power = 2
+Bot1.Battlefield.Grazing Kelpie.Toughness = 3

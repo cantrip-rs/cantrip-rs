@@ -1,0 +1,38 @@
+# Grazing Kelpie's ability costs {G/U} (hybrid: green or blue). Bot1 casts the Kelpie on turn three with Black Lotus and Mox Emerald, leaving only a Mountain from turn one: red mana cannot pay the hybrid symbol, so the activation is refused.
+
+[Bot1 Deck]
+Grazing Kelpie
+Black Lotus
+Mox Emerald
+Mountain x2
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grazing Kelpie.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Grazing Kelpie.Activate(Bot2.Graveyard.Lightning Bolt; Mana: short)
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Grazing Kelpie.Power = 2
+Bot1.Battlefield.Grazing Kelpie.Toughness = 3
