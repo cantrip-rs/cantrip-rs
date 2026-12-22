@@ -1,13 +1,6 @@
 use cantrip_api::*;
+use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
-
-/// "Whenever a creature enters": any creature under any player's control, and the Alarm itself if it enters as one.
-fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => Fired::PLAIN,
-        _ => None,
-    }
-}
 
 /// Untap all creatures: every creature on the battlefield, all players'.
 fn untap_all(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
@@ -25,7 +18,7 @@ fn creatures_dont_untap(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(when(EventMask::ZONE_CHANGE, creature_enters), untap_all, "Whenever a creature enters, untap all creatures.")],
+    abilities: &[triggered(triggers::CREATURE_ENTERS, untap_all, "Whenever a creature enters, untap all creatures.")],
     untap_bans: &[creatures_dont_untap],
     ..oracle::INTRUDER_ALARM
 };
