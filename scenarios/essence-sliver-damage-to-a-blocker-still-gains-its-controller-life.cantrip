@@ -1,0 +1,34 @@
+# "Deals damage" includes damage to a creature (CR 120.2): Bot1's Essence Sliver (3/3) attacks on turn 3 and Bot2's
+# Ornithopter (0/2) blocks it. Essence Sliver deals 3 damage to the Ornithopter, so Bot1 gains 3 (20 to 23). Bot2 takes no
+# damage and stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Essence Sliver
+Plains x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Essence Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Essence Sliver > Bot2)
+Bot2.Block(Ornithopter > Essence Sliver)
+[T3 Bot1.Main2]
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Essence Sliver",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a Sliver deals damage, its controller gains that much life."
+}
