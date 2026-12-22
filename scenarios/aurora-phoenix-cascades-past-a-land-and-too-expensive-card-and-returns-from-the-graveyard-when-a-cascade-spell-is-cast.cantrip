@@ -1,0 +1,85 @@
+# Aurora Phoenix, cast on Bot1's turn 3 with a Mountain and five Moxen (6 mana). Its cascade reveals an Island (a land: skipped) and
+# Hexplate Golem (mana value 7, not less than 6: skipped), then casts Memnite. Bot2's Lightning Bolt kills the 5/3 Phoenix on turn 4.
+# On turn 5 Bot1 draws Volcanic Torrent, a spell with cascade: the Phoenix's graveyard ability returns it to Bot1's hand as Torrent is
+# cast. Torrent's own cascade reveals an Island (skipped) and casts Llanowar Elves.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Aurora Phoenix
+Island
+Island
+Hexplate Golem
+Memnite
+Volcanic Torrent
+Island
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aurora Phoenix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Aurora Phoenix)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Volcanic Torrent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Hand.Aurora Phoenix.Power = 5
+Bot1.Graveyard = Volcanic Torrent
