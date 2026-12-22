@@ -1,0 +1,26 @@
+# Squee's Revenge: three coins are flipped, all of them won, for six cards.
+
+[Bot1 Deck]
+Squee's Revenge
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 1; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Squee's Revenge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+
+[Expect]
+Bot1.Hand.Count = 10

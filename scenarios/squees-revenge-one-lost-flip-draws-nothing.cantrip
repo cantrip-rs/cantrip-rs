@@ -1,0 +1,27 @@
+# Squee's Revenge: the first flip is won and the second lost, so it stops there (the third face, a won one, is never flipped) and no card is drawn.
+
+[Bot1 Deck]
+Squee's Revenge
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Squee's Revenge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
