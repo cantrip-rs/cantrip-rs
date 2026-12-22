@@ -1,0 +1,36 @@
+# Bot1 casts Dawnglade Regent on turn 1 for seven mana (Forest, Black Lotus for three green, two Mox Pearls, a Mox Sapphire); its
+# enters trigger makes Bot1 the monarch (CR 726.1).
+[Bot1 Deck]
+Dawnglade Regent
+Forest
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dawnglade Regent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Dawnglade Regent.Power = 8
+Bot1.Battlefield.Dawnglade Regent.Toughness = 8

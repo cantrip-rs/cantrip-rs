@@ -1,0 +1,50 @@
+# While Bot1 is the monarch, Dawnglade Regent and Bot1's other permanents have hexproof (CR 702.11b): Bot2's Lightning Bolt may not
+# target the Regent, so it is cast at Bot1 instead and Bot1 goes to 17.
+[Bot1 Deck]
+Dawnglade Regent
+Forest
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dawnglade Regent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dawnglade Regent)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot1
+[T2 Bot2.Main2]
+
+[Expect]
+Monarch = Bot1
+Bot1.Life = 17
+Bot1.Battlefield.Dawnglade Regent.Power = 8
+Bot2.Graveyard = Lightning Bolt
