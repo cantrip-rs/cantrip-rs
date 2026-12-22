@@ -1,0 +1,37 @@
+# Cybermat {2} 2/1 skulk (CR 702.118b): Hill Giant (3 power) cannot block it, so Cybermat is unblocked and gets +X/+0 with X = 1,
+# the only attacking artifact creature (CR 509.1h, 608.2). It deals 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Cybermat
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cybermat.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cybermat > Bot2)
+! Bot2.Block(Hill Giant > Cybermat)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Cybermat.Power = 3
+Bot1.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Cybermat.Power = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Cybermat",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Robot",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Skulk (This creature can't be blocked by creatures with greater power.)\nWhenever this creature attacks and isn't blocked, it gets +X/+0 until end of turn, where X is the number of attacking artifact creatures.",
+  "keywords": [
+    "Skulk"
+  ]
+}
