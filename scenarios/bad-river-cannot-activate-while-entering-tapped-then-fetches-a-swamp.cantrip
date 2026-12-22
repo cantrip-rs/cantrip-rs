@@ -1,0 +1,30 @@
+# Bad River: it enters tapped, so on turn 1 its {T} cost cannot be paid (the activation is refused and nothing happens). On turn 3 it
+# untaps and the activation is legal: a Forest (off the list) is refused, and the Swamp is found and enters untapped.
+
+[Bot1 Deck]
+Bad River
+Forest x3
+Plains
+Mountain x2
+Mountain
+Swamp
+Forest x3
+Mountain x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bad River.Play
+! Bot1.Battlefield.Bad River.Activate(Ability: {T}, Sacrifice this land; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bad River.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+Bot1.Search(Swamp)
+
+[Expect]
+Bot1.Graveyard = Bad River
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Shuffles = 1
