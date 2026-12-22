@@ -1,0 +1,42 @@
+# Renegade Map: "This artifact enters tapped." Cast on turn 1, it is tapped, so its ability ({T}, Sacrifice this artifact) cannot be
+# paid then. On turn 3 it untaps and is activated: Volcanic Island (a nonbasic land) and Ornithopter (an artifact) are refused,
+# the Island is found and revealed, and the Map is sacrificed.
+
+[Bot1 Deck]
+Mox Pearl
+Renegade Map
+Island
+Island
+Island
+Island
+Island
+Island
+Volcanic Island
+Ornithopter
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Renegade Map.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renegade Map.Tapped = true
+! Bot1.Battlefield.Renegade Map.Activate(Cost: short)
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Renegade Map.Activate
+! Bot1.Search(Volcanic Island)
+! Bot1.Search(Ornithopter)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard = Renegade Map
+Bot1.Revealed = Island
+Bot1.Library.Count = 10
