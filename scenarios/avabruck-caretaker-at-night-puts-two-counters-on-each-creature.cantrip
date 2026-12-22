@@ -1,0 +1,58 @@
+# Avabruck Caretaker at night (CR 702.145c, 613.1f): Bot2 casts no spell on turn 2, so turn 3 is night. The Caretaker turns over into
+# Hollowhenge Huntmaster (6/6, Hexproof, Nightbound). Its other permanents gain hexproof (Llanowar Elves shows it). Its combat trigger puts two
+# +1/+1 counters on EACH creature you control, the Huntmaster included: the Caretaker 6/6 to 8/8 and the Elves 3/3 (from turn 1) to 5/5.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Black Lotus
+Black Lotus
+Avabruck Caretaker
+Llanowar Elves
+Forest x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Avabruck Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Hollowhenge Huntmaster.Transformed = true
+? Bot1.Battlefield.Hollowhenge Huntmaster.Keywords = Hexproof; Nightbound
+? Bot1.Battlefield.Hollowhenge Huntmaster.Power = 6
+? Bot1.Battlefield.Llanowar Elves.Keywords = Hexproof
+? Bot1.Battlefield.Forest.Keywords = Hexproof
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Hollowhenge Huntmaster.Transformed = true
+Bot1.Battlefield.Hollowhenge Huntmaster.Power = 8
+Bot1.Battlefield.Hollowhenge Huntmaster.Toughness = 8
+Bot1.Battlefield.Llanowar Elves.Power = 5
+Bot1.Battlefield.Llanowar Elves.Toughness = 5
