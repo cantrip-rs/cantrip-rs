@@ -43,6 +43,18 @@ fn aura_spells_cant_target(q: &dyn LayerQuery, source: ObjectId, by: &Asker, by_
 pub const CANT_BE_TARGET_OF_AURA_SPELLS: TargetingRule =
     TargetingRule { kind: TargetingRuleKind::Forbid(aura_spells_cant_target), applies: is_rule_source };
 
+fn of_color_from_a_source_of_it<const COLOR: u8>(q: &dyn LayerQuery, source: ObjectId, _: &Asker, by_source: &Chars) -> bool {
+    by_source.colors.has(q.words(source).color(Color::ALL[COLOR as usize]))
+}
+
+/// "[This permanent] can't be the target of [color] spells or abilities from [color] sources" (CR 604.1, 105.2, 113.7a) as a
+/// `CardDef::targeting_rules` entry: a spell or ability whose source has the color `COLOR` (`scarab::color`) can't target the
+/// rule's source; a spell is its own source (CR 113.7). The color is read through the rule source's words (CR 612.2).
+/// Raiding Party (white), Mercenary Informer (black) and Rebel Informer (white) print it.
+pub const fn cant_be_target_of_color_from_sources_of_it<const COLOR: u8>() -> TargetingRule {
+    TargetingRule { kind: TargetingRuleKind::Forbid(of_color_from_a_source_of_it::<COLOR>), applies: is_rule_source }
+}
+
 pub fn creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && q.chars(id).is(CardType::Creature))
 }
@@ -1383,6 +1395,16 @@ pub const BASIC_LAND_YOU_CONTROL: TargetSpec = target(basic_land_you_control_fil
 pub fn permanent_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id)
         && q.controller(id) == asker.controller
+        && q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE)))
+}
+
+/// "Target nontoken [creature type]" (CR 115.1, 111.1, 109.5, 205.3m): a permanent on the battlefield, whoever controls it, that
+/// is not a token and has the creature type `SUBTYPE` (`lands::sub`) as the layers made it, a changeling included. The type is
+/// read through the words of the text of the card that asks (CR 612.2). Mercenary Informer (Mercenary) and Rebel Informer
+/// (Rebel) print it.
+pub fn nontoken_permanent_of_subtype<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if on_battlefield(q, id)
+        && !q.obj(id).token
         && q.chars(id).has_subtype(crate::lands::word(q, asker.source, SUBTYPE)))
 }
 
