@@ -1,0 +1,62 @@
+# Hildibrand Manderville (CR 716.3): when it dies, its controller may cast it from the graveyard as an Adventure until the end of
+# their next turn. Bot2 bolts Hildibrand on turn 2; on turn 3 Gentleman's Rise ({2}{B}) is cast from the graveyard and makes a 2/2
+# Zombie. The Adventure exiles Hildibrand, which is cast from exile for {1}{W} on turn 5.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Hildibrand Manderville
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hildibrand Manderville.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Hildibrand Manderville)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Hildibrand Manderville.Cast(Ability: Gentleman's Rise)
+Bot1.Pass
+Bot2.Pass
+? Exile = Hildibrand Manderville
+? Bot1.Battlefield.Zombie Token.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Hildibrand Manderville.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot1.Battlefield.Hildibrand Manderville.Power = 2
+
+[Expect]
+Bot1.Battlefield.Hildibrand Manderville.Power = 2
+Bot1.Battlefield.Zombie Token.Power = 3
+Exile.Count = 0
