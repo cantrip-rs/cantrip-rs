@@ -1,0 +1,41 @@
+# Thalakos Deceiver has shadow (CR 702.28b): Bot2 is asked for blockers, because Memnite could block Bot1's own Memnite, but its block of
+# the Deceiver is refused. The two Memnites trade and the unblocked Deceiver, not sacrificed, deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Thalakos Deceiver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thalakos Deceiver.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Thalakos Deceiver > Bot2; Memnite > Bot2)
+! Bot2.Block(Memnite > Thalakos Deceiver)
+Bot2.Block(Memnite > Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Thalakos Deceiver.Damage = 0
