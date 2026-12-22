@@ -1,0 +1,34 @@
+# Quick Sliver: "Any player may cast Sliver spells as though they had flash." Quick Sliver is itself a Sliver spell: Bot1 casts it in
+# Bot2's turn-2 main phase, paid with the Forest and Mox Pearl Bot1 left untapped on turn 1. Quick Sliver resolves as a 1/1.
+
+[Bot1 Deck]
+Quick Sliver
+Forest
+Mox Pearl
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Quick Sliver.Power = 1
+Bot1.Battlefield.Quick Sliver.Toughness = 1

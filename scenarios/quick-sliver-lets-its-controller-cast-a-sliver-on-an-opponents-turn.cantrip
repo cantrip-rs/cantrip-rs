@@ -1,0 +1,48 @@
+# Quick Sliver: "Any player may cast Sliver spells as though they had flash." Bot1 casts its Predatory Sliver (no flash of its own)
+# in Bot2's turn-4 main phase, paid with the two Moxes Bot1 left untapped on turn 1. Predatory's +1/+1 pumps Bot1's own Quick Sliver.
+
+[Bot1 Deck]
+Quick Sliver
+Predatory Sliver
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Hand.Predatory Sliver.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Quick Sliver.Power = 2
+Bot1.Battlefield.Quick Sliver.Toughness = 2
+Bot1.Battlefield.Predatory Sliver.Power = 2
+Bot1.Battlefield.Predatory Sliver.Toughness = 2

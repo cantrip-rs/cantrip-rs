@@ -1,0 +1,11 @@
+{
+  "name": "Quick Sliver",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nAny player may cast Sliver spells as though they had flash.",
+  "keywords": [
+    "Flash"
+  ]
+}
