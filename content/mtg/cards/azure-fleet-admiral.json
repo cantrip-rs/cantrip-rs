@@ -1,0 +1,8 @@
+{
+  "name": "Azure Fleet Admiral",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you become the monarch.\nThis creature can't be blocked by creatures the monarch controls."
+}
