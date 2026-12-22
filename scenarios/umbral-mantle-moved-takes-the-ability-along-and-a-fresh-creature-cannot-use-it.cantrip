@@ -1,0 +1,62 @@
+# Moved to another creature, Umbral Mantle's ability goes with it: Memnite, tapped by attacking and no longer equipped, is refused.
+# Ornithopter came in this turn, and tapped for Springleaf Drum it can't pay {Q} (CR 302.6). On turn 5 the Ornithopter, there since
+# the turn began and tapped for the Drum again, can: 2/4.
+
+[Bot1 Deck]
+Black Lotus
+Umbral Mantle
+Memnite
+Mox Jet
+Mox Ruby
+Mox Pearl
+Springleaf Drum
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Springleaf Drum.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Umbral Mantle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Umbral Mantle.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite)
+[T3 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Umbral Mantle.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Springleaf Drum.Activate(Tap: Ornithopter; Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Battlefield.Memnite.Tapped = true
+! Bot1.Battlefield.Memnite.Activate
+! Bot1.Battlefield.Ornithopter.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Springleaf Drum.Activate(Tap: Ornithopter; Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ornithopter.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Memnite.Power = 1
