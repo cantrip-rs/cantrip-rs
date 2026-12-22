@@ -1,0 +1,42 @@
+# Setzer, Wandering Gambler: The Blackjack is blocked by Ornithopter and deals its combat damage to a creature, not a player: no coin is flipped, and the won face goes unused.
+
+[Bot1 Deck]
+Setzer, Wandering Gambler
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Setzer, Wandering Gambler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Blackjack.Activate(Ability: Crew)
+Bot1.Choose(Setzer, Wandering Gambler)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Blackjack > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Ornithopter > The Blackjack)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Treasure Token = (absent)

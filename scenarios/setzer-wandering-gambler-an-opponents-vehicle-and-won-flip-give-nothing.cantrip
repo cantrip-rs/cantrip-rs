@@ -1,0 +1,67 @@
+# Setzer, Wandering Gambler: Bot2's Smuggler's Copter is no Vehicle Bot1 controls, and the flip Bot2 wins with Squee's Revenge for 1 is not Bot1's: no Treasure
+# for either.
+
+[Bot1 Deck]
+Setzer, Wandering Gambler
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Smuggler's Copter
+Memnite
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Squee's Revenge
+Mountain x20
+
+[Dice]
+1; 1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Setzer, Wandering Gambler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+[T4 Bot2.Main1]
+Bot2.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot2.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Smuggler's Copter > Bot1)
+Bot2.Decline
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Squee's Revenge.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Number(1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Treasure Token = (absent)
+Bot2.Graveyard = Squee's Revenge
