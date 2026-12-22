@@ -649,6 +649,10 @@ pub const SCRY_LAND: AbilityDef = triggered(triggers::THIS_ENTERS, |g, item| eff
 /// Conduit Pylons, beside their "{T}: Add {C}.".
 pub const ANY_COLOR_FOR_ONE: AbilityDef = mana_ability(cost("{1}, {T}"), add_any_color(1), "{1}, {T}: Add one mana of any color.");
 
+/// "{2}, {T}: Add one mana of any color." (CR 605.1a): the filter ability of Henge of Ramos and School of the Unseen, beside
+/// their "{T}: Add {C}.". It is a mana ability: it doesn't target and adds mana when it resolves.
+pub const ANY_COLOR_FOR_TWO: AbilityDef = mana_ability(cost("{2}, {T}"), add_any_color(1), "{2}, {T}: Add one mana of any color.");
+
 /// A horizon land's mana ability: "{T}, Pay 1 life: Add {A} or {B}." (`text` is its full text), the color named as it is
 /// activated (CR 106.5). Horizon Canopy and Fiery Islet print it.
 pub const fn pay_life_for_either(a: Color, b: Color, text: &'static str) -> AbilityDef {
