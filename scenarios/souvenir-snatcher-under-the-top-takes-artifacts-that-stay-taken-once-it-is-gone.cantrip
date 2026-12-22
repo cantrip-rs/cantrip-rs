@@ -1,0 +1,78 @@
+# Souvenir Snatcher goes under Memnite, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is Memnite
+# and then the Octopus, but it has Souvenir Snatcher's abilities each time (CR 702.140e), and "whenever this creature mutates"
+# triggers for each of the two (CR 702.140d). Neither Memnite may be chosen, artifacts that are creatures. The first takes
+# Bot2's Sol Ring, the second its Mox Pearl. On turn 4 Bot2 destroys the creature with Lightning Bolt, and on turn 5 Bot1 still
+# controls both and gets mana from the Ring (CR 611.2a: no duration is printed). Flying comes from Souvenir Snatcher alone.
+
+[Bot1 Deck]
+Memnite
+Souvenir Snatcher
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Sol Ring
+Island
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Souvenir Snatcher.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Island; Memnite; Sol Ring
+? Bot1.Battlefield.Memnite.Keywords = Flying; Mutate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sea-Dasher Octopus)
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Sol Ring
+Bot2.Battlefield = Island; Memnite; Mox Ruby
