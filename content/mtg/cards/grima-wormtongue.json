@@ -1,0 +1,8 @@
+{
+  "name": "Gríma Wormtongue",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Your opponents can't gain life.\n{T}, Sacrifice another creature: Target player loses 1 life. If the sacrificed creature was legendary, amass Orcs 2."
+}
