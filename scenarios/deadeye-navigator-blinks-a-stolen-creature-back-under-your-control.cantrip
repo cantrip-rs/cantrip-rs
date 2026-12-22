@@ -1,0 +1,65 @@
+# "Return it to the battlefield under your control" is the activating player's control, not the owner's (CR 701.13, 110.2a). Bot1
+# takes Bot2's Memnite with Control Magic on turn 3, then casts Deadeye Navigator on turn 5 and pairs it with the stolen Memnite
+# (CR 702.95a). Bot1 pays {1}{U} for Memnite's granted ability: it is exiled, Control Magic goes to the graveyard, and Memnite returns
+# as a new object under Bot1's control though Bot2 owns it (CR 400.7), so Deadeye's soulbond can pair them again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Control Magic
+Deadeye Navigator
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Control Magic.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadeye Navigator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.PairedWith = Deadeye Navigator
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Control Magic; Black Lotus
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.PairedWith = Deadeye Navigator
+Bot1.Battlefield.Deadeye Navigator.PairedWith = Memnite
+Bot1.Graveyard = Control Magic; Black Lotus
