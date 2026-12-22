@@ -1,0 +1,52 @@
+# Soulstinger's enters ability targets a creature its controller controls, so Bot2's Phyrexian Walker (0/3) is refused; it
+# puts the two -1/-1 counters on itself. Its dies ability targets any creature: Bot1 chooses the Walker over its own
+# Ornithopter, and accepts, so the Walker gets two -1/-1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Altar
+Mox Jet
+Mox Pearl
+Sol Ring
+Soulstinger
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Soulstinger.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot1.Battlefield.Soulstinger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulstinger.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Soulstinger)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)

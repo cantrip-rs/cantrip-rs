@@ -1,0 +1,42 @@
+# The same Soulstinger, but Bot1 accepts "you may put a -1/-1 counter on target creature for each -1/-1 counter on this creature": it
+# had two, so the Ornithopter (0/2) takes two -1/-1 counters and dies. The graveyard holds Black Lotus, Soulstinger and the Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Soulstinger
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Soulstinger.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Soulstinger)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Soulstinger)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,53 @@
+# Soulstinger puts its two -1/-1 counters on Bot1's Ornithopter (0/2), which dies, so Soulstinger has none when it is
+# sacrificed. Its ability has no "if", so it still goes on the stack and targets Phyrexian Walker, the only creature left, but
+# there is nothing to put for "each -1/-1 counter on this creature", so Bot1 is not asked.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Altar
+Mox Jet
+Mox Pearl
+Sol Ring
+Soulstinger
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Soulstinger.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulstinger.Counters.MinusOneMinusOne = (absent)
+? Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Soulstinger)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
