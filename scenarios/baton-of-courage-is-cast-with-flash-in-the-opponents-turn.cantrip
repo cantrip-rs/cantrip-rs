@@ -1,0 +1,32 @@
+# Baton of Courage: "Flash" (CR 702.8). The three Moxen are kept untapped through turn 1, and on turn 2, in Bot2's main phase after Bot2
+# passes, Bot1 pays {3} with them and casts the Baton: it resolves and enters with three charge counters during Bot2's turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Baton of Courage
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Baton of Courage.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Baton of Courage.Counters.Charge = 3
