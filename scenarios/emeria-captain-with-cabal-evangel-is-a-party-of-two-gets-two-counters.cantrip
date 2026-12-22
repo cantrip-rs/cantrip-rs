@@ -1,0 +1,52 @@
+# Emeria Captain with Cabal Evangel (Cleric) on the battlefield: the Captain is the Warrior, so the party is two and two counters go on
+# the Captain: 1/1 becomes 3/3. Evangel is paid on T1 (Swamp and Mox Jet); the Captain on T3 (Plains, Swamp, Mox Jet, Mox Pearl).
+
+[Bot1 Deck]
+Swamp
+Plains
+Mox Jet
+Mox Pearl
+Cabal Evangel
+Emeria Captain
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Emeria Captain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Emeria Captain.Power = 3
+Bot1.Battlefield.Emeria Captain.Toughness = 3

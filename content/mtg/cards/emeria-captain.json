@@ -1,0 +1,12 @@
+{
+  "name": "Emeria Captain",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Angel Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying, vigilance\nWhen this creature enters, put a +1/+1 counter on it for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
