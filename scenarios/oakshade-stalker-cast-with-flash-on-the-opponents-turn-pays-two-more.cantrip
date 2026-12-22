@@ -1,0 +1,57 @@
+# Oakshade Stalker with flash (CR 601.2b, 601.2f): "You may cast this spell as though it had flash if you pay {2} more." Bot1 holds it
+# and casts it in Bot2's turn 4 main phase by paying {2}{G} + {2} = five mana exactly: two Forests and Black Lotus (3, green). It
+# resolves on the opponent's turn as a 3/3 creature, and its entering makes it day (CR 702.145c). On turn 2 the Lotus and one Forest are
+# four mana, enough for the printed cost and not for {2} more, so the cast is refused. Turns 1 and 3 Bot1 cast only the Lotus
+# and lands, and the Oakshade is still in hand until turn 4.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Oakshade Stalker
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+! Bot1.Hand.Oakshade Stalker.Cast(Mana: short)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? DayNight = (absent)
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Oakshade Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+? Bot1.Battlefield.Oakshade Stalker.Keywords = Daybound
+? Bot1.Battlefield.Oakshade Stalker.Power = 3
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+DayNight = Day
+Bot1.Battlefield.Oakshade Stalker.Power = 3
+Bot1.Battlefield.Oakshade Stalker.Toughness = 3
+Bot1.Hand.Oakshade Stalker = (absent)
+Stack.Count = 0
