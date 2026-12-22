@@ -1,12 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::{REPARTEE, THIS_DIES};
+use cantrip_mechanics::triggers::{REPARTEE, THIS_DIES, this_has_counters};
 use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
-
-/// "If it had counters on it" (CR 603.4, 603.10a): the creature as it last was on the battlefield, counters of any kind.
-fn had_counters(q: &dyn Query, asker: &Asker) -> bool {
-    CounterKind::ALL.iter().any(|&kind| q.obj(asker.source).counters(kind) != 0)
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -22,7 +17,7 @@ pub static CARD: CardDef = CardDef {
             effects::put_its_counters_on_target,
             "When this creature dies, if it had counters on it, put those counters on up to one target creature.",
         )
-        .condition(had_counters)
+        .condition(this_has_counters)
         .targets(&[targets::CREATURE.optional()]),
     ],
     ..oracle::SCOLDING_ADMINISTRATOR

@@ -755,6 +755,19 @@ pub fn put_loyalty_counter_on_each_planeswalker_you_control(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "Put a +1/+1 counter on each creature you control that has a +1/+1 counter on it": the creatures `item`'s controller controls
+/// as it resolves with one on them (CR 608.2h), all at once (CR 608.2, 101.4: one event). Edgar, Moonlit Sovereign and Slurrk,
+/// All-Ingesting print it.
+pub fn plus_one_counter_on_each_creature_you_control_with_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures: Vec<ObjectId> = g
+        .permanents_of(item.controller)
+        .into_iter()
+        .filter(|&id| g.chars(id).is(CardType::Creature) && g.obj(id).counters(CounterKind::PlusOne) > 0)
+        .collect();
+    counters_on_each(g, &creatures, CounterKind::PlusOne, 1);
+    Ok(())
+}
+
 /// `n` `kind` counters on each of `objects`, all of them at once (CR 608.2, 101.4).
 pub fn counters_on_each(g: &mut dyn Game, objects: &[ObjectId], kind: CounterKind, n: i32) {
     let puts: Vec<(ObjectId, CounterKind, i32)> = objects.iter().map(|&id| (id, kind, n)).collect();
@@ -898,8 +911,8 @@ pub fn plus_one_counters_on_target<const N: i32>(g: &mut dyn Game, item: &StackI
 
 /// "Distribute N +1/+1 counters among [one or more target creatures]" (CR 601.2d, 122.1): each target its share, fixed as
 /// the spell or ability was put on the stack, a target illegal as it resolves left out with its share (CR 608.2b; the
-/// rulings of Jade Seedstones and The Earth Crystal). Jade Seedstones, Elusive Otter's Grove's Bounty and The Earth
-/// Crystal print it.
+/// rulings of Jade Seedstones and The Earth Crystal). Jade Seedstones, Elusive Otter's Grove's Bounty, The Earth
+/// Crystal, Quirion Beastcaller and Jugan, the Rising Star (which its controller may do) print it.
 pub fn distribute_plus_one_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::counters_divided(g, item, CounterKind::PlusOne);
     Ok(())
@@ -4211,9 +4224,21 @@ pub fn put_the_subjects_counters_on_target(g: &mut dyn Game, item: &StackItem) -
 }
 
 /// "When this creature dies [or leaves the battlefield], put its counters on [up to one] target creature" (see `put_counters_of_on_target`). Essence
-/// Channeler, Graft Surgeon, Scolding Administrator and Broodguard Elite print it.
+/// Channeler, Graft Surgeon, Scolding Administrator, Broodguard Elite, Iron Apprentice and Spiteful Squad print it.
 pub fn put_its_counters_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     put_counters_of_on_target(g, item, item.object)
+}
+
+/// "Put a [kind] counter on target creature for each [kind] counter on this creature" of a creature that died or left the
+/// battlefield, and "put its [kind] counters on target creature": as many counters of the one kind as it had as it last was
+/// there (CR 603.10a, 608.2h), its counters of other kinds staying behind (`put_its_counters_on_target` puts every kind). Nothing
+/// if the target is illegal by now (CR 608.2b). `KIND` is a `CounterKind` as `usize`. Servant of the Scale and Selfless Police
+/// Captain (+1/+1), Grief Tyrant and Soulstinger (-1/-1, which its controller may do) print it, and modular does it (CR 702.43a).
+pub fn put_its_counters_of_kind_on_target<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let n = g.obj(item.object).counters(CounterKind::ALL[KIND]);
+    g.add_counters(target, CounterKind::ALL[KIND], n);
+    Ok(())
 }
 
 /// "Put three +1/+1 counters on target artifact you control. If it isn't a creature, it becomes a 0/0 Robot creature in

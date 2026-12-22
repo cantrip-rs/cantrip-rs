@@ -73,7 +73,7 @@ pub fn distribute(g: &mut dyn Game, controller: PlayerId, source: ObjectId, amon
 /// time, not targeting, a lone creature taken without a question; nothing is put. One entry for each creature that gets any, with
 /// its count, ready for one simultaneous placement (`Game::add_counters_together`). The question is asked in this one place for every card that has a
 /// player divide counters among creatures as its effect resolves: `distribute` puts them (Crashing Wave, Feast of the Victorious
-/// Dead, Blessing of Frost), and Forgotten Ancient moves them off itself (CR 122.5: "you choose how many ... and onto which
+/// Dead, Blessing of Frost), Vastwood Hydra puts one for each it had, and Forgotten Ancient moves them off itself (CR 122.5: "you choose how many ... and onto which
 /// creatures as the ability resolves", its ruling).
 pub fn choose_shares(
     g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u32,

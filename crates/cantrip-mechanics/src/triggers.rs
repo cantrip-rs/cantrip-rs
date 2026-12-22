@@ -188,6 +188,14 @@ pub fn this_is_tapped(q: &dyn Query, asker: &Asker) -> bool {
     q.obj(asker.source).tapped
 }
 
+/// An intervening "if it had [one or more] counters on it" (CR 603.4), counters of any kind: checked as the ability triggers and
+/// again as it resolves, a permanent that has left the battlefield judged as it last was there (CR 603.10a, 608.2h), so with none
+/// there is no trigger and no target is asked. Iron Apprentice, Scolding Administrator, Ambitious Augmenter and The Ozolith
+/// ("if The Ozolith has counters on it") print it.
+pub fn this_has_counters(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).has_counters()
+}
+
 /// "Survival \u{2014} At the beginning of your second main phase, if this creature is tapped, [effect]" (an ability word, CR 207.2c:
 /// it has no rules meaning). The condition is an intervening "if" (CR 603.4), checked as it triggers and again as it resolves.
 /// Kona, Rescue Beastie, Cautious Survivor and Defiant Survivor print it.
