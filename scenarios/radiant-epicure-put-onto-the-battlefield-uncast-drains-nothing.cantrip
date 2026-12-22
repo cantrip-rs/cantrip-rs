@@ -1,0 +1,34 @@
+# Radiant Epicure put onto the battlefield with Show and Tell was never cast: its ability triggers, X is 0 whatever Show and Tell itself was
+# paid with, and no life changes.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Show and Tell
+Radiant Epicure
+Plains x10
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Radiant Epicure)
+Bot1.Pass
+? Stack = Radiant Epicure
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Radiant Epicure.Power = 5
+Bot1.Life = 20
+Bot2.Life = 20

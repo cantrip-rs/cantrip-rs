@@ -1,0 +1,32 @@
+# Radiant Epicure, converge: Black Lotus (three black), Mox Jet (B) and Swamp (B) pay {4}{B}: one color, so X = 1.
+# The enter trigger makes Bot2 lose 1 (20 -> 19) and Bot1 gain 1 (20 -> 21).
+
+[Bot1 Deck]
+Radiant Epicure
+Black Lotus
+Mox Jet
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Radiant Epicure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21

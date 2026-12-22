@@ -1,0 +1,36 @@
+# Radiant Epicure with three players: each opponent loses X, and Bot1 gains X once, not once for each of them. Black and red are two colors.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Swamp
+Radiant Epicure
+Swamp x10
+
+[Bot2 Deck]
+Island x14
+
+[Bot3 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Radiant Epicure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
