@@ -1,0 +1,11 @@
+{
+  "name": "Thalakos Mistfolk",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Thalakos Illusion",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Shadow (This creature can block or be blocked by only creatures with shadow.)\n{U}: Put this creature on top of its owner's library.",
+  "keywords": [
+    "Shadow"
+  ]
+}
