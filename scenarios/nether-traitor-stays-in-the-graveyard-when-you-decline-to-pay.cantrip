@@ -1,0 +1,59 @@
+# Nether Traitor ("you may pay {B}"; CR 118.12, 603.5): a trade on turn 5 puts Bot1's Dauthi Horror into its graveyard, the Traitor
+# triggers from its graveyard, and Bot1 declines to pay. The Traitor stays in the graveyard and is not on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Nether Traitor
+Dauthi Horror
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Dauthi Horror
+Swamp
+Dauthi Horror
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nether Traitor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Horror.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dauthi Horror.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Nether Traitor > Bot2)
+Bot2.Block(Dauthi Horror > Nether Traitor)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Dauthi Horror.Cast
+[T5 Bot1.Attackers]
+Bot1.Attack(Dauthi Horror > Bot2)
+Bot2.Block(Dauthi Horror > Dauthi Horror)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Nether Traitor = (absent)
+Bot1.Graveyard.Nether Traitor.Power = 1

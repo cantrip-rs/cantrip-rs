@@ -1,0 +1,64 @@
+# Nether Traitor ("Whenever another creature is put into your graveyard from the battlefield, you may pay {B}. If you do, return
+# this card from your graveyard to the battlefield."; CR 603.6c, 113.6m): on turn 3 Bot1's Traitor is blocked by Bot2's shadow
+# Dauthi Horror and both die, so the Traitor is in Bot1's graveyard and its own death did not trigger it. On turn 5 Bot1's
+# Dauthi Horror trades with Bot2's second Horror; that creature going to Bot1's graveyard triggers the Traitor, Bot1 pays {B}, and
+# the Traitor returns to the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Nether Traitor
+Dauthi Horror
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Dauthi Horror
+Swamp
+Dauthi Horror
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nether Traitor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Horror.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dauthi Horror.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Nether Traitor > Bot2)
+Bot2.Block(Dauthi Horror > Nether Traitor)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Dauthi Horror.Cast
+[T5 Bot1.Attackers]
+Bot1.Attack(Dauthi Horror > Bot2)
+Bot2.Block(Dauthi Horror > Dauthi Horror)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.PayCost
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Nether Traitor.Power = 1
+Bot1.Battlefield.Dauthi Horror = (absent)
+Bot2.Battlefield.Dauthi Horror = (absent)
