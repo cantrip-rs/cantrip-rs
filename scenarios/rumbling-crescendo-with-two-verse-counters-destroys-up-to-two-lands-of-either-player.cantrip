@@ -1,0 +1,68 @@
+# Two verse counters, one from each of Bot1's upkeeps and none from Bot2's. A creature and an artifact are no lands,
+# three lands are one too many, and white mana does not pay {R}. Bot1's own Plains and Bot2's Island are destroyed;
+# the Mountain not named stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Rumbling Crescendo
+Plains
+Mox Ruby
+Memnite
+Swamp
+Plains x25
+
+[Bot2 Deck]
+Island
+Mountain
+Phyrexian Walker
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rumbling Crescendo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Rumbling Crescendo.Counters.Verse = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Rumbling Crescendo.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Rumbling Crescendo.Activate
+! Bot1.Target(Memnite; Mox Ruby)
+! Bot1.Target(Plains; Island; Mountain)
+Bot1.Target(Plains; Island)
+? Bot1.Mana = {W}{W}
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Plains; Rumbling Crescendo; Black Lotus
+Bot2.Graveyard = Island
+Bot2.Battlefield = Mountain
