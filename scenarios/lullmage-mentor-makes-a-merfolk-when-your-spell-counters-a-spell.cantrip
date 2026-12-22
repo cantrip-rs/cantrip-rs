@@ -1,0 +1,40 @@
+# Lullmage Mentor: "Whenever a spell or ability you control counters a spell, you may create a 1/1 blue Merfolk creature token."
+# On turn 2 Bot1's Counterspell counters Bot2's Memnite (CR 701.6a), and Bot1 creates the token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Lullmage Mentor
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lullmage Mentor.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Island; Lullmage Mentor; Merfolk Token; Mox Sapphire
+Bot1.Battlefield.Merfolk Token.Power = 1
+Bot1.Battlefield.Merfolk Token.Toughness = 1
+Bot1.Battlefield.Merfolk Token.Colors = Blue
+Bot1.Battlefield.Merfolk Token.Subtypes = Merfolk
