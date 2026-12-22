@@ -1,0 +1,47 @@
+# Lifecraft Cavalry: Bot1 sacrifices its Black Lotus on turn 1, and on turn 3 pays {4}{G} with five Moxen. The Lotus left on an
+# earlier turn, so the Cavalry enters as a plain 4/4 (CR 207.2c: "this turn").
+
+[Bot1 Deck]
+Black Lotus
+Lifecraft Cavalry
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lifecraft Cavalry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lifecraft Cavalry.Power = 4
+? Bot1.Battlefield.Lifecraft Cavalry.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Lifecraft Cavalry.Counters.PlusOnePlusOne = (absent)

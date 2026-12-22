@@ -1,0 +1,46 @@
+# Lifecraft Cavalry: "Revolt - This creature enters with two +1/+1 counters on it if a permanent left the battlefield under your
+# control this turn." Bot1 sacrifices its Black Lotus for three green mana and pays {4}{G} exactly with two Moxen. The Cavalry
+# enters as a 6/6 trample with two counters (CR 614.1c, 207.2c, 702.19).
+
+[Bot1 Deck]
+Black Lotus
+Lifecraft Cavalry
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lifecraft Cavalry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+? Bot1.Battlefield.Lifecraft Cavalry.Power = 6
+? Bot1.Battlefield.Lifecraft Cavalry.Toughness = 6
+? Bot1.Battlefield.Lifecraft Cavalry.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Lifecraft Cavalry.Counters.PlusOnePlusOne = 2
