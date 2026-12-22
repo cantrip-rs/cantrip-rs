@@ -1,0 +1,58 @@
+# Void Squall (CR 702.88a, 400.7): "Return target nonland permanent to its owner's hand. Rebound." Turn 3: Bot1 casts it for {4}{U} on Bot2's
+# Elvish Mystic (back to Bot2's hand, leaving Bot2 with only its Forest). A Forest is refused as a land. Turn 5's upkeep: the free cast
+# returns Bot1's own Mox Sapphire to Bot1's hand, and a land of Bot1's (an Island) is refused as the target.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Void Squall
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Void Squall.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Void Squall.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 1
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Mox Sapphire
+? Exile.Count = 0
+? Bot1.Graveyard = Void Squall
+
+[Expect]
+Turn = 5
+Bot1.Hand = Island; Mox Sapphire
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard = Void Squall
