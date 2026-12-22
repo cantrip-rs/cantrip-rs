@@ -1,0 +1,12 @@
+{
+  "name": "Transcendent Master",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Cleric Avatar",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Level up {1} ({1}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 6-11\n6/6\nLifelink\nLEVEL 12+\n9/9\nLifelink, indestructible",
+  "keywords": [
+    "Lifelink",
+    "Indestructible"
+  ]
+}
