@@ -1,0 +1,51 @@
+# Cavern Whisperer (4/4 menace, mutate {3}{B}) is cast over Memnite on turn 7; its trigger makes Bot2 discard. Menace (CR
+# 702.111b) means one creature cannot block it, so Bot2's lone Memnite is refused and all 4 damage goes through: Bot2 goes from
+# 20 to 16.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Cavern Whisperer
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Cavern Whisperer.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Cavern Whisperer > Bot2)
+[T7 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Cavern Whisperer)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
