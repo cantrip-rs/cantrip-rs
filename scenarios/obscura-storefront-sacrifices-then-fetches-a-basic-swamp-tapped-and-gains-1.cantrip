@@ -1,0 +1,28 @@
+# Obscura Storefront: "When this land enters, sacrifice it. When you do, search your library for a basic Plains, Island, or Swamp card, put it
+# onto the battlefield tapped, then shuffle and you gain 1 life." Forest (basic, not on the list) and Tundra (a Plains Island, nonbasic)
+# are refused; the basic Swamp is found tapped and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Obscura Storefront
+Forest x3
+Mountain x2
+Island
+Swamp
+Tundra
+Forest x4
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Obscura Storefront.Play
+! Bot1.Search(Forest)
+! Bot1.Search(Tundra)
+Bot1.Search(Swamp)
+
+[Expect]
+Bot1.Graveyard = Obscura Storefront
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Life = 21
+Bot1.Shuffles = 1
