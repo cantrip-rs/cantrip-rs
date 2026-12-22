@@ -1,0 +1,57 @@
+# Ramosian Sergeant {W} (a Human Rebel) has "{3}, {T}: Search your library for a Rebel permanent card with mana value 2 or less, put
+# it onto the battlefield, then shuffle" (CR 701.23, 701.24). It is cast on turn 1 and its ability is first activated on turn 5 with
+# all three Plains, which pay the {3} exactly. Fresh Volunteers (a Rebel of mana value 2, exactly at the limit) is found and enters
+# untapped as printed. Misshapen Fiend (a Mercenary of mana value 2, not a Rebel), Balduvian Bears (mana value 2, a Bear) and Thermal
+# Glider (a Rebel of mana value 3) are not on offer.
+
+[Bot1 Deck]
+Plains
+Ramosian Sergeant
+Plains
+Plains
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Fresh Volunteers
+Misshapen Fiend
+Thermal Glider
+Balduvian Bears
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Sergeant.Cast
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Sergeant.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Misshapen Fiend)
+! Bot1.Search(Balduvian Bears)
+! Bot1.Search(Thermal Glider)
+Bot1.Search(Fresh Volunteers)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ramosian Sergeant.Tapped = true
+Bot1.Battlefield.Fresh Volunteers.Tapped = false
+Bot1.Battlefield.Fresh Volunteers.Power = 2
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
