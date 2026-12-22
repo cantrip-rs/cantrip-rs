@@ -1,0 +1,45 @@
+# CR 702.47a: a card is spliced only onto a spell of the quality it names. Lightning Bolt is an instant and not Arcane,
+# so Everdream ({2}{U}) and Splicer's Skill can be spliced onto it, while Evermind, with splice onto Arcane {1}{U},
+# can't. Ornithopter, a creature spell, asks nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Lightning Bolt
+Everdream
+Evermind
+Splicer's Skill
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Choose(Evermind)
+Bot1.Choose(Everdream)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield = Island; Mox Emerald; Mox Ruby; Mox Sapphire; Ornithopter
+Bot1.Hand = Everdream; Evermind; Island; Splicer's Skill
+Bot1.Graveyard = Lightning Bolt

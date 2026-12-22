@@ -1,0 +1,45 @@
+# Splice onto instant or sorcery (CR 702.47a) onto a spell cast from the graveyard: Firebolt with flashback {4}{R} (CR
+# 702.34a) and Everdream spliced from the hand for {2}{U}, eight mana in all. Firebolt deals 2 more to Bot2 and Bot1
+# draws a card; Firebolt is exiled, and Everdream stays in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Firebolt
+Everdream
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firebolt.Cast(Bot2)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 18
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Firebolt.Cast(Bot2; Ability: Flashback)
+Bot1.Choose(Everdream)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Exile = Firebolt
+Bot1.Library.Count = 17
+Bot1.Hand = Everdream; Mountain; Mountain; Mountain
+Bot1.Graveyard = Black Lotus; Black Lotus
