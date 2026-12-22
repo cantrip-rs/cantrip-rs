@@ -1,0 +1,46 @@
+# Its ruling: "You can activate the ability (choosing no targets) even if there are no verse counters on it. It
+# doesn't do anything useful if you do this." Serra's Hymn is sacrificed in response to Shock, which deals all its
+# damage.
+
+[Bot1 Deck]
+Mox Pearl
+Serra's Hymn
+Yoked Ox
+Plains
+Plains x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra's Hymn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Yoked Ox.Cast
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Yoked Ox)
+Bot2.Pass
+Bot1.Battlefield.Serra's Hymn.Activate
+[Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Yoked Ox.Damage = 2
+Prevented = (absent)
+Bot1.Graveyard = Serra's Hymn
