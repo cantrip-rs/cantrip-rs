@@ -1,0 +1,14 @@
+{
+  "name": "Shepherd of the Flock",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Peasant",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "",
+  "adventure": {
+    "name": "Usher to Safety",
+    "manaCost": "{W}",
+    "type": "Instant — Adventure",
+    "oracleText": "Return target permanent you control to its owner's hand. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
