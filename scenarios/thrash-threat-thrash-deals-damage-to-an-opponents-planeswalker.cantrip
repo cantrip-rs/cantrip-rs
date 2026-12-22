@@ -1,0 +1,60 @@
+# Thrash ({R/G}{R/G}, instant): "Target creature you control deals damage equal to its power to target creature or planeswalker you don't
+# control" (CR 120.3, 115.1). Bot2 casts Ral, Crackling Wit on turn 2 with four Moxen (loyalty 4). On turn 5 Bot1's Savannah Lions (power 2)
+# deals 2 to Ral through Thrash: Ral is at 2 loyalty. The hybrid cost is paid with two Mountains (red).
+
+[Bot1 Deck]
+Savannah Lions
+Plains
+Mountain
+Mountain
+Thrash // Threat
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ral, Crackling Wit
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ral, Crackling Wit.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Thrash // Threat.Cast(Ability: Thrash)
+Bot1.Target(Bot1.Battlefield.Savannah Lions)
+Bot1.Target(Bot2.Battlefield.Ral, Crackling Wit)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ral, Crackling Wit.Counters.Loyalty = 2
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Mox Ruby; Mox Jet; Mox Pearl; Ral, Crackling Wit
+Bot1.Battlefield = Plains; Mountain; Mountain; Savannah Lions
+Bot1.Graveyard = Thrash // Threat
+Bot1.Life = 20
+Bot2.Life = 20

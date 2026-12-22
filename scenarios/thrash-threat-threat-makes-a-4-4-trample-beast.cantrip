@@ -1,0 +1,37 @@
+# Threat ({2}{R}{G}, sorcery): "Create a 4/4 red and green Beast creature token with trample" (CR 111.1, 702.19a). Four mana: Mox Ruby (R),
+# Mox Emerald (G), Mox Pearl (W) and Mox Jet (B) pay {R}{G} and {2}. One 4/4 Beast token comes under Bot1's control.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Thrash // Threat
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrash // Threat.Cast(Ability: Threat)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Beast Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Beast Token.Power = 4
+Bot1.Battlefield.Beast Token.Toughness = 4
+Bot1.Battlefield.Beast Token.Keywords = Trample
+Bot1.Battlefield.Beast Token.Colors = Green; Red
+Bot1.Graveyard = Thrash // Threat
+Bot1.Life = 20
