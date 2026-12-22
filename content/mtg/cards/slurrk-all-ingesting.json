@@ -1,0 +1,8 @@
+{
+  "name": "Slurrk, All-Ingesting",
+  "manaCost": "{5}{G}",
+  "type": "Legendary Creature — Ooze",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Slurrk enters with five +1/+1 counters on it.\nWhenever Slurrk or another creature you control dies, if it had a +1/+1 counter on it, put a +1/+1 counter on each creature you control that has a +1/+1 counter on it.\nPartner (You can have two commanders if both have partner.)"
+}
