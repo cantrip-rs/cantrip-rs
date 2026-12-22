@@ -1,0 +1,43 @@
+# Entreat the Dead's miracle is declined when it is drawn first on turn 5 (CR 702.94a): nothing returns, so the Ornithopter stays
+# in Bot1's graveyard and Entreat the Dead stays in Bot1's hand.
+
+[Bot1 Deck]
+Ornithopter
+Swamp
+Swamp
+Mox Jet
+Island
+Island
+Island
+Island
+Entreat the Dead
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Draw]
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard.Count = 1

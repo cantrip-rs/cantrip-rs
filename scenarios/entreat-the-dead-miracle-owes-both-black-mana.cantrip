@@ -1,0 +1,47 @@
+# Entreat the Dead's miracle cost is {X}{B}{B} (CR 702.94a). With X = 1 it is three mana: Sol Ring's {C}{C} and Mox Jet's {B} are three, but
+# only one of them is black, so the cast still owes {B} until the Swamp is tapped, and one {C} is left over. It returns the Memnite.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mox Jet
+Memnite
+Island x3
+Entreat the Dead
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Entreat the Dead
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept(X: 1)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Swamp; Mox Jet; Sol Ring; Memnite
+Bot1.Graveyard = Entreat the Dead

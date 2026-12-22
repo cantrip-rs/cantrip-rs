@@ -1,0 +1,65 @@
+# Bot2's Lightning Bolts kill Bot1's Ornithopter (turn 2) and Memnite (turn 4): two creature cards in Bot1's graveyard. Entreat the
+# Dead is the first card Bot1 draws on turn 5: its miracle {X}{B}{B} (CR 702.94a) is cast with X = 2 (CR 107.3a), so it costs four,
+# paid with Swamp, Swamp, Mox Jet and Mox Pearl. Its two targets (X = 2, CR 115.1) both return to the battlefield (a take(1) would
+# return one), and Entreat the Dead then goes to the graveyard.
+
+[Bot1 Deck]
+Ornithopter
+Memnite
+Swamp
+Swamp
+Mox Jet
+Mox Pearl
+Island
+Island
+Entreat the Dead
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Draw]
+Bot1.Accept
+? Bot1.Revealed = Entreat the Dead
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Accept(X: 2)
+Bot1.Target(Ornithopter; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Entreat the Dead
