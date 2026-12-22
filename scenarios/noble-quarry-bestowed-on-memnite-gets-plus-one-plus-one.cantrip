@@ -1,0 +1,52 @@
+# Noble Quarry bestowed for {5}{G} on Bot1's Memnite (CR 702.103): on turn 5 Black Lotus (Green) adds three and three Forests add one each,
+# exactly six mana, so the pool is empty after the cast. The enchanted Memnite is 2/2 (enchanted creature gets +1/+1), and the Quarry is an
+# Enchantment Aura attached to it.
+
+[Bot1 Deck]
+Forest
+Memnite
+Black Lotus
+Noble Quarry
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Noble Quarry.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Noble Quarry.Types = Enchantment
+Bot1.Battlefield.Noble Quarry.AttachedTo = Memnite
