@@ -1,0 +1,3 @@
+{"name": "Said // Done", "oracleText": "", "halves": [
+{"name": "Said", "manaCost": "{2}{U}", "type": "Sorcery", "oracleText": "Return target instant or sorcery card from your graveyard to your hand."},
+{"name": "Done", "manaCost": "{3}{U}", "type": "Instant", "oracleText": "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step."}]}

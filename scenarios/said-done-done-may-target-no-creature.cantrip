@@ -1,0 +1,54 @@
+# Done, {3}{U}: "Tap up to two target creatures" (CR 115.1, 601.2c): up to two means zero is allowed. Bot1 casts Done on turn 7
+# with its four Islands and chooses no target, though Bot2 has a Memnite: it stays untapped, and the spell goes to the graveyard.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Said // Done
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Said // Done.Cast(Ability: Done)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot2.Battlefield.Memnite.Tapped = false
