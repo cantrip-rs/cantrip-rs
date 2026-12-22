@@ -207,3 +207,35 @@ fn damage_targeting_and_blocking_read_the_same_judgment_of_a_source_by_type_and_
     assert!(judged(value_host, costly) && !judged(value_host, cheap), "mana value 3 is covered, 2 is not");
     assert!(!judged(value_host, dragon), "a Dragon type is not what protection from a mana value reads");
 }
+
+/// "Protection from non-Dragon creatures" (CR 702.16a): a creature that isn't a Dragon is covered; a Dragon creature is not, nor
+/// is what isn't a creature. Two instances each cover what lacks their own type, so a creature needs both to be free of them.
+#[test]
+fn protection_from_creatures_without_a_subtype_covers_only_creatures_that_lack_it() {
+    static DRAGON: CardDef = CardDef {
+        name: "Dragon Test Creature",
+        types: TypeSet::of(&[CardType::Creature]),
+        subtypes: SubtypeSet::of(&[Subtype::Dragon]),
+        power: Some(2),
+        toughness: Some(2),
+        ..CardDef::BLANK
+    };
+    static BOTH: CardDef = CardDef { name: "Demon Dragon Test Creature", subtypes: SubtypeSet::of(&[Subtype::Demon, Subtype::Dragon]), ..DRAGON };
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&PLAIN_CREATURE, &PLAIN_EQUIPMENT, &DRAGON, &BOTH])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let host = put(&mut game, &PLAIN_CREATURE, 0);
+    let [plain, equipment, dragon, both] = [&PLAIN_CREATURE, &PLAIN_EQUIPMENT, &DRAGON, &BOTH].map(|def| put(&mut game, def, 1));
+    let judged = |game: &mut Game, source: ObjectId| {
+        let cx = crate::Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        let q: &dyn Query = &cx;
+        q.chars(host).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1))
+    };
+    grant(&mut game, host, EffectKind::ProtectionFromCreaturesWithout(Subtype::Dragon));
+    assert!(judged(&mut game, plain), "a creature that isn't a Dragon is covered");
+    assert!(!judged(&mut game, dragon) && !judged(&mut game, both), "a Dragon creature is not");
+    assert!(!judged(&mut game, equipment), "an Equipment is no creature, whatever types it lacks");
+    grant(&mut game, host, EffectKind::ProtectionFromCreaturesWithout(Subtype::Demon));
+    assert!(judged(&mut game, dragon) && !judged(&mut game, both), "the second instance covers what is no Demon");
+    grant(&mut game, host, EffectKind::LoseAllAbilities);
+    assert!(!judged(&mut game, plain), "CR 613.1f: what is granted before the loss goes with it");
+}

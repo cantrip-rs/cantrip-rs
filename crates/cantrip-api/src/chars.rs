@@ -39,6 +39,9 @@ pub struct Chars {
     /// Protection from objects with any of these subtypes (CR 702.16a): "protection from Demons and from Dragons", a source
     /// that is a creature of one of those types.
     pub protection_subtypes: SubtypeSet,
+    /// Protection from creatures that lack a subtype (CR 702.16a), one instance for each subtype here: "protection from non-Spirit
+    /// creatures". An instance covers a source that is a creature and doesn't have its subtype.
+    pub protection_creatures_without: SubtypeSet,
     /// Protection from objects with this mana value or more (CR 702.16a): "protection from mana value 3 or greater". With
     /// several, the least covers the others' sources.
     pub protection_mana_value: Option<u32>,
@@ -327,6 +330,7 @@ impl Chars {
         protection_players: 0,
         protection_types: TypeSet::NONE,
         protection_subtypes: SubtypeSet::NONE,
+        protection_creatures_without: SubtypeSet::NONE,
         protection_mana_value: None,
         spell: false,
         protection_colored_spells: false,
@@ -382,6 +386,7 @@ impl Chars {
         self.protection_players = last.protection_players;
         self.protection_types = last.protection_types;
         self.protection_subtypes = last.protection_subtypes;
+        self.protection_creatures_without = last.protection_creatures_without;
         self.protection_mana_value = last.protection_mana_value;
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
@@ -407,7 +412,7 @@ impl Chars {
     }
 
     /// Whether it has any protection (CR 702.16a) - a quality `protected_from` or `protected_from_by` reads: from a color,
-    /// colorless, a player, a card type, colored spells or everything.
+    /// colorless, a player, a card type, a subtype, creatures without one, a mana value, colored spells or everything.
     pub fn has_protection(&self) -> bool {
         self.protection_reads_source() || self.protection_players != 0 || self.protection_everything
     }
@@ -420,6 +425,7 @@ impl Chars {
             || self.protection_colorless
             || self.protection_types != TypeSet::NONE
             || self.protection_subtypes != SubtypeSet::NONE
+            || !self.protection_creatures_without.is_empty()
             || self.protection_mana_value.is_some()
             || self.protection_colored_spells
     }
@@ -431,8 +437,8 @@ impl Chars {
     }
 
     /// Whether its protection covers a source with these characteristics (CR 702.16a): a color it is protected
-    /// from, colorless, a card type, a subtype, or a mana value. `mana_value` is the source's, worked out only when
-    /// the protection reads it.
+    /// from, colorless, a card type, a subtype, creatures without one, or a mana value. `mana_value` is the source's,
+    /// worked out only when the protection reads it.
     pub fn protected_from(&self, source: &Chars, mana_value: impl FnOnce() -> u32) -> bool {
         self.covers(self.protection_colors(), self.protection_card_types(), source, mana_value)
     }
@@ -444,6 +450,7 @@ impl Chars {
             || (self.protection_colorless && source.colors.is_empty())
             || types.0 & source.types.0 != 0
             || self.protection_subtypes.intersects(source.subtypes)
+            || (source.is(CardType::Creature) && !self.protection_creatures_without.minus(source.subtypes).is_empty())
             || self.protection_mana_value.is_some_and(|least| mana_value() >= least)
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
     }
@@ -500,6 +507,7 @@ impl Chars {
         self.protection_players = 0;
         self.protection_types = TypeSet::NONE;
         self.protection_subtypes = SubtypeSet::NONE;
+        self.protection_creatures_without = SubtypeSet::NONE;
         self.protection_mana_value = None;
         self.protection_colored_spells = false;
         self.protection_everything = false;

@@ -101,6 +101,7 @@ mod tests {
                 protection_players: 0,
                 protection_types: TypeSet::NONE,
                 protection_subtypes: SubtypeSet::NONE,
+                protection_creatures_without: SubtypeSet::NONE,
                 protection_mana_value: None,
                 spell: false,
                 protection_colored_spells: false,
