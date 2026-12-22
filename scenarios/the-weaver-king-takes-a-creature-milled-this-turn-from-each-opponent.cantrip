@@ -1,0 +1,77 @@
+# The Weaver King deals 3 combat damage to Bot2, who mills three cards. Then Bot1 takes one creature card from each opponent's graveyard,
+# of those put there from the library this turn (CR 608.2c, 110.2a). From Bot2: Grizzly Bears or Hill Giant, but not the Ornithopter
+# milled on turn 1. From Bot3, dealt no damage: Savannah Lions or Juggernaut, milled by Thought Scour before combat, but not the
+# Memnite that died this turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+The Weaver King
+Mox Sapphire
+Thought Scour
+Thought Scour
+Lightning Bolt
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x7
+Ornithopter
+Island
+Island
+Grizzly Bears
+Island
+Hill Giant
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x6
+Island
+Savannah Lions
+Juggernaut
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Weaver King.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+[T3 Bot3.Main1]
+? Bot2.Graveyard.Ornithopter.Power = 0
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot3)
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3.Battlefield.Memnite)
+Bot1.Pass
+[T4 Bot1.Attackers]
+Bot1.Attack(The Weaver King > Bot2)
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Hill Giant)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Savannah Lions)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Graveyard.Grizzly Bears.Power = 2
+Bot3.Graveyard.Juggernaut.Power = 5
+Bot3.Graveyard.Memnite.Power = 1
