@@ -1,0 +1,42 @@
+# Ashaya's Enduring Bond cast without paying its mana cost: no mana is spent, so X is 0. Etali, Primal Storm (itself the legendary
+# creature the cast needs, CR 205.4e) attacks on turn 3, exiles the Bond from the top of Bot1's library and Bot1 casts it. Discover 0
+# passes Llanowar Elves (mana value 1) and casts Memnite (mana value 0) (CR 701.57a).
+
+[Bot1 Deck]
+Black Lotus x2
+Etali, Primal Storm
+Island x5
+Ashaya's Enduring Bond
+Llanowar Elves
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Etali, Primal Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Etali, Primal Storm > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ashaya's Enduring Bond)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Etali, Primal Storm; Memnite
+Bot1.Graveyard = Ashaya's Enduring Bond; Black Lotus; Black Lotus
