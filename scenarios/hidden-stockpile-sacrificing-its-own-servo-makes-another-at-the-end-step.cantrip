@@ -1,0 +1,56 @@
+# Hidden Stockpile: a token that left the battlefield is a permanent that left (CR 111.1, 603.4), so sacrificing the Servo to the
+# Stockpile's own ability meets revolt. Bot1's Black Lotus is sacrificed on turn 3 and the end step makes the first Servo. On turn
+# 5 nothing else leaves: Bot1 pays {1} and sacrifices the Servo (Bot1 has none left, and scries 1), and the end step makes
+# another. On turn 6 Bot1 sacrifices that one too, but the end step is Bot2's, not "your end step", so no Servo is made.
+
+[Bot1 Deck]
+Black Lotus
+Hidden Stockpile
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hidden Stockpile.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Hidden Stockpile.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servo Token = (absent)
+Bot1.Arrange(Swamp |)
+[T5 Bot1.End]
+? Bot1.Battlefield.Servo Token = (absent)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Upkeep]
+? Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Hidden Stockpile.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp |)
+[T6 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Hidden Stockpile; Plains; Swamp
+Bot1.Graveyard = Black Lotus

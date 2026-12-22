@@ -1,0 +1,33 @@
+# Hidden Stockpile: "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a
+# 1/1 colorless Servo artifact creature token." Bot1 sacrifices Black Lotus (a permanent leaving without dying) for WWW, with Swamp's B pays
+# for Hidden Stockpile; at the beginning of the end step the intervening-if holds and a Servo token is created (CR 207.2c, 603.4, 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Hidden Stockpile
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hidden Stockpile.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Graveyard = Black Lotus

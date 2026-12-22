@@ -1,0 +1,6 @@
+{
+  "name": "Hidden Stockpile",
+  "manaCost": "{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 colorless Servo artifact creature token.\n{1}, Sacrifice a creature: Scry 1."
+}
