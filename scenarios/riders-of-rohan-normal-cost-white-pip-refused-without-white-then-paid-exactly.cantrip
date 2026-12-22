@@ -1,0 +1,64 @@
+# Riders of Rohan's normal cost {3}{R}{W} on turn 4: Mountain, Island, Mox Jet, Mox Ruby and Mox Emerald are five mana with no white
+# source, so the normal cost is refused with Mana: short for the W pip. On turn 7 Plains is played and the cost is paid exactly by
+# Plains (W), Mountain (R), and Island, Mox Jet, Mox Ruby for the generic; Mox Emerald stays untapped and the pool ends empty.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Plains
+Riders of Rohan
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Riders of Rohan.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Riders of Rohan.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Riders of Rohan.Tapped = false
+Bot1.Battlefield.Count = 9
+Bot2.Life = 20

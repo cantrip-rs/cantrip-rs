@@ -1,0 +1,55 @@
+# Riders of Rohan's dash {4}{R}{W} (CR 702.109a) on turn 7 with six mana sources: two Mountains, Island, Mox Jet, Mox Ruby and Mox Emerald.
+# There is no white source, so the dash cast is refused (Mana: short) although six mana is there. A dash cost {4}{R}{R} would be
+# payable with these sources. Nothing is cast, so the Riders stays in hand.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mountain
+Island
+Riders of Rohan
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Riders of Rohan.Cast(Ability: Dash; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 6
