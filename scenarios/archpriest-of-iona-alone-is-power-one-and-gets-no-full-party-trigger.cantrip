@@ -1,0 +1,35 @@
+# Archpriest of Iona ({W}, */2 Human Cleric): its power is the number of creatures in your party (CR 700.8). Alone it is one
+# creature (a Cleric), so power 1. Without a full party, its beginning-of-combat trigger does not trigger (CR 603.4): nothing is
+# on the stack at turn 3's beginning of combat.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Archpriest of Iona
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archpriest of Iona.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Archpriest of Iona.Power = 1
+
+[Expect]
+Bot1.Battlefield.Archpriest of Iona.Power = 1
+Bot1.Battlefield.Archpriest of Iona.Toughness = 2

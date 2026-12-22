@@ -1,0 +1,65 @@
+# Archpriest of Iona with Triton Shorethief (Rogue), Grotag Bug-Catcher (Warrior) and Ardent Electromancer (Wizard) makes four
+# creatures in the party, one of each type (CR 700.8a): power 4, and the Electromancer counts itself. On turn 3 the beginning
+# of combat trigger (CR 603.4, intervening "if") targets Triton Shorethief: +1/+1 and flying until end of turn, so it is 2/3
+# with flying in main phase 2 of that turn. Electromancer's enter-the-battlefield mana is spent on nothing; only the creatures matter.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Archpriest of Iona
+Triton Shorethief
+Grotag Bug-Catcher
+Ardent Electromancer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archpriest of Iona.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Shorethief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grotag Bug-Catcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ardent Electromancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Triton Shorethief)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Archpriest of Iona.Power = 4
+? Bot1.Battlefield.Triton Shorethief.Power = 2
+? Bot1.Battlefield.Triton Shorethief.Toughness = 3
+? Bot1.Battlefield.Triton Shorethief.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Archpriest of Iona.Power = 4
+Bot1.Battlefield.Triton Shorethief.Keywords = Flying

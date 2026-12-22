@@ -1,0 +1,39 @@
+# Archpriest of Iona alone on Bot1's side (a Cleric) has power 1 even though Bot2 controls a Rogue, Triton Shorethief: the party
+# is made of creatures you control (CR 700.8). Bot2's Rogue does not add to Bot1's party, and no full-party trigger happens.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Archpriest of Iona
+Island x17
+
+[Bot2 Deck]
+Island
+Triton Shorethief
+Swamp x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archpriest of Iona.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Archpriest of Iona.Power = 1
+
+[Expect]
+Bot1.Battlefield.Archpriest of Iona.Power = 1
+Bot2.Battlefield.Triton Shorethief.Power = 1

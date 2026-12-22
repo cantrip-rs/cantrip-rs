@@ -1,0 +1,57 @@
+# Archpriest of Iona with Triton Shorethief (Rogue) and Ardent Electromancer (Wizard) is a party of three: Grotag Bug-Catcher is
+# left in hand, so there is no Warrior (CR 700.8). Power 3 (the Electromancer counts itself). Without a full party the
+# beginning-of-combat trigger does not trigger (CR 603.4): nothing is on the stack and Triton stays 1/2.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Archpriest of Iona
+Triton Shorethief
+Grotag Bug-Catcher
+Ardent Electromancer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archpriest of Iona.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Shorethief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ardent Electromancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Archpriest of Iona.Power = 3
+? Bot1.Battlefield.Triton Shorethief.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Archpriest of Iona.Power = 3
+Bot1.Battlefield.Triton Shorethief.Toughness = 2
