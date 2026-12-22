@@ -1,0 +1,40 @@
+# Skred deals damage to target creature equal to the snow permanents its controller controls (CR 120.3, 205.4g): Bot1's two
+# Snow-Covered Mountains are two snow permanents, so Skred deals 2 to Bot2's Ornithopter (0/2), which dies. Mox Jet and Mox Sapphire
+# are not snow and add nothing to the count.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Mountain
+Mox Jet
+Mox Sapphire
+Skred
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Hand.Skred.Cast(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter

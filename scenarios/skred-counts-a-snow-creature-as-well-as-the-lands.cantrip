@@ -1,0 +1,31 @@
+# Skred counts every snow permanent its controller controls, not lands alone (CR 205.4g): Bot1's two Snow-Covered Mountains and
+# its Icehide Golem are three, and 3 damage destroys Bot2's 0/3 Phyrexian Walker.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Mountain
+Icehide Golem
+Skred
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Hand.Icehide Golem.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Hand.Skred.Cast(Bot2.Battlefield.Phyrexian Walker)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker

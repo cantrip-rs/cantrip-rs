@@ -1,0 +1,6 @@
+{
+  "name": "Skred",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Skred deals damage to target creature equal to the number of snow permanents you control."
+}

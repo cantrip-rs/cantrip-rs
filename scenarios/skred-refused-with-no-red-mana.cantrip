@@ -1,0 +1,36 @@
+# Skred costs {R} (CR 601.2h): Bot1's Snow-Covered Island and Mox Sapphire make only {U}{U}, so casting it on Bot2's Ornithopter
+# is refused.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Jet
+Mox Sapphire
+Skred
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}
+! Bot1.Hand.Skred.Cast(Target: Bot2.Battlefield.Ornithopter; Cost: short)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Life = 20
