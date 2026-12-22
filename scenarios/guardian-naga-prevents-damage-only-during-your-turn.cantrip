@@ -1,0 +1,62 @@
+# Guardian Naga (CR 615.1): "During your turn, prevent all damage that would be dealt to this creature." On Bot1's turn 5 the Naga is
+# cast from hand. Bot2 then bolts it twice on its own turn 6: 6 damage kills the Naga, because the prevention applies only on Bot1's turn.
+
+[Bot1 Deck]
+Guardian Naga
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Plains x3
+Island x10
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Guardian Naga.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Guardian Naga)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Guardian Naga)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Guardian Naga

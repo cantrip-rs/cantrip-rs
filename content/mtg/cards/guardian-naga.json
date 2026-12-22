@@ -1,0 +1,17 @@
+{
+  "name": "Guardian Naga",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Snake",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Vigilance\nDuring your turn, prevent all damage that would be dealt to this creature.",
+  "keywords": [
+    "Vigilance"
+  ],
+  "adventure": {
+    "name": "Banishing Coils",
+    "manaCost": "{2}{W}",
+    "type": "Instant — Adventure",
+    "oracleText": "Exile target artifact or enchantment. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
