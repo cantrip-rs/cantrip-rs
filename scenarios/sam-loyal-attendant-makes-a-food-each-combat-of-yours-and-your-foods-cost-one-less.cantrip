@@ -1,0 +1,65 @@
+# "At the beginning of combat on your turn, create a Food token. Activated abilities of Foods you control cost {1} less to
+# activate." Turn 1: Bot1's combat makes a Food. Turn 2: Bot2's combat makes none, and Bot2's own Food, from Gilded Goose,
+# still costs {2}: one mana does not pay it. Turn 3: Bot1's Food is used for one mana (23 life); its Clue, no Food, is not.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Sam, Loyal Attendant
+Rory Williams
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Gilded Goose
+Forest
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sam, Loyal Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Food Token.Subtypes = Food
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Gilded Goose.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+! Bot2.Battlefield.Food Token.Activate(Mana: short)
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Rory Williams.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Clue Token.Activate(Mana: short)
+Bot1.Battlefield.Food Token.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Clue Token; Food Token; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Sam, Loyal Attendant
+Bot1.Life = 23
