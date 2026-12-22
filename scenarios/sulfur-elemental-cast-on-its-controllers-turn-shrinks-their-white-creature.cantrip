@@ -1,0 +1,40 @@
+# Sulfur Elemental cast in Bot1's own main phase (turn 3): Bot1's Alpine Watchdog (white, 2/2, cast on turn 1) becomes 3/1 with
+# the Elemental on the battlefield (CR 613.4c), so the white creature of the spell's own controller is pumped the same way. Its
+# two stats are also checked on the Elemental itself: it is red, so it is not affected (3/2 by its own printing).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Alpine Watchdog
+Mountain
+Sulfur Elemental
+Mountain x2
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Alpine Watchdog.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Alpine Watchdog.Power = 2
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Sulfur Elemental.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack = Sulfur Elemental
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Alpine Watchdog.Power = 3
+? Bot1.Battlefield.Alpine Watchdog.Toughness = 1
+? Bot1.Battlefield.Sulfur Elemental.Power = 3
+? Bot1.Battlefield.Sulfur Elemental.Toughness = 2
