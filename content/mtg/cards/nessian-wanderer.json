@@ -1,0 +1,8 @@
+{
+  "name": "Nessian Wanderer",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Satyr Scout",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Constellation — Whenever an enchantment you control enters, look at the top three cards of your library. You may reveal a land card from among them and put that card into your hand. Put the rest on the bottom of your library in a random order."
+}

@@ -1,0 +1,55 @@
+# Nessian Wanderer: "Whenever an enchantment you control enters". Turn 2: Bot2 casts its own Flood (an enchantment, under Bot2's
+# control): Bot1's Wanderer does not look (the bare Arrange is refused, and Bot1's library stays at 12 cards). Turn 3: Bot1's
+# Ornithopter (an artifact creature, not an enchantment) enters: no look either, library still 11 (Bot1 drew Grizzly Bears that turn, so Forest is now on top). Bot2's Flood is a
+# permanent that enters under an opponent's control, which is the "you control" half of the trigger.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Nessian Wanderer
+Ornithopter
+Island
+Island
+Island
+Grizzly Bears
+Forest
+Island x10
+
+[Bot2 Deck]
+Flood
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nessian Wanderer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange
+? Stack.Count = 0
+? Bot1.Library.Count = 12
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 11
+
+[Expect]
+Bot2.Battlefield.Flood.Types = Enchantment
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Library.Count = 11
+Bot1.Library.Top = Forest
