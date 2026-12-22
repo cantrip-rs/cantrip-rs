@@ -1,0 +1,39 @@
+# Decommission: revolt is about the caster's own permanents. Bot2 sacrifices its Black Lotus during Bot1's turn 5 upkeep, a
+# permanent leaving under Bot2's control, and Bot1 then casts Decommission on Bot2's Memnite with three Plains; no permanent of
+# Bot1's left, so Bot1 gains nothing (CR 207.2c, 608.2c).
+
+[Bot1 Deck]
+Decommission
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot2.Graveyard = Black Lotus
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Decommission.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,45 @@
+# Decommission: "Destroy target artifact or enchantment. If a permanent left the battlefield under your control this turn, you gain 3 life." Bot2's Canyon Crab is a
+# creature that is neither an artifact nor an enchantment, so Bot1 cannot target it even with three Plains to pay {2}{W} on turn 5 (CR 115.1, 601.2c).
+
+[Bot1 Deck]
+Decommission
+Plains x20
+
+[Bot2 Deck]
+Island
+Island
+Canyon Crab
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Canyon Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Decommission.Cast(Bot2.Battlefield.Canyon Crab)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Canyon Crab.Power = 0
