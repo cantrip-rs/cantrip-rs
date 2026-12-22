@@ -1,0 +1,63 @@
+# Regna, the Redeemer: "At the beginning of each end step, if your team gained life this turn, create two 1/1 white Warrior
+# creature tokens." Omnath, Locus of Creation is cast on turn 1 with four Moxen. On turn 3 Regna is cast for six mana (Black
+# Lotus's three white and three Moxen) and then Forest enters: Omnath's landfall gains 4 life, so Regna's turn-3 end step
+# makes exactly two Warriors. Turn 4 (Bot2's end step) gains nothing and makes none more. Regna's partner search (Bot1
+# targets Bot2) finds no Krav.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Omnath, Locus of Creation
+Forest
+Regna, the Redeemer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Omnath, Locus of Creation.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Regna, the Redeemer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Regna, the Redeemer.Power = 4
+Bot1.Battlefield.Regna, the Redeemer.Toughness = 4
+Bot1.Battlefield.Regna, the Redeemer.Keywords = Flying
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Omnath, Locus of Creation; Regna, the Redeemer; Warrior Token; Warrior Token

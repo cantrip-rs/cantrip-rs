@@ -1,0 +1,46 @@
+# Regna, the Redeemer: the end step trigger's intervening "if your team gained life this turn" (CR 603.4) is false on turn
+# 3, since no life is gained by anyone that turn: the end step puts nothing on the stack and makes no Warriors. Regna is
+# cast on turn 1 for six mana (Black Lotus's three white and three Moxen), and its partner ETB targets Bot2, which has no
+# Krav in its library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Regna, the Redeemer
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Regna, the Redeemer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+Bot1.Pass
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Regna, the Redeemer.Power = 4
+Bot1.Battlefield.Warrior Token = (absent)
+Bot1.Battlefield.Count = 4
