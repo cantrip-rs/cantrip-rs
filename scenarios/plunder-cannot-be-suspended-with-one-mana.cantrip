@@ -1,0 +1,20 @@
+# Plunder cannot be suspended for less than {1}{R}: with a single Mountain in play Bot1 has one mana, so the Suspend action is
+# refused and Plunder stays in hand (CR 601.2f, 702.62a).
+
+[Bot1 Deck]
+Plunder
+Mountain x19
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Plunder.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Count = 1
