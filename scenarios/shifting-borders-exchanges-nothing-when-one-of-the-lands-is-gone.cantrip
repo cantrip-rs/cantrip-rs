@@ -1,0 +1,46 @@
+# CR 701.12a, 608.2b: Shifting Borders targets Bot1's Forest and Bot2's Strip Mine. In response Bot2 sacrifices the Strip
+# Mine to destroy Bot1's Island. The Forest is still a legal target, so the spell resolves, but the exchange cannot be
+# completed and the Forest stays Bot1's.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Shifting Borders
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Shifting Borders.Cast
+Bot1.Target(Bot1.Battlefield.Forest; Bot2.Battlefield.Strip Mine)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Island; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Jet; Mox Pearl; Mox Sapphire
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Shifting Borders; Island
+Bot2.Graveyard = Strip Mine

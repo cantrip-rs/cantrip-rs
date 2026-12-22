@@ -1,0 +1,47 @@
+# Splice onto Arcane (CR 702.47a, 702.47d): Kodama's Might ({G}) is aimed at Memnite and Shifting Borders (splice {3}{U})
+# at Bot1's Forest and Bot2's Swamp, the spell's second and third targets: {G}{3}{U}, five mana, in all. The two lands
+# change controllers (CR 701.12b) and Memnite is 3/3 and still Bot1's. Shifting Borders stays in hand.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Memnite
+Kodama's Might
+Shifting Borders
+Island x20
+
+[Bot2 Deck]
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Shifting Borders)
+Bot1.Target(Bot1.Battlefield.Forest; Bot2.Battlefield.Swamp)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Forest
+Bot1.Battlefield = Island; Memnite; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Graveyard = Kodama's Might
+Bot1.Hand = Shifting Borders
