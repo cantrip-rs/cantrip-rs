@@ -1,0 +1,8 @@
+{
+  "name": "Shifting Sliver",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Slivers can't be blocked except by Slivers."
+}
