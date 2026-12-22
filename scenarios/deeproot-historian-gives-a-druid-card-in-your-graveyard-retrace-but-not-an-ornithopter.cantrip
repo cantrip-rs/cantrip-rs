@@ -1,0 +1,53 @@
+# Deeproot Historian: "Merfolk and Druid cards in your graveyard have retrace" (CR 702.81a). On turn 1 Bot1 casts the Historian
+# with a Forest and Black Lotus. On turn 3 Bot1 draws an Island (the spare card on top of the library), then First Contact mills
+# Mindspring Merfolk, Llanowar Elves, Ornithopter and an Island; Bot1 takes no permanent. On turn 5 Bot1 casts the Llanowar
+# Elves from its graveyard by discarding an Island (CR 702.81a), a Druid. The Ornithopter, neither Merfolk nor Druid, cannot be
+# cast from the graveyard even though it costs {0}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Deeproot Historian
+First Contact
+Forest
+Island
+Forest
+Island
+Mindspring Merfolk
+Llanowar Elves
+Ornithopter
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Deeproot Historian.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.First Contact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Llanowar Elves.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ornithopter.Cast
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Deeproot Historian; Forest; Forest; Forest; Llanowar Elves
+Bot1.Graveyard.Count = 6

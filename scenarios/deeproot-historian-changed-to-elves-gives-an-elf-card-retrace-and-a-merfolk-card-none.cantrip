@@ -1,0 +1,52 @@
+# Artificial Evolution changes "Merfolk" to "Elf" in Deeproot Historian's text (CR 612.2): with an Elvish Warrior and a Merfolk
+# of the Pearl Trident in Bot1's graveyard, discarded to Faithless Looting, the Merfolk card cannot be cast from there and the
+# Elf card can, by discarding a land card (CR 702.81a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Deeproot Historian
+Artificial Evolution
+Elvish Warrior
+Merfolk of the Pearl Trident
+Faithless Looting
+Mox Ruby
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deeproot Historian.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Deeproot Historian)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Merfolk)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elvish Warrior; Merfolk of the Pearl Trident)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Merfolk of the Pearl Trident.Cast
+Bot1.Graveyard.Elvish Warrior.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Deeproot Historian; Elvish Warrior; Mox Emerald; Mox Ruby; Mox Sapphire
