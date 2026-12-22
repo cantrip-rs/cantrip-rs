@@ -1,0 +1,31 @@
+# Geralf's Messenger enters tapped (CR 614.1c) and its enters trigger makes the target opponent lose 2 life (CR 119.3). Bot1 casts
+# it on turn 1 with Black Lotus (black for {B}{B}{B}). It is tapped as it comes in, and Bot2 goes from 20 to 18 once the trigger
+# resolves. Its 3/2 body is checked too, so a wrong card would not pass.
+
+[Bot1 Deck]
+Black Lotus
+Geralf's Messenger
+Swamp x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Geralf's Messenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Geralf's Messenger.Tapped = true
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Geralf's Messenger.Power = 3
+Bot1.Battlefield.Geralf's Messenger.Toughness = 2
+Bot1.Battlefield.Geralf's Messenger.Tapped = true
