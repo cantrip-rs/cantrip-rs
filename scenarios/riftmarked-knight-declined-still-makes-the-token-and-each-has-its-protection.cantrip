@@ -1,0 +1,60 @@
+# Riftmarked Knight: not cast on turn 7, it stays in exile and the token is made all the same. A second Riftmarked Knight is
+# cast for {1}{W}{W}. Terror (black) can't target that Knight; Swords to Plowshares (white) can't target the token, which has
+# protection from white, but can target the Knight.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Riftmarked Knight
+Riftmarked Knight
+Plains x16
+
+[Bot2 Deck]
+Swords to Plowshares
+Terror
+Terror
+Mox Pearl
+Mox Jet
+Mox Ruby
+Memnite
+Swamp x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Riftmarked Knight.Suspend
+[T7 Bot1.Upkeep]
+Bot1.Decline
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Knight Token.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Riftmarked Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Terror.Cast(Bot1.Battlefield.Riftmarked Knight)
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Knight Token)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Riftmarked Knight)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Riftmarked Knight; Riftmarked Knight
+Bot1.Battlefield.Knight Token.Power = 2

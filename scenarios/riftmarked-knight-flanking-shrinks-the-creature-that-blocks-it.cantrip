@@ -1,0 +1,41 @@
+# Riftmarked Knight's own flanking (CR 702.25a): Bot2's Memnite blocks it and gets -1/-1, so it dies before damage; the Knight
+# is unhurt.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Plains
+Riftmarked Knight
+Plains x16
+
+[Bot2 Deck]
+Memnite
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Riftmarked Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Riftmarked Knight > Bot2)
+Bot2.Block(Memnite > Riftmarked Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Riftmarked Knight.Damage = 0

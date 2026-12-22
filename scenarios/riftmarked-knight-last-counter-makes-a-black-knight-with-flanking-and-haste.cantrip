@@ -1,0 +1,52 @@
+# Riftmarked Knight (Suspend 3-{1}{W}{W}): {W}{B} doesn't suspend it, {W}{W}{B} does, with three time counters. When the last
+# comes off on turn 7 a 2/2 black Knight token is made as well as the Knight cast; both attack that turn. Bot2's Memnite,
+# blocking the token, gets -1/-1 from its flanking and dies (CR 702.25a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Riftmarked Knight
+Plains x17
+
+[Bot2 Deck]
+Memnite
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Riftmarked Knight.Suspend(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Riftmarked Knight.Suspend
+? Bot1.Mana =
+? Bot1.Exile.Riftmarked Knight.Counters.Time = 3
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Knight Token.Colors = Black
+? Bot1.Battlefield.Knight Token.Subtypes = Knight
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Knight Token.Toughness = 2
+Bot1.Attack(Knight Token > Bot2; Riftmarked Knight > Bot2)
+Bot2.Block(Memnite > Knight Token)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Knight Token.Damage = 0
