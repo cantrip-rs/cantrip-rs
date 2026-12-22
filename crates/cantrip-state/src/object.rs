@@ -1,8 +1,11 @@
-//! The rows the state is made of. Every one is `Copy`: plain data that names everything else by id.
+//! The rows the state is made of: plain data that names everything else by id. Every one is `Copy` but `Obj`, whose counters may
+//! be of more kinds than it has room for in place (`counters`).
 
 mod carry;
+mod counters;
 
 use crate::vocab::*;
+use counters::Counters;
 
 /// Whether a token, or a copy of a card or spell, is double-faced (CR 707.8a, 707.10g, 712.1), fixed as it is created,
 /// whatever copy effect later applies to it (`Obj::represented_double_faced`).
@@ -20,8 +23,37 @@ pub enum TokenFaces {
 ///
 /// Characteristics are not stored here beyond the card it is: they are computed from the card, the copy effect it
 /// entered with and the continuous effects that apply to it (CR 613), when asked.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+///
+/// Two parts, so that copying one copies the first as so many bytes: a state copies all its objects, and field by field that
+/// takes twice as long (measured).
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Obj {
+    row: ObjRow,
+    /// The counters on it (CR 122). Private: they are read through `counters` and `counter_kinds`, taken off through
+    /// `remove_counters`, and put on only by the put path, `cantrip_rules::counters`, which names the player who puts them
+    /// (CR 122.6a) and lets the replacement effects of counters being put apply (CR 614.1a).
+    counters: Counters,
+}
+
+impl std::ops::Deref for Obj {
+    type Target = ObjRow;
+
+    #[inline]
+    fn deref(&self) -> &ObjRow {
+        &self.row
+    }
+}
+
+impl std::ops::DerefMut for Obj {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut ObjRow {
+        &mut self.row
+    }
+}
+
+/// All there is of an object but its counters: read and written as the object's own fields (`Obj`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct ObjRow {
     pub card: CardId,
     pub owner: PlayerId,
     /// Who controls it. A move to another zone makes a new object (CR 400.7) and leaves this row as it was, so the row of
@@ -43,14 +75,6 @@ pub struct Obj {
     pub damage: u32,
     /// Dealt damage by a source with deathtouch since the last state-based action check (CR 704.5h).
     pub deathtouched: bool,
-    /// The counters on it (CR 122). Private: they are read through `counters` and `counter_array`, taken off through
-    /// `remove_counters`, and put on only by the put path, `cantrip_rules::counters`, which names the player who puts them
-    /// (CR 122.6a) and lets the replacement effects of counters being put apply (CR 614.1a). Kept in place: boxed, a state
-    /// copy allocates for every object with a counter and costs more than the bytes it saves (measured).
-    counters: [i32; CounterKind::COUNT],
-    /// Whether the current counter array is nonempty. Kept by the same private put/remove/clear paths so that the
-    /// layers' common no-counter guard does not scan every counter kind on every object.
-    any_counters: bool,
     /// When it entered its zone (CR 613.7d), for ordering and for layer timestamps.
     pub timestamp: u32,
     /// The start of its current uninterrupted interval as a World permanent (CR 704.5k), zero while it is not one.
@@ -724,10 +748,10 @@ impl ExileLink {
 impl Obj {
     /// Whether its record names another object: what it became, what it was prepared from, what it is attached to, what it
     /// entered with, what exiled it, what it is phased out until. Every field is named here, with no rest pattern, so a field
-    /// added to `Obj` or `Marks` must be sorted into a link or not before the crate compiles (the announcement search in
+    /// added to `ObjRow` or `Marks` must be sorted into a link or not before the crate compiles (the announcement search in
     /// `cantrip-rules` relies on it to know a card's record tells it of no other object).
     pub fn links_an_object(&self) -> bool {
-        let Obj {
+        let ObjRow {
             card: _,
             owner: _,
             controller: _,
@@ -740,8 +764,6 @@ impl Obj {
             controlled_since: _,
             damage: _,
             deathtouched: _,
-            counters: _,
-            any_counters: _,
             timestamp: _,
             world_since: _,
             copy: _,
@@ -773,7 +795,7 @@ impl Obj {
             exiled,
             face_down: _,
             seen_by: _,
-        } = *self;
+        } = self.row;
         let Marks {
             doors: _,
             exerted_by: _,
@@ -811,7 +833,7 @@ impl Obj {
     /// A fresh object in `zone`, with nothing about it set: the rules' own source for an ability that has none (the
     /// monarch's, rad counters'), which is in no zone's list, as well as any new object its caller puts in one.
     pub fn new(card: CardId, owner: PlayerId, zone: Zone) -> Obj {
-        Obj {
+        let row = ObjRow {
             card,
             owner,
             controller: owner,
@@ -824,8 +846,6 @@ impl Obj {
             controlled_since: 0,
             damage: 0,
             deathtouched: false,
-            counters: [0; CounterKind::COUNT],
-            any_counters: false,
             timestamp: 0,
             world_since: 0,
             copy: None,
@@ -857,10 +877,11 @@ impl Obj {
             exiled: None,
             face_down: false,
             seen_by: 0,
-        }
+        };
+        Obj { row, counters: Counters::NONE }
     }
     pub fn counters(&self, kind: CounterKind) -> i32 {
-        self.counters[kind as usize]
+        self.counters.of(kind)
     }
 
     /// A face-down card in a zone other than the battlefield and the stack (a card exiled face down): it has no
@@ -919,34 +940,38 @@ impl Obj {
 
     /// Whether it has any counter on it.
     pub fn has_counters(&self) -> bool {
-        self.any_counters
+        !self.counters.is_empty()
     }
 
-    /// Every kind of counter on it, by `CounterKind` number.
+    /// How many of every kind there is, by `CounterKind` number, as counters to be put are given. Mostly noughts: what asks
+    /// which counters are on it asks `counter_kinds`.
     pub fn counter_array(&self) -> [i32; CounterKind::COUNT] {
-        self.counters
+        let mut counts = [0; CounterKind::COUNT];
+        for (kind, n) in self.counter_kinds() {
+            counts[kind as usize] = n;
+        }
+        counts
     }
 
     /// The kinds of counter on it, with how many of each, in `CounterKind` order.
     pub fn counter_kinds(&self) -> impl Iterator<Item = (CounterKind, i32)> + '_ {
-        self.any_counters.then_some(&self.counters).into_iter().flat_map(|c| c.iter().enumerate().filter(|(_, n)| **n != 0).map(|(k, &n)| (CounterKind::ALL[k], n)))
+        self.counters.as_slice().iter().copied()
+    }
+
+    /// How many counters are on it, of every kind together.
+    pub fn counters_in_all(&self) -> i32 {
+        self.counter_kinds().map(|(_, n)| n).sum()
     }
 
     /// Takes up to `n` counters of one kind off it (CR 122.1), never below none. Taking counters off is not putting
     /// them on, so anything may do it.
     pub fn remove_counters(&mut self, kind: CounterKind, n: i32) {
-        let c = &mut self.counters[kind as usize];
-        let had = *c != 0;
-        *c = (*c - n.max(0)).max(0);
-        if had && *c == 0 {
-            self.any_counters = self.counters.iter().any(|&n| n != 0);
-        }
+        self.counters.set(kind, self.counters.of(kind) - n.max(0));
     }
 
     /// Takes every counter off it: an object made into a normal form, for comparing positions (`cantrip_rules::loops`).
     pub fn clear_counters(&mut self) {
-        self.counters = [0; CounterKind::COUNT];
-        self.any_counters = false;
+        self.counters = Counters::NONE;
     }
 
     /// The write of the put path. Only `cantrip_rules::counters` calls this, once it has named the player putting the
@@ -954,13 +979,9 @@ impl Obj {
     /// `only_the_put_path_puts_counters`, fails the build of any other caller. Negative counts are ignored.
     #[doc(hidden)]
     pub fn put_path_add(&mut self, counts: &[i32; CounterKind::COUNT]) {
-        if !counts.iter().any(|&add| add > 0) {
-            return;
-        }
-        for (n, &add) in self.counters.iter_mut().zip(counts) {
+        for (kind, &add) in CounterKind::ALL.into_iter().zip(counts) {
             if add > 0 {
-                *n += add;
-                self.any_counters = true;
+                self.counters.set(kind, self.counters.of(kind) + add);
             }
         }
     }
@@ -4442,7 +4463,7 @@ mod tests {
     fn ordered_subtypes_are_typed_linked_and_do_not_enlarge_choices() {
         assert_eq!(std::mem::size_of::<Kept>(), 8);
         assert_eq!(std::mem::size_of::<Choices>(), 88);
-        assert_eq!(std::mem::size_of::<Obj>(), 1008);
+        assert_eq!(std::mem::size_of::<Obj>(), 576);
         let text = CardId(4);
         let own = Linked { object: ObjectId(2), text, acquired: Acquired::OWN };
         let pair = [Subtype::Forest, Subtype::Island];

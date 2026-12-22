@@ -290,7 +290,7 @@ pub static PUT_COUNTERS: PayRule = PayRule {
 pub static REMOVE_A_COUNTER: PayRule = PayRule {
     does: Does::new(Act::RemoveCounters, Zones::NONE, Zones::NONE).to(What::Source),
     takes: |q, p| Take::given(source(q, p)),
-    able: |q, p| source(q, p).is_some_and(|s| q.obj(s).counter_array().iter().any(|&n| n > 0)),
+    able: |q, p| source(q, p).is_some_and(|s| q.obj(s).has_counters()),
     pay: |g, p, given| {
         for &it in given {
             let Some(kind) = g.choose_counter_kind_to_pay(p.payer(), p.asker.source, it)? else { return Ok(None) };

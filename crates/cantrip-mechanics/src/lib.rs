@@ -983,7 +983,7 @@ pub fn airbend_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 pub fn airbend_all(g: &mut dyn Game, player: PlayerId, objects: &[ObjectId]) {
     let exiled = g.exile_all(objects);
     for &object in &exiled {
-        let obj = *g.obj(object);
+        let obj = g.obj(object).clone();
         if obj.zone.is(ZoneKind::Exile) && !obj.token && !obj.card_copy {
             g.allow_play(object, obj.owner, PlayGrant { instead: Some(mana("{2}")), ..PlayGrant::CAST });
         }

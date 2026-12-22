@@ -231,7 +231,7 @@ impl View<'_> {
             token: o.token,
             tapped: o.tapped,
             damage: o.damage,
-            counters: o.counter_array().iter().enumerate().filter(|&(_, &n)| n != 0).map(|(k, &n)| (k as u16, n)).collect(),
+            counters: o.counter_kinds().map(|(k, n)| (k as u16, n)).collect(),
             // The refs are `refer`'s.
             attacking: None,
             blocked: attacker.is_some_and(|a| a.blocked),

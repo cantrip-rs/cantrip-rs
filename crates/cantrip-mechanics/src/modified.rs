@@ -14,7 +14,7 @@ use crate::targets;
 /// included, one that left earlier not.
 pub fn is_modified(q: &dyn Query, id: ObjectId) -> bool {
     let attachments = q.state().seats().flat_map(|p| q.permanents_of(p)).filter(|&a| q.attached_to(a) == Some(id));
-    modified(q.obj(id).counter_array(), attachments.map(|a| (q.chars(a), q.controller(a))), q.controller(id))
+    modified(q.obj(id).has_counters(), attachments.map(|a| (q.chars(a), q.controller(a))), q.controller(id))
 }
 
 /// `is_modified` for a layer-6 static ability's condition ("has flying as long as it's modified", CR 604.1, 613.1f), where
@@ -22,13 +22,13 @@ pub fn is_modified(q: &dyn Query, id: ObjectId) -> bool {
 /// layers stand (`LayerQuery::chars`, `LayerQuery::controller`). Skyward Spider asks it.
 pub fn is_modified_in_layers(view: &dyn LayerQuery, id: ObjectId) -> bool {
     let attachments = view.state().battlefield().iter().copied().filter(|&a| view.state().obj(a).attached_to == Some(id));
-    modified(view.state().obj(id).counter_array(), attachments.map(|a| (view.chars(a), view.controller(a))), view.controller(id))
+    modified(view.state().obj(id).has_counters(), attachments.map(|a| (view.chars(a), view.controller(a))), view.controller(id))
 }
 
 /// CR 700.9: a counter of any kind, an Equipment, or an Aura the permanent's `controller` controls, each attachment given with
 /// its characteristics and controller.
-fn modified(counters: [i32; CounterKind::COUNT], mut attachments: impl Iterator<Item = (Chars, PlayerId)>, controller: PlayerId) -> bool {
-    counters.iter().any(|&n| n > 0)
+fn modified(has_counters: bool, mut attachments: impl Iterator<Item = (Chars, PlayerId)>, controller: PlayerId) -> bool {
+    has_counters
         || attachments.any(|(chars, by)| chars.has_subtype(Subtype::Equipment) || chars.has_subtype(Subtype::Aura) && by == controller)
 }
 

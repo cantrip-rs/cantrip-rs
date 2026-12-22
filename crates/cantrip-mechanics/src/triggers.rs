@@ -2895,7 +2895,7 @@ pub fn this_or_another_creature_you_control_dies(q: &dyn Query, me: &Asker, even
 pub fn this_or_another_creature_you_control_with_counters_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     this_or_another_creature_you_control_dies(q, me, event)?;
     match event {
-        Event::ZoneChange { old, .. } if q.obj(*old).counter_array().iter().any(|&n| n != 0) => Fired::about(Target::Object(*old)),
+        Event::ZoneChange { old, .. } if q.obj(*old).has_counters() => Fired::about(Target::Object(*old)),
         _ => None,
     }
 }

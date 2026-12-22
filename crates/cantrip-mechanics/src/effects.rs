@@ -48,8 +48,7 @@ pub fn cant_attack_or_block_while_you_control_source(g: &mut dyn Game, item: &St
 /// battlefield (CR 608.2h). Jadzia Dax, Living Legacy and Savanti Romero, Time's Exile ask it of themselves. A count of one
 /// kind is never below zero (`Obj::remove_counters` takes none past what is there), so each is taken as it is.
 pub fn counters_on(q: &dyn Query, object: ObjectId) -> u32 {
-    let o = q.obj(object);
-    CounterKind::ALL.iter().map(|&kind| o.counters(kind) as u32).sum()
+    q.obj(object).counters_in_all() as u32
 }
 
 /// "Look at the top `count` cards of your library, put any number of land cards from among them onto the battlefield tapped, then
@@ -3978,8 +3977,7 @@ pub fn put_counters_of_on_target(g: &mut dyn Game, item: &StackItem, from: Objec
 /// The counters `from` had as it last existed put on `target`, every kind together as one event (CR 122.6, 603.10a): Donatello,
 /// Mutant Mechanic's target and Buzzard-Wasp Colony's own permanent are `target`.
 pub fn put_counters_of_on(g: &mut dyn Game, from: ObjectId, target: ObjectId) {
-    let counters = g.obj(from).counter_array();
-    let puts: Vec<(ObjectId, CounterKind, i32)> = CounterKind::ALL.into_iter().map(|kind| (target, kind, counters[kind as usize])).collect();
+    let puts: Vec<(ObjectId, CounterKind, i32)> = g.obj(from).counter_kinds().map(|(kind, n)| (target, kind, n)).collect();
     g.add_counters_together(&puts);
 }
 

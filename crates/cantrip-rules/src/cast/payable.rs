@@ -694,10 +694,10 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         XCosted::SpecialAction(ability) => (Costed::SpecialAction(source, ability), None, false, None, Asking::Ability(AbilityInstance::new(ability, Acquired::OWN))),
     };
     let asker = Asker::asking(source, player, asks, by);
-    let obj = *cx.s().obj(source);
+    let obj = cx.s().obj(source).clone();
     let card = spell.then(|| cx.card(cx.cards().cast_as(&obj)));
     // The spell as it is once X is announced (`cast`), for the changes and the targets to read.
-    let mut announced = obj;
+    let mut announced = obj.clone();
     if spell {
         announced.x = n;
         if paid.kicker.is_some() {
@@ -705,7 +705,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
         }
     }
     let earlier = spell.then_some(&announced);
-    let view = Announcing { q: cx, spell: source, obj: announced };
+    let view = Announcing { q: cx, spell: source, obj: announced.clone() };
     let pays_for = match costed {
         Costed::Spell(_) => Some(CostFor::Spell),
         _ => ability.and_then(activating),
@@ -959,7 +959,7 @@ pub(crate) fn raised_x(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId,
 pub(super) fn deltas_by_x(cx: &Cx, sources: &[ObjectId], player: PlayerId, card: ObjectId, def: &CardDef, targets: &[Target]) -> Vec<(u32, Deltas)> {
     let face = face_of(cx, card, def);
     let watching = Watching::default();
-    let mut spell = *cx.s().obj(card);
+    let mut spell = cx.s().obj(card).clone();
     let mut at = |x: u32| {
         spell.x = x;
         deltas_watched(cx, sources, player, Costed::Spell(card), face, targets, Some(&spell), Some(&watching))
@@ -1223,7 +1223,7 @@ pub(crate) fn cast_looks_covered(cx: &Cx, a: &Available, player: PlayerId, card:
     }
     let mut earlier = Earlier { paid: cast.owed, ..Earlier::NONE };
     if cast.overload {
-        let mut spell = *cx.s().obj(card);
+        let mut spell = cx.s().obj(card).clone();
         spell.x = u32::from(least_x(face.x_cant_be_zero));
         earlier.x = spell.x;
         earlier.spell = Some(spell);

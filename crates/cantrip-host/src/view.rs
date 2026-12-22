@@ -1661,11 +1661,7 @@ impl<'a> Projector<'a> {
         let on_battlefield = obj.zone.is(ZoneKind::Battlefield) || phased_out;
         let zone = if item.is_some() { Zone::STACK } else { obj.zone };
 
-        let mut counters: Vec<CounterView> = CounterKind::ALL
-            .iter()
-            .filter(|k| obj.counters(**k) > 0)
-            .map(|k| CounterView { name: k.name().to_string(), count: i32::from(obj.counters(*k)) })
-            .collect();
+        let mut counters: Vec<CounterView> = obj.counter_kinds().map(|(k, count)| CounterView { name: k.name().to_string(), count }).collect();
         counters.sort_by(|a, b| a.name.cmp(&b.name));
 
         // What was chosen for it that the text it has now refers to (CR 607.2d, 607.5): a choice made by a text it no longer
