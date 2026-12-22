@@ -1,0 +1,30 @@
+# Birthday Escape ({U}, CR 121.1, 701.54): Bot1 draws the top card (Mox Ruby), then the Ring tempts Bot1. Bot1 controls no creature, so
+# nothing is asked and Bot1 gets The Ring emblem (ruling: the Ring can tempt you with no creature).
+
+[Bot1 Deck]
+Island
+Birthday Escape
+Island
+Island
+Island
+Island
+Island
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Emblems = The Ring
+Bot1.Hand = Island; Island; Island; Island; Island; Mox Ruby
+Bot1.Library.Count = 12
