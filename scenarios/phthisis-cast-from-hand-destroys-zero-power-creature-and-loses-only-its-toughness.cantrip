@@ -1,0 +1,78 @@
+# Phthisis ({3}{B}{B}{B}{B}) cast from hand on turn thirteen with seven Swamps, targeting Bot2's Daretti, Rocketeer Engineer. Daretti's
+# power is the greatest mana value among artifacts Bot2 controls, and Bot2 has none, so Daretti is a 0/5. Bot2 loses 5 life (its
+# power 0 plus its toughness 5, CR 119.3), and Bot2 goes from 20 to 15. A reading of the missing power as 1 would cost Bot2 6.
+
+[Bot1 Deck]
+Phthisis
+Swamp x19
+
+[Bot2 Deck]
+Daretti, Rocketeer Engineer
+Mountain x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Battlefield.Mountain#4.Activate
+Bot2.Battlefield.Mountain#5.Activate
+Bot2.Hand.Daretti, Rocketeer Engineer.Cast
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Battlefield.Swamp#7.Activate
+Bot1.Hand.Phthisis.Cast(Bot2.Battlefield.Daretti, Rocketeer Engineer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 20
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard = Phthisis
