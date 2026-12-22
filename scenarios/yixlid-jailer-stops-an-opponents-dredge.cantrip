@@ -1,0 +1,40 @@
+# Yixlid Jailer: "Cards in graveyards" are every player's. Bot2 discards its own Golgari Grave-Troll with Thoughtseize on
+# turn 2; at its draw step on turn 4 the Troll has no dredge (CR 702.52a, a static ability of the card in the graveyard), so
+# Bot2 is not asked and draws its card.
+
+[Bot1 Deck]
+Black Lotus
+Yixlid Jailer
+Island x20
+
+[Bot2 Deck]
+Swamp
+Thoughtseize
+Golgari Grave-Troll
+Plains x4
+Forest
+Forest
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Yixlid Jailer
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Thoughtseize.Cast(Bot2)
+Bot2.Choose(Golgari Grave-Troll)
+[T4 Bot2.Upkeep]
+? Bot2.Graveyard = Thoughtseize; Golgari Grave-Troll
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Thoughtseize; Golgari Grave-Troll
+Bot2.Hand = Plains; Plains; Plains; Plains; Forest; Forest
+Bot2.Library.Count = 20
