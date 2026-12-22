@@ -1,0 +1,45 @@
+# Hell Mongrel's own madness cost is {2}{B} (CR 702.35a). On turn 3 Faithless Looting's {R} is paid by the Mountain, and
+# Looting discards Hell Mongrel. Three mana is left, Mox Jet's black, Mox Pearl's white and Mox Sapphire's blue: exactly
+# {2}{B}. Bot1 casts the Mongrel from exile for that cost and it enters the battlefield. Nothing else is cast or
+# discarded for madness.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Faithless Looting
+Hell Mongrel
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Hell Mongrel; Island)
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hell Mongrel; Mountain; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Faithless Looting; Island
+Exile.Count = 0
