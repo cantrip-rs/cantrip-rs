@@ -1,0 +1,44 @@
+# Daughter of the Deep: "{U}, {T}: Target Merfolk can't be blocked this turn." The tap is part of the cost (CR 602.2, 302.6), so the
+# Daughter cast on turn 1 is refused even aimed at itself, a Merfolk. On turn 3 it is refused aimed at Bot2's Island (not a Merfolk)
+# and accepted aimed at Bot2's Mindspring Merfolk. Bot1 pays {U} from its Island; the Daughter ends tapped.
+
+[Bot1 Deck]
+Black Lotus
+Daughter of the Deep
+Island x5
+Plains x14
+
+[Bot2 Deck]
+Mindspring Merfolk
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Daughter of the Deep.Cast
+Bot1.Pass
+! Bot1.Battlefield.Daughter of the Deep.Activate(Ability: can't be blocked; Bot1.Battlefield.Daughter of the Deep; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Daughter of the Deep.Activate(Ability: can't be blocked; Bot2.Battlefield.Island)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Daughter of the Deep.Activate(Ability: can't be blocked; Bot2.Battlefield.Mindspring Merfolk)
+? Bot1.Battlefield.Daughter of the Deep.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Daughter of the Deep.Tapped = true
+Bot2.Battlefield.Mindspring Merfolk.Power = 1
+Bot2.Battlefield.Mindspring Merfolk.Toughness = 1
