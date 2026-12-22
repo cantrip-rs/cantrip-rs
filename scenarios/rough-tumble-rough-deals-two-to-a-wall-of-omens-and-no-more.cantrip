@@ -1,0 +1,43 @@
+# Rough ({1}{R}): "Rough deals 2 damage to each creature without flying." (CR 120.3, 702.9). Bot2's Wall of Omens (0/4, no flying) is
+# dealt exactly 2: it has 2 damage marked and is still on the battlefield with its 4 toughness. Bot1 pays {1}{R} with Mox Ruby and Mox Pearl.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Rough // Tumble
+Island x20
+
+[Bot2 Deck]
+Plains
+Wall of Omens
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rough // Tumble.Cast(Ability: Rough)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Damage = 2
+
+[Expect]
+Bot2.Battlefield = Plains; Plains; Wall of Omens
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Rough // Tumble
