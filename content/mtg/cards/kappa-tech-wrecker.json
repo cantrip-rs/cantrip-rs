@@ -1,0 +1,8 @@
+{
+  "name": "Kappa Tech-Wrecker",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Turtle Ninja",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Ninjutsu {1}{G}\nThis creature enters with a deathtouch counter on it.\nWhenever this creature deals combat damage to a player, you may remove a deathtouch counter from it. When you do, exile target artifact or enchantment that player controls."
+}

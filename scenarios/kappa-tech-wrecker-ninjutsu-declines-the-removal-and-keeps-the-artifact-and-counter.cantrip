@@ -1,0 +1,44 @@
+# Kappa Tech-Wrecker's ninjutsu {1}{G} (CR 702.49a): the same turn-3 attack, but Bot1 declines the optional removal of the deathtouch
+# counter (CR 118.12), so no reflexive trigger is queued. Bot2 keeps its Memnite, and the Wrecker keeps its counter.
+
+[Bot1 Deck]
+Memnite
+Kappa Tech-Wrecker
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Kappa Tech-Wrecker.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Forest; Forest; Kappa Tech-Wrecker
+Bot1.Battlefield.Kappa Tech-Wrecker.Counters.Deathtouch = 1

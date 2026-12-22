@@ -1,0 +1,61 @@
+# Kappa Tech-Wrecker's trigger pays with its one deathtouch counter on turn 3 and exiles Bot2's first Memnite. On turn 5 it deals
+# combat damage again with no counter left: the cost can't be paid (CR 118.3), so nothing is asked and Bot2's second Memnite stays.
+
+[Bot1 Deck]
+Memnite
+Kappa Tech-Wrecker
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Kappa Tech-Wrecker.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kappa Tech-Wrecker.Counters.Deathtouch = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Kappa Tech-Wrecker > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Memnite
+Exile = Memnite
+Bot1.Hand = Memnite; Forest; Forest; Forest; Forest
+Bot1.Battlefield = Forest; Forest; Forest; Kappa Tech-Wrecker
