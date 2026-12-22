@@ -1,0 +1,37 @@
+# Refraction Trap: "a source of your choice" and "this turn". In response to Bot2's Lightning Bolt Bot1 chooses Bot2's
+# Memnite instead: the Bolt still deals 3. The unused shield ends with turn 2, so on turn 4 the Memnite deals its 1. Bot1 at
+# 16, and Bot2, the Trap's target, at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Refraction Trap
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Refraction Trap.Cast(Bot2; Ability: Pay {W})
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T2 Bot2.Main2]
+? Bot1.Life = 17
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20

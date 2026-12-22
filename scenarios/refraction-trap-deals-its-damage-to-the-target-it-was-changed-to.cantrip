@@ -1,0 +1,40 @@
+# Refraction Trap deals the prevented damage to its target, as changed on the way: in response to it Bot2 casts
+# Misdirection, exiling a blue card, and changes the target from Bot2 to Bot1. Bot1 still has the shield against the Bolt,
+# whose 3 are prevented, and the Trap then deals 3 to Bot1 itself. That damage is the Trap's, not the chosen source's, so
+# the shield would not touch it.
+
+[Bot1 Deck]
+Mox Pearl
+Refraction Trap
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Misdirection
+Opt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Refraction Trap.Cast(Bot2; Ability: Pay {W})
+Bot1.Pass
+Bot2.Hand.Misdirection.Cast(Stack.Refraction Trap; Ability: exile a blue card)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Exile = Opt
+Prevented = 3 Lightning Bolt > Bot1 by Refraction Trap

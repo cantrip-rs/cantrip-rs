@@ -1,0 +1,48 @@
+# Refraction Trap's {W} way is refused with {W} floating after three spells that each miss a word of "an opponent cast a red
+# instant or sorcery spell this turn": Bot2's Ancestral Recall (blue), Bot2's Raging Goblin (a red creature spell) and
+# Bot1's own Lightning Bolt.
+
+[Bot1 Deck]
+Mox Pearl
+Refraction Trap
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Ancestral Recall
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Refraction Trap.Cast(Bot2; Ability: Pay {W})
+? Bot1.Mana = {W}
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot2.Battlefield.Count = 3
