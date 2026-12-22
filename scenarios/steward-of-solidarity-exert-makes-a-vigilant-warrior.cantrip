@@ -1,0 +1,48 @@
+# Steward of Solidarity cannot use its {T} ability on the turn it comes in (refused on turn 3). On turn 5 it taps and exerts for a 1/1
+# white Warrior token with vigilance. While tapped and exerted it cannot activate again (refused on turns 5 and 7), and on turn 9 it has untapped
+# and can.
+
+[Bot1 Deck]
+Plains
+Steward of Solidarity
+Plains x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Steward of Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Steward of Solidarity.Activate(Cost: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Steward of Solidarity.Activate
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Steward of Solidarity.Exerted = true
+? Bot1.Battlefield.Steward of Solidarity.Tapped = true
+? Bot1.Battlefield.Warrior Token.Keywords = Vigilance
+! Bot1.Battlefield.Steward of Solidarity.Activate(Cost: short)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Steward of Solidarity.Tapped = true
+! Bot1.Battlefield.Steward of Solidarity.Activate(Cost: short)
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Steward of Solidarity.Tapped = false
+? Bot1.Battlefield.Steward of Solidarity.Exerted = (absent)
+
+[Expect]
+Turn = 9

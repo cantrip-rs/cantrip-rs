@@ -1,0 +1,45 @@
+# Steward of Solidarity activates on turn 5 and again on turn 9, each time exerting. The second exert keeps it tapped through turn 11
+# (it untaps on turn 13), so on turn 11 it cannot activate again (refused).
+
+[Bot1 Deck]
+Plains
+Steward of Solidarity
+Plains x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Steward of Solidarity.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Steward of Solidarity.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Steward of Solidarity.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Battlefield.Steward of Solidarity.Activate
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Steward of Solidarity.Exerted = true
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Steward of Solidarity.Tapped = true
+! Bot1.Battlefield.Steward of Solidarity.Activate(Cost: short)
+
+[Expect]
+Turn = 11
