@@ -1,0 +1,53 @@
+# Formless Genesis has changeling (CR 702.73a), so it is every creature type, Goblin included, in every zone. Goblin
+# Warchief makes Goblin spells Bot1 casts cost {1} less (CR 601.2f). Turn 5: Goblin Warchief ({1}{R}{R}) with two Mountains
+# and a Forest. Turn 7: Formless Genesis ({2}{G}, so {1}{G} with the discount) is cast for exactly a Forest and a Mountain.
+# If Formless Genesis were not a Goblin spell it would cost three and two lands could not pay it. It resolves with no land
+# in the graveyard, so its token is 0/0.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Goblin Warchief
+Forest
+Formless Genesis
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Goblin Warchief.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Formless Genesis.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 5
