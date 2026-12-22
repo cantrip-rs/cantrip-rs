@@ -1,0 +1,40 @@
+# Undead Leotau: unearth {2}{B} (CR 702.84a) needs three mana and only two are in play on turn 5 (Mox Ruby and Mox Jet). No land
+# is played, so the unearth is refused and the Leotau stays in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Undead Leotau
+Mox Jet
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Undead Leotau; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{R}
+! Bot1.Graveyard.Undead Leotau.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {B}{R}
+[Bot1.End]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Faithless Looting; Island; Undead Leotau
