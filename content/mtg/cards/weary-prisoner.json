@@ -1,0 +1,25 @@
+{
+  "name": "Weary Prisoner",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Werewolf",
+  "power": 2,
+  "toughness": 6,
+  "oracleText": "Defender\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "keywords": [
+    "Defender",
+    "Daybound"
+  ],
+  "backFace": {
+    "name": "Wrathful Jailbreaker",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 6,
+    "toughness": 6,
+    "oracleText": "This creature attacks each combat if able.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
+    "keywords": [
+      "Nightbound"
+    ]
+  }
+}

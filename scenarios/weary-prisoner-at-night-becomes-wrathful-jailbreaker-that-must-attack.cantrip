@@ -1,0 +1,44 @@
+# Weary Prisoner at night (CR 702.145c): Bot1 casts it on turn 1 with Black Lotus mana, and Bot2 casts no spell on turn 2, so
+# turn 3 is night and it is Wrathful Jailbreaker, 6/6 with nightbound. Its front face is gone. "This creature attacks each
+# combat if able" (CR 508.1d): leaving it out of the attack is refused, and attacking with it is allowed. Bot2 takes 6.
+
+[Bot1 Deck]
+Black Lotus x2
+Weary Prisoner
+Plains x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Weary Prisoner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Wrathful Jailbreaker.Power = 6
+? Bot1.Battlefield.Wrathful Jailbreaker.Toughness = 6
+? Bot1.Battlefield.Wrathful Jailbreaker.Keywords = Nightbound
+? Bot1.Battlefield.Wrathful Jailbreaker.Transformed = true
+? Bot1.Battlefield.Weary Prisoner = (absent)
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Wrathful Jailbreaker > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Wrathful Jailbreaker.Power = 6
+Bot1.Battlefield.Wrathful Jailbreaker.Toughness = 6
+Bot1.Battlefield.Wrathful Jailbreaker.Keywords = Nightbound
+Bot1.Battlefield.Wrathful Jailbreaker.Transformed = true
+Bot1.Battlefield.Weary Prisoner = (absent)
+Bot2.Life = 14
