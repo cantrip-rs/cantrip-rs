@@ -1,0 +1,43 @@
+# Scurrilous Sentry: "Whenever this creature enters or attacks, it connives" (CR 701.50a). Bot1 casts it on turn 1 off four Moxen
+# (exactly {3}{B}, so the pool is empty right after the cast). The connive draw is Lightning Bolt and the discard is that Bolt, a
+# nonland card, so the Sentry gets a +1/+1 counter and is a 3/4 (base 2/3).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Scurrilous Sentry
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scurrilous Sentry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Scurrilous Sentry.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Scurrilous Sentry.Power = 3
+Bot1.Battlefield.Scurrilous Sentry.Toughness = 4
+Bot1.Graveyard = Lightning Bolt
+Bot1.Hand = Island; Island
