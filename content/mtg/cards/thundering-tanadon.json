@@ -1,0 +1,11 @@
+{
+  "name": "Thundering Tanadon",
+  "manaCost": "{4}{G/P}{G/P}",
+  "type": "Artifact Creature — Phyrexian Beast",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "({G/P} can be paid with either {G} or 2 life.)\nTrample",
+  "keywords": [
+    "Trample"
+  ]
+}
