@@ -1,5 +1,6 @@
-# A land creature from Bot1's hand is chosen, but Bot2's Containment Priest replaces its entry with exile. Since no land was
-# actually put onto the battlefield, the "If you do" delayed return is not created (CR 608.2c, 603.7).
+# A land creature from Bot1's hand is chosen, but Bot2's Containment Priest replaces its entry with exile. "If you do" asks
+# what Bot1 chose, not what then happened (CR 118.12), so the delayed return is created, and the Forest goes back to the hand at the
+# next end step (CR 603.7).
 
 [Bot1 Deck]
 Erica Ortegas, Plucky Pilot
@@ -50,11 +51,15 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Choose(Dryad Arbor)
 ? Exile = Dryad Arbor
-? Delayed.Count = 0
+? Delayed.Count = 1
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
 
 [Expect]
 Exile = Dryad Arbor
-Bot1.Hand.Count = 0
+Bot1.Hand = Forest
+Bot1.Battlefield.Forest = (absent)
 Bot1.Battlefield.Dryad Arbor = (absent)
 Bot1.Battlefield.Erica Ortegas, Plucky Pilot.Tapped = true
 Delayed.Count = 0
