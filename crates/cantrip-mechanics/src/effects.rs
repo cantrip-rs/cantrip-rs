@@ -2900,6 +2900,22 @@ pub fn tap_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem) -
     Ok(())
 }
 
+/// "Tap [up to N] target [permanents]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a,
+/// 608.2b): the targets still legal are tapped together, then each is held tapped through the next untap step of whoever controls
+/// it as that step comes, one already tapped included; with none chosen it does nothing.
+/// Tamiyo, Compleated Sage (up to one artifact or creature) and Chilling Grasp (up to two creatures) print it.
+pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let permanents = crate::targets::legal_objects(g, item);
+    g.tap_together(&permanents);
+    g.end_sentence();
+    instruction(g, |g| {
+        for &permanent in &permanents {
+            g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
+        }
+    });
+    Ok(())
+}
+
 /// "Tap [N] target [permanents]" (CR 701.26a, 608.2b): each target that is still legal as the ability resolves. Divining
 /// Duelist (as a mode), Quake, Agent of S.H.I.E.L.D., Raft Security Officer and Rimefur Reindeer print it.
 pub fn tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
