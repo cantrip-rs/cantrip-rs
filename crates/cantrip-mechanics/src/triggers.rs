@@ -2849,6 +2849,17 @@ pub fn another_artifact_you_control_enters(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever a creature enters" (CR 603.6a): a creature under any player's control, a token as much as a card, this permanent
+/// itself included if it enters as one. Beck (of Beck // Call), Blasting Station and Intruder Alarm print it.
+pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever another creature enters" (CR 603.6a): a creature other than this permanent, under any player's control, a
 /// token as much as a card, the ones entering together with this permanent included. The entering creature is the
 /// trigger's subject. Rampaging Ferocidon and Selvala, Heart of the Wilds print it.
@@ -3948,6 +3959,7 @@ pub const ARTIFACT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHAN
 pub const NONTOKEN_ARTIFACT_YOU_CONTROL_ENTERS: Trigger =
     when_asked(EventMask::ZONE_CHANGE, nontoken_you_control_enters::<ARTIFACT_TYPE>);
 pub const ANOTHER_ARTIFACT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_artifact_you_control_enters);
+pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enters);
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_with_flying_enters);
