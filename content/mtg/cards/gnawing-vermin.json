@@ -1,0 +1,8 @@
+{
+  "name": "Gnawing Vermin",
+  "manaCost": "{B}",
+  "type": "Creature — Rat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, target player mills two cards.\nWhen this creature dies, target creature you don't control gets -1/-1 until end of turn."
+}
