@@ -1,0 +1,53 @@
+# "Damage equal to its power" is its power as the ability resolves (CR 608.2h): with the ability on the stack, Bot1's own Nameless
+# Inversion makes the 5/5 Hateflayer 8/2, and Bot2 takes 8 after the 5 of the attack.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain
+Mox Sapphire
+Hateflayer
+Mox Jet
+Nameless Inversion
+Island
+Swamp
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hateflayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Hateflayer)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hateflayer.Activate(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nameless Inversion.Cast(Hateflayer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hateflayer.Power = 8
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 7

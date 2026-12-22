@@ -1,0 +1,11 @@
+{
+  "name": "Hateflayer",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\n{2}{R}, {Q}: This creature deals damage equal to its power to any target. ({Q} is the untap symbol.)",
+  "keywords": [
+    "Wither"
+  ]
+}
