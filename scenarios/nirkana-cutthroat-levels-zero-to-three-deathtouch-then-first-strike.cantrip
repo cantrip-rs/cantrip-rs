@@ -1,0 +1,99 @@
+# Nirkana Cutthroat (CR 711.2a, CR 702.87): 3/2 with no keywords at level 0 (one below the first band), 4/3 with deathtouch at level 1 and
+# at level 2 (first and last of the band), and 5/4 with first strike and deathtouch at level 3 (first of the next band). At level 3 it
+# attacks and Bot2's Ornithopter blocks: first strike kills the 0/2 Ornithopter before it deals damage, so Nirkana keeps its 4 toughness.
+# Level up {2}{B} is paid from Swamps and moxen; the Ruby, Emerald and Jet moxen are cast or untapped as needed.
+
+[Bot1 Deck]
+Swamp x2
+Nirkana Cutthroat
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x6
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nirkana Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nirkana Cutthroat.Power = 3
+? Bot1.Battlefield.Nirkana Cutthroat.Toughness = 2
+? Bot1.Battlefield.Nirkana Cutthroat.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Nirkana Cutthroat.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nirkana Cutthroat.Counters.Level = 1
+? Bot1.Battlefield.Nirkana Cutthroat.Power = 4
+? Bot1.Battlefield.Nirkana Cutthroat.Toughness = 3
+? Bot1.Battlefield.Nirkana Cutthroat.Keywords = Deathtouch
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Nirkana Cutthroat.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nirkana Cutthroat.Counters.Level = 2
+? Bot1.Battlefield.Nirkana Cutthroat.Power = 4
+? Bot1.Battlefield.Nirkana Cutthroat.Toughness = 3
+? Bot1.Battlefield.Nirkana Cutthroat.Keywords = Deathtouch
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nirkana Cutthroat.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nirkana Cutthroat.Counters.Level = 3
+? Bot1.Battlefield.Nirkana Cutthroat.Power = 5
+? Bot1.Battlefield.Nirkana Cutthroat.Toughness = 4
+? Bot1.Battlefield.Nirkana Cutthroat.Keywords = Deathtouch; FirstStrike
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nirkana Cutthroat > Bot2)
+Bot2.Block(Ornithopter > Nirkana Cutthroat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Graveyard = Ornithopter
+? Bot2.Life = 20
+? Bot1.Battlefield.Nirkana Cutthroat.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Nirkana Cutthroat.Counters.Level = 3
+Bot1.Battlefield.Nirkana Cutthroat.Power = 5
+Bot1.Battlefield.Nirkana Cutthroat.Toughness = 4
+Bot2.Graveyard.Count = 1
+Bot2.Life = 20
