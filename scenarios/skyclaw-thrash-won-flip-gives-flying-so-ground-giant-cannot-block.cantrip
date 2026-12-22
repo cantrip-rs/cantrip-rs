@@ -1,0 +1,76 @@
+# Skyclaw Thrash's attack trigger: a won flip (face 1) gives it +1/+1 and flying until end of turn (CR 603.2, 705.1, 611.2a).
+# Bot2's Hill Giant cannot block the flying 5/5, so Bot2 takes 5. On the next attack a losing flip (face 2) gives nothing, the
+# Thrash is a 4/4 again, and the Hill Giant may block it: the flying is gone.
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Skyclaw Thrash
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Dice]
+1; 2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skyclaw Thrash.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skyclaw Thrash > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclaw Thrash.Power = 5
+? Bot1.Battlefield.Skyclaw Thrash.Toughness = 5
+! Bot2.Block(Hill Giant > Skyclaw Thrash)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skyclaw Thrash > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skyclaw Thrash.Power = 4
+? Bot1.Battlefield.Skyclaw Thrash.Toughness = 4
+Bot2.Block(Hill Giant > Skyclaw Thrash)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Skyclaw Thrash.Power = 4
+Bot1.Battlefield.Skyclaw Thrash.Toughness = 4
+Bot2.Battlefield = Mountain

@@ -1,0 +1,8 @@
+{
+  "name": "Skyclaw Thrash",
+  "manaCost": "{3}{U}{R}",
+  "type": "Artifact Creature — Lizard Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, flip a coin. If you win the flip, this creature gets +1/+1 and gains flying until end of turn."
+}
