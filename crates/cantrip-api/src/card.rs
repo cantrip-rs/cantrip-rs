@@ -2082,8 +2082,12 @@ pub enum WayKind {
     /// Evoke (CR 702.74a), the card's own or one a permanent gives it (`GrantedWay::kind`): "if its evoke cost was paid" asks
     /// which of them it was.
     Evoke,
+    /// Blitz (CR 702.152a): "as long as this permanent's blitz cost was paid" asks it.
+    Blitz,
     /// Freerunning (CR 702.173a): "cast for its freerunning cost" asks it.
     Freerunning,
+    /// Prowl (CR 702.76a): "if its prowl cost was paid" asks it.
+    Prowl,
     /// Sneak (CR 702.190a): "if his sneak cost was paid" asks it of the permanent the spell became.
     Sneak,
     /// Mutate (CR 702.140a): cast for it, the card is a mutating creature spell (`mutating_face`) that targets a non-Human
