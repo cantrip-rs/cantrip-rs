@@ -1,0 +1,39 @@
+# Welcome to the Fold (CR 608.2c, 611.2a): cast for {2}{U}{U} it takes a creature with toughness 2 or less. Bot2's Ornithopter (0/2)
+# is Bot1's for good: still so on Bot1's next turn.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Sapphire
+Island
+Welcome to the Fold
+Forest x18
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x21
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Welcome to the Fold.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Welcome to the Fold
