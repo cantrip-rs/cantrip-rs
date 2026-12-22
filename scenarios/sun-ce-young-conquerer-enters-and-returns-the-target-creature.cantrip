@@ -1,0 +1,40 @@
+# Sun Ce's enters ability: you may return target creature to its owner's hand. Bot1 pays {3}{U}{U} with Black Lotus (three blue) and two
+# Islands, then returns Bot2's Memnite to Bot2's hand.
+
+[Bot1 Deck]
+Black Lotus
+Sun Ce, Young Conquerer
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sun Ce, Young Conquerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Hand = Memnite; Island; Island; Island; Island; Island; Island; Island
+Bot1.Battlefield.Sun Ce, Young Conquerer.Power = 3
