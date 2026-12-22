@@ -1,0 +1,20 @@
+# Grand Coliseum: "{T}: Add one mana of any color. This land deals 1 damage to you." (CR 605.1a, 120.3a). Bot1 chooses Blue: the mana
+# is added and Bot1 goes from 20 to 19.
+[Bot1 Deck]
+Grand Coliseum
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grand Coliseum.Play
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Grand Coliseum.Activate(Ability: #2; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Life = 19
+
+[Expect]
+Turn = 3
+Bot1.Life = 19

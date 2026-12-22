@@ -1,0 +1,21 @@
+# Grand Coliseum: "This land enters tapped." (CR 614.1d) and "{T}: Add {C}." (CR 605.1a). Tapped on turn 1 by its entry, its ability is refused;
+# it taps for one C with no damage once it has untapped on turn 3.
+[Bot1 Deck]
+Grand Coliseum
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grand Coliseum.Play
+? Bot1.Battlefield.Grand Coliseum.Tapped = true
+! Bot1.Battlefield.Grand Coliseum.Activate(Ability: #1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Grand Coliseum.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Life = 20
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
