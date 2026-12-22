@@ -1,0 +1,39 @@
+# Down (Sorcery, {3}{B}, CR 701.9): "Target player discards two cards." Only the Down half is cast, from hand, for 4 mana:
+# Mox Jet supplies the black. Bot2 holds Plains, Mountain and five Islands and discards the Plains and the Mountain it chooses.
+# The split card goes to the graveyard whole: its mana value (4 + 3 = 7) and colours (black and green) are both halves there;
+# on the stack only Down is there (mana value 4, black).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Down // Dirty
+Island x20
+
+[Bot2 Deck]
+Plains
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Down // Dirty.Cast(Bot2; Ability: Down)
+? Stack.Down.ManaValue = 4
+Bot1.Pass
+Bot2.Choose(Plains; Mountain)
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Mountain; Plains
+Bot1.Graveyard = Down // Dirty
