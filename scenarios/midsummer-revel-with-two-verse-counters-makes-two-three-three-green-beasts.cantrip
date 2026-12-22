@@ -1,0 +1,57 @@
+# The counters are those Midsummer Revel had as it was sacrificed (CR 608.2h): two, from Bot1's upkeeps on turns 3 and
+# 5 and none from Bot2's. White mana does not pay {G}; each Beast is a green 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Midsummer Revel
+Plains
+Mox Emerald
+Plains x25
+
+[Bot2 Deck]
+
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Midsummer Revel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Midsummer Revel.Counters.Verse = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Midsummer Revel.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Midsummer Revel.Activate
+? Bot1.Mana = {W}
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Beast Token; Beast Token; Mox Emerald; Mox Pearl; Plains
+Bot1.Battlefield.Beast Token#1.Power = 3
+Bot1.Battlefield.Beast Token#1.Toughness = 3
+Bot1.Battlefield.Beast Token#1.Colors = Green
+Bot1.Battlefield.Beast Token#1.Subtypes = Beast
+Bot1.Graveyard = Midsummer Revel; Black Lotus
