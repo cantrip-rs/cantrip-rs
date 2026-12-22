@@ -1,0 +1,6 @@
+{
+  "name": "Notorious Throng",
+  "manaCost": "{3}{U}",
+  "type": "Kindred Sorcery — Rogue",
+  "oracleText": "Prowl {5}{U} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nCreate X 1/1 black Faerie Rogue creature tokens with flying, where X is the damage dealt to your opponents this turn. If this spell's prowl cost was paid, take an extra turn after this one."
+}
