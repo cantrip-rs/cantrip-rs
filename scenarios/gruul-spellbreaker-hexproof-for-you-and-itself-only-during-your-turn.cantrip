@@ -1,0 +1,60 @@
+# Gruul Spellbreaker with riot's counter is 4/4. On Bot2's turn neither it nor Bot1 has hexproof: Shock hits it and Lightning Bolt
+# takes Bot1 to 17. On Bot1's turn both have hexproof (CR 702.11b-c), so Bot2's second Bolt is refused for each of them but may hit
+# Memnite, and Bot1's own Giant Growth may target the Spellbreaker.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Gruul Spellbreaker
+Memnite
+Forest
+Giant Growth
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Shock
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gruul Spellbreaker.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gruul Spellbreaker)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Gruul Spellbreaker.Damage = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Gruul Spellbreaker)
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gruul Spellbreaker)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Battlefield.Gruul Spellbreaker.Power = 7
+Bot1.Battlefield.Memnite = (absent)
