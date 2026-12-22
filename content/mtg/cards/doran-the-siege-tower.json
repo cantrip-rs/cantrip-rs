@@ -1,0 +1,8 @@
+{
+  "name": "Doran, the Siege Tower",
+  "manaCost": "{W}{B}{G}",
+  "type": "Legendary Creature — Treefolk Shaman",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Each creature assigns combat damage equal to its toughness rather than its power."
+}
