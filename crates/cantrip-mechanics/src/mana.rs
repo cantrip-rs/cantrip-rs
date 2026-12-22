@@ -410,6 +410,17 @@ pub fn enchanted_permanent_tapped_for_mana(q: &dyn Query, source: ObjectId, even
     }
 }
 
+/// "... its controller adds an additional one mana of any color" (CR 605.1b, 605.4a): the controller of the land in the trigger's
+/// subject (`enchanted_permanent_tapped_for_mana`), whoever controls the Aura, chooses the color and adds it at once. Buried in the
+/// Garden and Glittering Frost print it.
+pub fn enchanted_lands_controller_adds_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(land) = item.subject else { return Ok(()) };
+    let controller = g.controller(land);
+    let colors = crate::choose_colors(g, controller, item.object, ColorSet(0b11111), 1)?;
+    g.add_mana(controller, colors[0].mana(), 1);
+    Ok(())
+}
+
 /// "Whenever you tap a creature for mana" (CR 605.1b), the player in `data[0]` for `that_player_adds_an_additional`. Badgermole
 /// Cub prints it.
 pub fn you_tap_a_creature_for_mana(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
