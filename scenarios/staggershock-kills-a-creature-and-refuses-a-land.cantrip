@@ -1,0 +1,40 @@
+# Staggershock (CR 120.3, 115.4): "Staggershock deals 2 damage to any target." A creature is such a target and a land is not: Bot2's
+# Forest is refused, and its Grizzly Bears (2/2) die to exactly 2 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Staggershock
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Staggershock.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Staggershock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
+Exile = Staggershock

@@ -1,0 +1,48 @@
+# Rebound replaces where the spell goes as it resolves (CR 702.88a). A spell whose every target is illegal doesn't resolve (CR 608.2b):
+# Bot2 returns its own Ornithopter to hand with Unsummon in response, so Staggershock goes to Bot1's graveyard, no delayed ability is
+# made, and nothing is offered at Bot1's next upkeep.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Staggershock
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Unsummon
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Staggershock.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Unsummon
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Staggershock
+? Exile.Count = 0
+? Delayed.Count = 0
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Graveyard = Staggershock
+Exile.Count = 0
