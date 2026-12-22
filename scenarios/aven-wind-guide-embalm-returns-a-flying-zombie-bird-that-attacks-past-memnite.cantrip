@@ -1,0 +1,74 @@
+# Aven Wind Guide: "Embalm {4}{W}{U}" (CR 702.128a): Bot1 casts Aven on turn 1 with four of its six moxes; Bot2's Last Gasp (-3/-3)
+# kills it on turn 2. On turn 3 Bot1 embalms it with all six moxes (Pearl W, Sapphire U): the white Zombie Bird Warrior token is a
+# copy of Aven, so Aven's own static gives it flying and vigilance (CR 702.9b). The token is summoning sick on turn 3, so it attacks
+# on turn 7; Bot2's Memnite may not block it and Bot2 goes 20 to 18. The card is exiled from the graveyard as the embalm cost.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Aven Wind Guide
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Last Gasp
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aven Wind Guide.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Aven Wind Guide)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Aven Wind Guide.Activate(Ability: Embalm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Aven Wind Guide > Bot2)
+! Bot2.Block(Memnite > Aven Wind Guide)
+[Bot1.Main2]
+
+[Expect]
+Exile = Aven Wind Guide
+Bot2.Life = 18
+Bot1.Battlefield.Aven Wind Guide.Tapped = false
+Bot1.Battlefield.Aven Wind Guide.Colors = White
+Bot1.Battlefield.Aven Wind Guide.Subtypes = Bird; Warrior; Zombie
