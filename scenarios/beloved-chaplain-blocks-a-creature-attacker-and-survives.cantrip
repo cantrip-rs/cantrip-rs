@@ -1,0 +1,36 @@
+# Protection from creatures (CR 702.16e): damage from a creature source to Beloved Chaplain is prevented, so it blocks Bot2's Memnite (a 1/1 creature) and survives its 1 damage; Memnite dies to its 1 damage.
+
+[Bot1 Deck]
+Beloved Chaplain
+Mox Pearl
+Mox Jet
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Beloved Chaplain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+Bot1.Block(Beloved Chaplain > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Beloved Chaplain.Toughness = 1

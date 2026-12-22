@@ -1,0 +1,39 @@
+# Protection from creatures (CR 702.16f): Beloved Chaplain can't be blocked by a creature, and that includes Bot2's Llanowar Elves
+# (a green creature, not an artifact). The refused block leaves Bot2 to take the Chaplain's 1 damage (20 -> 19).
+
+[Bot1 Deck]
+Beloved Chaplain
+Mox Pearl
+Mox Jet
+Plains x13
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Beloved Chaplain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Beloved Chaplain > Bot2)
+! Bot2.Block(Llanowar Elves > Beloved Chaplain)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Llanowar Elves.Power = 1
