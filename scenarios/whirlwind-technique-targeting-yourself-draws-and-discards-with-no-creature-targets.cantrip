@@ -1,0 +1,54 @@
+# Whirlwind Technique {4}{U}{U} targeting Bot1 itself with no creature targets: Bot1 draws Swamp and Plains (hand Mountain, Forest,
+# Swamp, Plains), then chooses Mountain to discard: Forest, Swamp, Plains remain. Bot2 is untouched: 6 in hand, both creatures on the
+# battlefield, nothing exiled. Mana: Black Lotus (Blue) with the three Moxen.
+
+[Bot1 Deck]
+Whirlwind Technique
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Mountain
+Forest
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x5
+Swamp
+Plains
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whirlwind Technique.Cast
+Bot1.Target(Bot1)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+[Bot1.End]
+
+[Expect]
+Bot1.Hand = Forest; Plains; Swamp
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 6
+Bot2.Battlefield.Count = 2
+Exile.Count = 0
