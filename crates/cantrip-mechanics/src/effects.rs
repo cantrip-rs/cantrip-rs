@@ -2198,6 +2198,26 @@ pub fn damage_target_exile_if_it_would_die<const N: u32>(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "[Source] deals `N` damage to each creature. If a creature dealt damage this way would die this turn, exile it instead." One damage
+/// event for every creature on the battlefield as the effect begins (CR 120.2b, 608.2c). The replacement is the source's own effect
+/// (CR 611.2c, 614.1a) on each permanent actually dealt damage by it (CR 120.3): none for damage that was prevented, including a
+/// permanent a redirection sent it to (CR 614.9). The recipient must be a creature when it would die, even if it was a planeswalker
+/// when damaged. It covers any way the creature would die this turn, not only lethal damage (CR 700.4). The card lists
+/// `replacements::CREATURE_EXILED_INSTEAD_OF_DYING` first among its `granted_replacements`. Anger of the Gods (3) and Crush the Weak
+/// (2) print it.
+pub fn damage_each_creature_exile_those_that_would_die<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let before = g.history().head() as usize;
+    damage_each_creature(g, item, N);
+    let dealt = crate::history::permanents_dealt_damage_by(g.history(), item.object, before);
+    g.end_sentence();
+    instruction(g, |g| {
+        for creature in dealt {
+            crate::replacements::exile_if_it_would_die(g, item, 0, creature);
+        }
+    });
+    Ok(())
+}
+
 /// "It deals damage equal to its power to target [creature]" (CR 120.3, 608.2h): the ability's source dealing damage equal to its power
 /// as the layers make it as the ability resolves, or as it last was on the battlefield when it was sacrificed as a cost (CR 113.7a);
 /// nothing for a power of zero or less (CR 120.8) or a target that is no longer legal (CR 608.2b). Which targets are allowed is the
