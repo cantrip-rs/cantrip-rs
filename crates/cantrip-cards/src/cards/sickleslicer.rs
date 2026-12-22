@@ -1,14 +1,13 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::attached_object;
 use cantrip_mechanics::attach::equip;
-use cantrip_mechanics::attach::living_weapon;
+use cantrip_mechanics::attach::LIVING_WEAPON;
 use cantrip_mechanics::statics::plus_pt;
-use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(THIS_ENTERS, living_weapon, "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)"),
+        LIVING_WEAPON,
         equip(mana("{4}"), "Equip {4}"),
     ],
     statics: &[
