@@ -1,0 +1,32 @@
+# Reaping the Rewards costs {W}. Cast without buyback: no land is sacrificed, so Plains stays on the battlefield untapped, and the card
+# goes to the graveyard (CR 608.2n) rather than to hand. Bot1 still gains 2 life (CR 119.3): 20 to 22.
+
+[Bot1 Deck]
+Reaping the Rewards
+Plains
+Mox Pearl
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reaping the Rewards.Cast
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Reaping the Rewards
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Life = 22
