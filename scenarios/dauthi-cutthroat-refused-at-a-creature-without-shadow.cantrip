@@ -1,0 +1,39 @@
+# Dauthi Cutthroat's ability targets only a creature with shadow. Bot2's Memnite has no shadow, so on turn 3 the activation
+# is refused at targeting: Memnite stays, and the Cutthroat is not tapped.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Dauthi Cutthroat
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dauthi Cutthroat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dauthi Cutthroat.Activate(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Dauthi Cutthroat.Tapped = false
