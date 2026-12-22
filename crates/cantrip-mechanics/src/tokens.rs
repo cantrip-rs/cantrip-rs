@@ -798,8 +798,8 @@ pub fn create(g: &mut dyn Game, controller: PlayerId, def: &'static CardDef, cou
 }
 
 /// "Create `count` tapped [token]" (CR 111.1, 110.5b): `create`, the tokens entering tapped, their colors and creature
-/// types the words of the text making them (CR 612.2a, 612.4). Arnim Zola, Bio-Fanatic, Gisa, the Hellraiser, HYDRA
-/// Troopers, Infinite Guideline Station, The Final Days and Zahur, Glory's Past print it.
+/// types the words of the text making them (CR 612.2a, 612.4). Arnim Zola, Bio-Fanatic, Gisa, the Hellraiser, Girder
+/// Goons, HYDRA Troopers, Infinite Guideline Station, The Final Days and Zahur, Glory's Past print it.
 pub fn create_tapped(g: &mut dyn Game, controller: PlayerId, def: &'static CardDef, count: u32) -> Result<Vec<ObjectId>, Suspend> {
     let def = g.card_id(def);
     g.create_tokens(def, controller, count, true)
@@ -1059,6 +1059,28 @@ pub static ZOMBIE: CardDef = CardDef {
     power: Some(2),
     toughness: Some(2),
     ..token!(Zombie)
+};
+
+/// The 2/2 black Rogue creature token (CR 111.1, 111.4). Currency Converter and Girder Goons make it.
+pub static ROGUE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Rogue)
+};
+
+/// The 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target." (CR 111.1, 111.4). Ob Nixilis,
+/// the Adversary and Pugnacious Pugilist make it.
+pub static DEVIL: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    abilities: &[triggered(crate::triggers::THIS_DIES, crate::effects::damage_first_target::<1>, "When this token dies, it deals 1 damage to any target.")
+        .targets(&[crate::targets::ANY])],
+    text: "When this token dies, it deals 1 damage to any target.",
+    ..token!(Devil)
 };
 
 /// The 2/2 blue and black Zombie Rogue creature token (CR 111.1, 111.4). Geralf, the Fleshwright and Outlaw Stitcher make it.

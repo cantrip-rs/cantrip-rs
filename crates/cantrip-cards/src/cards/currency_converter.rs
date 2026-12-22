@@ -17,14 +17,6 @@ fn exile_discarded(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-pub static ROGUE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Rogue)
-};
-
 /// "Put a card exiled with this artifact into its owner's graveyard. If it's a land card, create a Treasure token. If
 /// it's a nonland card, create a 2/2 black Rogue creature token." A lone card in the store is no choice; an empty store
 /// does nothing at all. Whether it is a land is read while it is still in exile.
@@ -41,7 +33,7 @@ fn cash_in(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if land {
         tokens::create_treasure(g, item.controller)
     } else {
-        tokens::create(g, item.controller, &ROGUE, 1)?;
+        tokens::create(g, item.controller, &tokens::ROGUE, 1)?;
         Ok(())
     }
 }
@@ -55,4 +47,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::CURRENCY_CONVERTER
 };
 
-pub static EXTRA: &[&CardDef] = &[&tokens::TREASURE, &ROGUE];
+pub static EXTRA: &[&CardDef] = &[&tokens::TREASURE, &tokens::ROGUE];
