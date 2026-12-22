@@ -1,0 +1,44 @@
+# Krark, the Thumbless: Bot2 counters Lightning Bolt with Krark's trigger on the stack, and the flip is lost. The card in the graveyard
+# is a new object (CR 400.7), so it isn't returned.
+
+[Bot1 Deck]
+Krark, the Thumbless
+Mox Ruby
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire
+Island
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Krark, the Thumbless.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Lightning Bolt
