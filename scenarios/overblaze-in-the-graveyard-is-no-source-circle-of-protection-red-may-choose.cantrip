@@ -1,0 +1,45 @@
+# Overblaze: "Each time target permanent would deal damage ..." names the permanent, not Overblaze, so the card in the graveyard
+# is not an object its waiting effect refers to (CR 609.7a). Bot1 resolves it on Memnite, then Circle of Protection: Red: with
+# no red source there is none to choose, and no choice is asked.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Black Lotus
+Circle of Protection: Red
+Overblaze
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Circle of Protection: Red.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Overblaze.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Overblaze; Black Lotus
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Circle of Protection: Red.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Overblaze; Black Lotus
