@@ -1,0 +1,51 @@
+# Gargantuan Gorilla: "{T}: This creature deals damage equal to its power to another target creature. That creature deals damage equal to
+# its power to this creature" (CR 120.1, 115.1). It can't target itself. Its 7 damage kills Bot2's Grizzly Bears, whose 2 are marked on
+# the Gorilla.
+
+[Bot1 Deck]
+Mox Emerald
+Mana Vault
+Black Lotus
+Gargantuan Gorilla
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gargantuan Gorilla.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+
+[T3 Bot1.Upkeep]
+Bot1.Choose(Forest)
+
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Gargantuan Gorilla.Activate(Bot1.Battlefield.Gargantuan Gorilla)
+Bot1.Battlefield.Gargantuan Gorilla.Activate(Grizzly Bears)
+? Bot1.Battlefield.Gargantuan Gorilla.Tapped = true
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Gargantuan Gorilla.Damage = 2

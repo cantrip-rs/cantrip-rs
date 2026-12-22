@@ -1,0 +1,36 @@
+# "You may sacrifice a Forest ... If you don't, sacrifice this creature and it deals 7 damage to you" (CR 608.2c): in turn 3 Bot1 keeps its
+# Snow-Covered Forest, so the Gorilla goes, and its 7 damage takes Bot1 from 20 to 13; Mana Vault takes 1 more in the draw step.
+
+[Bot1 Deck]
+Mox Emerald
+Mana Vault
+Black Lotus
+Gargantuan Gorilla
+Snow-Covered Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Gargantuan Gorilla.Cast
+
+[T3 Bot1.Upkeep]
+Bot1.Choose()
+
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mana Vault; Mox Emerald; Snow-Covered Forest
+Bot1.Graveyard = Gargantuan Gorilla; Black Lotus
+Bot1.Life = 12

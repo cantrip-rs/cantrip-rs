@@ -1,0 +1,51 @@
+# Magical Hack changes Forest to Island in Gargantuan Gorilla's text (CR 612.2): in turn 3 its trigger takes Bot1's Snow-Covered Island,
+# not the Forest, and the Gorilla gains trample.
+
+[Bot1 Deck]
+Mox Emerald
+Mana Vault
+Black Lotus
+Gargantuan Gorilla
+Forest
+Magical Hack
+Mox Sapphire
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Forest.Play
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gargantuan Gorilla.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Gargantuan Gorilla)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+
+[T5 Bot1.Upkeep]
+! Bot1.Choose(Forest)
+Bot1.Choose(Snow-Covered Island)
+
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Gargantuan Gorilla.Keywords = Trample
+Bot1.Graveyard = Snow-Covered Island; Magical Hack; Black Lotus
