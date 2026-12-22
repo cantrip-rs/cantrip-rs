@@ -1130,11 +1130,18 @@ pub fn reveal_top_take_one_rest_to_graveyard(
 }
 
 /// "Reveal the top `count` cards of your library. You may put any number of `wanted` cards from among them into your hand. Put the
-/// rest into your graveyard" (CR 701.20a, 404.3): `reveal_top_take_one_rest_to_graveyard` for any number of the cards, none to all of
-/// them (CR 609.3 for a short library, which shows what it has). Nothing wanted asks nobody. Glacial Revelation (six, snow
-/// permanent cards) and Dihada, Binder of Wills (four, legendary cards) print it.
-pub fn reveal_top_take_any_rest_to_graveyard(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize, wanted: fn(&Chars) -> bool) -> Result<(), Suspend> {
-    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, u32::MAX), wanted)
+/// rest into your graveyard" (CR 701.20a, 404.3): `reveal_top_take_one_rest_to_graveyard` for up to `most` of the cards, `u32::MAX`
+/// for "any number" (CR 609.3 for a short library, which shows what it has). Nothing wanted asks nobody. Glacial Revelation (six,
+/// any number of snow permanent cards) and Kruphix's Insight (six, up to three enchantment cards) print it.
+pub fn reveal_top_take_any_rest_to_graveyard(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    count: usize,
+    most: u32,
+    wanted: fn(&Chars) -> bool,
+) -> Result<(), Suspend> {
+    top_take_one_rest_to_graveyard(g, player, source, count, true, (0, most), wanted)
 }
 
 /// "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library"
