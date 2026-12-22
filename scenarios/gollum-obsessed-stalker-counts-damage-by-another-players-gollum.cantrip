@@ -1,0 +1,46 @@
+# Bot2's Gollum, Obsessed Stalker hits Bot3 on turn 5. Bot1's own Gollum has hit nobody, but its trigger asks only for "a creature named
+# Gollum, Obsessed Stalker", whoever controls it (CR 201.2a): when Bot1 gains 3 on turn 7, Bot3 loses 3 (19 to 16) and Bot2 none.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Gollum, Obsessed Stalker
+Healing Salve
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Gollum, Obsessed Stalker
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gollum, Obsessed Stalker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gollum, Obsessed Stalker.Cast
+Bot2.Pass
+[T5 Bot2.Attackers]
+Bot2.Attack(Gollum, Obsessed Stalker > Bot3)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot3.Life = 16
