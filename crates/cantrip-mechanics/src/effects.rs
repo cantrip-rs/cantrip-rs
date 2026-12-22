@@ -3381,6 +3381,21 @@ pub fn damage_each_creature_with_flying_and_each_player(g: &mut dyn Game, item: 
     g.damage_together(&hits);
 }
 
+/// "[This] deals N damage to each creature without flying": one damage event for every creature without flying on the
+/// battlefield as the effect is carried out, all dealt together (CR 608.2c, 120.3). Seismic Rupture and Shard Phoenix print it.
+pub fn damage_each_creature_without_flying<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let hits: Vec<(ObjectId, Target, u32)> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| g.chars(id).is(CardType::Creature) && !g.chars(id).keywords.has(Keyword::Flying))
+        .map(|id| (item.object, Target::Object(id), N))
+        .collect();
+    g.damage_together(&hits);
+    Ok(())
+}
+
 /// `damage_each_creature`, answering which creatures were actually dealt damage by it (CR 120.3), for "a creature dealt
 /// damage this way" (Anger of the Gods, Pyroclasm's kin). They are read from the damage events the resolution recorded, so a
 /// creature whose damage was prevented is not among them and one a redirection sent the damage to (CR 614.9, Ancient
