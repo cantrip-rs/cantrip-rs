@@ -97,6 +97,19 @@ pub fn attacking_creatures_you_control(view: &dyn LayerQuery, source: ObjectId, 
         && state.attackers.iter().any(|a| a.id == affected)
 }
 
+/// "This creature ... as long as it's attacking" (CR 506.4, 604.1, 613.1f) as `StaticDef::affects`: the source itself while it is
+/// among the attackers, re-asked on every pass, so it gains what the ability gives from the declaration of attackers and loses it
+/// when removed from combat or when combat ends. Kitesail Corsair (flying) and Soltari Lancer (first strike) print it.
+pub fn itself_while_attacking(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    source == affected && q.state().attackers.iter().any(|a| a.id == source)
+}
+
+/// "Each other creature you control with a +1/+1 counter on it" (CR 122.1, 613.1f) as `StaticDef::affects`:
+/// `your_creatures_with_plus_one_counters` except the source. Exava, Rakdos Blood Witch and Gallia, the Merrymaker print it, for haste.
+pub fn your_other_creatures_with_plus_one_counters(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    affected != source && your_creatures_with_plus_one_counters(q, source, affected, so_far)
+}
+
 /// "Creatures you control" while "you control a [land type]" (CR 613.1f) as `StaticDef::affects`, `SUBTYPE` a `Subtype` as `u16`
 /// (`lands::sub`), for a card whose static ability functions only from its owner's graveyard (CR 113.6b, 604.1). A card in a
 /// graveyard has no controller, so "you" is its owner (CR 109.5, 108.4a) - never the affected creature's controller: a creature
@@ -644,6 +657,12 @@ pub fn have_split_second(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 /// Hunter's two draws print it.
 pub fn have_cant_be_blocked(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::CantBeBlocked);
+}
+
+/// "... can't be blocked by more than one creature" (CR 509.1b, layer 6) as a static ability's `StaticDef::apply`. Akawalli, the Seething
+/// Tower's descend 8 and Yuan Shao, the Indecisive's creatures print it.
+pub fn have_cant_be_blocked_by_more_than_one_creature(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::CantBeBlockedByMoreThanOne);
 }
 
 /// "... has nonbasic landwalk" (CR 702.14, layer 6) as a static ability's `StaticDef::apply`: it can't be blocked as long as the
