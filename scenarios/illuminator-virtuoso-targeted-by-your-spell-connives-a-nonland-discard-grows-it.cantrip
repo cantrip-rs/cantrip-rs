@@ -1,0 +1,43 @@
+# Illuminator Virtuoso: "Whenever this creature becomes the target of a spell you control, it connives" (CR 701.50a, 603.2). Bot1 casts
+# the Virtuoso on turn 1 off Mox Pearl and Mox Jet, then on turn 3 casts Giant Growth on it (+3/+3, green from Mox Emerald). The
+# trigger goes on the stack above the spell: the connive draw is Lightning Bolt and the discard is that Bolt, a nonland card, so the
+# Virtuoso gets a counter. With Giant Growth it is 5/5 (base 1/1, plus the counter, plus +3/+3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Illuminator Virtuoso
+Island
+Island
+Island
+Giant Growth
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illuminator Virtuoso.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Illuminator Virtuoso)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Lightning Bolt)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Illuminator Virtuoso.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Illuminator Virtuoso.Power = 5

@@ -1,0 +1,37 @@
+# Illuminator Virtuoso: Double strike (CR 702.4). Bot1 casts the Virtuoso (base 1/1) on turn 1 off Mox Pearl and Mox Jet. On turn 3 it attacks
+# an empty board: the first-strike and regular damage are both 1, so Bot2 takes 2 (20 to 18). No connive is involved.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Illuminator Virtuoso
+Island
+Island
+Island
+Giant Growth
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illuminator Virtuoso.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Illuminator Virtuoso > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Illuminator Virtuoso.Power = 1

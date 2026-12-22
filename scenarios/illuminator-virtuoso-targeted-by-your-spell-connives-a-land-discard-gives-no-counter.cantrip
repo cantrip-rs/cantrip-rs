@@ -1,0 +1,42 @@
+# Illuminator Virtuoso: the same Giant Growth on turn 3, but the connive draw is an Island and the discard is that Island, a land, so no
+# counter. The Virtuoso is 4/4 (base 1/1 plus +3/+3 from Giant Growth) with no counter on it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Illuminator Virtuoso
+Island
+Island
+Island
+Giant Growth
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illuminator Virtuoso.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Illuminator Virtuoso)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Illuminator Virtuoso.Power = 4
+Bot1.Battlefield.Illuminator Virtuoso.Counters.PlusOnePlusOne = (absent)
