@@ -1,0 +1,50 @@
+# Protection from white (CR 702.16b): with Strength of Lunacy on Bot2's Llanowar Elves, Bot1's Swords to Plowshares,
+# which is white, can't target the Elves, and its Giant Growth, which is green, can. The Aura is black and stays on: the
+# Elves is a 3/2, and a 6/5 with the Growth.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Strength of Lunacy
+Swords to Plowshares
+Giant Growth
+Island x18
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Strength of Lunacy.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 3
+? Bot2.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{G}
+! Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Emerald; Mox Jet; Mox Pearl; Strength of Lunacy
+Bot2.Battlefield.Llanowar Elves.Power = 6
+Bot2.Battlefield.Llanowar Elves.Toughness = 5
