@@ -1,0 +1,48 @@
+# Screeching Sliver: "All Slivers have "{T}: Target player mills a card."" (CR 613.1f). Bot1's Screeching (cast turn 1) mills Bot2 on
+# turn 3, its first tap (CR 302.6). Bot2's Metallic Sliver, cast on turn 2 for Bot2's Black Lotus, has the ability too and mills Bot1 on
+# turn 4 (CR 701.17a). Bot2's graveyard: the Lotus (sacrificed for mana) and the milled Island; Bot1's: one milled Island.
+
+[Bot1 Deck]
+Island
+Screeching Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Screeching Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Screeching Sliver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Metallic Sliver.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Graveyard.Count = 2
+? Bot1.Graveyard = Island
+? Bot1.Battlefield.Screeching Sliver.Tapped = true
+? Bot2.Battlefield.Metallic Sliver.Tapped = true
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Island
+Bot1.Battlefield.Screeching Sliver.Tapped = true
+Bot2.Battlefield.Metallic Sliver.Tapped = true
