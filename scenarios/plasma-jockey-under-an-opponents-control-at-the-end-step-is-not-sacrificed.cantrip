@@ -1,0 +1,55 @@
+# The sacrifice of a blitzed creature is its caster's to make: Bot2 takes the attacking Plasma Jockey with Ray of Command,
+# so at the end step Bot1 cannot sacrifice it (CR 701.21a). It comes back to Bot1 afterwards and is not sacrificed later
+# either.
+
+[Bot1 Deck]
+Plasma Jockey
+Gleemox x3
+Island x3
+Craw Wurm
+Hill Giant
+Serra Angel
+Island x12
+
+[Bot2 Deck]
+Ray of Command
+Gleemox x4
+Forest x2
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Plasma Jockey.Cast(Ability: Blitz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Plasma Jockey > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Plasma Jockey)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Plasma Jockey.Power = 3
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Plasma Jockey.Toughness = 1
+? Delayed.Count = 0
+[T5 Bot1.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Plasma Jockey.Keywords = Haste
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
+Bot2.Life = 17
