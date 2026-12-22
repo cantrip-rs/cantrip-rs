@@ -1,0 +1,11 @@
+{
+  "name": "Brokkos, Apex of Forever",
+  "manaCost": "{2}{B}{G}{U}",
+  "type": "Legendary Creature — Nightmare Beast Elemental",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Mutate {2}{U/B}{G}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\nTrample\nYou may cast this card from your graveyard using its mutate ability.",
+  "keywords": [
+    "Trample"
+  ]
+}

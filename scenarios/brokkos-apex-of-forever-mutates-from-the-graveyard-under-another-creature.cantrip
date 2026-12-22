@@ -1,0 +1,56 @@
+# With Brokkos in its graveyard Bot1 casts it from there using its mutate ability. For {2}{U/B}{G}{G}, the {U/B} paid with black
+# mana (CR 107.4e), it goes under Ornithopter, which stays on top with Brokkos's trample (CR 702.140e). Sea-Dasher Octopus goes
+# over both, a 2/2 with trample.
+
+[Bot1 Deck]
+Ornithopter
+Sea-Dasher Octopus
+Swamp
+Dark Ritual
+Buried Alive
+Black Lotus
+Black Lotus
+Swamp
+Brokkos, Apex of Forever
+Grizzly Bears
+Hill Giant
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Brokkos, Apex of Forever; Grizzly Bears; Hill Giant)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Graveyard.Brokkos, Apex of Forever.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Stack = Brokkos, Apex of Forever
+Bot1.Pass
+Bot1.Modes(2)
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Mutate; Trample
+? Bot1.Graveyard = Black Lotus; Buried Alive; Hill Giant; Grizzly Bears; Dark Ritual
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+
+[Expect]
+Bot1.Battlefield = Sea-Dasher Octopus; Swamp; Swamp
+Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Flying; Mutate; Trample
+Bot1.Hand.Count = 0
+Exile.Count = 0
