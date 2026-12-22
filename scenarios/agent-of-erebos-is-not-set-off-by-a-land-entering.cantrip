@@ -1,0 +1,51 @@
+# Agent of Erebos: its constellation trigger is for enchantments only, so a land entering does not trigger it. Turn 1: Bot1 plays Swamp,
+# casts Mox Ruby (no cost), casts Black Lotus, sacrifices it, and casts Agent of Erebos; its trigger exiles Bot1's graveyard, which
+# is empty afterwards. Turn 3: Bot1 Bolts Bot2 with Mox Ruby, so Lightning Bolt is Bot1's only card in its graveyard, and then plays a
+# Swamp. No trigger goes on the stack, and the Bolt stays in Bot1's graveyard.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Agent of Erebos
+Lightning Bolt
+Mox Ruby
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Agent of Erebos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Agent of Erebos.Power = 2
+Bot1.Graveyard.Count = 1
