@@ -1,0 +1,44 @@
+# Strange Inversion cast alone ({2}{R}, paid exactly by Mox Ruby, Mox Sapphire and the Forest): switches target creature's power and
+# toughness until end of turn. Bot2's Ornithopter (0/2) becomes 2/0 and dies as a state-based action (CR 704.5f); Bot2's Mox Ruby is an
+# artifact, not a creature, so it is refused as the target before the cast.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Sapphire
+Strange Inversion
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Strange Inversion.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Strange Inversion.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Mox Ruby
+Bot1.Graveyard = Strange Inversion

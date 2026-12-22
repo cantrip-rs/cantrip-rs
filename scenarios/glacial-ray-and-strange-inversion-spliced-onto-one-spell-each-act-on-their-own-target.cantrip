@@ -1,0 +1,46 @@
+# Two different cards spliced onto one spell (CR 702.47b): Kodama's Might ({G}) at Bot1's Ornithopter, Glacial Ray
+# ({1}{R}) at Bot2, then Strange Inversion ({1}{R}) at Bot2's Ornithopter, {G}{1}{R}{1}{R} in all. Bot1's Ornithopter is
+# 2/4, Bot2 is at 18 and Bot2's Ornithopter is 2/0 and dies: each text acts on its own target. Both spliced cards stay in
+# hand.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Ornithopter
+Kodama's Might
+Glacial Ray
+Strange Inversion
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Choose(Glacial Ray; Strange Inversion)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Graveyard = Kodama's Might; Black Lotus
+Bot1.Hand = Glacial Ray; Island; Strange Inversion
