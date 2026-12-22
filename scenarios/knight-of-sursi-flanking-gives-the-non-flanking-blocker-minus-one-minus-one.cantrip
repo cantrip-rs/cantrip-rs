@@ -1,0 +1,69 @@
+# Knight of Sursi, Flanking (CR 702.25a): a non-flanking Abyssal Specter that blocks it gets -1/-1 until end of turn, so the
+# Specter (2/3 becomes 1/2) deals 1 damage, not 2, and the 2/2 Knight survives with 1 damage marked.
+
+[Bot1 Deck]
+Plains
+Plains
+Knight of Sursi
+Plains x17
+
+[Bot2 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Abyssal Specter
+Swamp x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Knight of Sursi.Suspend
+? Bot1.Exile.Knight of Sursi.Counters.Time = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Exile.Knight of Sursi.Counters.Time = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Exile.Knight of Sursi.Counters.Time = 1
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Swamp#3.Activate
+Bot2.Battlefield.Swamp#4.Activate
+Bot2.Hand.Abyssal Specter.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Accept
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of Sursi > Bot2)
+[T9 Bot1.DeclareBlockers]
+Bot2.Block(Abyssal Specter > Knight of Sursi)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Knight of Sursi.Damage = 1
+
+[Expect]
+Bot1.Battlefield.Knight of Sursi.Damage = 1
+Bot1.Battlefield.Knight of Sursi.Tapped = true
