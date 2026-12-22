@@ -1,0 +1,47 @@
+# Rough ({1}{R}): "Rough deals 2 damage to each creature without flying." (CR 120.3, 702.9). Both players' Savannah Lions (2/1, no flying)
+# die; both Ornithopters (flying, 0/2) are not dealt damage and stay. Tumble ({5}{R}) is refused: with three sources, not six.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Mox Ruby
+Mox Pearl
+Rough // Tumble
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Rough // Tumble.Cast(Ability: Tumble; Mana: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rough // Tumble.Cast(Ability: Rough)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 0
+
+[Expect]
+Bot1.Graveyard = Savannah Lions; Rough // Tumble
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield = Plains; Mox Ruby; Mox Pearl; Ornithopter
+Bot2.Battlefield = Plains; Ornithopter
+Bot1.Life = 20
+Bot2.Life = 20

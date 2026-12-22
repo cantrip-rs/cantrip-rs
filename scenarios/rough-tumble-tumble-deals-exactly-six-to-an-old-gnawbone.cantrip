@@ -1,0 +1,46 @@
+# "Tumble deals 6 damage to each creature with flying" (CR 120.3): exactly six. Show and Tell lets Bot2 put Old Gnawbone (7/7, flying)
+# onto the battlefield; Tumble marks 6 damage on it, and it lives.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Show and Tell
+Rough // Tumble
+Island x20
+
+[Bot2 Deck]
+Old Gnawbone
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Show and Tell.Cast
+Bot2.Choose(Old Gnawbone)
+? Bot2.Battlefield = Old Gnawbone
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rough // Tumble.Cast(Ability: Tumble)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Old Gnawbone.Damage = 6
+
+[Expect]
+Bot1.Graveyard = Rough // Tumble; Show and Tell
+Bot2.Battlefield = Old Gnawbone

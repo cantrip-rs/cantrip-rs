@@ -1,0 +1,52 @@
+# Tumble ({5}{R}): "Tumble deals 6 damage to each creature with flying." (CR 120.3, 702.9). Six mana from five Moxes and a Plains (the
+# Plains is kept untapped for it). Rough // Tumble is the eighth card, drawn on turn 3. Both Ornithopters (flying) die; Bot2's Savannah
+# Lions (no flying) is not dealt damage.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Rough // Tumble
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rough // Tumble.Cast(Ability: Tumble)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Rough // Tumble
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Plains; Mox Ruby; Mox Pearl; Mox Jet; Mox Sapphire; Mox Emerald
+Bot2.Battlefield = Plains; Savannah Lions
+Bot2.Life = 20
