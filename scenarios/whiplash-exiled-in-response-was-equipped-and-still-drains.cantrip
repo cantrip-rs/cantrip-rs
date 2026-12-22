@@ -1,0 +1,47 @@
+# Whiplash, Vengeful Engineer attacks with Paradise Mantle attached; Bot2 exiles him with Swords to Plowshares in response
+# (Bot1 gains 2). As the ability resolves, "if he's equipped" and X are asked of him as he last was on the battlefield
+# (CR 603.4, 608.2h, 113.7a): equipped by one, so Bot2 loses 1 life and Bot1 gains 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Whiplash, Vengeful Engineer
+Paradise Mantle
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whiplash, Vengeful Engineer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Bot1.Battlefield.Whiplash, Vengeful Engineer; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Whiplash, Vengeful Engineer > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Whiplash, Vengeful Engineer)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 23
