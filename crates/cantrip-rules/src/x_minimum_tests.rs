@@ -34,6 +34,29 @@ static DEN: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Suspend X-{X}{G}. X can't be 0.": a special action taken from the hand (CR 702.62a, 116.2f), whose effect reads the X announced.
+static SLEEPER: CardDef = CardDef {
+    name: "X Test Sleeper",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(of_mana(mana("{X}{G}")), sleep_for_x, "Suspend X\u{2014}{X}{G}. X can't be 0.").from(ZoneKind::Hand).special_action().x_cant_be_zero()],
+    ..CardDef::BLANK
+};
+
+/// The same with no word on X: X may be 0.
+static DOZER: CardDef = CardDef {
+    name: "X Test Dozer",
+    abilities: &[ability(of_mana(mana("{X}{G}")), sleep_for_x, "{X}{G}: Exile this card with X time counters on it.").from(ZoneKind::Hand).special_action()],
+    ..SLEEPER
+};
+
+fn sleep_for_x(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = g.obj(item.object).x;
+    let exiled = g.exile(item.object);
+    g.add_counters(exiled, CounterKind::Time, x as i32);
+    Ok(())
+}
+
 /// A {X}{U} sorcery: "X can't be 0." It may also be cast for {U}, a cost with no {X}.
 static GRIND: CardDef = CardDef {
     name: "X Test Grind",
@@ -138,7 +161,7 @@ static SIFT_CASTER: CardDef = CardDef { name: "X Test Sift Caster", types: TypeS
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
-        &FILLER, &LAIR, &DEN, &GRIND, &SIFT, &SPLASH, &SURGE, &SMITH, &CHAINER, &BINDER, &BEAR, &FREE_CASTER, &GRIND_CASTER, &SIFT_CASTER,
+        &FILLER, &LAIR, &DEN, &SLEEPER, &DOZER, &GRIND, &SIFT, &SPLASH, &SURGE, &SMITH, &CHAINER, &BINDER, &BEAR, &FREE_CASTER, &GRIND_CASTER, &SIFT_CASTER,
     ])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -241,6 +264,33 @@ fn an_ability_whose_x_may_be_0_still_announces_from_0() {
     let RequestKind::PayCosts { x, least, .. } = &r.kind else { unreachable!() };
     assert_eq!((*x, *least), (0, 0));
     g.answer(r.id, r.player, Answer::Announce(0)).expect("0 may be announced");
+}
+
+#[test]
+fn a_special_action_whose_x_cant_be_0_announces_from_1_and_its_effect_reads_x() {
+    let mut g = game();
+    let sleeper = put(&mut g, &SLEEPER, Zone::hand(YOU));
+    let dozer = put(&mut g, &DOZER, Zone::hand(YOU));
+    add_mana(&mut g, &[Mana::G]);
+    assert!(offered(&mut g, sleeper).is_empty(), "{{G}} pays X as 0 only, which the Sleeper's X can't be");
+    assert_eq!(offered(&mut g, dozer), vec![0], "the Dozer's X may be 0");
+    add_mana(&mut g, &[Mana::C, Mana::C]);
+    let r = announce(&mut g, sleeper);
+    let RequestKind::PayCosts { x, least, total, .. } = &r.kind else { unreachable!() };
+    assert_eq!((*x, *least, total.generic), (1, 1, 1), "the announcement starts at 1");
+    assert!(!kinds(&r).contains(&ActionKind::DecreaseX), "X can't be lowered to 0");
+    assert!(g.answer(r.id, r.player, Answer::Announce(0)).is_err(), "0 is refused (CR 107.3a)");
+    g.answer(r.id, r.player, Answer::Announce(2)).expect("2 may be announced");
+    let r = next(&mut g);
+    if let RequestKind::PayCosts { options, .. } = &r.kind {
+        let confirm = options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).expect("the pool pays it").clone();
+        g.answer(r.id, r.player, Answer::Act(Action::of(&confirm))).expect("a legal answer");
+        next(&mut g);
+    }
+    assert!(g.state.stack.is_empty(), "a special action uses no stack (CR 116.1)");
+    assert_eq!(g.state.player(YOU).pool.total(), 0, "{{2}}{{G}} paid");
+    let exiled = g.state.obj(sleeper).became.expect("exiled");
+    assert_eq!(g.state.obj(exiled).counters(CounterKind::Time), 2, "X time counters");
 }
 
 #[test]
