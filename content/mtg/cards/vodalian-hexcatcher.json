@@ -1,0 +1,11 @@
+{
+  "name": "Vodalian Hexcatcher",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nOther Merfolk you control get +1/+1.\nSacrifice a Merfolk: Counter target noncreature spell unless its controller pays {1}.",
+  "keywords": [
+    "Flash"
+  ]
+}
