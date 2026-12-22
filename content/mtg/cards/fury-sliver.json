@@ -1,0 +1,8 @@
+{
+  "name": "Fury Sliver",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "All Sliver creatures have double strike."
+}
