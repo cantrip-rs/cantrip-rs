@@ -1,0 +1,24 @@
+# Obscura Storefront: the basic Island is one of the three types on the list. The sacrifice is forced; the Island found enters tapped and Bot1
+# gains 1 life. A Forest is in the library and is refused (basic, but not on the list).
+
+[Bot1 Deck]
+Obscura Storefront
+Mountain x6
+Island
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Obscura Storefront.Play
+! Bot1.Search(Forest)
+! Bot1.Search(Island; Island)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Obscura Storefront
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Life = 21
+Bot1.Shuffles = 1

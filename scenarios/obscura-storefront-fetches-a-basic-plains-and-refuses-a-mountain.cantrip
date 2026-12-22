@@ -1,0 +1,24 @@
+# Obscura Storefront: the list is Plains, Island, or Swamp. The library holds Forests and Mountains (refused as off-list basics) and one
+# basic Plains, which is found tapped. A second case from the Swamp one: the Plains enters tapped, not untapped.
+
+[Bot1 Deck]
+Obscura Storefront
+Forest x3
+Mountain x3
+Forest x4
+Plains
+Mountain x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Obscura Storefront.Play
+! Bot1.Search(Mountain)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Graveyard = Obscura Storefront
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Life = 21
+Bot1.Shuffles = 1
