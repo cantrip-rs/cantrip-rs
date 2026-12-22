@@ -1,0 +1,61 @@
+# Faceless Devourer's enters ability exiles another creature with shadow: Bot2's Dauthi Horror, cast on turn 2. Bot2 then
+# plays a Swamp on turns 4 and 6 and casts Dauthi Jackal ({2}{B}, shadow) on turn 6. On turn 7 the Devourer (shadow) attacks and
+# the Jackal blocks: both die, and the Devourer's leaves ability returns the Horror to the battlefield under its owner's control
+# (Bot2). Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Faceless Devourer
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Swamp
+Dauthi Horror
+Dauthi Jackal
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dauthi Horror.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Faceless Devourer.Cast
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Dauthi Horror = (absent)
+Bot2.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Dauthi Jackal.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+[T7 Bot1.Main1]
+[T7 Bot1.Attackers]
+Bot1.Attack(Faceless Devourer > Bot2)
+Bot2.Block(Dauthi Jackal > Faceless Devourer)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 20
+Bot2.Battlefield.Dauthi Horror.Power = 2
+Bot2.Battlefield.Dauthi Jackal = (absent)
+Bot1.Battlefield.Faceless Devourer = (absent)
+Bot1.Graveyard.Faceless Devourer.Power = 2
