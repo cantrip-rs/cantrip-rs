@@ -1,0 +1,28 @@
+# Undying Evil, instant {B}: "Target creature gains undying until end of turn." With {B} ready and a legal target, the Ornithopter, in
+# play, Bot1 is refused its Mox Pearl, a noncreature artifact (CR 115.1). The same cast at the Ornithopter is then allowed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ornithopter
+Undying Evil
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Undying Evil.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Undying Evil.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Ornithopter
+Bot1.Graveyard = Undying Evil

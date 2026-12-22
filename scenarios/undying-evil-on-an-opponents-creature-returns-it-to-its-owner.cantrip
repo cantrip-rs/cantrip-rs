@@ -1,0 +1,34 @@
+# Undying Evil may target any creature, and undying returns the card "under its owner's control" (CR 702.93a): Bot1 gives Bot2's
+# Ornithopter undying and kills it with Lightning Bolt, and it comes back to Bot2's battlefield with a +1/+1 counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Undying Evil
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Undying Evil.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard.Count = 0
