@@ -1,0 +1,72 @@
+# Gargantuan Gorilla's upkeep trigger (CR 608.2c). Turn 5: an Island can't be the Forest sacrificed; Bot1 sacrifices Snow-Covered Forest,
+# and the 7/7 has trample until end of turn: blocked by Memnite it deals 6 to Bot2. Turn 7: a nonsnow Forest gives no trample, and the
+# blocked Gorilla deals no damage to Bot2. Turn 9: with no Forest left the Gorilla is sacrificed and deals 7 damage to Bot1, which
+# Mana Vault had taken to 17.
+
+[Bot1 Deck]
+Mox Emerald
+Mana Vault
+Black Lotus
+Gargantuan Gorilla
+Snow-Covered Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Snow-Covered Forest.Play
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gargantuan Gorilla.Cast
+
+[T5 Bot1.Upkeep]
+Bot1.Choose(Snow-Covered Forest)
+
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Gargantuan Gorilla.Keywords = Trample
+Bot1.Hand.Island.Play
+Bot1.Attack(Gargantuan Gorilla > Bot2)
+Bot2.Block(Memnite#1 > Gargantuan Gorilla)
+
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Gargantuan Gorilla.Keywords = (absent)
+
+[T7 Bot1.Upkeep]
+! Bot1.Choose(Island)
+Bot1.Choose(Forest)
+
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Gargantuan Gorilla > Bot2)
+Bot2.Block(Memnite > Gargantuan Gorilla)
+
+[T7 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Gargantuan Gorilla.Damage = 1
+
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Island; Mana Vault; Mox Emerald
+Bot1.Life = 10
