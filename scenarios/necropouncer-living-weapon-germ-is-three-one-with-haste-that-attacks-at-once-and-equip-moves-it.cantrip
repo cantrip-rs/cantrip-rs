@@ -1,0 +1,69 @@
+# Necropouncer (living weapon): cast on turn three for exactly {6} (two Plains, Sol Ring CC, Mox Jet, Mox Pearl; empty pool after).
+# The Germ is a 3/1 with haste (+3/+1 and haste; 0/0 base), so it attacks the turn it enters: Bot2 goes 20 -> 17. Equip is
+# refused in that declare attackers step (sorcery speed). In the second main
+# phase of turn five, equipping the Ornithopter for exactly {2} (two Plains) leaves the pool empty, the Ornithopter becomes 3/3 with haste, and the 0/0 Germ dies (living weapon CR 702.92a, equip CR 702.6a, haste CR 702.10a).
+
+[Bot1 Deck]
+Necropouncer
+Sol Ring
+Mox Jet
+Mox Pearl
+Ornithopter
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Necropouncer.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 3
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+? Bot1.Battlefield.Phyrexian Germ Token.Keywords = Haste
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+! Bot1.Battlefield.Necropouncer.Activate(Ornithopter; Ability: Equip)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Necropouncer.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Necropouncer.AttachedTo = Ornithopter
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Necropouncer.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+Bot1.Battlefield.Phyrexian Germ Token = (absent)
