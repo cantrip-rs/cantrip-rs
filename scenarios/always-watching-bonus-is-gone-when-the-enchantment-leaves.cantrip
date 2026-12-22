@@ -1,0 +1,78 @@
+# Always Watching: "Nontoken creatures you control get +1/+1 and have vigilance." Turn 1: Bot1 casts Black Lotus and Mox Pearl, and pays Savannah Lions with Pearl.
+# Turn 3: Bot1 pays {1}{W}{W} for Always Watching with Mox Pearl and both Plains, then {2}{W} for Lingering Souls with Black Lotus (WWW); Bot1's Lions attacks
+# unblocked as a 3/2 with vigilance. Turn 4: Bot2 pays {1}{W} with Mox Pearl and Plains and destroys the Watching with Disenchant. Bot1's Lions is a 2/1 with
+# no keyword, the Spirit tokens are still 1/1 flyers, and the Watching is in Bot1's graveyard next to the Lotus and the Souls that were cast.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Savannah Lions
+Black Lotus
+Lingering Souls
+Always Watching
+Plains
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x3
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Always Watching.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Keywords = Vigilance
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Always Watching)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Graveyard = Disenchant
+Bot1.Battlefield.Always Watching = (absent)
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot2.Life = 17
