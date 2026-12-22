@@ -1,0 +1,8 @@
+{
+  "name": "Forgeborn Oreads",
+  "manaCost": "{2}{R}{R}",
+  "type": "Enchantment Creature — Nymph",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, this creature deals 1 damage to any target."
+}
