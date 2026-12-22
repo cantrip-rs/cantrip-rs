@@ -1,0 +1,47 @@
+# "Target snow creature" (CR 115.1, 205.4g): with the mana fully pooled for {2}{S}, Ohran Yeti's ability cannot target Bot2's
+# Ornithopter, which is not a snow creature, so the activation is refused and the Ornithopter keeps its flying (CR 601.2c).
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain
+Ohran Yeti
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ohran Yeti.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Ohran Yeti.Activate(Target: Bot2.Battlefield.Ornithopter)
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Ornithopter.Keywords = Flying
