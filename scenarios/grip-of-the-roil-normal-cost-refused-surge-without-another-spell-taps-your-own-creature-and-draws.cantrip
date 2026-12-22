@@ -1,0 +1,65 @@
+# Memnite cast on turn 1 is an earlier turn's spell, so on turn 7 no other spell has been cast this turn and surge is refused
+# (three Islands could pay its {1}{U}). The normal cost {2}{U} is then paid with all three Islands, tapping our own Memnite and
+# drawing a card. The pool is empty afterwards.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Grip of the Roil
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Grip of the Roil.Cast(Bot1.Battlefield.Memnite; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Grip of the Roil.Cast(Bot1.Battlefield.Memnite; Ability: Surge)
+! Bot1.Hand.Grip of the Roil.Cast(Bot1.Battlefield.Island#1)
+Bot1.Hand.Grip of the Roil.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Tapped = true
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Count = 4
+Bot1.Library.Count = 7
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Memnite.Tapped = true
