@@ -1,0 +1,26 @@
+# Crashing Footfalls: declined when its last time counter comes off on turn 11 (CR 702.62a), it is not cast and no Rhino tokens are created.
+
+[Bot1 Deck]
+Forest
+Crashing Footfalls
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Crashing Footfalls.Suspend
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Count = 2

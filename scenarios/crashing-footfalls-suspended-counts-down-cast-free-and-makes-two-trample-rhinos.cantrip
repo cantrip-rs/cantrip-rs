@@ -1,0 +1,49 @@
+# Crashing Footfalls (Suspend 4-{G}, CR 702.62a): suspended on turn 3 with four time counters; the last comes off at turn 11's
+# upkeep and it is cast without paying its mana cost, creating two 4/4 green Rhino tokens with trample.
+
+[Bot1 Deck]
+Forest
+Crashing Footfalls
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Crashing Footfalls.Suspend
+? Bot1.Exile.Crashing Footfalls.Counters.Time = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Exile.Crashing Footfalls.Counters.Time = 3
+[T7 Bot1.Main1]
+? Bot1.Exile.Crashing Footfalls.Counters.Time = 2
+[T9 Bot1.Main1]
+? Bot1.Exile.Crashing Footfalls.Counters.Time = 1
+[T11 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Rhino Token#1.Power = 4
+? Bot1.Battlefield.Rhino Token#1.Keywords = Trample
+? Bot1.Battlefield.Rhino Token#1.Toughness = 4
+? Bot1.Battlefield.Rhino Token#1.Colors = Green
+? Bot1.Battlefield.Rhino Token#1.Tapped = false
+? Bot1.Battlefield.Rhino Token#2.Tapped = false
+? Exile.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Rhino Token#1.Power = 4
+Bot1.Battlefield.Rhino Token#1.Keywords = Trample
+Bot1.Battlefield.Rhino Token#1.Toughness = 4
+Exile.Count = 0
