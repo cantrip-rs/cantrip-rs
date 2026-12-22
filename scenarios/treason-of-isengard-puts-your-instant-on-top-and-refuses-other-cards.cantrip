@@ -1,0 +1,56 @@
+# Treason of Isengard {2}{U}: "Put up to one target instant or sorcery card from your graveyard on top of your library. Amass Orcs
+# 2." Bot1's Memnite, a creature card, and the Shock in Bot2's graveyard are refused. Bot1's Shock goes on top: Bot1 draws it on
+# turn 5 and casts it at Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Island
+Faithless Looting
+Shock
+Memnite
+Treason of Isengard
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock; Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Treason of Isengard.Cast(Bot1.Graveyard.Memnite)
+! Bot1.Hand.Treason of Isengard.Cast(Bot2.Graveyard.Shock)
+Bot1.Hand.Treason of Isengard.Cast(Bot1.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Treason of Isengard; Faithless Looting; Memnite
+? Bot1.Hand.Shock = (absent)
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 18

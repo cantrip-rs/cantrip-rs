@@ -1,0 +1,31 @@
+# Treason of Isengard: "up to one" target, so with no instant or sorcery in the graveyard Bot1 chooses none. Nothing is put on the library,
+# and the amass still makes a 2/2 Orc Army. Bot1 casts it on turn 1 with Mox Sapphire, Mox Ruby and an Island.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Treason of Isengard
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treason of Isengard.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Treason of Isengard
+Bot1.Battlefield.Orc Army Token.Power = 2
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
