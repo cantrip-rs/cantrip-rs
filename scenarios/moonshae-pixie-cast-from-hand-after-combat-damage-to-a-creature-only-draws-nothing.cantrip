@@ -1,0 +1,67 @@
+# Moonshae Pixie (CR 510.1, 510.2, 603.2, 121.1): Grizzly Bears attacks on turn 3 and Bot2's Grizzly Bears blocks it. Combat damage is dealt
+# only to creatures, so no opponent was dealt combat damage this turn and the enters trigger draws nothing. Bot2's Bears is cast on turn 2
+# (Mox Emerald is free; Forest and the Mox pay {1}{G}). Both 2/2 Bears die. Hand after turn 1: Pixie. Turn 3 draws Plains (hand 2); Pixie cast
+# from hand for {3}{U} with four Moxen leaves Plains (hand 1). Library 20 - 1 = 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Moonshae Pixie
+Forest
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Grizzly Bears > Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moonshae Pixie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Moonshae Pixie.Power = 2
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 19
+Stack.Count = 0

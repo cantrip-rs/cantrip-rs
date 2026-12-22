@@ -1,0 +1,70 @@
+# Moonshae Pixie (CR 716.3, 601.2c, 611.2a, 603.2, 121.1): Pixie Dust is "Up to three target creatures gain flying until end of
+# turn." Bot1 casts it on turn 1 with zero targets, a legal choice: it resolves and does nothing, and Moonshae Pixie goes to exile
+# (CR 716.3d). On turn 3 the Bears attack and are unblocked (Bot2 20 to 18), and Moonshae Pixie is cast from exile for {3}{U} in the
+# second main phase; its enters trigger draws one card (one opponent was dealt combat damage this turn). Hand after turn 1: Forest;
+# turn 3 draws the second Bears, plays Forest (hand: Bears), Pixie cast draws one: Hand 2. Library 28 - 7 - 1 - 1 = 19.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Moonshae Pixie
+Forest
+Grizzly Bears
+Forest
+Mox Emerald
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moonshae Pixie.Cast(Ability: Pixie Dust)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Exile = Moonshae Pixie
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Moonshae Pixie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Exile.Count = 0
+Bot1.Battlefield.Moonshae Pixie.Power = 2
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 19
+Stack.Count = 0

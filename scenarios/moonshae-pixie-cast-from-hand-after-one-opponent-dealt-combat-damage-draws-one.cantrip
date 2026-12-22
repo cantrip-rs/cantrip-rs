@@ -1,0 +1,58 @@
+# Moonshae Pixie (CR 510.2, 603.2, 121.1): Grizzly Bears attacks on turn 3 and is unblocked, so one opponent is dealt combat damage this turn
+# (Bot2 20 to 18). Pixie is cast in the second main phase from hand for {3}{U} with four Moxen; its enters trigger draws one card.
+# Hand: 7 - 4 Moxen - Forest - Bears = 1 (Pixie); turn 3 draws a Plains (2), Pixie cast (1), its draw (2). Library 20 - 1 - 1 = 18.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Moonshae Pixie
+Forest
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moonshae Pixie.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Moonshae Pixie.Power = 2
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 18
+Bot1.Battlefield.Moonshae Pixie.Keywords = Flying
+Stack.Count = 0
