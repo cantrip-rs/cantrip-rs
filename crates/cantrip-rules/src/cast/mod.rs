@@ -4,6 +4,7 @@ pub(crate) mod announce;
 pub(crate) mod as_cast;
 pub(crate) mod cost;
 pub(crate) mod payable;
+mod splice;
 pub(crate) mod ways;
 
 use cantrip_api::*;
@@ -436,7 +437,7 @@ pub(crate) fn cast(
         || def.kicker.is_some()
         || modes_after_costs
         || def.cost_of_targets.is_some()
-        || cx.chars(spell).has_subtype(Subtype::Arcane);
+        || !splice::onto(cx, player, spell).is_empty();
     let targeted = !specs.is_empty() && (!cost_change_sources(cx).is_empty() || !def.own_cost_changes.is_empty() || lasting_changes(cx));
     let mut lessened: Vec<Lessened> = Vec::new();
     {
@@ -662,32 +663,26 @@ pub(crate) fn cast(
     }
     // CR 702.47a-b: as an Arcane spell is cast, cards with splice onto Arcane may be revealed from the hand and their
     // cost paid; their spell abilities are added to this spell's, after its own, in the order chosen.
-    if cx.chars(spell).has_subtype(Subtype::Arcane) {
+    let eligible = splice::onto(cx, player, spell);
+    if !eligible.is_empty() {
+        // Any number of different cards, each once (CR 702.47a-b).
+        let count = eligible.len() as u32;
         let hand = cx.s().zone(Zone::hand(player)).to_vec();
-        let eligible: Vec<ObjectId> = hand
-            .iter()
-            .copied()
-            .filter(|&c| cx.card(cx.s().obj(c).card).splice.is_some())
-            .collect();
-        if !eligible.is_empty() {
-            // Any number of different cards, each once (CR 702.47a-b).
-            let count = eligible.len() as u32;
-            let ask = RequestKind::choose_cards(spell, Purpose::Splice, hand, eligible.clone(), count, true, "");
-            let spliced = match cx.ask_core(player, ask, true)? {
-                Answer::Cards(cards) => cards,
-                _ => return Err(Stop::Cancel),
-            };
-            if !spliced.is_empty() {
-                // Revealed from its announcement until the spell leaves the stack (CR 701.20a): the first objects its
-                // announcement chose (`add_revealed_to_item`), in the order spliced, and how many (`resolve::spliced`).
-                Game::reveal(cx, player, &spliced);
-                item.members = cx.st().members_push(&spliced);
-                item.data[0] = spliced.len() as u32;
-            }
-            for &c in &spliced {
-                let splice_card = cx.s().obj(c).card;
-                cost.mana = cost.mana.plus(&cx.card(splice_card).splice.expect("a splice card"));
-            }
+        let ask = RequestKind::choose_cards(spell, Purpose::Splice, hand, eligible, count, true, "");
+        let spliced = match cx.ask_core(player, ask, true)? {
+            Answer::Cards(cards) => cards,
+            _ => return Err(Stop::Cancel),
+        };
+        if !spliced.is_empty() {
+            // Revealed from its announcement until the spell leaves the stack (CR 701.20a): the first objects its
+            // announcement chose (`add_revealed_to_item`), in the order spliced, and how many (`resolve::spliced`).
+            Game::reveal(cx, player, &spliced);
+            item.members = cx.st().members_push(&spliced);
+            item.data[0] = spliced.len() as u32;
+        }
+        for &c in &spliced {
+            let splice_card = cx.s().obj(c).card;
+            cost.mana = cost.mana.plus(&cx.card(splice_card).splice.expect("a splice card"));
         }
     }
     let x_life = if extra.pays_x_life() { item.x } else { 0 };
@@ -748,7 +743,7 @@ pub(crate) fn cast(
         of.resize(targets.len(), 0);
         // A spliced card's slots are numbered on past the spell's own specs, in splice order (`resolve::slot_spec`), each
         // target recording its slot, so the spell's own slots need hold no set number of targets.
-        let mut next = specs.len() as u8;
+        let mut next = crate::resolve::own_specs(cx.cards(), cx.s(), &item).len() as u8;
         for spliced in spliced {
             let specs = cx.card(spliced).spell.map_or(&[][..], |s| s.targets);
             if !specs.is_empty() {
