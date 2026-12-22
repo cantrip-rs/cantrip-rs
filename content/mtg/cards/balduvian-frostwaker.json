@@ -1,0 +1,8 @@
+{
+  "name": "Balduvian Frostwaker",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{U}, {T}: Target snow land becomes a 2/2 blue Elemental creature with flying. It's still a land."
+}

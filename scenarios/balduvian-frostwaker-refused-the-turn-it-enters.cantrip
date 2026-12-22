@@ -1,0 +1,40 @@
+# Balduvian Frostwaker's ability has {T} in its cost, so a creature that came under its controller's control this turn cannot pay it
+# (CR 302.6). On turn 3 Bot1 has an untapped Snow-Covered Island that could pay {U}, but the activation is refused and the Island is not
+# changed: it stays a land with no creature type and no keywords.
+
+[Bot1 Deck]
+Snow-Covered Island
+Balduvian Frostwaker
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Balduvian Frostwaker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Balduvian Frostwaker.Activate(Bot1.Battlefield.Snow-Covered Island; Cost: short)
+? Bot1.Battlefield.Snow-Covered Island.Types = Land
+? Bot1.Battlefield.Snow-Covered Island.Keywords = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Snow-Covered Island.Keywords = (absent)

@@ -1,0 +1,52 @@
+# Balduvian Frostwaker's target is "target snow land" with no "you control" (CR 115.1), so Bot2's Snow-Covered Plains is a legal target and
+# becomes a 2/2 flyer. Bot1's basic Island is not a snow land and is refused, and the refusal leaves the {U} in the pool
+# for the legal activation that follows.
+
+[Bot1 Deck]
+Balduvian Frostwaker
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Balduvian Frostwaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Balduvian Frostwaker.Activate(Bot1.Battlefield.Island)
+Bot1.Battlefield.Balduvian Frostwaker.Activate(Bot2.Battlefield.Snow-Covered Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Snow-Covered Plains.Power = 2
+? Bot2.Battlefield.Snow-Covered Plains.Keywords = Flying
+? Bot1.Battlefield.Island.Types = Land
+? Bot1.Battlefield.Island.Keywords = (absent)
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Snow-Covered Plains.Power = 2
+Bot1.Battlefield.Island.Keywords = (absent)
