@@ -1,0 +1,35 @@
+# Fiery Gambit: two flips won and stopped: 3 to the creature and 6 to each opponent, both of them here, and no cards.
+
+[Bot1 Deck]
+Fiery Gambit
+Black Lotus
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Dice]
+1; 1
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fiery Gambit.Cast(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot3.Life = 14
+Bot1.Battlefield =
+Bot1.Hand.Count = 6

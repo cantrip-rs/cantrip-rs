@@ -1,0 +1,34 @@
+# Fiery Gambit: two flips are won, Bot1 goes on, and the third is lost: no effect at all, not even the 3 damage or the 6.
+
+[Bot1 Deck]
+Fiery Gambit
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Kraken Hatchling
+Mox Sapphire
+Mountain x20
+
+[Dice]
+1; 1; 2
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fiery Gambit.Cast(Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Battlefield.Kraken Hatchling.Damage = 0
+Bot1.Hand.Count = 6
