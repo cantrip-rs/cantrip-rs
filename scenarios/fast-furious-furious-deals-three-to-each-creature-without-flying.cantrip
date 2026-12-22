@@ -1,0 +1,70 @@
+# Furious ({3}{R}{R}, sorcery): "Furious deals 3 damage to each creature without flying." (CR 120.3, 702.9). On turn 4 Bot2 casts Wall of Omens
+# (0/4, no flying) with Bot1's Ornithopter and Savannah Lions on the table, and Bot1 cannot cast Furious then: it is a sorcery, and a spell is on
+# the stack. On turn 5 Bot1 pays exactly {3}{R}{R}: Mox Ruby and the Mountain give the two red, Mox Pearl, Mox Emerald and Mox Sapphire the rest;
+# Mox Jet stays untapped and the pool is empty straight after the cast. Bot2's Savannah Lions (2/1, no flying) dies; the flying Ornithopters are not
+# dealt damage; the Wall survives with exactly 3 damage marked.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Fast // Furious
+Mountain
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Ornithopter
+Plains
+Wall of Omens
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+! Bot1.Hand.Fast // Furious.Cast(Ability: Furious)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fast // Furious.Cast(Ability: Furious)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Damage = 3
+? Bot2.Battlefield.Ornithopter.Damage = 0
+? Bot1.Battlefield.Ornithopter.Damage = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Graveyard = Fast // Furious
+Bot2.Battlefield = Plains; Plains; Ornithopter; Wall of Omens
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Emerald; Mox Sapphire; Mox Jet; Mountain; Ornithopter
+Bot1.Life = 20
+Bot2.Life = 20
