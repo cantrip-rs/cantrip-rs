@@ -1,0 +1,33 @@
+# Three players, and Bot1 targets only Bot3 of "any number": Bot3 discards its hand and draws seven, Bot2 does neither, and Bot1 draws.
+
+[Bot1 Deck]
+Wheel and Deal
+Black Lotus
+Mox Pearl
+Forest x4
+Forest
+Plains x10
+
+[Bot2 Deck]
+Island x7
+Swamp x20
+
+[Bot3 Deck]
+Island x7
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wheel and Deal.Cast
+Bot1.Target(Bot3)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Plains
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island
+Bot2.Graveyard.Count = 0
+Bot3.Hand = Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot3.Graveyard.Count = 7
