@@ -1,0 +1,55 @@
+# Young Red Dragon // Bathe in Gold (CR 716). Turn 3: Bathe in Gold ({1}{R}) creates a Treasure token, and the Dragon is exiled.
+# Turn 7: the Dragon is cast from exile for {3}{R} with four Mountains; it is a 3/2 flyer that can't block.
+
+[Bot1 Deck]
+Young Red Dragon
+Mountain x8
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Young Red Dragon.Cast(Ability: Bathe in Gold)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Young Red Dragon
+? Bot1.Battlefield = Mountain; Mountain; Treasure Token
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Exile.Young Red Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+? Bot1.Battlefield.Young Red Dragon.Power = 3
+? Bot1.Battlefield.Young Red Dragon.Toughness = 2
+? Bot1.Battlefield.Young Red Dragon.Keywords = CantBlock; Flying
+
+[Expect]
+Bot1.Battlefield.Young Red Dragon.Power = 3

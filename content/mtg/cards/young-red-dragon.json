@@ -1,0 +1,17 @@
+{
+  "name": "Young Red Dragon",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dragon",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nThis creature can't block.",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Bathe in Gold",
+    "manaCost": "{1}{R}",
+    "type": "Instant — Adventure",
+    "oracleText": "Create a Treasure token. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}
