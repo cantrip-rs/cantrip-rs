@@ -1,5 +1,5 @@
-# Bot1 chooses to put the counters, but under Solemnity none can be put on the land. "If you do" is then not met (CR 608.2c),
-# so the Island stays a land and is not put into the graveyard as a 0/0 creature.
+# Under Solemnity no counters can be put on the land, so Bot1 can't choose to put them and is not asked (CR 118.3, 608.2d).
+# "If you do" is then not met (CR 118.12), so the Island stays a land and is not put into the graveyard as a 0/0 creature.
 
 [Bot1 Deck]
 Black Lotus
@@ -38,7 +38,6 @@ Bot2.Pass
 Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Cyclone Sire)
 Bot1.Pass
 Bot2.Pass
-Bot1.Accept
 
 [Expect]
 Stack.Count = 0
