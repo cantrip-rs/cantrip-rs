@@ -1,0 +1,70 @@
+# Chittering Harvester (4/6, mutate {4}{B}) is cast over Memnite on turn 13 with five Swamps. "each opponent sacrifices a
+# creature of their choice" (CR 701.21a): Bot2 and Bot3 each have one Memnite and each sacrifices it; each keeps its Island.
+# Bot1's own Memnite #2 survives.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Chittering Harvester
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Chittering Harvester.Cast(Bot1.Battlefield.Memnite; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot3.Battlefield.Count = 1
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Chittering Harvester.Toughness = 6

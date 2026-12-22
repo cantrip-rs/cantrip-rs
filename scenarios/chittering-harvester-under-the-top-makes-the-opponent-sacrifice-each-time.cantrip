@@ -1,0 +1,69 @@
+# Chittering Harvester goes under Ornithopter, which stays on top, and then Sea-Dasher Octopus goes over both: the creature is
+# Ornithopter and then the Octopus, but it has Chittering Harvester's abilities each time (CR 702.140e), and "whenever this
+# creature mutates" triggers for each of the two (CR 702.140d). Each time Bot2 chooses which creature of its own it sacrifices
+# (CR 701.21a), Savannah Lions and then one of the Memnites, and keeps the other. Bot1, no opponent of its own, sacrifices
+# nothing, and Bot2's Mox is no creature.
+
+[Bot1 Deck]
+Ornithopter
+Chittering Harvester
+Sea-Dasher Octopus
+Black Lotus
+Black Lotus
+Black Lotus
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Savannah Lions
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Chittering Harvester.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+! Bot2.Choose(Mox Pearl)
+Bot2.Choose(Savannah Lions)
+? Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea-Dasher Octopus.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot2.Graveyard = Memnite; Savannah Lions
+Bot2.Battlefield = Memnite; Mox Pearl
+Bot1.Battlefield = Black Lotus; Sea-Dasher Octopus; Swamp; Swamp
+Bot1.Battlefield.Sea-Dasher Octopus.Toughness = 2
