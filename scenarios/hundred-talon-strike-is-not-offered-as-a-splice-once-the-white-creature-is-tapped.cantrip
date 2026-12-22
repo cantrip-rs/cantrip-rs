@@ -1,0 +1,48 @@
+# CR 118.3, 702.47a: Bot1's only white creature, Savannah Lions, is tapped and attacking, and the untapped Memnite is
+# not white: "Tap an untapped white creature you control" can't be paid, so Hundred-Talon Strike can't be spliced onto
+# Kodama's Might, though Glacial Ray can.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mountain
+Savannah Lions
+Memnite
+Kodama's Might
+Hundred-Talon Strike
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+? Bot1.Battlefield.Savannah Lions.Tapped = true
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Choose(Hundred-Talon Strike)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand = Glacial Ray; Hundred-Talon Strike

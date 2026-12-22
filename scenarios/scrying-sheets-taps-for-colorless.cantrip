@@ -1,0 +1,27 @@
+# Scrying Sheets' "{T}: Add {C}." (CR 305.6, 605.1a) taps the Sheets for one colorless mana, which pays Sol Ring's {1}. The pool is
+# empty afterwards, so a second {C} is not left over.
+
+[Bot1 Deck]
+Scrying Sheets
+Sol Ring
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Scrying Sheets.Play
+Bot1.Battlefield.Scrying Sheets.Activate(Ability: {T})
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Sol Ring; Scrying Sheets
+Bot1.Battlefield.Scrying Sheets.Tapped = true
+Bot1.Battlefield.Scrying Sheets.Supertypes = Snow
+Bot1.Mana =

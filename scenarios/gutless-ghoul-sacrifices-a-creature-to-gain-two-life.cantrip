@@ -1,0 +1,36 @@
+# Gutless Ghoul's {1}, Sacrifice a creature: Bot1 pays {1} from the pool and sacrifices Walking Corpse (a creature, not the Ghoul),
+# gaining 2 life: Bot1 is at 22 (CR 602.2b, 701.21a). The Ghoul stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Gutless Ghoul
+Walking Corpse
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Hand.Gutless Ghoul.Cast
+Bot1.Battlefield.Gutless Ghoul.Activate(Sacrifice: Walking Corpse)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Walking Corpse = (absent)
+Bot1.Battlefield.Gutless Ghoul.Tapped = false

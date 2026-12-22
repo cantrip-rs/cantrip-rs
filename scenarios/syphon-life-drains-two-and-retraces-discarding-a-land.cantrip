@@ -1,0 +1,51 @@
+# Syphon Life (CR 119.3, 119.4) makes Bot2 lose 2 and Bot1 gain 2, cast from hand on turn 5 with three Swamps. It goes to
+# the graveyard, and on turn 7 it is retraced (CR 702.81a): {1}{B}{B} from three Swamps, a Swamp from hand discarded as the
+# retrace cost, and the drain happens again. Bot2 20 -> 18 -> 16; Bot1 20 -> 22 -> 24. Syphon Life returns to the graveyard,
+# the Swamp under it.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Syphon Life
+Island
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Syphon Life.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Graveyard.Syphon Life.Cast(Bot2)
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Syphon Life; Swamp

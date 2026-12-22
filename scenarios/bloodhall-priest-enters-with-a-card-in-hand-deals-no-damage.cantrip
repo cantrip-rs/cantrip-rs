@@ -1,0 +1,33 @@
+# Bloodhall Priest's enters trigger has an intervening "if you have no cards in hand" (CR 603.4): with two Islands still in hand when it
+# enters, the trigger does not go on the stack, so no damage is dealt and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Bloodhall Priest
+Island x23
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bloodhall Priest.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Count = 5

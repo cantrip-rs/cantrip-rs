@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// "This spell costs {1} less to cast for each creature card in your graveyard" (CR 601.2f, 118.7a): counted as the cost is
 /// determined, the cards as they are in the graveyard. Only the cost of casting it. Its mana value stays 7 (CR 118.7).
 fn less_per_creature_card_in_your_graveyard(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    let cards = q.state().zone(Zone::graveyard(player)).iter().filter(|&&id| q.chars(id).is(CardType::Creature)).count();
+    let cards = q.state().graveyard_cards(player).filter(|&id| q.chars(id).is(CardType::Creature)).count();
     CostDelta::less(cards as u32)
 }
 

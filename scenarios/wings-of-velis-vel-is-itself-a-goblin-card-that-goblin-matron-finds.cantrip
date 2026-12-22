@@ -1,0 +1,37 @@
+# Wings of Velis Vel has changeling itself: the card, a Kindred Instant, is every creature type in every zone (CR 702.73a), so Goblin
+# Matron's search for "a Goblin card" finds it in the library. A Llanowar Elves is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Goblin Matron
+Island x3
+Llanowar Elves
+Wings of Velis Vel
+Island x8
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Matron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Wings of Velis Vel)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Wings of Velis Vel
+Bot1.Revealed = Wings of Velis Vel

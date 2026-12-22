@@ -1,0 +1,37 @@
+# Withstand Death, instant {G}: "Target creature gains indestructible until end of turn." In response to Bot2's Shock, Bot1 gives its
+# Ornithopter (0/2) indestructible. Shock deals two damage, which is lethal, but indestructible creatures are not destroyed by
+# lethal damage (CR 702.12b), so the Ornithopter survives. Bot1 is refused a Forest, which is not a creature.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Withstand Death
+Forest x16
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Hand.Withstand Death.Cast(Bot1.Battlefield.Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Withstand Death.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Indestructible
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield = Forest; Ornithopter
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Indestructible
+Bot1.Graveyard = Withstand Death
+Bot2.Graveyard = Shock

@@ -1,0 +1,53 @@
+# Cyclone Sire (3/4 flier) dies to Flame Slash on turn 4. Its trigger targets Bot1's Island, the only land Bot1 controls, and Bot1 declines to
+# put three +1/+1 counters on it. Declined, the land is left as it was.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Black Lotus
+Cyclone Sire
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cyclone Sire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Cyclone Sire)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Island.Types = Land
+Bot1.Battlefield.Island.Counters.PlusOnePlusOne = (absent)

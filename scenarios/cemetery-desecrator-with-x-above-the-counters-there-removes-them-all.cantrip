@@ -1,0 +1,71 @@
+# Cemetery Desecrator: X is four (Hill Giant is exiled), and Bot2's Ornithopter has only three counters, one each of flying,
+# first strike and lifelink: all of them come off (CR 609.3) and there is no choice of kinds to make.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Merrow Witsniper
+Cemetery Desecrator
+Hill Giant
+Swamp x10
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Abigale, Eloquent First-Year
+Ornithopter
+Plains x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merrow Witsniper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Abigale, Eloquent First-Year.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Counters.Flying = 1
+
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cemetery Desecrator.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Counters.Flying = (absent)
+Bot2.Battlefield.Ornithopter.Counters.Lifelink = (absent)
+Bot2.Battlefield.Ornithopter.Counters.FirstStrike = (absent)

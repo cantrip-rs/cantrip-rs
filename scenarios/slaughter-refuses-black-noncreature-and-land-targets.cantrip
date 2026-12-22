@@ -1,0 +1,60 @@
+# Slaughter destroys only a target nonblack creature (CR 115.1). Dark Confidant is black, Mox Pearl is an artifact that is not a creature, and
+# Bot2's Swamp is a land that is not a creature: each is an illegal target, so Slaughter cannot be cast at them (CR 601.2c). The
+# colorless Ornithopter is legal, and the same mana pays for it.
+
+[Bot1 Deck]
+Slaughter
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Dark Confidant
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Slaughter.Cast(Bot2.Battlefield.Dark Confidant)
+! Bot1.Hand.Slaughter.Cast(Bot1.Battlefield.Mox Pearl)
+! Bot1.Hand.Slaughter.Cast(Bot2.Battlefield.Swamp)
+Bot1.Hand.Slaughter.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Swamp; Swamp
+Bot1.Graveyard = Slaughter
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 20
+Bot2.Battlefield.Dark Confidant.Toughness = 1

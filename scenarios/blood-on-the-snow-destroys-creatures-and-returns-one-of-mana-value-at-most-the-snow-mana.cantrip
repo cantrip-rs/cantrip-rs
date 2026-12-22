@@ -1,0 +1,61 @@
+# Blood on the Snow: "Choose one - Destroy all creatures; or destroy all planeswalkers. Then return a creature or planeswalker card with
+# mana value X or less from your graveyard to the battlefield, where X is the amount of {S} spent to cast this spell" (CR 700.2a, 608.2c,
+# 107.4h). Bot1 pays {4}{B}{B} with two Snow-Covered Swamps and {B}{B}{B}{B} of nonsnow mana: X is 2. Bot2's Memnite, Bot1's Grizzly Bears
+# (mana value 2) and Gray Ogre (3) are destroyed. The Ogre may not be returned; the Bears, just destroyed, is. Bot1's Mox stays.
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Snow-Covered Swamp
+Black Lotus
+Black Lotus
+Grizzly Bears
+Gray Ogre
+Blood on the Snow
+Mox Jet
+Mox Ruby
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Snow-Covered Swamp#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gray Ogre.Cast
+
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Snow-Covered Swamp#1.Activate
+Bot1.Battlefield.Snow-Covered Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood on the Snow.Cast
+Bot1.Modes(Destroy all creatures)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Gray Ogre)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Jet; Mox Ruby; Snow-Covered Swamp; Snow-Covered Swamp
+Bot1.Graveyard = Blood on the Snow; Memnite; Gray Ogre; Black Lotus; Black Lotus
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Grizzly Bears.Tapped = false

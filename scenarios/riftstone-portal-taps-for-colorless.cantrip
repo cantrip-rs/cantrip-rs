@@ -1,0 +1,21 @@
+# Riftstone Portal: "{T}: Add {C}." (CR 605.1a). Only the colourless ability is on the battlefield; the granted ability needs the Portal
+# in the graveyard (CR 113.6), so the Plains beside it has no second ability.
+[Bot1 Deck]
+Riftstone Portal
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Riftstone Portal.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Plains.Activate(Ability: #2; Color: Green)
+Bot1.Battlefield.Riftstone Portal.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Riftstone Portal.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Riftstone Portal.Tapped = true

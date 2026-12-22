@@ -1,0 +1,74 @@
+# Horsemanship (CR 702.31b): "can't be blocked except by creatures with horsemanship". On turn 1 Lu Bu attacks alone into an
+# empty board and deals 4. On turn 3 Bot2 has a Grizzly Bears, which has no horsemanship and is refused as a blocker, and a
+# Shu Cavalry, which has horsemanship and blocks: Lu Bu (4/3) kills it. Bot2 pays for both creatures with its Mox Pearl,
+# Mox Emerald and Black Lotus on turn 2.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Black Lotus
+Lu Bu, Master-at-Arms
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Shu Cavalry
+Grizzly Bears
+Plains
+Forest
+Plains x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lu Bu, Master-at-Arms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Lu Bu, Master-at-Arms > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Shu Cavalry.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lu Bu, Master-at-Arms > Bot2)
+! Bot2.Block(Grizzly Bears > Lu Bu, Master-at-Arms)
+Bot2.Block(Shu Cavalry > Lu Bu, Master-at-Arms)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Step = Main1
+Bot2.Life = 16
+Bot2.Graveyard = Shu Cavalry; Black Lotus
+Bot2.Battlefield = Mox Pearl; Mox Emerald; Plains; Grizzly Bears
+Bot1.Battlefield.Lu Bu, Master-at-Arms.Power = 4

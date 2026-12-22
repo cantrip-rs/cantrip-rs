@@ -1,0 +1,57 @@
+# Demonlord of Ashmouth's undying (CR 702.93a): Bot2's Murder kills it with no +1/+1 counter on it, and it returns with one, as a 6/5. That is
+# a new entry, so the trigger asks again (the ruling of 2012-05-01): Ornithopter was sacrificed on turn 1, and Memnite goes now.
+[Bot1 Deck]
+Demonlord of Ashmouth
+Black Lotus
+Mox Jet
+Memnite
+Ornithopter
+Island x20
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demonlord of Ashmouth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Bot1.Battlefield.Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Demonlord of Ashmouth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.PayCost
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Demonlord of Ashmouth.Power = 6
+Bot1.Battlefield.Demonlord of Ashmouth.Toughness = 5
+Bot1.Battlefield.Demonlord of Ashmouth.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite; Ornithopter; Black Lotus
+Exile =

@@ -1,0 +1,52 @@
+# Emerge needs a creature to sacrifice (CR 702.119a): on turn 1 Bot1 has six Gleemoxes, enough for the whole {5}{U}, and no
+# creature, so it is refused. On turn 3 Memnite, mana value 0, is sacrificed: nothing comes off, and six mana pay
+# {5}{U} exactly.
+
+[Bot1 Deck]
+Gleemox x6
+Wretched Gryff
+Memnite
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wretched Gryff.Cast(Ability: Emerge; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Wretched Gryff.Cast(Ability: Emerge)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Wretched Gryff.Power = 3

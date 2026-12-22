@@ -1,0 +1,66 @@
+# Mercenary Informer's "target nontoken Mercenary" names a creature type in its text (CR 205.3m, 612.2), so Artificial Evolution
+# may replace it with Elf: the ability then reads "Put target nontoken Elf on the bottom of its owner's library". On turn 3 it is
+# refused for Bot1's own Hired Claw (a Lizard Mercenary, no longer a legal target) and puts Bot2's Llanowar Elves on the bottom
+# of Bot2's library (12 cards to 13). An Informer read as printed would take the Claw and refuse the Elves.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mercenary Informer
+Hired Claw
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mercenary Informer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hired Claw.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Mercenary Informer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mercenary)
+Bot1.Modes(Elf)
+? Bot1.Graveyard = Artificial Evolution
+? Bot2.Library.Count = 12
+! Bot1.Battlefield.Mercenary Informer.Activate(Bot1.Battlefield.Hired Claw)
+Bot1.Battlefield.Mercenary Informer.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Library.Count = 13
+Bot1.Battlefield.Hired Claw.Power = 1

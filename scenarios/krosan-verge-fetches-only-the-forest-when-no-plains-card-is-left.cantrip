@@ -1,0 +1,32 @@
+# Krosan Verge: the only Plains is played before the sacrifice, so no Plains card is left to find. The search asks for a Forest and a Plains:
+# only the Forest is found. Mountains are in the library and are refused. The {2} is paid with that Plains and the Forest played on turn 3.
+
+[Bot1 Deck]
+Krosan Verge
+Forest
+Plains
+Island x5
+Mountain x8
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Krosan Verge.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Krosan Verge.Activate(Ability: {2}, {T}, Sacrifice this land)
+! Bot1.Search(Mountain)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Graveyard = Krosan Verge
+Bot1.Battlefield.Count = 3
+Bot1.Shuffles = 1

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{each_discards_a_card, effects};
+use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
 /// "Each player draws a card, then discards a card" (CR 121.2c for the draws, 101.4 and 701.9 for the discards): everyone draws in turn order from the active
@@ -7,9 +7,7 @@ use cantrip_oracle as oracle;
 fn draw_then_discard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::each_player_draws_a_card(g, item)?;
     g.end_sentence();
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    each_discards_a_card(g, &players, item.object)?;
-    Ok(())
+    effects::each_player_discards_a_card(g, item)
 }
 
 pub static CARD: CardDef = CardDef {

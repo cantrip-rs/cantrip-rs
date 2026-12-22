@@ -1,0 +1,60 @@
+# Warhorn Blast, foretold on turn 1 for {2} (CR 702.143a), cast from exile on turn 3 for its foretell cost {2}{W}: "Creatures you
+# control get +2/+1 until end of turn." Bot1's Llanowar Elves becomes 3/2 (CR 611.2a); Bot2's Llanowar Elves stays 1/1 (only creatures
+# Bot1 controls are affected). On turn 4 the pump has ended (CR 514.2), so the Elves is 1/1 again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Warhorn Blast
+Llanowar Elves
+Llanowar Elves
+Forest
+Plains x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Warhorn Blast.Foretell
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Exile.Warhorn Blast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Warhorn Blast
+Exile =

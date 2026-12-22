@@ -6,8 +6,8 @@
 //! is the core's own and is ordered with the cards' like any other: madness (CR 702.35a), of a card being discarded.
 //!
 //! Prevention effects (CR 615) are ordered with them (CR 616.1): a static ability's (`CardDef::preventions`), one a
-//! resolved spell or ability made (`EffectKind::Prevention`) and protection's (CR 702.16e). Each that prevents damage
-//! records it (`Event::DamagePrevented`, CR 615.6), and none applies to damage that can't be prevented (CR 615.12): such
+//! resolved spell or ability made (`EffectKind::Prevention`), protection's (CR 702.16e) and the damaged creature's absorb
+//! (CR 702.64a). Each that prevents damage records it (`Event::DamagePrevented`, CR 615.6), and none applies to damage that can't be prevented (CR 615.12): such
 //! a prevention effect would prevent nothing, and a shield is not reduced by it.
 
 use cantrip_api::*;
@@ -57,6 +57,9 @@ pub(crate) enum Origin {
     Protection,
     /// One of its source card's `preventions`, a static ability's prevention effect (CR 615, 604).
     Prevention,
+    /// Absorb (CR 702.64a, `AbilityDef::Absorb`), of the creature the damage would be dealt to: the instance numbered by the
+    /// candidate's index among those it has (`absorbs`), each a prevention effect of its own (CR 702.64c).
+    Absorb,
     /// A prevention effect a spell or ability made (CR 611.2, 615, `EffectKind::Prevention`), named by that effect's
     /// timestamp: one of its source card's `granted_preventions`.
     GrantedPrevention(u32),
@@ -463,6 +466,28 @@ fn printed_prevention(cx: &Cx, id: ObjectId, index: u8) -> &'static PreventionDe
     printed_preventions(cx, id).nth(index as usize).map_or(&NO_PREVENTION, |p| p.def)
 }
 
+/// The instances of absorb `id` has (CR 702.64a, 702.64c), each by its card's definition, numbered as `Candidate::index` names them:
+/// whichever permanents or effects gave them, wherever those are now. None, with nothing worked out, where nothing could have.
+fn absorbs(cx: &Cx, id: ObjectId) -> impl Iterator<Item = &'static AbsorbDef> {
+    let abilities = if crate::layers::absorb_given_possible(cx.cards(), cx.s()) { cx.chars(id).abilities } else { [None; cantrip_state::MAX_ABILITIES] };
+    let cards = cx.cards();
+    abilities.into_iter().flatten().filter_map(|a| match cards.ability(a) {
+        AbilityDef::Absorb(absorb) => Some(absorb),
+        _ => None,
+    })
+}
+
+/// What is left for the prevention effect `key` to prevent of this damage, one that prevents a specific amount of what one source
+/// deals at one time (CR 615.10, 702.64b): `capacity`, worked out as it first applies to the event, less what it has prevented.
+fn allowance_left(cx: &mut Cx, key: Applied, d: &DamageEvent, capacity: impl Fn(&Cx) -> u32) -> u32 {
+    let scope = DamageScope::of(d);
+    let (capacity, spent) = cx.damage.as_ref().and_then(|c| c.allowance(key, scope)).unwrap_or_else(|| (capacity(cx), 0));
+    if let Some(context) = cx.damage.as_mut() {
+        context.freeze(key, scope, capacity);
+    }
+    capacity - spent
+}
+
 /// What a lasting replacement effect `e` (`EffectKind::Replacement`, `ReplacementRule`) is asked as, of `source`: the effect
 /// of its card's `granted_replacements` it is (`static_rules::lasting_instance`). None for any other effect.
 fn granted_asker(cx: &Cx, source: ObjectId, e: &ContinuousEffect) -> Option<Asker> {
@@ -482,11 +507,15 @@ pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
     if cx.s().commander && subject.is_some_and(|id| cx.s().obj(id).commander) {
         return true;
     }
-    // An effect a spell or ability made, which lasts (CR 611.2).
-    if cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::Replacement { .. } | EffectKind::ReplacementRule { .. } | EffectKind::Prevention { .. })) {
+    let cards = cx.cards();
+    // An effect a spell or ability made, which lasts (CR 611.2), or the absorb one gave.
+    if cx.s().effects.iter().any(|e| match e.kind {
+        EffectKind::Replacement { .. } | EffectKind::ReplacementRule { .. } | EffectKind::Prevention { .. } => true,
+        EffectKind::AddAbility(a) => cards.grants_absorb[a.card.0 as usize],
+        _ => false,
+    }) {
         return true;
     }
-    let cards = cx.cards();
     if !cards.any_replaces {
         return false;
     }
@@ -994,6 +1023,20 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         found.insert(0, Candidate { source: id, index: 0, origin: Origin::ShieldCounter });
     }
+    // The absorb of the creature the damage would now be dealt to (CR 702.64a), each instance ordered with the other effects
+    // that would change it (CR 616.1).
+    if let Proposal::Damage(d) = proposal
+        && preventable
+        && let Target::Object(id) = d.target
+        && live(cx.s(), id)
+    {
+        for (index, _) in absorbs(cx, id).enumerate() {
+            let key = (id, index as u8, Origin::Absorb);
+            if !applied.contains(&key) && select(key).is_some() {
+                found.push(Candidate { source: id, index: index as u8, origin: Origin::Absorb });
+            }
+        }
+    }
     // Protection of whoever the damage would now be dealt to (CR 702.16e), ordered with the effects that would change it
     // (CR 616.1): prevented first, nothing is redirected; redirected first, it is judged again at its new recipient. It is
     // offered first, as the order the protected player almost always wants. Only asked about where some other effect
@@ -1111,6 +1154,7 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
         Origin::ShieldCounter => SHIELD_DESTROY_HINT,
         Origin::Protection => PROTECTION_HINT,
         Origin::Prevention => printed_prevention(cx, c.source, c.index).hint,
+        Origin::Absorb => absorbs(cx, c.source).nth(c.index as usize).map_or("", |absorb| absorb.text),
         Origin::GrantedPrevention(timestamp) => match cx.s().effects.iter().find(|e| e.timestamp == timestamp).map(|e| e.kind) {
             Some(EffectKind::Prevention { card, index, .. }) => cx.cards().get(card).granted_preventions[index as usize].hint,
             _ => "",
@@ -1208,7 +1252,7 @@ fn same_effect(cx: &Cx, parts: &[Proposal], a: Candidate, b: Candidate) -> bool 
     {
         return false;
     }
-    let (x, mut y) = (*cx.s().obj(a.source), *cx.s().obj(b.source));
+    let (x, mut y) = (cx.s().obj(a.source).clone(), cx.s().obj(b.source).clone());
     y.card = x.card;
     y.copy = x.copy;
     y.token = x.token;
@@ -1443,10 +1487,49 @@ fn choose_among(cx: &mut Cx, proposal: &Proposal, found: &[Candidate], parts: &[
         draw: matches!(proposal, Proposal::Draw(_)),
         mana: false,
     };
-    match cx.ask_core(affected(cx, proposal), ask, false) {
+    let player = affected(cx, proposal);
+    // Known to who chooses after them for the same event (CR 101.4b).
+    let publishes = cx.publishes_choices_of(player).then(|| crate::Publishes {
+        source: subject_of(proposal).unwrap_or(match proposal {
+            Proposal::Damage(d) => d.source,
+            _ => ObjectId::NONE,
+        }),
+        to: ChosenTo::ApplyFirst,
+        shape: crate::Shape::Effects(effects_chosen(cx, proposal, sets.iter().map(|&(i, _)| found[i]))),
+    });
+    match cx.ask_publishing(player, ask, publishes) {
         Ok(Answer::Index(i)) if (i as usize) < sets.len() => Some(sets[i as usize].0),
         _ => Some(0),
     }
+}
+
+/// Whether `z` moves a card out of a hidden zone to somewhere other than the battlefield: it may still be unseen once it has
+/// moved (a card discarded with Library of Leng), so nothing told of the event may say which card it is (CR 101.4a).
+fn may_stay_hidden(cx: &Cx, z: &ZoneChange) -> bool {
+    cx.s().obj(z.object).zone.kind().is_hidden() && !z.to.is(ZoneKind::Battlefield)
+}
+
+/// The effects `offered` for `proposal`, each as a player's choice of it is told. Of a card that may stay hidden, its own effect
+/// (madness) is no part of what is told, nor that there was a choice where it is one of only two effects: a card without one would
+/// have had none.
+fn effects_chosen(cx: &Cx, proposal: &Proposal, offered: impl Iterator<Item = Candidate> + Clone) -> Vec<Option<(ChoiceMade, Option<u32>)>> {
+    let hidden = match proposal {
+        Proposal::ZoneChange(z) if may_stay_hidden(cx, z) => Some(z.object),
+        _ => None,
+    };
+    let told = |c: &Candidate| hidden != Some(c.source);
+    let chooses = hidden.is_none() || offered.clone().filter(told).count() > 1;
+    offered.map(|c| (chooses && told(&c)).then(|| effect_chosen(cx, proposal, &c))).collect()
+}
+
+/// The effect `c` as a player's choice of it is told (`ChoiceMade::Effect`), and the number its hint names, if any.
+fn effect_chosen(cx: &Cx, proposal: &Proposal, c: &Candidate) -> (ChoiceMade, Option<u32>) {
+    let (card, words) = hint_text(cx, c).unwrap_or((CardId(0), Words::NONE));
+    let value = match c.origin {
+        Origin::Granted(timestamp) => granted(cx, timestamp).filter(|(_, def)| def.show_captured_value).map(|(effect, _)| effect.kind.replacement_value()),
+        _ => None,
+    };
+    (ChoiceMade::Effect { of: c.source, hint: hint_of(cx, proposal, c), card, words: words.key() }, value)
 }
 
 /// Whether `you` take an optional effect ("you may ... instead", CR 614.1a) as it would apply: the effect's "you", the
@@ -1463,7 +1546,18 @@ fn takes(cx: &mut Cx, you: PlayerId, source: ObjectId, question: &'static Questi
         Some(Proposal::ZoneChange(z)) => Purpose::AskMove(question, z.object),
         _ => Purpose::Ask(question),
     };
-    !matches!(cx.ask_core(you, RequestKind::May { source, purpose }, false), Ok(Answer::No))
+    let ask = RequestKind::May { source, purpose };
+    // An effect of something everyone sees, asked of whatever card it is (Library of Leng), says nothing of which card that is:
+    // what is chosen is known, the card is not (CR 101.4a-b). A hidden card's own effect (a commander's) would say it.
+    let publishes = match about {
+        Some(Proposal::ZoneChange(z)) if may_stay_hidden(cx, z) => {
+            (cx.publishes_choices_of(you) && !cx.s().obj(source).zone.kind().is_hidden())
+                .then_some(crate::Publishes { source, to: ChosenTo::Choose, shape: crate::Shape::May(Target::Object(z.object)) })
+        }
+        _ if cx.publishes_choices_of(you) => crate::publishes(cx.s(), &ask),
+        _ => None,
+    };
+    !matches!(cx.ask_publishing(you, ask, publishes), Ok(Answer::No))
 }
 
 /// Runs what an effect does to the game besides reshaping the event (`ReplacementThen`): the modified event, every part of
@@ -1909,19 +2003,11 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     } else if let Proposal::Damage(d) = proposal
                         && damage_can_be_prevented(cx, d)
                     {
-                        let scope = DamageScope::of(d);
-                        let key = (source, index, origin);
                         let amount = match def.amount {
                             PreventionAmount::All | PreventionAmount::CounterForEach(_) => d.amount,
                             PreventionAmount::Relative(how_much) => how_much(&*cx, &asker, d),
                             PreventionAmount::Specific(how_much) => {
-                                let previous = cx.damage.as_ref().and_then(|c| c.allowance(key, scope));
-                                let (capacity, spent) =
-                                    previous.unwrap_or_else(|| (how_much(&*cx, &asker, d).max(0), 0));
-                                if let Some(context) = cx.damage.as_mut() {
-                                    context.freeze(key, scope, capacity);
-                                }
-                                capacity - spent
+                                allowance_left(cx, (source, index, origin), d, |cx| how_much(cx, &asker, d))
                             }
                         };
                         prevent(cx, d, amount, source);
@@ -1930,6 +2016,16 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                         let parts = vec![Replaced { before: start, after: *proposal }];
                         after_the_event(cx, Afterward::Printed { then, key: (source, index, origin), asker, parts, applied: applied.clone() });
                     }
+                }
+            }
+            // CR 702.64a-b: the instance prevents N of what the source deals the creature at one time.
+            Origin::Absorb => {
+                let absorb = absorbs(cx, source).nth(index as usize);
+                if let (Some(absorb), Proposal::Damage(d)) = (absorb, &mut *proposal)
+                    && damage_can_be_prevented(cx, d)
+                {
+                    let amount = allowance_left(cx, (source, index, origin), d, |_| absorb.n);
+                    prevent(cx, d, amount, source);
                 }
             }
             Origin::GrantedPrevention(timestamp) => {
@@ -1988,7 +2084,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
         if is_prevention(origin)
             && let (Proposal::Damage(before), Proposal::Damage(after)) = (start, *proposal)
         {
-            let spent = if origin == Origin::Prevention && matches!(printed_prevention(cx, source, index).amount, PreventionAmount::Specific(_)) { before.amount - after.amount.min(before.amount) } else { 0 };
+            let spent = if specific(cx, (source, index, origin)) { before.amount - after.amount.min(before.amount) } else { 0 };
             if spent > 0 && let Some(context) = cx.damage.as_mut() { context.applied((source, index, origin), DamageScope::of(&before), spent); }
         }
         drop_replaced_arrival(&start, proposal);
@@ -2165,7 +2261,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
             if theirs.len() == 1 { theirs[0] } else {
                 let occurrences = theirs.iter().map(|&at| mixed_occurrence(cx, pending[at].proposal, at)).collect();
                 let ask = RequestKind::OrderReplacementOccurrences { occurrences };
-                match cx.ask_core(player, ask, false) {
+                match cx.ask_told(player, ask) {
                     Ok(Answer::CostPayment(index)) if index < theirs.len() => theirs[index],
                     _ => theirs[0],
                 }
@@ -3390,17 +3486,18 @@ fn is_prevention(origin: Origin) -> bool {
         origin,
         Origin::Protection
             | Origin::Prevention
+            | Origin::Absorb
             | Origin::GrantedPrevention(_)
             | Origin::ShieldCounter
     )
 }
-fn specific(cx: &Cx, key: Applied) -> Option<PreventionAmountFn> {
-    if key.2 == Origin::Prevention
-        && let PreventionAmount::Specific(amount) = printed_prevention(cx, key.0, key.1).amount
-    {
-        Some(amount)
-    } else {
-        None
+/// Whether the effect `key` prevents a specific amount of what one source deals at one time (CR 615.10, 702.64b), its allowance kept
+/// by `DamageContext`.
+fn specific(cx: &Cx, key: Applied) -> bool {
+    match key.2 {
+        Origin::Prevention => matches!(printed_prevention(cx, key.0, key.1).amount, PreventionAmount::Specific(_)),
+        Origin::Absorb => true,
+        _ => false,
     }
 }
 fn groups(parts: &[PendingDamage]) -> Vec<Vec<usize>> {
@@ -3431,7 +3528,7 @@ fn aggregate(parts: &[PendingDamage], indices: &[usize]) -> DamagePart {
     DamagePart { event, origins }
 }
 fn eligibility(cx: &Cx, parts: &[PendingDamage], group: &[usize], key: Applied) -> Vec<usize> {
-    if specific(cx, key).is_some() {
+    if specific(cx, key) {
         let scope = DamageScope::of(&parts[group[0]].part.event);
         // Freeze only when chosen; a zero first application is still an explicit allowance of zero.
         match cx.damage.as_ref().and_then(|c| c.allowance(key, scope)) {

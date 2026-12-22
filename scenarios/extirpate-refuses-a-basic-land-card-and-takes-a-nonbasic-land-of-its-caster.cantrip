@@ -1,0 +1,50 @@
+# "Choose target card in a graveyard other than a basic land card" (CR 115.1, 205.4a): the Island in Bot2's graveyard is refused, as
+# is Bot2's Mox Ruby on the battlefield. Ghost Quarter, a land that is not basic, is accepted in Bot1's own graveyard, and Bot1's
+# zones are searched: the copy in its library is exiled too. Bot2's Lightning Bolt is refused while Extirpate is on the stack
+# (CR 702.61a).
+
+[Bot1 Deck]
+Ghost Quarter
+Extirpate
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Ghost Quarter
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Cleanup]
+Bot1.Discard(Ghost Quarter)
+[T4 Bot2.Cleanup]
+Bot2.Discard(Island)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Extirpate.Cast(Bot2.Graveyard.Island)
+! Bot1.Hand.Extirpate.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Extirpate.Cast(Bot1.Graveyard.Ghost Quarter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Search(Ghost Quarter)
+
+[Expect]
+Exile = Ghost Quarter; Ghost Quarter
+Bot1.Graveyard = Extirpate
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot2.Graveyard = Island

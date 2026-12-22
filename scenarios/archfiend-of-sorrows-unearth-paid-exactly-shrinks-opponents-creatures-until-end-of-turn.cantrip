@@ -1,0 +1,96 @@
+# Archfiend of Sorrows: Faithless Looting discards it on turn 1 (with Island). On turn 5 its unearth {3}{B}{B} is paid exactly
+# by Mox Jet and Swamp (BB) with Mox Ruby, Mox Emerald and Island (3). It enters: Bot2's Memnite (1/1) dies, Bot2's Hill Giant (3/3)
+# becomes 1/1 until end of turn, and Bot1's own Memnite survives. The Archfiend has haste and attacks for 4 flying: Hill Giant
+# (no reach) cannot block it, so Bot2 goes to 16. It is exiled at the end step, and Hill Giant is back to 3/3.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Archfiend of Sorrows
+Mox Jet
+Swamp
+Mox Emerald
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Archfiend of Sorrows; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Archfiend of Sorrows.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+? Bot2.Battlefield.Hill Giant.Power = 1
+Bot1.Attack(Archfiend of Sorrows > Bot2)
+! Bot2.Block(Hill Giant > Archfiend of Sorrows)
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Exile = Archfiend of Sorrows
+Bot1.Battlefield = Memnite; Island; Mox Emerald; Mox Jet; Mox Ruby; Swamp
+Bot1.Graveyard = Faithless Looting; Island
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Hill Giant.Toughness = 3
+Bot2.Battlefield.Hill Giant.Power = 3

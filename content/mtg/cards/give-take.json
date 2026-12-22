@@ -1,0 +1,18 @@
+{
+  "name": "Give // Take",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Give",
+      "manaCost": "{2}{G}",
+      "type": "Sorcery",
+      "oracleText": "Put three +1/+1 counters on target creature.\nFuse (You may cast one or both halves of this card from your hand.)"
+    },
+    {
+      "name": "Take",
+      "manaCost": "{2}{U}",
+      "type": "Sorcery",
+      "oracleText": "Remove all +1/+1 counters from target creature you control. Draw that many cards.\nFuse (You may cast one or both halves of this card from your hand.)"
+    }
+  ]
+}

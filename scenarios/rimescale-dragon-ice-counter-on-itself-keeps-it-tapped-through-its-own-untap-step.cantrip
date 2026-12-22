@@ -1,0 +1,72 @@
+# Rimescale Dragon's ability can target any creature, itself included (CR 115.1, 701.26a). On turn 15 Bot1 pays {2}{S} and taps the
+# Dragon, putting an ice counter on it; its own untap step on turn 17 leaves it tapped, because "creatures with ice counters on them"
+# covers a non-artifact creature too (CR 502.3).
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Rimescale Dragon
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x14
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+Bot1.Hand.Rimescale Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Rimescale Dragon.Activate(Bot1.Battlefield.Rimescale Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rimescale Dragon.Tapped = true
+[T17 Bot1.Main1]
+? Bot1.Battlefield.Rimescale Dragon.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Rimescale Dragon.Tapped = true

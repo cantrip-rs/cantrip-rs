@@ -1,0 +1,33 @@
+# Whim of Volrath with buyback needs three mana ({U} plus {2}). Island and Mox Sapphire make two, and nothing else is on the
+# battlefield to pay the rest, so the buyback is not payable (CR 118.8, 608.2n). The cast without buyback goes ahead and the
+# card goes to the graveyard. The target is Bot1's own Island: Island is replaced by Swamp (basic land type, CR 612.2).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Whim of Volrath
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whim of Volrath.Cast(Bot1.Battlefield.Island; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Whim of Volrath.Cast(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a basic land type)
+Bot1.Modes(Island)
+Bot1.Modes(Swamp)
+
+[Expect]
+Bot1.Graveyard = Whim of Volrath
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp
+Stack.Count = 0

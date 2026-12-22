@@ -1,0 +1,41 @@
+# Yixlid Jailer's ruling: a card with "this creature enters with" counters has no such ability in the graveyard, but the
+# ability is applied when the card is put onto the battlefield from there, since it will have it on the battlefield (CR
+# 614.12). Reanimate returns Golgari Grave-Troll, the only creature card in Bot1's graveyard: it counts itself and enters
+# with one +1/+1 counter. Without it the 0/0 would be put into the graveyard at once.
+
+[Bot1 Deck]
+Swamp
+Thoughtseize
+Mox Jet
+Reanimate
+Golgari Grave-Troll
+Black Lotus
+Yixlid Jailer
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Golgari Grave-Troll)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Swamp; Mox Jet; Yixlid Jailer
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Golgari Grave-Troll)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Golgari Grave-Troll.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Golgari Grave-Troll.Power = 1
+Bot1.Battlefield.Golgari Grave-Troll.Toughness = 1

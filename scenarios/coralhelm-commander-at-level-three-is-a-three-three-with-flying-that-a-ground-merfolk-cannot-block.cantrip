@@ -1,0 +1,68 @@
+# Coralhelm Commander at levels 2 and 3 (CR 711.2a): the LEVEL 2-3 band makes it a 3/3 with flying. It is a 3/3 at level 2 and
+# still at level 3. On turn 5 Bot2's ground Mindspring Merfolk may not block it (CR 702.9b), so the 3 damage reaches Bot2.
+
+[Bot1 Deck]
+Island
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Coralhelm Commander
+Mindspring Merfolk
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Mindspring Merfolk
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coralhelm Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Coralhelm Commander.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coralhelm Commander.Power = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Coralhelm Commander.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coralhelm Commander.Power = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Coralhelm Commander.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coralhelm Commander.Counters.Level = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Coralhelm Commander)
+! Bot2.Block(Bot2.Battlefield.Mindspring Merfolk > Bot1.Battlefield.Coralhelm Commander)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Coralhelm Commander.Counters.Level = 3
+Bot1.Battlefield.Coralhelm Commander.Power = 3
+Bot1.Battlefield.Coralhelm Commander.Toughness = 3
+Bot1.Battlefield.Coralhelm Commander.Keywords = Flying
+Bot2.Battlefield.Mindspring Merfolk.Power = 1
+Bot2.Life = 17

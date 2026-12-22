@@ -1,0 +1,35 @@
+# Treason of Isengard: "up to one target" may be none although Shock is legal. The spell resolves, amasses Orcs 2 and leaves the
+# Shock in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Island
+Shock
+Treason of Isengard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Treason of Isengard.Cast()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Treason of Isengard; Shock
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2

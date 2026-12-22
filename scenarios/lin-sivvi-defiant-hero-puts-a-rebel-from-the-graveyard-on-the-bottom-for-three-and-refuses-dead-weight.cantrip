@@ -1,0 +1,73 @@
+# Lin Sivvi, Defiant Hero: "{3}: Put target Rebel card from your graveyard on the bottom of your library" (CR 115.1). Bot1's Fresh Volunteers (a Rebel) dies to its own Dead Weight on turn 5. On turn 9, with four lands, the
+# {3} ability puts the Volunteers on the bottom of the library; Dead Weight (an Aura card, not a Rebel) is refused as a target.
+# Lin Sivvi was cast on turn 7; this ability costs no {T}, so summoning sickness does not stop it.
+
+[Bot1 Deck]
+Plains
+Plains
+Swamp
+Fresh Volunteers
+Dead Weight
+Lin Sivvi, Defiant Hero
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Fresh Volunteers.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Dead Weight.Cast(Bot1.Battlefield.Fresh Volunteers)
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Lin Sivvi, Defiant Hero.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Lin Sivvi, Defiant Hero.Activate(Bot1.Graveyard.Dead Weight; Ability: from your graveyard)
+Bot1.Battlefield.Lin Sivvi, Defiant Hero.Activate(Bot1.Graveyard.Fresh Volunteers; Ability: from your graveyard)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Fresh Volunteers = (absent)
+Bot1.Battlefield.Lin Sivvi, Defiant Hero.Tapped = false
+Bot1.Graveyard = Dead Weight
+Bot1.Library.Count = 10

@@ -251,7 +251,7 @@ pub(crate) fn choose_among_hosts(cx: &mut Cx, aura: ObjectId, controller: Player
                 count: 1,
                 any_number: false,
             };
-            match cx.ask_core(controller, ask, false)? {
+            match cx.ask_told(controller, ask)? {
                 Answer::Targets(t) if t.len() == 1 => HostChoice::Host(t[0]),
                 // All it could enchant left with a player who left as this was asked (CR 800.4a, 303.4g).
                 Answer::Targets(_) => HostChoice::None,

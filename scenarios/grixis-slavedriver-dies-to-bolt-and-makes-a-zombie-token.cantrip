@@ -1,0 +1,72 @@
+# Grixis Slavedriver: "When this creature leaves the battlefield, create a 2/2 black Zombie creature token" (CR 603.10a). Bot1 casts
+# it on turn 3 with six sources (four Moxes and two Swamps; {5}{B}). On turn 5 it attacks; Bot2's Memnite blocks and Bot2 Bolts it
+# before damage. With Bolt's 3 and Memnite's 1 the 4/4 dies, so its leave trigger makes a Zombie for Bot1. Bot1 takes no damage.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Swamp
+Grixis Slavedriver
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grixis Slavedriver.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grixis Slavedriver > Bot2)
+Bot2.Block(Memnite > Grixis Slavedriver)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grixis Slavedriver)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grixis Slavedriver
+? Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Grixis Slavedriver
+Bot1.Battlefield.Zombie Token.Power = 2

@@ -1,0 +1,67 @@
+# Rathi Fiend's "{3}, {T}" needs three mana: on turn 9 two of its four Swamps are tapped in the main phase and the pool is
+# emptied by passing (CR 106.4), leaving two untapped Swamps. The search is refused with "Mana: short" (CR 117.6, 605.3), so
+# no card leaves the library and nothing shuffles. Bog Smugglers (a Mercenary of mana value 3) stays in the library.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Rathi Fiend
+Island
+Island
+Island
+Island
+Island
+Island
+Bog Smugglers
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+Island
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rathi Fiend.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Rathi Fiend.Activate(Mana: short)
+
+[Expect]
+Turn = 9
+Bot1.Life = 17
+Bot1.Battlefield.Rathi Fiend.Tapped = false
+Bot1.Battlefield.Bog Smugglers = (absent)
+Bot1.Shuffles = 0
+Bot1.Library.Count = 9

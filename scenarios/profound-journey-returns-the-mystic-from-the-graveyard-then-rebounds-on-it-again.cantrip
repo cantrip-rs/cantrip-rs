@@ -1,0 +1,84 @@
+# Profound Journey (CR 702.88a, 110.4a): "Return target permanent card from your graveyard to the battlefield. Rebound." Turn 2: Bot2's
+# Lightning Bolt puts Bot1's Elvish Mystic into its graveyard; on turn 3 Bot1's own Healing Salve goes there too. Turn 5: Profound
+# Journey (Forest, two Plains, two Mox Pearls and Sol Ring for {5}{W}{W}) returns the Mystic; the Salve, an instant and so no permanent
+# card, and a Mox Pearl on the battlefield are refused. Turn 6: the Mystic dies to a second Bolt. Turn 7's upkeep: the free cast
+# returns it again, and the Journey goes to the graveyard.
+
+[Bot1 Deck]
+Forest
+Elvish Mystic
+Mox Pearl
+Mox Pearl
+Sol Ring
+Plains
+Profound Journey
+Healing Salve
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Mystic)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Elvish Mystic
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Profound Journey.Cast(Bot1.Graveyard.Healing Salve)
+! Bot1.Hand.Profound Journey.Cast(Mox Pearl)
+Bot1.Hand.Profound Journey.Cast(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Graveyard = Healing Salve
+? Exile.Count = 1
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elvish Mystic)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Elvish Mystic; Healing Salve
+[T7 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Exile.Count = 0
+? Bot1.Graveyard = Profound Journey; Healing Salve
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Graveyard = Profound Journey; Healing Salve
+Exile.Count = 0

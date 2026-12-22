@@ -1,0 +1,8 @@
+{
+  "name": "Cascade Seer",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, scry X, where X is the number of creatures in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)"
+}

@@ -1,0 +1,53 @@
+# Rukarumel, Biologist: "Slivers you control ... are the chosen type" says Slivers, not Sliver creatures. Bitterblossom is a
+# Faerie that is no creature, so it does not become the chosen Vampire. Artificial Evolution makes it a Sliver, still no
+# creature, and now it is a Vampire too. A second Artificial Evolution changes Rukarumel's own word Sliver to Goblin (CR
+# 612.2), and Bitterblossom is a Sliver alone again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Rukarumel, Biologist
+Bitterblossom
+Artificial Evolution
+Artificial Evolution
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Forest)
+Bot1.Hand.Rukarumel, Biologist.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Hand.Bitterblossom.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bitterblossom.Subtypes = Faerie
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Bitterblossom; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+Bot1.Modes(Sliver)
+? Bot1.Battlefield.Bitterblossom.Subtypes = Sliver; Vampire
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Rukarumel, Biologist; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Goblin)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bitterblossom.Subtypes = Sliver
+Bot1.Battlefield.Rukarumel, Biologist.Subtypes = Human; Vampire; Wizard

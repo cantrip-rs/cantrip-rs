@@ -1,0 +1,79 @@
+# Volcanic Torrent's X is the number of spells Bot1 has cast this turn as it resolves: Ornithopter, the Torrent itself and the Memnite its
+# cascade cast (CR 601.2i), so 3; the Moxen Bot1 cast on turn 1 and Bot2's spells don't count. Bot2's Dutiful Servants (2/5) has exactly 3
+# damage, Bot2's Wrenn and Six (loyalty 3) loses 3 and is gone (CR 120.3c), and Bot1's own Ornithopter (0/2) and Memnite (1/1) have none.
+
+[Bot1 Deck]
+Volcanic Torrent
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Ornithopter
+Memnite
+Island x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Dutiful Servants
+Wrenn and Six
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dutiful Servants.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Volcanic Torrent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Dutiful Servants.Damage = 3
+Bot2.Graveyard = Wrenn and Six
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Graveyard = Volcanic Torrent

@@ -1,0 +1,56 @@
+# Ghost Lantern // Bind Spirit (CR 716): Bind Spirit ({1}{B}, instant) returns target creature card from your graveyard to your
+# hand, and Ghost Lantern is exiled. On turn 3 the Lantern is cast from exile for {B}. Bot2 bolts Llanowar Elves on turn 2. Black
+# Lotus, also in the graveyard, is not a creature card and is refused.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Ghost Lantern
+Swamp
+Mox Jet
+Black Lotus
+Island x5
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Ghost Lantern.Cast(Ability: Bind Spirit; Black Lotus)
+Bot1.Hand.Ghost Lantern.Cast(Ability: Bind Spirit; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Exile = Ghost Lantern
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Ghost Lantern.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Llanowar Elves.Power = 1
+Bot1.Battlefield.Ghost Lantern.Power = (absent)

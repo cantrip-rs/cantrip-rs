@@ -1,0 +1,65 @@
+# Eerie Soultender: "{4}{B}, Exile this card from your graveyard: Return another target creature card from your graveyard to
+# your hand." Bot1's Merrow Witsniper mills Hill Giant from Bot2, and Bot2's Overwhelmed Apprentice mills the Soultender and
+# Grizzly Bears from Bot1. On turn 3 the Soultender itself is refused as the target ("another"), and so is the Hill Giant
+# (not in "your graveyard"); the Bears are returned to hand and the Soultender is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Merrow Witsniper
+Swamp x2
+Eerie Soultender
+Grizzly Bears
+Mountain
+Swamp x7
+
+[Bot2 Deck]
+Overwhelmed Apprentice
+Island
+Swamp x5
+Hill Giant
+Swamp x9
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merrow Witsniper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Overwhelmed Apprentice.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Eerie Soultender.Activate(Bot1.Graveyard.Eerie Soultender)
+! Bot1.Graveyard.Eerie Soultender.Activate(Bot2.Graveyard.Hill Giant)
+Bot1.Graveyard.Eerie Soultender.Activate(Bot1.Graveyard.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard =
+Exile = Eerie Soultender
+Bot1.Hand = Grizzly Bears; Mountain; Swamp

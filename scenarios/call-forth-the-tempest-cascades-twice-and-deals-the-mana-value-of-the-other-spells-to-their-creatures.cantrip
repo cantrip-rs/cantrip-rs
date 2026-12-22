@@ -1,0 +1,82 @@
+# Call Forth the Tempest, cast on Bot1's turn 5 with three Mountains and five Moxen (8 mana). Cascade, cascade: the first reveals an
+# Island (a land: skipped) and Ulamog, the Infinite Gyre (mana value 11, not less than 8: skipped), then casts Llanowar Elves; the
+# second reveals an Island (skipped) and casts Memnite. The other spells cast this turn have mana value 1 and 0, so the Tempest deals 1
+# damage to each creature Bot2 controls: Bot2's Llanowar Elves (cast on turn 2) dies, Bot1's own two creatures are not dealt damage.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Call Forth the Tempest
+Mountain
+Mountain
+Island
+Ulamog, the Infinite Gyre
+Llanowar Elves
+Island
+Memnite
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Call Forth the Tempest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Call Forth the Tempest

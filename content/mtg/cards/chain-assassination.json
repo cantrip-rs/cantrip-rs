@@ -1,0 +1,6 @@
+{
+  "name": "Chain Assassination",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Freerunning {1}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)\nDestroy target creature. If another creature died this turn, draw a card."
+}

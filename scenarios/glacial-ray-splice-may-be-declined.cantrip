@@ -1,0 +1,34 @@
+# "You may reveal this card" (CR 702.47a): Bot1 casts Kodama's Might on Memnite with Glacial Ray in hand and the {1}{R}
+# for it on the battlefield, and splices nothing. The spell costs {G} alone and deals no damage.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Memnite
+Kodama's Might
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose()
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Power = 3
+Bot2.Life = 20
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Kodama's Might
+Bot1.Hand = Glacial Ray; Island

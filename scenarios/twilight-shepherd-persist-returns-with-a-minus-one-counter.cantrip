@@ -1,0 +1,63 @@
+# Twilight Shepherd's persist (CR 702.79a): with no -1/-1 counter on it, Bot2's two Lightning Bolts (3 + 3 damage) destroy it
+# in one turn. It returns to the battlefield under Bot1's control with a -1/-1 counter, so it is a 4/4. Persist returns it
+# as a new object, so its enters trigger runs again; the only card put
+# into Bot1's graveyard this turn was the Shepherd, which has left it, so nothing goes to hand.
+
+[Bot1 Deck]
+Black Lotus
+Twilight Shepherd
+Plains x3
+Island x15
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Twilight Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Twilight Shepherd)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Twilight Shepherd)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Twilight Shepherd.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Twilight Shepherd.Power = 4
+Bot1.Battlefield.Twilight Shepherd.Toughness = 4
+Bot2.Graveyard.Count = 2

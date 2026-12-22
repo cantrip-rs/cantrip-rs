@@ -1,0 +1,29 @@
+# "If you control a Swamp" is asked as Horobi's Whisper resolves (CR 608.2c): Bot1 may cast it at Memnite without one,
+# and with only Bot2 controlling a Swamp nothing is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Horobi's Whisper
+Island x20
+
+[Bot2 Deck]
+Swamp
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Horobi's Whisper.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Memnite; Swamp
+Bot1.Graveyard = Horobi's Whisper; Black Lotus

@@ -61,6 +61,14 @@ pub fn zone_owner(zone: Zone) -> i32 {
     }
 }
 
+pub fn day_night_view(designation: DayNight) -> DayNightView {
+    match designation {
+        DayNight::Neither => DayNightView::Neither,
+        DayNight::Day => DayNightView::Day,
+        DayNight::Night => DayNightView::Night,
+    }
+}
+
 pub fn step_view(step: Step) -> TurnStepView {
     match step {
         Step::Untap => TurnStepView::Untap,
@@ -171,7 +179,8 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         ManaRestriction::CumulativeUpkeep => ManaSpendFilterView::CumulativeUpkeep,
         ManaRestriction::XCosts => ManaSpendFilterView::XCosts,
         ManaRestriction::NotNonartifactSpells => ManaSpendFilterView::NotNonartifactSpells,
-        ManaRestriction::GainsHaste => ManaSpendFilterView::None,
+        // No limit; told apart on the wire by their effects.
+        ManaRestriction::GainsHaste | ManaRestriction::InstantOrSorceryUncounterable => ManaSpendFilterView::None,
         // No limit; the subtypes beside its haste say which creature spells it gives haste to (Carnelian Orb of Dragonkind's
         // Dragons).
         ManaRestriction::SubtypeGainsHaste(named) => {
@@ -647,7 +656,7 @@ impl<'a> Projector<'a> {
                 Some(r) if matches!(r.kind, RequestKind::Priority { .. }) => seat(r.player),
                 _ => 0,
             },
-            day_night: DayNightView::Neither,
+            day_night: day_night_view(s.turn.day_night),
             ..Default::default()
         };
         match s.outcome {
@@ -939,7 +948,7 @@ impl<'a> Projector<'a> {
                     .is_none_or(|first| first == about)
             {
                 let name = game.cards.get(card).name;
-                let text = crate::text::changed_text(rule.text, game.cards.get(card), game.cards, e.words);
+                let text = self.lasting_rule_text(rule, e);
                 summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });
             }
             // A replacement of the declaration of blockers (CR 614.1a, 509.1: Camouflage's "this turn, instead of declaring
@@ -1632,6 +1641,18 @@ impl<'a> Projector<'a> {
         text
     }
 
+    /// What a resolved rule about an open set says (CR 611.2c): its card's words, as the effect read them (CR 612). One that has
+    /// creatures block the creature it was aimed at names that creature, which "target creature" no longer tells anyone.
+    fn lasting_rule_text(&self, rule: &LastingRule, e: &ContinuousEffect) -> String {
+        match e.kind {
+            EffectKind::LastingRule { about: Target::Object(named), .. } if rule.rule == LastingRuleKind::MustBlockTheOneNamed => {
+                format!("All creatures able to block {}{} do so.", self.game.name(named), self.effect_until_text(e))
+            }
+            EffectKind::LastingRule { card, .. } => crate::text::changed_text(rule.text, self.game.cards.get(card), self.game.cards, e.words),
+            _ => rule.text.to_string(),
+        }
+    }
+
     /// Each resolved rule about an open set that takes `id` in now (CR 611.2c), on its face in its card's words and named for
     /// it: no ability of the object says so. `spells` is for a spell on the stack, which shows only the rules about spells
     /// (`LastingRuleKind::about_spells`); no other object is taken in by one.
@@ -1644,7 +1665,7 @@ impl<'a> Projector<'a> {
                 && game.lasting_rule_applies(e, id)
             {
                 let name = game.cards.get(card).name;
-                let text = crate::text::changed_text(rule.text, game.cards.get(card), game.cards, e.words);
+                let text = self.lasting_rule_text(rule, e);
                 view.granted_abilities.push(AbilityTextView { text: format!("{text} ({name})"), spent: false });
             }
         }
@@ -1661,11 +1682,7 @@ impl<'a> Projector<'a> {
         let on_battlefield = obj.zone.is(ZoneKind::Battlefield) || phased_out;
         let zone = if item.is_some() { Zone::STACK } else { obj.zone };
 
-        let mut counters: Vec<CounterView> = CounterKind::ALL
-            .iter()
-            .filter(|k| obj.counters(**k) > 0)
-            .map(|k| CounterView { name: k.name().to_string(), count: i32::from(obj.counters(*k)) })
-            .collect();
+        let mut counters: Vec<CounterView> = obj.counter_kinds().map(|(k, count)| CounterView { name: k.name().to_string(), count }).collect();
         counters.sort_by(|a, b| a.name.cmp(&b.name));
 
         // What was chosen for it that the text it has now refers to (CR 607.2d, 607.5): a choice made by a text it no longer
@@ -2412,6 +2429,46 @@ mod tests {
         assert_eq!(on_permanent, vec!["Creatures can't block this turn. (Uncounterable Projection Source)".to_string()]);
     }
 
+    /// A resolved "all creatures able to block target creature this turn do so" (Dangerous) names the creature it was aimed at, on
+    /// each creature it takes in and beside its controller's life.
+    #[test]
+    fn a_rule_that_creatures_block_the_one_named_says_which() {
+        fn others(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
+            about != Target::Object(id) && q.chars(id).is(CardType::Creature)
+        }
+        static SOURCE: CardDef = CardDef {
+            name: "Lure Projection Source",
+            types: TypeSet::of(&[CardType::Sorcery]),
+            lasting_rules: &[LastingRule { text: "All creatures able to block target creature this turn do so.", rule: LastingRuleKind::MustBlockTheOneNamed, applies: others }],
+            ..CardDef::BLANK
+        };
+        static LURED: CardDef = CardDef { name: "Lure Projection Bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+        static BLOCKER: CardDef = CardDef { name: "Lure Projection Wall", ..LURED };
+        let cards = Box::leak(Box::new(CardTable::new([&SOURCE, &LURED, &BLOCKER])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let mut put = |def, player| {
+            let id = game.state.push_obj(Obj::new(cards.id_of(def), player, Zone::BATTLEFIELD));
+            game.state.zone_push(Zone::BATTLEFIELD, id);
+            id
+        };
+        let named = put(&LURED, PlayerId(0));
+        let blocker = put(&BLOCKER, PlayerId(1));
+        let timestamp = game.state.timestamp();
+        let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Object(named) };
+        game.state.effect_push(ContinuousEffect { source: named, controller: PlayerId(0), timestamp, affected: named, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
+        let mut handles = HandleSpace::new();
+        let says = "All creatures able to block Lure Projection Bear this turn do so.";
+        assert!(projector.summarise(PlayerId(0), &mut handles).pending_effects.contains(&format!("Lure Projection Source: {says}")));
+        for (id, expected) in [(named, vec![]), (blocker, vec![format!("{says} (Lure Projection Source)")])] {
+            let handle = handles.handle(id);
+            let shown: Vec<String> = projector.describe(id, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
+            assert_eq!(shown, expected);
+        }
+    }
+
     /// A resolved rule made once for each player (Memory Vessel's "they can't play cards from their hand") is said once beside
     /// its controller's life, and on each card only by the rule about that card's owner.
     #[test]
@@ -2893,6 +2950,9 @@ mod tests {
         let (filter, effect, subtypes, mana_value) = restriction_view(carnelian);
         assert_eq!((filter, effect, subtypes.as_slice()), (ManaSpendFilterView::None, ManaSpendEffectView::GainsHaste, ["Dragon".to_string()].as_slice()));
         assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(carnelian));
+        // Boseiju, Who Shelters All's: no limit, and the spell can't be countered.
+        let (filter, effect, ..) = restriction_view(ManaRestriction::InstantOrSorceryUncounterable);
+        assert_eq!((filter, effect), (ManaSpendFilterView::None, ManaSpendEffectView::CantBeCountered));
         // Smoky Lounge's: Room spells and unlocking doors.
         let lounge = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let (filter, effect, subtypes, mana_value) = restriction_view(lounge);

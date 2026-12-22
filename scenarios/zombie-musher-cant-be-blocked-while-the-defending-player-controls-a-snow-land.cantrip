@@ -1,0 +1,33 @@
+# Zombie Musher has snow landwalk (CR 702.14c): it can't be blocked while the defending player controls a snow land. Bot2 controls
+# Snow-Covered Island, so its untapped Phyrexian Walker can't block, and the Musher's 2 damage is dealt to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Zombie Musher
+Swamp x20
+
+[Bot2 Deck]
+Snow-Covered Island
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zombie Musher.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Zombie Musher > Bot2)
+! Bot2.Block(Phyrexian Walker > Zombie Musher)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

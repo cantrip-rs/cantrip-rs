@@ -1,0 +1,60 @@
+# Howlgeist (4/2, "creatures with power less than this creature's power can't block it", undying): Bot1 casts it on turn 1
+# with Black Lotus (green), Mana Crypt and a Forest for {5}{G}. On turn 3 it attacks Bot2. Bot2's Ornithopter (power 0, less
+# than 4) may not block it (refusal); Bot2's Alpine Grizzly (power 4, equal and so allowed) blocks it. Howlgeist takes 4 damage
+# on its 2 toughness and dies, returns once with a +1/+1 counter (a 5/3), and the Grizzly dies to Howlgeist's 4 damage.
+# Bot1's life is not checked: Mana Crypt's upkeep damage is not what this shows.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Howlgeist
+Forest
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Alpine Grizzly
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Howlgeist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Howlgeist > Bot2)
+! Bot2.Block(Ornithopter > Howlgeist)
+Bot2.Block(Alpine Grizzly > Howlgeist)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Alpine Grizzly
+Bot1.Battlefield.Howlgeist.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Howlgeist.Power = 5
+Bot1.Battlefield.Howlgeist.Toughness = 3

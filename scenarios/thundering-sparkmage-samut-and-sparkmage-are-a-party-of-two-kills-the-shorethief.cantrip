@@ -1,0 +1,56 @@
+# Thundering Sparkmage with Samut, Hazoret's Champion (Warrior Cleric) on the battlefield: Samut takes the Cleric role and the Sparkmage
+# the Wizard, so the party is two (CR 700.8a). Two damage kills Triton Shorethief (1/2), so it goes to Bot2's graveyard. A count of one
+# (the Sparkmage alone) would leave it on the battlefield with one damage.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Samut, Hazoret's Champion
+Thundering Sparkmage
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Triton Shorethief
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Samut, Hazoret's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thundering Sparkmage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Triton Shorethief)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Triton Shorethief
+Bot1.Life = 20

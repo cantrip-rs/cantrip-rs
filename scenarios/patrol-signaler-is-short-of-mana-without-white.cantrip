@@ -1,0 +1,33 @@
+# {1}{W} needs a white mana (CR 107.4a): tapped, with only a Mox Jet and a Mox Ruby, Patrol Signaler is short of mana; a Plains makes it up.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Plains
+Patrol Signaler
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Patrol Signaler.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Patrol Signaler)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Patrol Signaler.Activate(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Patrol Signaler.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kithkin Soldier Token.Power = 1
+Bot1.Battlefield.Mox Ruby.Tapped = false

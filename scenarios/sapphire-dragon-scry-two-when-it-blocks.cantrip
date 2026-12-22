@@ -1,0 +1,65 @@
+# "Whenever this creature attacks or blocks, scry 2" (CR 603.2, 701.22a), on blocking. Bot1's Sapphire Dragon is cast on turn 1 (see
+# the attack scenario for its mana). Bot2 attacks on turn 4 with Grizzly Bears, which Bot1 blocks with the Dragon: the block
+# triggers scry 2 (the top two cards, Grizzly Bears and Memnite, are both seen): Memnite stays on top and Grizzly Bears goes to the
+# bottom (CR 701.22a). Bot1 does nothing else, and the Bears (2/2) is dealt 5 and dies. The Dragon (5/6) takes 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Sapphire Dragon
+Island
+Grizzly Bears
+Memnite
+Island x3
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sapphire Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Sapphire Dragon > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Arrange(Memnite | Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Library = Memnite; Island; Island; Island; Grizzly Bears
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Battlefield.Sapphire Dragon.Damage = 2

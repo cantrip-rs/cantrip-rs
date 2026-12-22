@@ -1,0 +1,51 @@
+# Bituminous Blast cascades (CR 702.85a) over an Island and Lightning Bolt, but Bot1 declines to cast the Bolt: it goes to the
+# bottom of the library with the Island, and no player takes damage from it. Blast itself deals its 4 damage to Bot2's
+# Ornithopter (0/2), which dies. Bot1's Ornithopter stays, and the library holds the same 12 cards as before the cascade.
+
+[Bot1 Deck]
+Bituminous Blast
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Ornithopter
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bituminous Blast.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Bituminous Blast
+Bot1.Hand = Island
+Exile =
+Bot1.Library.Count = 12

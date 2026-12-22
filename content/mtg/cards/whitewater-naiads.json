@@ -1,0 +1,8 @@
+{
+  "name": "Whitewater Naiads",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment Creature — Nymph",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, target creature can't be blocked this turn."
+}

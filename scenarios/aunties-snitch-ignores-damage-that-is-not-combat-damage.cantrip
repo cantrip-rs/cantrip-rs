@@ -1,0 +1,46 @@
+# Quicksilver Dagger lets Bot1's Raging Goblin tap to deal 1 damage to Bot2. That is no combat damage, so Auntie's Snitch
+# stays in the graveyard.
+
+[Bot1 Deck]
+Raging Goblin
+Faithless Looting
+Auntie's Snitch
+Gleemox x3
+Quicksilver Dagger
+Hill Giant
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Auntie's Snitch; Hill Giant)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Quicksilver Dagger.Cast(Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Raging Goblin.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Auntie's Snitch.Power = 3

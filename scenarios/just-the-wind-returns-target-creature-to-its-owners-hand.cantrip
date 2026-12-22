@@ -1,0 +1,39 @@
+# Just the Wind: "Return target creature to its owner's hand." On turn 3 Bot1 pays {1}{U} from Island and Mox Sapphire and returns
+# Bot2's Llanowar Elves to Bot2's hand; the Elves leaves the battlefield and Just the Wind goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Just the Wind
+Island x4
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Just the Wind.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand.Llanowar Elves.Power = 1
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Graveyard = Just the Wind
+Bot2.Battlefield = Forest

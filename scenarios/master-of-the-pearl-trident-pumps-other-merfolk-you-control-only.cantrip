@@ -1,0 +1,57 @@
+# Master of the Pearl Trident: "Other Merfolk creatures you control" (CR 613.4c, 613.1f). Bot1's Trident is "other" to nothing, so it
+# stays a 2/2 with no islandwalk. Bot2's Coral Merfolk, a Merfolk, is not "you control" for Bot1's Trident: it stays 2/1. Bot1's
+# Llanowar Elves, an Elf, is not a Merfolk and stays 1/1. The Trident's pump needs a creature that is a Merfolk and Bot1's, which
+# the other scenario shows.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Master of the Pearl Trident
+Llanowar Elves
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Coral Merfolk
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Master of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master of the Pearl Trident.Power = 2
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Coral Merfolk.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Master of the Pearl Trident.Power = 2
+Bot1.Battlefield.Master of the Pearl Trident.Toughness = 2
+Bot1.Battlefield.Master of the Pearl Trident.Keywords = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot2.Battlefield.Coral Merfolk.Power = 2
+Bot2.Battlefield.Coral Merfolk.Toughness = 1
+Bot2.Battlefield.Coral Merfolk.Keywords = (absent)

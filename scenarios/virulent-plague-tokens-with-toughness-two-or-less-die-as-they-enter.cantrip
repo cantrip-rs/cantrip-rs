@@ -1,0 +1,46 @@
+# Dragon Fodder's 1/1 Goblins are -1/-1 under Virulent Plague and die at once (CR 704.5f). They were on the battlefield, so Blood Artist sees both die:
+# Bot2 loses 2 life and Bot1 gains 2.
+
+[Bot1 Deck]
+Black Lotus
+Virulent Plague
+Black Lotus
+Blood Artist
+Mox Ruby
+Mountain
+Dragon Fodder
+Island x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Virulent Plague.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token = (absent)
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Blood Artist.Power = 0

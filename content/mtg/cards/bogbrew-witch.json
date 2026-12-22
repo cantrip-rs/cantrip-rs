@@ -1,0 +1,8 @@
+{
+  "name": "Bogbrew Witch",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}, {T}: Search your library for a card named Festering Newt or Bubbling Cauldron, put it onto the battlefield tapped, then shuffle."
+}

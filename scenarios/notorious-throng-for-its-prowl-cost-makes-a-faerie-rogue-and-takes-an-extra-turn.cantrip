@@ -1,0 +1,47 @@
+# Notorious Throng's prowl {5}{U} after a Rogue's combat damage: refused with six black mana, and {B} is left once the blue
+# is there. One damage was dealt to Bot2, so one 1/1 black Faerie Rogue with flying is made; turn 2 is Bot1's, and turn 3 is
+# Bot2's.
+
+[Bot1 Deck]
+Mountain Bandit
+Notorious Throng
+Black Lotus x2
+Gleemox x2
+Island
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Notorious Throng.Cast(Ability: Prowl)
+Bot1.Attack(Mountain Bandit > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Notorious Throng.Cast(Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Notorious Throng.Cast(Ability: Prowl)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot1.Upkeep]
+? ActivePlayer = Bot1
+[T3 Bot2.Upkeep]
+
+[Expect]
+ActivePlayer = Bot2
+Bot1.Battlefield.Faerie Rogue Token.Power = 1
+Bot1.Battlefield.Faerie Rogue Token.Toughness = 1
+Bot1.Battlefield.Faerie Rogue Token.Colors = Black
+Bot1.Battlefield.Faerie Rogue Token.Keywords = Flying
+Bot1.Battlefield.Faerie Rogue Token#2 = (absent)

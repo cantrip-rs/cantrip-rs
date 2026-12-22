@@ -1,0 +1,49 @@
+# Gift of the Fae (CR 716.3b, 611.2a): "Target creature gets +2/+1 and gains flying until end of turn." On turn 3 Bot1 casts the
+# Adventure on its own Savannah Lions (2/1 becomes 4/2 with flying). The Adventure is exiled on resolution (CR 716.3d), and Bot1
+# casts Faerie Guidemother from exile for its own cost {W} on the same turn.
+
+[Bot1 Deck]
+Faerie Guidemother
+Mox Pearl
+Mox Jet
+Savannah Lions
+Plains x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faerie Guidemother.Cast(Bot1.Battlefield.Savannah Lions; Ability: Gift of the Fae)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Faerie Guidemother
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Faerie Guidemother.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Faerie Guidemother.Power = 1

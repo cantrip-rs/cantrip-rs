@@ -1,0 +1,8 @@
+{
+  "name": "Hangar Scrounger",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dwarf Pilot",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nWhenever this creature becomes tapped, you may discard a card. If you do, draw a card."
+}

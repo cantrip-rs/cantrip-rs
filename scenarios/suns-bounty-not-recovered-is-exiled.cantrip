@@ -1,0 +1,44 @@
+# Black, red and blue mana cast Sun's Bounty no more than they pay its recover {1}{W}. Bot1 can't pay as Memnite dies, so
+# Sun's Bounty is exiled.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sun's Bounty
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Hand.Sun's Bounty.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sun's Bounty.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+! Bot1.PayCost(Mana: short)
+Bot1.Decline
+
+[Expect]
+Exile = Sun's Bounty
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Life = 24

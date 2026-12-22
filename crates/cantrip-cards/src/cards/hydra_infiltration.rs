@@ -12,7 +12,7 @@ pub static CARD: CardDef = CardDef {
             .targets(&[targets::OPPONENT]),
         triggered(
             triggers::CREATURE_YOU_CONTROL_ATTACKS_ALONE,
-            effects::target_player_loses_1_life_you_gain_1,
+            effects::target_player_loses_n_life_you_gain_n::<1>,
             "Whenever a creature you control attacks alone, target opponent loses 1 life and you gain 1 life.",
         )
         .targets(&[targets::OPPONENT]),

@@ -1,0 +1,6 @@
+{
+  "name": "Wistful Thinking",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player draws two cards, then discards four cards."
+}

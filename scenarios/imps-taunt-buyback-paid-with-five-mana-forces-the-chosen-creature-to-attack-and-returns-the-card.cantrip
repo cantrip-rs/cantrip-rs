@@ -1,0 +1,48 @@
+# Imps' Taunt with buyback paid: {1}{B} plus buyback {3} is five mana, one of it black (Mox Jet). Target creature attacks this
+# turn if able (CR 508.1d): Bot1's own Ornithopter must attack on Bot1's turn, so a declaration with no attackers is refused.
+# The buyback cost is paid, so the card returns to Bot1's hand (CR 702.27a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Imps' Taunt
+Ornithopter
+Ornithopter x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Imps' Taunt.Cast(Bot1.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Ornithopter)
+[T3 Bot1.End]
+? Bot1.Battlefield.Ornithopter.Tapped = true
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack()
+
+[Expect]
+Bot1.Hand = Imps' Taunt; Ornithopter; Ornithopter

@@ -1,0 +1,50 @@
+# Banishing Coils: "Exile target artifact or enchantment." Bot2's Grizzly Bears is neither and is refused; its Glorious Anthem, an
+# enchantment, is exiled.
+
+[Bot1 Deck]
+Guardian Naga
+Mox Pearl
+Mox Ruby
+Plains x18
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Plains
+Glorious Anthem
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Guardian Naga.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Banishing Coils)
+Bot1.Hand.Guardian Naga.Cast(Bot2.Battlefield.Glorious Anthem; Ability: Banishing Coils)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Guardian Naga; Glorious Anthem
+Bot2.Battlefield.Grizzly Bears.Power = 2

@@ -1,0 +1,80 @@
+# Distended Mindbender: "Emerge {5}{B}{B}" sacrificing Grizzly Bears (mana value 2) makes the total {3}{B}{B}: five lands.
+# On turn 7 Bot1 has four, one short, so emerge is refused. On turn 9 it emerges with five lands. Its cast trigger
+# resolves first: Bot2's hand is revealed and Bot1 chooses a nonland card with mana value 3 or less (Lightning Bolt) and a
+# card with mana value 4 or greater (Hill Giant). Both are discarded; Serra Angel and Ornithopter stay in hand. Bot2 plays
+# an Island on each of its turns so its hand stays at seven and no cleanup discard reaches its graveyard. The trigger
+# resolves while Distended Mindbender is still on the stack (CR 601.2i, 603.3).
+
+[Bot1 Deck]
+Forest
+Swamp
+Grizzly Bears
+Distended Mindbender
+Swamp
+Forest
+Swamp
+Forest x4
+Swamp x4
+
+[Bot2 Deck]
+Lightning Bolt
+Ornithopter
+Hill Giant
+Serra Angel
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Distended Mindbender.Cast(Ability: Emerge; Mana: short)
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Distended Mindbender.Cast(Ability: Emerge)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Hill Giant)
+? Bot1.Battlefield.Distended Mindbender = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.Distended Mindbender.Power = 5
+Bot2.Graveyard = Hill Giant; Lightning Bolt
+Bot1.Mana =
+Stack.Count = 0

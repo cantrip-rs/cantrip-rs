@@ -1,0 +1,46 @@
+# Storm-Charged Slasher, "target creature you control" (CR 601.2c): on turn 5 Bot2's Memnite is refused, and the Slasher may target
+# itself. It is 5/4 with trample and haste, and on turn 6 it is 3/4 without them (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Reckless Stormseeker
+Llanowar Elves
+Forest
+Mountain x24
+
+[Bot2 Deck]
+Memnite
+Forest x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Stormseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Storm-Charged Slasher)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Storm-Charged Slasher.Power = 5
+? Bot1.Battlefield.Storm-Charged Slasher.Toughness = 4
+? Bot1.Battlefield.Storm-Charged Slasher.Keywords = Haste; Nightbound; Trample
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+DayNight = Night
+Bot1.Battlefield.Storm-Charged Slasher.Power = 3
+Bot1.Battlefield.Storm-Charged Slasher.Keywords = Nightbound

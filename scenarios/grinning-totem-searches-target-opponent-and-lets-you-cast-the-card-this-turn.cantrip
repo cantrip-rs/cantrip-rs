@@ -1,0 +1,81 @@
+# Grinning Totem in a three-player game. Bot1 casts the Totem (CR 601.2, {4}) with four moxen, then on turn 4 activates it
+# ({2}, {T}, sacrifice) with two Islands, targeting Bot2. "Search target opponent's library for a card" must find one: Bot1 is
+# refused a search with no choice, then takes Lightning Bolt from Bot2's library (Bot2's Bolt is 18th, so no draw reaches it).
+# Bot1 casts the exiled Bolt the same turn, with Mox Ruby, at Bot2 (Life 20 to 17), while the permission runs. Bot2 shuffles.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grinning Totem
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island x10
+Lightning Bolt
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Grinning Totem.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Grinning Totem.Activate(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Search()
+Bot1.Search(Lightning Bolt)
+? Exile.Count = 1
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Library.Count = 19
+Bot1.Graveyard = Grinning Totem
+Bot2.Graveyard = Lightning Bolt
+Bot2.Shuffles = 1

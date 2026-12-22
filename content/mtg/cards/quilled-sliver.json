@@ -1,0 +1,8 @@
+{
+  "name": "Quilled Sliver",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "All Slivers have \"{T}: This permanent deals 1 damage to target attacking or blocking creature.\""
+}

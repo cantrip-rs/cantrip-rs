@@ -1,0 +1,53 @@
+# "Untap target permanent and gain control of it" is done in that order (CR 608.2c): Bot2's tapped Ghostly Pilferer ("Whenever this
+# creature becomes untapped, you may pay {2}. If you do, draw a card") is untapped while Bot2 still controls it, so the trigger is
+# Bot2's (CR 603.3a), who pays {2} and draws, though Bot1 controls the Pilferer by then.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Word of Seizing
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ghostly Pilferer
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ghostly Pilferer.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ghostly Pilferer > Bot1)
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Word of Seizing.Cast(Bot2.Battlefield.Ghostly Pilferer)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ghostly Pilferer.Tapped = false
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+
+[Expect]
+Stack.Count = 0

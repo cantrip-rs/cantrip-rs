@@ -1,0 +1,57 @@
+# Memnite is paired with Deadeye Navigator (CR 702.95a) and so has "{1}{U}: Exile this creature, then return it to the
+# battlefield under your control" (CR 613.1f, 113.6). On turn 5 Bot1 activates it and Bot2 answers with Lightning Bolt:
+# Memnite dies before the ability resolves, the card in the graveyard is a new object (CR 400.7), so the ability does
+# nothing, as the new object is not the one it means: Memnite stays in the graveyard and Deadeye is left unpaired (CR 702.95e).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Deadeye Navigator
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deadeye Navigator.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.PairedWith = Deadeye Navigator
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Memnite; Black Lotus
+Exile.Count = 0
+Bot1.Battlefield.Deadeye Navigator.PairedWith = (absent)

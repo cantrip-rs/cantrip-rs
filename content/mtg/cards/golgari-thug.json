@@ -1,0 +1,8 @@
+{
+  "name": "Golgari Thug",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature dies, put target creature card from your graveyard on top of your library.\nDredge 4 (If you would draw a card, you may mill four cards instead. If you do, return this card from your graveyard to your hand.)"
+}

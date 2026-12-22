@@ -1,0 +1,39 @@
+# Mouth, {2}{G}: one 3/3 green Hippo. Feed has aftermath (CR 702.127a), so with {3}{G} there to pay for it, it can't be cast from
+# the hand; Mouth can. The card goes to the graveyard as Mouth resolves.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Forest
+Mouth // Feed
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mouth // Feed.Cast(Ability: Feed)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mouth // Feed.Cast(Ability: Mouth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Sapphire; Hippo Token
+Bot1.Battlefield.Hippo Token.Power = 3
+Bot1.Battlefield.Hippo Token.Toughness = 3
+Bot1.Battlefield.Hippo Token.Colors = Green
+Bot1.Graveyard = Mouth // Feed

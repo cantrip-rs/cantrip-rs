@@ -1,0 +1,8 @@
+{
+  "name": "Bonesplitter Sliver",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Sliver creatures get +2/+0."
+}

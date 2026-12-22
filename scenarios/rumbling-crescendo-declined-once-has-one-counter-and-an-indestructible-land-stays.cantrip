@@ -1,0 +1,51 @@
+# Bot1 declines the counter on turn 3 and takes it on turn 5: with one, two lands are refused. Darksteel Citadel is a
+# land it may name, and an indestructible one (CR 702.12b): it stays, and Rumbling Crescendo is spent.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Rumbling Crescendo
+Mountain
+Mountain
+Mountain x25
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rumbling Crescendo.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Rumbling Crescendo.Counters.Verse = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Rumbling Crescendo.Counters.Verse = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Rumbling Crescendo.Activate
+! Bot1.Target(Mountain; Darksteel Citadel)
+Bot1.Target(Darksteel Citadel)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Darksteel Citadel
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Graveyard = Rumbling Crescendo; Black Lotus

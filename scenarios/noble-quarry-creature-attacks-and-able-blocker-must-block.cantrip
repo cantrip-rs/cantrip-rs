@@ -1,0 +1,50 @@
+# Noble Quarry cast as a creature on turn 1 (CR 509.1c): "All creatures able to block this creature ... do so." Bot1 attacks with it on
+# turn 3, and Bot2's Llanowar Elves, able to block it, must block: a declaration of no blockers is refused. The Elves block, and both 1/1s die
+# (CR 510.2), so Bot2 takes no damage.
+
+[Bot1 Deck]
+Black Lotus
+Noble Quarry
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Noble Quarry.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Noble Quarry > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Llanowar Elves > Noble Quarry)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Noble Quarry = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Radical Idea",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Draw a card.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)"
+}

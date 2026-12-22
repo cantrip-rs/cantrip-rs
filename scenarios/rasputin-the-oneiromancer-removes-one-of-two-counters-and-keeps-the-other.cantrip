@@ -1,0 +1,39 @@
+# "{T}, Remove one or more dream counters from Rasputin: Add that much {C}": X is the number of counters removed. With two counters, from
+# two opponents, X = 1 removes one for {C} and leaves the other, which makes the Knight on Bot1's next turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Rasputin, the Oneiromancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rasputin, the Oneiromancer.Cast
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Rasputin, the Oneiromancer.Counters.Dream = 2
+Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Add that much; X: 1)
+Bot1.Pass
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Rasputin, the Oneiromancer.Counters.Dream = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Rasputin, the Oneiromancer.Activate(Ability: Create a 2/2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Knight Token.Power = 2
+Bot1.Battlefield.Rasputin, the Oneiromancer.Counters.Dream = (absent)

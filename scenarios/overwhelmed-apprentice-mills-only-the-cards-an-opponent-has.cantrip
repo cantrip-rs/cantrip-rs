@@ -1,0 +1,22 @@
+# Overwhelmed Apprentice: an opponent with fewer cards than two mills what it has (CR 701.17a). Bot2 has eight cards in all, seven in
+# hand, so one card is left in its library; it mills that one card and its library is empty. Bot1 still scries two.
+
+[Bot1 Deck]
+Overwhelmed Apprentice
+Island
+Swamp x15
+
+[Bot2 Deck]
+Swamp x8
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Overwhelmed Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 1
+Bot2.Library.Count = 0

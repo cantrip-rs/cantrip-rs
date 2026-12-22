@@ -1,0 +1,66 @@
+# Two of Bot1's Memnites become blocked at once, so Hezrou's ability triggers once: each blocking Ornithopter gets -1/-1 a single
+# time and is still there as a -1/1. The Ornithopter that doesn't block and the attackers are not changed.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Sol Ring
+Hezrou
+Memnite x2
+Ornithopter
+Swamp x30
+
+[Bot2 Deck]
+Ornithopter x3
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Hezrou.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Hezrou.Power = 6
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter#1 > Memnite#1; Ornithopter#2 > Memnite#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter#1.Power = -1
+? Bot2.Battlefield.Ornithopter#1.Toughness = 1
+? Bot2.Battlefield.Ornithopter#2.Toughness = 1
+? Bot2.Battlefield.Ornithopter#3.Toughness = 2
+? Bot1.Battlefield.Memnite#1.Toughness = 1
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Memnite#1.Power = 1

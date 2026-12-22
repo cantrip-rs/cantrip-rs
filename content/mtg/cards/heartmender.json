@@ -1,0 +1,8 @@
+{
+  "name": "Heartmender",
+  "manaCost": "{2}{G/W}{G/W}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your upkeep, remove a -1/-1 counter from each creature you control.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+}

@@ -1,0 +1,58 @@
+# {S}: Boreal Griffin gains first strike until end of turn (CR 702.7a, 611.2a). Bot1 casts the 3/2 flier on turn 3 by pooling two
+# lands and three Moxes for {3}{W}{W}. On turn 5 the one Snow-Covered Plains pays {S}: it shows first strike alongside its flying,
+# and the Griffin still attacks for 3 (Bot2 has no creature to block it). On turn 7 the first strike has ended and only flying remains.
+
+[Bot1 Deck]
+Snow-Covered Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Boreal Griffin
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boreal Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boreal Griffin.Keywords = Flying
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Boreal Griffin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Boreal Griffin.Keywords = FirstStrike; Flying
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Boreal Griffin > Bot2)
+[T5 Bot1.End]
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Boreal Griffin.Keywords = Flying
+
+[Expect]
+Turn = 7
+Bot2.Life = 17
+Bot1.Battlefield.Boreal Griffin.Power = 3
+Bot1.Battlefield.Boreal Griffin.Keywords = Flying

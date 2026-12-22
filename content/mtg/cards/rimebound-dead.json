@@ -1,0 +1,8 @@
+{
+  "name": "Rimebound Dead",
+  "manaCost": "{B}",
+  "type": "Snow Creature — Skeleton",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{S}: Regenerate this creature. ({S} can be paid with one mana from a snow source.)"
+}

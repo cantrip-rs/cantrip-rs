@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Rimerunner",
+  "manaCost": "{2}{R}",
+  "type": "Snow Creature — Goblin Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Target creature can't block this turn.\n{S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)"
+}

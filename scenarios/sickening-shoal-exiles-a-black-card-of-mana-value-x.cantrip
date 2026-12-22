@@ -1,0 +1,44 @@
+# Sickening Shoal: "You may exile a black card with mana value X from your hand rather than pay this spell's mana cost.
+# Target creature gets -X/-X until end of turn." With X 2, neither Dark Ritual (black, 1) nor Shatter (2, red, not black) may
+# be exiled; Terminate, black and red, may. Bot2's Wall of Ice (0/7) is -2/5 until end of turn. A noncreature is no target.
+
+[Bot1 Deck]
+Sickening Shoal
+Terminate
+Sinkhole
+Dark Ritual
+Shatter
+Ornithopter
+Swamp x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Forest x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+Bot2.Hand.Forest.Play
+[T2 Bot2.Main2]
+Bot2.Pass
+! Bot1.Hand.Sickening Shoal.Cast(Bot2.Battlefield.Forest; X: 2; Ability: exile a black card)
+Bot1.Hand.Sickening Shoal.Cast(Bot2.Battlefield.Wall of Ice; X: 2; Ability: exile a black card)
+! Bot1.Choose(Dark Ritual)
+! Bot1.Choose(Shatter)
+Bot1.Choose(Terminate)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Ice.Power = -2
+? Bot2.Battlefield.Wall of Ice.Toughness = 5
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Wall of Ice.Power = 0
+Bot2.Battlefield.Wall of Ice.Toughness = 7
+Bot1.Battlefield = Ornithopter
+Bot1.Graveyard = Sickening Shoal
+Exile = Terminate

@@ -1,0 +1,46 @@
+# Surge of Strength, {R}{G} instant (CR 608.2h, 601.2b): discards Lightning Bolt (red) as the additional cost. Llanowar Elves has mana
+# value 1, so it becomes a 2/1 with trample until end of turn. Bolt and Surge are in the graveyard afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Surge of Strength
+Lightning Bolt
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Surge of Strength.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Surge of Strength; Lightning Bolt
+Bot1.Battlefield.Llanowar Elves.Power = 1

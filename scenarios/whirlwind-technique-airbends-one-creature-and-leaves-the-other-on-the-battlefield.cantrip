@@ -1,0 +1,53 @@
+# Whirlwind Technique {4}{U}{U} targeting Bot2 with only Bot2's Ornithopter as a creature target: Bot2 draws Plains and Forest, then
+# discards an Island (7 in hand, 20 in library). Only the Ornithopter is airbent; Memnite stays on the battlefield untouched.
+
+[Bot1 Deck]
+Whirlwind Technique
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Mountain
+Forest
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x5
+Swamp
+Plains
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whirlwind Technique.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+[Bot1.End]
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 20
+Bot2.Battlefield = Memnite
+Bot2.Battlefield.Count = 1
+Exile.Count = 1

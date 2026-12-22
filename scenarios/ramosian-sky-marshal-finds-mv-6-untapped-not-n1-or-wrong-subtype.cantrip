@@ -1,0 +1,87 @@
+# Ramosian Sky Marshal: "{7}, {T}: Search your library for a Rebel permanent card with mana value 6 or less, put it onto the battlefield, then shuffle." (CR 701.23, 701.24). It is cast on turn 9 for its 5 mana, and its ability is activated on turn 13
+# paid by 7 of the 7 lands in play, all untapped. Jhovall Queen (mana value 6, a Rebel) is found and enters untapped as printed.
+# Morophon, the Boundless (mana value 7 = N + 1, a Rebel by changeling) and Overzealous Muscle (not a Rebel) are not on offer, and
+# neither is Nameless Inversion (a Rebel by changeling, but a Kindred instant and so not a permanent card, CR 110.4a).
+
+[Bot1 Deck]
+Ramosian Sky Marshal
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Jhovall Queen
+Forest
+Overzealous Muscle
+Morophon, the Boundless
+Nameless Inversion
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Sky Marshal.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Sky Marshal.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Overzealous Muscle)
+! Bot1.Search(Morophon, the Boundless)
+! Bot1.Search(Nameless Inversion)
+Bot1.Search(Jhovall Queen)
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Ramosian Sky Marshal.Tapped = true
+Bot1.Battlefield.Jhovall Queen.Tapped = false
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1

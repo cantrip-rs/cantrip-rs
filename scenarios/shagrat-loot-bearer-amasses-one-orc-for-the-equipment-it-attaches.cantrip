@@ -1,0 +1,53 @@
+# Shagrat, Loot Bearer {2}{B}{R}: "Whenever Shagrat attacks, attach up to one target Equipment to it. Then amass Orcs X, where X is the number
+# of Equipment attached to Shagrat." Bot1 casts Shagrat on turn 1 with four Moxen. On turn 3 it casts Shadowspear (one mana) and attacks;
+# the attack trigger attaches Shadowspear, so X = 1 and a 1/1 Orc Army appears.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Shagrat, Loot Bearer
+Shadowspear
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shagrat, Loot Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shadowspear.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Shagrat, Loot Bearer > Bot2)
+Bot1.Target(Shadowspear)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc

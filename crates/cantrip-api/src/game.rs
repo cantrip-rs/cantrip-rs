@@ -810,11 +810,12 @@ pub trait Query {
     }
 
     /// The cards in a player's graveyard, in its order - of one who has left the game, those in it just before they left, as
-    /// they were there (CR 800.4i).
-    fn graveyard_of(&self, player: PlayerId) -> &[ObjectId] {
+    /// they were there (CR 800.4i). A token still there until the state-based actions end it is none of them (CR 108.2b,
+    /// 111.7, `GameState::graveyard_cards`).
+    fn graveyard_of(&self, player: PlayerId) -> Vec<ObjectId> {
         match self.had_on_leaving(player) {
-            Some(had) => self.state().members(had.graveyard()),
-            None => self.state().zone(Zone::graveyard(player)),
+            Some(had) => self.state().members(had.graveyard()).iter().copied().filter(|&id| self.obj(id).is_card()).collect(),
+            None => self.state().graveyard_cards(player).collect(),
         }
     }
 
@@ -1036,6 +1037,16 @@ pub trait Query {
         debug_assert!(entering.own.is_some(), "an entering replacement asks as it applies");
         let card = entering.own.unwrap_or_else(|| self.card_table().current(self.obj(entering.object)));
         Asker::rule(self.card_table(), self.state(), entering.object, controller, None, card, crate::RuleList::Enters, 0)
+    }
+
+    /// The ability `enters_asker` names, as linked abilities know it (CR 607.1, 607.5): of the text whose replacement is applying,
+    /// which for a Clone is what it enters as a copy of (CR 614.12, 707.2) and the permanent has as its own (CR 707.9a) - never
+    /// the text the object has before it enters (`text_linked`). What an "as this enters, exile ..." links the cards it exiles
+    /// to (`Game::exile_with`); a sacrifice is linked by `Game::sacrifice_as_enters`, a choice by the entry that keeps it.
+    fn enters_linked(&self, entering: &Entering) -> Linked {
+        debug_assert!(entering.own.is_some(), "an entering replacement links as it applies");
+        let card = entering.own.unwrap_or_else(|| self.card_table().current(self.obj(entering.object)));
+        Linked { object: entering.object, text: self.linked_card(card), acquired: Acquired::OWN }
     }
 
     /// The object `left` became when it moved to a public zone, if that object is still where the move put it (CR 400.7e):
@@ -1345,6 +1356,10 @@ pub trait Query {
     /// alone do not prohibit untapping as a cost. Soldevi Golem and Pili-Pala's untap costs use this authority.
     fn can_untap(&self, permanent: ObjectId) -> bool;
 
+    /// Whether `player` could gain life now (CR 119.7): not while an effect says they can't gain life, nor while their life
+    /// total can't change. "A cost that involves having that player gain life can't be paid" while it is false.
+    fn can_gain_life(&self, player: PlayerId) -> bool;
+
     /// Every player goading `creature` (CR 701.15a), in seat order, each once (CR 701.15d): the goader of a resolved goad
     /// effect and, for a static ability that says the creature is goaded ("All Tribbles ... are goaded"), the controller of
     /// its source (CR 701.15b), whatever text the source has it from (CR 707.2, 613.2a) and while it has its abilities (CR
@@ -1411,10 +1426,11 @@ pub trait Game: Query {
     /// Runs `steps`: with `announced`, the choices of several players asked in turn by one instruction before what they chose
     /// is done together (CR 101.4), each choice told to every player the moment it is made, so a later player chooses
     /// knowing the earlier ones (CR 101.4b; `Event::Chose`): the objects and players chosen (a card in a hidden zone only as a
-    /// card, CR 101.4a), a card's labelled option, a number, a "you may" (but one about a card in a hidden zone), a payment
-    /// made or declined. Without `announced`, nothing asked inside is told: a question among them whose answer would say what
+    /// card, CR 101.4a), a card's labelled option, a color, card name or subtype, a number, a "you may" (but one about a card in
+    /// a hidden zone), a payment made or declined. Without `announced`, nothing asked inside is told: a question among them whose answer would say what
     /// a hidden card is (`cantrip_mechanics::players::unannounced`). Nothing is told outside it: one player's choice as their
-    /// own spell or ability resolves shows in what it does, and a choice made in secret ("each player secretly chooses a
+    /// own spell or ability resolves shows in what it does (what one event asks several players before it happens, as each of
+    /// their permanents enters, the core tells by itself), and a choice made in secret ("each player secretly chooses a
     /// number") is simply not asked inside it. Shared mechanics enter it (`cantrip_mechanics::players::each_in_turn`).
     fn choosing_in_turn(&mut self, announced: bool, steps: &mut dyn FnMut(&mut dyn Game) -> Result<(), Suspend>) -> Result<(), Suspend>;
 
@@ -1854,7 +1870,7 @@ pub trait Game: Query {
     fn reflexive_trigger_about(&mut self, source: ObjectId, controller: PlayerId, ability: AbilityRef, objects: &[ObjectId]);
     /// It becomes day (CR 732.1): every daybound or nightbound permanent whose face disagrees is turned over. Nothing if
     /// it already is day; a game that has had a designation always has one. A permanent turned over applies its face's "as
-    /// this transforms" ability (CR 701.27i), which may ask a question.
+    /// this transforms" ability (CR 701.27i), which may ask a question. Then, if it was night, `Event::DayNightChanged` is told.
     fn become_day(&mut self) -> Result<(), Suspend>;
     fn become_night(&mut self) -> Result<(), Suspend>;
     /// Records that the controller of `item`, the triggered ability resolving, did what it lets them do only once each turn (CR
@@ -2163,7 +2179,8 @@ pub trait Game: Query {
     fn tap_together_by(&mut self, by: PlayerId, permanents: &[ObjectId]);
     /// Pays a part of a cost with the permanents `player` chose for it (CR 601.2h, 118.3; `pay::chosen`), as one event, all of
     /// them or none: sacrifices them (CR 701.21a), returns them to their owners' hands - each returned though a replacement
-    /// sends it elsewhere (CR 118.11) -, exiles them - with `by` where the cost links them (CR 607.2a, 607.2q) - or taps them.
+    /// sends it elsewhere (CR 118.11) -, exiles them - with `by` where the cost links them (CR 607.2a, 607.2q) -, taps them or
+    /// untaps them (one with a stun counter pays by having one removed, CR 118.11, 122.1d).
     /// Nothing is done unless `player` still controls every one of them; where a player leaves the game at a question of it, it
     /// is made whole by what `player` still controls, or not at all (CR 800.4a, 800.4f). Whether each was paid.
     fn pay_with_permanents(&mut self, player: PlayerId, how: crate::PermanentAction, chosen: &[ObjectId], by: Option<Linked>) -> bool;
@@ -2324,10 +2341,6 @@ pub trait Game: Query {
     /// (CR 107.1b: "gain life equal to its power" with a power below zero is no life); a change of life that can go either
     /// way is `set_life_total` or `together`.
     fn gain_life(&mut self, player: PlayerId, amount: i32);
-    /// Whether `player` could gain life now (CR 119.7): not while an effect says they can't gain life, nor while their life
-    /// total can't change. "A cost that involves having that player gain life can't be paid" while it is false.
-    fn can_gain_life(&self, player: PlayerId) -> bool;
-
     /// Whether `player` could lose life now (CR 119.8): not while a static ability says they can't lose life, nor while their life
     /// total can't change (CR 119.7). "A cost that involves having that player pay life can't be paid" while it is false.
     fn can_lose_life(&self, player: PlayerId) -> bool;
@@ -2642,6 +2655,10 @@ pub trait Game: Query {
     /// target also one `new` allows - "a player" (Rebound, Reflecting Mirror), "a creature" (Silver Wyvern). Each target can
     /// be changed only to another legal target that `new` allows; if any has none, none changes.
     fn change_target_where(&mut self, of: Target, chooser: PlayerId, new: fn(&dyn Query, Target) -> bool) -> Result<(), Suspend>;
+    /// "Change the target of target spell ... to [this]" (CR 115.7a): [`Game::change_target`], each new target the permanent
+    /// `to`. Every target becomes it, or, if any can't, none does; nothing changes if `to` has left the battlefield. Nobody is
+    /// asked. "Change *a* target ... to [this]" is [`Game::change_a_target_to`]. Muck Drubb.
+    fn change_target_to(&mut self, of: Target, to: ObjectId, chooser: PlayerId) -> Result<(), Suspend>;
     /// "Change a target of target spell or ability to [this]" (CR 115.7b): one target of the spell or ability (a
     /// `Target::Object` spell or a `Target::Ability`) on the stack becomes `to`, if `to` is a legal target for it and the
     /// change leaves its other targets legal; `chooser` chooses which when more than one may change. A target that already

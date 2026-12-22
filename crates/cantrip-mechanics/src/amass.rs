@@ -73,8 +73,31 @@ pub fn amass_goblins<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result
     amass(g, item.controller, item.object, &crate::tokens::GOBLIN_ARMY, Subtype::Goblin, N)
 }
 
+/// "Amass Zombies N" as a whole ability or spell effect: the Zombie Army token is `tokens::ZOMBIE_ARMY` (CR 701.47a). "Zombies"
+/// is the printed word, which `amass` reads through the card's text (CR 612.2). Herald of the Dreadhorde and Relentless Advance
+/// print it with 2 and 3; Dreadhorde Invasion with 1.
+pub fn amass_zombies<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    amass(g, item.controller, item.object, &crate::tokens::ZOMBIE_ARMY, Subtype::Zombie, N)
+}
+
+/// "Amass Orcs N. When you do, ..." (CR 701.47b, 603.12): `card`'s first `delayed` ability triggers whatever the amassing managed,
+/// about "the amassed Army" (CR 701.47c), its subject, whose power it reads as it is, or last was, when it needs it (CR 608.2h).
+/// Foray of Orcs and Grishnákh, Brash Instigator print it with 2.
+pub fn amass_orcs_and_when_you_do<const N: i32>(g: &mut dyn Game, item: &StackItem, card: &'static CardDef) -> Result<(), Suspend> {
+    let army = amass_army(g, item.controller, item.object, &crate::tokens::ORC_ARMY, Subtype::Orc, N)?;
+    let card = g.card_id(card);
+    g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(card, 0), army.map_or(Target::None, Target::Object));
+    Ok(())
+}
+
 /// "Amass Orcs N" as a whole ability or spell effect: the Orc Army token is `tokens::ORC_ARMY` (CR 701.47a). Sauron, the Dark
 /// Lord prints it with 1; Dunland Crebain and Warg Rider with 2.
 pub fn amass_orcs<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     amass(g, item.controller, item.object, &crate::tokens::ORC_ARMY, Subtype::Orc, N)
+}
+
+/// "Amass Slivers N" as a whole ability or spell effect: the Sliver Army token is `tokens::SLIVER_ARMY` (CR 701.47a). Lazotep
+/// Sliver prints it with 2.
+pub fn amass_slivers<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    amass(g, item.controller, item.object, &crate::tokens::SLIVER_ARMY, Subtype::Sliver, N)
 }

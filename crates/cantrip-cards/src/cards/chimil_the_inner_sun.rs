@@ -5,10 +5,7 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         triggers::YOUR_END_STEP,
-        |g, item| {
-            discover::discover(g, item.controller, 5)?;
-            Ok(())
-        },
+        discover::discover_n::<5>,
         "At the beginning of your end step, discover 5.",
     )],
     statics: &[static_ability(

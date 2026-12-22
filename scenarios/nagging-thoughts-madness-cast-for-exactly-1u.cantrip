@@ -1,0 +1,43 @@
+# Nagging Thoughts: "Madness {1}{U}". On turn 1 Bot1 casts Faithless Looting for {R} from Mox Ruby, with Mox Sapphire
+# and the Mountain also tapped into the pool, so exactly {1}{U} is left. Looting discards Nagging Thoughts and a Swamp;
+# Nagging Thoughts goes to exile and Bot1 casts it for {1}{U} with Mox Sapphire's blue and the Mountain's red. Its top
+# two cards are Lightning Bolt and Ancestral Recall: Bot1 takes the Bolt, the Recall goes to the graveyard.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Faithless Looting
+Nagging Thoughts
+Swamp
+Forest
+Island
+Island
+Lightning Bolt
+Ancestral Recall
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Nagging Thoughts; Swamp)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Ancestral Recall)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Sapphire
+Bot1.Hand = Forest; Island; Island; Lightning Bolt
+Bot1.Graveyard = Nagging Thoughts; Ancestral Recall; Faithless Looting; Swamp
+Exile.Count = 0

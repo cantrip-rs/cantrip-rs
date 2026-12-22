@@ -1,0 +1,44 @@
+# Backup 1 (CR 702.165a) on Mother of Runes: it gets the counter (2/2) and the granted dies trigger until end of turn (CR 702.165d).
+# Bot2 Bolts Mother in the same turn; when it dies its counter goes onto Enduring Bondwarden (1/2), the creature Bot1 controls.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mother of Runes
+Enduring Bondwarden
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Enduring Bondwarden.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mother of Runes
+Bot1.Battlefield.Enduring Bondwarden.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Enduring Bondwarden.Power = 1
+Bot1.Battlefield.Enduring Bondwarden.Toughness = 2

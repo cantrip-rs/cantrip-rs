@@ -1,0 +1,64 @@
+# Tempered Sliver: "Sliver creatures you control have 'Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.'"
+# Bot1's Tempered Sliver (cast turn 1 with three Moxes) does not reach Bot2's Quick Sliver: Quick attacks unblocked on turn 4, deals
+# 1 combat damage (20 -> 19 for Bot1) and stays a 1/1 with no counter.
+
+[Bot1 Deck]
+Tempered Sliver
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tempered Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Quick Sliver > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Battlefield.Quick Sliver.Power = 1
+Bot2.Battlefield.Quick Sliver.Toughness = 1

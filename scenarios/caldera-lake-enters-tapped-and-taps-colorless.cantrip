@@ -1,0 +1,21 @@
+# Caldera Lake: "This land enters tapped." (CR 614.1d) and "{T}: Add {C}." (CR 605.1a). Played on turn 1 it is tapped at once, so ability #1
+# is refused; on turn 3 it has untapped and taps for {C} for no life, and Bot1 stays at 20.
+[Bot1 Deck]
+Caldera Lake
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Caldera Lake.Play
+? Bot1.Battlefield.Caldera Lake.Tapped = true
+! Bot1.Battlefield.Caldera Lake.Activate(Ability: #1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Caldera Lake.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Life = 20
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Caldera Lake.Tapped = true

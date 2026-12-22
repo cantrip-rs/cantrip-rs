@@ -1,0 +1,70 @@
+# Kumena, Tyrant of Orazca: "Tap three untapped Merfolk you control: Draw a card." After Kumena draws by tapping three Merfolk, only
+# Kumena and one other Merfolk are untapped, so a second activation is refused: the cost needs three untapped Merfolk, not two.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Kumena, Tyrant of Orazca
+Mindspring Merfolk
+Mindspring Merfolk
+Mindspring Merfolk
+Mindspring Merfolk
+Island x20
+
+[Bot2 Deck]
+Mindspring Merfolk
+Island
+Island
+Island
+Plains
+Plains
+Plains
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kumena, Tyrant of Orazca.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kumena, Tyrant of Orazca.Activate(Ability: Tap three)
+Bot1.Choose(Mindspring Merfolk; Mindspring Merfolk; Mindspring Merfolk)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kumena, Tyrant of Orazca.Activate(Ability: Tap three; Cost: short)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Kumena, Tyrant of Orazca.Tapped = false
+Bot1.Library.Count = 19
+Bot1.Hand.Count = 1

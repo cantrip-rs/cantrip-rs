@@ -1,0 +1,17 @@
+{
+  "name": "Sapphire Dragon",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nWhenever this creature attacks or blocks, scry 2.",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Psionic Pulse",
+    "manaCost": "{2}{U}",
+    "type": "Instant — Adventure",
+    "oracleText": "Counter target noncreature spell. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

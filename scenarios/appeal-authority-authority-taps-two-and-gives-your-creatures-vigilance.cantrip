@@ -1,0 +1,57 @@
+# Authority, {1}{W}, from the graveyard only: it is refused from the hand with its mana there. Appeal is cast on turn 1. On turn 3 Bot1's own creatures
+# are refused as targets, both of Bot2's are tapped, and Bot1's Memnite attacks without tapping. Vigilance ends with the turn, and Bot2's creatures
+# never had it. The card is exiled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Memnite
+Ornithopter
+Plains
+Appeal // Authority
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Appeal // Authority.Cast(Ability: Authority)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Appeal // Authority.Cast(Bot1.Battlefield.Memnite; Ability: Appeal)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Appeal // Authority.Cast(Ability: Authority)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+? Stack.Authority.ManaValue = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = true
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+? Bot1.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Exile = Appeal // Authority

@@ -1,0 +1,6 @@
+{
+  "name": "Tales of the Ancestors",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each player with fewer cards in hand than the player with the most cards in hand draws cards equal to the difference.\nForetell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}

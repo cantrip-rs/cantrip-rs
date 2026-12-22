@@ -1,0 +1,63 @@
+# Forerunner of the Heralds: Artificial Evolution changes its text, "Merfolk" to "Elf" (CR 612.1, 612.2a), its type line too, so
+# Forerunner is an Elf Scout from then on and "another Merfolk you control enters" reads "another Elf you control enters". Turn 1
+# Bot1 declines the search. Turn 3 Artificial Evolution (an instant) changes Forerunner; Bot1 then casts Llanowar Elves, drawn that
+# turn, an Elf entering: one counter, a 4/3 (CR 603.6a). The word is read through Forerunner's own text as the trigger resolves.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Forerunner of the Heralds
+Artificial Evolution
+Island
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forerunner of the Heralds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Forerunner of the Heralds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Merfolk)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Forerunner of the Heralds.Subtypes = Elf; Scout
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forerunner of the Heralds.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Forerunner of the Heralds.Power = 4
+Bot1.Battlefield.Forerunner of the Heralds.Toughness = 3
+Bot1.Battlefield.Forerunner of the Heralds.Subtypes = Elf; Scout
+Bot1.Battlefield.Llanowar Elves.Power = 1

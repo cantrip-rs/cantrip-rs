@@ -1,0 +1,35 @@
+# Stronghold Rats {2}{B} 2/1 shadow (CR 702.28b): Bot2's Ornithopter has no shadow and cannot block it (CR 509.1b). Its combat damage
+# to Bot2 (18) makes each player discard a card (CR 603.2, 701.9): Bot1 chooses first (APNAP), Bot2 then chooses.
+
+[Bot1 Deck]
+Black Lotus
+Stronghold Rats
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stronghold Rats.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Stronghold Rats > Bot2)
+! Bot2.Block(Ornithopter > Stronghold Rats)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Choose(Island)
+Bot2.Choose(Island)
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6

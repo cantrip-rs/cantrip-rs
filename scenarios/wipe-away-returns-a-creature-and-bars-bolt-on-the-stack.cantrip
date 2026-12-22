@@ -1,0 +1,54 @@
+# Wipe Away (split second, CR 702.61a; return target permanent to its owner's hand, CR 608.2): Wall of Mist (a creature) goes
+# back to Bot2's hand, so the battlefield lists only Bot2's lands and Mox Ruby. While Wipe Away is on the stack Bot2 can't cast
+# Lightning Bolt at Bot1, though Bot2 has Mox Ruby untapped and a legal target. After it resolves Bolt is castable: Bot1 goes to 17.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Wipe Away
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Wall of Mist
+Lightning Bolt
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Wall of Mist.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Wipe Away.Cast(Bot2.Battlefield.Wall of Mist)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Stack = Wipe Away
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Island; Mox Sapphire; Mox Ruby
+? Bot2.Graveyard =
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17

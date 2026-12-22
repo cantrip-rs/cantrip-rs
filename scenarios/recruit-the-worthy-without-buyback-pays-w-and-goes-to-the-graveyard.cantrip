@@ -1,0 +1,28 @@
+# Recruit the Worthy cast without buyback pays only {W}: one Mox makes it, the pool is empty after, the token is made and
+# the card goes to the graveyard. The three other Moxen are still in hand, so the cost is not more than {W}.
+
+[Bot1 Deck]
+Recruit the Worthy
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Recruit the Worthy.Cast
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Recruit the Worthy
+Bot1.Hand = Mox Jet; Mox Sapphire; Mox Emerald; Ornithopter; Ornithopter
+Bot1.Battlefield = Mox Pearl; Soldier Token

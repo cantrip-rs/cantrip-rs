@@ -1,0 +1,54 @@
+# Shard of the Nightbringer {5}{B}{B}{B} 8/8 flying: "When this creature enters, if you cast it, target opponent loses half
+# their life, rounded up. You gain life equal to the life lost this way" (CR 603.4, 107.1a, 119.3). Maggot Carrier leaves
+# the three players at 19. Bot1 may not target itself and picks Bot3 over Bot2: half of 19 rounded up is 10, so Bot3 goes to
+# 9 and Bot1 to 29.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Mox Pearl
+Mox Emerald
+Maggot Carrier
+Shard of the Nightbringer
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maggot Carrier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shard of the Nightbringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 29
+Bot2.Life = 19
+Bot3.Life = 9
+Bot1.Battlefield.Shard of the Nightbringer.Subtypes = C’tan

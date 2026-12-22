@@ -1,0 +1,41 @@
+# Raven's Crime (CR 701.9a): target player discards a card. Cast from hand on turn 3 with a Swamp targeting Bot2 (7 -> 6
+# cards in hand; its turn 4 draw makes 7 again), then retraced on turn 5 with {B} from a Swamp and an Island from hand
+# discarded as the retrace cost, and Bot2 discards again (7 -> 6). Raven's Crime returns to the graveyard, the Island under
+# it.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Raven's Crime
+Island
+Island
+Island
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Raven's Crime.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Bot2.Hand.Count = 6
+? Turn = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Graveyard.Raven's Crime.Cast(Bot2)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot1.Graveyard = Raven's Crime; Island

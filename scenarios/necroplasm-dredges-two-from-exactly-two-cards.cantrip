@@ -1,0 +1,31 @@
+# Necroplasm's "Dredge 2" (CR 702.52a) replaces Bot1's turn 3 draw with exactly two cards in the library (CR 702.52b): the
+# Swamp and the Mountain are milled and the Necroplasm returns to hand.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Necroplasm
+Plains x4
+Forest
+Island
+Swamp
+Mountain
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Necroplasm; Plains)
+? Bot1.Library.Count = 2
+[T3 Bot1.Upkeep]
+Bot1.Accept
+? Turn = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Forest; Island; Necroplasm; Plains; Plains; Plains
+Bot1.Graveyard = Mountain; Swamp; Faithless Looting; Plains
+Bot1.Library.Count = 0

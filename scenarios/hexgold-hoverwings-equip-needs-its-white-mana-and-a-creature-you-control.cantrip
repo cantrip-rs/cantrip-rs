@@ -1,0 +1,45 @@
+# Hexgold Hoverwings, Equip {2}{W}: with only 3 black mana to spend, as much as the cost or more but one white short,
+# the equip is refused for its cost: the Equipment stays on its token. With one white mana more it is paid, and what is
+# left in the pool shows that exactly 3 were spent. Bot2's Ornithopter is refused as its target: equip takes only a
+# creature you control (CR 702.6a, 601.2h).
+
+[Bot1 Deck]
+Hexgold Hoverwings
+Black Lotus
+Black Lotus
+Memnite
+Mox Pearl
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hexgold Hoverwings.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hexgold Hoverwings.AttachedTo = Rebel Token
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}
+! Bot1.Battlefield.Hexgold Hoverwings.Activate(Bot2.Battlefield.Ornithopter; Ability: Equip)
+! Bot1.Battlefield.Hexgold Hoverwings.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+? Bot1.Battlefield.Hexgold Hoverwings.AttachedTo = Rebel Token
+? Bot1.Mana = {B}{B}{B}
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Hexgold Hoverwings.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hexgold Hoverwings.AttachedTo = Memnite

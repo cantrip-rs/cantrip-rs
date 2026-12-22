@@ -1,0 +1,48 @@
+# Singe-Mind Ogre {2}{B}{R} 3/2: "When this creature enters, target player reveals a card at random from their hand, then
+# loses life equal to that card's mana value" (CR 701.9b, 202.3). In a game of three, Bot1 picks Bot3. Of the seven cards in
+# its hand, with mana values from 0 to 6, the third is revealed: Hill Giant, mana value 4. Bot3 goes from 20 to 16 and keeps
+# the card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Singe-Mind Ogre
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island
+Lightning Bolt
+Hill Giant
+Counterspell
+Murder
+Force of Will
+Phyrexian Gargantua
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Singe-Mind Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Revealed = Hill Giant
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 16
+Bot3.Hand.Count = 7

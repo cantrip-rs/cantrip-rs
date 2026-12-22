@@ -1,0 +1,8 @@
+{
+  "name": "Groundskeeper",
+  "manaCost": "{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{G}: Return target basic land card from your graveyard to your hand."
+}

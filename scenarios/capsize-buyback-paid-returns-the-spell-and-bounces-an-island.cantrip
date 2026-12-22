@@ -1,0 +1,47 @@
+# Capsize costs {1}{U}{U} and buyback {3}: six mana with two blue (CR 702.27a). Two Islands give the UU, and four Moxen give
+# the other four. The payment is made, so Capsize goes to Bot1's hand as it resolves and Bot2's Island goes to its owner's hand.
+# A player is not a permanent, so Bot1 cannot target Bot2.
+
+[Bot1 Deck]
+Capsize
+Island
+Island
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Capsize.Cast(Bot2; Kicked: 1)
+Bot1.Hand.Capsize.Cast(Bot2.Battlefield.Island; Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Capsize; Ornithopter
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield.Island = (absent)
+Bot1.Battlefield = Island; Island; Mox Pearl; Mox Jet; Mox Sapphire; Mox Emerald

@@ -1,0 +1,67 @@
+# Shepherd of Heroes with a full party (CR 700.8c): Samut, Hazoret's Champion (Warrior Cleric) takes the Warrior role, Swashbuckler
+# Extraordinaire (Dragon Rogue Warrior) the Rogue, Fugitive Wizard the Wizard, and Shepherd of Heroes (Angel Cleric) the Cleric: four,
+# so Bot1 gains 8 (20 to 28). Samut and Swashbuckler are cast before the Shepherd, so the party is counted with all four on the
+# battlefield as the trigger resolves. Bot2 is untouched.
+
+[Bot1 Deck]
+Samut, Hazoret's Champion
+Swashbuckler Extraordinaire
+Fugitive Wizard
+Shepherd of Heroes
+Mox Jet
+Mox Pearl
+Mountain
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Samut, Hazoret's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swashbuckler Extraordinaire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shepherd of Heroes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 20

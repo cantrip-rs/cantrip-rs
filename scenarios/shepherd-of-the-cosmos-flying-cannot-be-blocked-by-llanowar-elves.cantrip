@@ -1,0 +1,55 @@
+# Shepherd of the Cosmos, foretold on turn 1 for {2} and cast from exile on turn 3 for {3}{W}; it has flying (its printed keyword). On
+# turn 5 it attacks Bot2 over Bot2's Llanowar Elves (1/1, no reach or flying). Bot2 cannot block it, so the refused block is
+# illegal (CR 509.1b), and Bot2 declines to block. Bot2 takes 3: 20 -> 17.
+
+[Bot1 Deck]
+Shepherd of the Cosmos
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shepherd of the Cosmos.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Shepherd of the Cosmos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Shepherd of the Cosmos > Bot2)
+! Bot2.Block(Llanowar Elves > Shepherd of the Cosmos)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Shepherd of the Cosmos.Power = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Exile =

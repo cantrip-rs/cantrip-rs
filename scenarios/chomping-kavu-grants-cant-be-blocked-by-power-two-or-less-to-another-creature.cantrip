@@ -1,0 +1,51 @@
+# Backup 1 (CR 702.165a) on another creature: Chomping Kavu puts its counter on Mother of Runes (2/2), which gains "can't be blocked
+# by creatures with power 2 or less" until end of turn (CR 509.1b). Wall of Wood has power 0, so the block is refused on turn three
+# and Mother hits Bot2 for two (18). On turn five the restriction is gone and the Wall blocks Mother as normal.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Chomping Kavu
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Chomping Kavu.Cast
+Bot1.Target(Mother of Runes)
+Bot1.Attack(Mother of Runes > Bot2)
+! Bot2.Block(Wall of Wood > Mother of Runes)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Mother of Runes.Keywords = CantBeBlockedByPowerTwoOrLess
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block(Wall of Wood > Mother of Runes)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Chomping Kavu.Keywords = CantBeBlockedByPowerTwoOrLess

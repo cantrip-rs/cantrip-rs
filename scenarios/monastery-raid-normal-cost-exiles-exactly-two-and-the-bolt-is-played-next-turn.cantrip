@@ -1,0 +1,62 @@
+# Monastery Raid cast for its mana cost {2}{R} on turn 1 (no Assassin has dealt damage, so freerunning is refused): the
+# freerunning cost was not paid, so exactly two cards, Lightning Bolt and Swamp, are exiled (CR 702.173a). Bot1 draws the
+# Island on turn 1 (the library's top card). On turn 4, Bot1's next turn, the exiled Swamp is played as the land drop and the
+# Bolt is cast from exile with Mox Ruby's red mana.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Monastery Raid
+Mountain
+Swamp
+Island
+Island
+Lightning Bolt
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Monastery Raid.Cast(Ability: Freerunning; X: 2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monastery Raid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Lightning Bolt; Swamp
+? Bot1.Library.Count = 15
+[T4 Bot1.Main1]
+Bot1.Exile.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Library.Count = 14
+Bot1.Graveyard = Lightning Bolt; Monastery Raid

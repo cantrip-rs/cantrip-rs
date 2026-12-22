@@ -1,0 +1,64 @@
+# Believe under Containment Priest: Bot1 chooses to put Angelic Wall onto the battlefield, but it wasn't cast, so Bot2's Priest exiles it
+# instead (CR 614.6). "If you don't, put it into your hand" asks what the player chose, not what then happened (CR 118.12), so the Wall
+# stays in exile beside Believe, and Bot1's hand is the Island drawn on turn 3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Reason // Believe
+Island
+Island
+Angelic Wall
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Containment Priest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reason // Believe.Cast(Ability: Reason)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Angelic Wall; Island | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Containment Priest.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Reason // Believe.Cast(Ability: Believe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Island
+Exile = Reason // Believe; Angelic Wall

@@ -1,0 +1,70 @@
+# Rathi Intimidator has fear (2/1, cast on turn 5 for {1}{B}{B}). On turn 7 it attacks Bot2, who controls a Balduvian Bears: a green,
+# nonartifact creature, which cannot block a creature with fear. The Intimidator deals 2 (Bot2 at 18). Without fear the Bears could
+# block, so the refusal fails and the break is caught.
+
+[Bot1 Deck]
+Rathi Intimidator
+Swamp
+Swamp
+Swamp
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Forest
+Swamp
+Balduvian Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rathi Intimidator.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Rathi Intimidator > Bot2)
+! Bot2.Block(Balduvian Bears > Rathi Intimidator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = EndCombat
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Rathi Intimidator.Tapped = true

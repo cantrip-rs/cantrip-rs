@@ -1,0 +1,8 @@
+{
+  "name": "Steelform Sliver",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sliver creatures you control get +0/+1."
+}

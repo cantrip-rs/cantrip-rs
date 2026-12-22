@@ -1,0 +1,8 @@
+{
+  "name": "Vampiric Sliver",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "All Sliver creatures have \"Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.\""
+}

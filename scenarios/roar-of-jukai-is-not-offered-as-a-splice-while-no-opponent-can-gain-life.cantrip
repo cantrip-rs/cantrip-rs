@@ -1,0 +1,42 @@
+# CR 119.7: "a cost that involves having that player gain life can't be paid" while they can't gain life. Under Bot2's
+# Leyline of Punishment ("Players can't gain life"), begun on the battlefield, Roar of Jukai can't be spliced onto
+# Kodama's Might, though Glacial Ray can.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Ruby
+Memnite
+Kodama's Might
+Roar of Jukai
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Leyline of Punishment
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Choose(Roar of Jukai)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield = Leyline of Punishment
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Hand = Glacial Ray; Island; Roar of Jukai

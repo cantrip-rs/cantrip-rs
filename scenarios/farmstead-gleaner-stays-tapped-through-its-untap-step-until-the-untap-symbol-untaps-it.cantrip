@@ -1,0 +1,51 @@
+# "This creature doesn't untap during your untap step" (CR 502.3) stops only that: having attacked on turn 3, Farmstead Gleaner is
+# still tapped on turn 5, and {2}, {Q} untaps it and puts a +1/+1 counter on it, for good. It then attacks as a 3/3, and untapping it
+# while it attacks doesn't take it out of combat (the ruling, CR 506.4): Bot2 takes 2, then 4.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Jet
+Mox Ruby
+Farmstead Gleaner
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Farmstead Gleaner.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Farmstead Gleaner.Activate(Cost: short)
+Bot1.Attack(Farmstead Gleaner)
+[T5 Bot1.Main1]
+? Bot2.Life = 18
+? Bot1.Battlefield.Farmstead Gleaner.Tapped = true
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Farmstead Gleaner.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Farmstead Gleaner.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Farmstead Gleaner.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Farmstead Gleaner)
+[T5 Bot1.DeclareAttackers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Farmstead Gleaner.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Farmstead Gleaner.Tapped = false
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Farmstead Gleaner.Power = 4
+Bot1.Battlefield.Farmstead Gleaner.Toughness = 4
+Bot1.Battlefield.Farmstead Gleaner.Counters.PlusOnePlusOne = 2

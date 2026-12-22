@@ -1,0 +1,53 @@
+# Double strike (CR 702.4b): Bot2's Savannah Lions blocks one Memnite, which deals its damage in the first combat damage step, so the Lions is dead
+# before it can strike back. The other Memnite is not blocked and deals 1 in each of the two steps.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Mountain
+Rage Reflection
+Memnite
+Memnite
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rage Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block(Savannah Lions > Memnite#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Savannah Lions = (absent)
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#2.Power = 1

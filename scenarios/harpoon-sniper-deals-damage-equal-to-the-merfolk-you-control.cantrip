@@ -1,0 +1,59 @@
+# Harpoon Sniper: "{W}, {T}: This creature deals X damage to target attacking or blocking creature, where X is the number of Merfolk
+# you control." On turn 4 Bot2's Grizzly Bears attacks; Bot1 controls Harpoon Sniper and Coral Merfolk (two Merfolk), so X is 2 and
+# the 2/2 Bears dies (CR 608.2h, 120.3). The Sniper is cast with three moxes on turn 1 so its {W} is untapped on turn 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Harpoon Sniper
+Coral Merfolk
+Forest x2
+Plains x15
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harpoon Sniper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Harpoon Sniper.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Harpoon Sniper.Tapped = true
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Grizzly Bears = (absent)

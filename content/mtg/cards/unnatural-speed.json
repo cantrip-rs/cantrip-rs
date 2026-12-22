@@ -1,0 +1,6 @@
+{
+  "name": "Unnatural Speed",
+  "manaCost": "{R}",
+  "type": "Instant — Arcane",
+  "oracleText": "Target creature gains haste until end of turn."
+}

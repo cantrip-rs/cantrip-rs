@@ -1,0 +1,52 @@
+# "{1}{B}{G}: Polukranos fights another target creature." (CR 701.14a): Polukranos, with six counters, fights Bot2's Raging
+# Goblin. Polukranos deals 6 to the Goblin, which dies. The Goblin deals 1 back, which is prevented, and that many counters
+# come off.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Polukranos, Unchained
+Forest
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Polukranos, Unchained.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Polukranos, Unchained.Activate(Bot2.Battlefield.Raging Goblin)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Polukranos, Unchained.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Polukranos, Unchained.Power = 5
+Bot2.Battlefield.Count = 1

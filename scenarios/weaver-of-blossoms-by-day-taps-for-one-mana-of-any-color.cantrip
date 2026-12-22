@@ -1,0 +1,43 @@
+# Weaver of Blossoms, the daybound front face (2/3, "{T}: Add one mana of any color."), cast with Black Lotus on turn 1. It
+# becomes day as it enters (CR 702.145d). Bot2 casts Black Lotus on turn 2, so it stays day: the turn-3 untap step makes it
+# night only when the last turn's player cast no spells (CR 732.2a). On turn 3 Weaver taps for {G}, one mana, not two.
+
+[Bot1 Deck]
+Black Lotus
+Weaver of Blossoms
+Forest x24
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+? Bot1.Battlefield.Weaver of Blossoms.Keywords = Daybound
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Weaver of Blossoms.Power = 2
+? Bot1.Battlefield.Weaver of Blossoms.Toughness = 3
+? Bot1.Battlefield.Weaver of Blossoms.Transformed = (absent)
+Bot1.Battlefield.Weaver of Blossoms.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Weaver of Blossoms.Power = 2
+Bot1.Battlefield.Weaver of Blossoms.Toughness = 3
+Bot1.Battlefield.Weaver of Blossoms.Keywords = Daybound
+Bot1.Battlefield.Weaver of Blossoms.Transformed = (absent)
+Bot1.Mana = {G}

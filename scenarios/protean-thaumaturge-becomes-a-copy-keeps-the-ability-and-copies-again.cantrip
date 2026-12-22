@@ -1,0 +1,69 @@
+# Protean Thaumaturge: "Whenever an enchantment you control enters, you may have this creature become a copy of another target
+# creature, except it has this ability." Turn 3: Exploration enters; the Thaumaturge itself is refused as the target, Bot2's
+# Grizzly Bears are legal, and it becomes the Bears. It still has the ability (CR 707.9a), so on turn 5, still the Bears because
+# no duration is stated, Fang of Shigeki (an enchantment creature) entering triggers it again and it copies the Fang. On turn 7
+# the ability is still there, and declined.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Protean Thaumaturge
+Memnite
+Exploration x2
+Fang of Shigeki
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Protean Thaumaturge.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+! Bot1.Target(Protean Thaumaturge)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Exploration; Grizzly Bears; Memnite
+? Bot1.Battlefield.Grizzly Bears.Colors = Green
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Target(Bot1.Battlefield.Fang of Shigeki)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Exploration; Fang of Shigeki; Fang of Shigeki; Memnite
+? Bot1.Battlefield.Fang of Shigeki#1.Keywords = Deathtouch
+? Bot1.Battlefield.Fang of Shigeki#2.Keywords = Deathtouch
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Memnite)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Exploration; Exploration; Fang of Shigeki; Fang of Shigeki; Memnite
+Bot2.Battlefield = Grizzly Bears

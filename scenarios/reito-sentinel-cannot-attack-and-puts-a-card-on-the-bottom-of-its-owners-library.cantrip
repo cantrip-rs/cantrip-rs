@@ -1,0 +1,64 @@
+# Reito Sentinel mills Bot2 three cards (one of its two abilities) and has defender (CR 702.3b): on turn 3 it can't attack,
+# though Memnite, which arrived with it, can. For {3} Shock from Bot2's graveyard goes to the bottom of Bot2's library, below
+# the two Islands left there; on turn 5 Black Lotus goes from Bot1's graveyard to the bottom of Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Reito Sentinel
+Memnite
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains x5
+
+[Bot2 Deck]
+Mountain x7
+Shock
+Forest
+Hill Giant
+Mountain
+Island x2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reito Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hill Giant; Forest; Shock
+? Bot1.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Reito Sentinel.Activate(Bot2.Graveyard.Shock)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library = Island; Island; Shock
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Reito Sentinel > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Reito Sentinel.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library = Plains; Plains; Black Lotus
+Bot2.Life = 19

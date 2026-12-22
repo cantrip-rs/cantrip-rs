@@ -1,0 +1,6 @@
+{
+  "name": "Honor of the Pure",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "White creatures you control get +1/+1."
+}

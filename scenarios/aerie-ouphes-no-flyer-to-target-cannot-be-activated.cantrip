@@ -1,0 +1,38 @@
+# Aerie Ouphes can target only a creature with flying (CR 601.2c): with a Phyrexian Walker, which has none, as the only other creature, the
+# ability cannot be activated at it, nor at the Ouphes itself, and the Ouphes stays.
+[Bot1 Deck]
+Aerie Ouphes
+Black Lotus
+Mox Pearl
+Mox Emerald
+Swamp x20
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aerie Ouphes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Aerie Ouphes.Activate
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Aerie Ouphes.Power = 3
+Bot1.Battlefield.Aerie Ouphes.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Phyrexian Walker.Damage = 0

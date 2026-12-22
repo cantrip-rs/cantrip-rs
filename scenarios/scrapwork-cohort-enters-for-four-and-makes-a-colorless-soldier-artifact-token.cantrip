@@ -1,0 +1,42 @@
+# Scrapwork Cohort: "When this creature enters, create a 1/1 colorless Soldier artifact creature token" (CR 111.4). Cast for {4}
+# with the four Moxen on turn 1 (CR 202.2: Mox Pearl, Mox Ruby, Mox Emerald and Mox Jet pay exactly four). Bot1 then has a 3/1
+# Cohort and one 1/1 colorless Soldier token, which is an artifact creature, and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Scrapwork Cohort
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scrapwork Cohort.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Scrapwork Cohort.Power = 3
+Bot1.Battlefield.Scrapwork Cohort.Toughness = 1
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Types = Artifact; Creature

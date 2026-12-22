@@ -19,7 +19,7 @@ fn plus_one_per_artificer_you_control_and_in_your_graveyard(view: &dyn LayerQuer
     let you = state.obj(source).controller;
     let artificer = view.words(source).subtype(Subtype::Artificer);
     let on_battlefield = state.battlefield().iter().filter(|&&id| state.obj(id).controller == you && view.chars(id).has_subtype(artificer)).count();
-    let in_graveyard = state.zone(Zone::graveyard(you)).iter().filter(|&&id| view.chars(id).has_subtype(artificer)).count();
+    let in_graveyard = state.graveyard_cards(you).filter(|&id| view.chars(id).has_subtype(artificer)).count();
     let n = (on_battlefield + in_graveyard) as i32;
     chars.power = chars.power.map(|v| v + n);
     chars.toughness = chars.toughness.map(|v| v + n);

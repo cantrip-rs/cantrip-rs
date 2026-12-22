@@ -1,0 +1,32 @@
+# Rise of the Dread Marn cast from hand for its printed cost {2}{B} (CR 601.2f) on turn 1, paid exactly by Mox Ruby, Mox Jet and Swamp. No
+# creature died this turn, so X = 0 and no token is created (CR 111.1): the card goes to Bot1's graveyard with only the two Moxen and the Swamp on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Swamp
+Rise of the Dread Marn
+Mountain x18
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rise of the Dread Marn.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Rise of the Dread Marn
+Exile =
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Zombie Berserker Token#1 = (absent)

@@ -1,0 +1,61 @@
+# Necroplasm's end step ability resolves though the Necroplasm has been destroyed in response, and uses the one +1/+1
+# counter it last had (CR 608.2h, 113.7a): Llanowar Elves (mana value 1) is destroyed, and the Memnite (0) and Grizzly Bears
+# (2) are not.
+
+[Bot1 Deck]
+Necroplasm
+Mox Jet
+Black Lotus
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Llanowar Elves
+Grizzly Bears
+Lightning Bolt
+Mountain
+Forest
+Mountain
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necroplasm.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Necroplasm)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Necroplasm; Black Lotus
+? Stack.Count = 1
+? Bot2.Battlefield = Forest; Grizzly Bears; Llanowar Elves; Mountain
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Memnite
+Bot2.Battlefield = Forest; Grizzly Bears; Mountain

@@ -1,0 +1,6 @@
+{
+  "name": "Knowledge Is Power",
+  "manaCost": "{3}{W}{U}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +X/+X, where X is the number of cards you've drawn this turn."
+}

@@ -1,0 +1,42 @@
+# Sightless Brawler bestowed for {4}{W} (CR 702.103) on Memnite, which is a 4/3 with the Aura's +3/+2 (CR 613.4c). The enchanted creature
+# can't attack alone (CR 508.1c): attacking with Memnite by itself is refused on turn 3, and Memnite attacking with Ornithopter (a
+# second attacker, cast on turn 1 for no mana) is a legal declaration, so Memnite's 4 damage reaches Bot2 (20 - 4 = 16).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Memnite
+Sightless Brawler
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sightless Brawler.Cast(Bot1.Battlefield.Memnite; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Memnite > Bot2; Alone: yes)
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Memnite.Tapped = true

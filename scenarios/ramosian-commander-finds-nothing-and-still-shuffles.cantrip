@@ -1,0 +1,74 @@
+# Ramosian Commander: its search finds nothing (CR 701.23b), but the library is still shuffled (CR 701.24a). Only Jhovall Queen and Overzealous Muscle are in
+# the library, and neither is on offer: Jhovall Queen has mana value 6 and Overzealous Muscle is not a Rebel.
+
+[Bot1 Deck]
+Ramosian Commander
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Jhovall Queen
+Overzealous Muscle
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Commander.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Commander.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Ramosian Commander.Tapped = true
+Bot1.Battlefield.Jhovall Rider = (absent)
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1

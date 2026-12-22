@@ -1,0 +1,48 @@
+# Retrace needs a land card discarded in addition (CR 702.81a). On turn 11 Bot1 has five lands, enough for {3}{G}{G}, but
+# its hand holds only Lightning Bolts, so Savage Conception cannot be cast from the graveyard and no second Beast is made.
+
+[Bot1 Deck]
+Forest
+Savage Conception
+Forest
+Island
+Island
+Forest
+Lightning Bolt
+Lightning Bolt x5
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Savage Conception.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+? Bot1.Hand.Count = 6
+! Bot1.Graveyard.Savage Conception.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Beast Token.Power = 3

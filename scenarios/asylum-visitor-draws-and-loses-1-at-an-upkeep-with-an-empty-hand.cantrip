@@ -1,0 +1,37 @@
+# Asylum Visitor (CR 603.4): "at the beginning of each player's upkeep, if that player has no cards in hand, you draw a card and you lose
+# 1 life". Bot1 casts all its cards on turn 1 (five Moxes free, Swamp played, Visitor paid with Mox Jet and Mox Ruby), so its hand is
+# empty at the start of its turn 3 upkeep: it draws and loses 1 life before the turn's own draw.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Asylum Visitor
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Asylum Visitor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Library.Count = 18
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Exile.Count = 0

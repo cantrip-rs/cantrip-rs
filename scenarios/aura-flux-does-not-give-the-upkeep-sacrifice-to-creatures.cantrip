@@ -1,0 +1,38 @@
+# Aura Flux gives the upkeep sacrifice only to other enchantments, so Savannah Lions gets no trigger, no payment is asked at its controller's upkeep, and the Lions stays (CR 613.1d, 613.1f).
+[Bot1 Deck]
+Aura Flux
+Savannah Lions
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Aura Flux.Types = Enchantment
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Aura Flux.Types = Enchantment

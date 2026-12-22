@@ -1,0 +1,50 @@
+# Clattering Augur: "{2}{B}{B}: Return this card from your graveyard to your hand" (CR 113.6m). Bot2 kills it with Lightning
+# Bolt on turn 2. On turn 3 Bot1 has {U}{U}{U}{U} and {B}, enough mana with one black too few, and is refused; with a second
+# {B} from a Swamp it returns the Augur to its hand, and {U}{U} is left.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Clattering Augur
+Black Lotus
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clattering Augur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clattering Augur)
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Clattering Augur
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Clattering Augur.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Clattering Augur.Activate
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Clattering Augur.Power = 1
+Bot1.Life = 19

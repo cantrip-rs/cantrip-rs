@@ -49,6 +49,22 @@ pub fn discover(g: &mut dyn Game, player: PlayerId, n: u32) -> Result<Option<u32
     Ok(discovered)
 }
 
+/// "Discover N" as a whole effect (CR 701.57a): its controller discovers N, and what was discovered is not asked about. The Hidden
+/// lands, Geological Appraiser, Trumpeting Carnosaur and Long-Range Sensor are among those that print it.
+pub fn discover_n<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    discover(g, item.controller, N)?;
+    Ok(())
+}
+
+/// "Discover X, where X is that spell's mana value" (CR 701.57a, 202.3e, 608.2h): the spell the trigger is about (its subject), read as
+/// the ability resolves with the X chosen for it counted, and as it last was if it has left the stack by then. Brass's
+/// Tunnel-Grinder and Monstrous Vortex print it.
+pub fn discover_that_spells_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = item.subject.object().map_or(0, |spell| g.mana_value(spell));
+    discover(g, item.controller, x)?;
+    Ok(())
+}
+
 /// "Whenever you discover" (CR 701.57b, 603.2): its controller discovered, once the process was complete, the library running out
 /// first included. The discover value is the trigger's `data[0]` (Curator of Sun's Creation's "discover again for the same value").
 pub fn you_discover(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {

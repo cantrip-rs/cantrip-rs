@@ -1,0 +1,38 @@
+# Wall of Lost Thoughts: the target may be its own controller. Bot1 targets itself on turn 3: its four cards under the drawn Swamp,
+# Mox Pearl, Mox Ruby, Mox Sapphire and Mox Jet, go to its own graveyard, and Bot1's library keeps its six Swamps (CR 701.17a).
+# Bot2's library is untouched.
+
+[Bot1 Deck]
+Wall of Lost Thoughts
+Island x6
+Swamp
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Swamp x6
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wall of Lost Thoughts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mox Jet; Mox Sapphire; Mox Ruby; Mox Pearl
+Bot1.Library.Count = 6
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 12

@@ -1,0 +1,55 @@
+# Restless Apparition: {W/B}{W/B}{W/B}: it gets +3/+3 until end of turn (CR 611.2a). Cast on turn 1 with Mox Jet, Mox Pearl and a
+# Swamp (the three hybrid symbols paid with black and white). On turn 3 the first Swamp is tapped in the upkeep, so the pump is
+# refused with {W}{B} alone, then paid once a second Swamp adds {B}: 2/2 becomes 5/5, the pool is empty afterwards, and on Bot2's turn 4 it is back to 2/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Restless Apparition
+Swamp x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Restless Apparition.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}
+! Bot1.Battlefield.Restless Apparition.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Restless Apparition.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Restless Apparition.Power = 5
+? Bot1.Battlefield.Restless Apparition.Toughness = 5
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Restless Apparition.Power = 2
+? Bot1.Battlefield.Restless Apparition.Toughness = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Restless Apparition.Power = 2
+Bot1.Battlefield.Restless Apparition.Toughness = 2
+Bot1.Battlefield.Restless Apparition.Counters.MinusOneMinusOne = (absent)

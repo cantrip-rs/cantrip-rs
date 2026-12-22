@@ -1,0 +1,66 @@
+# Once Bot2's Disenchant destroys Raph's Bravado on turn 4, the attacking Savannah Lions deals only 2 on turn 5 (Bot2 goes 19 -> 17).
+# On turn 3 the Lions was summoning sick and not attacking, and stayed at 2 power; the Ornithopter (0 power) gets +1 only while attacking.
+[Bot1 Deck]
+Raph's Bravado
+Ornithopter
+Black Lotus
+Savannah Lions
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Disenchant
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raph's Bravado.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Attack(Ornithopter > Bot2)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Raph's Bravado)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Raph's Bravado = (absent)
+
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Attack(Savannah Lions > Bot2)
+
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Disenchant

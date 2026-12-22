@@ -1,0 +1,12 @@
+{
+  "name": "Lu Bu, Master-at-Arms",
+  "manaCost": "{5}{R}",
+  "type": "Legendary Creature — Human Soldier Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "keywords": [
+    "Haste",
+    "Horsemanship"
+  ]
+}

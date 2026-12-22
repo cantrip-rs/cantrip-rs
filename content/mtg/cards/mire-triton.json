@@ -1,0 +1,11 @@
+{
+  "name": "Mire Triton",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Merfolk",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhen this creature enters, mill two cards and you gain 2 life. (To mill two cards, put the top two cards of your library into your graveyard.)",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

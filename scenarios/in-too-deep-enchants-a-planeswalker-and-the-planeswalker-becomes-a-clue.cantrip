@@ -1,0 +1,53 @@
+# In Too Deep (CR 303.4a): "Enchant creature, planeswalker, or Clue". Bot2's Liliana of the Veil (a planeswalker, not a creature) is a legal
+# host, so Bot1's cast on it is accepted on turn 5 with its UU from two Islands (the Swamps and Mox Jet pay Liliana for Bot2 on turn 4).
+# Liliana is then a colorless Clue artifact, no longer a planeswalker (CR 205.1a), and stays on the battlefield under Bot2's control.
+
+[Bot1 Deck]
+Island
+Island
+In Too Deep
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Mox Jet
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.In Too Deep.Cast(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.In Too Deep.AttachedTo = Liliana of the Veil
+? Bot2.Battlefield.Liliana of the Veil.Types = Artifact
+? Bot2.Battlefield.Liliana of the Veil.Subtypes = Clue
+? Bot2.Battlefield.Liliana of the Veil.Colors = (absent)
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; In Too Deep

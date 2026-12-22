@@ -1,0 +1,63 @@
+# Flayer of the Hatebound's trigger also covers another creature entering from your graveyard. Turn 1 Bot1 casts the Flayer (6 mana:
+# Black Lotus and three Moxen). Turn 3 Bot1 casts Stormbound Geist (2/2 flying, undying) with Mox Sapphire, Island and Mox Pearl,
+# then Bolts it with Mox Ruby (Bolt is the turn-3 draw). Undying returns the Geist with a +1/+1 counter as a 3/3 under Bot1's
+# control. That entry from Bot1's graveyard triggers the Flayer, which deals the Geist's power (3) to Bot2 (20 -> 17).
+[Bot1 Deck]
+Flayer of the Hatebound
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island
+Stormbound Geist
+Lightning Bolt
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flayer of the Hatebound.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stormbound Geist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormbound Geist.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Stormbound Geist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Stormbound Geist.Power = 3
+Bot1.Battlefield.Stormbound Geist.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Flayer of the Hatebound.Power = 4

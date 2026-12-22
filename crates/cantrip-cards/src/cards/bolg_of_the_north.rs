@@ -1,22 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::amass::amass;
-use cantrip_mechanics::{effects, history, select, targets, tokens, triggers};
+use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
-
-/// "When Bolg enters, you may sacrifice another creature. When you do, ..." (CR 701.21, 603.12): the sacrifice is a choice made as
-/// the ability resolves, not a cost, so a player with no other creature is not asked, and declining is the empty answer. The
-/// reflexive ability triggers only when a creature was sacrificed, and carries that creature's power as it last existed on the
-/// battlefield (the ruling): the old object the sacrifice's zone change in the history names, its pumps and counters included; a
-/// negative power is no damage.
-fn may_sacrifice_another_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let rule = select::another_creature_permanents(select::up_to(1));
-    let Some(&card) = effects::may_sacrifice(g, you, item.object, rule)?.objects().first() else { return Ok(()) };
-    let power = history::power_of_sacrificed_permanent(g, card).max(0) as u32;
-    let this = g.card_id(&CARD);
-    g.reflexive_trigger_counted(item.object, you, AbilityRef::delayed(this, 0), Target::None, power);
-    Ok(())
-}
 
 /// "When you do, Bolg deals damage equal to that creature's power to another target creature. If excess damage was dealt this way,
 /// amass Goblins X, where X is that excess damage." The damage is dealt by Bolg as he last existed if he has left (CR 608.2h), and
@@ -38,7 +23,7 @@ fn deal_damage_and_amass_the_excess(g: &mut dyn Game, item: &StackItem) -> Resul
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         triggers::THIS_ENTERS,
-        may_sacrifice_another_creature,
+        effects::may_sacrifice_another_creature_when_you_do_with_its_power,
         "When Bolg enters, you may sacrifice another creature. When you do, Bolg deals damage equal to that creature's power to another target creature. If excess damage was dealt this way, amass Goblins X, where X is that excess damage.",
     )],
     delayed: &[delayed_trigger(

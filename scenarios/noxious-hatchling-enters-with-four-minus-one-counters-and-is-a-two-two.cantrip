@@ -1,0 +1,31 @@
+# Noxious Hatchling (CR 122.1, 614.1c): it enters with four -1/-1 counters on it, so the 6/6 is a 2/2 with Wither. Bot1 pays
+# {3}{B/G} with Mox Jet (B) and Black Lotus for three black.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Noxious Hatchling
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Noxious Hatchling.Power = 2
+Bot1.Battlefield.Noxious Hatchling.Toughness = 2
+Bot1.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 4
+Bot1.Battlefield.Noxious Hatchling.Keywords = Wither

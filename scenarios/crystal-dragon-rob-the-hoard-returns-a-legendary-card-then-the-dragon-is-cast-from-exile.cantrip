@@ -1,0 +1,69 @@
+# Crystal Dragon // Rob the Hoard (CR 716): Rob the Hoard ({1}{W}) returns target artifact, enchantment, or legendary card from your
+# graveyard to your hand. Hildibrand Manderville (legendary, neither artifact nor enchantment) dies to Bot2's Bolt on turn 2; on
+# turn 3 Rob the Hoard returns it and the Dragon is exiled. On turn 7 the Dragon is cast from exile for {4}{W}{W}.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Hildibrand Manderville
+Plains
+Crystal Dragon
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hildibrand Manderville.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Hildibrand Manderville)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Crystal Dragon.Cast(Ability: Rob the Hoard; Hildibrand Manderville)
+Bot1.Pass
+Bot2.Pass
+? Exile = Crystal Dragon
+? Bot1.Graveyard.Count = 0
+
+? Bot1.Hand.Hildibrand Manderville.Power = 2
+
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Crystal Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Mana =
+Bot1.Battlefield.Crystal Dragon.Power = 4
+Bot1.Battlefield.Crystal Dragon.Keywords = Flying; Vigilance

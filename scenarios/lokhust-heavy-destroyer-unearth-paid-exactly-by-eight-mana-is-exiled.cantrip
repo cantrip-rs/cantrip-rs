@@ -1,0 +1,88 @@
+# Lokhust Heavy Destroyer: unearth {5}{B}{B}{B} (CR 702.84a) is paid exactly on turn 9 by Mox Pearl, Mox Sapphire, Mox Jet, Mox Emerald
+# and four Swamps. Its enters trigger makes Bot1 sacrifice a creature of its choice, and Bot1
+# has Memnite as well, so the Memnite is sacrificed and the Lokhust stays. It is exiled at the end step (CR 702.84a), and the Black Lotus
+# and Memnite are in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Lokhust Heavy Destroyer
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lokhust Heavy Destroyer.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Graveyard.Lokhust Heavy Destroyer.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+Bot1.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lokhust Heavy Destroyer.Power = 3
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Exile = Lokhust Heavy Destroyer
+Bot1.Graveyard = Memnite; Black Lotus

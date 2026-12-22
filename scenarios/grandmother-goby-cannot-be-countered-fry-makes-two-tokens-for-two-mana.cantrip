@@ -1,0 +1,51 @@
+# Grandmother Goby: the tokens equal the mana spent, here two: Fry costs {1}{R} and "can't be countered" (CR 101.2). Turn 3 Bot1 pays
+# with Mountain ({R}) and its Island ({1}) for Fry aimed at Bot2's Mindspring Merfolk (a blue creature). Fry resolves and the Merfolk dies,
+# and the Goby trigger makes exactly two 1/1 Merfolk tokens.
+
+[Bot1 Deck]
+Black Lotus
+Grandmother Goby
+Island
+Island
+Fry
+Mountain
+Opt
+Island x3
+Plains x14
+
+[Bot2 Deck]
+Mindspring Merfolk
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grandmother Goby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mindspring Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fry.Cast(Bot2.Battlefield.Mindspring Merfolk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island
+Bot1.Battlefield = Grandmother Goby; Island; Merfolk Token; Merfolk Token; Mountain

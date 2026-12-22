@@ -1,0 +1,59 @@
+# Chainweb Aracnir's enters trigger targets a creature with flying an opponent controls (CR 115.1, 702.9). Cast from hand
+# for {G} on turn 5, it is refused against Bot1's own flying Ornithopter and against Bot2's Llanowar Elves (no flying), and
+# it can target Bot2's Ornithopter. Bot2 has two Ornithopters so the choice is real. Cast from hand it is a 1/2 (no
+# counters), and its trigger deals 1 damage, its power, to the Ornithopter it picks: a 0/2 that survives with the damage.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Sol Ring
+Forest
+Chainweb Aracnir
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Chainweb Aracnir.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chainweb Aracnir.Keywords = Reach
+Bot1.Battlefield.Chainweb Aracnir.Power = 1
+Bot1.Battlefield.Chainweb Aracnir.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0

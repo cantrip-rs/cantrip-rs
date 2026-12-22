@@ -1,0 +1,72 @@
+# The Celestus makes it day as it enters. As night falls on turn 3 Bot1 gains 1 life, draws the Swamp and discards the
+# Plains. Its {3}, {T} ability can't be activated in the upkeep, though the three Moxes could pay for it; in Bot1's main
+# phase it turns night to day, which triggers it again: 1 life more, and Bot1 declines to draw, so discards nothing.
+# Bot1 cast no spell on turn 3, so night falls again on turn 4 (CR 732.2a): a third life.
+
+[Bot1 Deck]
+Black Lotus
+The Celestus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains
+Plains
+Swamp
+Forest
+Island x16
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Celestus.Cast
+? Bot1.Mana =
+? DayNight = (absent)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+? Bot1.Life = 20
+[T3 Bot1.Upkeep]
+? DayNight = Night
+! Bot1.Battlefield.The Celestus.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose()
+Bot1.Choose(Plains)
+? Bot1.Life = 21
+? Bot1.Hand = Plains; Swamp
+? Bot1.Graveyard = Plains; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.The Celestus.Activate(Ability: {3})
+? Bot1.Mana =
+? Bot1.Battlefield.The Celestus.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? DayNight = Day
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Life = 22
+? Bot1.Hand = Forest; Plains; Swamp
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+? DayNight = Night
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Hand = Forest; Plains; Swamp
+Bot1.Battlefield.The Celestus.Supertypes = Legendary

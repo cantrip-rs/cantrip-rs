@@ -1,0 +1,6 @@
+{
+  "name": "Walk the Plank",
+  "manaCost": "{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target non-Merfolk creature."
+}

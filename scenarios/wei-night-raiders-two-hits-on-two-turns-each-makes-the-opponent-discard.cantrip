@@ -1,0 +1,42 @@
+# Wei Night Raiders hits Bot2 on turn 3 (18) and again on turn 5 (16); each hit makes Bot2 discard a card of its choice (CR 603.2, 701.9).
+# Bot2 draws on turn 4 (7 in hand before turn 5's hit) and is at 6 after each discard; Bot1 keeps its hand at 5 through combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Wei Night Raiders
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wei Night Raiders.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Wei Night Raiders > Bot2)
+! Bot2.Block(Ornithopter > Wei Night Raiders)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Choose(Island)
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Attack(Wei Night Raiders > Bot2)
+! Bot2.Block(Ornithopter > Wei Night Raiders)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Choose(Island)
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 6

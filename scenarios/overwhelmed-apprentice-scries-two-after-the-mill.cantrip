@@ -1,0 +1,31 @@
+# Overwhelmed Apprentice: "Then you scry 2" (CR 701.22a). Bot1 looks at Mox Pearl and Mox Ruby, puts the Pearl on the bottom
+# and keeps the Ruby on top. The Swamp under them is not moved. Bot2 had already milled its two.
+
+[Bot1 Deck]
+Overwhelmed Apprentice
+Island
+Swamp x5
+Mox Pearl
+Mox Ruby
+Forest
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Overwhelmed Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+Bot1.Arrange(Mox Ruby | Mox Pearl)
+
+[Expect]
+Stack.Count = 0
+Bot1.Library = Mox Ruby; Forest; Plains; Mox Pearl
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,71 @@
+# Emerge {5}{G}{U} (CR 702.119a) takes only generic mana off, and no more than there is (CR 118.7a): Autochthon Wurm, mana
+# value 15, put onto the battlefield by Show and Tell on turn 1, is worth more than Lashweed Lurker's whole emerge cost, and
+# {G}{U} is still to pay. Five blue mana on turn 3 are refused for want of green; on turn 5 five green are refused for want of
+# blue, and with one blue added it is cast for {G}{U}, four green left over. "Target nonland permanent" may be Bot1's own
+# Gleemox, which goes on top of Bot1's library.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Autochthon Wurm
+Lashweed Lurker
+Gleemox x2
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Lashweed Lurker.Cast(Ability: Emerge; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Lashweed Lurker.Cast(Ability: Emerge; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Lashweed Lurker.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+Bot1.Target(Bot1.Battlefield.Gleemox#1)
+? Bot1.Mana = {G}{G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Autochthon Wurm; Show and Tell
+Bot1.Library.Top = Gleemox
+Bot1.Battlefield.Lashweed Lurker.Tapped = false

@@ -1,0 +1,6 @@
+{
+  "name": "Tolarian Winds",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Discard all the cards in your hand, then draw that many cards."
+}

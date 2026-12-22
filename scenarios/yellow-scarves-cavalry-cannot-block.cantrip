@@ -1,0 +1,42 @@
+# Yellow Scarves Cavalry can't block. Bot2's Memnite attacks on turn 4 and the Cavalry, on the battlefield since turn 3, is refused
+# as a blocker, so Bot1 takes the 1 damage: Bot1 goes to 19.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Yellow Scarves Cavalry
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Yellow Scarves Cavalry.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+[T4 Bot2.Main1]
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Yellow Scarves Cavalry > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot1.Battlefield.Yellow Scarves Cavalry.Power = 1

@@ -1,0 +1,17 @@
+# Gyruda can be chosen as companion when every card of the starting deck has an even mana value: Grizzly Bears (two), and
+# lands, whose zero is even (CR 702.139a, 202.3).
+
+[Bot1 Deck]
+Grizzly Bears
+Island x20
+
+[Bot1 Companion]
+Gyruda, Doom of Depths
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+
+[Expect]
+Bot1.Companion = Gyruda, Doom of Depths

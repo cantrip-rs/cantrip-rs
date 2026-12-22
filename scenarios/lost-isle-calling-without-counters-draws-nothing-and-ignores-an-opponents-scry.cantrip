@@ -1,0 +1,55 @@
+# "Whenever you scry": Bot2's Opt puts no verse counter on Bot1's enchantment. Exiled with none, it draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Lost Isle Calling
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island x25
+
+[Bot2 Deck]
+Island
+Opt
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lost Isle Calling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Lost Isle Calling.Counters.Verse = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Battlefield.Mox Sapphire#5.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Library.Count = 24
+Bot1.Battlefield.Lost Isle Calling.Activate
+[Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 24
+Exile = Lost Isle Calling

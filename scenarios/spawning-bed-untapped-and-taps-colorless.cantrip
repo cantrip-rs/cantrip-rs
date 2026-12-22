@@ -1,0 +1,20 @@
+# Spawning Bed: "{T}: Add {C}." (CR 605.1a), and it does not enter tapped. Played on turn 1 it is untapped, and on turn 3 it taps for one C.
+[Bot1 Deck]
+Spawning Bed
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spawning Bed.Play
+? Bot1.Battlefield.Spawning Bed.Tapped = false
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spawning Bed.Activate(Ability: #1)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Spawning Bed.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Spawning Bed.Tapped = true

@@ -1,0 +1,8 @@
+{
+  "name": "Tizerus Charger",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Pegasus",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Escape—{4}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\nThis creature escapes with your choice of a +1/+1 counter or a flying counter on it."
+}

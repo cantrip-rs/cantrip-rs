@@ -1,0 +1,42 @@
+# Fork copies Lifestream's Blessing, cast from hand with Memnite (power 1) as Bot1's only creature. The copy was not cast (CR 707.10), so no
+# creature's power was noted for it and it draws nothing; the spell itself draws one card.
+
+[Bot1 Deck]
+Lifestream's Blessing
+Memnite
+Black Lotus
+Black Lotus
+Mox Ruby
+Fork
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lifestream's Blessing.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fork.Cast(Stack.Lifestream's Blessing)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 1
+Bot1.Life = 20

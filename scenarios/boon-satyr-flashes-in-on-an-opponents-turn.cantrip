@@ -1,0 +1,27 @@
+# Boon Satyr's printed flash (CR 702.8a): Bot1 casts it in Bot2's main phase, with Bot2 the active player, for {1}{G}{G}, paid by Black
+# Lotus (Green) adding three green mana. It is a 4/2 Enchantment Creature - Satyr when it resolves.
+
+[Bot1 Deck]
+Black Lotus
+Boon Satyr
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Boon Satyr.Cast
+Bot1.Pass
+[T2 Bot2.End]
+? Bot1.Battlefield.Boon Satyr.Power = 4
+? Bot1.Battlefield.Boon Satyr.Toughness = 2
+? Bot1.Battlefield.Boon Satyr.Keywords = Flash
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Boon Satyr.Types = Enchantment; Creature
+Bot1.Battlefield.Boon Satyr.Power = 4
+Bot1.Battlefield.Boon Satyr.Toughness = 2

@@ -22,9 +22,7 @@ public enum ManaColor
 /// </para>
 /// <para>
 /// Generic, single-color, colorless, hybrid (two-color and monocolored, {2/W} and {C/W}), Phyrexian (and hybrid Phyrexian,
-/// {G/U/P}), and {X} symbols are
-/// modelled so far. Snow slots in as another symbol kind without disturbing callers that ask for
-/// <see cref="ManaValue"/> or <see cref="Colors"/>.
+/// {G/U/P}), snow, and {X} symbols are modelled.
 /// </para>
 /// </summary>
 public sealed class ManaCost
@@ -46,6 +44,12 @@ public sealed class ManaCost
     /// makes against <see cref="Colored"/>.
     /// </summary>
     public int Colorless;
+
+    /// <summary>
+    /// How many snow mana symbols {S} the cost has (CR 107.4h): each paid with one mana of any type from a snow source. Snow
+    /// is neither a color nor a type of mana, and a reduction of generic mana never touches it.
+    /// </summary>
+    public int Snow;
 
     /// <summary>
     /// Symbols with more than one printed way to pay them, in printed order: a two-color hybrid symbol (CR 107.4e),
@@ -83,11 +87,11 @@ public sealed class ManaCost
     /// change it for every other copy of the card and for the content set itself.
     /// </para>
     /// </summary>
-    public ManaCost Copy() => new() { Generic = Generic, Colored = [.. Colored], Colorless = Colorless, Hybrid = [.. Hybrid], X = X, Absent = Absent };
+    public ManaCost Copy() => new() { Generic = Generic, Colored = [.. Colored], Colorless = Colorless, Snow = Snow, Hybrid = [.. Hybrid], X = X, Absent = Absent };
 
     /// <summary>A cost reduced by up to <paramref name="generic"/> generic mana; colored symbols are never reduced (CR 601.2f).</summary>
     public ManaCost LessGeneric(int generic) =>
-        new() { Generic = Math.Max(0, Generic - Math.Max(0, generic)), Colored = [.. Colored], Colorless = Colorless, Hybrid = [.. Hybrid], X = X, Absent = Absent };
+        new() { Generic = Math.Max(0, Generic - Math.Max(0, generic)), Colored = [.. Colored], Colorless = Colorless, Snow = Snow, Hybrid = [.. Hybrid], X = X, Absent = Absent };
 
     /// <summary>
     /// The cost with another added to it (CR 601.2f, a cost increase): generic to generic, colored symbols appended.
@@ -102,6 +106,7 @@ public sealed class ManaCost
             Generic = Generic + other.Generic,
             Colored = [.. Colored, .. other.Colored],
             Colorless = Colorless + other.Colorless,
+            Snow = Snow + other.Snow,
             Hybrid = [.. Hybrid, .. other.Hybrid],
             X = X,
             Absent = Absent && other.IsFree,
@@ -110,8 +115,8 @@ public sealed class ManaCost
 
     /// <summary>
     /// The cost with another taken off it (CR 601.2f, a cost reduction): generic off generic and never below zero,
-    /// each colored or hybrid symbol removed once if the cost has it, and colorless off colorless and never below
-    /// zero. {X} is untouched.
+    /// each colored or hybrid symbol removed once if the cost has it, and colorless off colorless and snow off snow,
+    /// never below zero. {X} is untouched.
     /// </summary>
     public ManaCost Less(ManaCost other)
     {
@@ -134,6 +139,7 @@ public sealed class ManaCost
             Generic = Math.Max(0, Generic - other.Generic),
             Colored = colored,
             Colorless = Math.Max(0, Colorless - other.Colorless),
+            Snow = Math.Max(0, Snow - other.Snow),
             Hybrid = hybrid,
             X = X,
             Absent = Absent,
@@ -170,6 +176,8 @@ public sealed class ManaCost
     {
         Generic = Generic + Colored.Count + (colorlessToo ? Colorless : 0) + Hybrid.Count(symbol => symbol.LifeCost is null),
         Colorless = colorlessToo ? 0 : Colorless,
+        // What the mana is does not change where it came from: a snow symbol still takes a snow source's (CR 107.4h).
+        Snow = Snow,
         Hybrid = [.. Hybrid.Where(symbol => symbol.LifeCost is not null).Select(symbol => symbol.Relax(how))],
         X = X,
         Absent = Absent,
@@ -182,22 +190,22 @@ public sealed class ManaCost
     public ManaCost WithX(int value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value);
-        return new ManaCost { Generic = Generic + (X * value), Colored = [.. Colored], Colorless = Colorless, Hybrid = [.. Hybrid] };
+        return new ManaCost { Generic = Generic + (X * value), Colored = [.. Colored], Colorless = Colorless, Snow = Snow, Hybrid = [.. Hybrid] };
     }
 
     /// <summary>
-    /// Mana value (CR 202.3): generic plus one per colored, colorless or hybrid symbol (CR 202.3d), a hybrid symbol
+    /// Mana value (CR 202.3): generic plus one per colored, colorless, snow or hybrid symbol (CR 202.3d), a hybrid symbol
     /// counting its largest component, 2 for {2/W} (CR 202.3f). {X} counts as zero, which is right everywhere but on
     /// the stack (CR 202.3e).
     /// </summary>
-    public int ManaValue => Generic + Colored.Count + Colorless + Hybrid.Sum(symbol => symbol.ManaValue);
+    public int ManaValue => Generic + Colored.Count + Colorless + Snow + Hybrid.Sum(symbol => symbol.ManaValue);
 
     public bool HasX => X > 0;
 
     /// <summary>
     /// Nothing to pay: true for {0} and for no cost alike. Whether there is a cost at all is <see cref="Absent"/>.
     /// </summary>
-    public bool IsFree => Generic == 0 && Colored.Count == 0 && Colorless == 0 && Hybrid.Count == 0 && X == 0;
+    public bool IsFree => Generic == 0 && Colored.Count == 0 && Colorless == 0 && Snow == 0 && Hybrid.Count == 0 && X == 0;
 
     /// <summary>
     /// The colors of a card with this cost (CR 202.2); a hybrid symbol is both of its colors (CR 107.4e), and a
@@ -306,6 +314,13 @@ public sealed class ManaCost
             return;
         }
 
+        // The snow mana symbol, {S} (CR 107.4h): one mana of any type from a snow source.
+        if (symbol == "S")
+        {
+            cost.Snow++;
+            return;
+        }
+
         // A Phyrexian mana symbol, {B/P} (CR 107.4f): one mana of its color, or 2 life, pays it. Monocolored hybrid
         // ({2/W}) shares the slash too but is a different cost, so it is still refused rather than read as one of these.
         if (symbol.Length == 3 && symbol[1] == '/' && symbol[2] == 'P' && ColorOf(symbol[0]) is { } phyrexian)
@@ -352,7 +367,7 @@ public sealed class ManaCost
             : throw new ManaCostFormatException(
                 input,
                 position,
-                $"'{{{symbol}}}' is not a supported mana symbol. Generic, single-color, colorless, hybrid, Phyrexian, and {{X}} symbols only so far."));
+                $"'{{{symbol}}}' is not a supported mana symbol. Generic, single-color, colorless, hybrid, Phyrexian, snow, and {{X}} symbols only."));
     }
 
     private static ManaColor? ColorOf(char letter) => letter switch
@@ -367,7 +382,7 @@ public sealed class ManaCost
 
     /// <summary>
     /// Renders back to oracle notation: {X} first, then generic, then colored in printed order, then colorless, then
-    /// hybrid. No cost at all renders as nothing, and a cost of zero as <c>{0}</c>, so the two stay distinct wherever
+    /// snow, then hybrid. No cost at all renders as nothing, and a cost of zero as <c>{0}</c>, so the two stay distinct wherever
     /// the string goes.
     /// </summary>
     public override string ToString()
@@ -401,6 +416,11 @@ public sealed class ManaCost
         for (int i = 0; i < Colorless; i++)
         {
             text.Append("{C}");
+        }
+
+        for (int i = 0; i < Snow; i++)
+        {
+            text.Append("{S}");
         }
 
         foreach (ManaSymbol symbol in Hybrid)

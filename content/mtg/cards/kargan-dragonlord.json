@@ -1,0 +1,12 @@
+{
+  "name": "Kargan Dragonlord",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Level up {R} ({R}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 4-7\n4/4\nFlying\nLEVEL 8+\n8/8\nFlying, trample\n{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

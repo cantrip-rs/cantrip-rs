@@ -1,0 +1,53 @@
+# Ruin (aftermath, {1}{R}{R}, CR 702.127a): on turn 3 Bot1 casts Ruin from its graveyard, aiming it at Bot2's Aegis Turtle (0/5).
+# Bot1 controls two lands, Mountain and the tapped Forest Road fetched, so Ruin deals 2 to the Turtle. Ruin resolves,
+# and the split card is exiled afterwards, not returned to the graveyard, with colours green and red, both halves together.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mountain
+Road // Ruin
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Road // Ruin.Cast(Ability: Road)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Road // Ruin.Cast(Bot2.Battlefield.Aegis Turtle; Ability: Ruin)
+? Stack.Ruin.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Aegis Turtle.Damage = 2
+Bot1.Exile.Road // Ruin.Colors = Green; Red

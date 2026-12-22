@@ -1,0 +1,31 @@
+# Tasha's Hideous Laughter against a library of four Counterspells (total mana value 8, short of 20): the opponent exiles every
+# card and stops with the library empty.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Tasha's Hideous Laughter
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x8
+Counterspell x4
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tasha's Hideous Laughter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 0
+Stack.Count = 0

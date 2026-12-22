@@ -1,0 +1,72 @@
+# Sage of the Beyond {5}{U}{U} cast from hand on Bot1's turn 5 with seven mana (three Mox Sapphires, Mox Jet, three Islands). Once it is
+# on the battlefield, Bot1's spells cast from anywhere other than its hand cost {2} less (CR 601.2f): Jarl of the Forsaken, foretold on
+# turn 1 for {2}, is cast from exile on turn 7 for its foretell cost {1}{B}, which becomes {B}. Only Mox Jet is activated, so the cast
+# succeeds only if the reduction applied. Bot2 plays nothing.
+
+[Bot1 Deck]
+Sage of the Beyond
+Jarl of the Forsaken
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Jarl of the Forsaken.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Sage of the Beyond.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Jarl of the Forsaken.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Sage of the Beyond.Power = 5
+Bot1.Battlefield.Sage of the Beyond.Toughness = 5
+Bot1.Battlefield.Jarl of the Forsaken.Power = 3
+Exile =

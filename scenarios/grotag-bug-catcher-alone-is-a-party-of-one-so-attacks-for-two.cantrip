@@ -1,0 +1,46 @@
+# Grotag Bug-Catcher (Goblin Warrior, {1}{R}, 1/2, trample): "Whenever this creature attacks, it gets +1/+0 until end of turn for each
+# creature in your party." Grotag is a Warrior, so alone it is the whole party of one: +1/+0 makes it a 2/2 attacker. Bot2 has no
+# creature to block, so two damage goes through: 20 to 18.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Grotag Bug-Catcher
+Mountain
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grotag Bug-Catcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grotag Bug-Catcher > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grotag Bug-Catcher.Keywords = Trample

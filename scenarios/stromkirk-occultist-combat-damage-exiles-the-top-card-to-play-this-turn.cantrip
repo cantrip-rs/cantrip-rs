@@ -1,0 +1,41 @@
+# Stromkirk Occultist: "Whenever this creature deals combat damage to a player, exile the top card of your library. Until end of turn, you
+# may play that card" (CR 603.1, 406.3, 611.2). On turn 3 it deals 3 trample damage unblocked (Bot2 to 17) and exiles Ornithopter, which
+# Bot1 casts for free in its second main phase.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Stromkirk Occultist
+Island
+Island
+Island
+Island
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stromkirk Occultist.Cast
+Bot1.Pass
+
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Stromkirk Occultist > Bot2)
+
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Exile.Count = 1
+Bot1.Exile.Ornithopter.Cast
+? Exile.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 5

@@ -1,0 +1,48 @@
+# Tundra Fumarole (CR 107.4h, 106.3, 601.2h): paid on turn 5 by three Snow-Covered lands (two Mountains for {R}{R}, one Island for
+# {1}), so three {S} were spent and {C}{C}{C} is added: the most a three-mana spell can make. The three colorless mana are in the pool
+# in the second main phase, and gone on Bot2's turn. Memnite (Bot2's) takes 4 and dies.
+
+[Bot1 Deck]
+Snow-Covered Mountain
+Snow-Covered Mountain
+Snow-Covered Island
+Tundra Fumarole
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Battlefield.Snow-Covered Mountain#2.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Tundra Fumarole.Cast(Target: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+? Bot1.Mana = {C}{C}{C} lasting {C}{C}{C}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Mana = {C}{C}{C} lasting {C}{C}{C}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20

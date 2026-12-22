@@ -1,0 +1,8 @@
+{
+  "name": "Scuttling Sliver",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Sliver Trilobite",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sliver creatures you control have \"{2}: Untap this creature.\""
+}

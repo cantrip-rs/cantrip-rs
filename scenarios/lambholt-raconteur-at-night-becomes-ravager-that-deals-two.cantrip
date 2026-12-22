@@ -1,0 +1,50 @@
+# Lambholt Ravager at night (CR 702.145c, 732.1): Bot2 casts nothing on turn 2, so turn 3 is night. The Raconteur turns over into Lambholt
+# Ravager (4/4, Nightbound) and the front is gone. Its cast trigger deals 2 damage to each opponent: Bot1's Black Lotus takes Bot2 from 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lambholt Raconteur
+Mountain
+Mountain
+Mountain
+Llanowar Elves
+Mountain x24
+
+[Bot2 Deck]
+Black Lotus
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lambholt Raconteur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Lambholt Ravager.Power = 4
+? Bot1.Battlefield.Lambholt Ravager.Toughness = 4
+? Bot1.Battlefield.Lambholt Ravager.Keywords = Nightbound
+? Bot1.Battlefield.Lambholt Ravager.Transformed = true
+? Bot1.Battlefield.Lambholt Raconteur = (absent)
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot1.Battlefield.Lambholt Ravager.Power = 4
+Bot1.Battlefield.Lambholt Ravager.Toughness = 4
+Bot1.Battlefield.Lambholt Ravager.Transformed = true
+Bot2.Life = 18

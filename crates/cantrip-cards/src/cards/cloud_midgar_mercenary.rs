@@ -18,11 +18,16 @@ fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// "As long as Cloud is equipped, if a triggered ability of Cloud or an Equipment attached to it triggers, that ability
 /// triggers an additional time." (CR 603.2d): a triggered ability of a permanent as it is when the ability triggers, so
 /// no matter who controls the Equipment (the text says no "you control"), the Equipment must be attached to Cloud now, and Cloud equipped now. An ability Cloud is granted (an Equipment's
-/// "has ..." text) is Cloud's own; an Equipment attached to another creature is not covered.
+/// "has ..." text) is Cloud's own; an Equipment attached to another creature is not covered. An ability that looks back on its event
+/// (CR 603.10a: "whenever equipped creature dies") is asked of Cloud and the Equipment as they were just before it: Cloud's
+/// last-known Equipment if he left, and what the Equipment's own row says it was on, which leaving does not change.
 fn triggers_again(q: &dyn Query, asker: &Asker, _: &Event, triggering: &Triggering) -> bool {
     triggering.permanent
-        && attach::is_equipped(q, asker.source)
-        && (triggering.source == asker.source || (q.attached_to(triggering.source) == Some(asker.source) && is_equipment(q, triggering.source)))
+        && if triggering.source == asker.source {
+            !attach::equipment_last_attached_to(q, asker.source).is_empty()
+        } else {
+            q.obj(triggering.source).attached_to == Some(asker.source) && is_equipment(q, triggering.source)
+        }
 }
 
 pub static CARD: CardDef = CardDef {

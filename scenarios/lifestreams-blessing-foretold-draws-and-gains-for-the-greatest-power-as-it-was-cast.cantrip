@@ -1,0 +1,63 @@
+# Lifestream's Blessing is cast from exile for {4}{G}, five mana without green being refused, while Bot1's greatest power is Accorder Paladin's 3; Bot2's Shivan Dragon (5) is not Bot1's.
+# Bot2 kills the Paladin in response, but X was fixed as the spell was cast (CR 601.2i): Bot1 draws three cards and gains 6 life.
+
+[Bot1 Deck]
+Lifestream's Blessing
+Accorder Paladin
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Shivan Dragon
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lifestream's Blessing.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Lifestream's Blessing.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Exile.Lifestream's Blessing.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Accorder Paladin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Accorder Paladin.Power = 3
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Life = 26

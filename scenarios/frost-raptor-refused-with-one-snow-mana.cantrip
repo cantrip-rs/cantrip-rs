@@ -1,0 +1,42 @@
+# {S}{S} needs two snow mana: with one Snow-Covered Island and two basic Islands pooled, Frost Raptor's shroud activation is refused
+# and it keeps only its flying (CR 107.4h).
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Sapphire
+Mox Jet
+Frost Raptor
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frost Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Battlefield.Frost Raptor.Activate(Cost: short)
+? Bot1.Battlefield.Frost Raptor.Keywords = Flying
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Frost Raptor.Keywords = Flying
+Bot1.Battlefield.Frost Raptor.Power = 2

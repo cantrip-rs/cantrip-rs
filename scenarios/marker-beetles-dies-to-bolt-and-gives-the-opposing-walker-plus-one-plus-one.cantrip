@@ -1,0 +1,50 @@
+# Marker Beetles {1}{G}{G} (2/3) is paid for by Black Lotus (Green, three mana) on turn 1, with Bot1's own Ornithopter (0/2) beside it.
+# Bot2's Bolt kills it; its trigger ("target creature") refuses Bot2's Mox Ruby (no creature) and chooses Bot2's Phyrexian Walker (0/3)
+# over Bot1's own Ornithopter, which is also a legal target: +1/+1 makes the Walker 1/4 on turn 2, and it is 0/3 again on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Marker Beetles
+Ornithopter
+Forest x4
+Forest x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Mountain x16
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Marker Beetles.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Marker Beetles)
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = 1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 4
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Bot1.Graveyard = Marker Beetles; Black Lotus
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

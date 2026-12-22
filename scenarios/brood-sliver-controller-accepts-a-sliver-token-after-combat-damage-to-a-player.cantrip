@@ -1,0 +1,55 @@
+# "Whenever a Sliver deals combat damage to a player, its controller may create a 1/1 colorless Sliver creature token" (CR
+# 510.2, 603.2, 111.1): Bot1's Brood Sliver (3/3) attacks Bot2 unblocked on turn 3 and deals 3 (20 to 17). Bot1 accepts,
+# and gets one 1/1 colorless Sliver token.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Brood Sliver
+Forest x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Brood Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Brood Sliver > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.EndCombat]
+? Bot1.Battlefield.Sliver Token.Power = 1
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Sliver Token.Power = 1
+Bot1.Battlefield.Sliver Token.Toughness = 1

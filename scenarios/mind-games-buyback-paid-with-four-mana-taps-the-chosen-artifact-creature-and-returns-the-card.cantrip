@@ -1,0 +1,39 @@
+# Mind Games with buyback paid: {U} plus buyback {2}{U} is four mana with two blue (two Islands, Mox Ruby, Mox Emerald). Bot1 targets
+# Bot2's Memnite, an artifact creature (CR 115.1, 701.26a). A player is refused: Mind Games targets an artifact, creature or land,
+# not a player. The card returns to Bot1's hand (CR 702.27a).
+
+[Bot1 Deck]
+Island x2
+Mox Ruby
+Mox Emerald
+Mind Games
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Mind Games.Cast(Bot2; Kicked: 1)
+Bot1.Hand.Mind Games.Cast(Bot2.Battlefield.Memnite; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Mind Games
+Bot2.Battlefield.Memnite.Tapped = true

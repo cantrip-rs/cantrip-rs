@@ -1,0 +1,9 @@
+{
+  "name": "Darksteel Relic",
+  "manaCost": "{0}",
+  "type": "Artifact",
+  "oracleText": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+  "keywords": [
+    "Indestructible"
+  ]
+}

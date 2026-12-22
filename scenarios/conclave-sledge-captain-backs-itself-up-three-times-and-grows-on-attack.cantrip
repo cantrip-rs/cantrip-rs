@@ -1,0 +1,56 @@
+# Three backup 1 triggers (CR 702.165a) targeting Conclave Sledge-Captain itself: it gets three counters (4/4 -> 7/7) and keeps its
+# printed trample and damage counter ability. On turn 7 it attacks unblocked for seven: Bot2 goes to 13 and the one printed instance
+# puts seven counters on it, so it ends with ten counters and is 14/14.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Conclave Sledge-Captain
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Conclave Sledge-Captain.Cast
+Bot1.Target(Conclave Sledge-Captain)
+Bot1.Target(Conclave Sledge-Captain)
+Bot1.Target(Conclave Sledge-Captain)
+[T7 Bot1.Main1]
+Bot1.Attack(Conclave Sledge-Captain > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Conclave Sledge-Captain.Counters.PlusOnePlusOne = 10
+Bot1.Battlefield.Conclave Sledge-Captain.Power = 14
+Bot1.Battlefield.Conclave Sledge-Captain.Toughness = 14
+Bot1.Battlefield.Conclave Sledge-Captain.Keywords = Trample

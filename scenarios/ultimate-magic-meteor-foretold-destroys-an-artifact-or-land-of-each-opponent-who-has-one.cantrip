@@ -1,0 +1,75 @@
+# Ultimate Magic: Meteor, cast from exile for {5}{R} on turn 5 of a game of four; seven mana without red do not pay it. It deals 7 damage to
+# each creature, Bot1's Memnite too; Wall of Stone (0/8) survives. For Bot2 Bot1 can't choose Glorious Anthem, an enchantment, and takes Mox
+# Jet over the Swamp; for Bot3 it takes the Island over Mox Pearl; Bot4 has neither and is skipped. The chosen two are destroyed.
+
+[Bot1 Deck]
+Ultimate Magic: Meteor
+Mox Emerald
+Mox Jet
+Black Lotus
+Black Lotus
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Glorious Anthem
+Swamp x20
+
+[Bot3 Deck]
+Mox Pearl
+Island x20
+
+[Bot4 Deck]
+Black Lotus
+Mox Ruby
+Wall of Stone
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ultimate Magic: Meteor.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot4.Main1]
+Bot4.Hand.Black Lotus.Cast
+Bot4.Battlefield.Black Lotus.Activate(Color: Red)
+Bot4.Hand.Wall of Stone.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Exile.Ultimate Magic: Meteor.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Ultimate Magic: Meteor.Cast
+Bot1.Pass
+? Bot1.Mana = {G}{G}
+Bot2.Pass
+Bot3.Pass
+Bot4.Pass
+! Bot1.Choose(Glorious Anthem)
+Bot1.Choose(Mox Jet)
+Bot1.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet
+Bot2.Battlefield = Glorious Anthem; Swamp
+Bot3.Battlefield = Mox Pearl
+Bot4.Battlefield = Wall of Stone
+Bot4.Battlefield.Wall of Stone.Damage = 7

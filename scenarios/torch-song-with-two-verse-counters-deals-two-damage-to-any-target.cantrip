@@ -1,0 +1,66 @@
+# Two verse counters are 2 damage. "Any target" is a creature here, Bot2's 0/4 Yoked Ox, and not its Mox. Three white
+# mana do not pay {2}{R}; two of them and a red one do.
+
+[Bot1 Deck]
+Black Lotus
+Torch Song
+Mox Pearl
+Plains
+Mox Ruby
+Plains
+Plains
+Plains x25
+
+[Bot2 Deck]
+Plains
+Yoked Ox
+Mox Sapphire
+Swamp x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Torch Song.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Torch Song.Counters.Verse = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+! Bot1.Battlefield.Torch Song.Activate(Yoked Ox; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Torch Song.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Torch Song.Activate(Yoked Ox)
+? Bot1.Mana = {W}
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Yoked Ox.Damage = 2
+Bot2.Life = 20
+Bot1.Graveyard = Torch Song; Black Lotus

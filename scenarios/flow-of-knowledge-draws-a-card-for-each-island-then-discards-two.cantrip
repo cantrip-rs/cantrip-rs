@@ -1,0 +1,41 @@
+# Flow of Knowledge {4}{U}: "Draw a card for each Island you control, then discard two cards." Two Islands are controlled when it resolves
+# (played on turns 1 and 3), so two cards are drawn; then two of the four in hand are discarded. Mox Sapphire, Mox Pearl, Mox Jet and the
+# two Islands pay {4}{U}. The hand before the discard is Mountain, Swamp, Plains and Forest; Mountain and Swamp are chosen.
+
+[Bot1 Deck]
+Flow of Knowledge
+Island
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mountain
+Swamp
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flow of Knowledge.Cast
+Bot1.Choose(Mountain; Swamp)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Hand = Forest; Plains
+Bot1.Graveyard.Count = 3

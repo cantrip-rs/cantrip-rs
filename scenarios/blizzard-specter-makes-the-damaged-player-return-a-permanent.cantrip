@@ -1,0 +1,39 @@
+# Blizzard Specter (CR 702.9b, 510.2, 700.2): a flyer connects, and Bot1 chooses the return mode. Bot2 then chooses which permanent
+# it controls returns to its owner's hand (the Ornithopter, not the Island it played), so Bot2 keeps the Island on the battlefield.
+
+[Bot1 Deck]
+Blizzard Specter
+Black Lotus
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blizzard Specter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blizzard Specter > Bot2)
+Bot1.Modes(That player returns a permanent they control to its owner's hand.)
+Bot2.Choose(Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Island
+Bot2.Hand.Count = 7

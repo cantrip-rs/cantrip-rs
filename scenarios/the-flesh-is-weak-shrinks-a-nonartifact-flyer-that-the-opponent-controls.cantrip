@@ -1,0 +1,44 @@
+# The Flesh Is Weak: "Nonartifact creatures get -1/-1" (CR 613.4c, 611.3a) applies to Bot2's Battlefield Raptor (1/2, nonartifact flyer), which
+# is 0/1 once the enchantment is out. The Raptor is not an artifact, so the artifact clause cannot be what keeps it from shrinking.
+[Bot1 Deck]
+Black Lotus
+The Flesh Is Weak
+Island
+Swamp
+Plains
+Plains x20
+
+[Bot2 Deck]
+Battlefield Raptor
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Battlefield Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Battlefield Raptor.Power = 1
+? Bot2.Battlefield.Battlefield Raptor.Toughness = 2
+
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The Flesh Is Weak.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Battlefield Raptor.Power = 0
+? Bot2.Battlefield.Battlefield Raptor.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.The Flesh Is Weak.Types = Enchantment
+Bot2.Battlefield.Battlefield Raptor.Power = 0
+Bot2.Battlefield.Battlefield Raptor.Toughness = 1

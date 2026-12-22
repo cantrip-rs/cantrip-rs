@@ -1,0 +1,48 @@
+# Ice-Fang Coatl, cast with flash in Bot2's turn (CR 702.8a), draws a card as it enters. It has deathtouch "as long as you control at least
+# three other snow permanents" (CR 611.3a): with two others (Bot2's Snow-Covered Forest is not Bot1's, the Coatl itself is not "other")
+# it has flash and flying alone; the third, Bot1's second Icehide Golem, gives it deathtouch.
+
+[Bot1 Deck]
+Snow-Covered Island
+Mox Emerald
+Mox Sapphire
+Ice-Fang Coatl
+Icehide Golem
+Icehide Golem
+Island
+Island x20
+
+[Bot2 Deck]
+Snow-Covered Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Icehide Golem.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Snow-Covered Forest.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ice-Fang Coatl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Ice-Fang Coatl.Keywords = Flash; Flying
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Hand.Icehide Golem.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ice-Fang Coatl.Keywords = Deathtouch; Flash; Flying
+Bot1.Hand.Count = 3

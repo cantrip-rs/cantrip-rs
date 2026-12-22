@@ -1,0 +1,78 @@
+# Pixie Dust (CR 601.2c, 611.2a, 716.3): "Up to three target creatures gain flying until end of turn." On turn 5 there are four
+# creatures: Bot1's Grizzly Bears and Savannah Lions, and Bot2's Grizzly Bears and Savannah Lions. The cast with four targets is
+# refused: at most three are allowed (CR 601.2c). With Bot1's two creatures and Bot2's Bears chosen, those three gain flying and
+# Moonshae Pixie goes to exile (CR 716.3d). Bot2's Bears is cast on turn 2 (Mox Emerald and Forest pay {1}{G}); Bot2's Lions on turn
+# 4 (Plains pays {W}). Hand: 7 opening (Moxen, Pixie, Forest, Bears); turn 3 draws Lions, turn 5 draws Plains.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Moonshae Pixie
+Forest
+Grizzly Bears
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Moonshae Pixie.Cast(Ability: Pixie Dust)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot1.Battlefield.Savannah Lions; Bot2.Battlefield.Grizzly Bears; Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot1.Battlefield.Savannah Lions; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Moonshae Pixie
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+? Bot2.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+
+[Expect]
+Turn = 5
+Exile = Moonshae Pixie
+Bot1.Life = 20
+Bot2.Life = 20

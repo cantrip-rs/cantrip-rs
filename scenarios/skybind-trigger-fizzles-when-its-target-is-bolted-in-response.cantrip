@@ -1,0 +1,52 @@
+# Skybind, {3}{W}{W} enchantment: "Constellation — ... exile target nonenchantment permanent. Return that card ..." Turn 1: Bot1 plays Plains,
+# casts Mox Pearl, Mox Ruby, Black Lotus (sacrificed for three red mana) and Ornithopter (no cost). Skybind pays {3}{W}{W} with Plains,
+# Mox Pearl and the Lotus's three red. Its trigger targets Ornithopter; in response Bot1 Bolts Ornithopter with Mox Ruby, and the
+# Ornithopter dies. The trigger has no legal target when it resolves, so it fizzles (CR 608.2b): nothing is exiled, and the Ornithopter
+# is in Bot1's graveyard with Black Lotus and Lightning Bolt, three cards in all.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Black Lotus
+Ornithopter
+Skybind
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Skybind.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Skybind)
+Bot1.Target(Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Skybind.Types = Enchantment

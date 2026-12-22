@@ -1,0 +1,59 @@
+# Volatile Arsonist at night (CR 702.145c, 120.3): Bot2 casts no spell on turn 2, so turn 3 is night and the Arsonist turns over into
+# Dire-Strain Anarchist (5/5, Menace, Haste, Nightbound). Turn 1's attack dealt 1 by day plus 4 combat (20 to 15). The night attack deals
+# 2 from the trigger plus 5 combat (15 to 8). The creature slot is left unchosen, so only the player takes trigger damage.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Volatile Arsonist
+Llanowar Elves
+Forest
+Forest
+Mountain x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volatile Arsonist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Volatile Arsonist > Bot2)
+Bot1.Target()
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Dire-Strain Anarchist.Power = 5
+? Bot1.Battlefield.Dire-Strain Anarchist.Keywords = Haste; Menace; Nightbound
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Dire-Strain Anarchist > Bot2)
+Bot1.Target()
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot2.Life = 8
+Bot1.Battlefield.Dire-Strain Anarchist.Transformed = true
+Bot1.Battlefield.Dire-Strain Anarchist.Power = 5

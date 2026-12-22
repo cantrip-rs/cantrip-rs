@@ -1,0 +1,47 @@
+# Whiplash, Vengeful Engineer attacks with Paradise Mantle attached, and Bot1 phases him out in response with Clever
+# Concealment, the Mantle with him. A phased-out permanent is treated as though it does not exist (CR 702.26b), so nothing is
+# attached to him as his ability resolves: he is not equipped (CR 603.4) and nobody loses or gains life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Whiplash, Vengeful Engineer
+Paradise Mantle
+Clever Concealment
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whiplash, Vengeful Engineer.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Bot1.Battlefield.Whiplash, Vengeful Engineer; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Whiplash, Vengeful Engineer > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clever Concealment.Cast
+Bot1.Target(Bot1.Battlefield.Whiplash, Vengeful Engineer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Whiplash, Vengeful Engineer = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

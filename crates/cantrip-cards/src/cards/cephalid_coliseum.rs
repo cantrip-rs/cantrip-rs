@@ -13,7 +13,7 @@ fn add_blue_and_hurt(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Resul
 
 /// "Target player draws three cards, then discards three cards."
 fn draw_three_then_discard_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::target_player_draws_then_discards(g, item, 0, 3)
+    effects::target_player_draws_then_discards(g, item, 0, 3, 3)
 }
 
 pub static CARD: CardDef = CardDef {

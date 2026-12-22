@@ -1,0 +1,60 @@
+# Shagrat, Loot Bearer {2}{B}{R}: "Whenever Shagrat attacks, attach up to one target Equipment to it. Then amass Orcs X, where X
+# is the number of Equipment attached to Shagrat." With Paradise Mantle already on it, Shagrat attacks on turn 3 and takes
+# Shadowspear: X is 2. Tormod's Crypt, no Equipment, is refused. On turn 5 it takes Bot2's Paradise Mantle, which Bot2 still
+# controls: X is 3, so five counters in all.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Paradise Mantle
+Shadowspear
+Tormod's Crypt
+Shagrat, Loot Bearer
+Island x20
+
+[Bot2 Deck]
+Paradise Mantle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowspear.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shagrat, Loot Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Paradise Mantle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Bot1.Battlefield.Shagrat, Loot Bearer; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Shagrat, Loot Bearer > Bot2)
+! Bot1.Target(Bot1.Battlefield.Tormod's Crypt)
+Bot1.Target(Bot1.Battlefield.Shadowspear)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shadowspear.AttachedTo = Shagrat, Loot Bearer
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Shagrat, Loot Bearer > Bot2)
+Bot1.Target(Bot2.Battlefield.Paradise Mantle)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Paradise Mantle.AttachedTo = Shagrat, Loot Bearer
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot2.Life = 10

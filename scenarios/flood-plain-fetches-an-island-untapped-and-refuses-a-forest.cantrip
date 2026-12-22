@@ -1,0 +1,31 @@
+# Flood Plain: the basic Island is one of the two types on the list, and it enters untapped. A Forest is in the library and is refused.
+
+[Bot1 Deck]
+Flood Plain
+Forest x3
+Mountain x3
+Swamp
+Island
+Forest
+Mountain
+Plains
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Flood Plain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Flood Plain.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Forest)
+! Bot1.Search(Plains; Island)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Flood Plain
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Shuffles = 1

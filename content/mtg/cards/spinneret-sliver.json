@@ -1,0 +1,8 @@
+{
+  "name": "Spinneret Sliver",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Sliver creatures have reach."
+}

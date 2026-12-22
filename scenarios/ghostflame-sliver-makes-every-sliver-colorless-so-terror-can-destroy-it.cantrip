@@ -1,0 +1,55 @@
+# "All Slivers are colorless" (CR 105.2c): Terror ("nonartifact, nonblack") may target Ghostflame Sliver though its cost is
+# black, but not Bot2's Black Knight. Bot2's Woodland Changeling is a Sliver and colorless; Bot2's Grizzly Bears stay green.
+# With Ghostflame Sliver destroyed the Changeling is green again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ghostflame Sliver
+Terror
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Woodland Changeling
+Grizzly Bears
+Black Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ghostflame Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Woodland Changeling.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Knight.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Woodland Changeling.Colors = (absent)
+? Bot2.Battlefield.Grizzly Bears.Colors = Green
+? Bot1.Battlefield.Ghostflame Sliver.Colors = (absent)
+! Bot1.Hand.Terror.Cast(Bot2.Battlefield.Black Knight; Ability: Without paying)
+Bot1.Hand.Terror.Cast(Bot1.Battlefield.Ghostflame Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Omniscience
+Bot2.Battlefield.Woodland Changeling.Colors = Green

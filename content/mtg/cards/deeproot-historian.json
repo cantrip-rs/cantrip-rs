@@ -1,0 +1,8 @@
+{
+  "name": "Deeproot Historian",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Merfolk Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Merfolk and Druid cards in your graveyard have retrace. (You may cast cards with retrace from your graveyard by discarding a land card in addition to paying their other costs.)"
+}

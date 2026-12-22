@@ -1,0 +1,50 @@
+# Skewer the Critics (normal cost {2}{R}): on turn 1 Bot1 has Mountain and Mox Jet, two mana, so the normal cost is refused with Mana: short.
+# On turn 4 Island is played and the normal cost is paid exactly by Mountain (R), Mox Jet and Island. Its 3 damage is aimed at Bot1's
+# own Ornithopter (0/2), which dies; the pool ends empty and the opponent is untouched.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Ornithopter
+Skewer the Critics
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Skewer the Critics.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Skewer the Critics.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Ornithopter; Skewer the Critics
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Mox Jet.Tapped = true

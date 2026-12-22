@@ -1,0 +1,38 @@
+# Alive alone, {3}{G}: one 3/3 green Centaur, and no life gained.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Forest
+Alive // Well
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Alive // Well.Cast(Ability: Alive)
+? Stack.Alive.ManaValue = 4
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Sapphire; Centaur Token
+Bot1.Battlefield.Centaur Token.Power = 3
+Bot1.Battlefield.Centaur Token.Toughness = 3
+Bot1.Battlefield.Centaur Token.Colors = Green

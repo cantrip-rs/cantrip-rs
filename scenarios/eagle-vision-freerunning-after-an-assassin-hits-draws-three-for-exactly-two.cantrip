@@ -1,0 +1,52 @@
+# Eagle Vision's freerunning {1}{U} (CR 702.173a) is refused on turn 3 before Hired Poisoner (an Assassin) has dealt combat
+# damage to a player, although Mox Sapphire and Mox Jet could pay it. After the Poisoner hits, Mox Sapphire U and Mox Jet B
+# pay exactly {1}{U} (the pool is empty), and Eagle Vision draws the three cards on top of the library: Swamp, Mountain, Swamp.
+# The library keeps its fifteen Islands.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Hired Poisoner
+Eagle Vision
+Island
+Island
+Island
+Swamp
+Swamp
+Mountain
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hired Poisoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Eagle Vision.Cast(Ability: Freerunning)
+Bot1.Attack(Hired Poisoner > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eagle Vision.Cast(Ability: Freerunning)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Hand = Island; Island; Swamp; Swamp; Mountain; Swamp
+Bot1.Library.Count = 15
+Bot1.Graveyard = Eagle Vision
+Bot1.Battlefield.Mox Sapphire.Tapped = true

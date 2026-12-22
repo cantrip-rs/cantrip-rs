@@ -1,0 +1,40 @@
+# Oakshade Stalker at sorcery speed (CR 601.2f, 702.145c): declined the flash option ("Cast without flash"), so {2}{G} is the whole cost, paid by
+# Black Lotus's three green exactly. Entering on Bot1's own turn 1 makes it day. Its front-face Keywords are Daybound alone, and the 3/3 stays
+# on the battlefield through Bot2's turn 2 with no spell from Bot2 (day holds until a night change).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Oakshade Stalker
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Oakshade Stalker.Cast
+Bot1.Modes(Cast without flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Oakshade Stalker.Keywords = Daybound
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+DayNight = Day
+Bot1.Battlefield.Oakshade Stalker.Power = 3
+Bot1.Battlefield.Oakshade Stalker.Toughness = 3
+Bot1.Battlefield.Black Lotus = (absent)
+Stack.Count = 0

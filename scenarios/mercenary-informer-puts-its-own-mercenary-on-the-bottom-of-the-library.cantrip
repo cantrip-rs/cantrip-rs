@@ -1,0 +1,58 @@
+# Mercenary Informer {2}{W} (a 2/1): "{2}{W}: Put target nontoken Mercenary on the bottom of its owner's library" (CR 400.7, a card put
+# into a library is a new object). Cateran Persuader ({B}{B}, a nontoken Mercenary) is cast on turn 7 and put on the bottom by
+# the Informer's ability on turn 9, paid by Plains, Plains and a Swamp. No shuffle happens: putting on the bottom is not a search.
+# The ability has no {T} cost, so the Informer needs no time to lose summoning sickness.
+
+[Bot1 Deck]
+Plains
+Swamp
+Swamp
+Mercenary Informer
+Cateran Persuader
+Plains
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mercenary Informer.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cateran Persuader.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mercenary Informer.Activate(Bot1.Battlefield.Cateran Persuader)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Cateran Persuader = (absent)
+Bot1.Battlefield.Mercenary Informer.Tapped = false
+Bot1.Library.Count = 10
+Bot1.Shuffles = 0

@@ -1,0 +1,41 @@
+# Bot1's Rogue is blocked: combat damage to a creature does not open Morsel Theft's prowl. Cast for {2}{B}{B} at Bot1
+# itself, it takes 3 life and gives 3 back, and draws nothing.
+
+[Bot1 Deck]
+Mountain Bandit
+Morsel Theft
+Gleemox x4
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Mountain Bandit > Bot2)
+Bot2.Block(Ornithopter > Mountain Bandit)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Hand.Morsel Theft.Cast(Bot1; Ability: Prowl)
+Bot1.Hand.Morsel Theft.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Hand.Count = 2

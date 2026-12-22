@@ -1,0 +1,42 @@
+# Thoughtrender Lamia: "each opponent discards a card." Three players: as it enters, Bot2 and Bot3 each discard a card of their
+# own choice and Bot1 none. On Bot2's side Memnite is chosen, not the Ornithopter.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 2; maximum 30
+Bot3: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Thoughtrender Lamia
+Exploration
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Bot3 Deck]
+Hill Giant
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thoughtrender Lamia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+Bot3.Choose(Hill Giant)
+? Bot1.Hand = Exploration; Island
+? Bot2.Graveyard = Memnite
+? Bot3.Graveyard = Hill Giant
+
+[Expect]
+Bot2.Hand = Ornithopter
+Bot3.Hand = Grizzly Bears

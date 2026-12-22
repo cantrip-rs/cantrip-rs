@@ -1,0 +1,68 @@
+# Reckless Bushwhacker (CR 702.117a surge {1}{R}; "if its surge cost was paid, other creatures you control get +1/+0 and gain haste"):
+# turn 4 the surge cost is refused before Ornithopter is cast (no other spell this turn), then Ornithopter is cast and the surge cost
+# {1}{R} is paid exactly by two Mountains. The trigger gives Ornithopter +1/+0 and haste, so it attacks for 1 flying; the Bushwhacker
+# itself has haste and attacks for 2 unpumped. Bot2 takes 3 (20 to 17). On turn 7 Ornithopter attacks for 0: the pump has ended.
+
+[Bot1 Deck]
+Ornithopter
+Mountain
+Mountain
+Mountain
+Reckless Bushwhacker
+Mountain
+Mountain
+Mountain x11
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Reckless Bushwhacker.Cast(Ability: Surge)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Reckless Bushwhacker.Cast(Ability: Surge)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Attack(Ornithopter > Bot2; Reckless Bushwhacker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Count = 5

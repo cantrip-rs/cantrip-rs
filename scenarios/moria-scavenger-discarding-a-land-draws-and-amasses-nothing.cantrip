@@ -1,0 +1,37 @@
+# Moria Scavenger discarding an Island: the draw still happens, but the discarded card is not a creature card, so no amass: the
+# battlefield holds no Army at all.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Moria Scavenger
+Mountain
+Moria Scavenger
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moria Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Moria Scavenger.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mountain; Moria Scavenger
+Bot1.Battlefield.Moria Scavenger.Tapped = true

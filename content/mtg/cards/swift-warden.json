@@ -1,0 +1,11 @@
+{
+  "name": "Swift Warden",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Merfolk Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nWhen this creature enters, target Merfolk you control gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+  "keywords": [
+    "Flash"
+  ]
+}

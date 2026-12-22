@@ -1,0 +1,57 @@
+# Parapet: "Creatures you control get +0/+1." Bot1 casts Parapet in its own main phase, a time a sorcery could have been cast, so the untimely cleanup rider does not
+# apply (CR 514.3a): Bot1's Savannah Lions, cast on turn 1, is a 2/2 from turn 3 (CR 613.4c), and Parapet is still on the battlefield on turn 4 (CR 611.3b). Bot2's own
+# Savannah Lions is not Bot1's creature (CR 109.5) and stays a 2/1.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Parapet
+Plains
+Plains
+Island
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Parapet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot2.Battlefield.Savannah Lions.Toughness = 1
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Parapet.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1

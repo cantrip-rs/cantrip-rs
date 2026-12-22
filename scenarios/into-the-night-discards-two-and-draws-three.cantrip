@@ -1,0 +1,57 @@
+# Into the Night on turn 7 with four lands: Bot1 chooses to discard two Mountains (CR 701.9), so it then draws three: two plus one. The hand is
+# 6 either way (five after the cast, minus two discarded, plus three drawn), and the graveyard holds both discards and then the Into the Night itself.
+# Discarding none drew one (see the other scenario), so a draw of two would leave the hand at 5 here.
+
+[Bot1 Deck]
+Forest
+Mountain
+Into the Night
+Mountain
+Mountain
+Mountain
+Into the Night
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Into the Night.Cast
+Bot1.Choose(Mountain; Mountain)
+Bot1.Pass
+Bot2.Pass
+? DayNight = Night
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard = Into the Night; Mountain; Mountain
+
+[Expect]
+Turn = 7
+DayNight = Night
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Into the Night; Mountain; Mountain

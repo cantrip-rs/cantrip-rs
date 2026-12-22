@@ -1,0 +1,43 @@
+# Lovestruck Beast // Heart's Desire (CR 508.1c, 716): Heart's Desire makes a 1/1 Human on turn 1; the Beast is cast from exile on
+# turn 3. On turn 5 the Human is still on the battlefield, so the 5/5 Beast may attack Bot2 for 5.
+
+[Bot1 Deck]
+Forest x3
+Mox Emerald
+Lovestruck Beast
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lovestruck Beast.Cast(Ability: Heart's Desire)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lovestruck Beast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Lovestruck Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Human Token.Power = 1
+Bot1.Attack(Lovestruck Beast > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Human Token.Power = 1

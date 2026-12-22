@@ -11,7 +11,7 @@ use crate::actions::has_split_second;
 use crate::cast::CastBy;
 use crate::cast::announce::x_only_zero;
 use crate::cast::as_cast::{
-    AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast,
+    AnnouncedX, AsFace, cast_face, cast_face_id, chars_as_cast_now, face_down_values_of, faces_to_cast, forbidden_as_cast,
     mutating_face_of, spell_chars, terms_announce_x,
 };
 use crate::cast::cost::granted_way_cost;
@@ -22,6 +22,7 @@ use crate::permissions::{
     granted_ways_of, graveyard_play, judging_cast, named_alternative, named_exile_cast, named_way, own_zone_casts,
     pays_for_flash, permissions_for, play_rule_asker, play_rule_at, Speed, spell_alternatives_of, usable_cost,
 };
+use crate::pay::offer::spell_measured_most;
 use crate::targets::{modes_possible, slots_satisfiable};
 
 /// Whether the face cast is an instant or a sorcery spell: what flashback asks of "the resulting spell" (CR 702.34a).
@@ -444,9 +445,15 @@ impl<'a> Ways<'a> {
         if !def.can_be_cast() {
             return;
         }
-        if !cast_only_if_met(cx, def, &Asker::spell(card, player)) {
+        let asker = Asker::spell(card, player);
+        if static_rules::play_forbidden(cx, cx.cards(), card, player) {
             return;
         }
+        let out = &mut |way: Way| {
+            if face_may_be_cast(cx, def, way.face_index, &asker) {
+                out(way);
+            }
+        };
         let own = zone.player == player || (zone.is(ZoneKind::Command) && cx.s().obj(card).owner == player);
         match zone.kind() {
             ZoneKind::Hand if own => {
@@ -457,9 +464,11 @@ impl<'a> Ways<'a> {
             ZoneKind::Command if own && cx.s().obj(card).commander_id.is_some() => {
                 self.by_route(card, def, &Route::RULES, |way| way.from == ZoneKind::Hand && !way.only_from, out);
             }
-            ZoneKind::Graveyard if own => {
+            ZoneKind::Graveyard if own && !cx.lost_all_abilities(card) => {
                 // From the graveyard by the card's own ways that name it (flashback, CR 702.34a), an aftermath half (CR
-                // 702.127a), bestow where it may be cast from there.
+                // 702.127a), bestow where it may be cast from there: static abilities that function there, so a card that
+                // lost its abilities there (Yixlid Jailer, CR 613.1f) has none of them. What an effect lets be done with
+                // the card is a route (`routes`), or a way given to it (`granted_ways`), and stays.
                 self.offer_ways(card, def, &Route::RULES, |way| way.from == ZoneKind::Graveyard, out);
                 self.aftermath(card, def, out);
                 if def.bestow_from_graveyard {
@@ -687,6 +696,18 @@ fn begun(cx: &Cx, player: PlayerId, card: ObjectId, way: &Way) -> Option<ActionO
     offer_begun(cx, &Asker::spell(card, player), way.face, &mut option).then_some(option)
 }
 
+/// Whether what the face `face_index` of the card `whole` says of when it may be cast is met (CR 601.3,
+/// `CardDef::cast_only_if`): only the characteristics the spell would have are looked at (CR 601.3e, 709.3a, 716.3a), so a
+/// restriction on a card says nothing of its Adventure, nor an Adventure's of the card. A face-down spell is judged
+/// without its text (CR 708.4). Bestowed or fused it is still the card's own spell, with the card's restriction.
+fn face_may_be_cast(cx: &Cx, whole: &'static CardDef, face_index: u8, asker: &Asker) -> bool {
+    if face_down_values_of(whole, face_index).is_some() {
+        return true;
+    }
+    let face = faces_to_cast(whole).find(|&(way, _)| way == face_index).map_or(whole, |(_, face)| face);
+    face.cast_only_if.is_none_or(|only_if| only_if(cx, asker))
+}
+
 /// Each way `player` could cast a card on this pass (`instants`: the instant-speed one or the sorcery-speed one), with the
 /// card, given to `f` as it is judged as the spell it would be cast that way (`judging_cast`): from their hand, their
 /// graveyard, any player's exile, outside the game and the top of their library, each by everything that lets it be cast
@@ -721,9 +742,15 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
         });
         if !routes.is_empty() {
             let def = cx.card(cx.s().obj(top).card);
-            if def.can_be_cast() && cast_only_if_met(cx, def, &Asker::spell(top, player)) {
+            if def.can_be_cast() && !static_rules::play_forbidden(cx, cx.cards(), top, player) {
+                let asker = Asker::spell(top, player);
+                let out = &mut |way: Way| {
+                    if face_may_be_cast(cx, def, way.face_index, &asker) {
+                        f(top, way);
+                    }
+                };
                 for route in &routes {
-                    judging_cast(cx, top, route.by, player, || ways.by_route(top, def, route, |way| way.from == ZoneKind::Hand && !way.only_from, &mut |way| f(top, way)));
+                    judging_cast(cx, top, route.by, player, || ways.by_route(top, def, route, |way| way.from == ZoneKind::Hand && !way.only_from, out));
                 }
             }
         }
@@ -1036,7 +1063,7 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
         }
         let face_id = cast_face_id(cx, card, f);
         let (cast, targets) = if face_down_values_of(whole, f).is_some() {
-            (forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, face_id, None, player, false), true)
+            (forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, face_id, None, player, AnnouncedX::NONE), true)
         } else {
             let face = cast_face(whole, f);
             let (met, here) = {
@@ -1046,7 +1073,16 @@ fn judged_as_it_resolves(cx: &mut Cx, card: ObjectId, player: PlayerId, when: Wh
                 let met = cast_only_if_met(cx, face, &asker);
                 (met, met && modes_or_targets_here(cx, &asker, face))
             };
-            let cast = met && (forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, face_id, None, player, x));
+            // The most X any of the card's own ways it may be cast for measures (`AnnouncedX::measured`).
+            let measured = |cx: &Cx| {
+                let own = ways.iter().filter(|w| w.face_index == f && w.index > 0 && w.paid_by.is_none());
+                let costs = own.filter_map(|w| whole.ways.get(usize::from(w.index) - 1));
+                costs.map(|w| spell_measured_most(cx, card, player, w.cost.parts.iter())).max().unwrap_or(0)
+            };
+            let cast = met && (forbidders.is_empty() || {
+                let x = AnnouncedX { mana: x, measured: measured(cx) };
+                !forbidden_as_cast(cx, &forbidders, card, face_id, None, player, x)
+            });
             (cast, cast && here && targets_as_cast(cx, card, f, player))
         };
         judged.push((f, cast, targets));
@@ -1187,7 +1223,7 @@ pub fn could_cast_transformed_during_resolution(cx: &mut Cx, card: ObjectId) -> 
     // A ban on spells like it is judged on the back face as the spell it would be (CR 601.3e, 712.6a, `ops::as_cast`).
     let forbidders = static_rules::spell_bans(cx, player);
     // Cast transformed, it has only its back face's characteristics, no mana cost among them: no {X} to announce (CR 712.6b).
-    if !forbidders.is_empty() && forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_TRANSFORMED), None, player, false) {
+    if !forbidders.is_empty() && forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_TRANSFORMED), None, player, AnnouncedX::NONE) {
         return false;
     }
     targets_as_cast(cx, card, WAY_TRANSFORMED, player)
@@ -1227,7 +1263,7 @@ pub fn could_cast_face_down_during_resolution(cx: &mut Cx, card: ObjectId) -> bo
     }
     let forbidders = static_rules::spell_bans(cx, player);
     // The face-down spell has no mana cost, so no X (CR 708.2, 702.37c).
-    forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_FACE_DOWN), None, player, false)
+    forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_FACE_DOWN), None, player, AnnouncedX::NONE)
 }
 
 #[cfg(test)]

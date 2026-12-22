@@ -1,0 +1,47 @@
+# Authority with one target, which Bot2 returns to its hand in response: every target is illegal, so Authority doesn't resolve (CR 608.2b) and Bot1's
+# Memnite has no vigilance. The card is exiled all the same (CR 702.127a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Memnite
+Plains
+Appeal // Authority
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Appeal // Authority.Cast(Bot1.Battlefield.Memnite; Ability: Appeal)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Appeal // Authority.Cast(Ability: Authority)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard.Count = 0
+Exile = Appeal // Authority

@@ -1,0 +1,42 @@
+# Spirit of the Aldergard searches for "a snow land card" (CR 701.23a, 205.4g): an Island, not snow, and a Lightning Bolt, not a
+# land, are refused, and the Snow-Covered Island goes to Bot1's hand.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest
+Spirit of the Aldergard
+Mountain
+Plains
+Lightning Bolt
+Island
+Snow-Covered Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forest.Play
+Bot1.Hand.Spirit of the Aldergard.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Snow-Covered Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit of the Aldergard.Power = 0
+Bot1.Hand = Mountain; Plains; Snow-Covered Island
+Bot1.Library.Count = 10

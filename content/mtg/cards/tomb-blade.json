@@ -1,0 +1,11 @@
+{
+  "name": "Tomb Blade",
+  "manaCost": "{4}{B}{B}",
+  "type": "Artifact Creature — Necron",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, that player loses life equal to the number of creatures they control unless they sacrifice a creature of their choice.\nUnearth {6}{B}{B}",
+  "keywords": [
+    "Flying"
+  ]
+}

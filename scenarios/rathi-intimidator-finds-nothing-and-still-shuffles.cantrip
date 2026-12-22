@@ -1,0 +1,61 @@
+# Rathi Intimidator: its search finds nothing (CR 701.23b), but the library is still shuffled (CR 701.24a). Only Bog Smugglers and Balduvian Bears are in
+# the library, and neither is on offer: Bog Smugglers has mana value 3 and Balduvian Bears is not a Mercenary.
+
+[Bot1 Deck]
+Rathi Intimidator
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Bog Smugglers
+Balduvian Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Rathi Intimidator.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Rathi Intimidator.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Rathi Intimidator.Tapped = true
+Bot1.Battlefield.Misshapen Fiend = (absent)
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

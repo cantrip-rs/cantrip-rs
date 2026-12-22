@@ -1,0 +1,69 @@
+# Cooperate (Instant, aftermath, {2}{U}, CR 702.127a, 707.10): "Copy target instant or sorcery spell. You may choose new targets for the copy."
+# Bot1 first casts Refuse from hand on turn 1 (Bot2 takes 1, Bot1 takes 3 from the Bolt), which leaves the split card in its graveyard. In Bot2's
+# turn-4 window Bot2 casts its second Lightning Bolt at Bot1. Bot1 casts Cooperate from the graveyard, paid by an Island and two Moxen, copying
+# that Bolt. The copy and the original each deal 3 to Bot1 (17 - 6 = 11). The split card is then exiled, blue and red, both halves together.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Refuse // Cooperate
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Sapphire
+Counterspell
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Refuse // Cooperate.Cast(Stack.Lightning Bolt; Ability: Refuse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Refuse // Cooperate.Cast(Stack.Lightning Bolt; Ability: Cooperate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 11
+Bot2.Life = 19
+Bot1.Graveyard.Count = 0
+Bot1.Exile.Refuse // Cooperate.Colors = Blue; Red

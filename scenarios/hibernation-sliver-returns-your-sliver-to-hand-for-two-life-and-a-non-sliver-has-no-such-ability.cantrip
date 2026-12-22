@@ -1,0 +1,44 @@
+# Hibernation Sliver: "All Slivers have "Pay 2 life: Return this permanent to its owner's hand."" (CR 613.1f, layer 6). No {T}, so it is not
+# held back by summoning sickness (CR 302.6). Bot1 casts it on turn 1 for {U}{B} (Black Lotus's blue, the Swamp's black), pays 2 life to
+# return it at once (life 18), and Memnite, cast the same turn, is no Sliver and has no such ability. Hand: Hibernation back to hand, the
+# three Islands, Memnite stays out: 4 cards in hand.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Hibernation Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hibernation Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Memnite.Activate
+? Bot1.Battlefield.Hibernation Sliver.Power = 2
+Bot1.Battlefield.Hibernation Sliver.Activate
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+? Bot1.Life = 18
+? Bot1.Hand.Count = 4
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 1

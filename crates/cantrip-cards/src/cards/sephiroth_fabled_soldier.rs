@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::target_player_loses_1_life_you_gain_1;
+use cantrip_mechanics::effects::target_player_loses_n_life_you_gain_n;
 use cantrip_mechanics::triggers::{ANOTHER_CREATURE_DIES, CREATURE_DIES, THIS_ATTACKS, THIS_ENTERS_OR_ATTACKS};
 use cantrip_mechanics::{choose, effects, select, targets, tokens};
 use cantrip_oracle as oracle;
@@ -24,7 +24,7 @@ fn sacrifice_another_to_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 /// does nothing if Sephiroth has left or already transformed since the ability went on the stack.
 fn drain_and_maybe_transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let earlier = g.history().resolutions(item);
-    target_player_loses_1_life_you_gain_1(g, item)?;
+    target_player_loses_n_life_you_gain_n::<1>(g, item)?;
     if earlier == 3 {
         g.transform_by(item.object, item)?;
     }
@@ -39,7 +39,7 @@ pub static EMBLEM: CardDef = CardDef {
     has_cost: false,
     abilities: &[triggered(
         CREATURE_DIES,
-        target_player_loses_1_life_you_gain_1,
+        target_player_loses_n_life_you_gain_n::<1>,
         "Whenever a creature dies, target opponent loses 1 life and you gain 1 life.",
     )
     .targets(&[targets::OPPONENT])],

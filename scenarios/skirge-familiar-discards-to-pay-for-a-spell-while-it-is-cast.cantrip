@@ -1,0 +1,35 @@
+# Skirge Familiar's "Discard a card: Add {B}" is a mana ability (CR 605.1a), activated while Bot1 pays for Dark Ritual with every Mox
+# already tapped (CR 605.3a). Dark Ritual is on the stack by then and is no card to discard; Lightning Bolt is.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Ruby
+Skirge Familiar
+Lightning Bolt
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skirge Familiar.Cast
+[T1 Bot1.Main2]
+? Bot1.Mana =
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Battlefield.Skirge Familiar.Activate
+! Bot1.Choose(Dark Ritual)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}
+
+[Expect]
+Bot1.Graveyard = Dark Ritual; Lightning Bolt; Black Lotus

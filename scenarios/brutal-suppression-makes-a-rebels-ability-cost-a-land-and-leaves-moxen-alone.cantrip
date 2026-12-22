@@ -1,0 +1,60 @@
+# Brutal Suppression {R}: "Activated abilities of nontoken Rebels cost an additional "Sacrifice a land" to activate" (CR 118.8,
+# 602.2b). On turn 1 Mox Pearl's mana ability (a Mox is no Rebel) pays for Ramosian Sergeant with the Suppression out, and the
+# Mountain stays. On turn 3 the Sergeant's "{3}, {T}" search costs the Mountain too, Bot1's only land: paid by three Moxen and
+# the Mountain, it finds Fresh Volunteers. On turn 5, with the Sergeant untapped and the Moxen to pay the {3} but no land
+# left, the ability can't be activated (CR 601.2h).
+
+[Bot1 Deck]
+Mountain
+Brutal Suppression
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ramosian Sergeant
+Island
+Island
+Fresh Volunteers
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brutal Suppression.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ramosian Sergeant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Tapped = true
+? Bot1.Battlefield.Ramosian Sergeant.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ramosian Sergeant.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Fresh Volunteers)
+? Bot1.Graveyard = Mountain
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Ramosian Sergeant.Activate(Cost: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Battlefield.Fresh Volunteers.Power = 2
+Bot1.Battlefield.Ramosian Sergeant.Tapped = false
+Bot1.Battlefield.Brutal Suppression.Tapped = false
+Bot1.Graveyard = Mountain
+Bot1.Shuffles = 1

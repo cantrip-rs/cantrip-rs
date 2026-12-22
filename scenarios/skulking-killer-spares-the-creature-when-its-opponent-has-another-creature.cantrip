@@ -1,0 +1,53 @@
+# Skulking Killer {3}{B}: "target creature an opponent controls gets -2/-2 until end of turn if that opponent controls no other creatures."
+# Bot2 controls Elvish Mystic as well, so the target (chosen from both creatures, CR 115.1) is Ornithopter, but the condition is false when
+# the ability resolves (CR 608.2c): Ornithopter stays 0/2 and the Mystic is untouched. Mox Jet is refused as not a creature, and the
+# Killer itself as not an opponent's.
+
+[Bot1 Deck]
+Skulking Killer
+Mox Jet
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Skulking Killer.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Jet)
+! Bot1.Target(Skulking Killer)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Elvish Mystic.Power = 1

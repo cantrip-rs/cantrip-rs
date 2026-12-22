@@ -1,0 +1,72 @@
+# Volatile Arsonist by day (CR 120.3, 603.2, 608.2b): an attack trigger deals 1 damage to each of up to one target creature, up to one
+# target player, and up to one target planeswalker, all three slots filled. Turn 1 Bot1 casts the Arsonist with two Black Lotus (6 red) and a Mountain.
+# Turn 2 Bot2 casts Chandra, Pyromaster (2RR) with its Lotus and Forest. Turn 3 Bot1 casts Llanowar Elves and attacks.
+# The creature slot refuses Bot2 (a player, not a creature), then takes Bot1's own Elves (1/1, dies); the player takes 1 from the trigger
+# (20 to 19); Chandra takes 1 (loyalty 4 to 3). The unblocked Arsonist then deals its 4 combat damage to Bot2 (19 to 15).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Volatile Arsonist
+Llanowar Elves
+Forest
+Forest
+Mountain x24
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Chandra, Pyromaster
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volatile Arsonist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Chandra, Pyromaster.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+? Bot1.Battlefield.Volatile Arsonist.Keywords = Daybound; Haste; Menace
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Volatile Arsonist > Bot2)
+! Bot1.Target(Bot2)
+Bot1.Target(Llanowar Elves)
+Bot1.Target(Bot2)
+Bot1.Target(Chandra, Pyromaster)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot2.Life = 15
+Bot2.Battlefield.Chandra, Pyromaster.Counters.Loyalty = 3
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Volatile Arsonist.Power = 4
+Bot1.Battlefield.Volatile Arsonist.Toughness = 4

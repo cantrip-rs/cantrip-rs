@@ -1,0 +1,37 @@
+# Scriv, the Obligator 2/3 deathtouch. Phyrexian Walker, 0/3, attacks Bot1 with Contract on it, so Bot2 loses 2 life. Scriv
+# blocks, and its 2 damage kills the Walker (CR 702.2b); Contract has nothing left to enchant and is gone (CR 704.5m).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scriv, the Obligator
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scriv, the Obligator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Contract.AttachedTo = Phyrexian Walker
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+Bot1.Block(Scriv, the Obligator > Phyrexian Walker)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Battlefield.Contract = (absent)

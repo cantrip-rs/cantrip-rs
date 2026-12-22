@@ -1,0 +1,53 @@
+# Temmet, Vizier of Naktamun: the trigger targets a "creature token you control". On turn 3 Bot1 has two Goblin tokens from Dragon Fodder
+# and Bot2 has two of its own. Bot2's Goblin and Temmet, which is not a token, are refused as targets. The chosen Goblin is 2/2 for the
+# turn and the other stays 1/1; on turn 4 the +1/+1 has ended (CR 611.2a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Temmet, Vizier of Naktamun
+Dragon Fodder
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Temmet, Vizier of Naktamun.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Goblin Token#1)
+! Bot1.Target(Bot1.Battlefield.Temmet, Vizier of Naktamun)
+Bot1.Target(Bot1.Battlefield.Goblin Token#1)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Goblin Token#1.Power = 2
+? Bot1.Battlefield.Goblin Token#1.Toughness = 2
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#1.Toughness = 1

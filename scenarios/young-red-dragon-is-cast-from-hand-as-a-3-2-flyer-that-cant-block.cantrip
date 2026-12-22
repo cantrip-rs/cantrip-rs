@@ -1,0 +1,60 @@
+# Young Red Dragon cast from hand for {3}{R} with four Mountains as its creature side: a 3/2 with flying that can't block, and no
+# Treasure token. On turn 8 it may not block Bot2's Memnite.
+
+[Bot1 Deck]
+Young Red Dragon
+Mountain x8
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Young Red Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Young Red Dragon.Power = 3
+? Bot1.Battlefield.Young Red Dragon.Toughness = 2
+? Bot1.Battlefield.Young Red Dragon.Keywords = CantBlock; Flying
+? Bot1.Battlefield.Treasure Token = (absent)
+
+
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Young Red Dragon > Memnite)
+
+[T8 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Young Red Dragon.Keywords = CantBlock; Flying
+Bot1.Life = 19

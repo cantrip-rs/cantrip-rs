@@ -1,0 +1,63 @@
+# Scrapwork Rager's unearth costs {3}{B}: with three non-black Moxen tapped and a fourth
+# untapped, non-black Mox Sapphire, four mana but no black, the unearth is refused. Once Mox Jet is cast and tapped too, the pool holds
+# exactly {R}{W}{G}{B} and the unearth is paid with it, Sapphire left untapped. The Rager was cast turn 1 with four non-black Moxen
+# and Bolted on turn 2. Its enters trigger draws the Island that is the tenth card.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Scrapwork Rager
+Island
+Island
+Swamp
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Scrapwork Rager.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Scrapwork Rager)
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Scrapwork Rager
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Graveyard.Scrapwork Rager.Activate(Ability: Unearth; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Scrapwork Rager.Activate(Ability: Unearth)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Scrapwork Rager.Power = 2
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Life = 18
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Island; Island; Island; Swamp

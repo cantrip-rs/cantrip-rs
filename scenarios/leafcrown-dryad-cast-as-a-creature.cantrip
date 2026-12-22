@@ -1,0 +1,46 @@
+# Leafcrown Dryad cast for its mana cost (CR 702.103a), not bestowed: an Enchantment Creature, 2/2, not attached to anything, with its own Reach.
+# Black Lotus gives Green mana for the mana cost.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Plains
+Swamp
+Leafcrown Dryad
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Leafcrown Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Leafcrown Dryad.Types = Enchantment; Creature
+Bot1.Battlefield.Leafcrown Dryad.Power = 2
+Bot1.Battlefield.Leafcrown Dryad.Toughness = 2
+Bot1.Battlefield.Leafcrown Dryad.AttachedTo = (absent)
+Bot1.Battlefield.Leafcrown Dryad.Keywords = Reach
+

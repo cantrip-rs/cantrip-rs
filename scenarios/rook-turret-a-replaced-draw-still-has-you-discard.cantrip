@@ -1,0 +1,47 @@
+# Rook Turret: "you may draw a card. If you do, discard a card." "If you do" asks whether Bot1 chose to draw, regardless of
+# what events occurred (CR 118.12), so when Abundance replaces the draw it chose, putting the Lightning Bolt into its hand
+# without a card being drawn, Bot1 still discards a card: the Bolt, the only one in hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Rook Turret
+Abundance
+Memnite
+Swamp
+Lightning Bolt
+Forest
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abundance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rook Turret.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Modes(Nonland)
+Bot1.Pass
+
+[Expect]
+Bot1.Hand =
+Bot1.Graveyard = Lightning Bolt; Black Lotus; Black Lotus

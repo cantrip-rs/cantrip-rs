@@ -1,0 +1,6 @@
+{
+  "name": "Careful Study",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw two cards, then discard two cards."
+}

@@ -1,0 +1,38 @@
+# Big Game Hunter (CR 603.6a): "When this creature enters, destroy target creature with power 4 or greater." Bot1 hard-casts it for
+# {1}{B}{B} (Black Lotus, black mana) on turn 3; the trigger's only legal target is Bot2's Juggernaut (power 5) and it is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Big Game Hunter
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Juggernaut
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Big Game Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Juggernaut; Black Lotus
+Bot1.Battlefield = Big Game Hunter

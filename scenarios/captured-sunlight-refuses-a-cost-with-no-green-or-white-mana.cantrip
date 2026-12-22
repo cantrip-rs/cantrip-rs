@@ -1,0 +1,35 @@
+# Captured Sunlight costs {2}{G}{W}. Bot1 has four Moxen tapped for white, blue, black and red (the Emerald that makes green is
+# still in hand), which is four mana but the wrong colours: the cast is refused, the pool still holds the four mana, and the
+# card stays in hand with Bot1 at 20 life.
+
+[Bot1 Deck]
+Captured Sunlight
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{U}{B}{R}
+! Bot1.Hand.Captured Sunlight.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand = Captured Sunlight; Island; Island; Mox Emerald

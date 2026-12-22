@@ -1,0 +1,65 @@
+# "Hexproof as long as it entered this turn" asks when Drownyard Behemoth entered (CR 611.3a), not since when its controller has
+# had it. It emerges on turn 3; on turn 4 Bot2 gains control of it with Act of Treason. It entered on an earlier turn, so Bot1
+# can target it with Lightning Bolt, which deals 3 damage to it.
+
+[Bot1 Deck]
+Gleemox x4
+Show and Tell
+Autochthon Wurm
+Drownyard Behemoth
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Gleemox x3
+Act of Treason
+Island x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Autochthon Wurm)
+Bot2.Choose()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Drownyard Behemoth.Cast(Ability: Emerge)
+Bot1.Choose(Autochthon Wurm)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Drownyard Behemoth)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Drownyard Behemoth)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Drownyard Behemoth.Damage = 3
+Bot1.Graveyard = Lightning Bolt; Autochthon Wurm; Show and Tell

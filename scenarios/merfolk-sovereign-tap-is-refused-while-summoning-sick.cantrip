@@ -1,0 +1,61 @@
+# Merfolk Sovereign: "{T}: Target Merfolk creature can't be blocked this turn." The Sovereign is cast in turn 3 and is summoning sick
+# (CR 302.6), so its {T} ability is refused even aimed at Bot1's own Coral Merfolk. The refused tap leaves the Sovereign untapped.
+# Its pump shows the Coral Merfolk at 3/2 (CR 613.4c) and the Sovereign itself stays 2/2.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Coral Merfolk
+Merfolk Sovereign
+Llanowar Elves
+Island
+Island x13
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Coral Merfolk
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Coral Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Merfolk Sovereign.Activate(Ability: can't be blocked; Bot1.Battlefield.Coral Merfolk; Cost: short)
+? Bot1.Battlefield.Merfolk Sovereign.Tapped = false
+? Bot1.Battlefield.Coral Merfolk.Power = 3
+? Bot1.Battlefield.Merfolk Sovereign.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Merfolk Sovereign.Tapped = false
+Bot1.Battlefield.Merfolk Sovereign.Power = 2
+Bot1.Battlefield.Coral Merfolk.Power = 3
+Bot1.Battlefield.Coral Merfolk.Toughness = 2

@@ -1,0 +1,61 @@
+# "All Slivers" (CR 613.1f): Bot2's Lancer Sliver gets Crypt's {T} regeneration, and the ability belongs to Lancer, so Bot2's own Lancer taps.
+# Bot2 casts Lancer on turn 2 (sick until turn 4), then on turn 4 Shocks it and regenerates it: the {T} is Lancer's, paid by Bot2 with no
+# mana (CR 602.2). Lancer survives, tapped, with its damage removed. Bot1 pays nothing; Crypt is Bot1's and is not tapped.
+
+[Bot1 Deck]
+Black Lotus
+Crypt Sliver
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mountain
+Lancer Sliver
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crypt Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lancer Sliver.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Lancer Sliver)
+Bot2.Battlefield.Lancer Sliver.Activate(Bot2.Battlefield.Lancer Sliver)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Battlefield.Lancer Sliver.Tapped = true
+? Bot2.Graveyard.Count = 1
+? Bot1.Battlefield.Crypt Sliver.Tapped = false
+
+[Expect]
+Bot2.Battlefield.Lancer Sliver.Tapped = true
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Crypt Sliver.Tapped = false

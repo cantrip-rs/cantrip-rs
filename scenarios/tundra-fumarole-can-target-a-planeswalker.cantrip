@@ -1,0 +1,34 @@
+# Tundra Fumarole's target is "target creature or planeswalker" (CR 115.1, 120.3c): the 4 damage takes all 3 loyalty from Liliana
+# of the Veil. One of the three mana was snow, so one {C} is added.
+
+[Bot1 Deck]
+Black Lotus
+Liliana of the Veil
+Mox Ruby
+Mox Jet
+Snow-Covered Mountain
+Tundra Fumarole
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Battlefield.Snow-Covered Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tundra Fumarole.Cast(Bot1.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Liliana of the Veil; Tundra Fumarole; Black Lotus
+Bot1.Mana = {C} lasting {C}

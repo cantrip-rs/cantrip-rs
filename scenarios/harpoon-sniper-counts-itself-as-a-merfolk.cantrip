@@ -1,0 +1,53 @@
+# Harpoon Sniper: X is the number of Merfolk you control, and the Sniper is a Merfolk Archer, so it counts itself. Alone, X is 1:
+# on turn 4 Bot2's Grizzly Bears attacks and takes 1 damage and survives (CR 608.2h, 120.3, 109.5).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Harpoon Sniper
+Forest x2
+Plains x15
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harpoon Sniper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Harpoon Sniper.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Grizzly Bears.Damage = 1

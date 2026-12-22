@@ -10,8 +10,9 @@ const ASK: Question = Question::new("PutOntoBattlefield", "put the revealed crea
 /// put it onto the battlefield if it's your turn. If you don't put it onto the battlefield, put it into your hand. Put the rest on
 /// the bottom of your library in a random order." (CR 701.20a, 401.4): a smaller library shows what it has (CR 609.3). The card is
 /// judged by its mana value in the library (CR 202.3), and it is only offered the battlefield on its controller's turn (the check is
-/// made as the ability resolves, CR 608.2c). It goes into the hand unless it really arrived on the battlefield, a replacement
-/// effect (CR 614) having sent it elsewhere. Every other card, and nothing else, goes to the bottom in a random order.
+/// made as the ability resolves, CR 608.2c). It goes into the hand if it is still in the library: a card the player chose to put onto
+/// the battlefield that a replacement effect sent elsewhere stays there, "if you don't" asking what they chose (CR 118.12). Every
+/// other card, and nothing else, goes to the bottom in a random order.
 fn look(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let looked = top_of_library(g, you, 5);

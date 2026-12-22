@@ -1,0 +1,6 @@
+{
+  "name": "War Dance",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\nSacrifice this enchantment: Target creature gets +X/+X until end of turn, where X is the number of verse counters on this enchantment."
+}

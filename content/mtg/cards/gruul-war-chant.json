@@ -1,0 +1,6 @@
+{
+  "name": "Gruul War Chant",
+  "manaCost": "{2}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "Attacking creatures you control get +1/+0 and have menace."
+}

@@ -1,0 +1,36 @@
+# Condemn, instant {W}: "Put target attacking creature on the bottom of its owner's library. Its controller gains life equal to its
+# toughness." Bot2 attacks with its Llanowar Elves (1/1). Condemn removes the Elves from the battlefield and Bot2 gains 1 life
+# (Bot2 Life 21), so a creature of toughness 1 still gains life (CR 119.3). Bot1 pays {W} with a Plains.
+
+[Bot1 Deck]
+Plains
+Condemn
+Plains x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Condemn.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 21
+Bot2.Battlefield = Forest; Forest
+Bot1.Graveyard = Condemn

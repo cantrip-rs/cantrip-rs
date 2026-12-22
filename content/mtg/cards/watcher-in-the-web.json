@@ -1,0 +1,11 @@
+{
+  "name": "Watcher in the Web",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Spider",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nThis creature can block an additional seven creatures each combat.",
+  "keywords": [
+    "Reach"
+  ]
+}

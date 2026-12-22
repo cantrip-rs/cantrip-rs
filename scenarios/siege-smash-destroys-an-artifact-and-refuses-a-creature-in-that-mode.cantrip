@@ -1,0 +1,50 @@
+# Siege Smash, first mode: "Destroy target artifact." (CR 700.2a: one mode chosen; CR 115.1 target). Bot2's Mox Sapphire is an
+# artifact and is destroyed; Bot1 refuses Grizzly Bears (a creature, not an artifact) in this mode, with Mountain and Mox Ruby
+# to pay. Split second: Bot2 has Mox Ruby untapped and a legal target, Lightning Bolt at Bot1, and can't cast it while Siege Smash is on the stack.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mountain
+Siege Smash
+Mountain x3
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Forest x2
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Siege Smash.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack = Siege Smash
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Mox Sapphire
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2

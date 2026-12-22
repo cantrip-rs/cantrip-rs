@@ -1,0 +1,8 @@
+{
+  "name": "Salvage Scout",
+  "manaCost": "{W}",
+  "type": "Creature — Human Scout",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, Sacrifice this creature: Return target artifact card from your graveyard to your hand."
+}

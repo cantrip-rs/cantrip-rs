@@ -1,0 +1,41 @@
+# Essence Sliver triggers for any damage a Sliver deals, not only combat damage (CR 120.2b): with Quicksilver Dagger's
+# ability it deals 1 damage to Bot2, and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Essence Sliver
+Quicksilver Dagger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Essence Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Quicksilver Dagger.Cast(Bot1.Battlefield.Essence Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Essence Sliver.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Life = 21

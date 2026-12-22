@@ -1,0 +1,67 @@
+# Aura Flux gives each other enchantment, both players', the upkeep sacrifice unless {2} is paid: Bot1 declines and loses its Parapet, Bot2 pays and keeps its Parapet, and the Flux itself has no such trigger (CR 611.3a, 701.21a, 118.1).
+[Bot1 Deck]
+Aura Flux
+Parapet
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Parapet
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aura Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Parapet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Parapet.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Parapet.Types = Enchantment
+
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Parapet = (absent)
+? Bot1.Battlefield.Aura Flux.Types = Enchantment
+
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Parapet = (absent)
+Bot1.Battlefield.Aura Flux.Types = Enchantment
+Bot2.Battlefield.Parapet.Types = Enchantment

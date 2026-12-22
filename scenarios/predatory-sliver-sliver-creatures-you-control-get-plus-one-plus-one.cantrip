@@ -1,0 +1,56 @@
+# Predatory Sliver {1}{G}, 1/1: "Sliver creatures you control get +1/+1." Bot1 pays with Mox Emerald and Mox Pearl on turn 1: Predatory
+# Sliver is a Sliver creature you control, so it is 2/2 (CR 613.4c). Bot1's Ornithopter stays 0/2; Bot2's Quick Sliver stays 1/1.
+
+[Bot1 Deck]
+Predatory Sliver
+Ornithopter
+Mox Emerald
+Mox Pearl
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Quick Sliver
+Mox Emerald
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Predatory Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Quick Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Predatory Sliver.Power = 2
+Bot1.Battlefield.Predatory Sliver.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Quick Sliver.Power = 1

@@ -1,0 +1,46 @@
+# Gorgon Recluse (CR 603.7): "Whenever this creature blocks or becomes blocked by a nonblack creature, destroy that creature at end of
+# combat." Gorgon Recluse is hard-cast on turn 1 for {3}{B}{B} (Black Lotus, Mox Jet, Mox Ruby). Bot2's blue Kraken Hatchling is blocked
+# and destroyed at end of combat; the Hatchling deals no damage, so it is the trigger that kills it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Gorgon Recluse
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gorgon Recluse.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Kraken Hatchling > Bot1)
+Bot1.Block(Gorgon Recluse > Kraken Hatchling)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Kraken Hatchling; Black Lotus
+Bot1.Battlefield.Gorgon Recluse.Damage = 0

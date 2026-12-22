@@ -1,0 +1,32 @@
+# Iron Apprentice dying with no other creature of Bot1's: "target creature you control" has no legal target (CR 603.3d), so the
+# trigger is removed and nothing is put anywhere.
+
+[Bot1 Deck]
+Mox Pearl
+Island
+Iron Apprentice
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Iron Apprentice)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Iron Apprentice

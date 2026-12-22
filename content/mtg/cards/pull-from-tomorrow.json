@@ -1,0 +1,6 @@
+{
+  "name": "Pull from Tomorrow",
+  "manaCost": "{X}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Draw X cards, then discard a card."
+}

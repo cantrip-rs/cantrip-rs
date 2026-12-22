@@ -12,6 +12,7 @@ use crate::layers;
 use crate::permissions::{
     flash_permissions, Given, has_granted_way_as_cast, MOST_MANA_VALUE_TRIED, way_changes_spell, way_of_spell,
 };
+use crate::pay::offer::spell_measured_most;
 use crate::targets::{offer_spell, targets_with_cast};
 
 /// The face of `card` a cast by the way `way` casts, as `ops::as_cast` names it: `None` for the card itself (CR 709.3,
@@ -256,6 +257,10 @@ impl Query for AsSpell<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -416,6 +421,10 @@ impl Query for WithWords<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -526,7 +535,7 @@ impl Query for WithWords<'_> {
 /// the rule of the game does (CR 205.4e: a legendary instant or sorcery, while its caster controls no legendary creature or
 /// planeswalker), judged on that spell on the stack under its caster, the face it is cast as alone (CR 601.2a, 601.3e, 709.3a, 716.3a,
 /// 712.6a, `ops::as_cast`): what an effect makes it there as their spell (Arcane Adaptation's "creature spells you control")
-/// is what the ban reads. A cast whose way announces an X (`cast_announces_x`) is begun where some X lifts the ban (CR
+/// is what the ban reads. A cast whose way announces an X (`announced_x_of`) is begun where some X lifts the ban (CR
 /// 601.3a); suspend casts the card without paying its mana cost, X 0 (CR 702.62a, 107.3b). Judged only where such a ban
 /// exists, each face once for each.
 pub(crate) fn casts_forbidden_on_the_stack(cx: &mut Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
@@ -539,15 +548,15 @@ pub(crate) fn casts_forbidden_on_the_stack(cx: &mut Cx, player: PlayerId, option
     if forbidders.is_empty() {
         return;
     }
-    let mut judged: Vec<((SpellFace, bool), bool)> = Vec::new();
+    let mut judged: Vec<((SpellFace, AnnouncedX), bool)> = Vec::new();
     let mut kept = Vec::with_capacity(options.len());
     for o in std::mem::take(options) {
         let cast = match (o.kind, o.source) {
             (ActionKind::CastSpell, Some(card)) => Some((
                 (card, cast_face_id(cx, card, o.index), way_of_spell(cx, cx.cards(), o.granted_by, player)),
-                cast_announces_x(cx, player, &o, card),
+                announced_x_of(cx, player, &o, card),
             )),
-            (ActionKind::ActivateAbility, Some(card)) if suspends(cx, card, o.index) => Some(((card, None, None), false)),
+            (ActionKind::ActivateAbility, Some(card)) if suspends(cx, card, o.index) => Some(((card, None, None), AnnouncedX::NONE)),
             _ => None,
         };
         if let Some(key) = cast {
@@ -576,6 +585,21 @@ fn suspends(cx: &Cx, card: ObjectId, index: u8) -> bool {
         && cx.chars(card).abilities().nth(index as usize).and_then(|ability| activated(cx, ability)).is_some_and(|def| def.timing == Timing::AsCast)
 }
 
+/// What an X the cast of a spell announces is as far as (CR 107.3a, 601.2b), whose mana value it may change (CR 202.3e).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) struct AnnouncedX {
+    /// It is paid in mana, so as far as the mana there could be pays (`x_bound`).
+    pub(super) mana: bool,
+    /// It measures what an alternative cost takes, so as far as what could pay that (`spell_measured_most`): "exile a blue
+    /// card with mana value X from your hand rather than pay this spell's mana cost" (Disrupting Shoal).
+    pub(super) measured: u32,
+}
+
+impl AnnouncedX {
+    /// No X to announce: it is 0 (CR 107.3b).
+    pub(super) const NONE: AnnouncedX = AnnouncedX { mana: false, measured: 0 };
+}
+
 /// Whether `bans` (`static_rules::spell_bans`, made for `player`) forbid `player` to cast `card` as `face` (`None`: the card
 /// itself), judged on the spell it would be on the stack under them (CR 101.2, 601.3, 601.3e, `ops::as_cast`). Where only
 /// CR 205.4e could forbid it and the spell could be nothing but the face where the card is (`SpellsAsCast`: no static
@@ -583,12 +607,12 @@ fn suspends(cx: &Cx, card: ObjectId, index: u8) -> bool {
 /// where it is that the spell would not have, CR 400.7, and no way it is cast by that gives it effects, `by`), it is read
 /// there, with nothing put on the stack.
 ///
-/// `x`: the cast announces an X (`cast_announces_x`, `terms_announce_x`), which may give the spell a mana value the bans
+/// `x`: the X the cast announces (`announced_x_of`, `terms_announce_x`), which may give the spell a mana value the bans
 /// allow (CR 601.3a, 202.3e: Brisela, Voice of Nightmares' "mana value 3 or less" lets Walking Ballista be begun, an X of 2
 /// making it 4), so it is forbidden only where no X it could be announced with lifts them (`allowed_with_some_x_as_cast`).
 /// With no X to announce it is judged with X 0 (CR 107.3b). Either way the spell is judged again with its X announced once
 /// its proposal is complete, and the cast taken back where a ban forbids it then (CR 601.6, `cast`).
-pub(super) fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, card: ObjectId, face: Option<CardId>, by: Option<Grant>, player: PlayerId, x: bool) -> bool {
+pub(super) fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, card: ObjectId, face: Option<CardId>, by: Option<Grant>, player: PlayerId, x: AnnouncedX) -> bool {
     if bans.is_empty() {
         return false;
     }
@@ -605,12 +629,12 @@ pub(super) fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, car
         };
         return static_rules::legendary_instant_or_sorcery(&chars);
     }
-    if !x {
+    if x == AnnouncedX::NONE {
         return ops::as_cast(cx, card, face, by, player, |cx| static_rules::spell_forbidden(&*cx, bans, player, card));
     }
     let def = cx.card(face.unwrap_or(cx.s().obj(card).card));
     ops::as_cast(cx, card, face, by, player, |cx| {
-        !allowed_with_some_x_as_cast(cx, player, card, def, |q| !static_rules::spell_forbidden(q, bans, player, card))
+        !allowed_with_some_x_as_cast(cx, player, card, def, x, |q| !static_rules::spell_forbidden(q, bans, player, card))
     })
 }
 
@@ -618,9 +642,9 @@ pub(super) fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, car
 /// `ops::as_cast`), with some X its proposal could announce (CR 601.3a, 202.3e): first with X 0; then, where that answer read
 /// the spell's mana value (`WithX`) and its mana cost has {X}, with each X it could be announced as (`x_rules::values`: 1 or
 /// more where X can't be 0, CR 107.3a; no more than its text allows; a player's value where its text defines X, CR 107.3c),
-/// none past what any payment could reach (`x_bound`: an X no payment reaches can't complete the cast, CR 601.2h) nor past a
-/// mana value of `MOST_MANA_VALUE_TRIED` (where some mana ability's yield can't be told, the only bound; KI-170).
-fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &CardDef, allowed: impl Fn(&dyn Query) -> bool) -> bool {
+/// none past what any payment could reach (`x_bound`, or what pays an X that measures it, `AnnouncedX::measured`: an X no payment
+/// reaches can't complete the cast, CR 601.2h) nor past a mana value of `MOST_MANA_VALUE_TRIED` (where some mana ability's yield can't be told, the only bound; KI-170).
+fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &CardDef, x: AnnouncedX, allowed: impl Fn(&dyn Query) -> bool) -> bool {
     let as_zero = WithX { q: cx, spell: card, more: 0, read: std::cell::Cell::new(false) };
     let at_zero = allowed(&as_zero);
     let cost = cx.mana_cost(card);
@@ -630,29 +654,34 @@ fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &
     }
     let least_mana_value = cx.mana_value(card);
     let most = MOST_MANA_VALUE_TRIED.saturating_sub(least_mana_value) / per;
-    let most = x_bound(cx, player, card, cost, per, &[], 0).map_or(most, |payable| most.min(payable));
+    let in_mana = if x.mana { x_bound(cx, player, card, cost, per, &[], 0).unwrap_or(most) } else { 0 };
+    let most = most.min(in_mana.max(x.measured));
     let asker = Asker::spell(card, player);
     crate::x_rules::values(cx, &asker, def.x_rule, &[], least_x(def.x_cant_be_zero), most)
         .take_while(|&n| n <= most)
         .any(|n| if n == 0 { at_zero } else { allowed(&WithX { q: cx, spell: card, more: per * n, read: std::cell::Cell::new(false) }) })
 }
 
-/// Whether the cast `o` of `card` by `player` announces an X its mana value reads (CR 107.3a, 202.3e): the face it casts has
-/// {X} in its mana cost, and the cost its way pays has an {X} to announce (`cast_parts`) - none where it is cast without
-/// paying its mana cost or for an alternative cost with no {X}, its X 0 (CR 107.3b) - or its text defines X (CR 107.3c).
-fn cast_announces_x(cx: &Cx, player: PlayerId, o: &ActionOption, card: ObjectId) -> bool {
+/// The X its mana value reads that the cast `o` of `card` by `player` announces (CR 107.3a, 202.3e): the face it casts has
+/// {X} in its mana cost, and the cost its way pays has an X to announce (`cast_parts`), {X} or what it measures - none where it
+/// is cast without paying its mana cost or for an alternative cost with no X, its X 0 (CR 107.3b) - or its text defines X (CR
+/// 107.3c).
+fn announced_x_of(cx: &Cx, player: PlayerId, o: &ActionOption, card: ObjectId) -> AnnouncedX {
     let def = cast_face(cx.card(cx.s().obj(card).card), o.index);
     if def.cost.x == 0 {
-        return false;
+        return AnnouncedX::NONE;
     }
     if crate::x_rules::defines(def.x_rule) {
-        return true;
+        return AnnouncedX { mana: true, measured: 0 };
     }
     let granted = |way: &Given<GrantedWay>, face: CardId| {
         let _face_up = layers::judged_face_up(cx.s(), card);
         granted_way_cost(cx, way, card, face, o.index, player)
     };
-    cast_parts_by(cx, cx.cards(), player, o, card, granted).is_some_and(|parts| parts.base.x > 0)
+    cast_parts_by(cx, cx.cards(), player, o, card, granted).map_or(AnnouncedX::NONE, |parts| AnnouncedX {
+        mana: parts.base.x > 0,
+        measured: spell_measured_most(cx, card, player, parts.way.parts.iter()),
+    })
 }
 
 /// Whether a cast as an effect resolves by `terms` pays a cost with an X to announce (CR 107.3a-b): its mana cost - nothing
@@ -765,6 +794,10 @@ impl Query for AsFace<'_> {
 
     fn can_untap(&self, permanent: ObjectId) -> bool {
         self.cx.can_untap(permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.cx.can_gain_life(player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
@@ -965,6 +998,10 @@ impl Query for QueryAsFace<'_> {
         self.q.can_untap(permanent)
     }
 
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
+    }
+
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
     }
@@ -1094,6 +1131,10 @@ impl Query for WithX<'_> {
 
     fn can_untap(&self, permanent: ObjectId) -> bool {
         self.q.can_untap(permanent)
+    }
+
+    fn can_gain_life(&self, player: PlayerId) -> bool {
+        self.q.can_gain_life(player)
     }
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
@@ -1231,7 +1272,7 @@ mod view_text_tests {
                 ("the game", cx),
                 ("as a spell", &AsSpell { q: cx, spell, chars: cx.chars(spell) }),
                 ("with another's words", &WithWords { q: cx, source: spell, words: Words::NONE, into: Target::None, value: 0, player: None }),
-                ("announcing", &Announcing { q: cx, spell, obj: *cx.s().obj(spell) }),
+                ("announcing", &Announcing { q: cx, spell, obj: cx.s().obj(spell).clone() }),
                 ("watched", &Watch { q: cx, w: &watching, spell: None }),
                 ("as a face", &AsFace { cx, spell, face }),
                 ("as a face, of a view", &QueryAsFace { q: cx, cards: cx.cards(), spell, face }),

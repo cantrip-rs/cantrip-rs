@@ -1,0 +1,51 @@
+# The X announced for a Shoal cast by exiling a card is its X on the stack (CR 107.3a), so {X} counts in its mana value
+# (CR 202.3e): with X 2, Disrupting Shoal ({X}{U}{U}) has mana value 4. Bot1's Spell Blast counters it with X 4 and could
+# not target Grizzly Bears, mana value 2; Bot1's Grizzly Bears then resolve.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Black Lotus
+Mox Sapphire
+Mox Jet
+Spell Blast
+Forest x12
+
+[Bot2 Deck]
+Disrupting Shoal
+Counterspell
+Storm Crow
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Hand.Disrupting Shoal.Cast(Stack.Grizzly Bears; X: 2; Ability: exile a blue card)
+Bot2.Choose(Counterspell)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spell Blast.Cast(X: 4)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Disrupting Shoal)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Spell Blast; Black Lotus
+Bot2.Graveyard = Disrupting Shoal
+Exile = Counterspell

@@ -1,0 +1,11 @@
+{
+  "name": "Spiteful Squad",
+  "manaCost": "{2}{W}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Deathtouch\nThis creature enters with two +1/+1 counters on it.\nWhen this creature dies, put its counters on target creature you control.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

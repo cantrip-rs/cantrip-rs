@@ -1,0 +1,48 @@
+# Singer of Swift Rivers has flash (CR 702.8a): on Bot2's turn 4, in response to Bot2's Memnite, Bot1 pays {1}{G}{U} with Forest,
+# Island and Black Lotus (blue). Its enters trigger (CR 603.1) puts a shield counter on Bot1's Ornithopter, not on the Singer itself.
+
+[Bot1 Deck]
+Forest
+Island
+Ornithopter
+Singer of Swift Rivers
+Black Lotus
+Forest
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Singer of Swift Rivers.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Singer of Swift Rivers.Power = 3
+Bot1.Battlefield.Singer of Swift Rivers.Counters.Shield = (absent)
+Bot1.Battlefield.Ornithopter.Counters.Shield = 1

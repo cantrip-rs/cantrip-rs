@@ -1,0 +1,44 @@
+# Erratic Mutation, {2}{U} instant (CR 401.4, 608.2h): the first nonland card revealed is a second Memnite, mana value 0, so X is 0 and
+# the target Memnite (1/1) gets +0/-0 and survives. The revealed Forest and Memnite go to the bottom in the order chosen; Island stays on top.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Erratic Mutation
+Forest
+Swamp
+Forest
+Memnite
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Erratic Mutation.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite; Forest)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Library = Island; Memnite; Forest

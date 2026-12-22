@@ -1,0 +1,31 @@
+# Wurmcalling: "Buyback {2}{G}. Create an X/X green Wurm creature token." X and the buyback are both announced (CR 601.2b,
+# 702.27a): X 3 with buyback is {3}{G} and {2}{G}, seven mana. Bot1 has a 3/3 Wurm and the card back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Wurmcalling
+Forest x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wurmcalling.Cast(Kicked: 1; X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Wurm Token
+Bot1.Battlefield.Wurm Token.Power = 3
+Bot1.Battlefield.Wurm Token.Toughness = 3
+Bot1.Battlefield.Wurm Token.Colors = Green
+Bot1.Hand = Forest; Forest; Forest; Wurmcalling

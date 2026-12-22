@@ -1,0 +1,39 @@
+# Caldaia Guardian blitzed for {2}{G}: refused with three blue mana, and {U} is left once the green is there. It attacks for
+# 4; at the end step its own death makes two 1/1 green and white Citizens and draws a card.
+
+[Bot1 Deck]
+Caldaia Guardian
+Gleemox x4
+Island x2
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Caldaia Guardian.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Caldaia Guardian.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caldaia Guardian.Keywords = Haste
+Bot1.Attack(Caldaia Guardian > Bot2)
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Citizen Token#2.Power = 1
+Bot1.Battlefield.Citizen Token#2.Toughness = 1
+Bot1.Battlefield.Citizen Token#2.Colors = Green; White
+Bot1.Battlefield.Citizen Token#3 = (absent)
+Bot1.Hand = Craw Wurm; Island; Island

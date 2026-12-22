@@ -1,0 +1,60 @@
+# Six Black Lotuses and one milled card are seven cards in Bot1's graveyard: The Warring Triad is still no creature on turn 3 and can't
+# attack. A second mill makes eight, and it is a 5/5 God at once. On turn 5 it attacks: Bot2's untapped Hill Giant can't block it, for it flies.
+
+[Bot1 Deck]
+6 Black Lotus
+The Warring Triad
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Warring Triad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Warring Triad.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.The Warring Triad.Types = Artifact
+[T3 Bot1.Main2]
+Bot1.Battlefield.The Warring Triad.Activate(Bot1)
+? Bot1.Graveyard.Count = 8
+? Bot1.Battlefield.The Warring Triad.Types = Artifact; Creature
+? Bot1.Battlefield.The Warring Triad.Subtypes = God
+? Bot1.Battlefield.The Warring Triad.Power = 5
+? Bot1.Battlefield.The Warring Triad.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(The Warring Triad > Bot2)
+! Bot2.Block(Hill Giant > The Warring Triad)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15

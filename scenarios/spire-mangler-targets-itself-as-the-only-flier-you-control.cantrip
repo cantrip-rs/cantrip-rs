@@ -1,0 +1,31 @@
+# Spire Mangler {2}{B}, Flash, Flying: "target creature you control with flying gets +2/+0 until end of turn." With no other flier, the
+# Mangler itself is the only legal target and is not asked (CR 115.1). It is 4/1 until end of turn and 2/1 again on turn 2 (CR 611.2a, 514.2).
+
+[Bot1 Deck]
+Spire Mangler
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spire Mangler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spire Mangler.Power = 4
+? Bot1.Battlefield.Spire Mangler.Toughness = 1
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Spire Mangler.Power = 2
+
+[Expect]
+Bot1.Battlefield.Spire Mangler.Power = 2
+Bot1.Battlefield.Spire Mangler.Toughness = 1

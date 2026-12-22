@@ -1,0 +1,31 @@
+# One with Nothing cast with an empty hand: there is nothing to discard, so the spell resolves with no effect and no card is drawn.
+# Every other card was cast before it, leaving One with Nothing as the only card in hand.
+
+[Bot1 Deck]
+One with Nothing
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.One with Nothing.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 1

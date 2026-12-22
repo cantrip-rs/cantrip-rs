@@ -1,0 +1,8 @@
+{
+  "name": "Plasma Jockey",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Lizard Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, target creature an opponent controls can't block this turn.\nBlitz {2}{R} (If you cast this spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)"
+}

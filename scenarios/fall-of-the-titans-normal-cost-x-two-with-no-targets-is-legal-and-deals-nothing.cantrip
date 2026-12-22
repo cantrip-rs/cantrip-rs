@@ -1,0 +1,59 @@
+# Fall of the Titans cast for its mana cost {X}{X}{R} with X = 2 (5 mana) and zero targets chosen: "up to" targets may be none, so
+# the spell is cast and resolves, dealing no damage to anyone. Mountain (R), Mox Jet, Mox Pearl, Mox Ruby and Island pay exactly
+# (the pool ends empty). Fall of the Titans goes to the graveyard and all three opponents keep their life total.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Mox Ruby
+Fall of the Titans
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Fall of the Titans.Cast(X: 2)
+Bot1.Target(Count: 0)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Graveyard = Fall of the Titans
+Bot1.Battlefield.Count = 5

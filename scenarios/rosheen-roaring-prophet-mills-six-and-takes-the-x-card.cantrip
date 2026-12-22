@@ -1,0 +1,49 @@
+# Rosheen, Roaring Prophet: "When Rosheen enters, mill six cards. You may put a card with {X} in its mana cost from among them into your
+# hand." Bot1 casts Rosheen with four Moxes ({2}{R}{G}). The six milled cards are Braingeyser, Swamp, Island, Mountain, Plains and Forest:
+# only Braingeyser has {X} in its cost, so it is the one offered, and Bot1 takes it. The other five stay in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Rosheen, Roaring Prophet
+Island
+Island
+Braingeyser
+Swamp
+Island
+Mountain
+Plains
+Forest
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rosheen, Roaring Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Braingeyser)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rosheen, Roaring Prophet.Power = 4
+Bot1.Hand = Braingeyser; Island; Island
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 10

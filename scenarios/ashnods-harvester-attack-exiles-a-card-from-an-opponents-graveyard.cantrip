@@ -1,0 +1,40 @@
+# Ashnod's Harvester: "exile target card from a graveyard" is any player's graveyard, and only a card there. Cast for {2} on
+# turn 1 with two of Black Lotus's three mana. On turn 3 it attacks: a permanent (Bot2's Mox Jet) is refused as the target, and
+# of the cards in graveyards (Bot1's Black Lotus, Bot2's Dark Ritual) the Ritual is chosen and exiled. The Lotus stays.
+
+[Bot1 Deck]
+Black Lotus
+Ashnod's Harvester
+Island x22
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Harvester.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Dark Ritual
+Bot1.Attack(Ashnod's Harvester > Bot2)
+! Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Graveyard.Dark Ritual)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile = Dark Ritual
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard.Count = 0

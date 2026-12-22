@@ -1,0 +1,19 @@
+# River of Tears: "{T}: Add {U}. If you played a land this turn, add {B} instead.". On turn 3 Bot1 plays an Island first,
+# so a land was played this turn, and River of Tears adds B.
+[Bot1 Deck]
+River of Tears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.River of Tears.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.River of Tears.Activate(Ability: #1)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.River of Tears.Tapped = true

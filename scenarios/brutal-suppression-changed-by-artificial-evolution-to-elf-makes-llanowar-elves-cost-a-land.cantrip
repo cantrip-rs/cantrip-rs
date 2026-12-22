@@ -1,0 +1,49 @@
+# Brutal Suppression's "nontoken Rebels" names a creature type in its text (CR 205.3m, 612.2), so Artificial Evolution may
+# replace it with Elf: "Activated abilities of nontoken Elves cost an additional "Sacrifice a land"", mana abilities included
+# (CR 605.1a). Once the Suppression is changed on turn 3, Llanowar Elves' "{T}: Add {G}" costs Bot1's only land, the Mountain.
+# Read as printed, the Elves (no Rebel) would tap for free.
+
+[Bot1 Deck]
+Mountain
+Brutal Suppression
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Artificial Evolution
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brutal Suppression.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Brutal Suppression)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rebel)
+Bot1.Modes(Elf)
+? Bot1.Graveyard = Artificial Evolution
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Choose(Mountain)
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Graveyard = Mountain; Artificial Evolution
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Graveyard = Mountain; Artificial Evolution

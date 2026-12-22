@@ -91,6 +91,15 @@ pub fn discard_chosen_nonland_from_revealed_hand(g: &mut dyn Game, item: &StackI
     discard_chosen_from_revealed_hand_of_kind(g, item, player, Purpose::TakeFromHand, "nonland", |q, c| !q.chars(c).is(CardType::Land))
 }
 
+/// "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card." (CR 701.9a, 608.2b):
+/// nothing if the opponent is no longer a legal target as the spell resolves. Cerebral Confiscation's second mode, Down,
+/// Down to Goblin-town, Pilfer, The Torment of Gollum and Toll of the Invasion print it.
+pub fn target_opponent_discards_chosen_nonland(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(opponent) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    discard_chosen_nonland_from_revealed_hand(g, item, opponent)?;
+    Ok(())
+}
+
 /// "[Target player] reveals their hand. You choose an artifact or creature card from it. That player discards that card." (CR 701.9a,
 /// 205.2a): a card that is an artifact, a creature or both (an artifact creature is one card), and none being there, no choice is
 /// asked (CR 608.2d). Visage of Dread and Poison the Waters print it.
@@ -171,6 +180,21 @@ pub fn may_put_onto_battlefield(
     put_from_hand(g, player, source, false, |g, c| eligible(&g.chars(c)))
 }
 
+/// "Choose a card name. Target opponent reveals `count` cards at random from their hand. Then that player discards all cards with
+/// that name revealed this way" (CR 201.4, 701.9b, 701.20a): the ability's controller names any card, `count` random cards of `opponent`'s
+/// hand are revealed, and those with the name are discarded, still revealed. The name comes first, so it is still asked when the hand
+/// is empty. Nebuchadnezzar (X cards) and Dementia Sliver (one) print it.
+pub fn name_and_discard_random_matches(g: &mut dyn Game, item: &StackItem, opponent: PlayerId, count: usize) -> Result<(), Suspend> {
+    let Some(name) = crate::effects::name_a_card(g, item, NameKind::ANY, None)? else { return Ok(()) };
+    g.end_sentence();
+    let shown = crate::cards_at_random_from_hand(g, opponent, count);
+    g.reveal(opponent, &shown);
+    g.end_sentence();
+    let matching: Vec<_> = shown.into_iter().filter(|&id| crate::library::object_has_name(g, id, name)).collect();
+    g.discard_revealed(&matching);
+    Ok(())
+}
+
 /// "You may put a [kind of] card from your hand or graveyard onto the battlefield" (CR 608.2d): the player's hand and graveyard
 /// shown together, up to one card `selection` allows taken from either, then put onto the battlefield under that player's
 /// control. Nothing is asked when both zones are empty. Unification and Bonny Pall, Clearcutter print it.
@@ -181,7 +205,7 @@ pub fn may_put_from_hand_or_graveyard_onto_battlefield(
     selection: crate::select::Selection,
 ) -> Result<Option<ObjectId>, Suspend> {
     let mut shown = g.state().zone(Zone::hand(player)).to_vec();
-    shown.extend_from_slice(g.state().zone(Zone::graveyard(player)));
+    shown.extend(g.state().graveyard_cards(player));
     let chosen = choose::select(g, player, source, Purpose::PutOntoBattlefield, shown, selection)?;
     match chosen.first() {
         Some(&card) => Ok(Some(g.put_onto_battlefield(card, player, false)?)),
@@ -380,4 +404,24 @@ pub fn card_types_among_discarded(q: &dyn Query, cards: &[ObjectId]) -> usize {
 /// 701.50a), Seasoned Pyromancer, Seasoned Cryomancer, Glacial Dragonhunt and Garruk, Veiled Butcher ask it.
 pub fn discarded_nonland_card(q: &dyn Query, card: ObjectId) -> bool {
     discarded_chars(q, card).is_some_and(|chars| !chars.is(CardType::Land))
+}
+
+/// "Reveal any number of [`color`] cards in your hand" (CR 701.20a), and how many were revealed: none, some or all, chosen as the
+/// spell resolves (CR 608.2d). The color is read through the words of the spell's text (CR 612.2). The choice is over the whole
+/// hand, so being asked tells the other players nothing of what is in it (CR 400.2). Scent of Ivy and Scent of Nightshade print
+/// it, as do Scent of Brine, Scent of Cinder and Scent of Jasmine.
+pub fn reveal_any_number_of_color(g: &mut dyn Game, item: &StackItem, color: Color) -> Result<i32, Suspend> {
+    let color = g.words(item.object).color(color);
+    let called = match color {
+        Color::White => "white",
+        Color::Blue => "blue",
+        Color::Black => "black",
+        Color::Red => "red",
+        Color::Green => "green",
+    };
+    let hand = g.state().zone(Zone::hand(item.controller)).to_vec();
+    let rule = crate::select::cards(crate::select::ANY_NUMBER).with(crate::select::of_color(color)).called(called);
+    let revealed = choose::select(g, item.controller, item.object, Purpose::Reveal, hand, rule)?;
+    g.reveal(item.controller, &revealed);
+    Ok(revealed.len() as i32)
 }

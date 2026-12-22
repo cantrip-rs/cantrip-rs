@@ -1,0 +1,45 @@
+# Vithian Stinger's unearth {1}{R} (CR 702.84a): discarded to Faithless Looting, it is unearthed on Bot1's turn 3. On turn 1,
+# Mox Ruby is tapped for the Looting and Mox Emerald's {G} is the only mana left: one short of the cost, so refused. On turn 3
+# both Moxen are untapped and the cost is paid exactly (Mox Emerald's {G} and Mox Ruby's {R}), the pool left empty. It has
+# haste, so it taps at once to deal 1 damage to Bot2, and it is exiled at the beginning of the next end step.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Vithian Stinger
+Mox Emerald
+Mountain
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Vithian Stinger; Island)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Graveyard.Vithian Stinger.Activate(Ability: Unearth; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Vithian Stinger.Activate(Ability: Unearth)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Vithian Stinger.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[Bot1.End]
+? Stack = Vithian Stinger
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Exile = Vithian Stinger
+Bot1.Battlefield = Mox Emerald; Mox Ruby
+Bot1.Graveyard = Faithless Looting; Island

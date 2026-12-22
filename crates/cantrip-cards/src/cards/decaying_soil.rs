@@ -8,7 +8,7 @@ const RETURN: Question = Question::new("ReturnToHand", "pay {cost} to return {su
 /// card, with several its controller chooses one, and with none nothing happens.
 fn exile_from_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let graveyard = g.state().zone(Zone::graveyard(you)).to_vec();
+    let graveyard: Vec<ObjectId> = g.state().graveyard_cards(you).collect();
     let card = if graveyard.len() == 1 { graveyard.first().copied() } else { choose::card(g, you, item.object, Purpose::Exile, graveyard)? };
     if let Some(card) = card {
         g.exile(card);
@@ -22,9 +22,8 @@ fn exile_from_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 fn threshold_before(q: &dyn Query, player: PlayerId) -> bool {
     let h = q.history();
     q.state()
-        .zone(Zone::graveyard(player))
-        .iter()
-        .filter(|&&card| {
+        .graveyard_cards(player)
+        .filter(|&card| {
             h.all().iter().any(|r| matches!(r.event, Event::ZoneChange { new, to, .. } if new == card && to == Zone::graveyard(player)))
         })
         .count()

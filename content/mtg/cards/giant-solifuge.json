@@ -1,0 +1,13 @@
+{
+  "name": "Giant Solifuge",
+  "manaCost": "{2}{R/G}{R/G}",
+  "type": "Creature — Insect",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "({R/G} can be paid with either {R} or {G}.)\nTrample; haste; shroud (This creature can't be the target of spells or abilities.)",
+  "keywords": [
+    "Trample",
+    "Haste",
+    "Shroud"
+  ]
+}

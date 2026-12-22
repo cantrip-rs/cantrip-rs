@@ -1,0 +1,35 @@
+# Thawing Glaciers: the return is a trigger of the cleanup step (CR 514.3a), so it goes on the stack only after the discard to hand size, and
+# another cleanup step follows. On turn 7 Bot1 holds eight cards: the first cleanup discards one, down to seven, with the Glaciers still on
+# the battlefield; the Glaciers returns, the eighth card again; the second cleanup discards another.
+
+[Bot1 Deck]
+Thawing Glaciers
+Mox Pearl
+Swamp
+Mountain
+Island x4
+Lightning Bolt x2
+Forest x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thawing Glaciers.Play
+Bot1.Hand.Mox Pearl.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Thawing Glaciers.Activate
+Bot1.Search(Forest)
+[T7 Bot1.End]
+? Bot1.Hand.Count = 8
+Bot1.Discard(Mountain)
+? Bot1.Battlefield.Thawing Glaciers.Tapped = true
+Bot1.Discard(Swamp)
+[T8 Bot2.Upkeep]
+
+[Expect]
+Turn = 8
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt; Lightning Bolt; Thawing Glaciers
+Bot1.Graveyard = Swamp; Mountain
+Bot1.Battlefield = Forest; Mox Pearl

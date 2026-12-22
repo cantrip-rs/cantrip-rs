@@ -1,0 +1,44 @@
+# Avabruck Caretaker by day (CR 122.1, 603.2): the beginning-of-combat trigger puts two +1/+1 counters on ANOTHER target creature you control.
+# Turn 1 pays for the Caretaker ({4}{G}{G}, six mana) and Llanowar Elves ({G}) with two Black Lotus (3 green each) and a Forest: 7 mana.
+# "Another target creature" excludes the Caretaker itself, so the only legal target is Llanowar Elves and the trigger chooses it: Elves (1/1) becomes 3/3, the Caretaker stays 4/4.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Black Lotus
+Black Lotus
+Avabruck Caretaker
+Llanowar Elves
+Forest x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Avabruck Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Avabruck Caretaker.Keywords = Daybound; Hexproof
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+DayNight = Day
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Avabruck Caretaker.Power = 4
+Bot1.Battlefield.Avabruck Caretaker.Toughness = 4

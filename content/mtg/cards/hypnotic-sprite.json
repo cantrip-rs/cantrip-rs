@@ -1,0 +1,17 @@
+{
+  "name": "Hypnotic Sprite",
+  "manaCost": "{U}{U}",
+  "type": "Creature — Faerie",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying",
+  "keywords": [
+    "Flying"
+  ],
+  "adventure": {
+    "name": "Mesmeric Glare",
+    "manaCost": "{2}{U}",
+    "type": "Instant — Adventure",
+    "oracleText": "Counter target spell with mana value 3 or less. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

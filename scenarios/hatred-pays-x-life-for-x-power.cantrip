@@ -1,0 +1,45 @@
+# Hatred, {3}{B}{B} instant (CR 107.3a, 601.2b, 119.4): Bot1 has 20 life and can't pay 21. It pays 2 as the additional cost, and Bot2's
+# Leatherback Baloth (4/5), a creature of any player being a legal target, is a 6/5 until end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Hatred
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hatred.Cast(Bot2.Battlefield.Leatherback Baloth; X: 2)
+! Bot1.Hand.Hatred.Cast(Bot2.Battlefield.Leatherback Baloth; X: 21)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 6
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 5
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5

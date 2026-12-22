@@ -1,0 +1,19 @@
+{
+  "name": "Appeal // Authority",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Appeal",
+      "manaCost": "{G}",
+      "type": "Sorcery",
+      "oracleText": "Until end of turn, target creature gains trample and gets +X/+X, where X is the number of creatures you control."
+    },
+    {
+      "name": "Authority",
+      "manaCost": "{1}{W}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nTap up to two target creatures your opponents control. Creatures you control gain vigilance until end of turn.",
+      "aftermath": true
+    }
+  ]
+}

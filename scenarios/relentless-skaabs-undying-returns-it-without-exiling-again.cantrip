@@ -1,0 +1,55 @@
+# Undying returns Relentless Skaabs as a new object that is not cast (ruling 2011-01-22), so no creature card is exiled again: with
+# Bot1's graveyard empty after the cast, the Skaabs dies to two more Bolts on turn 4 and comes back as a 5/5 with a +1/+1 counter.
+[Bot1 Deck]
+Relentless Skaabs
+Ornithopter
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island x20
+[Bot2 Deck]
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Relentless Skaabs.Cast
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Relentless Skaabs)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Relentless Skaabs)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Relentless Skaabs.Power = 5
+Bot1.Battlefield.Relentless Skaabs.Toughness = 5
+Bot1.Battlefield.Relentless Skaabs.Counters.PlusOnePlusOne = 1
+Exile.Count = 1

@@ -1,0 +1,65 @@
+# Crush of Tentacles' surge {3}{U}{U} (CR 702.117a) on turn 7, after Mox Pearl and Mox Emerald have been cast this turn. Three Islands
+# (two for UU, one generic) and the two moxen pay exactly five mana. There is no black source on the battlefield, so a {B} in place
+# of a {U} could not be paid. Crush returns the two moxen and Bot2's Ornithopter, and the surged spell makes one blue Octopus.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mox Pearl
+Mox Emerald
+Crush of Tentacles
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Crush of Tentacles.Cast(Ability: Surge)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Octopus Token.Colors = Blue
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Crush of Tentacles
+Bot2.Battlefield.Count = 1

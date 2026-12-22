@@ -1,0 +1,47 @@
+# Blizzard Brawl with two snow permanents, Snow-Covered Forest and Snow-Covered Island (CR 608.2h): Bot1's Llanowar Elves stays
+# 1/1 and only fights, so Bot2's 0/2 Ornithopter survives with 1 damage. The first target can't be Bot2's creature, and the
+# second can't be Bot1's own Memnite (CR 601.2c).
+
+[Bot1 Deck]
+Snow-Covered Forest
+Snow-Covered Island
+Llanowar Elves
+Memnite
+Blizzard Brawl
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Hand.Blizzard Brawl.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)

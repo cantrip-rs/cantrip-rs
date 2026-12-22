@@ -1,0 +1,36 @@
+# Glacial Ray: "any target" is a creature, a player, a planeswalker or a battle. Bot2's Mox Jet is an artifact that is not a
+# creature, so it is refused, with the Moxen already paid for (the refusal is not for want of mana). The same spell then
+# deals 2 to Bot2's Ornithopter (0/2), which dies.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Glacial Ray
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Glacial Ray.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Glacial Ray.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Mox Jet
+Bot1.Graveyard = Glacial Ray

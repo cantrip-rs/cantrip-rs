@@ -10,6 +10,7 @@ impl Query for UnusedQuery {
     fn enchanting_forbidden(&self, _: ObjectId, _: ObjectId, _: bool) -> bool { unreachable!() }
         fn ability_giver(&self, _: &Asker) -> Option<ObjectId> { unreachable!() }
         fn can_untap(&self, _: ObjectId) -> bool { unreachable!() }
+        fn can_gain_life(&self, _: PlayerId) -> bool { unreachable!() }
         fn goaders(&self, _: ObjectId) -> Vec<PlayerId> { unreachable!() }
         fn colorless_as_damage_source(&self, _: ObjectId, _: ColorSet) -> bool { unreachable!() }
         fn has_granted_way(&self, _: ObjectId) -> bool { unreachable!() }

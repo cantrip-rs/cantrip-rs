@@ -1,0 +1,40 @@
+# "Attacking creatures" are every player's: Duergar Mine-Captain, still tapped from its own attack, is activated with white mana for
+# {R/W} (CR 107.4e) while Bot2's Memnite attacks, and Memnite deals 2. The Captain, not attacking now, stays 2/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Duergar Mine-Captain
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Duergar Mine-Captain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Duergar Mine-Captain)
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Duergar Mine-Captain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Duergar Mine-Captain.Power = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

@@ -1,0 +1,44 @@
+# Aloy, Savior of Meridian attacks beside three artifact creatures, two Memnites (1/1) and an Ornithopter (0/2). "One or more" is one
+# trigger for the whole attack (CR 603.2c), and X is the greatest power among the artifact creatures, 1: not the Ornithopter's 0,
+# not the Memnites' 2 together, and not the 3 of Aloy, who is no artifact. So Grizzly Bears (mana value 2) is passed over and put on
+# the bottom, and Llanowar Elves (1) is cast free. Savannah Lions (1) would be found by a second trigger: it stays in the library.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Aloy, Savior of Meridian
+Memnite x2
+Ornithopter
+Forest
+Grizzly Bears
+Llanowar Elves
+Savannah Lions
+Island
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aloy, Savior of Meridian.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aloy, Savior of Meridian; Memnite#1; Memnite#2; Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Aloy, Savior of Meridian; Forest; Llanowar Elves; Memnite; Memnite; Mox Emerald; Ornithopter
+Bot1.Library = Savannah Lions; Island; Grizzly Bears
+Bot1.Hand = Forest
+Bot2.Life = 15

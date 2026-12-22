@@ -1,0 +1,29 @@
+# Gnarled Scarhide cast for its creature cost {B} on turn 1 is a 2/1 Enchantment Creature (not an Aura) with the keyword CantBlock from its own
+# "This creature can't block." (CR 509.1b). Swamp is played and tapped for the {B}.
+
+[Bot1 Deck]
+Swamp
+Gnarled Scarhide
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarled Scarhide.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gnarled Scarhide.Power = 2
+Bot1.Battlefield.Gnarled Scarhide.Toughness = 1
+Bot1.Battlefield.Gnarled Scarhide.Types = Enchantment; Creature
+Bot1.Battlefield.Gnarled Scarhide.AttachedTo = (absent)
+Bot1.Battlefield.Gnarled Scarhide.Keywords = CantBlock

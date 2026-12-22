@@ -1,0 +1,44 @@
+# Zhao Zilong, Tiger General {3}{W}{W} 3/3 horsemanship: "Whenever Zhao Zilong blocks, it gets +1/+1 until end of turn" (CR 603.2, 611.2a).
+# Zhao blocks Bot2's Grizzly Bears (horsemanship lets it block a creature without it, CR 702.31b): Zhao is 4/4 in combat, survives 2 damage,
+# and kills the Bears. Next turn it is back to 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Zhao Zilong, Tiger General
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zhao Zilong, Tiger General.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Zhao Zilong, Tiger General > Grizzly Bears)
+[T4 Bot2.CombatDamage]
+? Bot1.Battlefield.Zhao Zilong, Tiger General.Power = 4
+? Bot1.Battlefield.Zhao Zilong, Tiger General.Toughness = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Zhao Zilong, Tiger General.Power = 3
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Zhao Zilong, Tiger General.Power = 3
+Bot1.Battlefield.Zhao Zilong, Tiger General.Toughness = 3

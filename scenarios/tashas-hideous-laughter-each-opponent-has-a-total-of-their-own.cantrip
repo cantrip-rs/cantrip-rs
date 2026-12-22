@@ -1,0 +1,38 @@
+# "Each opponent exiles cards ... until that player has exiled cards with total mana value 20 or greater": in a three-player game Bot2 and
+# Bot3 each exile ten Counterspells (mana value 2), two staying in each library. A total shared between them would leave all twelve
+# with one of them. Bot1, who cast it, exiles nothing.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Tasha's Hideous Laughter
+Island x3
+Counterspell x12
+
+[Bot2 Deck]
+Island x8
+Counterspell x12
+
+[Bot3 Deck]
+Island x8
+Counterspell x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+? Bot2.Library.Count = 12
+? Bot3.Library.Count = 12
+? Bot1.Library.Count = 10
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tasha's Hideous Laughter.Cast
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 2
+Bot3.Library.Count = 2
+Bot1.Library.Count = 10

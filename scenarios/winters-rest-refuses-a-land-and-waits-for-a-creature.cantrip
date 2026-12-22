@@ -1,0 +1,37 @@
+# Winter's Rest (CR 303.4a, 701.3a): "Enchant creature". On turn 3 Bot1 tries to cast it on Bot2's Forest, which is not a creature, and that
+# cast is refused. It is then cast on Bot2's Ornithopter, which is held (Bot1 controls a Snow-Covered Island as another snow permanent).
+
+[Bot1 Deck]
+Winter's Rest
+Island
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+! Bot1.Hand.Winter's Rest.Cast(Bot2.Battlefield.Forest#1)
+Bot1.Hand.Winter's Rest.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Forest.Tapped = false

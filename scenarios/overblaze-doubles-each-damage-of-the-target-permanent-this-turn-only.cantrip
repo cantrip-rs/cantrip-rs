@@ -1,0 +1,60 @@
+# Overblaze, {3}{R}, on Bot1's Goblin Bombardment, a permanent that is no creature; a player is refused. "Each time" it
+# "would deal damage ... this turn" it deals double (CR 614.1a): two activations deal 2 each (20 -> 16). Shock, another
+# source, deals its 2 (14). On turn 5 the Bombardment deals 1 again (13).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Goblin Bombardment
+Memnite
+Memnite
+Shock
+Overblaze
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Overblaze.Cast(Bot2)
+Bot1.Hand.Overblaze.Cast(Bot1.Battlefield.Goblin Bombardment)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 13

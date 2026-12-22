@@ -1,0 +1,6 @@
+{
+  "name": "Frantic Confrontation",
+  "manaCost": "{X}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gets +X/+0 and gains first strike and trample until end of turn."
+}

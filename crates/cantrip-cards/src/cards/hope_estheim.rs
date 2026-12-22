@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects;
 use cantrip_mechanics::triggers::YOUR_END_STEP;
 use cantrip_oracle as oracle;
 
@@ -6,8 +7,7 @@ use cantrip_oracle as oracle;
 /// the event history, as the ability resolves, and every opponent mills together.
 fn opponents_mill_life_gained(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let x = g.history().life_gained(item.controller);
-    let mills: Vec<(PlayerId, u32)> = g.state().opponents(item.controller).map(|p| (p, x)).collect();
-    g.mill_together(&mills);
+    effects::each_opponent_of_mills(g, item.controller, x);
     Ok(())
 }
 

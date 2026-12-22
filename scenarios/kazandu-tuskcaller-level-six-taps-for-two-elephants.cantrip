@@ -1,0 +1,95 @@
+# Kazandu Tuskcaller at level 6 (CR 711.2a, CR 111.1): the {T} ability makes two 3/3 Elephants, not one. Level 5 (one below the
+# band) has the one-Elephant ability; here the level-six band is reached on turn 9 and the battlefield holds 9 permanents.
+
+[Bot1 Deck]
+Forest x5
+Mox Emerald
+Kazandu Tuskcaller
+Forest x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kazandu Tuskcaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Tuskcaller.Counters.Level = 3
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Tuskcaller.Counters.Level = 5
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Tuskcaller.Counters.Level = 6
+! Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Create a 3/3)
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Create two)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elephant Token#1.Power = 3
+? Bot1.Battlefield.Count = 9
+
+[Expect]
+Bot1.Battlefield.Kazandu Tuskcaller.Counters.Level = 6
+Bot1.Battlefield.Count = 9

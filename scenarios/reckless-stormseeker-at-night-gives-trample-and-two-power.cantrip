@@ -1,0 +1,60 @@
+# Reckless Stormseeker at night (CR 702.145c, 603.1, 611.2a, 702.19, 702.10): Bot2 casts no spell on turn 2, so turn 3 is night. The
+# Stormseeker turns over into Storm-Charged Slasher (3/4, Nightbound) and the front is gone. Its beginning-of-combat trigger gives the Elves
+# +2/+0, trample and haste, so the Elves (1/1) attacks as a 3/1 with trample and deals 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Reckless Stormseeker
+Mountain
+Mountain
+Forest
+Llanowar Elves
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Stormseeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Storm-Charged Slasher.Power = 3
+? Bot1.Battlefield.Storm-Charged Slasher.Toughness = 4
+? Bot1.Battlefield.Storm-Charged Slasher.Keywords = Nightbound
+? Bot1.Battlefield.Storm-Charged Slasher.Transformed = true
+? Bot1.Battlefield.Reckless Stormseeker = (absent)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Llanowar Elves)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste; Trample
+Bot1.Attack(Llanowar Elves > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot2.Life = 17
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Storm-Charged Slasher.Transformed = true

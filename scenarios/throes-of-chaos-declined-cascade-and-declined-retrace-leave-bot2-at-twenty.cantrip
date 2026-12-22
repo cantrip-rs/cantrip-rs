@@ -1,0 +1,61 @@
+# Throes of Chaos is cast from hand on turn 3 and Bot1 declines the cascade, so Lightning Bolt is not cast: the exiled
+# Island, Enlisted Wurm and Lightning Bolt go back to the bottom of the library. On turn 5 Bot1 retraces Throes from the
+# graveyard (discarding the Mountain in hand) and declines the cascade again: the exiled Mountain and second Lightning
+# Bolt also go to the bottom. Bot2 stays at 20. Bot1's turn-5 draw is the Ornithopter, taken before the retrace.
+
+[Bot1 Deck]
+Throes of Chaos
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Island
+Island
+Enlisted Wurm
+Lightning Bolt
+Ornithopter
+Mountain
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Throes of Chaos.Cast
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Throes of Chaos.Cast
+Bot1.Choose(Mountain)
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 15
+Exile.Count = 0

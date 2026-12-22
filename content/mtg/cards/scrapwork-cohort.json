@@ -1,0 +1,8 @@
+{
+  "name": "Scrapwork Cohort",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Soldier",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a 1/1 colorless Soldier artifact creature token.\nUnearth {2}{W} ({2}{W}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)"
+}

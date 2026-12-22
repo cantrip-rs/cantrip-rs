@@ -1,0 +1,6 @@
+{
+  "name": "Entreat the Angels",
+  "manaCost": "{X}{X}{W}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create X 4/4 white Angel creature tokens with flying.\nMiracle {X}{W}{W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)"
+}

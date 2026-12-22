@@ -1,0 +1,52 @@
+# Storm Elemental: "{U}, Exile the top card of your library: Tap target creature with flying" (CR 602.2b, 115.1). Memnite has no flying and
+# is no target; Ornithopter is tapped. The Forest on top is exiled as the ability is activated, before it resolves. The next card on top
+# is Plains.
+
+[Bot1 Deck]
+Mox Sapphire
+Mana Vault
+Black Lotus
+Storm Elemental
+Island
+Island
+Island
+Island
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Storm Elemental.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Storm Elemental.Activate(Bot2.Battlefield.Memnite; Ability: Tap target creature)
+Bot1.Battlefield.Storm Elemental.Activate(Bot2.Battlefield.Ornithopter; Ability: Tap target creature)
+? Exile = Forest
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Storm Elemental.Keywords = Flying
+Bot2.Battlefield.Ornithopter.Tapped = true
+Exile = Forest
+Bot1.Library.Top = Plains
+Bot1.Battlefield.Storm Elemental.Power = 3

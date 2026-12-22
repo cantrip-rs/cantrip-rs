@@ -1,18 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{discard_at_random, targets};
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
-
-/// Target player discards a card at random (CR 701.9a, 608.2b).
-fn discard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    discard_at_random(g, player, 1);
-    Ok(())
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
         TAP,
-        discard,
+        effects::target_player_discards_at_random::<1>,
         "{T}: Target player discards a card at random. Activate only during your turn.",
     )
     .targets(&[targets::PLAYER])

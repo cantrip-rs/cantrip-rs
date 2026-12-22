@@ -1,0 +1,36 @@
+# Skullclamp is attached to Cloud, Midgar Mercenary (2/1), who dies as a 3/0 (CR 704.5f). "Whenever equipped creature dies" looks
+# back (CR 603.10a), and so does Cloud's "as long as Cloud is equipped ... that ability triggers an additional time" (CR 603.2d):
+# he was equipped by Skullclamp as he died, so it triggers twice and Bot1 draws four cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Cloud, Midgar Mercenary
+Skullclamp
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloud, Midgar Mercenary.Cast
+Bot1.Hand.Skullclamp.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Skullclamp.Activate(Bot1.Battlefield.Cloud, Midgar Mercenary; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cloud, Midgar Mercenary = (absent)
+Bot1.Battlefield.Skullclamp.AttachedTo = (absent)
+Bot1.Hand.Count = 7
+Stack.Count = 0

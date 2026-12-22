@@ -1,0 +1,60 @@
+# Sphinx Mindbreaker (Flying): "When this creature enters, each opponent mills ten cards." Bot1 casts it on turn 1 for {5}{U}{U}: Black
+# Lotus (three blue) and four Moxes make seven mana. Bot2 mills ten from its library. On turn 3 the Sphinx attacks, and Bot2's Grizzly Bears
+# cannot block it: flying (CR 702.9b). Bot2 takes 6 (20 -> 14) and its library is unchanged by the attack (CR 701.17a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Sphinx Mindbreaker
+Island
+Swamp x11
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Swamp x4
+Swamp x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphinx Mindbreaker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sphinx Mindbreaker > Bot2)
+! Bot2.Block(Grizzly Bears > Sphinx Mindbreaker)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Bot2.Graveyard.Count = 10
+Bot2.Library.Count = 2

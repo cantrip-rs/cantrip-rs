@@ -1,0 +1,51 @@
+# Madame Hydra, Reanimated: "for each creature card in your graveyard". Bot1's Merrow Witsniper puts Bot2's Hill Giant into
+# Bot2's graveyard; on turn 3 Madame Hydra enters and mills Ornithopter and a Swamp. One creature card is in Bot1's graveyard
+# and one in Bot2's, so it is 3/3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Merrow Witsniper
+Madame Hydra, Reanimated
+Swamp
+Swamp
+Ornithopter
+Swamp x8
+
+[Bot2 Deck]
+Island x7
+Hill Giant
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merrow Witsniper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hill Giant
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Madame Hydra, Reanimated.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Swamp; Ornithopter
+Bot1.Battlefield.Madame Hydra, Reanimated.Power = 3
+Bot1.Battlefield.Madame Hydra, Reanimated.Toughness = 3

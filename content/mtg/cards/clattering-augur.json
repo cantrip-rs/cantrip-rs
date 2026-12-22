@@ -1,0 +1,8 @@
+{
+  "name": "Clattering Augur",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Skeleton Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This creature can't block.\nWhen this creature enters, you draw a card and you lose 1 life.\n{2}{B}{B}: Return this card from your graveyard to your hand."
+}

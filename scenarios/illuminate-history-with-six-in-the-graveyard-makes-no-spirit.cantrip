@@ -1,0 +1,38 @@
+# Illuminate History on turn 5, one short of the threshold: five cards are discarded, so the graveyard holds Black Lotus plus five cards
+# (six) when it is checked. That is below seven, so no token. Mox Jet stays in hand, and five Islands are drawn: six in hand.
+# Mountain and Black Lotus (Red) pay {2}{R}{R}. Turn 3 draws Mox Ruby and turn 5 draws Mox Jet.
+
+[Bot1 Deck]
+Illuminate History
+Black Lotus
+Mountain
+Island
+Forest
+Plains
+Swamp
+Mox Ruby
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[Bot2.Main1]
+[T3 Bot1.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Illuminate History.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Forest; Plains; Swamp; Mox Ruby)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Hand = Island; Island; Island; Island; Island; Mox Jet
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Count = 1

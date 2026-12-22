@@ -1,0 +1,25 @@
+# Sanguine Sacrament with X = 2 costs {2}{W}{W}: Black Lotus (three white) and Mox Pearl (one white) pay it. Bot1 gains twice X, four life,
+# then the card's instruction sends the spell to the bottom of its owner's library instead of the graveyard (CR 608.2c, 608.2n), so the library ends with it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sanguine Sacrament
+Island x21
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanguine Sacrament.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Black Lotus
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Sanguine Sacrament

@@ -1,0 +1,8 @@
+{
+  "name": "Icehide Golem",
+  "manaCost": "{S}",
+  "type": "Snow Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "({S} can be paid with one mana from a snow source.)"
+}

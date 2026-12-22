@@ -1,0 +1,57 @@
+# Archfiend of Spite: a player who can't sacrifice that many permanents loses the life without a choice (CR 118.12a, 118.3). Bot2 controls two
+# permanents as its Lightning Bolt deals 3: it loses 3 life and sacrifices nothing. On turn 4, with an Island it controls exactly three
+# and is asked: it sacrifices them all.
+
+[Bot1 Deck]
+Mana Crypt
+Black Lotus
+Mox Jet
+Mox Pearl
+Archfiend of Spite
+Forest
+Forest x16
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Archfiend of Spite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archfiend of Spite)
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+? Bot2.Battlefield = Memnite; Mountain
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archfiend of Spite)
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Sacrifice that many permanents)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Count = 0

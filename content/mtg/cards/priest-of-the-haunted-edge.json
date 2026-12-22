@@ -1,0 +1,8 @@
+{
+  "name": "Priest of the Haunted Edge",
+  "manaCost": "{1}{B}",
+  "type": "Snow Creature — Zombie Cleric",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "{T}, Sacrifice this creature: Target creature gets -X/-X until end of turn, where X is the number of snow lands you control. Activate only as a sorcery."
+}

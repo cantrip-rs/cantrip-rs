@@ -1,0 +1,45 @@
+# A colorless creature shares no color with anything (CR 105.2c). Mutavault becomes a colorless 2/2 creature that is no artifact until
+# end of turn, so on turn 3 Savannah Lions loses Common Cause's +2/+2 and Mutavault has none; on turn 4 Mutavault is only a land
+# again and the Lions is back to 4/3.
+
+[Bot1 Deck]
+Black Lotus
+Common Cause
+Plains
+Savannah Lions
+Mox Pearl
+Mutavault
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Common Cause.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Power = 2
+? Bot1.Battlefield.Mutavault.Toughness = 2
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mutavault.Types = Land
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 3

@@ -1,0 +1,11 @@
+{
+  "name": "Jade Guardian",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhen this creature enters, put a +1/+1 counter on target Merfolk you control.",
+  "keywords": [
+    "Hexproof"
+  ]
+}

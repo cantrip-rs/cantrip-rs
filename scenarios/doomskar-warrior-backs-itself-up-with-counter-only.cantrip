@@ -1,0 +1,74 @@
+# Backup 1 (CR 702.165a) targeting itself: Doomskar Warrior gets the counter (4/3 -> 5/4) and keeps its printed trample and damage look.
+# Mother of Runes gets nothing and is unblocked for one, so Bot2 is at 19. On turn 5 Doomskar attacks unblocked for five: Bot2 goes to
+# 14 and Bot1 looks at the top five cards, the printed ability working on itself. Nameless Inversion, neither
+# creature nor land for all its creature types, can't be taken; Grizzly Bears and a Plains each can, but not both. Bot1 reveals the Bears.
+# On turn 7 it hits for five more (9) and Bot1 takes a land, one Plains of the five looked at.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mother of Runes
+Doomskar Warrior
+Forest
+Plains x3
+Nameless Inversion
+Grizzly Bears
+Plains x10
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Doomskar Warrior.Cast
+Bot1.Target(Doomskar Warrior)
+Bot1.Attack(Mother of Runes > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Mother of Runes.Keywords = (absent)
+? Bot1.Battlefield.Mother of Runes.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Doomskar Warrior > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Nameless Inversion | Grizzly Bears; Plains; Plains; Plains)
+! Bot1.Arrange(Grizzly Bears; Plains | Nameless Inversion; Plains; Plains)
+Bot1.Arrange(Grizzly Bears | Nameless Inversion; Plains; Plains; Plains)
+? Bot1.Revealed = Grizzly Bears
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+[T7 Bot1.Main1]
+Bot1.Attack(Doomskar Warrior > Bot2)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Plains; Plains; Plains; Plains)
+? Bot1.Revealed = Grizzly Bears; Plains
+[T7 Bot1.Main2]
+? Bot2.Life = 9
+
+[Expect]
+Bot1.Battlefield.Doomskar Warrior.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Doomskar Warrior.Power = 5
+Bot1.Battlefield.Doomskar Warrior.Toughness = 4
+Bot1.Hand = Grizzly Bears; Plains; Plains; Plains; Plains

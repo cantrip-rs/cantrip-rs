@@ -1,0 +1,48 @@
+# Impending Flux, foretold on turn 1 for {2} with Mox Jet and Mox Pearl. Mox Ruby stays out of the foretell payment, so on turn 3 three
+# sources give one red, one black and one white mana. The cast from exile for {1}{R}{R} (CR 702.143a) needs two red, so it is
+# refused. A Mountain then enters, and Mountain and Ruby give the two red while Jet pays the generic. Cast from exile, Flux counts
+# itself: X = 2, so Bot2 goes 20 to 18 and its Llanowar Elves dies.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Impending Flux
+Mountain x18
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Impending Flux.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Exile.Impending Flux.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Impending Flux.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
+Bot2.Graveyard = Llanowar Elves
+Bot1.Graveyard = Impending Flux
+Exile =

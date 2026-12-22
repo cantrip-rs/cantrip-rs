@@ -1,0 +1,60 @@
+# Trickbind (split second, CR 702.61a): on turn 5 Bot1 casts Tablet of Discovery and Bot2's Trickbind counters its "mill a card" trigger
+# (CR 701.6). While Trickbind is on the stack Bot2's Mother of Runes (a non-mana tap ability, not summoning sick: cast on turn 2) is
+# refused, though Bot2 has its target (Mother herself) and Mother is untapped; so the Mother stays untapped after Trickbind resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Tablet of Discovery
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mother of Runes
+Trickbind
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mother of Runes.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Tablet of Discovery.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack = Tablet of Discovery
+Bot1.Pass
+Bot2.Hand.Trickbind.Cast(Stack.Tablet of Discovery)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+? Stack = Trickbind; Tablet of Discovery
+! Bot2.Battlefield.Mother of Runes.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Mother of Runes.Tapped = false
+
+[Expect]
+Bot1.Graveyard =
+Bot2.Graveyard = Trickbind
+Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Tablet of Discovery

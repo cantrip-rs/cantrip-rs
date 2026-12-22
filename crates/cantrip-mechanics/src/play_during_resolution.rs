@@ -17,22 +17,28 @@ pub enum Play {
 /// double-faced card with a land back face is both: its front cast and its back played (CR 712.8b, 712.9). Word of Command and the hideaway
 /// lands' "play the exiled card" ask it.
 pub fn ways(g: &mut dyn Game, card: ObjectId, player: PlayerId, terms: CastTerms) -> Vec<(Label, Play)> {
-    let printed = g.state().obj(card).card;
-    let back = g.card(printed).back.map(|back| g.card_id(back));
-    let mut plays: Vec<(Label, Play)> = g
-        .land_ways_during_resolution_by(card, player)
-        .into_iter()
-        .map(|way| (Label::Face(if way == WAY_BACK_FACE { back.unwrap_or(printed) } else { printed }), Play::Land(way)))
-        .collect();
-    plays.extend(cast_ways(g, card, terms));
+    let mut plays = land_ways(g, card, player);
+    plays.extend(cast_ways(g, card, terms, u32::MAX));
     plays
 }
 
+/// Each face of `card` that `player` could play as a land now as an effect resolves (`Game::land_ways_during_resolution_by`),
+/// labelled with it (CR 305.2-3, 712.9).
+fn land_ways(g: &dyn Game, card: ObjectId, player: PlayerId) -> Vec<(Label, Play)> {
+    let printed = g.state().obj(card).card;
+    let back = g.card(printed).back.map(|back| g.card_id(back));
+    g.land_ways_during_resolution_by(card, player)
+        .into_iter()
+        .map(|way| (Label::Face(if way == WAY_BACK_FACE { back.unwrap_or(printed) } else { printed }), Play::Land(way)))
+        .collect()
+}
+
 /// Each way `card` could be cast by `terms` now as an effect resolves (`Game::cast_ways_during_resolution_as`), labelled with
-/// what it casts (`CastWay::label`): its face (CR 709.3, 712.8b), or its morph or disguise for the card face down.
-fn cast_ways(g: &mut dyn Game, card: ObjectId, terms: CastTerms) -> Vec<(Label, Play)> {
+/// what it casts (`CastWay::label`): its face (CR 709.3, 712.8b), or its morph or disguise for the card face down. Only the ways
+/// that cast a spell with mana value `most` or less (`CastWay::mana_value`).
+fn cast_ways(g: &mut dyn Game, card: ObjectId, terms: CastTerms, most: u32) -> Vec<(Label, Play)> {
     let printed = g.obj(card).card;
-    g.cast_ways_during_resolution_as(card, terms).into_iter().map(|way| (way.label(printed, g.card(printed)), Play::Cast(way.way))).collect()
+    g.cast_ways_during_resolution_as(card, terms).into_iter().filter(|way| way.mana_value <= most).map(|way| (way.label(printed, g.card(printed)), Play::Cast(way.way))).collect()
 }
 
 /// "[`player`] may play [`card`]" - or, without `lands`, "may cast" it - by `terms` as an effect resolves (CR 305.1, 601.2,
@@ -46,10 +52,18 @@ fn cast_ways(g: &mut dyn Game, card: ObjectId, terms: CastTerms) -> Vec<(Label, 
 /// has been tried, it was turned face up to be announced (CR 406.3a), so no way left asks nothing more. Whether the card
 /// was played. The hideaway lands' "play the exiled card" and `effects::may_cast_without_paying` ask it.
 pub fn may_play(g: &mut dyn Game, player: PlayerId, card: ObjectId, terms: CastTerms, lands: bool, purpose: Purpose) -> Result<bool, Suspend> {
+    may_play_worth_at_most(g, player, card, terms, lands, u32::MAX, purpose)
+}
+
+/// `may_play` where only "a spell with mana value less than or equal to" `most` may be cast (CR 601.2b, 202.3): each way of casting
+/// the card is judged by the mana value the spell has cast that way (`CastWay::mana_value`: the face's own, CR 709.3b), and a land
+/// is played whatever `most` is. Ziatora's Envoy prints it with the damage it dealt; `may_play` is it with no limit.
+pub fn may_play_worth_at_most(g: &mut dyn Game, player: PlayerId, card: ObjectId, terms: CastTerms, lands: bool, most: u32, purpose: Purpose) -> Result<bool, Suspend> {
     let hidden = crate::choose::hidden_from_others(g, player, card);
     let mut tried: Vec<Play> = Vec::new();
     loop {
-        let mut plays = if lands { ways(g, card, player, terms) } else { cast_ways(g, card, terms) };
+        let mut plays = if lands { land_ways(g, card, player) } else { Vec::new() };
+        plays.extend(cast_ways(g, card, terms, most));
         plays.retain(|(_, play)| !tried.contains(play));
         if (plays.is_empty() && (!hidden || !tried.is_empty())) || !crate::effects::ask_may(g, player, card, purpose)? {
             return Ok(false);

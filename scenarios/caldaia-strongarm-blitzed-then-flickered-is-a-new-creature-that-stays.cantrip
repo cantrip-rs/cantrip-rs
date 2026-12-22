@@ -1,0 +1,44 @@
+# Ephemerate exiles and returns the blitzed Caldaia Strongarm: the creature that comes back is a new object (CR 400.7) that
+# was never blitzed. It has no haste, gets two counters of its own, is not sacrificed at the end step, and Bot1 draws
+# nothing.
+
+[Bot1 Deck]
+Caldaia Strongarm
+Ephemerate
+Gleemox x5
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Caldaia Strongarm.Cast(Ability: Blitz)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Caldaia Strongarm.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Caldaia Strongarm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Caldaia Strongarm.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Caldaia Strongarm.Keywords = (absent)
+Bot1.Battlefield.Caldaia Strongarm.SummoningSick = true
+Bot1.Hand.Count = 0

@@ -1,0 +1,49 @@
+# Kathari Remnant's regeneration costs {B}. On turn 3 Bot2 aims a Lightning Bolt at it while Bot1 has only blue mana, {U}{U}: the activation
+# is refused, and the Bolt's 3 damage destroys the 0/1 (CR 704.5g).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Kathari Remnant
+Island x3
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kathari Remnant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kathari Remnant)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}
+! Bot1.Battlefield.Kathari Remnant.Activate(Mana: short)
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Sapphire; Ornithopter
+Bot1.Graveyard = Kathari Remnant; Black Lotus

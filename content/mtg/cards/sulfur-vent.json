@@ -1,0 +1,5 @@
+{
+  "name": "Sulfur Vent",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {B}.\n{T}, Sacrifice this land: Add {U}{R}."
+}

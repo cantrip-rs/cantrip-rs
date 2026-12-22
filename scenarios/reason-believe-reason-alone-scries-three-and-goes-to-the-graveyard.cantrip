@@ -1,0 +1,39 @@
+# Reason (Sorcery, {U}, CR 701.18): "Scry 3." Bot1 casts Reason from hand on turn 1, paid by an Island. The top three cards are an Island,
+# Ornithopter and an Island; Bot1 keeps them in that order. Believe, the aftermath half, is refused from hand, and the split card goes to
+# the graveyard once Reason resolves.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island
+Reason // Believe
+Island
+Island
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+! Bot1.Hand.Reason // Believe.Cast(Ability: Believe)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reason // Believe.Cast(Ability: Reason)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Ornithopter; Island | )
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Reason // Believe
+Bot1.Battlefield.Ornithopter = (absent)

@@ -1,0 +1,57 @@
+# Stinkdrinker Bandit's prowl {1}{B} after a Rogue's combat damage: refused with three blue mana, and {U}{U} is left once
+# the black is there. On turn 3 it attacks unblocked and gets +2/+1 until end of turn, as does an unblocked Faerie Rogue,
+# Faerie Miscreant; the blocked Mountain Bandit and the unblocked Memnite, no Rogue, do not.
+
+[Bot1 Deck]
+Mountain Bandit
+Stinkdrinker Bandit
+Black Lotus
+Gleemox x2
+Memnite
+Faerie Miscreant
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Forest x6
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mountain Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Stinkdrinker Bandit.Cast(Ability: Prowl)
+Bot1.Attack(Mountain Bandit > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Stinkdrinker Bandit.Cast(Ability: Prowl; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Stinkdrinker Bandit.Cast(Ability: Prowl)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faerie Miscreant.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Stinkdrinker Bandit > Bot2; Mountain Bandit > Bot2; Memnite > Bot2; Faerie Miscreant > Bot2)
+Bot2.Block(Ornithopter > Mountain Bandit)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Stinkdrinker Bandit.Power = 4
+? Bot1.Battlefield.Stinkdrinker Bandit.Toughness = 2
+? Bot1.Battlefield.Faerie Miscreant.Power = 3
+? Bot1.Battlefield.Faerie Miscreant.Toughness = 2
+? Bot1.Battlefield.Mountain Bandit.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Life = 11
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Stinkdrinker Bandit.Power = 2
+Bot1.Battlefield.Stinkdrinker Bandit.Toughness = 1

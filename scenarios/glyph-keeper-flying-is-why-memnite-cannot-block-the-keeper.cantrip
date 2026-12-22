@@ -1,0 +1,52 @@
+# Glyph Keeper: its printed Flying (CR 702.9b). Bot1 casts the Keeper on turn 1 with five sources and nothing targets it. On turn 3 it
+# attacks; Bot2's Memnite has no flying so it may not block the Keeper (the refused block is the check), and Bot2 goes 20 to 15.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Island
+Glyph Keeper
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glyph Keeper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Glyph Keeper > Bot2)
+! Bot2.Block(Memnite > Glyph Keeper)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Glyph Keeper.Power = 5
+Bot1.Battlefield.Glyph Keeper.Tapped = true

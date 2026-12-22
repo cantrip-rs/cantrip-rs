@@ -1,0 +1,11 @@
+{
+  "name": "Serpent-Blade Assailant",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nDeathtouch",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

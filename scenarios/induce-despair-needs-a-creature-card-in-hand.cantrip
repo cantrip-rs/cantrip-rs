@@ -1,0 +1,39 @@
+# Induce Despair, {2}{B} instant (CR 118.8, 601.2h): a creature on the battlefield is no card in the hand, so with Memnite in play, {2}{B}
+# ready and no creature card in the hand the cast is refused. On turn 5 Bot1 has drawn Elvish Mystic and reveals it: X is 1, and its own
+# Memnite (1/1) dies.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Dark Ritual
+Induce Despair
+Swamp x2
+Elvish Mystic
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Induce Despair.Cast(Bot1.Battlefield.Memnite; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Induce Despair.Cast(Bot1.Battlefield.Memnite)
+Bot1.Choose(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite; Induce Despair

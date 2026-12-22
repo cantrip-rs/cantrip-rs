@@ -1,0 +1,112 @@
+# Guul Draz Assassin at level 2 (CR 711.2a, CR 702.87): its level-2 "{B}, {T}: Target creature gets -2/-2" shrinks Bot2's Ordinary Bear
+# (a 4/5, no text) to 2/3. Each of a -3/-2, -1/-2 or -2/-3 would show as a different power or toughness. Bot1 levels to 2 on turn 5
+# and stays there; Bot2 casts the Bear on its turn 8 with four Forests, and Bot1 taps the Assassin on turn 9.
+
+[Bot1 Deck]
+Swamp x2
+Guul Draz Assassin
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Forest x4
+Ordinary Bear
+Mountain x2
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Guul Draz Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guul Draz Assassin.Power = 1
+? Bot1.Battlefield.Guul Draz Assassin.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 1
+? Bot1.Battlefield.Guul Draz Assassin.Power = 1
+? Bot1.Battlefield.Guul Draz Assassin.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 2
+? Bot1.Battlefield.Guul Draz Assassin.Power = 2
+? Bot1.Battlefield.Guul Draz Assassin.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ordinary Bear.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Ordinary Bear.Power = 4
+? Bot2.Battlefield.Ordinary Bear.Toughness = 5
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Guul Draz Assassin.Activate(Ability: gets -2/-2; Bot2.Battlefield.Ordinary Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Ordinary Bear.Power = 2
+? Bot2.Battlefield.Ordinary Bear.Toughness = 3
+? Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 2
+? Bot2.Graveyard.Count = 0
+
+[Expect]
+Bot1.Battlefield.Guul Draz Assassin.Counters.Level = 2
+Bot1.Battlefield.Guul Draz Assassin.Power = 2
+Bot1.Battlefield.Guul Draz Assassin.Toughness = 2
+Bot2.Battlefield.Ordinary Bear.Power = 2
+Bot2.Battlefield.Ordinary Bear.Toughness = 3

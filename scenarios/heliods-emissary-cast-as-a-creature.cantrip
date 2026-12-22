@@ -1,0 +1,29 @@
+# Heliod's Emissary cast for its mana cost {3}{W} (CR 702.103a), not bestowed: a 3/3 Enchantment Creature - Elk, not attached to anything.
+# Black Lotus (White) adds three mana and one Plains the fourth, so the pool is empty after.
+
+[Bot1 Deck]
+Black Lotus
+Heliod's Emissary
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Heliod's Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Heliod's Emissary.Types = Enchantment; Creature
+Bot1.Battlefield.Heliod's Emissary.Power = 3
+Bot1.Battlefield.Heliod's Emissary.Toughness = 3
+Bot1.Battlefield.Heliod's Emissary.AttachedTo = (absent)

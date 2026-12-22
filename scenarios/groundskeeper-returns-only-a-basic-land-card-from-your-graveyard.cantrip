@@ -1,0 +1,77 @@
+# Groundskeeper: "{1}{G}: Return target basic land card from your graveyard to your hand." Breaking // Entering fills each
+# player's graveyard. Bayou (a land card, but not basic), Grizzly Bears (no land) and Mountain (basic, but in Bot2's
+# graveyard) are refused; Forest comes back. There is no {T}: the Groundskeeper stays untapped and does it the turn after it
+# arrives.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mox Emerald
+Groundskeeper
+Mox Ruby
+Plains
+Forest
+Island
+Bayou
+Grizzly Bears
+Shock
+Duress
+Sol Ring
+Hill Giant
+Plains x21
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Groundskeeper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Groundskeeper.Activate(Bot1.Graveyard.Bayou)
+! Bot1.Battlefield.Groundskeeper.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Groundskeeper.Activate(Bot2.Graveyard.Mountain)
+Bot1.Battlefield.Groundskeeper.Activate(Bot1.Graveyard.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains; Plains
+Bot1.Battlefield.Groundskeeper.Tapped = false

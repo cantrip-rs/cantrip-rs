@@ -27,7 +27,7 @@ fn landfall_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         created = !g.create_token_copies_of(values, item.controller, 1)?.is_empty();
     }
     if !created {
-        tokens::create(g, item.controller, &tokens::INSECT, 1)?;
+        tokens::create_insects::<1>(g, item)?;
     }
     Ok(())
 }

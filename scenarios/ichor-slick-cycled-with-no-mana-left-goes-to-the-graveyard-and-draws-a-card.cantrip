@@ -1,0 +1,37 @@
+# Ichor Slick's cycling {2} (CR 702.29a): one land can't pay it. On turn 3 Swamp and Mountain do, and Ichor Slick is
+# discarded into exile (CR 702.35a). Bot1 has no mana left for {3}{B}, so the madness ability puts it into the graveyard;
+# the cycling ability draws the ninth card, Plains.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Ichor Slick
+Forest
+Island x4
+Plains
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Ichor Slick.Activate(Mana: short)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ichor Slick.Activate
+? Exile.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ichor Slick
+Bot1.Hand = Forest; Island; Island; Island; Island; Plains
+Exile.Count = 0

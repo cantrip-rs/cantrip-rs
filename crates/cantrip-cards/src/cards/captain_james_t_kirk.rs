@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects::discard_then_draw;
-use cantrip_mechanics::{effects, tokens, triggers};
+use cantrip_mechanics::{effects, tokens, triggers, you_have_no_cards_in_hand};
 use cantrip_oracle as oracle;
 
 static MODES: [ModeDef; 3] = [
@@ -24,11 +24,7 @@ static MODES: [ModeDef; 3] = [
     ),
 ];
 
-static MODAL: ModalDef = modes(&MODES).up_to_if(hand_is_empty, 3);
-
-fn hand_is_empty(q: &dyn Query, asker: &Asker) -> bool {
-    q.state().zone(Zone::hand(asker.controller)).is_empty()
-}
+static MODAL: ModalDef = modes(&MODES).up_to_if(you_have_no_cards_in_hand, 3);
 
 pub static CARD: CardDef = CardDef {
     abilities: &[modal_triggered(

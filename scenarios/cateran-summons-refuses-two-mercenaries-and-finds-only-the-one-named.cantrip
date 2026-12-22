@@ -1,0 +1,32 @@
+# Cateran Summons searches for "a Mercenary card" (one card, not "up to two"): on turn 1 the library holds two Mercenaries, Cateran Brute and
+# Cateran Persuader. The search refuses to take both at once (the refusal is checked at Bot1's next search question), and then takes
+# Cateran Persuader alone. The library is shuffled once; 12 cards remain.
+
+[Bot1 Deck]
+Swamp
+Cateran Summons
+Island
+Island
+Island
+Island
+Island
+Cateran Brute
+Cateran Persuader
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Summons.Cast
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Search(Cateran Brute; Cateran Persuader)
+Bot1.Search(Cateran Persuader)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Cateran Persuader; Island; Island; Island; Island; Island
+Bot1.Graveyard = Cateran Summons
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

@@ -4,15 +4,7 @@ use cantrip_oracle as oracle;
 
 /// +1: target player draws two cards, then discards two cards (their choice, asked unless the hand is empty).
 fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::target_player_draws_then_discards(g, item, 0, 2)
-}
-
-/// -2: gain control of target artifact (CR 108.4), with no duration: nothing ever gives it back.
-fn steal(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(artifact) = targets::object(g, item, 0) {
-        g.gain_control(item.object, artifact, item.controller, Duration::Indefinite);
-    }
-    Ok(())
+    effects::target_player_draws_then_discards(g, item, 0, 2, 2)
 }
 
 fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -58,7 +50,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(loyalty(1), plus_one, "+1: Target player draws two cards, then discards two cards.")
             .targets(&[targets::PLAYER]),
-        ability(loyalty(-2), steal, "\u{2212}2: Gain control of target artifact.")
+        ability(loyalty(-2), effects::gain_control_of_target, "\u{2212}2: Gain control of target artifact.")
             .targets(&[targets::ARTIFACT]),
         ability(loyalty(-6), emblem, "\u{2212}6: You get an emblem with \"Whenever you cast a spell that targets one or more permanents, gain control of those permanents.\""),
     ],

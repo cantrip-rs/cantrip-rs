@@ -42,6 +42,7 @@ fn faces(card: &'static CardDef, into: &mut Vec<&'static CardDef>) {
 fn keyword_abilities() -> Vec<(&'static str, &'static str)> {
     let text = |a: AbilityDef| a.text();
     vec![
+        (text(triggers::EXALTED), "exalted"),
         (text(warp::EXILE), "warp"),
         (text(dash::RETURN), "dash"),
         (text(unearth::EXILE), "unearth"),
@@ -51,6 +52,8 @@ fn keyword_abilities() -> Vec<(&'static str, &'static str)> {
         (text(earthbend::RETURN), "earthbend"),
         (text(cipher::TRIGGER), "cipher"),
         (text(evoke::GIVEN_SACRIFICE), "evoke"),
+        (text(blitz::DELAYED[0]), "blitz"),
+        (text(blitz::DELAYED[1]), "blitz"),
     ]
 }
 

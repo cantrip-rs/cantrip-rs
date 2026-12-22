@@ -1,0 +1,49 @@
+# Sudden Edict: split second (CR 702.61a). While it is on the stack, Bot2 can't activate Mother of Runes (a non-mana ability) nor
+# cast Lightning Bolt, though it has the mana (a Mountain untapped) and a legal target (Bot1). Once the Edict has resolved, Bot2
+# (its only creature, Mother of Runes, is sacrificed without a choice) can cast Lightning Bolt at Bot1 again.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Sudden Edict
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Pearl
+Mother of Runes
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mother of Runes.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Sudden Edict.Cast(Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack = Sudden Edict
+! Bot2.Battlefield.Mother of Runes.Activate
+! Bot2.Hand.Lightning Bolt.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mountain; Mox Pearl
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Sudden Edict
+Bot2.Graveyard = Lightning Bolt; Mother of Runes

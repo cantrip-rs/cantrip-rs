@@ -1,0 +1,46 @@
+# Distract the Guards cast for its mana cost {1}{W}{W} on turn 1 (no Assassin has dealt combat damage, so the freerunning
+# cost is refused): Mox Pearl (W), Plains (W) and Mox Jet (generic) pay it exactly, and three 1/1 white Human Rogue tokens enter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Plains
+Distract the Guards
+Swamp
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Distract the Guards.Cast(Ability: Freerunning)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Distract the Guards.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Human Rogue Token#1.Colors = White
+? Bot1.Battlefield.Human Rogue Token#1.Types = Creature
+? Bot1.Battlefield.Human Rogue Token#1.Power = 1
+? Bot1.Battlefield.Human Rogue Token#1.Toughness = 1
+
+[Expect]
+Bot1.Graveyard = Distract the Guards
+Bot1.Battlefield.Count = 6

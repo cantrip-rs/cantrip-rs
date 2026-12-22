@@ -1,0 +1,38 @@
+# Daughter of the Deep: "{U}, {T}: Target Merfolk can't be blocked this turn." On turn 3 Bot1 targets its other Merfolk, which
+# attacks; Bot2's Memnite is refused as a blocker (CR 509.1b) and Bot2 takes 1. On turn 4 the effect has ended (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Daughter of the Deep
+Merfolk of the Pearl Trident
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Daughter of the Deep.Cast
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Daughter of the Deep.Activate(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merfolk of the Pearl Trident.CantBeBlocked = true
+? Bot1.Battlefield.Daughter of the Deep.CantBeBlocked = (absent)
+Bot1.Attack(Merfolk of the Pearl Trident > Bot2)
+! Bot2.Block(Memnite > Merfolk of the Pearl Trident)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Merfolk of the Pearl Trident.CantBeBlocked = (absent)
+Bot2.Life = 19

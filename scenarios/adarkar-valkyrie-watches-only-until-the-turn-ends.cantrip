@@ -1,0 +1,44 @@
+# Adarkar Valkyrie's delayed ability waits for the creature to die "this turn" (CR 603.7b). Bot1 names its own Memnite in turn 3; it dies
+# to Bot2's Shock in turn 4, and stays in the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mana Vault
+Black Lotus
+Adarkar Valkyrie
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Adarkar Valkyrie.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Adarkar Valkyrie.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Adarkar Valkyrie.Keywords = Flying; Vigilance
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Memnite = (absent)

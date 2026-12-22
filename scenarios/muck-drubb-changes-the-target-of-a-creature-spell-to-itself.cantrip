@@ -1,0 +1,70 @@
+# Muck Drubb's trigger changes the target of target spell that targets only a single creature to Muck Drubb (CR 115.7a). On turn 4
+# Bot2 casts Just the Wind ({1}{U}) on Bot1's Llanowar Elves. Bot1 answers with Muck Drubb ({3}{B}{B}), paid from Swamp, Mox Jet,
+# Forest, Llanowar Elves and Mox Sapphire. Its trigger turns Just the Wind to Muck Drubb, so Muck Drubb is returned to Bot1's hand
+# and Llanowar Elves stays on the battlefield. Bot2's Just the Wind goes to its graveyard.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Muck Drubb
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Just the Wind
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Just the Wind.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Muck Drubb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Llanowar Elves; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Swamp
+Bot1.Hand.Count = 1
+Bot2.Graveyard = Just the Wind
+Bot2.Battlefield = Island; Island

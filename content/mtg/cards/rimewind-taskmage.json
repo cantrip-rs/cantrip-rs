@@ -1,0 +1,8 @@
+{
+  "name": "Rimewind Taskmage",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{1}, {T}: You may tap or untap target permanent. Activate only if you control four or more snow permanents."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Thassa's Devourer",
+  "manaCost": "{4}{U}",
+  "type": "Enchantment Creature — Elemental",
+  "power": 2,
+  "toughness": 6,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, target player mills two cards."
+}

@@ -1,0 +1,49 @@
+# CR 118.3, 702.47a: with three cards in Bot1's graveyard, "Exile four cards from your graveyard" can't be paid, so
+# Horobi's Whisper can't be spliced onto Kodama's Might, though Glacial Ray can. The three cards stay.
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Thought Scour
+Kodama's Might
+Glacial Ray
+Plains
+Mountain
+Horobi's Whisper
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Kodama's Might.Cast(Bot2.Battlefield.Ornithopter)
+! Bot1.Choose(Horobi's Whisper)
+Bot1.Choose(Glacial Ray)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot2.Battlefield = Memnite; Ornithopter
+Bot1.Graveyard = Kodama's Might; Thought Scour; Mountain; Plains
+Bot1.Hand = Glacial Ray; Horobi's Whisper; Island

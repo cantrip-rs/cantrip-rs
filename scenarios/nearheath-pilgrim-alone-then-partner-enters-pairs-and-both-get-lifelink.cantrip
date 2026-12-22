@@ -1,0 +1,31 @@
+# Nearheath Pilgrim enters with no other creature, so it is unpaired and has no lifelink (CR 702.95a). When Memnite enters
+# after it, the Pilgrim's soulbond pairs the two (CR 702.95a), and both have lifelink from then on (CR 702.95b).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Nearheath Pilgrim
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nearheath Pilgrim.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nearheath Pilgrim.PairedWith = (absent)
+? Bot1.Battlefield.Nearheath Pilgrim.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Nearheath Pilgrim.PairedWith = Memnite
+? Bot1.Battlefield.Nearheath Pilgrim.Keywords = Lifelink
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+
+[Expect]
+Bot1.Battlefield.Nearheath Pilgrim.PairedWith = Memnite
+Bot1.Battlefield.Memnite.Keywords = Lifelink

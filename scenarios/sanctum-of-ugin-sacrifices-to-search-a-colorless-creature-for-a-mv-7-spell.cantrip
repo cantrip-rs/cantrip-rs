@@ -1,0 +1,58 @@
+# Sanctum of Ugin: "Whenever you cast a colorless spell with mana value 7 or greater, you may sacrifice this land. If you do,
+# search your library for a colorless creature card, reveal it, put it into your hand, then shuffle." Bot1 casts Myr Battlesphere
+# (colorless, MV 7) with exactly seven mana: Sanctum, four Plains, Sol Ring. Accepting sacrifices the Sanctum and finds Walking
+# Ballista (a colorless creature), revealed and put into the hand while the Battlesphere is still on the stack; Grizzly Bears (a
+# coloured creature) and Sol Ring (colorless, not a creature) are refused.
+
+[Bot1 Deck]
+Sanctum of Ugin
+Sol Ring
+Myr Battlesphere
+Plains x4
+Island x4
+Walking Ballista
+Grizzly Bears
+Island x12
+Myr Battlesphere
+Sol Ring
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sanctum of Ugin.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sanctum of Ugin.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sanctum of Ugin.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Myr Battlesphere.Cast
+? Stack.Count = 2
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Walking Ballista; Myr Battlesphere)
+Bot1.Search(Walking Ballista)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Graveyard = Sanctum of Ugin
+Bot1.Revealed = Walking Ballista
+Bot1.Hand = Island; Island; Island; Island; Walking Ballista
+Bot1.Shuffles = 1

@@ -1,0 +1,46 @@
+# Maga, Traitor to Mortals {X}{B}{B}{B} 0/0: "Maga enters with X +1/+1 counters on it. When Maga enters, target player loses life equal to the number of +1/+1 counters on it" (CR 107.3, 614.1c, 608.2h, 113.7a). X = 3; Bot1 Bolts Maga in response to its trigger. Maga is a 3/3, so the Bolt kills it, but the counters it had as it left still count: Bot2 goes 20 -> 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Maga, Traitor to Mortals
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maga, Traitor to Mortals.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Maga, Traitor to Mortals)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Maga, Traitor to Mortals = (absent)

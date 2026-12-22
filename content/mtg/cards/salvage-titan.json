@@ -1,0 +1,8 @@
+{
+  "name": "Salvage Titan",
+  "manaCost": "{4}{B}{B}",
+  "type": "Artifact Creature — Golem",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "You may sacrifice three artifacts rather than pay this spell's mana cost.\nExile three artifact cards from your graveyard: Return this card from your graveyard to your hand."
+}

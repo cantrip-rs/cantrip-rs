@@ -1,0 +1,48 @@
+# Retrace needs a land card discarded in addition (CR 702.81a). On turn 9 Bot1 has four untapped lands, enough for {3}{W},
+# but its hand holds only Lightning Bolts, so Cenn's Enlistment cannot be cast from the graveyard and no tokens are made.
+
+[Bot1 Deck]
+Plains
+Plains
+Mountain
+Cenn's Enlistment
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Cenn's Enlistment.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 6
+! Bot1.Graveyard.Cenn's Enlistment.Cast(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Kithkin Soldier Token#2.Power = 1

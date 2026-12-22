@@ -1,0 +1,43 @@
+# Crossroads Candleguide: "When this creature enters, exile up to one target card from a graveyard." On turn 2 Bot2 sacrifices Black Lotus for mana, so it is
+# in Bot2's graveyard. On turn 3 Bot1 casts the Candleguide off four Moxen and its trigger targets that Lotus, which is exiled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Crossroads Candleguide
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crossroads Candleguide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Crossroads Candleguide.Power = 3

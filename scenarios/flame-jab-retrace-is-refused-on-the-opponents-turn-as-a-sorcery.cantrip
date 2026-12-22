@@ -1,0 +1,34 @@
+# Flame Jab is a sorcery, so its retrace (CR 702.81a) waits for Bot1's main phase. Bot1 cast it from hand on turn 3 at Bot2;
+# the second Mountain is untapped and an Island is in hand, so on turn 4, Bot2's main phase, the retrace is refused for
+# timing alone.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Flame Jab
+Island
+Island
+Island
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Flame Jab.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot1.Graveyard.Flame Jab.Cast(Bot2)
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Flame Jab

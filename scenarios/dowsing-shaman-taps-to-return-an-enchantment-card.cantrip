@@ -1,0 +1,78 @@
+# Dowsing Shaman: "{2}{G}, {T}: Return target enchantment card from your graveyard to your hand." Breaking // Entering fills
+# each player's graveyard. On turn 3 Grizzly Bears (not an enchantment card) and Weakness (in Bot2's graveyard) are refused;
+# Forest's {G} and two other mana are spent, the Shaman is tapped and Glorious Anthem comes back.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Black Lotus x2
+Dowsing Shaman
+Forest
+Grizzly Bears
+Hill Giant
+Sol Ring
+Mox Ruby
+Glorious Anthem
+Ghostly Prison
+Shock
+Duress
+Plains x21
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Breaking // Entering
+Mountain x5
+Serra Angel
+Lotus Petal
+Weakness
+Opt
+Mountain x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Breaking // Entering.Cast(Bot1; Ability: Breaking)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dowsing Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Breaking // Entering.Cast(Bot2; Ability: Breaking)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Dowsing Shaman.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Dowsing Shaman.Activate(Bot2.Graveyard.Weakness)
+Bot1.Battlefield.Dowsing Shaman.Activate(Bot1.Graveyard.Glorious Anthem)
+? Bot1.Mana =
+? Bot1.Battlefield.Dowsing Shaman.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Glorious Anthem; Plains
+Bot1.Battlefield.Dowsing Shaman.Tapped = true

@@ -1,0 +1,12 @@
+{
+  "name": "Frenzied Arynx",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Cat Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nTrample\n{4}{R}{G}: This creature gets +3/+0 until end of turn.",
+  "keywords": [
+    "Trample",
+    "Riot"
+  ]
+}

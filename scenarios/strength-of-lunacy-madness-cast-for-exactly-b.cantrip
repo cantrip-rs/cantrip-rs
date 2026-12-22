@@ -1,0 +1,47 @@
+# Strength of Lunacy's madness {B} (CR 702.35a): on turn 3 Mox Ruby and Mox Jet are tapped; Faithless Looting's {R} is
+# paid from Mox Ruby and the discarded Strength of Lunacy is exiled with exactly one black mana left, Mox Jet's. Bot1
+# casts it for {B} on Bot2's Llanowar Elves, the only creature in play; the Elves is a 3/2 and the Aura stays on the
+# battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Faithless Looting
+Strength of Lunacy
+Island x3
+Island x16
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Strength of Lunacy; Island)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Strength of Lunacy
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Battlefield.Llanowar Elves.Power = 3
+Bot2.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Graveyard = Faithless Looting; Island
+Exile.Count = 0

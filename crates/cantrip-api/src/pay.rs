@@ -24,6 +24,8 @@ pub enum Act {
     Nothing,
     /// Taps them.
     Tap,
+    /// Untaps them (CR 701.26b).
+    Untap,
     /// Puts counters on them, of the part's kind (`Payment::kind`).
     PutCounters,
     /// Removes counters from them, of the part's kind, or of a kind the payer names where the part has none.
@@ -178,13 +180,13 @@ impl Does {
         Does { tapped: true, ..self }
     }
 
-    /// Whether it takes permanents chosen from the battlefield and taps them or takes them away: "Sacrifice a creature", "Tap an
-    /// untapped creature you control", "Return a land you control to its owner's hand", "Exile a creature you control".
+    /// Whether it takes permanents chosen from the battlefield and taps them, untaps them or takes them away: "Sacrifice a
+    /// creature", "Tap an untapped creature you control", "Untap two tapped blue creatures you control", "Return a land you control to its owner's hand", "Exile a creature you control".
     pub const fn chooses_permanents(&self) -> bool {
         self.counts
             && self.what as u8 == What::Chosen as u8
             && self.from.0 == Zones::BATTLEFIELD.0
-            && matches!(self.act, Act::Tap | Act::Remove)
+            && matches!(self.act, Act::Tap | Act::Untap | Act::Remove)
     }
 
     /// Whether it only chooses objects of a zone and does nothing to them, showing nothing hidden: "choose a creature you control"
@@ -202,10 +204,11 @@ impl Does {
     }
 
     /// What a part that takes permanents chosen (`chooses_permanents`) does to them, as a word that names them follows: "Tap",
-    /// "Return to hand", "Exile", "Sacrifice".
+    /// "Untap", "Return to hand", "Exile", "Sacrifice".
     pub const fn chosen_verb(&self) -> &'static str {
         match self.act {
             Act::Tap => "Tap",
+            Act::Untap => "Untap",
             Act::Remove if self.to.0 == Zones::HAND.0 => "Return to hand",
             Act::Remove if self.to.0 == Zones::EXILE.0 => "Exile",
             _ => "Sacrifice",
@@ -220,6 +223,16 @@ impl Does {
     /// Whether it taps what it is given as its source: the {T} symbol (CR 107.5), what summoning sickness limits (CR 302.6).
     pub const fn taps_source(&self) -> bool {
         self.what as u8 == What::Source as u8 && self.act as u8 == Act::Tap as u8
+    }
+
+    /// Whether it untaps what it is given as its source: the {Q} symbol (CR 107.6).
+    pub const fn untaps_source(&self) -> bool {
+        self.what as u8 == What::Source as u8 && self.act as u8 == Act::Untap as u8
+    }
+
+    /// Whether it is {T} or {Q}, the two symbols a summoning-sick creature can't pay (CR 302.6).
+    pub const fn is_source_symbol(&self) -> bool {
+        self.taps_source() || self.untaps_source()
     }
 
     /// It does this to what it is given (`What`), not to objects chosen.
@@ -395,7 +408,8 @@ pub struct PayRule {
     /// blight X puts as many counters as X is on the one creature it takes, X life is life.
     pub most: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> Option<u32>>,
     /// Where X measures what it takes (`most`), the least X may be announced as: "Sacrifice one or more artifacts" (Radiant
-    /// Lotus), whose number the activation announces as its X, takes 1 at least. 0 for any other.
+    /// Lotus), "Remove one or more dream counters" (Rasputin, the Oneiromancer), whose number the activation announces as its X, takes 1
+    /// at least. 0 for any other.
     pub least: u32,
     /// What it takes off the total cost, where it does (`Less`): chosen before the total is determined (CR 601.2b, 601.2f).
     pub less: Option<Less>,
@@ -543,8 +557,8 @@ impl PayParts {
     /// part it is or will be, is three ({T}, "Pay 1 life", "Sacrifice this land": the fetch lands; Blood tokens' "{T}, Discard
     /// a card, Sacrifice this token"), and a card's test says none has more (`printed_costs_hold_their_parts`). What the core
     /// joins as it plays - a cast's additional costs, a permission's, its kicker's and the like together (`Cost::try_and`) - is
-    /// three at most for the cards implemented, every way they can be cast counted (docs/known-issues.md, KI-129). Past four, a
-    /// join is no cost that can be paid: `Cost::try_and` says `None`, and `Cost::and` a cost marked `overflowed`, which the
+    /// four at most for the cards implemented, every way they can be cast counted: We Say Thee Nay!'s teamwork, a permission's
+    /// cost and the splice costs of Horobi's Whisper and Roar of Jukai (docs/known-issues.md, KI-129). Past four, a join is no cost that can be paid: `Cost::try_and` says `None`, and `Cost::and` a cost marked `overflowed`, which the
     /// payment refuses. Never a panic, never a cost of less.
     pub const MOST: usize = 4;
     pub const NONE: PayParts = PayParts { parts: [None; PayParts::MOST], taps_source: false, overflowed: false };
@@ -766,6 +780,12 @@ impl PayParts {
         false
     }
 
+    /// The least X they let be announced (`PayRule::least`), X being one for all of them (CR 107.3i): 1 where one of them takes
+    /// "one or more", 0 otherwise.
+    pub fn least_x(&self) -> u32 {
+        self.iter().filter(PayPart::measures_x).map(|part| part.rule.least).max().unwrap_or(0)
+    }
+
     /// Whether every one of them that has X as its number measuring what it takes removes counters from the source
     /// (`PayPart::x_counters`): the one measured part a mana ability has.
     pub const fn measures_only_counters(&self) -> bool {
@@ -885,7 +905,7 @@ impl PayParts {
     }
 
     /// Whether one of them does `act` to objects chosen from the battlefield: `Act::Tap` for "tap an untapped creature you
-    /// control", `Act::Remove` for a sacrifice, a return or an exile of them.
+    /// control", `Act::Untap` for "untap a tapped creature you control", `Act::Remove` for a sacrifice, a return or an exile of them.
     pub const fn chooses_permanents_to(&self, act: Act) -> bool {
         let mut i = 0;
         while i < PayParts::MOST {
@@ -1183,7 +1203,7 @@ impl<'a> Payment<'a> {
     /// The cards of the payer's graveyard, but the source and those another part took.
     pub fn graveyard(&self, q: &dyn Query) -> Vec<ObjectId> {
         let source = self.asker.source;
-        self.others(q.state().zone(Zone::graveyard(self.payer())).iter().copied().filter(|&c| c != source).collect())
+        self.others(q.state().graveyard_cards(self.payer()).filter(|&c| c != source).collect())
     }
 
     /// Those of `from` that no other part took (CR 118.3): what a part that takes from elsewhere than `permanents` and `graveyard`

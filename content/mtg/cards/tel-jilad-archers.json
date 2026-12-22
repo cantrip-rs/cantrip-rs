@@ -1,0 +1,11 @@
+{
+  "name": "Tel-Jilad Archers",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elf Archer",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nProtection from artifacts",
+  "keywords": [
+    "Reach"
+  ]
+}

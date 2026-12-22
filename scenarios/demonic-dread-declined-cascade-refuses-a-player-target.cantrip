@@ -1,0 +1,59 @@
+# Demonic Dread's target is "target creature", so Bot2's face is refused as the target. Dread is then aimed at Bot2's Ornithopter,
+# and Bot1 declines the cascade: Lightning Bolt and the Island go to the bottom of the library and Bot2 takes only the Bears' 2.
+# Bot2 takes the Bears' 2 on turn 3 (its Ornithopter is not blocking, by default).
+
+[Bot1 Deck]
+Demonic Dread
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Grizzly Bears
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Demonic Dread.Cast(Bot2)
+Bot1.Hand.Demonic Dread.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Graveyard = Demonic Dread
+Bot1.Library.Count = 12

@@ -1,0 +1,11 @@
+{
+  "name": "Terror Ballista",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Construct",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Menace\nWhenever this creature attacks, you may sacrifice another creature. When you do, destroy target creature an opponent controls.\nUnearth {3}{B}{B} ({3}{B}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "keywords": [
+    "Menace"
+  ]
+}

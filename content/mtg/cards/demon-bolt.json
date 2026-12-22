@@ -1,0 +1,6 @@
+{
+  "name": "Demon Bolt",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Demon Bolt deals 4 damage to target creature or planeswalker.\nForetell {R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}

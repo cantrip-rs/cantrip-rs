@@ -1,0 +1,45 @@
+# Wharf Infiltrator (1/1, skulk, CR 702.118b): a Hill Giant with greater power is refused as a blocker. Its 1 combat damage to Bot2
+# (19) is damage to a player, so Bot1 accepts the may-draw (CR 603.5, 603.2): it draws Island (ninth card) and discards an Island, the
+# "if you do" half. The hand is 5 after turn 1, 6 after turn 3's draw of Ornithopter (eighth card), and 6 again after the draw and discard.
+
+[Bot1 Deck]
+Black Lotus
+Wharf Infiltrator
+Island x5
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wharf Infiltrator.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Attack(Wharf Infiltrator > Bot2)
+! Bot2.Block(Hill Giant > Wharf Infiltrator)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Wharf Infiltrator.Power = 1
+Bot2.Battlefield.Hill Giant.Power = 3

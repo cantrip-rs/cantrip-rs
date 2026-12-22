@@ -1,0 +1,11 @@
+{
+  "name": "Cloud Sprite",
+  "manaCost": "{U}",
+  "type": "Creature — Faerie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nThis creature can block only creatures with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

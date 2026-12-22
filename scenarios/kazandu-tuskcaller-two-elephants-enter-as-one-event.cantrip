@@ -1,0 +1,69 @@
+# Kazandu Tuskcaller at level 6: "Create two 3/3 green Elephant creature tokens" is one instruction, so the two enter
+# together (CR 111.1, 603.2c). Kambal, Profiteering Mayor's "Whenever one or more tokens you control enter" triggers once:
+# Bot2 loses 1 life and Bot1 gains 1, not 2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Kazandu Tuskcaller
+Black Lotus x4
+Mox Pearl
+Mox Jet
+Kambal, Profiteering Mayor
+Forest x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kazandu Tuskcaller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kazandu Tuskcaller.Counters.Level = 6
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kambal, Profiteering Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kazandu Tuskcaller.Activate(Ability: Create two)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21

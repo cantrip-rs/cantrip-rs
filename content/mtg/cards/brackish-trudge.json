@@ -1,0 +1,8 @@
+{
+  "name": "Brackish Trudge",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Fungus Beast",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "This creature enters tapped.\n{1}{B}: Return this card from your graveyard to your hand. Activate only if you gained life this turn."
+}

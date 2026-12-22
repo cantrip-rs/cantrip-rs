@@ -1,0 +1,54 @@
+# Voldaren Pariah cast for exactly its madness cost {B}{B}{B} (CR 702.35a): Black Lotus's {B}{B}{B} is in the pool as it is discarded to
+# Faithless Looting (paid with a Mox Ruby). It transforms, and Bot2, with two creatures, sacrifices both (CR 609.3) but keeps its Mox.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Voldaren Pariah
+Black Lotus
+Memnite
+Memnite
+Ornithopter
+Forest x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Voldaren Pariah; Forest)
+Bot1.Accept
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voldaren Pariah.Power = 3
+? Bot1.Battlefield.Voldaren Pariah.Keywords = Flying
+Bot1.Battlefield.Voldaren Pariah.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Abolisher of Bloodlines; Mox Ruby
+Bot2.Battlefield = Mox Pearl

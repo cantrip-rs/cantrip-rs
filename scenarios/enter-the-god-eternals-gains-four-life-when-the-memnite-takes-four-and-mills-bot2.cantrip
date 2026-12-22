@@ -1,0 +1,56 @@
+# Enter the God-Eternals {2}{U}{U}{B}: 4 damage to Bot2's Memnite (1/1) and Bot1 gains life equal to the damage dealt, which is 4 (the excess
+# is still dealt). Target player Bot2 mills four. Amass Zombies 4 makes a 4/4 Zombie Army. Bot1 pays with Island, Mox Sapphire, Mox Jet,
+# Mox Ruby and Mox Pearl cast on turn 1 and on turn 3 (five mana).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Enter the God-Eternals
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Enter the God-Eternals.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Library.Count = 9
+Bot2.Graveyard.Count = 5
+Bot1.Battlefield.Zombie Army Token.Power = 4
+Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 4

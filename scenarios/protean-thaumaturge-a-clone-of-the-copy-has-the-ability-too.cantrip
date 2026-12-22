@@ -1,0 +1,63 @@
+# Protean Thaumaturge becomes a copy of Memnite "except it has this ability": the ability is part of its copiable values (CR
+# 707.9a), so a Clone that copies it has the ability as well. The next enchantment triggers both, and each may copy Bot2's Hill
+# Giant.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Protean Thaumaturge
+Exploration x2
+Clone
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Black Lotus x2
+Hill Giant
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Protean Thaumaturge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+? Bot1.Battlefield = Exploration; Memnite
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Battlefield = Exploration; Memnite; Memnite
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Exploration; Exploration; Hill Giant; Hill Giant; Mox Emerald

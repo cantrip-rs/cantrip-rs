@@ -1,0 +1,51 @@
+# Magma Sliver {3}{R}, 3/3: "All Slivers have "{T}: Target Sliver creature gets +X/+0 until end of turn, where X is the number
+# of Slivers on the battlefield."" Bot1 casts Magma on turn 1 (Ruby R, Pearl, Sapphire, Forest). Bot2's Plated Sliver is cast on
+# turn 2 (Plated is 1/2 with its own +0/+1). On turn 3 Bot1 taps Magma to pump Plated: X counts both sides, Magma and Plated, so
+# X = 2 and Plated becomes 3/2 (not 2/2, which a count of Bot1's Slivers alone would give).
+
+[Bot1 Deck]
+Magma Sliver
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Forest x21
+
+[Bot2 Deck]
+Plated Sliver
+Mox Pearl
+Plains x21
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Magma Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plated Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Magma Sliver.Activate(Bot2.Battlefield.Plated Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Plated Sliver.Power = 3
+Bot2.Battlefield.Plated Sliver.Toughness = 2

@@ -1,0 +1,50 @@
+# Vodalian Hexcatcher: "Sacrifice a Merfolk: Counter target noncreature spell unless its controller pays {1}." Turn three Bot1 casts
+# the Hexcatcher. On turn four Bot2 casts Duress with its only land and has no mana left for the {1}. Bot1 sacrifices the Hexcatcher
+# to its own cost (it is a Merfolk), the Duress is countered, and the Mindspring Merfolk stays on the battlefield as a 1/1.
+
+[Bot1 Deck]
+Island
+Island
+Mindspring Merfolk
+Vodalian Hexcatcher
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp
+Duress
+Swamp x5
+Swamp x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindspring Merfolk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Vodalian Hexcatcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot1.Battlefield.Vodalian Hexcatcher.Activate(Sacrifice: Vodalian Hexcatcher; Stack.Duress)
+! Bot2.PayCost
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Duress
+Bot1.Graveyard = Vodalian Hexcatcher
+Bot1.Battlefield.Mindspring Merfolk.Power = 1

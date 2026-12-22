@@ -1,0 +1,37 @@
+# Kargan Dragonlord (CR 702.87a): level up {R} is an activated ability that can be activated only as a sorcery. Bot1 keeps
+# its red sources untapped through Bot2's turn, and the level up is not offered there; it is offered on Bot1's own turn.
+
+[Bot1 Deck]
+Mox Ruby
+Kargan Dragonlord
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kargan Dragonlord.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Kargan Dragonlord.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kargan Dragonlord.Counters.Level = 1
+
+[Expect]
+Bot1.Battlefield.Kargan Dragonlord.Counters.Level = 1

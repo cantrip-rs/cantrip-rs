@@ -1,0 +1,59 @@
+# Lockjaw Snapper's death trigger needs just one -1/-1 counter on a creature: Putrid Goblin has persisted back as a 1/1 with one (CR 702.79a)
+# when Bot2's second Lightning Bolt kills the Snapper. The Goblin gets its second counter, dies as a 0/0 (CR 704.5f) and, having had
+# -1/-1 counters on it, does not persist again.
+[Bot1 Deck]
+Lockjaw Snapper
+Putrid Goblin
+Black Lotus
+Mox Jet
+Black Lotus
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lockjaw Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Putrid Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Putrid Goblin)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Putrid Goblin.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lockjaw Snapper)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Putrid Goblin = (absent)
+Bot1.Graveyard = Putrid Goblin; Lockjaw Snapper; Black Lotus; Black Lotus

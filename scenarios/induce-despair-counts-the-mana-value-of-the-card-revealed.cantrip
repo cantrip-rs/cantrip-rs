@@ -1,0 +1,47 @@
+# Induce Despair, {2}{B} instant (CR 118.8, 701.20a, 202.3): the additional cost is to reveal a creature card, so Dark Ritual can't be the
+# card. Hill Giant, a 3/3 with mana value 4, is revealed and stays in the hand. X is 4: Bot2's Leatherback Baloth (4/5) is a 0/1 until end
+# of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Hill Giant
+Dark Ritual
+Induce Despair
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Induce Despair.Cast(Bot2.Battlefield.Leatherback Baloth)
+! Bot1.Choose(Dark Ritual)
+Bot1.Choose(Hill Giant)
+? Bot1.Revealed = Hill Giant
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth.Power = 0
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 1
+? Bot1.Hand = Hill Giant; Dark Ritual; Swamp; Swamp
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5

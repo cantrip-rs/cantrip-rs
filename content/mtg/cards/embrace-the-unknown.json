@@ -1,0 +1,6 @@
+{
+  "name": "Embrace the Unknown",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top two cards of your library. Until the end of your next turn, you may play those cards.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)"
+}

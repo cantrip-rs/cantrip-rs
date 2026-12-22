@@ -1,0 +1,48 @@
+# Triton Wavebreaker cast for {U}, which a red mana does not pay: a 1/1 creature with prowess (CR 702.108a). Bot1's Memnite, a
+# creature spell, does not trigger it; Bot1's Mox Jet does, once, and the Triton is 2/2 until end of turn. The Memnite it is not
+# attached to gets nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Island
+Triton Wavebreaker
+Memnite
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Triton Wavebreaker.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Triton Wavebreaker.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Triton Wavebreaker.Power = 1
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Triton Wavebreaker.Power = 2
+? Bot1.Battlefield.Triton Wavebreaker.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Triton Wavebreaker.Types = Enchantment; Creature
+Bot1.Battlefield.Triton Wavebreaker.Power = 1
+Bot1.Battlefield.Triton Wavebreaker.Toughness = 1
+Bot1.Battlefield.Triton Wavebreaker.AttachedTo = (absent)

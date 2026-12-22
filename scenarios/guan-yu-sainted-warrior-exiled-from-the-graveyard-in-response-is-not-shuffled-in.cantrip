@@ -1,0 +1,47 @@
+# Guan Yu, Sainted Warrior's trigger looks for the card in the graveyard as it resolves (CR 400.7e, 608.2b). Bot2 exiles Bot1's graveyard with
+# Tormod's Crypt in response, so nothing is shuffled in and Bot1 isn't asked.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Guan Yu, Sainted Warrior
+Black Lotus
+Murder
+Plains x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Guan Yu, Sainted Warrior.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Guan Yu, Sainted Warrior)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Exile.Guan Yu, Sainted Warrior.Power = 3
+Bot1.Graveyard.Count = 0

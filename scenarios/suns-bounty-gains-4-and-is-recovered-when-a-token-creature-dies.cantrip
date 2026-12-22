@@ -1,0 +1,51 @@
+# Sun's Bounty gains 4 life (24). A creature token counts too: a Goblin put into Bot1's graveyard from the battlefield
+# triggers recover, and for {1}{W} Sun's Bounty returns to hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Sun's Bounty
+Mox Ruby
+Mox Sapphire
+Dragon Fodder
+Forest
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sun's Bounty.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot1.PayCost
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Forest; Island; Sun's Bounty
+Bot1.Graveyard = Dragon Fodder
+Bot1.Life = 24

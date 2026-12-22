@@ -1,0 +1,51 @@
+# Demonlord of Ashmouth's enters trigger: "exile it unless you sacrifice another creature" (CR 118.12a, 701.21a). Bot1 pays with
+# Memnite. The Demonlord itself and Bot2's Phyrexian Walker are refused as the sacrifice; the Demonlord stays, a 5/4 with flying.
+[Bot1 Deck]
+Demonlord of Ashmouth
+Black Lotus
+Mox Jet
+Memnite
+Ornithopter
+Island x20
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Demonlord of Ashmouth.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+! Bot1.Choose(Bot1.Battlefield.Demonlord of Ashmouth)
+! Bot1.Choose(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Demonlord of Ashmouth.Power = 5
+Bot1.Battlefield.Demonlord of Ashmouth.Toughness = 4
+Bot1.Battlefield.Demonlord of Ashmouth.Keywords = Flying
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Exile =

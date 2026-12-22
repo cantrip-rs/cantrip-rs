@@ -1,0 +1,11 @@
+{
+  "name": "Rabid Bloodsucker",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, each player loses 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

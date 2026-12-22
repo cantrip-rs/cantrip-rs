@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, damage_target};
+use cantrip_mechanics::{damage_target, effects::ping_subject_controller, targets};
 use cantrip_oracle as oracle;
 
 fn stomp(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -15,23 +15,18 @@ pub static STOMP: CardDef = CardDef {
     ..oracle::STOMP
 };
 
-/// "Whenever this creature becomes the target of a spell": a spell, not an ability, from any player.
+/// "Whenever this creature becomes the target of a spell": a spell, not an ability, from any player. The spell is the subject.
 fn targeted_by_spell(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::BecameTarget { target: Target::Object(t), controller, ability: false, .. } if *t == source => {
-            Fired::about(Target::Player(*controller))
+        Event::BecameTarget { target: Target::Object(t), by, ability: false, .. } if *t == source => {
+            Fired::about(Target::Object(*by))
         }
         _ => None,
     }
 }
 
-fn two_to_its_controller(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.damage(item.object, item.subject, 2);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(when(EventMask::BECAME_TARGET, targeted_by_spell), two_to_its_controller, "Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller.")],
+    abilities: &[triggered(when(EventMask::BECAME_TARGET, targeted_by_spell), ping_subject_controller::<2>, "Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller.")],
     adventure: Some(&STOMP),
     ..oracle::BONECRUSHER_GIANT
 };

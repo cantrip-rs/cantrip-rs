@@ -1,0 +1,6 @@
+{
+  "name": "Strength in Numbers",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature gains trample and gets +X/+X, where X is the number of attacking creatures."
+}

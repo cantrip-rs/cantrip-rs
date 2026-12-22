@@ -1,0 +1,49 @@
+# Time Lord Regeneration on a changeling, which is a Time Lord as it is every creature type (CR 702.73a). The Universal Automaton dies to
+# Lightning Bolt; Bot1 reveals Crib Swap (a Time Lord card, being a changeling, but no creature card) and then Changeling Outcast, which
+# enters untapped; Crib Swap goes under the Island that was not revealed. The Memnite, a creature Bot1 controls that is no Time Lord, is
+# refused as a target.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Universal Automaton
+Memnite
+Time Lord Regeneration
+Lightning Bolt
+Crib Swap
+Changeling Outcast
+Island
+
+[Bot2 Deck]
+Changeling Outcast x8
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Time Lord Regeneration.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Time Lord Regeneration.Cast(Bot1.Battlefield.Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Mox Ruby; Memnite; Changeling Outcast
+Bot1.Battlefield.Changeling Outcast.Tapped = false
+Bot1.Library = Island; Crib Swap
+Bot2.Library.Count = 13

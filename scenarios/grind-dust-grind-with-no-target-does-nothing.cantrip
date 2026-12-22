@@ -1,0 +1,31 @@
+# "Up to two" allows none (CR 601.2c): Grind is cast with no target and resolves, and no creature gets a counter.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Memnite
+Grind // Dust
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grind // Dust.Cast(Ability: Grind)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Grind // Dust

@@ -1,0 +1,18 @@
+# Sliver Hive: "{T}: Add {C}" (CR 106.1a, 605.1a): the first ability is a colorless mana ability, so its mana is {C} and no
+# color. Turn 1 the Hive's {C} is the only mana in the pool, and it is still colorless when checked before the phase ends.
+
+[Bot1 Deck]
+Sliver Hive
+Island x20
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sliver Hive.Play
+Bot1.Battlefield.Sliver Hive.Activate(Ability: #1)
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 1

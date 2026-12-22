@@ -1,0 +1,37 @@
+# Turn to Frog takes the blitzed Riveteers Requisitioner's haste and both its death triggers for the turn. The sacrifice at
+# the end step is no ability of the creature's (CR 702.152a), so it still happens - with no Treasure and no card.
+
+[Bot1 Deck]
+Riveteers Requisitioner
+Turn to Frog
+Gleemox x5
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Riveteers Requisitioner.Cast(Ability: Blitz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Turn to Frog.Cast(Bot1.Battlefield.Riveteers Requisitioner)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Riveteers Requisitioner.Keywords = (absent)
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Graveyard = Riveteers Requisitioner; Turn to Frog
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Hand.Count = 0

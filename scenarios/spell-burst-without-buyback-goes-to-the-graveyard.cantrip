@@ -1,0 +1,45 @@
+# Spell Burst without its buyback: with X 1 ({1}{U}) its target can be Bot2's Lightning Bolt, mana value 1, and not the Grizzly
+# Bears under it, mana value 2. It counters the Bolt and goes to Bot1's graveyard; the Bears resolve.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Spell Burst
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Spell Burst.Cast(Kicked: 0; X: 1)
+! Bot1.Target(Mox Ruby)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Lightning Bolt)
+Bot1.Pass
+? Bot1.Mana = {U}
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Battlefield = Grizzly Bears; Mox Ruby
+Bot1.Graveyard = Spell Burst; Black Lotus

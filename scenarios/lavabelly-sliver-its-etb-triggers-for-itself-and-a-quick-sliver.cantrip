@@ -1,0 +1,56 @@
+# Lavabelly Sliver: "Sliver creatures you control have 'When this creature enters, it deals 1 damage to target player or planeswalker
+# and you gain 1 life.'" Lavabelly Sliver itself enters with the ability (Bot2 20 -> 19, Bot1 20 -> 21). On turn 3 Bot1's Quick Sliver
+# enters and gets the same trigger (Bot2 -> 18, Bot1 -> 22).
+
+[Bot1 Deck]
+Lavabelly Sliver
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mountain
+Mountain
+Quick Sliver
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lavabelly Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Quick Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 22

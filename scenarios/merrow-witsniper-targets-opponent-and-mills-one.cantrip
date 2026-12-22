@@ -1,0 +1,31 @@
+# Merrow Witsniper: "When this creature enters, target player mills a card." Bot1 plays an Island and casts the Witsniper for {U};
+# its enters trigger targets Bot2, whose top card, Mox Pearl (the eighth card, the first of its library), goes to the graveyard and
+# nothing else leaves the library (CR 701.17a): exactly one card, not two. Bot1 mills nothing.
+
+[Bot1 Deck]
+Merrow Witsniper
+Island x6
+Swamp x11
+
+[Bot2 Deck]
+Swamp x7
+Mox Pearl
+Swamp x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merrow Witsniper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mox Pearl
+Bot2.Library.Count = 10
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 11

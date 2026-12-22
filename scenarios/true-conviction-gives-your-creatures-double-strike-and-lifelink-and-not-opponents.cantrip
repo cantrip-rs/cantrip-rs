@@ -1,0 +1,60 @@
+# True Conviction: "Creatures you control have double strike and lifelink." Turn 1: Bot1 casts Black Lotus and Mox Pearl, and pays Savannah Lions with Plains and Pearl.
+# Turn 2: Bot2 casts its own Savannah Lions. Turn 3: Bot1 plays its second Plains and pays {3}{W}{W}{W} with Black Lotus (WWW), Mox Pearl and both Plains.
+# Bot1's Lions is a 2/1 with double strike (CR 702.4) and lifelink (CR 702.15); Bot2's Lions has neither (CR 109.5). Neither Lions attacks, so no life total moves.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Plains
+Black Lotus
+Mox Pearl
+True Conviction
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Disenchant
+Plains x4
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.True Conviction.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = DoubleStrike; Lifelink
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.True Conviction.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Savannah Lions.Keywords = DoubleStrike; Lifelink
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)

@@ -1,0 +1,66 @@
+# Champions from Beyond ({X}{W}{W}) cast with X = 8 for three Black Lotuses and a Mox Pearl makes eight 1/1 Heroes. On turn 3 all
+# eight attack and Memnite stays home: "four or more" and "eight or more" both trigger. In response Bot2's Lightning Bolt kills one
+# Hero. The other seven get +4/+4, so they are 5/5s; Memnite, which was not declared as an attacker, is still 1/1: "those
+# creatures" are the attackers. Bot1 scries 2, puts both cards on the bottom and draws the Plains under them.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Champions from Beyond
+Memnite
+Swamp
+Swamp
+Mountain
+Forest
+Plains
+Island x9
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Champions from Beyond.Cast(X: 8)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Bot1.Battlefield.Hero Token#8.Power = 1
+? Bot1.Battlefield.Count = 11
+[T3 Bot1.Main1]
+Bot1.Attack(Hero Token#1 > Bot2; Hero Token#2 > Bot2; Hero Token#3 > Bot2; Hero Token#4 > Bot2; Hero Token#5 > Bot2; Hero Token#6 > Bot2; Hero Token#7 > Bot2; Hero Token#8 > Bot2)
+Bot1.Triggers(scry 2; those creatures get)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hero Token#8)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain; Forest)
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Hero Token#1.Power = 5
+Bot1.Battlefield.Hero Token#1.Toughness = 5
+Bot1.Battlefield.Hero Token#7.Power = 5
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand = Swamp; Swamp; Plains

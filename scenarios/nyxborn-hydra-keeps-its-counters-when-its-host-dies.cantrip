@@ -1,0 +1,47 @@
+# Nyxborn Hydra bestowed with X = 2 on Bot1's Memnite, which is 3/3 for the Aura's two +1/+1 counters. Bot1's Lightning Bolt
+# kills the Memnite and the Hydra stays as a creature (CR 702.103f) with its two counters: 0/1 and +2/+2, 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Memnite
+Nyxborn Hydra
+Lightning Bolt
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nyxborn Hydra.Cast(Bot1.Battlefield.Memnite; Ability: Bestow; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nyxborn Hydra.Types = Enchantment; Creature
+Bot1.Battlefield.Nyxborn Hydra.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Nyxborn Hydra.Power = 2
+Bot1.Battlefield.Nyxborn Hydra.Toughness = 3

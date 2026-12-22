@@ -1,0 +1,43 @@
+# Noxious Hatchling: "Whenever you cast a black spell, remove a -1/-1 counter from this creature." (CR 603.1, 122.1). Bot1 pays for the
+# Hatchling with two Mox Jet and Black Lotus (five black), and the one black left casts Diregraf Ghoul: its cast removes one
+# counter, so the Hatchling is a 3/3 with three -1/-1 counters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Black Lotus
+Noxious Hatchling
+Diregraf Ghoul
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Noxious Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Noxious Hatchling.Power = 3
+Bot1.Battlefield.Noxious Hatchling.Toughness = 3
+Bot1.Battlefield.Noxious Hatchling.Counters.MinusOneMinusOne = 3
+Bot1.Battlefield.Diregraf Ghoul.Power = 2

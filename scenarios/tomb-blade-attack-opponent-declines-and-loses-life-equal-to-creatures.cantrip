@@ -1,0 +1,55 @@
+# Tomb Blade: "unless they sacrifice a creature of their choice" (CR 118.12, 608.2d). Bot2 controls two creatures, a Phyrexian
+# Walker and a Memnite, and declines to sacrifice either: it loses 2 life on top of the 5 combat damage (20 to 13). Bot1's own
+# Ornithopter is not counted.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Tomb Blade
+Ornithopter
+Island x18
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tomb Blade.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Tomb Blade > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot2.Battlefield = Memnite; Phyrexian Walker
+Bot2.Graveyard.Count = 0

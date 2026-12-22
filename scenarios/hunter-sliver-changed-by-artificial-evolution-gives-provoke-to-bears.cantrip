@@ -1,0 +1,52 @@
+# Hunter Sliver with its word Sliver changed to Bear (CR 612.2): as Metallic Sliver and Grizzly Bears attack, only the
+# Bears provokes. Bot2's Ornithopter, its target, must block the Bears and can't block Metallic Sliver instead.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hunter Sliver
+Artificial Evolution
+Grizzly Bears
+Metallic Sliver
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Hunter Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hunter Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Metallic Sliver > Bot2; Grizzly Bears > Bot2)
+? Stack.Count = 1
+Bot1.Accept
+! Bot2.Block(Ornithopter > Metallic Sliver)
+Bot2.Block(Ornithopter > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Ornithopter

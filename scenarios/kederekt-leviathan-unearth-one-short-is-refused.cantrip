@@ -1,0 +1,58 @@
+# Kederekt Leviathan: unearth {6}{U} (CR 702.84a) needs seven mana, and only six are available: five Moxes and the one Island played
+# on turn 3. The second Island stays in hand, so the unearth is refused; the Leviathan stays in the graveyard and nothing is returned.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Kederekt Leviathan
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Kederekt Leviathan; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {W}{U}{U}{B}{R}{G}
+! Bot1.Graveyard.Kederekt Leviathan.Activate(Ability: Unearth; Mana: short)
+? Bot1.Mana = {W}{U}{U}{B}{R}{G}
+[Bot1.End]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Faithless Looting; Island; Kederekt Leviathan

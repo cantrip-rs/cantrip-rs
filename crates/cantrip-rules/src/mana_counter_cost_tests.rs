@@ -42,6 +42,10 @@ static FIXED: CardDef = CardDef {
     name: "Mana counter fixed", abilities: &[mana_ability(COUNTER_COST.and(remove_counters(CounterKind::Charge, 2)), add_by(add_x), "Remove two charge counters and any number more: Add that much {G}.").x_is_mana_amount()],
     ..BATTERY
 };
+static ONE_OR_MORE: CardDef = CardDef {
+    name: "Mana counter one or more", abilities: &[mana_ability(TAP.and(remove_one_or_more_counters(CounterKind::Charge)), add_by(add_x), "{T}, Remove one or more charge counters: Add that much {G}.").x_is_mana_amount()],
+    ..BATTERY
+};
 fn two_mana_from_a_land(q: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ManaProduction(p) if p.total() >= 2 && q.chars(p.permanent).is(CardType::Land))
 }
@@ -61,13 +65,21 @@ static MANA_X: CardDef = CardDef {
     name: "Mana own X", abilities: &[mana_ability(cost("{X}, {T}"), add_by(add_x), "{X}, {T}: Add X {G}.").x_is_mana_amount()],
     ..BATTERY
 };
+fn add_x_of_the_chosen_color(g: &mut dyn cantrip_api::Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, color.expect("a color").mana(), g.mana_ability_x().unwrap_or(0));
+    Ok(())
+}
+static COLORS: CardDef = CardDef {
+    name: "Mana counter colors", abilities: &[mana_ability(cost("{1}").and(COUNTER_COST), add_by(add_x_of_the_chosen_color).choose_color(), "{1}, Remove X charge counters: Add X mana of any one color.").x_is_mana_amount()],
+    ..BATTERY
+};
 static SPELL: CardDef = CardDef {
     name: "Mana cost X spell", cost: mana("{X}"), has_cost: true, types: TypeSet::of(&[CardType::Sorcery]),
     spell: spell(&[], nothing), ..CardDef::BLANK
 };
 
 fn game() -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&FILLER, &STORE, &BATTERY, &REPEAT, &SACRIFICE, &EXILE, &FIXED, &SPHERE, &PAID, &MANA_X, &SPELL, &SPLIT_MANA, &SPLIT_ABILITY])));
+    let table = Box::leak(Box::new(CardTable::new([&FILLER, &STORE, &BATTERY, &REPEAT, &SACRIFICE, &EXILE, &FIXED, &ONE_OR_MORE, &SPHERE, &PAID, &MANA_X, &COLORS, &SPELL, &SPLIT_MANA, &SPLIT_ABILITY])));
     let deck = vec![table.id_of(&FILLER); 20];
     let mut game = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     game.verify = true;
@@ -179,6 +191,25 @@ fn repeated_activations_each_have_their_own_x() {
     assert_eq!(game.state.obj(source).x, 9);
 }
 
+/// Two counters may be spent in two activations, each of its own color, and {R}{G} is told to be payable; one counter is one
+/// activation that makes mana, of one color (CR 605.3a, 118.3).
+#[test]
+fn counters_split_between_activations_are_counted_for_each_color() {
+    let mut game = game(); let source = put(&mut game, &COLORS, Zone::BATTLEFIELD);
+    game.state.add_mana(YOU, Mana::C, 2, source, None, ManaLasts::Step, false);
+    let covers = |game: &mut Game, counters: i32, owed: &str| {
+        let mut cx = Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        let now = cx.s().obj(source).counters(CounterKind::Charge);
+        crate::counters::remove(&mut cx, source, CounterKind::Charge, now - counters);
+        crate::mana::available::available_worked_out(&cx, YOU).covers(&mana(owed))
+    };
+    assert!(covers(&mut game, 5, "{R}{G}"));
+    assert!(covers(&mut game, 2, "{R}{G}"));
+    assert!(!covers(&mut game, 1, "{R}{G}"));
+    assert!(covers(&mut game, 1, "{R}"));
+    assert!(!covers(&mut game, 0, "{R}"));
+}
+
 #[test]
 fn paying_with_source_sacrifice_keeps_the_activation_x() {
     let mut game = game(); let source = put(&mut game, &SACRIFICE, Zone::BATTLEFIELD);
@@ -255,6 +286,24 @@ fn fixed_and_variable_removal_cannot_spend_the_same_counters_twice() {
     act(&mut game, source); announce(&mut game, 3, 3);
     assert_eq!(game.state.obj(source).counters(CounterKind::Charge), 0);
     assert_eq!(game.state.player(YOU).pool.get(Mana::G), 3);
+}
+
+/// "One or more" (`PayRule::least`): X = 0 is refused, and with no counter the ability can't be activated (CR 118.3).
+#[test]
+fn one_or_more_counters_is_never_none() {
+    let mut game = game(); let source = put(&mut game, &ONE_OR_MORE, Zone::BATTLEFIELD);
+    act(&mut game, source); let request = game.pending().cloned().unwrap();
+    assert!(game.answer(request.id, request.player, Answer::Announce(0)).is_err());
+    announce(&mut game, 1, 5);
+    assert_eq!(game.state.obj(source).counters(CounterKind::Charge), 4);
+    assert_eq!(game.state.player(YOU).pool.get(Mana::G), 1);
+
+    let mut game = self::game(); let source = put(&mut game, &ONE_OR_MORE, Zone::BATTLEFIELD);
+    game.state.update_obj(source, |o| o.remove_counters(CounterKind::Charge, 5));
+    match next(&mut game).kind {
+        RequestKind::Priority { options } => assert!(options.iter().all(|o| o.source != Some(source))),
+        other => panic!("expected priority: {other:?}"),
+    }
 }
 
 #[test]

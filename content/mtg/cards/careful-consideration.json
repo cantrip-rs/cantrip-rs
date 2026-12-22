@@ -1,0 +1,6 @@
+{
+  "name": "Careful Consideration",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Target player draws four cards, then discards three cards. If you cast this spell during your main phase, instead that player draws four cards, then discards two cards."
+}

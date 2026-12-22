@@ -31,7 +31,7 @@ use crate::targets::{
 pub(crate) fn activated(cx: &Cx, ability: AbilityRef) -> Option<&'static ActivatedDef> {
     match cx.cards().ability(ability) {
         AbilityDef::Activated(a) => Some(a),
-        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
     }
 }
 
@@ -658,7 +658,9 @@ fn activate_worded(
     // its text (CR 107.3c), at any X.
     let paying = ability_payment(cx, source, &chars, def.equip, mana.x > 0);
     // CR 602.2a, 701.27g: put on the stack now, before its costs are paid; a slot counted by X reads the X announced.
-    item.counted = item.x;
+    // Or, where the text says what X is ("where X is the number of verse counters on this enchantment"), that number as the
+    // targets are chosen (CR 601.2c), with the source and its counters still there: its cost is paid later (CR 601.2h).
+    item.counted = def.counted_by.map_or(item.x, |count| count(&*cx, &Asker::ability(source, player, instance, by)));
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
     cx.st().stack_push(item);
@@ -666,7 +668,7 @@ fn activate_worded(
     let mut targets: Vec<Target> = targets.to_vec();
     if let Some(modal) = def.modal {
         let of;
-        (targets, of) = choose_slots(cx, player, source, Some(AbilityInstance { ability, acquisition: item.instance }), &mode_specs(modal, mask), u32::from(item.x), 0, announced_x(&item), by)?;
+        (targets, of) = choose_slots(cx, player, source, Some(AbilityInstance { ability, acquisition: item.instance }), &mode_specs(modal, mask), item.counted, 0, announced_x(&item), by)?;
         set_item_targets(cx, &targets, &of);
     } else if let Some(divide) = def.divide
         && !def.targets.is_empty()
@@ -677,7 +679,7 @@ fn activate_worded(
         // CR 601.2c by way of 602.2b: slots that are not announced with the action are chosen now, after X (a slot
         // counted by X, as Candelabra of Tawnos's "untap X target lands", reads the X just announced).
         let of;
-        (targets, of) = choose_slots(cx, player, source, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, u32::from(item.x), 0, announced_x(&item), by)?;
+        (targets, of) = choose_slots(cx, player, source, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, item.counted, 0, announced_x(&item), by)?;
         set_item_targets(cx, &targets, &of);
     }
     // CR 107.3c, 601.2f by way of 602.2b: an X the text defines ("X is twice the mana value of that spell") is read as the

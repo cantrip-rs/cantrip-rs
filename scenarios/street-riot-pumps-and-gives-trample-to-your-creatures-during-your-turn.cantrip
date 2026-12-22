@@ -1,0 +1,60 @@
+# Street Riot: "During your turn, creatures you control get +1/+0 and have trample." Turn 1: Bot1 casts Goblin Piker with Mountain and Mox Ruby, and Black Lotus.
+# Turn 2: Bot2 casts its Savannah Lions. Turn 3: Bot1 pays {4}{R} with Black Lotus (RRR), Mountain and Mox Ruby: its Piker is a 3/1 with trample on Bot1's turn.
+# On Bot2's turn 4 the Piker is a 2/1 with no trample, and Bot2's Lions stays a 2/1 (CR 109.5).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Black Lotus
+Street Riot
+Island x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x6
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Street Riot.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 3
+? Bot1.Battlefield.Goblin Piker.Toughness = 1
+? Bot1.Battlefield.Goblin Piker.Keywords = Trample
+? Bot2.Battlefield.Savannah Lions.Power = 2
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Goblin Piker.Power = 2
+? Bot1.Battlefield.Goblin Piker.Keywords = (absent)
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Street Riot.Types = Enchantment
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Goblin Piker.Toughness = 1
+Bot1.Battlefield.Goblin Piker.Keywords = (absent)
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)

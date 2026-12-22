@@ -1,0 +1,43 @@
+# Gnarled Scarhide bestowed for {3}{B} on Bot1's Llanowar Elves (CR 702.103): the 1/1 Elves become 3/2 (enchanted creature gets +2/+1), and the
+# Scarhide is an Enchantment Aura attached to them. Mana: Black Lotus (Black) adds three, Swamp adds one.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Gnarled Scarhide
+Swamp
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gnarled Scarhide.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Gnarled Scarhide.Types = Enchantment
+Bot1.Battlefield.Gnarled Scarhide.AttachedTo = Llanowar Elves

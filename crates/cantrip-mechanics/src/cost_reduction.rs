@@ -7,8 +7,16 @@ use cantrip_api::*;
 /// "This spell costs {1} less to cast for each instant and sorcery card in your graveyard" (CR 601.2f, 118.7a): counted as
 /// the cost is determined, the cards as they are in the graveyard. Eddymurk Crab and The Dawning Archaic print it.
 pub fn for_each_instant_and_sorcery_in_your_graveyard(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    let cards = q.state().zone(Zone::graveyard(player)).iter().filter(|&&id| q.chars(id).is(CardType::Instant) || q.chars(id).is(CardType::Sorcery)).count();
+    let cards = q.state().graveyard_cards(player).filter(|&id| q.chars(id).is(CardType::Instant) || q.chars(id).is(CardType::Sorcery)).count();
     CostDelta::less(cards as u32)
+}
+
+/// "This spell costs {1} less to cast for each creature in your party" (CR 601.2f, 118.7a, 700.8a): the party counted as the cost is
+/// determined, among the creatures its caster controls on the battlefield, so a creature spell being cast is not in it. Coveted
+/// Prize, Deadly Alliance, Journey to Oblivion, Sea Gate Colossus, Shatterskull Minotaur, Spoils of Adventure and Zagras, Thief
+/// of Heartbeats print it.
+pub fn for_each_creature_in_your_party(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(crate::party::size(q, player))
 }
 
 /// "This spell costs {1} less to cast for each creature that attacked this turn" (CR 601.2f, 118.7a, 508.1): the creatures declared as
@@ -35,6 +43,15 @@ pub fn for_each_noncreature_nonland_card_in_your_graveyard(q: &dyn Query, _: Obj
 pub fn spells_you_cast_from_your_graveyard_cost_less<const N: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
     let Costed::Spell(spell) = costed else { return CostDelta::NONE };
     if player == q.controller(source) && crate::cast_from_your_graveyard(q, spell, player) { CostDelta::less(N as u32) } else { CostDelta::NONE }
+}
+
+/// "Spells you cast from anywhere other than your hand cost {N} less to cast" (CR 601.2f, 118.7a, 109.5): a cost change of a
+/// permanent, for a spell its controller casts from any zone but their own hand (`cast_from_outside_your_hand`), another player's hand
+/// among those zones. It never takes off a colored symbol (CR 118.7a). Bilbo, Thief in the Night ({1}) and Sage of the Beyond ({2})
+/// print it.
+pub fn spells_you_cast_from_outside_your_hand_cost_less<const N: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
+    if player == q.controller(source) && crate::cast_from_outside_your_hand(q, spell, player) { CostDelta::less(N as u32) } else { CostDelta::NONE }
 }
 
 /// "This spell costs {N} less to cast if you control a [subtype]" (CR 601.2f, 118.7a): judged once, as the total cost is

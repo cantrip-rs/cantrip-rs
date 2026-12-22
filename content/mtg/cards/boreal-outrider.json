@@ -1,0 +1,8 @@
+{
+  "name": "Boreal Outrider",
+  "manaCost": "{2}{G}",
+  "type": "Snow Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a creature spell, if {S} of any of that spell's colors was spent to cast it, that creature enters with an additional +1/+1 counter on it. ({S} is mana from a snow source.)"
+}

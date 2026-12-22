@@ -1,0 +1,27 @@
+# Ogre-Head Helm, a 2/2 creature, deals combat damage to Bot2 (20 -> 18). Bot1 sacrifices it, discards its whole hand of
+# six Plains and draws three cards (CR 608.2d, 701.21a).
+
+[Bot1 Deck]
+Ogre-Head Helm
+Black Lotus
+Plains x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ogre-Head Helm.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ogre-Head Helm > Bot2)
+? Bot1.Hand = Island; Plains; Plains; Plains; Plains; Plains
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield =
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard.Count = 8

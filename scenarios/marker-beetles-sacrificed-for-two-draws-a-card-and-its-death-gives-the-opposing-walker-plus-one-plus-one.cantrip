@@ -1,0 +1,60 @@
+# Marker Beetles is sacrificed for {2} (Forest and Mox Ruby) on turn 3 and draws a card. Sacrificing it is a death, so its dies
+# trigger refuses Bot2's Mox Ruby (no creature) and targets Bot2's Phyrexian Walker (0/3) rather than Bot1's own Ornithopter: the
+# Walker is 1/4 once the trigger has resolved, and Bot1's Ornithopter is unchanged (CR 701.21, 603.10a).
+
+[Bot1 Deck]
+Black Lotus
+Marker Beetles
+Mox Ruby
+Ornithopter
+Forest x3
+Forest x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Marker Beetles.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Hand.Forest.Play
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Marker Beetles.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+? Bot1.Hand.Count = 4
+? Bot2.Battlefield.Phyrexian Walker.Power = 1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 4
+
+[Expect]
+Bot1.Graveyard = Marker Beetles; Black Lotus
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 4

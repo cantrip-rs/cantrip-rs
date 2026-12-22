@@ -1,0 +1,22 @@
+# Ancient Spring: "This land enters tapped." (CR 614.1d) and "{T}: Add {U}." (CR 605.1a). Played on turn 1 it is tapped at once, so its
+# mana ability is refused; on turn 3 it has untapped and taps for one blue, and the sacrifice ability is refused while it is tapped.
+[Bot1 Deck]
+Ancient Spring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Spring.Play
+? Bot1.Battlefield.Ancient Spring.Tapped = true
+! Bot1.Battlefield.Ancient Spring.Activate(Ability: #1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ancient Spring.Activate(Ability: #1)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Ancient Spring.Tapped = true
+! Bot1.Battlefield.Ancient Spring.Activate(Ability: #2)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ancient Spring.Tapped = true

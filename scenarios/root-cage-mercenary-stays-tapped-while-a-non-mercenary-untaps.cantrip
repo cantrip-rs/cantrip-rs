@@ -1,0 +1,56 @@
+# Root Cage {1}{G} (an enchantment with no ability of its own): "Mercenaries don't untap during their controllers' untap steps"
+# (CR 502.3). On turn 3 Llanowar Elves (not a Mercenary) attacks and Bot2 drops to 19; on turn 5 the Elves untap as usual.
+# Cateran Persuader ({B}{B}, a Mercenary) is cast on turn 5 and attacks on turn 7 (Bot2 to 17). In turn 9's untap step the
+# Persuader stays tapped under the Cage while the Elves are not tapped at all.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Root Cage
+Cateran Persuader
+Swamp
+Swamp
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Root Cage.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Attack(Llanowar Elves > Bot2)
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Persuader.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Cateran Persuader > Bot2)
+? Bot1.Battlefield.Cateran Persuader.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot2.Life = 17
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Cateran Persuader.Tapped = true

@@ -1,0 +1,40 @@
+# With only a Lightning Bolt beside it in hand, Bot1 can't discard two cards, so buyback isn't offered (CR 118.8). Demonic Collusion
+# still finds a card and goes to the graveyard (CR 608.2n).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Demonic Collusion
+Lightning Bolt
+Black Lotus
+Counterspell
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Demonic Collusion.Cast
+! Bot1.Modes(Buyback—Discard two cards)
+Bot1.Modes(Cast without buyback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Counterspell)
+
+[Expect]
+Bot1.Hand = Counterspell; Lightning Bolt
+Bot1.Graveyard = Demonic Collusion
+Bot1.Library = Black Lotus

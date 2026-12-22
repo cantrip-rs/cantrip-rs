@@ -1,0 +1,39 @@
+# Worthy Cause's buyback is {2} (CR 702.27a), so with Plains, Plains and Mox Pearl (three mana, W from one) the card is kicked. The
+# additional cost sacrifices the Ornithopter (0/2): Bot1 gains 2 life, the toughness, not the power of 0 (CR 608.2h), and the card
+# returns to hand as it resolves. Life goes 20 to 22.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Worthy Cause
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Worthy Cause.Cast(Kicked: 1)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Worthy Cause
+Bot1.Life = 22
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Ornithopter = (absent)

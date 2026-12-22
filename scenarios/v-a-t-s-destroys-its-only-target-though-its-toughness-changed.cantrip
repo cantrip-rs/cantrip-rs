@@ -1,0 +1,43 @@
+# The 2024-03-08 ruling: a creature that is V.A.T.S.'s only target is destroyed whether or not its toughness has changed since the
+# cast. Bot1 targets only its Monastery Swiftspear, whose prowess makes it 2/3 before V.A.T.S. resolves.
+
+[Bot1 Deck]
+Mountain
+Swamp
+Mox Jet
+Mox Pearl
+Monastery Swiftspear
+V.A.T.S.
+Swamp x14
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.V.A.T.S..Cast
+Bot1.Target(Monastery Swiftspear)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Monastery Swiftspear.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = V.A.T.S.; Monastery Swiftspear
+Bot2.Battlefield = Forest; Ornithopter

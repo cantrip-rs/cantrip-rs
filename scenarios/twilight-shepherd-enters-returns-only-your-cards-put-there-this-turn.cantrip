@@ -1,0 +1,55 @@
+# Twilight Shepherd's enters trigger returns to Bot1's hand every card put into Bot1's graveyard from the battlefield THIS turn, not just
+# one (CR 603.2). On turn 5 Bot1 sacrifices two Black Lotuses for the mana that pays for the Shepherd, so the trigger returns both. The
+# Lotus sacrificed on turn 1 stays in the graveyard. Bot2's Black Lotus is sacrificed on turn 5 while the trigger is on the stack, and it
+# stays in Bot2's graveyard: the trigger never touches an opponent's card.
+
+[Bot1 Deck]
+Black Lotus x3
+Twilight Shepherd
+Plains x3
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Twilight Shepherd.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Twilight Shepherd.Keywords = Flying; Vigilance
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Types = Artifact
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Twilight Shepherd.Power = 5
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Black Lotus; Island

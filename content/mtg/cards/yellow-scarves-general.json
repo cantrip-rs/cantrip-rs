@@ -1,0 +1,11 @@
+{
+  "name": "Yellow Scarves General",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nThis creature can't block.",
+  "keywords": [
+    "Horsemanship"
+  ]
+}
