@@ -1,0 +1,61 @@
+# Batterskull (living weapon): cast for exactly {5} on turn three (two Plains, Sol Ring CC, Mox Jet B; empty pool after). The Germ
+# is 0/0 plus +4/+4 with vigilance and lifelink, a 4/4. On turn five the Germ attacks (vigilance: it stays untapped) and gains
+# its controller 4 life (20 -> 24) while dealing 4 to Bot2 (20 -> 16). Equip is sorcery speed: refused in the declare attackers
+# step with mana untapped. In the second main phase equipping the Ornithopter for exactly {5} (three Plains, Sol Ring CC; empty
+# pool afterwards) kills the Germ and leaves the Ornithopter a 4/6 with flying, vigilance and lifelink (it is 0/2 flying itself).
+
+[Bot1 Deck]
+Batterskull
+Ornithopter
+Sol Ring
+Mox Jet
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Batterskull.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Phyrexian Germ Token.Power = 4
+? Bot1.Battlefield.Phyrexian Germ Token.Toughness = 4
+? Bot1.Battlefield.Phyrexian Germ Token.Keywords = Lifelink; Vigilance
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot1.Attack(Phyrexian Germ Token > Bot2)
+! Bot1.Battlefield.Batterskull.Activate(Ornithopter; Ability: Equip {5})
+[T5 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Batterskull.Activate(Ornithopter; Ability: Equip {5})
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield.Batterskull.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Toughness = 6
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Lifelink; Vigilance
+Bot1.Battlefield.Phyrexian Germ Token = (absent)
