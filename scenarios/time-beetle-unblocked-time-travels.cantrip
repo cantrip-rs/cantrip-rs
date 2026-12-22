@@ -1,0 +1,64 @@
+# Time Beetle: Goblin Piker's power is greater, so it can't block it (skulk). The combat damage to Bot2 lets Bot1 time travel:
+# the Rotating Fireplace's one time counter becomes two. Two turns later a Memnite, no stronger than the Beetle, blocks it, so
+# there is no damage to a player and no time travel.
+
+[Bot1 Deck]
+Black Lotus
+Rotating Fireplace
+Mox Sapphire
+Mox Jet
+Time Beetle
+Island x15
+
+[Bot2 Deck]
+Goblin Piker
+Mox Ruby
+Mox Jet
+Memnite
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Rotating Fireplace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Time Beetle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Time Beetle > Bot2)
+! Bot2.Block(Goblin Piker > Time Beetle)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Rotating Fireplace)
+? Bot1.Battlefield.Rotating Fireplace.Counters.Time = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Time Beetle > Bot2)
+Bot2.Block(Memnite > Time Beetle)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Rotating Fireplace.Counters.Time = 2
+Bot1.Graveyard = Time Beetle; Black Lotus
