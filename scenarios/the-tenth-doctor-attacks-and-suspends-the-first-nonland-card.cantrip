@@ -1,0 +1,80 @@
+# The Tenth Doctor: as Bot1 attacks on turn 3 it exiles two Mountains, which stay exiled, and Grizzly Bears, which gets three
+# time counters and gains suspend. On turn 5 seven mana (six are not enough) time travel three times, each adding a counter to
+# the Bears' two. The attack that turn exiles Lotus Bloom, which has suspend already.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+The Tenth Doctor
+Mox Jet
+Mox Pearl
+Mox Emerald
+Black Lotus
+Mountain
+Mountain
+Grizzly Bears
+Island
+Lotus Bloom
+Island x7
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Tenth Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(The Tenth Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Mountain; Mountain
+? Bot1.Exile.Grizzly Bears.Counters.Time = 3
+[T5 Bot1.Main1]
+? Bot1.Exile.Grizzly Bears.Counters.Time = 2
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.The Tenth Doctor.Activate(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.The Tenth Doctor.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Exile.Grizzly Bears)
+Bot1.Target(Bot1.Exile.Grizzly Bears)
+Bot1.Target(Bot1.Exile.Grizzly Bears)
+? Bot1.Exile.Grizzly Bears.Counters.Time = 5
+! Bot1.Target
+Bot1.Attack(The Tenth Doctor > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Exile.Lotus Bloom.Counters.Time = 3
+Bot1.Exile.Grizzly Bears.Counters.Time = 5
+Exile = Grizzly Bears; Lotus Bloom; Mountain; Mountain
