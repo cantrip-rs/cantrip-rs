@@ -1,0 +1,32 @@
+# Cast from hand for {3}{U} on turn 1, Tales of the Ancestors has left Bot1's hand as the hands are compared: two cards against Bot2's seven, so Bot1
+# draws five.
+
+[Bot1 Deck]
+Tales of the Ancestors
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tales of the Ancestors.Cast
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
