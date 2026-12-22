@@ -1,0 +1,64 @@
+# Icebind Pillar's ability taps an artifact or a creature, of either player (CR 115.1, 701.26a). Its {S} is paid by a snow land
+# (the pool is empty afterwards). On turn 7 it taps Bot2's Mox Pearl; on turn 9 it taps Bot2's Grizzly Bears. A land is refused.
+
+[Bot1 Deck]
+Icebind Pillar
+Snow-Covered Island x3
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Island
+Forest
+Grizzly Bears
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Hand.Icebind Pillar.Cast
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Battlefield.Snow-Covered Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Icebind Pillar.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Snow-Covered Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+? Bot1.Battlefield.Snow-Covered Island#1.Tapped = true
+? Bot1.Mana =
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Icebind Pillar.Activate(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Icebind Pillar.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Snow-Covered Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Snow-Covered Island#1.Tapped = false
+Bot1.Battlefield.Snow-Covered Island#2.Tapped = true
+Bot1.Battlefield.Icebind Pillar.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Forest.Tapped = false
+Bot1.Mana =
