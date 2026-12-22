@@ -1,0 +1,76 @@
+# Planar Bridge: "{8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle." (CR 701.23, 110.4a)
+# T1: Sol Ring is cast with one mox, then Sol Ring and four moxen pay for the {6} Bridge, so no mana is left over (pool checked).
+# T3: 7 mana (five moxen, Sol Ring) is short of {8}, so the Bridge is refused until the Island is played. Lightning Bolt and
+# Crib Swap (a changeling Kindred Instant, not a permanent) are refused, and two permanents at once are refused (limit one).
+# Grizzly Bears is found and enters untapped (not revealed).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Sol Ring
+Planar Bridge
+Island
+Lightning Bolt
+Crib Swap
+Grizzly Bears
+Serra Angel
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Planar Bridge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Planar Bridge.Activate(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Planar Bridge.Activate
+? Bot1.Mana =
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Crib Swap)
+! Bot1.Search(Grizzly Bears; Serra Angel)
+Bot1.Search(Grizzly Bears)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Planar Bridge.Tapped = true
+Bot1.Library.Count = 11
+Bot1.Revealed = (absent)
