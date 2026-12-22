@@ -1,0 +1,11 @@
+{
+  "name": "Adarkar Windform",
+  "manaCost": "{4}{U}",
+  "type": "Snow Creature — Illusion",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{1}{S}: Target creature loses flying until end of turn. ({S} can be paid with one mana from a snow source.)",
+  "keywords": [
+    "Flying"
+  ]
+}

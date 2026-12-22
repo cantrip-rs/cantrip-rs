@@ -1,0 +1,49 @@
+# {1}{S} needs one snow mana: with an Island and Mox Jet pooled and no snow source in play, Adarkar Windform's activation is refused
+# and Bot2's Ornithopter keeps its flying (CR 107.4h). The refusal is a snow shortage only: the pool holds two basic mana.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Adarkar Windform
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Adarkar Windform.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Adarkar Windform.Activate(Target: Bot2.Battlefield.Ornithopter; Cost: short)
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Ornithopter.Keywords = Flying
