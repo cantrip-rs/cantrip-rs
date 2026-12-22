@@ -1,0 +1,8 @@
+{
+  "name": "Mist-Syndicate Naga",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Snake Ninja",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Ninjutsu {2}{U} ({2}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, create a token that's a copy of this creature."
+}

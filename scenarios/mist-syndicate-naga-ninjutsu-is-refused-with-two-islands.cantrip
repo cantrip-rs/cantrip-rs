@@ -1,0 +1,34 @@
+# Mist-Syndicate Naga's ninjutsu {2}{U}: on turn 3 Bot1's Memnite is unblocked, but Bot1 has only two Islands, one mana short of
+# {2}{U}. Ninjutsu is not offered: the Memnite stays on the battlefield and deals 1 to Bot2 (20 to 19), and the Naga stays in hand.
+
+[Bot1 Deck]
+Memnite
+Mist-Syndicate Naga
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+! Bot1.Hand.Mist-Syndicate Naga.Activate(Ability: Ninjutsu; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand = Island; Island; Island; Island; Mist-Syndicate Naga
+Bot1.Battlefield = Island; Island; Memnite
