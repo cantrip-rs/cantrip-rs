@@ -1,0 +1,6 @@
+{
+  "name": "Heartwarming Redemption",
+  "manaCost": "{2}{R}{W}",
+  "type": "Instant",
+  "oracleText": "Discard all the cards in your hand, then draw that many cards plus one. You gain life equal to the number of cards in your hand."
+}
