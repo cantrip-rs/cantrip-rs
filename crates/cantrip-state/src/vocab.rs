@@ -81,6 +81,10 @@ pub const WAY_PROTOTYPE: u8 = 248;
 /// Illusionary Mask's "cast that card face down as a 2/2 creature spell", as a way number.
 pub const WAY_FACE_DOWN: u8 = 247;
 
+/// The text of a card spliced onto a spell (CR 702.47a) as the resolving spell carries it out, as a way number: no way of casting
+/// anything, but what tells that text's view of the stack item from the spell's own (`StackItem::way`).
+pub const WAY_SPLICED: u8 = 246;
+
 /// What made an action possible beyond the rules every player has (CR 601.3, 305.1, 118.9, 113.6): the object, and
 /// which of its abilities. A permanent's static ability (Lurrus of the Dream-Den's way from the graveyard, Bolas's Citadel's
 /// and Mystic Forge's rules for the top of the library, Primal Prayers' alternative cost), the spell or ability whose effect

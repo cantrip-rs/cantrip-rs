@@ -1,5 +1,7 @@
 //! Resolving the top of the stack (CR 608), and countering (CR 701.6).
 
+use std::borrow::Cow;
+
 use cantrip_api::*;
 
 use crate::layers::{self, live};
@@ -72,6 +74,10 @@ fn granted_end_step_rider(cx: &Cx, spell: ObjectId) -> Option<AbilityRef> {
 
 fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'static [TargetSpec] {
     match item.kind {
+        // The text of a card spliced onto it, as it is carried out (`run_spliced`).
+        StackKind::Spell if item.way == WAY_SPLICED => cards.get(item.ability.card).spell_targets(),
+        // CR 702.96b: an overloaded spell says "each" for "target", and has no targets.
+        StackKind::Spell if item.way == WAY_OVERLOAD => &[],
         StackKind::Spell => {
             let def = cards.get(face(cards, state, item.object));
             // A fused split spell's (CR 702.102b), and as it resolves each half's own, on the view of the item that half's
@@ -93,6 +99,7 @@ fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'sta
 /// The modes an item on the stack was put there with (CR 700.2), if it is modal.
 pub fn modal_of(cards: &CardTable, state: &GameState, item: &StackItem) -> Option<&'static ModalDef> {
     match item.kind {
+        StackKind::Spell if item.way == WAY_SPLICED => cards.get(item.ability.card).modal,
         StackKind::Spell => cards.get(face(cards, state, item.object)).modal,
         StackKind::Activated => match cards.ability(item.ability) {
             AbilityDef::Activated(a) => a.modal,
@@ -141,47 +148,55 @@ fn recorded_spec(state: &GameState, item: &StackItem, specs: &[TargetSpec], slot
     Some((TargetSpec { min: 0, max: 1, ..*spec }, opponent))
 }
 
-/// The spec of an item's target `slot`, and the opponent the slot is for if it is one of an each-opponent spec: the slot the
-/// target was chosen for (`recorded_spec`), among the item's printed specs or, for a modal item, the specs of its chosen modes
-/// in printed order (CR 700.2c, 601.2c).
-pub(crate) fn slot_spec(cards: &CardTable, state: &GameState, item: &StackItem, slot: usize) -> Option<(TargetSpec, Option<PlayerId>)> {
-    if let Some(modal) = modal_of(cards, state, item) {
-        return recorded_spec(state, item, &crate::targets::mode_specs(modal, item.modes), slot);
+/// The specs of an item's own targets, before those of any text spliced onto it (CR 601.2c): the printed ones or, for a modal
+/// item, those of its chosen modes in printed order (CR 700.2c).
+pub(crate) fn own_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> Cow<'static, [TargetSpec]> {
+    match modal_of(cards, state, item) {
+        Some(modal) => Cow::Owned(crate::targets::mode_specs(modal, item.modes)),
+        None => Cow::Borrowed(target_specs(cards, state, item)),
     }
-    let specs = target_specs(cards, state, item);
-    // CR 702.47c: the slots of spliced text follow the spell's own, in the order the cards were spliced, and are numbered on
-    // from them (`StackItem::spec_of`).
-    if item.kind == StackKind::Spell && state.spec(item, slot) as usize >= specs.len() && item.data[0] > 0 {
-        let mut all = specs.to_vec();
-        for spliced in spliced(state, item) {
-            all.extend_from_slice(cards.get(spliced).spell.map_or(&[][..], |s| s.targets));
+}
+
+/// `specs`, a spell's own, followed by those of the cards spliced onto it, in the order they were spliced (CR 702.47d, 601.2c):
+/// numbered on from the spell's own, as `StackItem::spec_of` records them.
+fn with_spliced(cards: &CardTable, state: &GameState, item: &StackItem, specs: &mut Cow<'static, [TargetSpec]>) {
+    if item.kind == StackKind::Spell && item.data[0] > 0 {
+        for card in spliced(state, item) {
+            specs.to_mut().extend_from_slice(cards.get(card).spell_targets());
         }
-        return recorded_spec(state, item, &all, slot);
     }
-    recorded_spec(state, item, specs, slot)
+}
+
+/// The spec of an item's target `slot`, and the opponent the slot is for if it is one of an each-opponent spec: the slot the
+/// target was chosen for (`recorded_spec`), among the item's own (`own_specs`) and those of the text spliced onto it.
+pub(crate) fn slot_spec(cards: &CardTable, state: &GameState, item: &StackItem, slot: usize) -> Option<(TargetSpec, Option<PlayerId>)> {
+    let mut specs = own_specs(cards, state, item);
+    if state.spec(item, slot) as usize >= specs.len() {
+        with_spliced(cards, state, item, &mut specs);
+    }
+    recorded_spec(state, item, &specs, slot)
 }
 
 /// Every target spec a spell on the stack chose its targets for, numbered as `StackItem::spec_of` records them (CR 601.2c):
 /// a modal spell's are those of the modes it was cast with, in printed order, a mode chosen twice twice (CR 700.2c-d), each
 /// spec that has no words of its own labelled with its mode's text, so that whoever chooses its targets again knows which
 /// mode they are for; any other spell's are those of the face it is on the stack as (CR 716.3b, 721.3b, 709.3b), an
-/// Aura's its enchant ability (CR 303.4a), followed by those of the cards spliced onto it (CR 702.47c). A copy of a spell
+/// Aura's its enchant ability (CR 303.4a). Those of the cards spliced onto it follow (CR 702.47d). A copy of a spell
 /// has the same modes and spliced text (CR 707.10, 707.10c), so its targets are read the same way.
 pub(crate) fn spell_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> Vec<TargetSpec> {
-    if let Some(modal) = modal_of(cards, state, item) {
+    let mut specs = if let Some(modal) = modal_of(cards, state, item) {
         let mut specs = Vec::new();
         for (i, mode) in modal.modes.iter().enumerate() {
             for _ in 0..modal.times(item.modes, i) {
                 specs.extend(mode.targets.iter().map(|s| if s.label.is_empty() { s.labelled(mode.text) } else { *s }));
             }
         }
-        return specs;
-    }
-    let mut specs = target_specs(cards, state, item).to_vec();
-    for spliced in spliced(state, item) {
-        specs.extend_from_slice(cards.get(spliced).spell.map_or(&[][..], |s| s.targets));
-    }
-    specs
+        Cow::Owned(specs)
+    } else {
+        Cow::Borrowed(target_specs(cards, state, item))
+    };
+    with_spliced(cards, state, item, &mut specs);
+    specs.into_owned()
 }
 
 /// The cards spliced onto a spell (CR 702.47a-c), in the order they were spliced, any number of them: the first
@@ -195,28 +210,38 @@ pub(crate) fn spliced(state: &GameState, item: &StackItem) -> Vec<CardId> {
     members[..(item.data[0] as usize).min(members.len())].iter().map(|&o| state.obj(o).card).collect()
 }
 
+/// The part of `item` that is the text whose target specs are `specs` of the item's (`StackItem::spec_of`): the item with that
+/// text's targets only, in slot 0 onward, each recorded for that text's own spec, with its share of a divided total (CR 601.2d).
+/// A mode, a half of a fused spell and the text of a spliced card are each carried out with their own part.
+fn part(cx: &mut Cx, item: &StackItem, specs: std::ops::Range<usize>) -> StackItem {
+    let of = cx.s().spec_of(item);
+    // Targets stand in the order of their specs.
+    let from = of.iter().take_while(|&&s| (s as usize) < specs.start).count();
+    let to = from + of[from..].iter().take_while(|&&s| (s as usize) < specs.end).count();
+    let of: Vec<u8> = of[from..to].iter().map(|&s| s - specs.start as u8).collect();
+    let targets = cx.s().targets(item)[from..to].to_vec();
+    // Shares are kept only where a divided total was announced.
+    let shares = cx.s().shares(item);
+    let shares = if shares.is_empty() { Vec::new() } else { shares[from..to].to_vec() };
+    let mut sub = *item;
+    cx.st().set_item_targets(&mut sub, &targets, &of, &shares);
+    sub
+}
+
 /// Runs the chosen modes of a modal item in printed order (CR 608.2c), each as if it were a spell of its own with
 /// its own targets in slot 0 onward. A mode whose targets have all become illegal is still carried out, as long as the
 /// item resolves for another mode's legal target: only the parts of it that would act on an illegal target are not
 /// done, and its other instructions are (CR 608.2b; the rulings on the Commands and on escalate), so each mode's effect
 /// checks its own targets (`targets::object`, `Game::target_legal`).
 pub fn run_modes(cx: &mut Cx, item: &StackItem, modal: &ModalDef) -> Result<(), Suspend> {
-    let mut next = 0usize;
     let mut spec_at = 0usize;
     for (i, mode) in modal.modes.iter().enumerate() {
         // A mode chosen more than once is that many instances in sequence, each with targets of its own (CR 700.2d).
         for _ in 0..modal.times(item.modes, i) {
-            // The targets recorded for this instance's slots (`StackItem::spec_of`), their slots renumbered from its first.
             let ends = spec_at + mode.targets.len();
-            let n = (next..item.target_count as usize).take_while(|&t| (cx.s().spec(item, t) as usize) < ends).count();
-            let mut sub = *item;
+            let mut sub = part(cx, item, spec_at..ends);
             sub.modes = modal.once(i);
-            let of: Vec<u8> = (0..n).map(|t| cx.s().spec(item, next + t) - spec_at as u8).collect();
-            let targets = cx.s().targets(item)[next..next + n].to_vec();
-            let shares: Vec<u32> = (next..next + n).map(|t| cx.s().share(item, t)).collect();
-            cx.st().set_item_targets(&mut sub, &targets, &of, &shares);
             spec_at = ends;
-            next += n;
             // Each mode's instructions follow the last mode's (CR 608.2c), which the state triggers have seen done.
             cx.judge_if_due();
             (mode.effect)(cx, &sub)?;
@@ -236,20 +261,38 @@ pub fn run_modes(cx: &mut Cx, item: &StackItem, modal: &ModalDef) -> Result<(), 
 /// ruling: "an illegal target can't perform any actions or have any actions performed on it").
 fn run_fused(cx: &mut Cx, item: &StackItem, left: &'static CardDef, right: &'static CardDef) -> Result<(), Suspend> {
     let split = left.spell_targets().len();
-    let count = item.target_count as usize;
-    // The targets recorded for the left half's specs come first (`StackItem::spec_of`), then the right half's.
-    let first = (0..count).take_while(|&t| (cx.s().spec(item, t) as usize) < split).count();
-    for (way, half, from, to, base) in [(WAY_SPLIT_LEFT, left, 0, first, 0), (WAY_SPLIT_RIGHT, right, first, count, split)] {
+    for (way, half, specs) in [(WAY_SPLIT_LEFT, left, 0..split), (WAY_SPLIT_RIGHT, right, split..split + right.spell_targets().len())] {
         let Some(spell) = half.spell else { continue };
-        let mut sub = *item;
+        let mut sub = part(cx, item, specs);
         sub.way = way;
-        let of: Vec<u8> = (from..to).map(|t| cx.s().spec(item, t) - base as u8).collect();
-        // Shares are kept only where a divided total was announced.
-        let shares = cx.s().shares(item);
-        let shares = if shares.is_empty() { Vec::new() } else { shares[from..to].to_vec() };
-        let targets = cx.s().targets(item)[from..to].to_vec();
-        cx.st().set_item_targets(&mut sub, &targets, &of, &shares);
         // The right half's instructions follow the left half's (CR 608.2c), which the state triggers have seen done.
+        cx.judge_if_due();
+        (spell.effect)(cx, &sub)?;
+    }
+    Ok(())
+}
+
+/// `item`, a spell, without the cards spliced onto it: the objects its costs chose stay its own (`Query::cost_objects`).
+fn without_spliced(item: &StackItem) -> StackItem {
+    let cards = item.data[0].min(item.members.len);
+    StackItem { data: [0, item.data[1]], members: cantrip_state::Span { start: item.members.start + cards, len: item.members.len - cards }, ..*item }
+}
+
+/// Follows the instructions of the cards spliced onto a spell (CR 702.47a-b): each card's text in the order they were spliced,
+/// on a view of the item that is that text alone - its own targets in slot 0 onward, read by its own specs (`target_specs`,
+/// the item's way saying so), so a second card of the same name acts on the targets chosen for it. `StackItem::ability` names
+/// the card, whose granted effects and delayed abilities the text means; the object, and so the source of its damage, stays the
+/// spell on the stack (CR 702.47c). A text whose target has become illegal does nothing to it (CR 608.2b).
+fn run_spliced(cx: &mut Cx, item: &StackItem) -> Result<(), Suspend> {
+    let mut spec_at = own_specs(cx.cards(), cx.s(), item).len();
+    for card in spliced(cx.s(), item) {
+        let Some(spell) = cx.card(card).spell else { continue };
+        let ends = spec_at + spell.targets.len();
+        let mut sub = without_spliced(&part(cx, item, spec_at..ends));
+        sub.way = WAY_SPLICED;
+        sub.ability.card = card;
+        spec_at = ends;
+        // Its instructions follow those before it (CR 608.2c), which the state triggers have seen done.
         cx.judge_if_due();
         (spell.effect)(cx, &sub)?;
     }
@@ -838,23 +881,26 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
             }
             let fused = if item.way == WAY_FUSED && def.fuse { def.split } else { None };
             if def.spell.is_some() || fused.is_some() {
+                // With text spliced onto it, its own instructions are followed with its own targets.
+                let own = if item.data[0] > 0 {
+                    let specs = own_specs(cx.cards(), cx.s(), &item).len();
+                    without_spliced(&part(cx, &item, 0..specs))
+                } else {
+                    item
+                };
                 match (def.modal, def.spell, fused) {
-                    (_, _, Some((left, right))) => run_fused(cx, &item, left, right)?,
-                    (Some(modal), _, None) => run_modes(cx, &item, modal)?,
-                    (None, Some(spell), None) => (spell.effect)(cx, &item)?,
+                    (_, _, Some((left, right))) => run_fused(cx, &own, left, right)?,
+                    (Some(modal), _, None) => run_modes(cx, &own, modal)?,
+                    (None, Some(spell), None) => (spell.effect)(cx, &own)?,
                     (None, None, None) => {}
                 };
                 // Paradigm's spell ability that makes its delayed trigger follows the card's own text (CR 702.192a); "exile
                 // this spell" is `leave_stack`'s.
                 if let Some(paradigm) = def.paradigm {
-                    paradigm(cx, &item)?;
+                    paradigm(cx, &own)?;
                 }
-                // The spell abilities spliced onto it follow its own (CR 702.47c).
-                for spliced in spliced(cx.s(), &item) {
-                    if let Some(added) = cx.card(spliced).spell {
-                        (added.effect)(cx, &item)?;
-                    }
-                }
+                // The text spliced onto it follows its own (CR 702.47b).
+                run_spliced(cx, &item)?;
                 // CR 608.2m: a spell that put itself somewhere as an instruction (Time Spiral exiles itself, Green Sun's
                 // Zenith shuffles itself into its library) has left the stack already, and goes nowhere more.
                 if let Some(at) = cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == item.object) {
