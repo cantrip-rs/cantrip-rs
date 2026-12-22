@@ -2447,19 +2447,6 @@ pub fn you_mill_then_draw<const MILL: u32, const DRAW: u32>(g: &mut dyn Game, it
     Ok(())
 }
 
-/// "Tap [the targets]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a): the targeted
-/// permanents still legal are tapped together, then each is held tapped through the next untap step of whoever controls it by
-/// then, one that was already tapped as much as one this taps. Tamiyo, Field Researcher and Snow Day print it.
-pub fn tap_targets_and_keep_them_tapped(g: &mut dyn Game, item: &StackItem) {
-    let permanents = crate::targets::legal_objects(g, item);
-    g.tap_together(&permanents);
-    instruction(g, |g| {
-        for &permanent in &permanents {
-            g.add_effect(item.object, permanent, EffectKind::DoesntUntap, Duration::DuringItsControllersNextUntapStep);
-        }
-    });
-}
-
 /// "Discard any number of cards, then draw that many cards plus one" (CR 701.9, 121.1): the controller chooses how many as it
 /// resolves, none included, the discards happen together, and the draw is one more than the cards actually discarded - a card a
 /// replacement kept in the hand is not counted. Brass's Tunnel-Grinder (when it enters) and Colossus of the Blood Age (when it
@@ -2949,7 +2936,8 @@ pub fn tap_each_creature_opponents_control(g: &mut dyn Game, item: &StackItem) -
 /// "Tap [up to N] target [permanents]. They don't untap during their controller's next untap step." (CR 701.26a, 502.3, 611.2a,
 /// 608.2b): the targets still legal are tapped together, then each is held tapped through the next untap step of whoever controls
 /// it as that step comes, one already tapped included; with none chosen it does nothing.
-/// Tamiyo, Compleated Sage (up to one artifact or creature) and Chilling Grasp (up to two creatures) print it.
+/// Tamiyo, Compleated Sage (up to one artifact or creature), Tamiyo, Field Researcher (up to two nonland permanents), Chilling
+/// Grasp and Snow Day (up to two creatures) and Ojutai's Breath (one creature) print it.
 pub fn tap_and_keep_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
     g.tap_together(&permanents);
