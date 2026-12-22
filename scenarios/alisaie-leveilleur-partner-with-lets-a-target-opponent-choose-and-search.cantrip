@@ -1,0 +1,38 @@
+# Partner with (CR 702.124j) targets any player, and that player is the one who chooses: Bot1 targets Bot2, so Bot2 is
+# asked, finds the Alphinaud in its own library, reveals it and shuffles. Bot1, whose library holds one too, is neither
+# asked nor shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Alisaie Leveilleur
+Island x5
+Alphinaud Leveilleur
+Island x12
+
+[Bot2 Deck]
+Island x7
+Memnite
+Alphinaud Leveilleur
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alisaie Leveilleur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+! Bot2.Search(Memnite)
+Bot2.Search(Alphinaud Leveilleur)
+? Bot2.Revealed = Alphinaud Leveilleur
+
+[Expect]
+Bot2.Hand = Alphinaud Leveilleur; Island; Island; Island; Island; Island; Island; Island
+Bot2.Library.Count = 12
+Bot2.Shuffles = 1
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0

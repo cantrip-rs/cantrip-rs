@@ -1,0 +1,40 @@
+# Bot2's Ashiok, Dream Render says that spells and abilities Bot2's opponents control can't cause their controller to search
+# their library. Alisaie's partner with is Bot1's ability and Bot1 is its target, so Bot1 is not asked, searches nothing and
+# does not shuffle (CR 101.2).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Alisaie Leveilleur
+Island x5
+Alphinaud Leveilleur
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Ashiok, Dream Render
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ashiok, Dream Render.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alisaie Leveilleur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Alphinaud Leveilleur = (absent)
+Bot1.Shuffles = 0
+Bot1.Battlefield = Alisaie Leveilleur

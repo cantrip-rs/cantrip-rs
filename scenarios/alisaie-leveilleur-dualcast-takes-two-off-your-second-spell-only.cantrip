@@ -1,0 +1,58 @@
+# Dualcast: "The second spell you cast each turn costs {2} less to cast" (CR 601.2f, 118.7a). Turn 3: Memnite is Bot1's
+# first spell, so Hill Giant ({3}{R}), the second, is paid with Mox Ruby and Mox Emerald alone; the third, Defiant Khenra
+# ({1}{R}), is refused with one Mountain left. Turn 4: Bot2's second spell costs all it says, so one Mountain does not cast
+# its Defiant Khenra. Turn 5: neither is Bot1's first spell cheaper.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Alisaie Leveilleur
+Hill Giant
+Defiant Khenra
+Memnite
+Mountain
+Hill Giant
+Mountain x12
+
+[Bot2 Deck]
+Mountain
+Memnite
+Defiant Khenra
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alisaie Leveilleur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 3
+! Bot1.Hand.Defiant Khenra.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Defiant Khenra.Cast(Mana: short)
+[T5 Bot1.Main1]
+! Bot1.Hand.Hill Giant.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand = Defiant Khenra; Hill Giant
