@@ -1,0 +1,30 @@
+# Hidden Stockpile: "Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a
+# 1/1 colorless Servo artifact creature token." No permanent of Bot1's leaves the battlefield on turn 3, so the trigger never goes on the stack
+# and no Servo token is created (CR 207.2c, 603.4).
+
+[Bot1 Deck]
+Hidden Stockpile
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hidden Stockpile.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
