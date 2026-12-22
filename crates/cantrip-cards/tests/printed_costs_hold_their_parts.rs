@@ -140,5 +140,5 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
     wrong.sort();
     wrong.dedup();
     assert!(wrong.is_empty(), "joins with more parts than a cost holds: {wrong:#?}");
-    assert!(most <= 3, "a join of {most} parts: KI-129 says three at most");
+    assert_eq!(most, 4, "a join of {most} parts: KI-129 says the most any comes to is four");
 }

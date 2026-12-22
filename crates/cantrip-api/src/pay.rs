@@ -543,8 +543,8 @@ impl PayParts {
     /// part it is or will be, is three ({T}, "Pay 1 life", "Sacrifice this land": the fetch lands; Blood tokens' "{T}, Discard
     /// a card, Sacrifice this token"), and a card's test says none has more (`printed_costs_hold_their_parts`). What the core
     /// joins as it plays - a cast's additional costs, a permission's, its kicker's and the like together (`Cost::try_and`) - is
-    /// three at most for the cards implemented, every way they can be cast counted (docs/known-issues.md, KI-129). Past four, a
-    /// join is no cost that can be paid: `Cost::try_and` says `None`, and `Cost::and` a cost marked `overflowed`, which the
+    /// four at most for the cards implemented, every way they can be cast counted: We Say Thee Nay!'s teamwork, a permission's
+    /// cost and the splice costs of Horobi's Whisper and Roar of Jukai (docs/known-issues.md, KI-129). Past four, a join is no cost that can be paid: `Cost::try_and` says `None`, and `Cost::and` a cost marked `overflowed`, which the
     /// payment refuses. Never a panic, never a cost of less.
     pub const MOST: usize = 4;
     pub const NONE: PayParts = PayParts { parts: [None; PayParts::MOST], taps_source: false, overflowed: false };
