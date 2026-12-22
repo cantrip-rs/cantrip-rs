@@ -1,0 +1,44 @@
+# Krark, the Thumbless: being returned to its owner's hand isn't being countered. Rending Volley "can't be countered", and with the
+# flip lost it goes back to Bot1's hand; the Storm Crow it was aimed at lives.
+
+[Bot1 Deck]
+Krark, the Thumbless
+Mox Ruby
+Mountain
+Rending Volley
+Mountain x20
+
+[Bot2 Deck]
+Storm Crow
+Mox Sapphire
+Island
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Krark, the Thumbless.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Storm Crow.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rending Volley.Cast(Storm Crow)
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Graveyard =
+Bot2.Battlefield = Island; Mox Sapphire; Storm Crow

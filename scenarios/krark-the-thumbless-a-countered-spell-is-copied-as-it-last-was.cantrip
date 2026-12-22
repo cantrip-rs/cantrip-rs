@@ -1,0 +1,47 @@
+# Krark, the Thumbless: Bot2 counters Lightning Bolt with Krark's trigger on the stack. The flip is won: the Bolt is copied as it last
+# was on the stack (CR 608.2h), and the copy deals 3 damage to Bot2.
+
+[Bot1 Deck]
+Krark, the Thumbless
+Mox Ruby
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire
+Island
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Krark, the Thumbless.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt

@@ -1,0 +1,55 @@
+# Krark, the Thumbless: Isochron Scepter's copy of Lightning Bolt is cast, so Krark triggers. The flip is lost: a copy in a hand ceases
+# to exist (CR 707.10a, 704.5e), and the imprinted card stays in exile.
+
+[Bot1 Deck]
+Krark, the Thumbless
+Mox Ruby
+Mountain
+Lightning Bolt
+Isochron Scepter
+Mox Jet
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Krark, the Thumbless.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 1
+? Exile = Lightning Bolt
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Hand.Count = 1
+Exile = Lightning Bolt

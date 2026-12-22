@@ -1,0 +1,8 @@
+{
+  "name": "Krark, the Thumbless",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Creature — Goblin Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an instant or sorcery spell, flip a coin. If you lose the flip, return that spell to its owner's hand. If you win the flip, copy that spell, and you may choose new targets for the copy.\nPartner (You can have two commanders if both have partner.)"
+}

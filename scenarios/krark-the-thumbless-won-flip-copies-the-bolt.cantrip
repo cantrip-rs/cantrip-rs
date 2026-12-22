@@ -1,0 +1,45 @@
+# Krark, the Thumbless with a won flip (dice 1): the Lightning Bolt is copied, and the copy is not cast (CR 707.10). Bot1 is asked for
+# new targets for the copy (CR 707.10c) and keeps Bot2 with Target() (new targets are optional). The copy and the original Bolt deal
+# 3 each, so Bot2 goes from 20 to 14 (CR 120.3), and the original Bolt is the only card in Bot1's graveyard.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Krark, the Thumbless
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Krark, the Thumbless.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Bolt

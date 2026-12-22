@@ -1,0 +1,42 @@
+# Krark, the Thumbless (Bot1) triggers when Bot1 casts Lightning Bolt at Bot2. The flip is lost (dice 2), so the Bolt goes from the
+# stack back to Bot1's hand unresolved (CR 705.1, 400.3): Bot2 stays at 20 and the Bolt is in hand, not the graveyard.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Krark, the Thumbless
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Krark, the Thumbless.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 4
