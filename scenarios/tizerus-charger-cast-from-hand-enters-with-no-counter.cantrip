@@ -1,0 +1,36 @@
+# Cast from hand for {2}{B}, Tizerus Charger did not escape (CR 702.138b), so no counter is chosen and it is a 3/2.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Pearl
+Tizerus Charger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tizerus Charger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Tizerus Charger.Power = 3
+Bot1.Battlefield.Tizerus Charger.Toughness = 2
+Bot1.Battlefield.Tizerus Charger.Keywords = (absent)
+Bot1.Battlefield.Tizerus Charger.Counters.Flying = (absent)
+Bot1.Battlefield.Tizerus Charger.Counters.PlusOnePlusOne = (absent)
