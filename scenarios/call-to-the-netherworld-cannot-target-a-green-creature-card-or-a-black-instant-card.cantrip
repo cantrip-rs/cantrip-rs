@@ -1,0 +1,46 @@
+# Call to the Netherworld's target is a black creature card in your graveyard (CR 115.1, 105.2). On turn 3 Faithless
+# Looting discards Llanowar Elves, which is green, and Banehound, which is black, and Dark Ritual pays for the Call: the
+# Elves and Dark Ritual, a black instant, can't be chosen, and Banehound can.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Faithless Looting
+Llanowar Elves
+Call to the Netherworld
+Banehound
+Dark Ritual
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot1.Choose(Llanowar Elves; Banehound)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+! Bot1.Hand.Call to the Netherworld.Cast(Bot1.Graveyard.Llanowar Elves)
+! Bot1.Hand.Call to the Netherworld.Cast(Bot1.Graveyard.Dark Ritual)
+Bot1.Hand.Call to the Netherworld.Cast(Bot1.Graveyard.Banehound)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Swamp
+Bot1.Graveyard = Call to the Netherworld; Dark Ritual; Faithless Looting; Llanowar Elves
+Bot1.Hand.Banehound.Power = 1
+Bot1.Hand.Count = 4
+Exile.Count = 0
