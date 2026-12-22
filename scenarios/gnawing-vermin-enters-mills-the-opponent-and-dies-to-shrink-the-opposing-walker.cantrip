@@ -1,0 +1,59 @@
+# Gnawing Vermin {B} enters and its ETB trigger targets Bot2 to mill two cards: the two Islands on top of Bot2's library. Bot2's Bolt
+# kills the Vermin; its dies trigger refuses Bot1's own Ornithopter (not an opponent's creature) and targets Bot2's Phyrexian Walker
+# (0/3) rather than Bot2's Ornithopter (0/2): -1/-1 makes the Walker -1/2 on turn 2 and it is back to 0/3 on turn 3.
+
+[Bot1 Deck]
+Swamp
+Gnawing Vermin
+Ornithopter
+Swamp x4
+Swamp x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Phyrexian Walker
+Ornithopter
+Mountain x3
+Island x2
+Mountain x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gnawing Vermin.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gnawing Vermin)
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Power = -1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 2
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 0
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+
+[Expect]
+Bot1.Graveyard = Gnawing Vermin
+Bot2.Graveyard = Lightning Bolt; Island; Island
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
