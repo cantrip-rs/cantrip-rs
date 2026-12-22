@@ -1,0 +1,33 @@
+# The additional cost is one discarded card (CR 601.2b, 601.2h): with Lesser Masticore the only card left in hand, nothing can be
+# discarded, so the cast is refused though seven mana sits in the pool to pay the {2}.
+[Bot1 Deck]
+Lesser Masticore
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Hand = Lesser Masticore
+! Bot1.Hand.Lesser Masticore.Cast(Cost: short)
+[Expect]
+Bot1.Hand = Lesser Masticore
+Bot1.Battlefield.Lesser Masticore = (absent)

@@ -1,0 +1,35 @@
+# Persist returns Lesser Masticore as a new object that enters without being cast (ruling 2019-06-14), so no card is discarded again
+# (the additional cost is paid only to cast it). Bot2's Lightning Bolt kills the 2/2 and it returns as a 1/1 with a -1/-1 counter.
+[Bot1 Deck]
+Lesser Masticore
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Swamp x20
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lesser Masticore.Cast
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lesser Masticore)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Lesser Masticore.Power = 1
+Bot1.Battlefield.Lesser Masticore.Counters.MinusOneMinusOne = 1
+Bot1.Graveyard = Swamp
+Bot1.Hand.Count = 3

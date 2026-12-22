@@ -1,0 +1,35 @@
+# The ability's target is any creature, its controller's own included (CR 115.1, 601.2c): with four mana in the pool a player is refused
+# as its target, and the Masticore then deals 1 damage to itself, which it survives as a 2/2 with 1 damage.
+[Bot1 Deck]
+Lesser Masticore
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Swamp x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lesser Masticore.Cast
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Lesser Masticore.Activate(Bot2)
+Bot1.Battlefield.Lesser Masticore.Activate(Bot1.Battlefield.Lesser Masticore)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Lesser Masticore.Damage = 1
+Bot1.Battlefield.Lesser Masticore.Power = 2
+Bot2.Life = 20

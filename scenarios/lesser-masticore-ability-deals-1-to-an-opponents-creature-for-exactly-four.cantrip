@@ -1,0 +1,39 @@
+# "{4}: This creature deals 1 damage to target creature" (CR 602.2, 120.3): on turn 3 Black Lotus's three mana and one Mox Ruby pay exactly
+# {4}, and the Ornithopter Bot2 cast on turn 2 takes 1 damage and stays a 0/2.
+[Bot1 Deck]
+Lesser Masticore
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Swamp x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lesser Masticore.Cast
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lesser Masticore.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Lesser Masticore.Power = 2
