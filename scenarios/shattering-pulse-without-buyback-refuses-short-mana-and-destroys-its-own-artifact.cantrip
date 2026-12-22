@@ -1,0 +1,51 @@
+# Shattering Pulse costs {1}{R}; buyback {3} needs five mana, and Mountain, Mox Ruby, Mox Sapphire and Mox Pearl give four, with no
+# Island played this turn. The kicked cast is refused (Mana: short) and the plain cast targets Bot1's own Mox Sapphire, which is
+# destroyed (CR 701.8a). Bot2's Mox Pearl stays. The spell goes to the graveyard, not to hand, since buyback was not paid.
+
+[Bot1 Deck]
+Shattering Pulse
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shattering Pulse.Cast(Bot1.Battlefield.Mox Sapphire; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Shattering Pulse.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Graveyard = Shattering Pulse; Mox Sapphire
+Bot2.Battlefield = Island; Mox Pearl
+Stack.Count = 0
