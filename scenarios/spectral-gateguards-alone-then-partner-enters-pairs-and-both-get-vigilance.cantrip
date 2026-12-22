@@ -1,0 +1,39 @@
+# Spectral Gateguards enters with no other creature, so it is unpaired and has no vigilance (CR 702.95a). When Memnite enters
+# after it, the Gateguards' soulbond pairs the two (CR 702.95a), and both have vigilance from then on (CR 702.95b).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Emerald
+Mox Jet
+Spectral Gateguards
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spectral Gateguards.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Spectral Gateguards.PairedWith = (absent)
+? Bot1.Battlefield.Spectral Gateguards.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Spectral Gateguards.PairedWith = Memnite
+? Bot1.Battlefield.Spectral Gateguards.Keywords = Vigilance
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+
+[Expect]
+Bot1.Battlefield.Spectral Gateguards.PairedWith = Memnite
+Bot1.Battlefield.Memnite.Keywords = Vigilance
