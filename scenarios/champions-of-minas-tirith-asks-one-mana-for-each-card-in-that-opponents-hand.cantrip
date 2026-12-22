@@ -1,0 +1,57 @@
+# With two cards in hand at the beginning of combat on turn 4, Bot2 pays exactly {2} and Memnite attacks Bot1. That
+# makes Bot2 the monarch, so nothing triggers at the beginning of combat on turn 6 and Memnite attacks again for free.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Champions of Minas Tirith
+Plains x4
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Mox Pearl
+Ornithopter
+Mox Emerald
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Champions of Minas Tirith.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Island.Play
+[T4 Bot2.BeginCombat]
+? Bot2.Hand.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.PayCost
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+? Bot2.Mana =
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+? Monarch = Bot2
+? Bot1.Life = 19
+[T6 Bot2.BeginCombat]
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
