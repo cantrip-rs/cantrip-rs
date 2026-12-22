@@ -1,0 +1,6 @@
+{
+  "name": "Chorus of Might",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Until end of turn, target creature gets +1/+1 for each creature you control and gains trample."
+}

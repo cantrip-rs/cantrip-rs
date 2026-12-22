@@ -1,0 +1,64 @@
+# Chorus of Might, {3}{G} instant: "Until end of turn, target creature gets +1/+1 for each creature you control and gains trample" (CR 611.2a,
+# 608.2h, 702.19). Bot1 controls Llanowar Elves and Fyndhorn Elves, Bot2 one Llanowar Elves of its own. Bot1 targets its own Llanowar
+# Elves, which counts itself: +2/+2 and trample, a 3/3 (a wrong count of 1 would give 2/2, a count of all creatures 4/4). A refused
+# target first: a Forest is no creature. The count is checked once as it resolves: Elvish Mystic cast afterwards leaves the 3/3 as it is.
+# On turn 5 the effect has ended with the turn.
+
+[Bot1 Deck]
+Chorus of Might
+Mox Emerald
+Llanowar Elves
+Fyndhorn Elves
+Elvish Mystic
+Forest x22
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Fyndhorn Elves.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Chorus of Might.Cast(Bot1.Battlefield.Forest)
+Bot1.Hand.Chorus of Might.Cast(Bot1.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+? Bot1.Battlefield.Llanowar Elves.Keywords = Trample
+? Bot1.Battlefield.Fyndhorn Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
