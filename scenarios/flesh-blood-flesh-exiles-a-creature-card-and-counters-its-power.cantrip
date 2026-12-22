@@ -1,0 +1,70 @@
+# Flesh (CR 122.1, 608.2c): {3}{B}{G}, "Exile target creature card from a graveyard. Put X +1/+1 counters on target creature, where X is
+# the power of the card you exiled." Blood (copy one) first kills Bot2's Grizzly Bears (power 2); Flesh (copy two) then exiles that
+# card from Bot2's graveyard and puts two +1/+1 counters on Bot1's own Grizzly Bears, making it a 4/4.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Mountain
+Flesh // Blood
+Flesh // Blood
+Swamp
+Forest
+Mountain
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flesh // Blood.Cast(Ability: Blood)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Flesh // Blood.Cast(Ability: Flesh)
+Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Exile = Grizzly Bears
+Bot1.Graveyard = Flesh // Blood; Flesh // Blood
