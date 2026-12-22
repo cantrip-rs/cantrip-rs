@@ -1,0 +1,47 @@
+# "Target creature card from your graveyard" (CR 115.1): with Ornithopters in both graveyards and a Lightning Bolt in Bot1's, only
+# Bot1's own Ornithopter is a legal target.
+
+[Bot1 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Shock
+Mox Jet
+Mox Pearl
+Disturbed Burial
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Disturbed Burial.Cast(Bot2.Graveyard.Ornithopter)
+! Bot1.Hand.Disturbed Burial.Cast(Bot1.Graveyard.Lightning Bolt)
+Bot1.Hand.Disturbed Burial.Cast(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Ornithopter
+Bot1.Graveyard = Disturbed Burial; Shock; Lightning Bolt
+Bot2.Graveyard = Ornithopter
