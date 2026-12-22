@@ -1,0 +1,65 @@
+# Broken Concentration's madness (CR 702.35a): on turn 4 Bot2 casts Mox Pearl, and Bot1 discards Broken Concentration to
+# Hell Mongrel's ability (a cost, with a Forest discarded first). It is cast from exile for its madness cost {3}{U},
+# paid exactly from Mox Sapphire, Mox Jet, Mox Ruby and Mox Pearl, which empties the pool, and it counters Mox Pearl.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Hell Mongrel
+Broken Concentration
+Island
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hell Mongrel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Hell Mongrel.Activate
+Bot1.Choose(Forest)
+Bot1.Battlefield.Hell Mongrel.Activate
+Bot1.Choose(Broken Concentration)
+Bot1.Accept
+Bot1.Target(Stack.Mox Pearl)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Hell Mongrel; Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Broken Concentration; Forest
+Bot2.Battlefield = Island
+Bot2.Graveyard = Mox Pearl
+Exile.Count = 0
