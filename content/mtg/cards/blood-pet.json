@@ -1,0 +1,8 @@
+{
+  "name": "Blood Pet",
+  "manaCost": "{B}",
+  "type": "Creature — Thrull",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Add {B}."
+}

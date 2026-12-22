@@ -1,0 +1,21 @@
+# Blood Pet: "Sacrifice this creature: Add {B}." Bot1 casts it on turn 1 off Mox Jet, then sacrifices it at once: the sacrifice costs no tap, so summoning sickness does not stop it.
+# It leaves one black mana and goes to the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Blood Pet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Battlefield.Blood Pet.Activate
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Graveyard = Blood Pet
+Bot1.Battlefield = Mox Jet
