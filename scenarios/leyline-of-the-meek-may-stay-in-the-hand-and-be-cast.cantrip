@@ -1,0 +1,39 @@
+# Beginning the game with Leyline of the Meek on the battlefield is a "may": Bot1 declines, holds it, and casts it for {2}{W}{W} with
+# exactly that mana. The Goblins made before it are 1/1 until it is there.
+
+[Bot1 Deck]
+Leyline of the Meek
+Mox Ruby
+Mountain
+Dragon Fodder
+Black Lotus
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Decline
+? Bot1.Battlefield.Count = 0
+? Bot1.Hand.Count = 7
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leyline of the Meek.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Power = 2
+Bot1.Battlefield.Goblin Token#2.Toughness = 2
