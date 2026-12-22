@@ -1,0 +1,41 @@
+# Wistful Thinking {2}{U} targeting Bot2: Bot2 draws two Islands (9 cards), then chooses four to discard (Mountain, Forest, Swamp,
+# Plains): 5 in hand (three Islands, Ornithopter, Memnite), 4 in graveyard, 20 in library. Bot1 is not the target: its hand (Island,
+# Mountain, Forest, Swamp, Plains) and its library (10) are unchanged. Mana: Black Lotus (Blue) pays the three mana.
+
+[Bot1 Deck]
+Wistful Thinking
+Black Lotus
+Island
+Mountain
+Forest
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Mountain
+Forest
+Swamp
+Plains
+Island
+Ornithopter
+Memnite
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wistful Thinking.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mountain; Forest; Swamp; Plains)
+[Bot1.End]
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain; Plains; Swamp
+Bot1.Library.Count = 10
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 4
+Bot2.Library.Count = 20
