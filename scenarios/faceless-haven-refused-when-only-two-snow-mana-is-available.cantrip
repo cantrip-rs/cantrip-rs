@@ -1,0 +1,34 @@
+# Faceless Haven's {S}{S}{S} needs three snow mana (CR 107.4h). Haven is itself a snow land, so its {C} is snow mana, but that is the only
+# third source: Bot1 pools a Snow-Covered Forest and a basic Island, and with Haven untapped there is Haven's snow {C}, so two snow mana
+# and one basic mana. The Activate is refused with Cost: short, and Haven stays a Land with no creature keywords.
+
+[Bot1 Deck]
+Faceless Haven
+Snow-Covered Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Faceless Haven.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{G}
+! Bot1.Battlefield.Faceless Haven.Activate(Ability: {S}{S}{S}; Cost: short)
+? Bot1.Battlefield.Faceless Haven.Types = Land
+? Bot1.Battlefield.Faceless Haven.Keywords = (absent)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Faceless Haven.Types = Land
+Bot1.Battlefield.Faceless Haven.Keywords = (absent)

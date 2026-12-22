@@ -1,0 +1,48 @@
+# Faceless Haven's {S}{S}{S} (CR 107.4h, 205.4g) is paid by the three snow lands in the pool, so it is paid exactly and the pool
+# is empty after. Haven becomes a 4/3 vigilance creature that is still a Land (CR 205.1b, 611.2a) until the end of turn; on
+# Bot2's turn 8 the animation has ended and Haven is a plain land again.
+
+[Bot1 Deck]
+Faceless Haven
+Snow-Covered Forest
+Snow-Covered Plains
+Snow-Covered Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Faceless Haven.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Snow-Covered Forest.Activate
+Bot1.Battlefield.Snow-Covered Plains.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+? Bot1.Mana = {W}{U}{G}
+Bot1.Battlefield.Faceless Haven.Activate(Ability: {S}{S}{S})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faceless Haven.Power = 4
+? Bot1.Battlefield.Faceless Haven.Toughness = 3
+? Bot1.Battlefield.Faceless Haven.Keywords = Vigilance
+? Bot1.Battlefield.Faceless Haven.Types = Land; Creature
+? Bot1.Mana =
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Faceless Haven.Types = Land
+? Bot1.Battlefield.Faceless Haven.Keywords = (absent)
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Faceless Haven.Types = Land
+Bot1.Battlefield.Faceless Haven.Keywords = (absent)

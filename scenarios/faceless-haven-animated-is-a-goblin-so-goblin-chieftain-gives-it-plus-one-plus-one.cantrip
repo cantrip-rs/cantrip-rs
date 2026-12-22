@@ -1,0 +1,54 @@
+# Faceless Haven's "all creature types" (CR 205.3m, 205.1b): once animated on turn 9 it is a Goblin, so Goblin Chieftain's "Other
+# Goblin creatures you control get +1/+1" (CR 613.4c, layer 7c) applies to it. Haven is 4/3 as a creature, so with the Chieftain
+# it is 5/4. Without the all-creature-types part it would stay 4/3. Bot1 pays for the Chieftain on turn 1 with Black Lotus, all
+# three Red mana (CR 106.1b). Three Snow-Covered Mountains are played on turns 3 to 7, and their snow mana pays Haven's {S}{S}{S}
+# on turn 9.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Chieftain
+Snow-Covered Mountain
+Snow-Covered Mountain
+Snow-Covered Mountain
+Faceless Haven
+Mountain
+Snow-Covered Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Chieftain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Snow-Covered Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Faceless Haven.Play
+Bot1.Battlefield.Snow-Covered Mountain#1.Activate
+Bot1.Battlefield.Snow-Covered Mountain#2.Activate
+Bot1.Battlefield.Snow-Covered Mountain#3.Activate
+Bot1.Battlefield.Faceless Haven.Activate(Ability: {S}{S}{S})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Faceless Haven.Power = 5
+Bot1.Battlefield.Faceless Haven.Toughness = 4
