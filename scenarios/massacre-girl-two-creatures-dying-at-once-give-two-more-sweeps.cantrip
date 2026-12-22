@@ -1,0 +1,74 @@
+# Massacre Girl: Bot1's Elvish Mystic and Bot2's Memnite, both 1/1, die together to the entering sweep. That is two creatures dying,
+# so "Whenever a creature dies this turn" triggers twice (CR 603.2c, 603.7b: a delayed trigger with a stated duration triggers each
+# time), and Fanatic of Rhonas (1/4) gets -1/-1 three times in all: -2/1, where one trigger for both deaths would leave it -1/2.
+# The sweep reaches creatures on both sides; Massacre Girl stays 4/4. On turn 4 the Fanatic is 1/4 again (CR 514.2).
+
+[Bot1 Deck]
+Massacre Girl
+Black Lotus
+Mox Jet
+Mox Pearl
+Forest
+Elvish Mystic
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Fanatic of Rhonas
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Fanatic of Rhonas.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Massacre Girl.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic = (absent)
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Fanatic of Rhonas.Power = -2
+? Bot2.Battlefield.Fanatic of Rhonas.Toughness = 1
+? Bot1.Battlefield.Massacre Girl.Power = 4
+? Bot1.Battlefield.Massacre Girl.Toughness = 4
+
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Fanatic of Rhonas.Toughness = 4
+
+[Expect]
+Bot2.Battlefield.Fanatic of Rhonas.Toughness = 4
+Bot1.Battlefield.Massacre Girl.Toughness = 4

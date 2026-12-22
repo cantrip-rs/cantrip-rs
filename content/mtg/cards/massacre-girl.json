@@ -1,0 +1,11 @@
+{
+  "name": "Massacre Girl",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Menace\nWhen Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.",
+  "keywords": [
+    "Menace"
+  ]
+}
