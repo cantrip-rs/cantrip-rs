@@ -1,0 +1,38 @@
+# Lu Xun {2}{U}{U} 1/3 horsemanship (CR 702.31b): Bot2's Ornithopter is a flyer, but without horsemanship it cannot block Lu Xun
+# (CR 509.1b). Lu Xun deals 1 to Bot2 (19), and Bot1 accepts the may-draw trigger (CR 603.5): hand 5 on turn 3 becomes 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Lu Xun, Scholar General
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lu Xun, Scholar General.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Lu Xun, Scholar General > Bot2)
+! Bot2.Block(Ornithopter > Lu Xun, Scholar General)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Accept
+? Bot2.Life = 19
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Lu Xun, Scholar General.Keywords = Horsemanship
