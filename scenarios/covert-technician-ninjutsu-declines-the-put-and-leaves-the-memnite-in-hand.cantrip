@@ -1,0 +1,42 @@
+# Covert Technician's ninjutsu {1}{U} on turn 3, as in its other scenario: the Memnite (artifact, mana value 0) is in Bot1's hand after the
+# Technician returns it, and Bot1 declines the trigger's "you may put" with an empty choice. The Technician still deals 2 (20 to 18),
+# and the Memnite stays in hand.
+
+[Bot1 Deck]
+Memnite
+Covert Technician
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Covert Technician.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand = Island; Island; Island; Island; Memnite
+Bot1.Battlefield = Island; Island; Covert Technician

@@ -1,0 +1,8 @@
+{
+  "name": "Covert Technician",
+  "manaCost": "{2}{U}",
+  "type": "Artifact Creature — Human Ninja",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may put an artifact card with mana value less than or equal to that damage from your hand onto the battlefield."
+}
