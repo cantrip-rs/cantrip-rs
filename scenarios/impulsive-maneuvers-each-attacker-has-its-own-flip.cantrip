@@ -1,0 +1,45 @@
+# Impulsive Maneuvers: one coin for each attacker (CR 508.3a). The two flips differ, so one attacker's damage is doubled and the other's prevented. On turn 4 Bot2's Memnite attacks and Bot1 flips
+# for it as well: won, it deals 2.
+
+[Bot1 Deck]
+Impulsive Maneuvers
+Black Lotus
+Mountain
+Raging Goblin
+Memnite
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Dice]
+1; 2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Impulsive Maneuvers.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2; Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 20
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18

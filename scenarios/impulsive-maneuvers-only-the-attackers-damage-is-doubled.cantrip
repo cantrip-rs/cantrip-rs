@@ -1,0 +1,34 @@
+# Impulsive Maneuvers: Phyrexian Walker, a 0/3, attacks and the flip is won. Memnite blocks it: the damage doubled is the Walker's own 0, and Memnite still deals 1 to it.
+
+[Bot1 Deck]
+Impulsive Maneuvers
+Black Lotus
+Mountain
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Impulsive Maneuvers.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Memnite > Phyrexian Walker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Damage = 1
+Bot2.Battlefield.Memnite.Damage = 0
