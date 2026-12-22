@@ -1,0 +1,60 @@
+# Bot1 is the monarch: Bot2's Grizzly Bears (power 2) can't attack Bot1 (CR 508.1c), but may attack Bot1's Jace, and
+# Centaur Courser (power 3) may attack Bot1. The Courser's damage makes Bot2 the monarch, and on turn 6 the Bears attack
+# Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Queen Mother Ramonda
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Centaur Courser
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Swamp x2
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Queen Mother Ramonda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Centaur Courser.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+? Monarch = Bot1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jace, the Mind Sculptor.Cast
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Attack(Centaur Courser > Bot1; Grizzly Bears > Jace, the Mind Sculptor)
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+? Bot1.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 1
+? Monarch = Bot2
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
