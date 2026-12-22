@@ -1,0 +1,8 @@
+{
+  "name": "Cutthroat Negotiator",
+  "manaCost": "{2}{U}{R}",
+  "type": "Creature — Orc Pirate",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Parley — Whenever this creature attacks, each player reveals the top card of their library. For each nonland card revealed this way, you create a tapped Treasure token. Then each player draws a card."
+}

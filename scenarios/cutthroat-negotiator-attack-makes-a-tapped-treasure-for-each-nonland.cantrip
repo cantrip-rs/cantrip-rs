@@ -1,0 +1,40 @@
+# Cutthroat Negotiator ({2}{U}{R}) 4/3: "Whenever this creature attacks, each player reveals the top card of their library. For each nonland
+# card revealed this way, you create a tapped Treasure token. Then each player draws a card." It attacks on turn 3. Bot1 reveals Savannah
+# Lions and Bot2 an Island, so Bot1 creates one tapped Treasure, and each player draws.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Cutthroat Negotiator
+Savannah Lions x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cutthroat Negotiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Attack(Cutthroat Negotiator > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Jet; Mox Ruby; Cutthroat Negotiator; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot2.Life = 16
+Bot1.Library.Count = 16
+Bot2.Library.Count = 11
