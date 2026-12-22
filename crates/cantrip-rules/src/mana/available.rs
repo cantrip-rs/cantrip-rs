@@ -1820,8 +1820,9 @@ fn hand_sources(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
 /// twice. ({Q} can be paid again and again beside something that taps the permanent, CR 107.6: it is counted here with the first
 /// card that has it, Pili-Pala, beside Grand Architect.) Those that tap or sacrifice another permanent are counted apart (`Repeat`, `Gang`).
 ///
-/// To be counted with the first card that has it: Petalmane Baku's "{1}, Remove X ki counters", whose counters may be split between
-/// activations, each of its own color.
+/// One that removes X of them ("{1}, Remove X ki counters": Petalmane Baku's) may split them between activations, each of its own
+/// color: as many as there are counters, since one that removes none makes nothing. What each could make is worked out for every
+/// X there could be (`worked_out_yields`), so together they may be told more than the counters are, never less.
 fn activations_paid(cx: &Cx, id: ObjectId, def: &ActivatedDef, cost: &Cost, life: impl Fn() -> i64) -> Option<u32> {
     let counters = cost.removes_counters().filter(|&(_, each)| each > 0);
     // Its parts are no more than {T} and counters put on its source or removed from it, of a kind each.
@@ -1835,8 +1836,9 @@ fn activations_paid(cx: &Cx, id: ObjectId, def: &ActivatedDef, cost: &Cost, life
     }
     let by_life = (cost.life() > 0).then(|| life_activations(life(), cost.life()));
     let by_counters = counters.map(|(kind, each)| cx.s().obj(id).counters(kind).max(0) as u32 / each);
+    let by_x = cost.removes_x_counters().map(|kind| cx.s().obj(id).counters(kind).max(0) as u32);
     let unending = cost.mana.is_zero().then_some(crate::MAX_GAME_EVENTS as u32);
-    by_life.into_iter().chain(by_counters).chain(unending).min()
+    by_life.into_iter().chain(by_counters).chain(by_x).chain(unending).min()
 }
 
 /// How many times `each` life could be paid out of `life`: no more than a game records events (`MAX_GAME_EVENTS`, RX-1), each
