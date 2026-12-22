@@ -1,0 +1,38 @@
+# Turn into a Pumpkin, adamant: three blue mana (Black Lotus) and a black pay {3}{U}. Bot2's Phyrexian Walker goes back to Bot2's hand, Bot1
+# draws a card and makes a Food. Bot2's Island, a land, can't be the target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Turn into a Pumpkin
+Swamp x10
+
+[Bot2 Deck]
+Island
+Phyrexian Walker
+Ornithopter
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Turn into a Pumpkin.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Turn into a Pumpkin.Cast(Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island; Ornithopter
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Mox Jet; Food Token
+Bot1.Battlefield.Food Token.Subtypes = Food
