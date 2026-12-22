@@ -1,0 +1,36 @@
+# Selvala's Stampede: both players vote free. No creature is looked for, though the library is still shuffled, and Bot1 puts two permanent
+# cards from its hand onto the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Selvala's Stampede
+Juggernaut
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Selvala's Stampede.Cast
+Bot1.Modes(free)
+Bot2.Modes(free)
+Bot1.Choose(Juggernaut; Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Emerald; Juggernaut; Memnite
+Bot1.Library.Count = 21
+Bot1.Shuffles = 1
