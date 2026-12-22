@@ -1,0 +1,8 @@
+{
+  "name": "Clockwork Servant",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Gnome",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Adamant — When this creature enters, if at least three mana of the same color was spent to cast it, draw a card."
+}

@@ -1,0 +1,32 @@
+# Clockwork Servant, adamant for any one color: three white mana (Black Lotus) pay {3}, so its enters ability triggers and Bot1 draws the
+# Swamp on top.
+
+[Bot1 Deck]
+Black Lotus
+Clockwork Servant
+Plains
+Plains
+Plains
+Plains
+Plains
+Swamp
+Plains x6
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Clockwork Servant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Swamp
+Bot1.Battlefield.Clockwork Servant.Power = 2
