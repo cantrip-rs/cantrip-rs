@@ -1,0 +1,8 @@
+{
+  "name": "Darkheart Sliver",
+  "manaCost": "{B}{G}",
+  "type": "Creature — Sliver",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "All Slivers have \"Sacrifice this permanent: You gain 3 life.\""
+}

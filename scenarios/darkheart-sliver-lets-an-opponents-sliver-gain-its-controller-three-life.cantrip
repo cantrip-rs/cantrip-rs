@@ -1,0 +1,43 @@
+# Darkheart Sliver's granted "Sacrifice this permanent: You gain 3 life." is used by Bot2's Metallic Sliver (CR 613.1f). Bot2 gains 3 (20 to 23)
+# on turn 2 at once, after Metallic is cast with Black Lotus's mana. Bot1, the source's controller, stays at 20.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Darkheart Sliver
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Darkheart Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Metallic Sliver.Activate
+Bot2.Pass
+Bot1.Pass
+
+? Bot2.Life = 23
+? Bot1.Life = 20
+
+[Expect]
+Bot2.Life = 23
+Bot1.Life = 20
