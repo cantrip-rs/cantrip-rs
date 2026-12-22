@@ -1,0 +1,54 @@
+# Brain Gorgers' cast trigger (CR 603.2): "any player may sacrifice a creature of their choice. If a player does, counter Brain
+# Gorgers." Same board as the sacrifice case: Bot2 is asked and declines (Choose() takes nothing), so no player sacrifices and
+# Brain Gorgers resolves as a 4/2 Zombie under Bot1's control. Bot2 keeps its Llanowar Elves.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Brain Gorgers
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain Gorgers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Brain Gorgers; Mox Jet; Mox Pearl; Mox Ruby; Swamp
+Bot1.Hand.Count = 3
+Bot2.Battlefield = Forest; Llanowar Elves

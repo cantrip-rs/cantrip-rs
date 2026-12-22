@@ -1,0 +1,52 @@
+# Brain Gorgers' cast trigger lets a player sacrifice "a creature" (CR 608.2c): one, not two. On turn 1 Bot1 casts Gisa's Bidding for
+# {2}{B}{B} from Swamp, Mox Jet, Mox Pearl and Mox Ruby, making two 2/2 Zombie tokens. On turn 3 it casts Brain Gorgers from hand
+# for {3}{B}. Bot1, the active player, is asked first and may choose only one Zombie: choosing both is refused, and choosing one
+# sacrifices it, which counters Brain Gorgers. The other Zombie stays a 2/2.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Gisa's Bidding
+Brain Gorgers
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gisa's Bidding.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brain Gorgers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Zombie Token#1; Zombie Token#2)
+Bot1.Choose(Zombie Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Graveyard = Brain Gorgers; Gisa's Bidding
+Exile.Count = 0
