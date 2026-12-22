@@ -1,0 +1,8 @@
+{
+  "name": "Spinal Parasite",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Insect",
+  "power": -1,
+  "toughness": -1,
+  "oracleText": "Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)\nRemove two +1/+1 counters from this creature: Remove a counter from target permanent."
+}

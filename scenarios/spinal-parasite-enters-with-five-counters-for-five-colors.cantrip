@@ -1,0 +1,39 @@
+# Spinal Parasite, sunburst: "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it." Paid for {5} with
+# four Moxen (green, red, white, black) and one Island (blue), it enters with five counters on its -1/-1 base: a 4/4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Spinal Parasite
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spinal Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Spinal Parasite.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Spinal Parasite.Power = 4
+Bot1.Battlefield.Spinal Parasite.Toughness = 4
