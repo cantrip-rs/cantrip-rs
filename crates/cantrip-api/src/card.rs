@@ -2618,6 +2618,10 @@ pub enum InsteadOfManaCost {
     /// "You may pay [cost] rather than pay the mana cost" (Jodah, Archmage Eternal's and Fist of Suns' {W}{U}{B}{R}{G},
     /// Rooftop Storm's {0}): that mana, and X is 0, as it is not the mana cost (CR 107.3b).
     Mana(ManaCost),
+    /// "You may pay {X} rather than pay the mana cost ..., where X is that spell's mana value" (Kentaro, the Smiling Cat): an
+    /// {X} the text defines (CR 107.3c, `ManaCost::defined_x`) as the mana value of the face cast, the spell's own X 0 (CR
+    /// 107.3b, 202.3). `cost_for` gives it; `mana` and `cost`, which know no spell, give none of it.
+    XIsManaValue,
     /// "By paying {E} rather than paying their mana costs" (Primal Prayers): energy counters (CR 107.14), no mana, and X is 0
     /// (CR 107.3b).
     Energy(u8),
@@ -2633,7 +2637,7 @@ impl InsteadOfManaCost {
     /// The mana paid rather than the mana cost.
     pub const fn mana(self) -> ManaCost {
         match self {
-            InsteadOfManaCost::WithoutPaying | InsteadOfManaCost::Energy(_) | InsteadOfManaCost::LifeForManaValue => ManaCost::ZERO,
+            InsteadOfManaCost::WithoutPaying | InsteadOfManaCost::Energy(_) | InsteadOfManaCost::LifeForManaValue | InsteadOfManaCost::XIsManaValue => ManaCost::ZERO,
             InsteadOfManaCost::Mana(mana) => mana,
             InsteadOfManaCost::Cost(cost) => cost.mana,
         }
@@ -2652,6 +2656,15 @@ impl InsteadOfManaCost {
     /// Whether it is life equal to the mana value of the spell cast for it.
     pub const fn life(self) -> bool {
         matches!(self, InsteadOfManaCost::LifeForManaValue)
+    }
+
+    /// The whole of what is paid rather than the mana cost of a spell whose mana value is `mana_value` (CR 601.2f), its {X}
+    /// defined as that where it is (`XIsManaValue`).
+    pub const fn cost_for(self, mana_value: u32) -> Cost {
+        match self {
+            InsteadOfManaCost::XIsManaValue => Cost::mana(ManaCost::defined_x(mana_value)),
+            other => other.cost(),
+        }
     }
 }
 

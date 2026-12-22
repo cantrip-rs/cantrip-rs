@@ -258,8 +258,8 @@ pub(super) fn cast_way_costs(
     granted: impl FnOnce(&Given<GrantedWay>) -> Option<Cost>,
 ) -> Option<WayCosts> {
     // An alternative cost another object gives is paid rather than the mana cost (CR 118.9), its X 0 (CR 107.3b), and every
-    // additional cost with it (CR 118.9d).
-    let instead = instead.or(by.alternative.map(|a| a.mana));
+    // additional cost with it (CR 118.9d). An {X} it defines is the generic mana it comes to (`ManaCost::comes_to`).
+    let instead = instead.or(by.alternative.map(|a| a.mana.comes_to()));
     // Life equal to the face's mana value rather than its mana cost (CR 118.9, 119.4), of the face cast (CR 716.3a).
     let (instead, life) = if by.life_for_mana_value { (Some(ManaCost::ZERO), u8::try_from(life_for_mana_value(def).life()).unwrap_or(u8::MAX)) } else { (instead, life) };
     let cost = match (way, instead) {
