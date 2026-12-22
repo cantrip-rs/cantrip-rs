@@ -1,0 +1,49 @@
+# Gemhide Sliver: "All Slivers have "{T}: Add one mana of any color."" (CR 613.1f, layer 6; CR 605.1a). It applies to every Sliver, Bot2's
+# Metallic Sliver included, so Bot2 taps it for red on turn 4 (CR 302.6: cast on turn 2, not sick on turn 4). Bot1's Memnite is no Sliver and
+# gets nothing. The Gemhide itself is summoning sick on turn 1, so it cannot tap until turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Gemhide Sliver
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gemhide Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gemhide Sliver.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gemhide Sliver.Activate(Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Memnite.Activate(Color: Blue)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Metallic Sliver.Activate(Color: Red)
+? Bot2.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Gemhide Sliver.Tapped = true
+Bot2.Battlefield.Metallic Sliver.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
