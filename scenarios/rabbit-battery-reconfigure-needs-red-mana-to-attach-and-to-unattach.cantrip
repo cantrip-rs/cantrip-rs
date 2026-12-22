@@ -1,0 +1,52 @@
+# Rabbit Battery, Reconfigure {R}: a black mana pays neither to attach it nor, attached, to unattach it (each is refused
+# for its cost), and one red mana pays each exactly, the black one staying in the pool. Attached it is no creature,
+# unattached it is one again (CR 702.151a, 702.151b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Rabbit Battery
+Memnite
+Mox Ruby
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rabbit Battery.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Rabbit Battery.Activate(Bot1.Battlefield.Memnite; Ability: Attach; Mana: short)
+? Bot1.Battlefield.Rabbit Battery.Types = Artifact; Creature
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Rabbit Battery.Activate(Bot1.Battlefield.Memnite; Ability: Attach)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabbit Battery.AttachedTo = Memnite
+? Bot1.Battlefield.Rabbit Battery.Types = Artifact
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Rabbit Battery.Activate(Ability: Unattach; Mana: short)
+? Bot1.Battlefield.Rabbit Battery.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Rabbit Battery.Activate(Ability: Unattach)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Rabbit Battery.AttachedTo = (absent)
+Bot1.Battlefield.Rabbit Battery.Types = Artifact; Creature
+Bot1.Battlefield.Memnite.Power = 1
