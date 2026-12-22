@@ -1,0 +1,6 @@
+{
+  "name": "Dwarven Reinforcements",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create two 2/1 red Dwarf Berserker creature tokens.\nForetell {1}{R} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)"
+}
