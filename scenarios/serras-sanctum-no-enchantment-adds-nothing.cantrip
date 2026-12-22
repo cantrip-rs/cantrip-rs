@@ -1,0 +1,19 @@
+# Serra's Sanctum: "{T}: Add {W} for each enchantment you control." (CR 605.1a, 106.4). With no enchantment under Bot1's control the count
+# is zero, so the tap adds no mana.
+[Bot1 Deck]
+Serra's Sanctum
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Serra's Sanctum.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Serra's Sanctum.Activate(Ability: #1)
+? Bot1.Mana =
+? Bot1.Battlefield.Serra's Sanctum.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Serra's Sanctum.Tapped = true

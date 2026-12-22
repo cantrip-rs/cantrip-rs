@@ -1,0 +1,30 @@
+# Serra's Sanctum: "{T}: Add {W} for each enchantment you control." (CR 605.1a, 106.4). Bot1 casts Ghostly Prison, an enchantment, on turn 7,
+# paying with three Plains; the Sanctum then adds one W for that enchantment.
+[Bot1 Deck]
+Serra's Sanctum
+Ghostly Prison
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Serra's Sanctum.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ghostly Prison.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Serra's Sanctum.Activate(Ability: #1)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Serra's Sanctum.Tapped = true
