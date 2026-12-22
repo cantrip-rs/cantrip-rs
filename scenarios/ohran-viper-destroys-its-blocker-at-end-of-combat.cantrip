@@ -1,0 +1,35 @@
+# Grizzly Bears blocks Ohran Viper: the Viper deals 1 combat damage to the Bears, so the Bears is destroyed at the end of combat, not
+# during the damage step (CR 603.7, 510.2). Bot2, blocked, takes no damage: 20.
+
+[Bot1 Deck]
+Black Lotus
+Ohran Viper
+Forest
+Plains x4
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ohran Viper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ohran Viper > Bot2)
+Bot2.Block(Grizzly Bears > Ohran Viper)
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Grizzly Bears = (absent)
