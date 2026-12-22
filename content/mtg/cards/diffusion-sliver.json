@@ -1,0 +1,8 @@
+{
+  "name": "Diffusion Sliver",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Sliver",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever a Sliver creature you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}."
+}

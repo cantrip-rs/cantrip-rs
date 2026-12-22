@@ -1,0 +1,68 @@
+# Diffusion Sliver (Bot1) counters Bot2's Lightning Bolt aimed at Bot1's Lancer Sliver unless Bot2 pays {2}; Bot2 taps two Islands
+# to pay, both spent, so the Bolt resolves and Lancer Sliver dies.
+
+[Bot1 Deck]
+Diffusion Sliver
+Mox Sapphire
+Mox Jet
+Lancer Sliver
+Plains
+Plains
+Plains
+Memnite
+Lightning Bolt
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island
+Island
+Island
+Island
+Telekinetic Sliver
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Diffusion Sliver.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Lancer Sliver.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Lancer Sliver)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Lancer Sliver
+Bot2.Graveyard = Lightning Bolt
