@@ -1,0 +1,32 @@
+# Curious Pair cast from hand for {1}{G} as its creature side: a 1/3 with no Food token, since the Adventure was not cast.
+
+[Bot1 Deck]
+Curious Pair
+Forest x6
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Curious Pair.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield = Curious Pair; Forest; Forest
+? Bot1.Battlefield.Food Token = (absent)
+? Bot1.Battlefield.Curious Pair.Power = 1
+
+[Expect]
+Bot1.Battlefield = Curious Pair; Forest; Forest
