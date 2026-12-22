@@ -1,0 +1,8 @@
+{
+  "name": "Evie Frye",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Partner with Jacob Frye (When this creature enters, target player may put Jacob into their hand from their library, then shuffle.)\n{1}, {T}: Draw a card, then discard a card. When you discard a creature card this way, target creature you control can't be blocked this turn."
+}
