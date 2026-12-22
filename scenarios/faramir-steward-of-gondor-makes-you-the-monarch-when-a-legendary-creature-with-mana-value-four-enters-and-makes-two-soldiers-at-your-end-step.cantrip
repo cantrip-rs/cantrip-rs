@@ -1,0 +1,50 @@
+# "Whenever a legendary creature you control with mana value 4 or greater enters, you become the monarch" (CR 603.6a) and "At the
+# beginning of your end step, if you're the monarch, create two 1/1 white Human Soldier creature tokens" (CR 603.4): Bot1 casts Faramir
+# (mana value 3) on turn 1, so no monarch yet. On turn 3 it casts Yuriko, Blade of the Mighty (legendary, mana value 4): Bot1 becomes the
+# monarch, and its end step makes two Human Soldier tokens.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Faramir, Steward of Gondor
+Mox Pearl
+Mox Emerald
+Yuriko, Blade of the Mighty
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faramir, Steward of Gondor.Cast
+Bot1.Pass
+Bot2.Pass
+? Monarch = (absent)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yuriko, Blade of the Mighty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+Bot1.Pass
+[T3 Bot1.End]
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield = Faramir, Steward of Gondor; Human Soldier Token; Human Soldier Token; Mox Emerald; Mox Pearl; Mox Pearl; Mox Ruby; Mox Sapphire; Yuriko, Blade of the Mighty
