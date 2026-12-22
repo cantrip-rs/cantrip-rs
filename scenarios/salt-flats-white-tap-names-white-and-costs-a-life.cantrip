@@ -1,0 +1,19 @@
+# Salt Flats: "{T}: Add {W} or {B}. This land deals 1 damage to you." (CR 605.1a, 106.1a). The other option: Bot1 names White on turn 3,
+# gets one W, and goes from 20 to 19. Pins the White option, which the Black scenario does not reach.
+[Bot1 Deck]
+Salt Flats
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Salt Flats.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Salt Flats.Activate(Ability: #2; Color: White)
+? Bot1.Mana = {W}
+? Bot1.Life = 19
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Salt Flats.Tapped = true

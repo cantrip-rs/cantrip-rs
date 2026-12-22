@@ -1,0 +1,20 @@
+# Salt Flats: "{T}: Add {W} or {B}. This land deals 1 damage to you." is a mana ability (CR 605.1a) that names its colour as it is
+# activated (CR 106.1a). On turn 3 Bot1 refuses Green, which it does not add, then taps for Black: one mana, and Bot1 goes from 20 to 19.
+[Bot1 Deck]
+Salt Flats
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Salt Flats.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Salt Flats.Activate(Ability: #2; Color: Green)
+Bot1.Battlefield.Salt Flats.Activate(Ability: #2; Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Life = 19
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Salt Flats.Tapped = true
