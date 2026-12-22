@@ -1,0 +1,37 @@
+# Condemn: "the bottom of its owner's library. Its controller gains life": Bot2 takes Bot1's Memnite with Act of Treason and attacks Bot1
+# with it. Condemn puts the Memnite on the bottom of Bot1's library, and Bot2, who controlled it, gains 1 life (CR 400.3, 608.2h).
+
+[Bot1 Deck]
+Plains
+Memnite
+Condemn
+Plains x4
+Island x2
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mountain x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Condemn.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library = Island; Island; Memnite
+Bot1.Life = 20
+Bot2.Life = 21
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,31 @@
+# Condemn's target must be an attacking creature (CR 115.1, 508.1k). Bot2 attacks with its Memnite and keeps its Ornithopter home. With {W}
+# ready and the Memnite a legal target, Bot1 is refused the Ornithopter; the same cast at the Memnite is then allowed.
+
+[Bot1 Deck]
+Plains
+Condemn
+Plains x16
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Condemn.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Condemn.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 21
+Bot2.Battlefield = Ornithopter
