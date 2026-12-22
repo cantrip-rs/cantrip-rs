@@ -1,0 +1,63 @@
+# The Giant's enters trigger gives the other creatures its controller controls "{T}: This creature deals 2 damage to any target" until
+# end of turn (CR 611.2c). Bot1's Ornithopter (an artifact creature) and Grizzly Bears (not an artifact) were both cast on turn 1, so
+# neither is summoning sick on turn 5. Both gain the ability, and both tap to deal 2 to Bot2 (20 -> 16). The Bears is the creature
+# an artifact-type check would miss.
+[Bot1 Deck]
+Furystoke Giant
+Black Lotus
+Ornithopter
+Grizzly Bears
+Mox Ruby
+Mox Pearl
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Furystoke Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ornithopter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Grizzly Bears.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Furystoke Giant.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2

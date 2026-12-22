@@ -1,0 +1,63 @@
+# Furystoke Giant gives the ability to OTHER CREATURES YOU control. Lightning Greaves gives the Giant haste, so summoning sickness is not what
+# stops it; Mox Pearl is untapped but no creature; Bot2's Memnite has been there since turn 2 but is not Bot1's. None of them can deal the 2
+# damage, and Bot1's Ornithopter can (20 -> 18).
+[Bot1 Deck]
+Furystoke Giant
+Ornithopter
+Lightning Greaves
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Greaves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furystoke Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Bot1.Battlefield.Furystoke Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Furystoke Giant.Keywords = Haste; Shroud
+! Bot1.Battlefield.Furystoke Giant.Activate
+! Bot1.Battlefield.Mox Pearl.Activate(Bot2)
+Bot1.Battlefield.Ornithopter.Activate(Bot2)
+Bot1.Pass
+! Bot2.Battlefield.Memnite.Activate
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = false
