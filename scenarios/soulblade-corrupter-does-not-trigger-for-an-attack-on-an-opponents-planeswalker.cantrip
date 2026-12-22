@@ -1,0 +1,53 @@
+# "Attacks one of your opponents" is an attack on a player: Luminarch Aspirant, with a +1/+1 counter, attacks Bot2's
+# Liliana of the Veil and gains no deathtouch.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Luminarch Aspirant
+Soulblade Corrupter
+Plains x12
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Luminarch Aspirant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soulblade Corrupter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Soulblade Corrupter)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Luminarch Aspirant > Liliana of the Veil)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Luminarch Aspirant.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Luminarch Aspirant.Keywords = (absent)
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
+Bot2.Life = 20

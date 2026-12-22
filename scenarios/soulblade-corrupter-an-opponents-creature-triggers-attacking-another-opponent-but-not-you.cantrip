@@ -1,0 +1,55 @@
+# Bot2's Luminarch Aspirant, with +1/+1 counters from its own ability, attacks Bot3 on turn 5: Bot3 is one of Bot1's
+# opponents, so it gains deathtouch from Bot1's Soulblade Corrupter. On turn 8 it attacks Bot1, who is no opponent of
+# its own, and gains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Soulblade Corrupter
+Island x17
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Luminarch Aspirant
+Island x18
+
+[Bot3 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soulblade Corrupter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Luminarch Aspirant.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Luminarch Aspirant > Bot3)
+? Stack.Count = 1
+[T5 Bot2.Main2]
+? Bot2.Battlefield.Luminarch Aspirant.Keywords = Deathtouch
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Luminarch Aspirant > Bot1)
+? Stack.Count = 0
+[T8 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Luminarch Aspirant.Keywords = (absent)
+Bot3.Life = 17
+Bot1.Life = 16

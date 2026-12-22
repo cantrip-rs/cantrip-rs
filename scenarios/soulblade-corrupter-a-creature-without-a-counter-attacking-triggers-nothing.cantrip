@@ -1,0 +1,65 @@
+# Soulblade Corrupter: "Whenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains
+# deathtouch until end of turn." Soulblade Corrupter attacks Bot2 on turn 5 with no +1/+1 counter on it (Luminarch Aspirant
+# holds Bot1's counters, and stays home), so the trigger does not fire: the stack is empty at the declaration and the attack
+# deals 3 damage. Luminarch Aspirant gets a counter at each of its combats (turns 1, 3 and 5, so three) and gains no
+# keyword.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Luminarch Aspirant
+Soulblade Corrupter
+Plains x12
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Luminarch Aspirant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soulblade Corrupter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Luminarch Aspirant)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Soulblade Corrupter > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Luminarch Aspirant.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Luminarch Aspirant.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Soulblade Corrupter.Counters.PlusOnePlusOne = (absent)

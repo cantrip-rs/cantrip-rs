@@ -1,0 +1,65 @@
+# Soulblade Corrupter: "Whenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains
+# deathtouch until end of turn." Luminarch Aspirant (a 1/1 with a counter at each of Bot1's combats) attacks Bot2 on turn 3
+# with its two counters, so the Soulblade trigger gives it deathtouch as the attack is declared, and it deals 3 damage. The
+# grant ends at the cleanup step: on turn 4 Luminarch Aspirant has no keywords.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Luminarch Aspirant
+Soulblade Corrupter
+Plains x12
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Luminarch Aspirant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Soulblade Corrupter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Luminarch Aspirant)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Luminarch Aspirant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Luminarch Aspirant.Keywords = Deathtouch
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Luminarch Aspirant.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Luminarch Aspirant.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Luminarch Aspirant.Power = 3
+Bot1.Battlefield.Soulblade Corrupter.Keywords = Deathtouch
