@@ -1,0 +1,6 @@
+{
+  "name": "Body Count",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Spectacle {B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nDraw a card for each creature that died under your control this turn."
+}
