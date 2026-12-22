@@ -1,0 +1,51 @@
+# Ramosian Sergeant's search is for a Rebel permanent card with mana value 2 or less (CR 701.23b: the searcher need not find one).
+# This library has none: Misshapen Fiend (a Mercenary, not a Rebel), Balduvian Bears (not a Rebel) and Thermal Glider (a Rebel of
+# mana value 3) are not on offer, so the search finds nothing, the battlefield gains nothing, and the library is still shuffled.
+
+[Bot1 Deck]
+Plains
+Ramosian Sergeant
+Plains
+Plains
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Misshapen Fiend
+Thermal Glider
+Balduvian Bears
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ramosian Sergeant.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ramosian Sergeant.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Misshapen Fiend)
+! Bot1.Search(Thermal Glider)
+Bot1.Search()
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ramosian Sergeant.Tapped = true
+Bot1.Battlefield.Misshapen Fiend = (absent)
+Bot1.Battlefield.Thermal Glider = (absent)
+Bot1.Shuffles = 1
+Bot1.Library.Count = 13
