@@ -1,0 +1,85 @@
+# Blue Dragon: the first target is gone when Lightning Breath resolves, and the other two still get their -2/-0 and -1/-0 (CR 608.2b:
+# an illegal target is not affected, the rest of the ability still does what it can). Bot2 answers the trigger by bolting its own Elvish
+# Mystic, the -3/-0 target. Memnite (1/1) is at -1/1 and Bot2's Ornithopter (0/2) at -1/2, still so on Bot2's turn 4 and back to 1/1 and
+# 0/2 when Bot1's turn 5 begins (CR 611.2b). Lotus (blue x3) and four Moxen pay the seven mana.
+
+[Bot1 Deck]
+Blue Dragon
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Emerald
+Elvish Mystic
+Memnite
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blue Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Target(Elvish Mystic)
+Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Elvish Mystic = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Ornithopter.Power = -1
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot2.Graveyard = Elvish Mystic; Lightning Bolt
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Blue Dragon.Power = 5
