@@ -1,0 +1,53 @@
+# Infestation Expert by day attacking (CR 603.1, 510.2): the attack trigger makes one more 1/1 Insect, so Bot1 has two Insects (one from the
+# enter trigger, one from the attack). Bot2 cast only Black Lotus on turn 2 (no creature to block), so the 3/4 Expert deals 3 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Infestation Expert
+Forest
+Forest
+Forest
+Forest
+Forest x24
+
+[Bot2 Deck]
+Black Lotus
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Infestation Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Infestation Expert > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot2.Life = 17
+Bot1.Battlefield.Insect Token#1.Power = 1
+Bot1.Battlefield.Insect Token#2.Power = 1
+Bot1.Battlefield.Insect Token#3 = (absent)
