@@ -1,0 +1,62 @@
+# Cateran Brute {2}{B} (a Horror Mercenary) has "{2}, {T}: Search your library for a Mercenary permanent card with mana value 2 or
+# less, put it onto the battlefield, then shuffle" (CR 701.23, 701.24). It is cast on turn 5 with three Swamps and its ability is
+# first activated on turn 7 with two of four Swamps. Misshapen Fiend (a Mercenary of mana value 2, exactly at the limit) is found
+# and enters untapped as printed. Bog Smugglers (a Mercenary of mana value 3) and Fresh Volunteers (a Rebel of mana value 2) are
+# not on offer, nor is Balduvian Bears (mana value 2, a Bear).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Cateran Brute
+Llanowar Elves
+Swamp
+Swamp
+Swamp
+Swamp
+Misshapen Fiend
+Bog Smugglers
+Fresh Volunteers
+Balduvian Bears
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Brute.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Cateran Brute.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bog Smugglers)
+! Bot1.Search(Fresh Volunteers)
+! Bot1.Search(Balduvian Bears)
+Bot1.Search(Misshapen Fiend)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Cateran Brute.Tapped = true
+Bot1.Battlefield.Misshapen Fiend.Tapped = false
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1

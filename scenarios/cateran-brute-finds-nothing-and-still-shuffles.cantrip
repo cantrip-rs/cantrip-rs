@@ -1,0 +1,56 @@
+# Cateran Brute's search is for a Mercenary permanent card with mana value 2 or less (CR 701.23b: the searcher need not find one).
+# This library has no such card: Bog Smugglers (a Mercenary of mana value 3) and Fresh Volunteers (a Rebel of mana value 2) are not
+# on offer, so the search finds nothing, nothing enters the battlefield, and the library is shuffled anyway (CR 701.24a).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Cateran Brute
+Llanowar Elves
+Swamp
+Swamp
+Swamp
+Swamp
+Bog Smugglers
+Fresh Volunteers
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Cateran Brute.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Cateran Brute.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bog Smugglers)
+! Bot1.Search(Fresh Volunteers)
+Bot1.Search()
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Cateran Brute.Tapped = true
+Bot1.Battlefield.Bog Smugglers = (absent)
+Bot1.Battlefield.Fresh Volunteers = (absent)
+Bot1.Shuffles = 1
+Bot1.Library.Count = 12
