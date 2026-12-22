@@ -1,0 +1,6 @@
+{
+  "name": "Archive Trap",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent searched their library this turn, you may pay {0} rather than pay this spell's mana cost.\nTarget opponent mills thirteen cards."
+}

@@ -1,0 +1,38 @@
+# Archive Trap: "an opponent searched their library", then "target opponent": the ruling says they need not be the same
+# player. In a three-player game Bot2 searches with Rampant Growth and Bot1 targets Bot3, whose library holds only five
+# cards: all five are milled (CR 701.17b), and Bot3 is still in the game, having drawn nothing. Bot2's library is untouched.
+
+[Bot1 Deck]
+Archive Trap
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Rampant Growth
+Forest x37
+
+[Bot3 Deck]
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Search(Forest)
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Archive Trap.Cast(Bot3; Ability: Pay {0})
+[T2 Bot2.Main2]
+
+[Expect]
+Bot3.Library.Count = 0
+Bot3.Graveyard.Count = 5
+Bot2.Graveyard = Rampant Growth
+Result = InProgress
