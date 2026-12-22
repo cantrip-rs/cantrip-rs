@@ -177,6 +177,10 @@ def played(card):
     while todo:
         with open(os.path.join(new_card.CARDS, todo.pop() + ".rs"), encoding="utf-8") as f:
             text = f.read()
+        # The initiative ventures into the Undercity (CR 727.2), a dungeon no deck names: without its file the venture does nothing.
+        if "undercity" not in stems and re.search(r"take_the_initiative|venture", text) and exists("undercity"):
+            stems.add("undercity")
+            todo.append("undercity")
         for stem in re.findall(r"\b(?:super|crate)::(?:r#)?(\w+)::", text):
             if stem not in stems and exists(stem):
                 stems.add(stem)
