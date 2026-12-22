@@ -1,0 +1,55 @@
+# Revolutionist: "When this creature enters, return target instant or sorcery card from your graveyard to your hand." On
+# turn 1 Faithless Looting discards Lightning Bolt and Memnite. On turn 3 Bot1 casts Revolutionist for {5}{R}: its
+# trigger can't target Memnite, and Bot1 chooses the Bolt over the Looting.
+
+[Bot1 Deck]
+Mountain
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Faithless Looting
+Lightning Bolt
+Memnite
+Revolutionist
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Lightning Bolt; Memnite)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Revolutionist.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Revolutionist
+Bot1.Graveyard = Faithless Looting; Memnite
+Bot1.Hand = Lightning Bolt
+Exile.Count = 0
