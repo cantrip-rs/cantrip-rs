@@ -1,0 +1,62 @@
+# Chira, All In: Faithless Looting's two cards are discarded as Bot1 chooses, and Bot2's Stormbind discards one of Bot2's at random: neither triggers it. The card Bot1 discards at random to a Stormbind of its own does.
+
+[Bot1 Deck]
+Chira, All In
+Stormbind
+Black Lotus
+Black Lotus
+Faithless Looting
+Mox Ruby
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Stormbind
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chira, All In.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Stormbind.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Stormbind.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Stormbind.Activate(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Chira, All In.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain; Mountain)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Stormbind.Activate(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Chira, All In.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield = Chira, All In; Mountain; Mox Ruby; Stormbind; Treasure Token

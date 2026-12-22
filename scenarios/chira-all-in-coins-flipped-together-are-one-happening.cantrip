@@ -1,0 +1,53 @@
+# Chira, All In: Two-Headed Giant's two coins are flipped at once, "one or more coins", so it triggers once (CR 603.2c): one +1/+1 counter and one Treasure, which is tapped. Bot2's coin on turn 2 is not "you".
+
+[Bot1 Deck]
+Chira, All In
+Two-Headed Giant
+Black Lotus
+Black Lotus
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Molten Sentry
+Black Lotus
+Mountain
+Mountain x20
+
+[Dice]
+1; 2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chira, All In.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Molten Sentry.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Two-Headed Giant.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Two-Headed Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Chira, All In; Mountain; Treasure Token; Two-Headed Giant
+Bot1.Battlefield.Chira, All In.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Treasure Token.Tapped = true
