@@ -1,0 +1,54 @@
+# Wolf Strike by day: Weaver of Blossoms (daybound) makes it day on turn 1, and Bot2 casts Hill Giant on turn 2, so it stays day on turn 3.
+# "If it's night" is false as Wolf Strike resolves, so Llanowar Elves (1/1) gets no bonus and deals its power, 1, to Hill Giant (3/3), which survives with 1 damage.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Llanowar Elves
+Wolf Strike
+Weaver of Blossoms
+Forest x19
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Mountain x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Weaver of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Day
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Weaver of Blossoms.Activate(Color: Green)
+Bot1.Hand.Wolf Strike.Cast
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot2.Battlefield.Hill Giant.Damage = 1
+
+[Expect]
+Turn = 3
+DayNight = Day
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Hill Giant.Damage = 1

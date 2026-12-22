@@ -1,0 +1,6 @@
+{
+  "name": "Wolf Strike",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gets +2/+0 until end of turn if it's night. Then it deals damage equal to its power to target creature you don't control."
+}
