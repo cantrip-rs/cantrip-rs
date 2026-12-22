@@ -1,0 +1,36 @@
+# Gruul Beastmaster: attacking alone, its trigger has no legal "another target creature you control" (CR 115.1): the only creature it
+# could name is itself, so the trigger is removed as it would be put on the stack (CR 603.3d) and nothing is pumped. The 3/3 riot
+# counter Beastmaster deals 3 (20 to 17) and stays 3/3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Gruul Beastmaster
+Forest
+Forest
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gruul Beastmaster.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Gruul Beastmaster > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Gruul Beastmaster.Power = 3
+
+[Expect]
+Bot2.Life = 17
