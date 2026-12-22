@@ -1,0 +1,45 @@
+# Zombie Musher: "{S}: Regenerate this creature" (CR 107.4h, 701.19a). With only Mox Emerald's {G} in the pool, mana from a nonsnow
+# source, the ability can't be paid. In turn 4 Bot2's Lightning Bolt deals 3 to the 2/3 Musher; Bot1 pays {S} with Snow-Covered Swamp in
+# response, so the Musher regenerates: it stays on the battlefield, tapped, with no damage.
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Black Lotus
+Mox Emerald
+Zombie Musher
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Hand.Zombie Musher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {G}
+! Bot1.Battlefield.Zombie Musher.Activate(Cost: short)
+
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Zombie Musher)
+Bot2.Pass
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Zombie Musher.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Zombie Musher.Tapped = true
+Bot1.Battlefield.Zombie Musher.Damage = 0

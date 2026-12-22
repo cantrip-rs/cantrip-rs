@@ -1,0 +1,36 @@
+# Zombie Musher's snow landwalk asks for a snow land (CR 702.14a, 702.14c). Bot2 controls a Mountain, a nonsnow land, and Karplusan
+# Wolverine, a snow creature that is no land: the Wolverine may block, and the 2/3 Musher deals it lethal damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Zombie Musher
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Karplusan Wolverine
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zombie Musher.Cast
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Karplusan Wolverine.Cast
+
+[T3 Bot1.Main1]
+Bot1.Attack(Zombie Musher > Bot2)
+Bot2.Block(Karplusan Wolverine > Zombie Musher)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Karplusan Wolverine
+Bot1.Battlefield.Zombie Musher.Damage = 1
