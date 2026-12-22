@@ -1,0 +1,66 @@
+# Gruul War Chant: "Attacking creatures you control get +1/+0 and have menace." Turn 1: Bot1 casts Grizzly Bears with Forest and Mox Ruby. Turn 2: Bot2 casts
+# Llanowar Elves. Turn 3: Bot1 pays {2}{R}{G} with Black Lotus (RRR) and Forest, and attacks with the Bears as a 3/2 with menace (CR 702.111). Bot2's Elves
+# cannot block alone. After combat the Bears is a 2/2 with no menace (CR 611.3a), and Bot2's Elves stays a 1/1 (CR 109.5).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Grizzly Bears
+Black Lotus
+Gruul War Chant
+Mountain
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gruul War Chant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Menace
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+! Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Gruul War Chant.Types = Enchantment
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot2.Life = 17
