@@ -1,0 +1,6 @@
+{
+  "name": "Knighthood",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have first strike."
+}
