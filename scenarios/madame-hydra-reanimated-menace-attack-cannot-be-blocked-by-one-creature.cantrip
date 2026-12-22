@@ -1,0 +1,74 @@
+# Madame Hydra, Reanimated (Menace): gets +1/+1 for each creature card in your graveyard (CR 613.4c), and mills two whenever it enters or
+# attacks (CR 701.17a). Turn 3 Bot1 casts it with three Moxes and a Swamp: the enters trigger mills Mox Sapphire and Black Lotus, which
+# are artifacts, not creature cards, so Madame stays 2/2 (an artifact count would make it 4/4). On turn 5 it attacks: the attack trigger
+# mills two Swamps, still no creature card, so it is 2/2 again; Bot2's lone Grizzly Bears cannot block it (menace, CR 702.111b). Bot2 takes 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Madame Hydra, Reanimated
+Swamp
+Swamp
+Swamp
+Swamp
+Mox Sapphire
+Black Lotus
+Swamp x7
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Forest
+Island
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Madame Hydra, Reanimated.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Madame Hydra, Reanimated.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Madame Hydra, Reanimated > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Madame Hydra, Reanimated.Power = 2
+! Bot2.Block(Grizzly Bears > Madame Hydra, Reanimated)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Madame Hydra, Reanimated.Power = 2
+Bot2.Life = 18
