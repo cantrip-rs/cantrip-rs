@@ -1,0 +1,5 @@
+{
+  "name": "Cinder Marsh",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add {B} or {R}. This land doesn't untap during your next untap step."
+}
