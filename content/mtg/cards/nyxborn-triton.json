@@ -1,0 +1,8 @@
+{
+  "name": "Nyxborn Triton",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment Creature — Merfolk",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Bestow {4}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nEnchanted creature gets +2/+3."
+}
