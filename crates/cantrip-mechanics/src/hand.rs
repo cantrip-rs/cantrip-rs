@@ -171,6 +171,21 @@ pub fn may_put_onto_battlefield(
     put_from_hand(g, player, source, false, |g, c| eligible(&g.chars(c)))
 }
 
+/// "Choose a card name. Target opponent reveals `count` cards at random from their hand. Then that player discards all cards with
+/// that name revealed this way" (CR 201.4, 701.9b, 701.20a): the ability's controller names any card, `count` random cards of `opponent`'s
+/// hand are revealed, and those with the name are discarded, still revealed. The name comes first, so it is still asked when the hand
+/// is empty. Nebuchadnezzar (X cards) and Dementia Sliver (one) print it.
+pub fn name_and_discard_random_matches(g: &mut dyn Game, item: &StackItem, opponent: PlayerId, count: usize) -> Result<(), Suspend> {
+    let Some(name) = crate::effects::name_a_card(g, item, NameKind::ANY, None)? else { return Ok(()) };
+    g.end_sentence();
+    let shown = crate::cards_at_random_from_hand(g, opponent, count);
+    g.reveal(opponent, &shown);
+    g.end_sentence();
+    let matching: Vec<_> = shown.into_iter().filter(|&id| crate::library::object_has_name(g, id, name)).collect();
+    g.discard_revealed(&matching);
+    Ok(())
+}
+
 /// "You may put a [kind of] card from your hand or graveyard onto the battlefield" (CR 608.2d): the player's hand and graveyard
 /// shown together, up to one card `selection` allows taken from either, then put onto the battlefield under that player's
 /// control. Nothing is asked when both zones are empty. Unification and Bonny Pall, Clearcutter print it.

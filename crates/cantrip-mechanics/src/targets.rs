@@ -1479,6 +1479,14 @@ pub fn permanent_of_any_subtype(q: &dyn Query, asker: &Asker, t: Target, subtype
         && subtypes.iter().any(|&s| q.chars(id).has_subtype(words.subtype(s))))
 }
 
+fn sliver_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    permanent_of_any_subtype(q, asker, t, &[Subtype::Sliver])
+}
+
+/// "Target Sliver" (CR 115.1, 205.3m): a Sliver permanent on the battlefield, any controller's. Poultice Sliver, Crypt Sliver
+/// and Sliver Overlord print it; the Slivers they name are not only their controller's.
+pub const SLIVER: TargetSpec = target(sliver_filter);
+
 fn mount_or_vehicle_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     permanent_of_any_subtype(q, asker, t, &[Subtype::Mount, Subtype::Vehicle])
 }

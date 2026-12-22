@@ -20,6 +20,14 @@ pub fn counter_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
+/// "Gain control of target [permanent]" with no duration (CR 611.2a, 613.1b): the ability's controller keeps it whatever becomes of
+/// the source. Dack Fayden (artifact), Coveted Falcon (a permanent you own) and Sliver Overlord (Sliver) print it.
+pub fn gain_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.gain_control(item.object, object, item.controller, Duration::Indefinite);
+    Ok(())
+}
+
 /// "Gain control of target [permanent] for as long as you control this creature" (CR 611.2b): the ability's controller gains
 /// control of its first target for the uninterrupted `Duration::WhileSourceControlled` interval. Aladdin (artifact)
 /// and Thrull Champion (Thrull) print it.
@@ -71,6 +79,13 @@ pub fn look_at_top_put_any_lands_onto_the_battlefield_tapped_then_shuffle(g: &mu
 /// counters.
 pub fn enters_with_x_counters<const KIND: usize>(_: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     entering.counters[KIND] += entering.x as i32;
+    Ok(())
+}
+
+/// "As this [permanent] enters, choose a color" (CR 614.12a), any color, kept on the permanent (CR 607.2d); a color chosen for the
+/// mana it will add is `mana::aura_enters_choosing_a_color`'s. Prismatic Ward, Chromatic Armor, Psychic Allergy and Ward Sliver print it.
+pub fn enters_choosing_a_color(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    entering.chosen_color = Some(crate::choose_color(g, entering.controller, entering.object)?);
     Ok(())
 }
 
@@ -2142,6 +2157,23 @@ pub fn put_loyalty_counter_on_this(g: &mut dyn Game, item: &StackItem) -> Result
 pub fn add_one_mana_of_any_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let color = crate::choose_color(g, item.controller, item.object)?;
     g.add_mana(item.controller, color.mana(), 1);
+    Ok(())
+}
+
+/// "Each player discards a card" (CR 701.9, 101.4): each player still in the game chooses in turn order from the active player
+/// (APNAP) and the cards are discarded together; one with no card in hand does not discard. Liliana of the Veil, Mindlash Sliver and
+/// Geier Reach Sanitarium (after a draw) print it.
+pub fn each_player_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::each_discards_a_card(g, &players, item.object)?;
+    Ok(())
+}
+
+/// "Target player discards N cards at random" (CR 701.9b, 608.2b): the first target. Gwendlyn Di Corci and Mindwhip Sliver print it
+/// of one, Hymn to Tourach of two.
+pub fn target_player_discards_at_random<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    crate::discard_at_random(g, player, N);
     Ok(())
 }
 
