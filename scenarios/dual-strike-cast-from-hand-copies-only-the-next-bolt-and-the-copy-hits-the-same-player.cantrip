@@ -1,0 +1,60 @@
+# Dual Strike {R}{R} cast from hand on turn 3 (Mox Ruby and Mountain), then Lightning Bolt at Bot2 (Mountain): the delayed ability
+# (CR 603.7b) triggers on that Bolt, the copy (CR 707.10) is aimed at Bot2 again, so Bot2 takes 3 from each Bolt. A second Bolt the
+# same turn (Mox Ruby) is not copied: "when you next cast" triggers once. Bot2 goes 20 -> 14 -> 11.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain
+Dual Strike
+Lightning Bolt
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Dual Strike.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Delayed = Dual Strike
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+? Delayed.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 11
+Bot1.Graveyard.Count = 3
+Delayed.Count = 0

@@ -1,0 +1,54 @@
+# Dual Strike foretold on turn 1 for {2} (Mox Ruby and Mountain, CR 702.143a), cast from exile on turn 3 for its foretell cost {R}
+# (Mox Ruby), then Lightning Bolt at Bot2 (Mountain): the Bolt is copied and both hit Bot2 for 3 each. Exile is empty afterwards.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain
+Dual Strike
+Lightning Bolt
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dual Strike.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Exile.Dual Strike.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Delayed = Dual Strike
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Exile =
+Delayed.Count = 0
