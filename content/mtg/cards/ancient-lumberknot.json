@@ -1,0 +1,8 @@
+{
+  "name": "Ancient Lumberknot",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Treefolk",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power."
+}
