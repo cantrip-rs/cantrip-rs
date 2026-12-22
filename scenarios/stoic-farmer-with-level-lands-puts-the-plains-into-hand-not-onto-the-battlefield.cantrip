@@ -1,0 +1,60 @@
+# Stoic Farmer foretold on turn 1 for {2} (Mox Pearl and Mox Jet), cast from exile on turn 5 for {1}{W}. Bot1 and Bot2 each have
+# exactly two lands on resolution (Bot1 turns 1 and 3; Bot2 turns 2 and 4). No opponent controls MORE lands than Bot1, so the
+# tied count sends the basic Plains found to hand, not the battlefield. Temple Garden is a Forest Plains
+# but not basic, so the search refuses it.
+
+[Bot1 Deck]
+Stoic Farmer
+Mox Pearl
+Mox Jet
+Plains x12
+Temple Garden
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stoic Farmer.Foretell
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Exile.Stoic Farmer.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Temple Garden)
+Bot1.Search(Plains)
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Stoic Farmer.Power = 3
+Exile =
+Bot1.Revealed = Plains
+Bot1.Shuffles = 1
