@@ -1,0 +1,26 @@
+# Morgue Toad: "Sacrifice this creature: Add {U}{R}." Bot1 casts it on turn 1 off three Moxen and sacrifices it at once: two mana, one blue and one red, at once.
+# The pool holds exactly those two, and the toad is in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Morgue Toad
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Morgue Toad.Cast
+Bot1.Battlefield.Morgue Toad.Activate
+? Bot1.Mana = {U}{R}
+
+[Expect]
+Bot1.Graveyard = Morgue Toad

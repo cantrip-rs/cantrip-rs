@@ -1,0 +1,8 @@
+{
+  "name": "Morgue Toad",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Frog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: Add {U}{R}."
+}
