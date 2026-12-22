@@ -1,0 +1,70 @@
+# Madame Vastra "must be blocked if able" (CR 509.1c): once she attacks, the one creature able to block her, a Grizzly
+# Bears, must block her. On turn 5 Bot1 attacks with Vastra and a Hill Giant; the Bears blocking the Hill Giant instead
+# would leave Vastra unblocked while the Bears could block her, so that pair is refused. The Bears blocking Vastra is
+# accepted; the Hill Giant is then unblocked and deals 3 (Bot2 to 17). Vastra takes 2 and survives; the Bears take 3 and
+# die.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Madame Vastra
+Island
+Island
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Madame Vastra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Madame Vastra > Bot2; Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Grizzly Bears > Hill Giant)
+Bot2.Block(Grizzly Bears > Madame Vastra)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 2
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Madame Vastra.Toughness = 3
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Life = 17
