@@ -1,0 +1,12 @@
+{
+  "name": "Khorvath Brightflame",
+  "manaCost": "{5}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Partner with Sylvia Brightspear (When this creature enters, target player may put Sylvia into their hand from their library, then shuffle.)\nFlying, haste\nKnights your team controls have flying and haste.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
