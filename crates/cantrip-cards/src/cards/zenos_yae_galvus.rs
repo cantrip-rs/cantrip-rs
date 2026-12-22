@@ -56,18 +56,12 @@ fn chosen_player_loses(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired
     }
 }
 
-/// "... you win the game." (CR 104.2b.)
-fn you_win(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.win_game(item.controller);
-    Ok(())
-}
-
 /// Flying is a core keyword read from its characteristics.
 pub static BACK: CardDef = CardDef {
     as_transforms: Some(choose_rival),
     abilities: &[triggered(
         when_asked(EventMask::GAME_OVER, chosen_player_loses),
-        you_win,
+        effects::you_win_the_game,
         "Burning Chains — When the chosen player loses the game, you win the game.",
     )],
     ..oracle::SHINRYU_TRANSCENDENT_RIVAL

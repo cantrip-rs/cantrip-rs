@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{artifacts_you_control, triggers};
+use cantrip_mechanics::{artifacts_you_control, effects, triggers};
 use cantrip_oracle as oracle;
 
 /// "Gain control of all artifacts that player controls." (CR 613.1b, 611.2a, 611.2c): "that player" is the player the
@@ -20,12 +20,6 @@ fn twenty_artifacts(q: &dyn Query, asker: &Asker) -> bool {
     artifacts_you_control(q, asker.controller) >= 20
 }
 
-/// "You win the game." (CR 104.2b).
-fn win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.win_game(item.controller);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -35,7 +29,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             triggers::YOUR_UPKEEP,
-            win_the_game,
+            effects::you_win_the_game,
             "At the beginning of your upkeep, if you control twenty or more artifacts, you win the game.",
         )
         .condition(twenty_artifacts),
