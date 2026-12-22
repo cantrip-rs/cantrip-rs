@@ -45,7 +45,7 @@ pub static CARD: CardDef = CardDef {
             at_your_next_upkeep_about_what_it_became,
             "When this creature dies, you may return it to the battlefield under its owner's control at the beginning of your next upkeep.",
         ),
-        delayed_trigger(may_return_it, "At the beginning of your next upkeep, you may return it to the battlefield under its owner's control."),
+        delayed_trigger(may_return_it, "You may return it to the battlefield under its owner's control at the beginning of your next upkeep."),
     ],
     // "As long as Breathkeeper Seraph is paired with another creature, each of those creatures has ..." (CR 702.95b pairs them;
     // CR 613.1f, layer 6).
