@@ -1,0 +1,45 @@
+# Gruul Beastmaster: riot choice of a +1/+1 counter (CR 702.136a) makes it 3/3. Its attack trigger refuses itself as the target ("another",
+# CR 115.1) and takes the Memnite: the Memnite gets +X/+0 with X the Beastmaster's power, 3 (CR 608.2h), so it is a 4/1 until end of turn.
+# Only the 3/3 Beastmaster attacks, unblocked: Bot2 goes from 20 to 17. The Ornithopter (0 power) gets nothing.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Gruul Beastmaster
+Memnite
+Ornithopter
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gruul Beastmaster.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Gruul Beastmaster > Bot2)
+! Bot1.Target(Gruul Beastmaster)
+Bot1.Target(Memnite)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Gruul Beastmaster.Power = 3
+
+[Expect]
+Bot2.Life = 17
