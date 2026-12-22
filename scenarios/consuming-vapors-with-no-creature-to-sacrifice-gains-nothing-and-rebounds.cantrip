@@ -1,0 +1,52 @@
+# Consuming Vapors (CR 701.21a, 608.2h): "Target player sacrifices a creature of their choice. You gain life equal to that
+# creature's toughness." Bot2 controls no creature on turn 3, so nothing is sacrificed and there is no toughness to read:
+# Bot1 stays at 20. The spell still rebounds (CR 702.88a): on turn 5 Bot1's upkeep
+# casts it again at Bot1 itself, which sacrifices its Ornithopter (toughness 2) and gains 2 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Consuming Vapors
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Consuming Vapors.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield = Mox Jet; Mox Ruby; Mox Sapphire; Mox Emerald; Ornithopter
+? Exile.Count = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Exile.Count = 0
+? Bot1.Graveyard = Consuming Vapors; Ornithopter
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Exile.Count = 0
