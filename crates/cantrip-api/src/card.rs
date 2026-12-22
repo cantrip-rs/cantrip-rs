@@ -1776,6 +1776,7 @@ impl TriggeredDef {
         subject_chooses_targets: false,
         ward: false,
         flanking: false,
+        bushido: None,
         attack_option: None,
         attack_condition: None,
         cast_option: None,
@@ -2005,6 +2006,11 @@ pub struct TriggeredDef {
     pub ward: bool,
     /// A flanking ability (CR 702.25a): "a creature without flanking" asks whether a creature has one (`Query::triggered_ability`).
     pub flanking: bool,
+    /// The N of a bushido ability (CR 702.45a), read from the game: a printed number, or one the text counts ("where X is the
+    /// number of attacking creatures", Fumiko the Lowblood). None for any other ability. The ability's own effect and what
+    /// counts "each point of bushido it has" (Takeno, Samurai General, in layer 7c) read this one number, so it is asked of
+    /// the state, which both see, and of the object that has the ability.
+    pub bushido: Option<fn(&GameState, ObjectId) -> u32>,
     /// The optional cost to attack (CR 508.1g) this ability is linked to (CR 607.2h): enlist's (CR 702.154a-b), or "you may
     /// exert this creature as it attacks" (CR 701.43d). The static ability that offers the cost and this "when you do"
     /// ability are kept as one, so each instance of the pair offers its own cost and triggers only on its own payment (CR

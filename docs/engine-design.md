@@ -5621,7 +5621,9 @@ The cumulative-upkeep factory tags its `TriggeredDef` with a compact
 `KeywordFamily` (Balduvian Shaman's "doesn't have cumulative upkeep"). Queries inspect current layered ability references;
 labels and callback identity are never classifiers. Shared factories also tag
 instances granted from a card's delayed list. An Oracle-consistency test holds
-all implemented printed keywords to those tags. No historical counts or
+all implemented printed keywords to those tags. Bushido's tag is its number, `TriggeredDef::bushido`, a function of the state
+and the creature: the ability's effect and what counts "each point of bushido it has" (`bushido::points`; Takeno, Samurai
+General, in layer 7c) read the one number. No historical counts or
 per-object family collections are stored.
 ### Random discard as a cost
 
