@@ -1,0 +1,67 @@
+# Puppeteer Clique's "It gains haste" has no duration (CR 611.2a) and the exile waits for YOUR next end step (CR 603.7c). Bot2 Bolts its own
+# Memnite and then the Clique on turn 2. Persist returns the Clique (CR 702.79a), whose trigger takes Memnite during Bot2's turn. Memnite
+# outlives turn 2's end step, still has haste in Bot1's turn 3 and attacks for 1, and is exiled at the end step of turn 3.
+[Bot1 Deck]
+Puppeteer Clique
+Black Lotus
+Mox Jet
+Mox Jet
+Island x20
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Puppeteer Clique.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Puppeteer Clique)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Turn = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot2.Upkeep]
+[Expect]
+Stack.Count = 0
+Exile = Memnite
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Puppeteer Clique.Counters.MinusOneMinusOne = 1
