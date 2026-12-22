@@ -1,0 +1,59 @@
+# Illuminator Virtuoso: "the target of a spell". Bot1 equips Basilisk Collar to the Virtuoso: that is an ability, so nothing
+# triggers and the equip ability is alone on the stack. Then Bot1 casts Giant Growth on Memnite: a spell, but the Virtuoso is
+# not its target, so again nothing triggers.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Illuminator Virtuoso
+Basilisk Collar
+Memnite
+Giant Growth
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Illuminator Virtuoso.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Bot1.Battlefield.Illuminator Virtuoso)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Basilisk Collar.AttachedTo = Illuminator Virtuoso
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Illuminator Virtuoso.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Giant Growth
