@@ -2042,6 +2042,10 @@ pub enum AbilityDef {
     BlockAllowance(BlockAllowanceDef),
     /// Parameterized banding keyword (CR 702.22), held in the ordinary ability slots.
     BandsWithOthers(BandsWithOthersDef),
+    /// Absorb N (CR 702.64a), held in the ordinary ability slots: each instance the creature damage would be dealt to has is a
+    /// prevention effect of its own (CR 702.64c), whatever gave it and wherever that is now, which the core orders with the
+    /// other effects that would change the damage (CR 616.1). One of a card's `delayed` list, the ones it gives.
+    Absorb(AbsorbDef),
     /// A static ability an effect or another static ability gives an object that makes triggered abilities trigger an additional
     /// time (CR 603.2d, 613.1f): "Equipped creature has 'If a creature dying causes a triggered ability of this creature or an
     /// emblem you own to trigger, that ability triggers an additional time.'" It is one of a card's `delayed` list
@@ -2068,6 +2072,13 @@ pub type BandQuality = fn(&dyn Query, ObjectId) -> bool;
 #[derive(Clone, Copy)]
 pub struct BandsWithOthersDef {
     pub quality: BandQuality,
+    pub text: &'static str,
+}
+
+/// "Absorb N" (CR 702.64a): how much of the damage a source would deal to the creature at one time it prevents (CR 702.64b).
+#[derive(Clone, Copy)]
+pub struct AbsorbDef {
+    pub n: u32,
     pub text: &'static str,
 }
 
@@ -2120,6 +2131,7 @@ impl AbilityDef {
             AbilityDef::RegenerationBan(ban) => ban.text,
             AbilityDef::BlockAllowance(allowance) => allowance.text,
             AbilityDef::BandsWithOthers(bands) => bands.text,
+            AbilityDef::Absorb(absorb) => absorb.text,
             AbilityDef::TriggersAgain(again) => again.text,
             AbilityDef::GrantedWay(way) => way.text,
         }
@@ -3318,6 +3330,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::RegenerationBan(ban) => ban.text,
         AbilityDef::BlockAllowance(allowance) => allowance.text,
         AbilityDef::BandsWithOthers(bands) => bands.text,
+        AbilityDef::Absorb(absorb) => absorb.text,
         AbilityDef::TriggersAgain(again) => again.text,
         AbilityDef::GrantedWay(way) => way.text,
     }
@@ -5478,12 +5491,15 @@ pub struct CardTable {
     /// objects were given is looked for only when one might have been.
     pub grants_ways: Vec<bool>,
     pub any_granted_ways: bool,
+    /// Which cards list absorb to give (`AbilityDef::Absorb` in `delayed`): what a creature was given is looked for only when one
+    /// might have been.
+    pub grants_absorb: Vec<bool>,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
     pub resolved: Listeners,
-    /// Which cards have replacement or prevention effects of static abilities (CR 614, 615), and whether any does: events
-    /// look for sources only when one might be.
+    /// Which cards have replacement or prevention effects of static abilities (CR 614, 615), or list absorb to give
+    /// (`grants_absorb`), and whether any does: events look for sources only when one might be.
     pub replaces: Vec<bool>,
     pub any_replaces: bool,
     /// Which cards have a replacement effect of a static ability on mana a permanent tapped for mana produces (CR 106.12b,
@@ -6166,6 +6182,14 @@ impl CardTable {
             // A play rule given to an object is one ability, named by its place in `delayed`: never printed among its
             // abilities (a card prints its own in `play_rules`), and never an "as long as" holding others.
             assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::PlayRule(_))), "{}: a play rule a card prints is in its play_rules", card.name);
+            // Absorb is found among what cards list to give, on the battlefield or by a resolved effect (`replace::possible`): one a
+            // card has itself, or gives from another zone, would not be.
+            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::Absorb(_))), "{}: absorb is only given, from its delayed", card.name);
+            assert!(
+                !card.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_))) || card.statics.iter().all(|s| s.from == ZoneKind::Battlefield),
+                "{}: absorb is given from the battlefield",
+                card.name
+            );
             // Nor the other two that are only ever given, which a card prints in `additional_triggers` and `granted_ways`
             // (`layers::given_possible` looks for them among what cards list to give).
             assert!(
@@ -6334,7 +6358,9 @@ impl CardTable {
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
-        let replaces: Vec<bool> = cards.iter().map(|c| !c.replacements.is_empty() || !c.preventions.is_empty()).collect();
+        let grants_absorb: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_)))).collect();
+        let replaces: Vec<bool> =
+            cards.iter().zip(&grants_absorb).map(|(c, &absorb)| !c.replacements.is_empty() || !c.preventions.is_empty() || absorb).collect();
         let any_replaces = replaces.iter().any(|&r| r);
         let mana_replaces: Vec<bool> =
             cards.iter().map(|c| c.replacements.iter().any(|r| r.kind == ReplacementKind::ManaProduction)).collect();
@@ -6519,6 +6545,7 @@ impl CardTable {
             any_granted_additional_triggers,
             grants_ways,
             any_granted_ways,
+            grants_absorb,
             trigger_on_stack,
             resolved,
             replaces,
@@ -7042,7 +7069,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
         }
     }
 
@@ -7061,7 +7088,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
         }
     }
 

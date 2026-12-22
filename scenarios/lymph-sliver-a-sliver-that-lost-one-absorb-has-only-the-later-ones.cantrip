@@ -1,0 +1,51 @@
+# A Sliver has as many instances of absorb as it was given and kept (CR 613.7, 702.64a, 702.64c). Venser's Sliver under Frozen
+# in Ice has lost the first Lymph Sliver's absorb and has the second's, which entered later: 1 of Pyroclasm's 2 damage is
+# prevented, not 2. The Lymph Slivers have both and are dealt none.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lymph Sliver
+Venser's Sliver
+Frozen in Ice
+Lymph Sliver
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Lymph Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Venser's Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Frozen in Ice.Cast(Bot1.Battlefield.Venser's Sliver; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lymph Sliver.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pyroclasm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Venser's Sliver.Damage = 1
+Bot1.Battlefield.Lymph Sliver#1.Damage = 0
+Bot1.Battlefield.Lymph Sliver#2.Damage = 0
