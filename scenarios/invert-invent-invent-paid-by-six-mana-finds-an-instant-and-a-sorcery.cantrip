@@ -1,0 +1,55 @@
+# Invent, {4}{U}{R}: six mana, the four Moxen (blue, red, black, white: the generic part takes any) and two Islands. On turn 3 the Moxen and one
+# Island give five mana, which is short (CR 601.2f); the second Island is played only after that refusal, and then pays the sixth. Invent:
+# "Search your library for an instant card and/or a sorcery card, reveal them, put them into your hand, then shuffle" (CR 701.23, 701.23b):
+# at most one instant and at most one sorcery. Two instants (Lightning Bolt, Brainstorm) are refused; Lightning Bolt and Ancestral Anger
+# (sorcery) are found. Library: 20 -> 13 (opening hand) -> 12 (turn 3 draw) -> 10 (two found).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Invert // Invent
+Island
+Island
+Lightning Bolt
+Brainstorm
+Ancestral Anger
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Invert // Invent.Cast(Ability: Invent; Mana: short)
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Invert // Invent.Cast(Ability: Invent)
+! Bot1.Search(Lightning Bolt; Brainstorm)
+Bot1.Search(Lightning Bolt; Ancestral Anger)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 1
+Bot1.Revealed = Ancestral Anger; Lightning Bolt

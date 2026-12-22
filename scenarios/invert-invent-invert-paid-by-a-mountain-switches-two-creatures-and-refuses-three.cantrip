@@ -1,0 +1,55 @@
+# Invert, {U/R} (hybrid: blue or red pays), on turn 5 paid by the Mountain: "Switch the power and toughness of each of up to two target
+# creatures until end of turn" (CR 613.4d, 611.2a). Goblin Piker (2/1) becomes 1/2 and Memnite (1/1) stays 1/1 (switched, no change).
+# Three creature targets are refused: up to two (CR 115.1, 601.2c). Turn 3 the Mountain and an Island pay for Goblin Piker ({1}{R}).
+# Library: 20 -> 13 (opening hand) -> 12 (turn 3 draw) -> 11 (turn 5 draw).
+
+[Bot1 Deck]
+Mountain
+Memnite
+Goblin Piker
+Island
+Invert // Invent
+Island
+Mountain
+Island x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invert // Invent.Cast(Ability: Invert)
+! Bot1.Target(Goblin Piker; Bot1.Battlefield.Memnite; Bot2.Battlefield.Memnite)
+Bot1.Target(Goblin Piker; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 1
+? Bot1.Battlefield.Goblin Piker.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard.Count = 1

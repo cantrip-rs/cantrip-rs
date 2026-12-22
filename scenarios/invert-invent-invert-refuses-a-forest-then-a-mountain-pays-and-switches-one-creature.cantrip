@@ -1,0 +1,52 @@
+# Invert, {U/R} (hybrid: blue or red pays): a Forest is no blue or red source, so on turn 1 Invert is refused with the Forest alone, and again
+# with the Forest's green in the pool (CR 105.2b, 601.2f). On turn 5 a Mountain pays it and it switches one target: Goblin Piker (2/1)
+# becomes 1/2 until end of turn (CR 613.4d, 611.2a). Turn 3 the Forest and the Mountain pay for Goblin Piker ({1}{R}).
+# Library: 20 -> 13 (opening hand) -> 12 (turn 3 draw) -> 11 (turn 5 draw).
+
+[Bot1 Deck]
+Forest
+Mountain
+Goblin Piker
+Invert // Invent
+Mountain
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Invert // Invent.Cast(Ability: Invert; Mana: short)
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Invert // Invent.Cast(Ability: Invert; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Invert // Invent.Cast(Ability: Invert)
+Bot1.Target(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 1
+? Bot1.Battlefield.Goblin Piker.Toughness = 2
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
