@@ -1,0 +1,51 @@
+# Retrace (CR 702.81a): Waves of Aggression is in the graveyard, and Bot1 has five mana but only nonland cards in hand.
+# Retrace needs a land card to discard (CR 118.8), so the cast is refused. Nothing untaps, no phases are added, and the
+# card stays in the graveyard.
+
+[Bot1 Deck]
+Mountain
+Fanatical Firebrand
+Faithless Looting
+Waves of Aggression
+Sol Ring
+Plains
+Lightning Bolt
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Waves of Aggression; Mountain)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Count = 3
+! Bot1.Graveyard.Waves of Aggression.Cast(Cost: short)
+? Bot1.Graveyard.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Count = 5
+Bot2.Life = 20
