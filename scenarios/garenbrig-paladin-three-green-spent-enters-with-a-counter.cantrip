@@ -1,0 +1,31 @@
+# Garenbrig Paladin, adamant: "If at least three green mana was spent to cast this spell, this creature enters with a +1/+1 counter on it."
+# Black Lotus gives three green (and a Mox Ruby and Mox Jet the rest): three green spent, so a 5/5 with one counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Garenbrig Paladin
+Forest x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Garenbrig Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Garenbrig Paladin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Garenbrig Paladin.Power = 5
+Bot1.Battlefield.Garenbrig Paladin.Toughness = 5
+Bot1.Mana =
