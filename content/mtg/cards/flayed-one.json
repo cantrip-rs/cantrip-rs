@@ -1,0 +1,11 @@
+{
+  "name": "Flayed One",
+  "manaCost": "{2}{B}",
+  "type": "Artifact Creature — Necron",
+  "power": 4,
+  "toughness": 1,
+  "oracleText": "Lifelink\nFlesh Flayer — When this creature enters, mill three cards.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
