@@ -1,0 +1,30 @@
+# Fanning the Flames: "Buyback {3}. Fanning the Flames deals X damage to any target." X and the buyback are both announced (CR
+# 601.2b, 702.27a): X 2 with buyback is {2}{R}{R} and {3}, seven mana. Bot2 is dealt 2 damage, not 3,
+# and the card returns to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Fanning the Flames
+Mountain x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanning the Flames.Cast(Bot2; Kicked: 1; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand = Fanning the Flames; Mountain; Mountain; Mountain
+Bot1.Graveyard = Black Lotus; Black Lotus
