@@ -1,0 +1,51 @@
+# Suicidal Charge (CR 514.2): the -1/-1 lasts until end of turn, so on Bot1's turn 5 Bot2's surviving Ornithopter is back to 0/2 and no longer has to attack.
+# The enchantment is gone once sacrificed: the -1/-1 is not tied to it, and it ends with the turn (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Suicidal Charge
+Ornithopter
+Swamp
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Suicidal Charge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Suicidal Charge.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Suicidal Charge = (absent)

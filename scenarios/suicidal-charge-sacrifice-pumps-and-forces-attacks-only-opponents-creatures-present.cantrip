@@ -1,0 +1,60 @@
+# Suicidal Charge (CR 701.21a, 611.2c, 508.1d): Bot1 sacrifices it on Bot2's turn 4. Bot2's Memnite (1/1) dies to -1/-1, and its Ornithopter (0/2) becomes -1/1 and must attack this turn.
+# Bot2's Memnite cast after the sacrifice gets no -1/-1 and stays a 1/1 (CR 611.2c). Bot1's own Ornithopter stays 0/2 (opponents only).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Suicidal Charge
+Ornithopter
+Swamp
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Suicidal Charge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Suicidal Charge.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Ornithopter > Bot1)
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Power = -1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Suicidal Charge = (absent)
+Bot1.Life = 20

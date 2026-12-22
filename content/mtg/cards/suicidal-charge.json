@@ -1,0 +1,6 @@
+{
+  "name": "Suicidal Charge",
+  "manaCost": "{3}{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "Sacrifice this enchantment: Creatures your opponents control get -1/-1 until end of turn. Those creatures attack this turn if able."
+}
