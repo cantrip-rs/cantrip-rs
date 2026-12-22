@@ -1,0 +1,71 @@
+# Morkrut Banshee: "Morbid — When this creature enters, if a creature died this turn, target creature gets -4/-4 until end of turn." Bot2's Memnite dies to
+# Lightning Bolt on turn 5, and Morkrut Banshee is cast for {3}{B}{B} from Black Lotus (BBB) and two Moxen; its trigger targets Bot2's Canyon Crab, a
+# 0/5 that survives with toughness 1 and whose power shows the -4 (CR 603.3d, 603.4, 700.4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Morkrut Banshee
+Island x13
+
+[Bot2 Deck]
+Island
+Island
+Memnite
+Canyon Crab
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Canyon Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Morkrut Banshee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Canyon Crab)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Canyon Crab.Power = -4
+Bot2.Battlefield.Canyon Crab.Toughness = 1
+Bot1.Battlefield.Morkrut Banshee.Power = 4
