@@ -1,0 +1,58 @@
+# Yannik, Scavenging Sentinel (CR 109.1, 601.2c): the creature exiled is "another creature you control", chosen as the
+# ability resolves. Bot2's Ornithopter and Yannik itself are refused; Bot1's Drover Grizzly is accepted and exiled.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Drover Grizzly
+Plains
+Yannik, Scavenging Sentinel
+Forest
+Plains x14
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drover Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yannik, Scavenging Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+! Bot1.Choose(Yannik, Scavenging Sentinel)
+Bot1.Choose(Drover Grizzly)
+Bot1.Divide(Yannik, Scavenging Sentinel: 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Power = 7

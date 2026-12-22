@@ -1,0 +1,60 @@
+# Yannik, Scavenging Sentinel (CR 601.2d, 608.2h): Bot1 exiles Ornithopter, whose power is 0, so the "when you do" ability
+# has X = 0. Each target would need at least one counter, so there is no target, and Yannik stays 3/3 once it resolves.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Drover Grizzly
+Plains
+Yannik, Scavenging Sentinel
+Forest
+Plains x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drover Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yannik, Scavenging Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Power = 3
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Toughness = 3

@@ -1,0 +1,37 @@
+# Partner with Nikara, Lair Scavenger (CR 702.124j): Bot1 targets itself, cannot take the Memnite, reveals Nikara, Lair
+# Scavenger and puts it into its hand, then shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Yannik, Scavenging Sentinel
+Island x4
+Memnite
+Nikara, Lair Scavenger
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yannik, Scavenging Sentinel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Memnite)
+Bot1.Search(Nikara, Lair Scavenger)
+? Bot1.Revealed = Nikara, Lair Scavenger
+
+[Expect]
+Bot1.Hand.Nikara, Lair Scavenger.Power = 2
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

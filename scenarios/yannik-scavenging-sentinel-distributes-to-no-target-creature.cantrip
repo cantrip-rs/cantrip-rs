@@ -1,0 +1,62 @@
+# Yannik, Scavenging Sentinel (CR 601.2d, 603.12): the reflexive ability's "any number of target creatures" allows no target
+# at all, so Bot1 chooses none, Drover Grizzly's 4 power is distributed to nothing, and Yannik stays 3/3 with Ornithopter
+# untouched.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Drover Grizzly
+Plains
+Yannik, Scavenging Sentinel
+Forest
+Plains x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drover Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yannik, Scavenging Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Drover Grizzly)
+Bot1.Divide()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Yannik, Scavenging Sentinel.Power = 3
