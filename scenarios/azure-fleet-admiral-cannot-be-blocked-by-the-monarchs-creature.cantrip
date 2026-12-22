@@ -1,0 +1,63 @@
+# Bot1 casts Azure Fleet Admiral on turn 1 and becomes the monarch. On turn 2 Bot2 casts Ornithopter and Court of Grace and becomes
+# the monarch, so on turn 3 Bot2's Ornithopter, a creature the monarch controls, cannot block the Admiral (CR 509.1b). Bot2 takes 3
+# combat damage and Bot1 becomes the monarch again.
+[Bot1 Deck]
+Azure Fleet Admiral
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Pearl
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Court of Grace
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Ornithopter
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Azure Fleet Admiral.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Court of Grace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Azure Fleet Admiral > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Azure Fleet Admiral)
+[T3 Bot1.Main2]
+
+[Expect]
+Monarch = Bot1
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter.Power = 0
