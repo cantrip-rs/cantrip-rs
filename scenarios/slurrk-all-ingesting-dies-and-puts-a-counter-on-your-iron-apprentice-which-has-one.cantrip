@@ -1,0 +1,68 @@
+# Slurrk enters with five +1/+1 counters (5/5). Bot2's two Flame Slashes (8 damage in one turn) kill it. Its trigger ("Slurrk or another
+# creature you control dies, if it had a +1/+1 counter on it") puts a +1/+1 counter on each creature Bot1 controls with one: Iron
+# Apprentice, which entered with one (1/1 becomes 2/2).
+
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Forest
+Black Lotus
+Iron Apprentice
+Slurrk, All-Ingesting
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Mountain
+Flame Slash
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Iron Apprentice.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Slurrk, All-Ingesting.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Slurrk, All-Ingesting)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Slurrk, All-Ingesting)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Iron Apprentice.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Iron Apprentice.Power = 2
+Bot1.Battlefield.Iron Apprentice.Toughness = 2

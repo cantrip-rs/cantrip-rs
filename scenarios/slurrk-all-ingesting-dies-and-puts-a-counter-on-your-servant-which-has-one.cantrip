@@ -1,0 +1,66 @@
+# Servant of the Scale is a creature that is not an artifact, with one +1/+1 counter. Slurrk dies to two Flame Slashes, and its trigger puts
+# a +1/+1 counter on the Servant: it has two.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Servant of the Scale
+Black Lotus
+Slurrk, All-Ingesting
+Swamp
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Mountain
+Flame Slash
+Flame Slash
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Slurrk, All-Ingesting.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Slurrk, All-Ingesting.Counters.PlusOnePlusOne = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Slurrk, All-Ingesting)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Slurrk, All-Ingesting)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2
