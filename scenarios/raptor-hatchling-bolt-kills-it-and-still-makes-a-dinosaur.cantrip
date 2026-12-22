@@ -1,0 +1,44 @@
+# Raptor Hatchling (1/1, {1}{R}) cast on turn 1 with Mox Ruby and Mox Jet. Lightning Bolt kills it on turn 2 (CR 704.5g), and enrage
+# (CR 113.7a) still creates a 3/3 green Dinosaur token with trample, which is on the battlefield after the trigger resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Raptor Hatchling
+Island x4
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raptor Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Raptor Hatchling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dinosaur Token.Power = 3
+
+[Expect]
+Bot1.Graveyard = Raptor Hatchling
+Bot1.Battlefield.Dinosaur Token.Power = 3
+Bot1.Battlefield.Dinosaur Token.Toughness = 3
+Bot1.Battlefield.Dinosaur Token#2 = (absent)
+Bot1.Battlefield.Dinosaur Token.Colors = Green
+Bot1.Battlefield.Dinosaur Token.Subtypes = Dinosaur
+Bot1.Battlefield.Dinosaur Token.Keywords = Trample

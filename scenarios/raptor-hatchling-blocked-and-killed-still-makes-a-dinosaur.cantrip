@@ -1,0 +1,43 @@
+# Raptor Hatchling (1/1) attacks on turn 3 and Llanowar Elves (1/1) blocks: both die at once (CR 510.2, 704.5g). Enrage still
+# creates the 3/3 green trample Dinosaur token, one token for the one damage event.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Raptor Hatchling
+Island x4
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raptor Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Raptor Hatchling > Bot2)
+Bot2.Block(Llanowar Elves > Raptor Hatchling)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dinosaur Token.Power = 3
+
+[Expect]
+Bot1.Graveyard = Raptor Hatchling
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Dinosaur Token.Power = 3
+Bot1.Battlefield.Dinosaur Token#2 = (absent)
