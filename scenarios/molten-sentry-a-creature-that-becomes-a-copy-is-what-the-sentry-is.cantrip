@@ -1,0 +1,41 @@
+# Molten Sentry (the ruling; CR 707.2): Mirrorweave makes Memnite, already on the battlefield, a copy of the 5/2 with haste. It does not enter, so no coin is
+# flipped (the only face given was the Sentry's own).
+
+[Bot1 Deck]
+Molten Sentry
+Mirrorweave
+Memnite
+Black Lotus
+Black Lotus
+Mountain
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Sentry.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mirrorweave.Cast(Bot1.Battlefield.Molten Sentry)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Molten Sentry; Molten Sentry; Mountain; Mox Pearl
+Bot1.Battlefield.Molten Sentry#1.Power = 5
+Bot1.Battlefield.Molten Sentry#2.Power = 5
+Bot1.Battlefield.Molten Sentry#2.Keywords = Haste
