@@ -1,0 +1,42 @@
+# Violent Eruption's madness cost is {1}{R}{R} (CR 702.35a): Faithless Looting is paid with Mountain's {R}; Mountain's {R}, Mox Ruby's {R}
+# and Mox Jet's generic mana pay exactly {1}{R}{R}. The division is announced for 4 to Bot2 alone: Bot2 goes to 16.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Faithless Looting
+Violent Eruption
+Island x16
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Violent Eruption; Island)
+Bot1.Accept
+Bot1.Divide(Bot2: 4)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Violent Eruption; Faithless Looting; Island
+Bot2.Life = 16
+Exile.Count = 0

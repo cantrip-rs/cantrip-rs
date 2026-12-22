@@ -1,0 +1,51 @@
+# Violent Eruption's shares are fixed as it is cast (CR 601.2d, 608.2b): 2 to Bot2's Memnite, 1 to its Kraken Hatchling and 1 to Bot2.
+# Bot2 returns Memnite to its hand with Unsummon in response; the other targets still take 1 each, and Memnite's 2 go nowhere.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mountain
+Violent Eruption
+Island x17
+
+[Bot2 Deck]
+Memnite
+Mox Sapphire
+Kraken Hatchling
+Island
+Unsummon
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Violent Eruption.Cast
+Bot1.Divide(Bot2.Battlefield.Memnite: 2; Bot2.Battlefield.Kraken Hatchling: 1; Bot2: 1)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Kraken Hatchling.Damage = 1
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Island; Kraken Hatchling; Mox Sapphire
