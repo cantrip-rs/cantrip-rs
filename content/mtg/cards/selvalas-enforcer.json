@@ -1,0 +1,8 @@
+{
+  "name": "Selvala's Enforcer",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Parley — When this creature enters, each player reveals the top card of their library. For each nonland card revealed this way, put a +1/+1 counter on this creature. Then each player draws a card."
+}

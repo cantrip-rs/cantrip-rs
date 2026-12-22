@@ -1,0 +1,36 @@
+# Selvala's Enforcer ({3}{G}) 2/2: "When this creature enters, each player reveals the top card of their library. For each nonland card revealed
+# this way, put a +1/+1 counter on this creature. Then each player draws a card." Bot1 reveals Savannah Lions and Bot2 an Island: one
+# counter, so it is 3/3, and each player draws.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Selvala's Enforcer
+Savannah Lions x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selvala's Enforcer.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Mox Jet; Selvala's Enforcer
+Bot1.Battlefield.Selvala's Enforcer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Selvala's Enforcer.Power = 3
+Bot1.Battlefield.Selvala's Enforcer.Toughness = 3
+Bot1.Hand = Savannah Lions; Savannah Lions; Savannah Lions
+Bot2.Library.Count = 12
