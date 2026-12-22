@@ -1,0 +1,6 @@
+{
+  "name": "Dead Revels",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Spectacle {1}{B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nReturn up to two target creature cards from your graveyard to your hand."
+}
