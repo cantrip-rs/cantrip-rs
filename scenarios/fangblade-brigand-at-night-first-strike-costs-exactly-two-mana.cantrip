@@ -1,0 +1,53 @@
+# Fangblade Brigand at night, the back's {1}{R} ability (CR 602.2, 611.2a, 702.7, 702.145c): Bot2 casts no spell on turn 2, so turn 3 is night
+# and the Brigand has turned over into Fangblade Eviscerator (4/5, Nightbound). On turn 3 Bot1 has one untapped Mountain, so the {1}{R} ability
+# is refused; then a second Mountain is played and both are tapped for exactly {1}{R}. The Eviscerator is 5/5 and unblocked: Bot2 takes 5 (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Fangblade Brigand
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x24
+
+[Bot2 Deck]
+Forest x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fangblade Brigand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? DayNight = Night
+? Bot1.Battlefield.Fangblade Eviscerator.Power = 4
+! Bot1.Battlefield.Fangblade Eviscerator.Activate(Ability: {1}{R}, Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Fangblade Eviscerator.Activate(Ability: {1}{R})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fangblade Eviscerator.Power = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Fangblade Eviscerator > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+DayNight = Night
+Bot2.Life = 15
+Bot1.Battlefield.Fangblade Eviscerator.Power = 5
+Bot1.Battlefield.Fangblade Eviscerator.Transformed = true
