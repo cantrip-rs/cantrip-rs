@@ -1917,6 +1917,19 @@ fn creature_card_with_mana_value_2_or_less_in_your_graveyard_filter(q: &dyn Quer
 /// the Dead, Timely Hordemate, Ojutai's Command and Silverquill Command print it.
 pub const CREATURE_CARD_WITH_MANA_VALUE_2_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_mana_value_2_or_less_in_your_graveyard_filter);
 
+/// "Target creature card with power `N` or less from your graveyard" (CR 115.1, 208.1): a creature card in the asker's own
+/// graveyard whose power, as it is there, is at most `N` (a characteristic-defining ability's included, as Tarmogoyf's). Reveillark
+/// and Smile at Death ask for it at 2, Vesperlark at 1.
+pub fn creature_card_with_power_at_most_in_your_graveyard<const N: i32>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Creature]) && matches!(t, Target::Object(id) if q.chars(id).power.is_some_and(|p| p <= N))
+}
+
+/// "Target creature card with power 2 or less from your graveyard". Reveillark and Smile at Death print it.
+pub const CREATURE_CARD_WITH_POWER_2_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_power_at_most_in_your_graveyard::<2>);
+
+/// "Target creature card with power 1 or less from your graveyard". Vesperlark prints it.
+pub const CREATURE_CARD_WITH_POWER_1_OR_LESS_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_with_power_at_most_in_your_graveyard::<1>);
+
 fn instant_or_sorcery_card_with_mana_value_3_or_less_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     card_in_your_graveyard_with_mana_value_at_most(q, asker, t, &[CardType::Instant, CardType::Sorcery], 3)
 }
