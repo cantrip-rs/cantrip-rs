@@ -1,0 +1,49 @@
+# Manaweft Sliver: "Sliver creatures you control have "{T}: Add one mana of any color."" (CR 613.1f, layer 6; CR 605.1a: a mana ability,
+# so no stack). The Manaweft itself has it, but only from turn 3 (CR 302.6: it came under Bot1's control on turn 1, so on turn 3 it is no
+# longer summoning sick and can tap). Memnite is no Sliver; Bot2's Metallic Sliver is a Sliver Bot1 does not control, so neither taps.
+
+[Bot1 Deck]
+Black Lotus
+Manaweft Sliver
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Metallic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Manaweft Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Manaweft Sliver.Activate(Color: Blue)
+! Bot1.Battlefield.Memnite.Activate(Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Metallic Sliver.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Manaweft Sliver.Activate(Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Memnite.Activate(Color: Blue)
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Metallic Sliver.Activate(Color: Blue)
+
+[Expect]
+Bot1.Battlefield.Manaweft Sliver.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Metallic Sliver.Tapped = false
