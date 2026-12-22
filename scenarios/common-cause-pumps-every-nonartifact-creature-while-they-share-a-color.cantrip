@@ -1,0 +1,79 @@
+# Common Cause: "Nonartifact creatures get +2/+2 as long as they all share a color" (CR 105.2), both players' creatures alike. White
+# Savannah Lions, green and white Watchwolf and white Suntail Hawk share white, and Watchwolf's green does no harm (the ruling).
+# Memnite is an artifact creature: it neither gets the bonus nor stops it by being colorless. Bot2's green Grizzly Bears shares green
+# with Watchwolf alone, so it ends the bonus for all of them.
+
+[Bot1 Deck]
+Black Lotus
+Common Cause
+Plains
+Savannah Lions
+Mox Pearl
+Mox Emerald
+Watchwolf
+Island x10
+
+[Bot2 Deck]
+Plains
+Suntail Hawk
+Memnite
+Forest
+Grizzly Bears
+Mox Emerald
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Common Cause.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Suntail Hawk.Power = 3
+? Bot2.Battlefield.Suntail Hawk.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Savannah Lions.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Watchwolf.Power = 5
+? Bot1.Battlefield.Watchwolf.Toughness = 5
+? Bot2.Battlefield.Suntail Hawk.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Watchwolf.Power = 3
+Bot2.Battlefield.Suntail Hawk.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1
