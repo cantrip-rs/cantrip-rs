@@ -1,0 +1,8 @@
+{
+  "name": "Isu the Abominable",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Snow Creature — Yeti",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "You may look at the top card of your library any time.\nYou may play snow lands and cast snow spells from the top of your library.\nWhenever another snow permanent you control enters, you may pay {G}, {W}, or {U}. If you do, put a +1/+1 counter on Isu."
+}
