@@ -184,19 +184,14 @@ fn enters_as_aura(cx: &Cx, m: &ops::Moving) -> bool {
     cx.card(ops::entering_card(cx, &e)).enchant.is_some() || e.becomes.is_some_and(|b| b.what.aura)
 }
 
-/// Auras entering without being cast choose what they enchant, in turn order (CR 303.4f, 101.4); a choice made for
-/// one is no target (hexproof does not matter), and an Aura with nothing to enchant does not enter (CR 303.4g). A card an
+/// Auras entering under one player without being cast choose what they enchant (CR 303.4f), several players' in turn order (CR
+/// 101.4, `ops::players_in_turn`); a choice made for one is no target (hexproof does not matter), and an Aura with nothing to enchant does not enter (CR 303.4g). A card an
 /// effect puts there as an Aura (`EntersAs::aura`) is one as it enters. `entering` is all that moves with them.
 pub fn choose_aura_hosts(cx: &mut Cx, moves: &mut Vec<ops::Moving>, entering: &[ObjectId]) -> R<()> {
-    let mut auras: Vec<usize> = (0..moves.len()).filter(|&i| enters_as_aura(cx, &moves[i])).collect();
+    let auras: Vec<usize> = (0..moves.len()).filter(|&i| enters_as_aura(cx, &moves[i])).collect();
     if auras.is_empty() {
         return Ok(());
     }
-    let apnap: Vec<PlayerId> = cx.s().apnap().collect();
-    auras.sort_by_key(|&i| {
-        let controller = moves[i].entering.map(|e| e.controller);
-        apnap.iter().position(|&p| Some(p) == controller)
-    });
     let mut dropped = Vec::new();
     for i in auras {
         let Some(mut e) = moves[i].entering else { continue };
