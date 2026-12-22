@@ -3873,6 +3873,16 @@ pub fn that_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) 
     Ok(())
 }
 
+/// "That player loses `N` life and you gain `N` life" (CR 119.3, 608.2c): the player a trigger fired about
+/// (`Fired::about(Target::Player(..))`) loses the life, then the ability's controller gains it whether or not the loss happened.
+/// Kambal, Consul of Allocation and Knights of the Black Rose print it.
+pub fn that_player_loses_life_you_gain_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Player(player) = item.subject else { return Ok(()) };
+    g.lose_life(player, N);
+    g.gain_life(item.controller, N);
+    Ok(())
+}
+
 /// "Remove all counters from `permanent`" (CR 122.1, 122.8): every kind it has, all of each. Vampire Hexmage (a target) and
 /// Enchanted River's Grasp (the enchanted creature) print it.
 pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) {
@@ -4210,6 +4220,16 @@ pub fn exile_each_opponents_graveyard(g: &mut dyn Game, controller: PlayerId) {
         cards.extend(g.state().graveyard_cards(opponent));
     }
     g.exile_all(&cards);
+}
+
+/// "For each [permanent] exiled this way, its controller draws a card" (CR 608.2h, 121.2c), after `exiled`, what
+/// `Game::exile_all` of `permanents` returned: in turn order each player draws for those they last controlled that did reach
+/// exile, tokens too. King Solomon's Frogs and Martyr's Cry print it.
+pub fn each_ones_controller_draws(g: &mut dyn Game, permanents: &[ObjectId], exiled: &[ObjectId]) {
+    for player in g.state().apnap().collect::<Vec<_>>() {
+        let count = permanents.iter().filter(|&&p| g.obj(p).became.is_some_and(|b| exiled.contains(&b)) && g.controller(p) == player).count();
+        g.draw(player, count as u32);
+    }
 }
 
 /// "Exile target player's graveyard" (CR 406.2, 701.13): every card in the graveyard of the ability's first target player in
