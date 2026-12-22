@@ -1,0 +1,6 @@
+{
+  "name": "Stitch in Time",
+  "manaCost": "{1}{U}{R}",
+  "type": "Sorcery",
+  "oracleText": "Flip a coin. If you win the flip, take an extra turn after this one."
+}
