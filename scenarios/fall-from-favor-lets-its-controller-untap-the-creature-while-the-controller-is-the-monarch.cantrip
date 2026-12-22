@@ -1,0 +1,61 @@
+# Fall from Favor: Bot1 enchants its own Ornithopter on turn 5 and becomes the monarch, so the creature is tapped. At Bot1's turn-7 untap step
+# Bot1 is the monarch, so the enchanted creature is not held back and untaps.
+[Bot1 Deck]
+Fall from Favor
+Island
+Island
+Island
+Ornithopter
+Plains
+Plains
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Fall from Favor.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+
+[Expect]
+Monarch = Bot1
+Bot1.Battlefield.Ornithopter.Tapped = false
