@@ -1289,6 +1289,13 @@ pub static INSECT: CardDef = CardDef {
     ..token!(Insect)
 };
 
+/// "Create [COUNT] 1/1 green Insect creature tokens" (CR 111.1): every token is made at once, under the ability's controller. It of
+/// the Horrid Swarm makes two when it is cast; Ant-Man, Colony Commander, Scute Swarm and Springheart Nantuko make one.
+pub fn create_insects<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &INSECT, COUNT)?;
+    Ok(())
+}
+
 /// The 1/1 black and green Insect creature token with flying (CR 111.4, 205.3m). The Swarmweaver and Infestation Sage make it.
 pub static INSECT_BLACK_GREEN_FLYING: CardDef = CardDef {
     // Black and green: bits 2 and 4 of W, U, B, R, G.

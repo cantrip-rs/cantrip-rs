@@ -28,17 +28,12 @@ fn you_put_a_counter_on_a_creature(q: &dyn Query, source: ObjectId, event: &Even
     }
 }
 
-fn create_an_insect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::INSECT, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ATTACKS, |g, item| effects::may_pay_then_when_you_do(g, item, &CARD, cost("{1}"), &PAY), "Whenever Ant-Man attacks, you may pay {1}. When you do, put a +1/+1 counter on target creature."),
         triggered(
             when(EventMask::COUNTERS, you_put_a_counter_on_a_creature).each_counter(),
-            create_an_insect,
+            tokens::create_insects::<1>,
             "Whenever you put a +1/+1 counter on a creature, create a 1/1 green Insect creature token. This ability triggers only once each turn.",
         )
         .triggers_each_turn(1),

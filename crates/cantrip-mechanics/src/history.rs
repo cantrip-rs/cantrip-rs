@@ -160,7 +160,7 @@ pub fn cast_way_kind(q: &dyn Query, id: ObjectId) -> Option<WayKind> {
 /// Chameleon, Master of Disguise cast for his mayhem cost was not evoked, however his copy of Mulldrifter numbers its ways. What was
 /// paid stays paid whatever the permanent becomes (CR 400.7d): a dashed Ragavan that becomes a copy of Mardu Scout has haste, for no rule
 /// ties the question to the card that printed the cost, as CR 607.2i does that of an additional cost. Needs no history, so a static
-/// ability may ask it. Evoke, dash, impending and surge ask it.
+/// ability may ask it. Evoke, dash, impending, surge, spectacle and emerge ask it.
 pub fn cast_by_own_way(cards: &CardTable, obj: &Obj, kind: WayKind) -> bool {
     obj.cast_way > 0 && cards.get(obj.card).ways.get(obj.cast_way as usize - 1).is_some_and(|w| w.kind == kind)
 }
@@ -548,6 +548,18 @@ pub fn creatures_blocked_by_this_turn(q: &dyn Query, blocker: ObjectId) -> Vec<O
 /// entered this turn", The Wandering Emperor's, power-up's cost.
 pub fn entered_this_turn(history: History<'_>, permanent: ObjectId) -> bool {
     history.entered_this_turn(permanent)
+}
+
+/// `entered_this_turn` for a permanent's static ability that gives it something itself (Drownyard Behemoth). A permanent judged
+/// as it would exist on the battlefield (CR 614.12) has entered this turn too, though no event says so yet: it came under its
+/// controller's control this turn, and the history has no entry of it on any turn. One an opponent gained control of has one.
+pub fn itself_while_it_entered_this_turn(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let ever_entered = || {
+        let entries = EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield);
+        view.history().select(entries).any(|r| matches!(r.event, Event::ZoneChange { new, .. } if new == source))
+    };
+    source == affected
+        && (entered_this_turn(view.history(), source) || (view.state().obj(source).controlled_since == view.state().turn.number && !ever_entered()))
 }
 
 /// How many of `player`'s opponents have lost life this turn (spectacle's "an opponent lost life this turn", Drill
