@@ -1,0 +1,11 @@
+{
+  "name": "Daybreak Combatants",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, target creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}
