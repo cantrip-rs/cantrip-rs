@@ -1,0 +1,8 @@
+{
+  "name": "Two-Headed Giant",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Giant Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature attacks, flip two coins. If both coins come up heads, this creature gains double strike until end of turn. If both coins come up tails, this creature gains menace until end of turn."
+}

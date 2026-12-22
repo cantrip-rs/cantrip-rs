@@ -1,0 +1,37 @@
+# Two-Headed Giant: a head and a tail are neither both heads nor both tails, whichever comes first (turn 3 heads-tails, turn 5 tails-heads).
+
+[Bot1 Deck]
+Two-Headed Giant
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+1; 2; 2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Two-Headed Giant.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Two-Headed Giant > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Two-Headed Giant.Keywords = (absent)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Two-Headed Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Two-Headed Giant.Keywords = (absent)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12

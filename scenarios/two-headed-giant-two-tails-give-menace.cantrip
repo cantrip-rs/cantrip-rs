@@ -1,0 +1,38 @@
+# Two-Headed Giant: both coins tails give menace, so one creature cannot block it (CR 702.111b), and it deals its 4 once. The menace ends with the turn.
+
+[Bot1 Deck]
+Two-Headed Giant
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Dice]
+2; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Two-Headed Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Two-Headed Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Two-Headed Giant.Keywords = Menace
+[T3 Bot1.Blockers]
+! Bot2.Block(Memnite > Two-Headed Giant)
+Bot2.Block()
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Two-Headed Giant.Keywords = (absent)
