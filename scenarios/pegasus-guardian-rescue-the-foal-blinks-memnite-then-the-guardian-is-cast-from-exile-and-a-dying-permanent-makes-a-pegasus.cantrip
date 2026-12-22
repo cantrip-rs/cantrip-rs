@@ -1,0 +1,95 @@
+# Pegasus Guardian // Rescue the Foal (CR 716). Turn 3: Memnite attacks and is tapped. Turn 4 (Bot2's turn): Rescue the Foal
+# ({1}{W}, instant) exiles Pegasus Guardian and blinks Memnite, which returns untapped as a new object. Turn 5: Pegasus Guardian is
+# cast from exile for {5}{W} with six sources; no permanent left this turn, so no Pegasus at the end step. Turn 7: Lightning Bolt
+# kills Memnite, a permanent Bot1 controlled, so a 1/1 Pegasus token with flying comes at the end step. Bot2's Memnite cannot be the
+# target of Rescue the Foal.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Pegasus Guardian
+Plains
+Plains
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Hand.Pegasus Guardian.Cast(Bot2.Battlefield.Memnite; Ability: Rescue the Foal)
+Bot1.Hand.Pegasus Guardian.Cast(Bot1.Battlefield.Memnite; Ability: Rescue the Foal)
+Bot1.Pass
+Bot2.Pass
+? Exile = Pegasus Guardian
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Exile.Pegasus Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile.Count = 0
+? Bot1.Battlefield.Pegasus Guardian.Power = 3
+? Bot1.Battlefield.Pegasus Guardian.Toughness = 3
+? Bot1.Battlefield.Pegasus Guardian.Keywords = Flying
+? Bot1.Battlefield.Pegasus Token = (absent)
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pegasus Token = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Pegasus Token.Power = 1
+? Bot1.Battlefield.Pegasus Token.Toughness = 1
+? Bot1.Battlefield.Pegasus Token.Colors = White
+? Bot1.Battlefield.Pegasus Token.Keywords = Flying
+? Bot1.Battlefield.Pegasus Token.Subtypes = Pegasus
+
+[Expect]
+Bot1.Battlefield.Pegasus Guardian.Keywords = Flying
+Bot1.Battlefield.Pegasus Token.Keywords = Flying
+Bot1.Battlefield.Memnite = (absent)

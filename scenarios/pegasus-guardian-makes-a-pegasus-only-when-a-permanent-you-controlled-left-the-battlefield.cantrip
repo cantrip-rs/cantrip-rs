@@ -1,0 +1,78 @@
+# Pegasus Guardian cast from hand for {5}{W} on turn 3: a 3/3 with flying. No permanent left the battlefield that turn, so no
+# Pegasus comes at the end step. On turn 5 Lightning Bolt kills Bot2's Memnite, which Bot1 did not control: again none. On turn 7
+# the second Bolt kills Bot1's own Memnite, and a 1/1 white Pegasus token with flying comes at the end step.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Pegasus Guardian
+Plains
+Plains
+Lightning Bolt
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Pegasus Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Pegasus Guardian.Power = 3
+? Bot1.Battlefield.Pegasus Guardian.Toughness = 3
+? Bot1.Battlefield.Pegasus Guardian.Keywords = Flying
+
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Pegasus Token = (absent)
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Pegasus Token = (absent)
+
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Pegasus Token.Power = 1
+Bot1.Battlefield.Pegasus Token.Toughness = 1
+Bot1.Battlefield.Pegasus Token.Colors = White
+Bot1.Battlefield.Pegasus Token.Keywords = Flying
+Bot1.Battlefield.Pegasus Token.Subtypes = Pegasus
+Bot1.Battlefield.Pegasus Token#2 = (absent)
