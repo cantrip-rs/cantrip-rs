@@ -1,0 +1,56 @@
+# Copycrook: the same copy of Bot2's Guerrilla Gorilla, but the attack connive draws an Island and discards it, a land, so the copy gets no
+# counter: it stays a 2/2 and Bot2 takes 2 (20 to 18).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Copycrook
+Island
+Island
+Island
+Lightning Bolt
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Guerrilla Gorilla
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Guerrilla Gorilla.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Copycrook.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Guerrilla Gorilla > Bot2)
+Bot1.Choose(Island)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Guerrilla Gorilla.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Guerrilla Gorilla.Power = 2
+Bot1.Graveyard = Island; Black Lotus

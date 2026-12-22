@@ -1,0 +1,47 @@
+# Copycrook: "You may have this creature enter as a copy": with Grizzly Bears to copy, Bot1 declines. Copycrook enters as
+# itself, a 0/0, and is put into its owner's graveyard (CR 704.5f). Black Lotus and Mox Jet pay {2}{U}{U} exactly.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Copycrook
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Copycrook.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Copycrook; Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Grizzly Bears; Mox Jet
