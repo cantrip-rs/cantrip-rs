@@ -1,0 +1,30 @@
+# Toll of the Invasion {2}{B}: "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+# Amass Zombies 1." (CR 701.9a). Black Lotus makes BBB for the cost. Bot1 refuses a Mountain, chooses the Memnite; the Bolt and the
+# Mountains stay in Bot2's hand, and with no Army a 1/1 Zombie Army token is made.
+
+[Bot1 Deck]
+Black Lotus
+Toll of the Invasion
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Toll of the Invasion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mountain)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot2.Hand = Lightning Bolt; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Graveyard = Memnite
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Zombie

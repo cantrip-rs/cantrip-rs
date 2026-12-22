@@ -1,0 +1,26 @@
+# Toll of the Invasion: the discard is the caster's choice, not a fixed card. Bot1 chooses Lightning Bolt this time; the Memnite stays in
+# Bot2's hand, and the Bolt goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Toll of the Invasion
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Toll of the Invasion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot2.Hand = Memnite; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Zombie Army Token.Power = 1
