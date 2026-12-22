@@ -1,0 +1,44 @@
+# Armguard Familiar has ward {2} itself (CR 702.21a): on turn 2 Bot2's Lightning Bolt with no mana left over is
+# countered. On turn 4 Bot2 has two mana more, pays exactly {2} for the ward, and the Bolt kills the 2/1 Familiar.
+
+[Bot1 Deck]
+Armguard Familiar
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Armguard Familiar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Armguard Familiar)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Armguard Familiar.Damage = 0
+? Bot2.Graveyard = Lightning Bolt
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Armguard Familiar)
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Armguard Familiar = (absent)
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

@@ -1,0 +1,74 @@
+# Armguard Familiar: "Equipped creature gets +2/+1 and has ward {2}." Attached to Memnite (1/1 -> 3/2) on turn 3. On
+# turn 4 Bot2's Bolt on the Memnite, with no mana left over, is countered; its Bolt on the unequipped Ornithopter (0/2)
+# isn't and kills it. On turn 6 Bot2 pays exactly {2} for the Memnite's ward and the Bolt kills it: the Familiar,
+# attached to nothing, is a creature again.
+
+[Bot1 Deck]
+Armguard Familiar
+Black Lotus
+Memnite
+Ornithopter
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Armguard Familiar.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Armguard Familiar.Activate(Memnite; Ability: Attach)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Armguard Familiar.Types = Artifact; Creature
+Bot1.Battlefield.Armguard Familiar.AttachedTo = (absent)
