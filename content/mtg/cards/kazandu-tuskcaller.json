@@ -1,0 +1,8 @@
+{
+  "name": "Kazandu Tuskcaller",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Level up {1}{G} ({1}{G}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 2-5\n1/1\n{T}: Create a 3/3 green Elephant creature token.\nLEVEL 6+\n1/1\n{T}: Create two 3/3 green Elephant creature tokens."
+}
