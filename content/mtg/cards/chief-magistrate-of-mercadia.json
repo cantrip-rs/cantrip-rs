@@ -1,0 +1,8 @@
+{
+  "name": "Chief Magistrate of Mercadia",
+  "manaCost": "{4}{R}{W}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Chief Magistrate of Mercadia enters, you become the monarch.\nAt the beginning of your upkeep, create a 2/1 red Goblin creature token with haste. Then if you're the monarch, for each creature token you control, create a token that's a copy of it."
+}

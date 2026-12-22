@@ -1,0 +1,42 @@
+# As the monarch Bot1 creates a Goblin on turn 3 and one copy of it. On turn 5 a third Goblin joins and all three are
+# copied, which makes six. Memnite, no token, is never copied.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chief Magistrate of Mercadia
+Memnite
+Mountain x3
+Mountain x30
+
+[Bot2 Deck]
+Dragon Fodder
+Mox Ruby
+Mountain x5
+Mountain x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chief Magistrate of Mercadia.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+? Monarch = Bot1
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Goblin Token#1.Power = 2
+? Bot1.Battlefield.Goblin Token#2.Power = 2
+? Bot1.Battlefield.Goblin Token#2.Toughness = 1
+? Bot1.Battlefield.Goblin Token#2.Colors = Red
+? Bot1.Battlefield.Goblin Token#2.Keywords = Haste
+? Bot1.Battlefield.Goblin Token#3 = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Goblin Token#6.Power = 2
+? Bot1.Battlefield.Goblin Token#7 = (absent)
+? Bot1.Battlefield.Memnite#2 = (absent)

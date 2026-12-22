@@ -1,0 +1,40 @@
+# Bot2 becomes the monarch in response to the upkeep ability with Throne of the High City: Bot1 creates one Goblin and
+# no copy.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chief Magistrate of Mercadia
+Mountain x4
+Mountain x30
+
+[Bot2 Deck]
+Throne of the High City
+Black Lotus
+Mox Sapphire
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chief Magistrate of Mercadia.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Throne of the High City.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Throne of the High City.Activate(Ability: monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token.Power = 2
+? Bot1.Battlefield.Goblin Token#2 = (absent)
+[T3 Bot1.Main1]
