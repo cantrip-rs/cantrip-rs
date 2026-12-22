@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// the spells cast before Geralf arrived count toward "first").
 fn you_cast_a_spell_other_than_your_first_during_your_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::SpellCast { player, nth, .. } if *player == me.controller && *nth >= 2 && q.state().turn.active == me.controller => Fired::PLAIN,
+        Event::SpellCast { nth: 2.., .. } => triggers::spell_you_cast_during_your_turn(q, me, event),
         _ => None,
     }
 }

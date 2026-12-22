@@ -3221,6 +3221,16 @@ pub fn another_creature_you_control_leaves_without_dying(q: &dyn Query, me: &Ask
     creature_you_control_leaving_without_dying(q, me, Which::Another, event)
 }
 
+/// "Whenever you cast a spell during your turn" (CR 603.2, 601.2i): a spell cast (not copied, CR 707.10) by this permanent's
+/// controller while they are the active player. Whose turn it is belongs to the event, so nothing asks it again as the ability
+/// resolves. Chakram Retriever prints it, and Geralf, the Fleshwright of a spell other than the first.
+pub fn spell_you_cast_during_your_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { player, .. } if *player == me.controller && q.state().turn.active == me.controller => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a spell during an opponent's turn" (CR 603.2, 601.2i): a spell cast (not copied, CR 707.10) by this
 /// permanent's controller while the active player is another player. Unwelcome Sprite and Voracious Tome-Skimmer print it.
 pub fn spell_you_cast_during_an_opponents_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -3411,6 +3421,15 @@ pub fn creature_you_control_deals_combat_damage_to_player(q: &dyn Query, me: &As
         }
         _ => None,
     }
+}
+
+/// `creature_you_control_deals_combat_damage_to_player` for an ability that refers to the creature ("put a +1/+1 counter on that
+/// creature"): the trigger is about the creature that dealt the damage, one trigger for each creature and player (CR 510.2,
+/// 603.2). Sphere Grid and Cazur, Ruthless Stalker print it.
+pub fn creature_you_control_deals_combat_damage_to_player_about_it(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    creature_you_control_deals_combat_damage_to_player(q, me, event)?;
+    let Event::Damage { source: from, .. } = event else { return None };
+    Fired::about(Target::Object(*from))
 }
 
 /// `creature_you_control_deals_combat_damage_to_player` for an ability that refers to the damage ("that many", "that

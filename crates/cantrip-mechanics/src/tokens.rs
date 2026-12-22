@@ -2404,6 +2404,15 @@ pub fn create_a_kithkin(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
+/// The 1/1 white Warrior creature token with no abilities (CR 111.1, 111.4). Secure the Wastes and Blaring Recruiter make it.
+pub static WARRIOR_WHITE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Warrior)
+};
+
 /// A 1/1 white Warrior creature token with vigilance (CR 111). Cartouche of Solidarity, Oketra the True and Oketra's
 /// Monument create this exact token.
 pub static WARRIOR_1_1_WHITE: CardDef = CardDef {
