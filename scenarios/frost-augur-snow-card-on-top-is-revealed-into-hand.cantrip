@@ -1,0 +1,41 @@
+# Frost Augur's {S}, {T} look (CR 701.20a): the top card (line 9 of the deck, after the opening hand and Bot1's turn-3 draw) is a
+# snow card, and Bot1's yes reveals it into hand. Its {S} is paid by the Snow-Covered Island played on turn 3, which is then tapped.
+
+[Bot1 Deck]
+Frost Augur
+Island
+Snow-Covered Island
+Snow-Covered Island
+Island
+Island
+Island
+Mountain
+Snow-Covered Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Frost Augur.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Frost Augur.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Snow-Covered Island
+Bot1.Accept
+? Bot1.Revealed = Snow-Covered Island
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Frost Augur.Tapped = true
+Bot1.Battlefield.Snow-Covered Island.Tapped = true
+Bot1.Mana =

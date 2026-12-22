@@ -1,0 +1,40 @@
+# Frost Augur's look (CR 701.20a): the top card is a Mountain, which is not a snow card. It is still looked at and the reveal is still
+# asked (the other seats see who is asked); Bot1's yes reveals nothing, so the Mountain stays on top and Bot1's turn-5 draw takes it
+# (hand 6, not 7); Frost Augur, tapped on turn 3, has untapped in turn 5.
+
+[Bot1 Deck]
+Frost Augur
+Island
+Snow-Covered Island
+Snow-Covered Island
+Island
+Island
+Island
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Frost Augur.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Snow-Covered Island.Play
+Bot1.Battlefield.Frost Augur.Activate
+Bot1.Battlefield.Snow-Covered Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Mountain
+Bot1.Accept
+? Bot1.Revealed = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Frost Augur.Tapped = false
