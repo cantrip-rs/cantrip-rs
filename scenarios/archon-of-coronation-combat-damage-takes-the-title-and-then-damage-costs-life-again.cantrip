@@ -1,0 +1,40 @@
+# Memnite's combat damage costs the monarch no life but still makes its controller the monarch (CR 726.2, the card's
+# reminder text). Bot1 isn't the monarch from then on, so the Lightning Bolt after combat takes 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Archon of Coronation
+Plains x4
+Plains x30
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Swamp x4
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Archon of Coronation.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.Main2]
+? Monarch = Bot2
+? Bot1.Battlefield.Archon of Coronation.Keywords = Flying
+? Bot1.Life = 20
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Monarch = Bot2

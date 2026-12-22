@@ -1,0 +1,11 @@
+{
+  "name": "Archon of Coronation",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Archon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, you become the monarch.\nAs long as you're the monarch, damage doesn't cause you to lose life. (When a creature deals combat damage to you, its controller still becomes the monarch.)",
+  "keywords": [
+    "Flying"
+  ]
+}
