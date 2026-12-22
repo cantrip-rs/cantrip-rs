@@ -1,0 +1,51 @@
+# Deeproot Elite's trigger needs "another Merfolk you control". Turn two Bot2 casts a Coral Merfolk: it is a Merfolk, but Bot1 does
+# not control it, so there is no trigger. Turn three Bot1 casts Llanowar Elves: Bot1 controls it, but it is not a Merfolk, so there
+# is no trigger either. Both stay as they entered: the Elite 1/1, the Elves 1/1, Bot2's Coral Merfolk 2/1.
+
+[Bot1 Deck]
+Mox Emerald
+Island
+Island
+Deeproot Elite
+Llanowar Elves
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Coral Merfolk
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Deeproot Elite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Coral Merfolk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Deeproot Elite.Power = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Coral Merfolk.Power = 2
+Bot2.Battlefield.Coral Merfolk.Toughness = 1

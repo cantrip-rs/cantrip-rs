@@ -1,0 +1,8 @@
+{
+  "name": "Deeproot Elite",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Merfolk Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another Merfolk you control enters, put a +1/+1 counter on target Merfolk you control."
+}
