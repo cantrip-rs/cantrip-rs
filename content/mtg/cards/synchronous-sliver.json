@@ -1,0 +1,8 @@
+{
+  "name": "Synchronous Sliver",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Sliver",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "All Sliver creatures have vigilance."
+}
