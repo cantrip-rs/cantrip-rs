@@ -1,0 +1,36 @@
+# Aquitect's Will: "That land is an Island in addition to its other types for as long as it has a flood counter on it." Bot1
+# floods its Plains, then Vampire Hexmage removes the counter ("Remove all counters from target permanent"): the Plains is no
+# longer an Island (CR 611.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aquitect's Will
+Vampire Hexmage
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aquitect's Will.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Counters.Flood = 1
+? Bot1.Battlefield.Plains.Subtypes = Island; Plains
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Plains.Counters.Flood = (absent)
+Bot1.Battlefield.Plains.Subtypes = Plains
