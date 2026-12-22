@@ -1,0 +1,58 @@
+# "Target opponent may have Risk Factor deal 4 damage to them. If that player doesn't, you draw three cards." In a game of
+# three Bot1 can't target itself. Bot3, the target, agrees and takes 4, and Bot1 draws nothing. Jump-started on Bot1's next
+# turn, Risk Factor targets Bot2, who declines: Bot1 draws three cards and nobody is dealt damage. Without red mana it can't
+# be cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Risk Factor
+Mox Ruby
+Lightning Bolt
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Risk Factor.Cast(Bot3; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Hand.Risk Factor.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Risk Factor.Cast(Bot3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Accept
+? Bot3.Life = 16
+? Bot2.Life = 20
+? Bot1.Graveyard = Risk Factor
+[T4 Bot1.Main1]
+? Bot1.Hand = Forest; Island; Island; Lightning Bolt
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Risk Factor.Cast(Bot2)
+Bot1.Choose(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Island; Island; Island
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 16
+Exile = Risk Factor
