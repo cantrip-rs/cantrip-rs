@@ -1,0 +1,8 @@
+{
+  "name": "Crazed Firecat",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Elemental Cat",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, flip a coin until you lose a flip. Put a +1/+1 counter on this creature for each flip you won."
+}
