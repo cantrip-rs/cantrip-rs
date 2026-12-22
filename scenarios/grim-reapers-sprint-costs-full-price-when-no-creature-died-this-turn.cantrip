@@ -1,0 +1,42 @@
+# Grim Reaper's Sprint {4}{R}, morbid: no creature dies in this game before turn 3, so the reduction does not hold. Turn 1: Bot1
+# plays Mountain, casts Mox Ruby and Memnite ({0}). Turn 2: Bot2 casts its Memnite, which stays alive. Turn 3: Bot1 plays Forest
+# and has three mana (Mox Ruby, Mountain, Forest). At full cost {4}{R} the Aura is refused for want of mana; the reduced cost
+# {1}{R} would have been payable with these three, so the refusal shows that no reduction applied. Memnite stays 1/1 and no
+# Aura is on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Grim Reaper's Sprint
+Mountain
+Forest
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Grim Reaper's Sprint.Cast(Mana: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Life = 20

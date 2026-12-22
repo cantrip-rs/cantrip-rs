@@ -1,0 +1,50 @@
+# Grim Reaper's Sprint: "untap each creature you control. If it's your main phase, there is an additional combat phase after this
+# phase." Bot1's Memnite attacks on turn 3 (20 to 19), and Bot1 sacrifices Black Lotus to cast Aid from the Cowl. At the beginning
+# of the end step Aid from the Cowl puts the Sprint from the top of the library onto the battlefield, attached to the tapped
+# Memnite. Its trigger untaps the Memnite, but it is Bot1's ending phase and not a main phase, so no combat phase is added: the
+# Memnite, now 3/3, attacks next on turn 5 (19 to 16) (CR 303.4f, 500.8, 505.1).
+
+[Bot1 Deck]
+Black Lotus
+Aid from the Cowl
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest
+Grim Reaper's Sprint
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aid from the Cowl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Attack(Memnite > Bot2)
+? Turn = 5
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 16

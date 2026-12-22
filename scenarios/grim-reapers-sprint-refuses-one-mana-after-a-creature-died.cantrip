@@ -1,0 +1,39 @@
+# Grim Reaper's Sprint {4}{R}, morbid: "This spell costs {3} less to cast if a creature died this turn." With morbid on, the Aura costs
+# {1}{R}. Bot1 has only one untapped land (a Mountain) when Lightning Bolt, paid by Mox Ruby, kills Bot2's Memnite. The Aura is
+# refused: one mana cannot pay {1}{R}. A cost reduction of 4 instead of 3 would make it cost {R} and would be cast, so the refusal
+# shows the reduction is no more than 3 (CR 601.2f, 118.7a).
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Grim Reaper's Sprint
+Mountain
+Forest
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grim Reaper's Sprint.Cast(Bot1.Battlefield.Memnite; Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Memnite
