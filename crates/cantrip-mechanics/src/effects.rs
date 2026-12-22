@@ -2229,18 +2229,18 @@ pub fn discard_any_number_then_draw_that_many_plus_one(g: &mut dyn Game, item: &
     Ok(())
 }
 
+/// "Each player mills N cards" (CR 701.17a, 101.4): every player in the game, the controller included, mills together, as one
+/// instruction (`library::each_player_mills`). Syr Konrad, the Grim (one) and Sibsig Host (three) print it.
+pub fn each_player_mills<const N: u32>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    crate::library::each_player_mills(g, N);
+    Ok(())
+}
+
 /// "Each opponent mills N cards" (CR 701.17a, 101.4): every opponent of the controller mills together, as one instruction.
 /// Aether Syphon and Psychic Corrosion print it (two).
 pub fn each_opponent_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mills: Vec<(PlayerId, u32)> = g.state().opponents(item.controller).map(|p| (p, N)).collect();
     g.mill_together(&mills);
-    Ok(())
-}
-
-/// "Each player mills N cards" (CR 701.17a, 101.4): every player in the game, the controller included, mills together, as one
-/// instruction (`library::each_player_mills`). Syr Konrad, the Grim (one) and Sibsig Host (three) print it.
-pub fn each_player_mills<const N: u32>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    crate::library::each_player_mills(g, N);
     Ok(())
 }
 
