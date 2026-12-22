@@ -1,0 +1,71 @@
+# Bleeding Effect: "At the beginning of combat on your turn, creatures you control gain flying until end of turn if a creature card in your
+# graveyard has flying" (CR 603.2, 611.2c). Bot2's Shock on turn 2 kills Bot1's Aven Skirmisher (1/1 flying), a creature card in Bot1's graveyard.
+# On turn 3 Bot1 casts Bleeding Effect, then Savannah Lions (cast in the main phase), and at the beginning of combat the Lions gains flying and Bot2's Memnite does not.
+# The flying ends at the end of turn 3, so it is gone on turn 4.
+
+[Bot1 Deck]
+Plains
+Aven Skirmisher
+Black Lotus
+Bleeding Effect
+Plains
+Plains
+Savannah Lions
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aven Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Aven Skirmisher)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Aven Skirmisher = (absent)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bleeding Effect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Bleeding Effect.Types = Enchantment
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Graveyard = Shock
