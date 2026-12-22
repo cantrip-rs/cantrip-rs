@@ -1,0 +1,43 @@
+# Aloy, Savior of Meridian's Memnite attacks, and with the trigger on the stack Bot1 casts Giant Growth on it. X is read as the
+# ability resolves (CR 608.2h), so it is 4 and not 1: Bot1 discovers Su-Chi (mana value 4), above Llanowar Elves. Bot1 does not
+# cast it, so it goes to Bot1's hand (CR 701.57a).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Aloy, Savior of Meridian
+Memnite
+Giant Growth
+Forest
+Forest
+Su-Chi
+Llanowar Elves
+Island
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aloy, Savior of Meridian.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Forest; Su-Chi
+Bot1.Library = Llanowar Elves; Island
+Bot1.Battlefield = Aloy, Savior of Meridian; Forest; Memnite; Mox Emerald

@@ -1,0 +1,64 @@
+# Aloy, Savior of Meridian has reach (CR 702.17b): on turn 4 she blocks Bot2's Wind Drake, a 2/2 flier, and kills it. Aloy takes 2
+# damage in return. Aloy was cast on turn 1 for {3}{G}{U} from Forest and four Moxen; Bot2 cast Wind Drake on turn 2 from Island and
+# two Moxen.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Aloy, Savior of Meridian
+Plains x20
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Wind Drake
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aloy, Savior of Meridian.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Wind Drake)
+Bot1.Block(Aloy, Savior of Meridian > Wind Drake)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Wind Drake
+Bot1.Battlefield.Aloy, Savior of Meridian.Damage = 2
