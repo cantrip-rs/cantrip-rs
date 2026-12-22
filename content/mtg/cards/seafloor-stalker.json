@@ -1,0 +1,8 @@
+{
+  "name": "Seafloor Stalker",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{4}{U}: This creature gets +1/+0 until end of turn and can't be blocked this turn. This ability costs {1} less to activate for each creature in your party. (Your party consists of up to one each of Cleric, Rogue, Warrior, and Wizard.)"
+}

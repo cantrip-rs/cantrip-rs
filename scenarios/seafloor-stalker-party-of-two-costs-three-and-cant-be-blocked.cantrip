@@ -1,0 +1,68 @@
+# Seafloor Stalker ({2}{U} 2/3 Merfolk Rogue): "{4}{U}: +1/+0 and can't be blocked this turn. This ability costs {1} less for each
+# creature in your party." Stalker (a Rogue) and Cabal Evangel (a Cleric) make a party of two, so the ability costs {2}{U}: three
+# mana. Island, Mox Sapphire and Mox Pearl pay it exactly after Swamp and Mox Jet pay for Cabal Evangel. The Stalker then attacks as
+# a 3/3 that Bot2's Triton Shorethief cannot block, and Bot2 takes 3.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Seafloor Stalker
+Cabal Evangel
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island
+Triton Shorethief
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Seafloor Stalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Triton Shorethief.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Seafloor Stalker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Seafloor Stalker > Bot2)
+! Bot2.Block(Triton Shorethief > Seafloor Stalker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Seafloor Stalker.Power = 3
+Bot2.Life = 17
