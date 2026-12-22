@@ -1,0 +1,36 @@
+# Toxin Sliver: "Whenever a Sliver deals combat damage to a creature" is not about planeswalkers. Bot1's Toxin Sliver (3/3)
+# attacks Bot2's Chandra, Torch of Defiance (loyalty 4) and is not blocked: she loses 3 loyalty and is not destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Toxin Sliver
+Mountain x20
+
+[Bot2 Deck]
+Omniscience
+Chandra, Torch of Defiance
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Toxin Sliver)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Chandra, Torch of Defiance.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Toxin Sliver > Chandra, Torch of Defiance)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 1
