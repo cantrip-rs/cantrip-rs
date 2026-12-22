@@ -1,0 +1,30 @@
+# Unnatural Speed: "Target creature gains haste until end of turn." Bot2's Memnite is a creature Bot1 may target, so Bot1 gives it
+# haste on Bot1's turn. The Mountain on Bot1's battlefield is refused: it is not a creature. The haste is gone on Bot2's next turn.
+
+[Bot1 Deck]
+Mountain
+Unnatural Speed
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Unnatural Speed.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Unnatural Speed.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Mountain.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Unnatural Speed

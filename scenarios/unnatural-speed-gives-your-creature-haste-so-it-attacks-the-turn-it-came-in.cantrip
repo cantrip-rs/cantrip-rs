@@ -1,0 +1,36 @@
+# Unnatural Speed, instant {R}: "Target creature gains haste until end of turn." On turn 3 Bot1 casts a Memnite and an Ornithopter and
+# gives the Memnite haste. Both came in this turn (CR 302.6), so the Ornithopter is refused as an attacker and the Memnite attacks,
+# taking Bot2 to 19. The haste is gone on the next turn (CR 514.2).
+
+[Bot1 Deck]
+Mountain
+Memnite
+Ornithopter
+Unnatural Speed
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Unnatural Speed.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Ornithopter > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Unnatural Speed
