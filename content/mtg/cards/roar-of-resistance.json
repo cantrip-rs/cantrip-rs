@@ -1,0 +1,6 @@
+{
+  "name": "Roar of Resistance",
+  "manaCost": "{1}{R}",
+  "type": "Enchantment",
+  "oracleText": "Creature tokens you control have haste.\nWhenever one or more creatures attack, you may pay {1}{R}. If you do, creatures attacking your opponents and/or planeswalkers they control get +2/+0 until end of turn."
+}

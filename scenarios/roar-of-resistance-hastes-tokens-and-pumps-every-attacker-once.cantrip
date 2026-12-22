@@ -1,0 +1,69 @@
+# Roar of Resistance gives Bot1's creature tokens haste, so Dragon Fodder's Goblins attack the turn they are made; Memnite is no token
+# and has none. The attack of the two triggers once and one payment of {1}{R}, with exactly that mana, gives both +2/+0 until the turn
+# ends. Memnite, not attacking, gets nothing. Bot2's own Goblin tokens have no haste.
+
+[Bot1 Deck]
+Black Lotus
+Roar of Resistance
+Mox Ruby
+Dragon Fodder
+Memnite
+Mountain
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Dragon Fodder
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roar of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Keywords = Haste
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Token#1 > Bot2; Goblin Token#2 > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Goblin Token#1.Power = 3
+? Bot1.Battlefield.Goblin Token#2.Power = 3
+? Bot1.Battlefield.Goblin Token#2.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+? Bot2.Life = 14
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#1.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#2.Power = 1
+Bot2.Life = 14
