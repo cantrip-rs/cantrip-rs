@@ -1,0 +1,40 @@
+# Search for Tomorrow (Suspend 2-{G}, CR 702.62a): suspended on turn 3 with two time counters; one comes off at turn 5's upkeep and
+# the last at turn 7's, when it is cast without paying its mana cost. Its search puts the Plains (deep in the library so no draw
+# reaches it) onto the battlefield untapped, then shuffles.
+
+[Bot1 Deck]
+Forest
+Search for Tomorrow
+Forest x10
+Plains
+Forest x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Search for Tomorrow.Suspend
+? Bot1.Exile.Search for Tomorrow.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Search(Plains)
+
+
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.Plains.Tapped = false
+? Bot1.Shuffles = 1
+? Exile.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Shuffles = 1
+Exile.Count = 0
