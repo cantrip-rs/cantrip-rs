@@ -1,0 +1,41 @@
+# Blazing Shoal: "You may exile a red card with mana value X from your hand rather than pay this spell's mana cost. Target
+# creature gets +X/+0 until end of turn." Grizzly Bears attacks; with X 4 Bot1 exiles Hill Giant (red, 4), not Air
+# Elemental (5) or Shock (1), and the Bears deals 6. Its toughness stays 2, and its power is 2 again next turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Blazing Shoal
+Hill Giant
+Shock
+Air Elemental
+Mountain x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot1.Hand.Blazing Shoal.Cast(Bot1.Battlefield.Mox Ruby; X: 4; Ability: exile a red card)
+Bot1.Hand.Blazing Shoal.Cast(Grizzly Bears; X: 4; Ability: exile a red card)
+! Bot1.Hand.Blazing Shoal.Cast(X: 5)
+! Bot1.Choose(Shock)
+Bot1.Choose(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 6
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile = Hill Giant
+Bot1.Graveyard = Blazing Shoal

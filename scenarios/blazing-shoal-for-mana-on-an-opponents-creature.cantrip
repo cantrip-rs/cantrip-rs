@@ -1,0 +1,39 @@
+# Blazing Shoal cast for its mana cost {X}{R}{R}, with X 2 from a Black Lotus and a Mox Ruby: any
+# creature may be its target, Bot2's Wall of Ice (0/7) too, which is 2/7 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Blazing Shoal
+Shatter
+Ornithopter
+Mountain x12
+
+[Bot2 Deck]
+Black Lotus
+Wall of Ice
+Forest x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Wall of Ice.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blazing Shoal.Cast(Wall of Ice; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot2.Battlefield.Wall of Ice.Power = 2
+? Bot2.Battlefield.Wall of Ice.Toughness = 7
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Wall of Ice.Power = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Exile.Count = 0
