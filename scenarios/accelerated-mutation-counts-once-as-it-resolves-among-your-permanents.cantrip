@@ -1,0 +1,68 @@
+# Accelerated Mutation, {3}{G}{G} instant (CR 608.2h): X is the greatest mana value among Bot1's permanents, Leatherback Baloth's 3 (its
+# power is 4, and Llanowar Elves and Fyndhorn Elves would make a sum of 5). Bot2's Serra Angel, mana value 5, is not counted: it is the
+# target, a 4/4, and becomes a 7/7. X is worked out once: with the Baloth exiled the greatest is 1, and the Angel is still a 7/7.
+
+[Bot1 Deck]
+Accelerated Mutation
+Black Lotus
+Leatherback Baloth
+Mox Emerald
+Llanowar Elves
+Fyndhorn Elves
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Plains
+Serra Angel
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Leatherback Baloth.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Fyndhorn Elves.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Accelerated Mutation.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Power = 7
+? Bot2.Battlefield.Serra Angel.Toughness = 7
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Leatherback Baloth)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Leatherback Baloth = (absent)
+? Bot2.Battlefield.Serra Angel.Power = 7
+? Bot2.Battlefield.Serra Angel.Toughness = 7
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Power = 4
+Bot2.Battlefield.Serra Angel.Toughness = 4
