@@ -1,0 +1,31 @@
+# Moldervine Cloak's "Dredge 2" (its ruling and CR 702.52b): with one card in Bot1's library at turn 3 there are not enough
+# cards to dredge two, so the dredge is not asked (the refused Accept below) and the draw happens as usual. The Cloak
+# discarded on turn 1 stays in the graveyard. (The scenario beside it, with two cards, asks.)
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Moldervine Cloak
+Plains x4
+Forest
+Island
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Moldervine Cloak; Plains)
+? Bot1.Library.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Forest; Island; Swamp
+Bot1.Graveyard = Faithless Looting; Plains; Moldervine Cloak
+Bot1.Library.Count = 0
