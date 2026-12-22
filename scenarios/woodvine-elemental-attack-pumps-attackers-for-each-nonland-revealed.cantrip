@@ -1,0 +1,43 @@
+# Woodvine Elemental ({4}{G}{W}) 4/4 trample: "Whenever this creature attacks, each player reveals the top card of their library. For each nonland
+# card revealed this way, attacking creatures you control get +1/+1 until end of turn. Then each player draws a card." Bot1 reveals
+# Savannah Lions and Bot2 an Island, so Woodvine Elemental is 5/5. Bot1's Savannah Lions, which stays home, is still 2/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Black Lotus
+Woodvine Elemental
+Savannah Lions x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Woodvine Elemental.Cast
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T2 Bot2.End]
+[T3 Bot1.Main1]
+Bot1.Attack(Woodvine Elemental > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Mox Sapphire; Mox Jet; Woodvine Elemental; Savannah Lions
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Woodvine Elemental.Power = 5
+Bot1.Battlefield.Woodvine Elemental.Toughness = 5
+Bot1.Battlefield.Woodvine Elemental.Keywords = Trample
+Bot2.Life = 15
+Bot2.Library.Count = 11
