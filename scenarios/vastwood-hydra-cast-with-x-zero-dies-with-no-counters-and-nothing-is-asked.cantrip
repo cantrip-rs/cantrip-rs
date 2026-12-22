@@ -1,0 +1,32 @@
+# Cast with X = 0, Vastwood Hydra enters as a 0/0 and dies. Its ability has no "if it had counters", so it triggers, but
+# there are none to distribute and Bot1 is not asked, though it controls an Ornithopter and a Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Vastwood Hydra
+Ornithopter
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Vastwood Hydra.Cast(X: 0)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

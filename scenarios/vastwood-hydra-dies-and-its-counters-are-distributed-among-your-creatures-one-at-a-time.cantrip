@@ -1,0 +1,53 @@
+# Vastwood Hydra cast with X = 3 enters with three +1/+1 counters. Sacrificed to Ashnod's Altar, its ability targets nothing:
+# as it resolves Bot1 accepts and chooses among the creatures it controls (its rulings), so Bot2's Phyrexian Walker is
+# refused. Two counters go on Bot1's Ornithopter and one on its Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sol Ring
+Vastwood Hydra
+Ornithopter
+Memnite
+Ashnod's Altar
+Plains x14
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Vastwood Hydra.Cast(X: 3)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vastwood Hydra.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Vastwood Hydra.Power = 3
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Vastwood Hydra)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Choose(Phyrexian Walker)
+Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
