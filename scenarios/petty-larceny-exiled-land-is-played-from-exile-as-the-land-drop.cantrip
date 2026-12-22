@@ -1,0 +1,71 @@
+# Petty Larceny's normal cost {3}{B} (CR 601.2f) on turn 1 targets Bot3 and is paid exactly by four of five Moxen (Mox Jet supplies B).
+# The top two cards of Bot3's library, Plains and Lightning Bolt, are exiled face down. The grant of Petty Larceny includes lands (CR 305.1,
+# "lands: true"), so on turn 4 Bot1 plays the exiled Plains as its land drop from exile, and the Lightning Bolt stays exiled face down.
+# Bot1 gets its Treasure from Petty Larceny, so the battlefield is five Moxen, the Treasure and the Plains: seven permanents.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Petty Larceny
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x7
+Plains
+Lightning Bolt
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Petty Larceny.Cast(Bot3; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Petty Larceny.Cast(Bot1)
+Bot1.Hand.Petty Larceny.Cast(Bot3)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 2
+? Bot3.Library.Count = 11
+[T4 Bot1.Main1]
+Bot1.Exile.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Count = 7
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Graveyard = Petty Larceny
+Exile.FaceDown = Lightning Bolt
+Bot1.Battlefield.Count = 7
