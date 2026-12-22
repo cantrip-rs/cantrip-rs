@@ -1,0 +1,60 @@
+# "{R}: Target Shark gains trample until end of turn." Blue mana does not pay it, and Memnite is no Shark. Turn 3: Bot1's
+# Marauding Mako gains trample, then Bot2's. Turn 4: it is gone (CR 514.2). The card Bot1 drew put no counter on Brallin.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Brallin, Skyshark Rider
+Mountain
+Marauding Mako
+Memnite
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Marauding Mako
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brallin, Skyshark Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Marauding Mako.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Marauding Mako.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Brallin, Skyshark Rider.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brallin, Skyshark Rider.Activate(Bot1.Battlefield.Marauding Mako)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marauding Mako.Keywords = Trample
+? Bot2.Battlefield.Marauding Mako.Keywords = (absent)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Brallin, Skyshark Rider.Activate(Bot2.Battlefield.Marauding Mako)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Marauding Mako.Keywords = Trample
+! Bot1.Battlefield.Brallin, Skyshark Rider.Activate(Bot1.Battlefield.Marauding Mako; Mana: short)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Brallin, Skyshark Rider.Power = 3
+Bot1.Battlefield.Marauding Mako.Keywords = (absent)
+Bot2.Battlefield.Marauding Mako.Keywords = (absent)
+Bot1.Battlefield.Mox Sapphire.Tapped = false

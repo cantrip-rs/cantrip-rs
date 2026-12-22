@@ -1,0 +1,52 @@
+# Artificial Evolution changes Shark to Thopter in Brallin's text (CR 612.2): its ability can target either Ornithopter and
+# no longer Marauding Mako.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Brallin, Skyshark Rider
+Mountain
+Marauding Mako
+Ornithopter
+Mox Sapphire
+Artificial Evolution
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brallin, Skyshark Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Marauding Mako.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Brallin, Skyshark Rider)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Shark)
+Bot1.Modes(Thopter)
+! Bot1.Battlefield.Brallin, Skyshark Rider.Activate(Bot1.Battlefield.Marauding Mako)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brallin, Skyshark Rider.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Keywords = Flying; Trample
+Bot1.Battlefield.Ornithopter.Keywords = Flying
