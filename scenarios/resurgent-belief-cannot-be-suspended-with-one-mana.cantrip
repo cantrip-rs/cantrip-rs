@@ -1,0 +1,31 @@
+# Resurgent Belief's suspend costs {1}{W}, so with one Plains in play (one mana) the suspend is refused as short by one mana
+# (CR 601.2g). With a second Plains on turn three the suspend is accepted (the positive control) and the card is exiled with two
+# time counters.
+
+[Bot1 Deck]
+Resurgent Belief
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Hand.Resurgent Belief.Suspend(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Resurgent Belief.Suspend
+? Bot1.Exile.Resurgent Belief.Counters.Time = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
