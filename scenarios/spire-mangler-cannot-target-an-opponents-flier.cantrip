@@ -1,0 +1,48 @@
+# Spire Mangler {2}{B}, Flash, Flying: "target creature you control with flying gets +2/+0 until end of turn." Bot2's Ornithopter is a flier
+# but not one you control, so it is not a legal target (CR 115.1): the refusal of it holds, and Bot1's own Ornithopter gets +2/+0 (2/2 until
+# end of turn, CR 611.2a). Bot2's Ornithopter stays 0/2. On turn 4 Bot1's Ornithopter is 0/2 again (CR 514.2).
+
+[Bot1 Deck]
+Ornithopter
+Spire Mangler
+Mox Jet
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spire Mangler.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
