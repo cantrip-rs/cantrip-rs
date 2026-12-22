@@ -64,6 +64,16 @@ pub fn discard_chosen_from_revealed_hand_of_kind(
     Ok(chosen)
 }
 
+/// "Target [player or opponent] reveals their hand. You choose a card from it. That player discards that card." (CR 701.20a, 701.9a):
+/// any card, a land too, of the first target's hand; nothing if that player is no longer a legal target (CR 608.2b). Nightmare Void
+/// (target player) and He Who Hungers (target opponent) print it.
+pub fn first_target_discards_a_card_you_choose(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        discard_chosen_from_revealed_hand(g, item, player, Purpose::TakeFromHand, |_, _| true)?;
+    }
+    Ok(())
+}
+
 /// `choose_from_revealed_hand_of_kind`, then the cards chosen are exiled (CR 701.13), together: "Target opponent reveals their hand.
 /// You choose [a card of `kind`] from it. Exile that card." Nothing is exiled when nothing was chosen. Cruelclaw's Heist,
 /// Intimidation Tactics and Biting-Palm Ninja print it. The cards exiled.
