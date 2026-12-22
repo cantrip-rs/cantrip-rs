@@ -1,0 +1,43 @@
+# Vengeful Devil: "Morbid — {T}: This creature deals 1 damage to any target. Activate only if a creature died this turn." Bot2's Memnite dies to Lightning Bolt on turn 3; the same turn Black Lotus pays for the Devil, which has haste, and it taps to deal 1 to Bot2 (CR 602.1b, 700.4).
+
+[Bot1 Deck]
+Black Lotus
+Lightning Bolt
+Mox Ruby
+Vengeful Devil
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vengeful Devil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vengeful Devil.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Vengeful Devil.Tapped = true
