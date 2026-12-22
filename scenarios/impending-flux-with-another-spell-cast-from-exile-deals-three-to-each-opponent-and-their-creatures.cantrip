@@ -1,0 +1,66 @@
+# Impending Flux in a game of three. On turn 4 Bot1 casts the foretold Depart the Realm and then the foretold Flux, both from exile, so X is
+# 1 + 2 = 3: each opponent and each creature they control takes 3. Bot1 and its own Memnite take none.
+
+[Bot1 Deck]
+Impending Flux
+Depart the Realm
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Kalonian Tusker
+Mox Emerald
+Forest x20
+
+[Bot3 Deck]
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Impending Flux.Foretell
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Depart the Realm.Foretell
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Kalonian Tusker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Depart the Realm.Cast(Bot3.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Impending Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot2.Graveyard = Kalonian Tusker
+Bot3.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite.Damage = 0
