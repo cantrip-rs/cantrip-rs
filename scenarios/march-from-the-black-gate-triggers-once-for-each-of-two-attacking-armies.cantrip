@@ -1,0 +1,45 @@
+# March from the Black Gate: "whenever an Army you control attacks" triggers for each Army that attacks (CR 508.3a). Bot1's Orc
+# Army token and its Universal Automaton (a changeling, an Army) attack together: two triggers, and with two Armies Bot1 chooses
+# for each which one gets the counter (CR 701.47a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+March from the Black Gate
+Universal Automaton
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.March from the Black Gate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Universal Automaton.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Orc Army Token > Bot2; Universal Automaton > Bot2)
+Bot1.Triggers(March from the Black Gate; March from the Black Gate)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Orc Army Token)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Universal Automaton.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+Bot2.Life = 16
