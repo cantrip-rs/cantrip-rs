@@ -1,0 +1,55 @@
+# Mezzio Mugger blitzed for {2}{R}: refused with three blue mana, and {U} is left once the red is there. Attacking exiles
+# the top card of each library. The land and the creature wait for a main phase (the ruling); then Bot1 plays its own Swamp
+# and casts Bot2's Grizzly Bears, {1}{G}, with white mana (CR 609.4b).
+
+[Bot1 Deck]
+Mezzio Mugger
+Gleemox x4
+Black Lotus
+Island
+Swamp
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Forest x7
+Grizzly Bears
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Mezzio Mugger.Cast(Ability: Blitz; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mezzio Mugger.Cast(Ability: Blitz)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mezzio Mugger.Keywords = Haste
+Bot1.Attack(Mezzio Mugger > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Swamp
+! Bot1.Exile.Swamp.Play
+[T1 Bot1.Main2]
+Bot1.Exile.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Exile.Grizzly Bears.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Swamp.Tapped = false
+Exile.Count = 0
+Bot1.Graveyard = Mezzio Mugger; Black Lotus
+Bot1.Hand = Craw Wurm; Island
