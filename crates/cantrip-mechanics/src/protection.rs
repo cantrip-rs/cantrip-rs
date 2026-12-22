@@ -75,6 +75,22 @@ pub const fn from_subtype<const SUBTYPE: u16>(text: &'static str) -> StaticDef {
     static_ability(Layer::Ability, itself, from_subtype_apply::<SUBTYPE>, text)
 }
 
+/// "Protection from non-[creature type] creatures" (CR 702.16a, layer 6) as a static ability's `StaticDef::apply`, `SUBTYPE` a
+/// `Subtype` as `u16`: it can't be the target of, enchanted or equipped by, blocked by, or dealt damage by a creature that is not
+/// that type (CR 702.16b-e, `Chars::protection_creatures_without`). A source that is no creature is not covered, whatever its
+/// types. The type is a word of the permanent's own text (CR 612.2). Harbinger of Spring prints it.
+pub fn from_creatures_without_apply<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    if let Some(word) = subtype_word(view, source, SUBTYPE) {
+        chars.protection_creatures_without = chars.protection_creatures_without.with(word);
+    }
+}
+
+/// The permanent's own "protection from non-[creature type] creatures" (CR 702.16a): Harbinger of Spring's "protection from
+/// non-Spirit creatures".
+pub const fn from_creatures_without<const SUBTYPE: u16>(text: &'static str) -> StaticDef {
+    static_ability(Layer::Ability, itself, from_creatures_without_apply::<SUBTYPE>, text)
+}
+
 /// "Protection from each color" (CR 702.16h, layer 6) as a static ability's `StaticDef::apply`: protection from white, blue,
 /// black, red and green at once. The phrase prints no color word, so a text-changing effect changes none of the five (CR 612.2).
 /// It is protection from the colors and not from colorless (CR 105.2c). Iridescent Angel prints it.
