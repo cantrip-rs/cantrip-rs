@@ -1,0 +1,40 @@
+# Ricochet Trap's {R} way asks whether an OPPONENT cast a blue spell this turn. Here Bot1 (the caster) cast Ancestral Recall, a blue
+# spell, and Bot2 cast only a red Lightning Bolt at Bot1. The {R} from Mox Ruby is there, so only the condition can refuse the Trap:
+# it stays in hand with the {R} still floating.
+
+[Bot1 Deck]
+Island
+Ancestral Recall
+Mox Ruby
+Ricochet Trap
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ricochet Trap.Cast(Stack.Lightning Bolt; Ability: Pay {R})
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Ancestral Recall
+Bot2.Graveyard = Lightning Bolt
+Bot2.Life = 20
+Stack.Count = 0

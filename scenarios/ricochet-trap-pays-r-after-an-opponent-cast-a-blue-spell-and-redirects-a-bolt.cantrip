@@ -1,0 +1,44 @@
+# Ricochet Trap's {R} way needs an OPPONENT to have cast a blue spell this turn (CR 118.9). Bot2 casts Ancestral Recall (blue) on
+# turn 2 and then Lightning Bolt at Bot1; Bot1 pays {R} from Mox Ruby for the Trap, which changes the Bolt's target to Bot2 (the
+# only legal new target besides Bot1 itself is Bot2, so nothing is asked): the Bolt hits Bot2 for 3, and Bot1 takes nothing. Bot1's Mox Ruby pays
+# the {R} alone, so the pool is empty afterwards. Bot2 draws three from its Ancestral Recall.
+
+[Bot1 Deck]
+Mox Ruby
+Ricochet Trap
+Island x20
+
+[Bot2 Deck]
+Ancestral Recall
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ricochet Trap.Cast(Stack.Lightning Bolt; Ability: Pay {R})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Graveyard = Ricochet Trap
+Bot2.Graveyard = Lightning Bolt; Ancestral Recall
+Stack.Count = 0
