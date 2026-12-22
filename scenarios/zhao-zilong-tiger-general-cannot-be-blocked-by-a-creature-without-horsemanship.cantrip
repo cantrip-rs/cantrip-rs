@@ -1,0 +1,39 @@
+# Zhao Zilong's horsemanship (CR 702.31b): Bot2's Grizzly Bears, with no horsemanship, cannot block Zhao on turn 3, so Bot2 takes its 3 (20 to 17).
+# Zhao does not block or get bigger on its own attack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Zhao Zilong, Tiger General
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zhao Zilong, Tiger General.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Zhao Zilong, Tiger General > Bot2)
+! Bot2.Block(Grizzly Bears > Zhao Zilong, Tiger General)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Zhao Zilong, Tiger General.Power = 3
