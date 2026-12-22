@@ -1,0 +1,53 @@
+# Deep-Sea Kraken: Bot1's own spells remove no time counter. When Bot2's spell on turn 4 removes the last one, suspend
+# triggers and Bot1 casts the Kraken during Bot2's turn (CR 702.62a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Deep-Sea Kraken
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Ornithopter x4
+Memnite x4
+Mountain x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deep-Sea Kraken.Suspend
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Exile.Deep-Sea Kraken.Counters.Time = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Deep-Sea Kraken.Counters.Time = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+
+[Expect]
+Bot1.Battlefield.Deep-Sea Kraken.Power = 6

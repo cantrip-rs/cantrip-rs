@@ -1,0 +1,57 @@
+# Deep-Sea Kraken (Suspend 9-{2}{U}): two mana don't suspend it, three do, with nine time counters. Each of the eight spells
+# Bot2 casts on turn 2 removes one, so the last comes off in Bot1's next upkeep; it is cast with haste, and Bot2's Ornithopter
+# can't block it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Deep-Sea Kraken
+Island x16
+
+[Bot2 Deck]
+Ornithopter x4
+Memnite x4
+Mountain x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Deep-Sea Kraken.Suspend(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deep-Sea Kraken.Suspend
+? Bot1.Mana =
+? Bot1.Exile.Deep-Sea Kraken.Counters.Time = 9
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Exile.Deep-Sea Kraken.Counters.Time = 8
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Exile.Deep-Sea Kraken.Counters.Time = 1
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Deep-Sea Kraken > Bot2)
+! Bot2.Block(Ornithopter > Deep-Sea Kraken)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
