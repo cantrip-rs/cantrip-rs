@@ -1,0 +1,43 @@
+# Nemesis Trap: the only target named is a creature that is not attacking. Bot2's Benalish Cavalry (white) attacks on turn 6, so the
+# {B}{B} condition holds, but Bot2's Memnite is not attacking and cannot be targeted. The {B}{B} cast is refused, and the Cavalry
+# deals its 2 damage: Bot1 goes to 18. Bot1 has two Swamps, so the full {4}{B}{B} is short too.
+
+[Bot1 Deck]
+Swamp
+Nemesis Trap
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Benalish Cavalry
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Benalish Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Benalish Cavalry > Bot1)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Hand.Nemesis Trap.Cast(Bot2.Battlefield.Memnite#1; Ability: Pay {B}{B})
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Count = 4

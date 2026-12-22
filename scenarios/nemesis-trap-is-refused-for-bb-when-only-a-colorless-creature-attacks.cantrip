@@ -1,0 +1,33 @@
+# Nemesis Trap: the only attacker on turn 4 is Bot2's colorless Memnite, not a white creature, so the {B}{B} alternative is refused.
+# Bot1 has two Swamps, and the full {4}{B}{B} is short, so the Memnite is not exiled and deals its 1 damage: Bot1 goes to 19.
+
+[Bot1 Deck]
+Swamp
+Nemesis Trap
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Hand.Nemesis Trap.Cast(Bot2.Battlefield.Memnite; Ability: Pay {B}{B})
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Count = 1
