@@ -1,0 +1,37 @@
+# Trap the Trespassers: Bot2's Memnite is the only creature Bot1 doesn't control, so both votes are for it and nobody is asked: two stun
+# counters, and it is tapped. On Bot2's next turn one counter is removed instead of untapping it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Trap the Trespassers
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trap the Trespassers.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Stun = 2
+? Bot2.Battlefield.Memnite.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot2.Battlefield.Memnite.Tapped = true
