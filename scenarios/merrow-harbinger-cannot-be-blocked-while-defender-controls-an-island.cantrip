@@ -1,0 +1,73 @@
+# Merrow Harbinger: Islandwalk ("can't be blocked as long as defending player controls an Island"). Bot1 casts it on turn 1 with four Moxes,
+# declines the search. On turn 4 Bot2 plays an Island and casts Grizzly Bears, so Bot2 has a creature that could block. On turn 5 Harbinger
+# attacks: Bot2 controls an Island, so the Bears' block is refused and Harbinger's 2 damage goes through (CR 702.14a, 509.1b).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Merrow Harbinger
+Island x2
+Island x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Island
+Forest
+Forest
+Forest
+Forest
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Merrow Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Merrow Harbinger > Bot2)
+! Bot2.Block(Grizzly Bears > Merrow Harbinger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Merrow Harbinger.Tapped = true

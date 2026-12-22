@@ -1,0 +1,54 @@
+# Merrow Harbinger: "your library" means Bot1's library only. Bot2's Coral Merfolk is a Merfolk card in another library, so Bot1's
+# search does not touch it: it is still on top of Bot2's library at turn 3, and Bot1 finds its own Merfolk Cave-Diver, which is the
+# card put on top for turn 3's draw (CR 701.23).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Merrow Harbinger
+Island
+Island
+Merfolk Cave-Diver
+Island x4
+Island x11
+Grizzly Bears
+
+[Bot2 Deck]
+Island x8
+Coral Merfolk
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Merrow Harbinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Merfolk Cave-Diver)
+? Bot1.Library.Top = Merfolk Cave-Diver
+[T3 Bot1.Main1]
+? Bot2.Library.Top = Coral Merfolk
+
+[Expect]
+Bot1.Hand = Island; Island; Merfolk Cave-Diver
+Bot1.Library.Count = 16
+Bot2.Library.Top = Coral Merfolk
