@@ -1,0 +1,44 @@
+# Celestus Sanctifier with one card left in the library: on turn 3 Bot1 bins the Swamp and draws the Plains; its two
+# spells make it day on Bot2's turn 4 (CR 732.2b), and the ability, which does as much as it can (CR 609.3), puts the
+# one card left, the Forest, into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Celestus Sanctifier
+Mox Jet
+Mox Pearl
+Island
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Celestus Sanctifier.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? DayNight = Night
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library = Forest
+[T4 Bot2.Main1]
+
+[Expect]
+DayNight = Day
+Bot1.Library =
+Bot1.Graveyard = Forest; Swamp; Black Lotus
+Bot1.Hand = Island; Island; Island; Plains
