@@ -1,0 +1,32 @@
+# Risky Move: it is the player who takes it who chooses one of their own creatures and flips. Bot2 wins on turn 4 and keeps Memnite; on turn 6 Bot2 loses, and Bot1 has it.
+
+[Bot1 Deck]
+Risky Move
+Black Lotus
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain x20
+
+[Dice]
+2; 2; 1; 2; 2
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Risky Move.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Memnite
+[T4 Bot2.Main1]
+? Bot2.Battlefield = Memnite; Risky Move
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite
+Bot2.Battlefield = Risky Move

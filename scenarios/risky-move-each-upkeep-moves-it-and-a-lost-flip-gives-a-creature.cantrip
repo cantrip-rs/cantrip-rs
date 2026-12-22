@@ -1,0 +1,71 @@
+# Risky Move: Bot2 takes it in the turn 2 upkeep and, with no creature to choose, flips a coin for nothing. Bot1 takes it back on turn 3, chooses Raging Goblin and not Ornithopter, and loses
+# the flip: Raging Goblin is Bot2's for good (CR 611.2a), still after Risky Move is destroyed.
+
+[Bot1 Deck]
+Risky Move
+Black Lotus
+Black Lotus
+Raging Goblin
+Ornithopter
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Disenchant
+Mox Pearl
+Mox Ruby
+Mountain x20
+
+[Dice]
+2; 2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Risky Move.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Mox Ruby; Ornithopter; Raging Goblin; Risky Move
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Risky Move
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Ruby; Ornithopter; Raging Goblin
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Ornithopter; Raging Goblin; Risky Move
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Raging Goblin)
+Bot1.ChoosePlayer(Bot2)
+? Bot1.Battlefield = Mox Ruby; Ornithopter; Risky Move
+? Bot2.Battlefield = Raging Goblin
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Risky Move)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Ornithopter
+Bot1.Graveyard = Risky Move; Black Lotus; Black Lotus
+Bot2.Battlefield = Mox Pearl; Mox Ruby; Raging Goblin

@@ -1,0 +1,56 @@
+# Risky Move: Bot2, who has Risky Move from its upkeep, takes Bot1's Memnite with Act of Treason. That is no gaining control of Risky Move: nothing triggers, then or as Memnite goes back. On turn 3 Bot1 takes Risky Move itself and wins the flip.
+
+[Bot1 Deck]
+Risky Move
+Black Lotus
+Black Lotus
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Act of Treason
+Mox Ruby
+Mox Jet
+Mountain
+Mountain x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Risky Move.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Risky Move
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Act of Treason.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield = Memnite; Mountain; Mox Jet; Mox Ruby; Risky Move
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.ChoosePlayer(Bot2)
+
+[Expect]
+Bot1.Battlefield = Memnite; Risky Move
+Bot2.Battlefield = Mountain; Mox Jet; Mox Ruby
