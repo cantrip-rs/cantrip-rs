@@ -1,0 +1,62 @@
+# Fruit of Tizerus's escape needs three OTHER cards in the graveyard (CR 702.138a). Here only two Lightning Bolts were cast
+# (Bot2 to 12 after the Fruit, the Bolts on turns 5 and 7), so on turn 11 the graveyard holds the Fruit and two others.
+# Refused with four lands for {3}{B}, nothing exiled, and Bot2 stays at 12.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mountain
+Mountain
+Fruit of Tizerus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Fruit of Tizerus.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Graveyard.Fruit of Tizerus.Cast(Bot2; Ability: Escape; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+? Bot2.Life = 12
+? Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Fruit of Tizerus
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 20
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Fruit of Tizerus
