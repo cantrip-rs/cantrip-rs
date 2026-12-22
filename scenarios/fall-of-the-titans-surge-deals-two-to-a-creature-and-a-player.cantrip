@@ -1,0 +1,52 @@
+# Fall of the Titans with surge {2}{R} (X = 2): Bot1's own Ornithopter (a 0/2 artifact creature, cost {0}) is cast first, which is
+# another spell this turn, so the surge cost is offered and paid by Mountain for R and Mox Jet and Mox Pearl for the generic. The
+# spell targets the Ornithopter and Bot2 (up to two targets, any target): the Ornithopter dies to 2 damage, Bot2 goes to 18.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Pearl
+Ornithopter
+Fall of the Titans
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Fall of the Titans.Cast(Ability: Surge; X: 2)
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 9
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard.Count = 2
