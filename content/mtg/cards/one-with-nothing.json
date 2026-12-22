@@ -1,0 +1,6 @@
+{
+  "name": "One with Nothing",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Discard your hand."
+}

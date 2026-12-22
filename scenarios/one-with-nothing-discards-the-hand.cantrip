@@ -1,0 +1,25 @@
+# One with Nothing {B}: "Discard your hand." Five cards are in hand after Mox Jet is cast and its black mana pays for Nothing, so all
+# five are discarded and nothing is drawn. The Mox itself stays on the battlefield.
+
+[Bot1 Deck]
+One with Nothing
+Mox Jet
+Island
+Mountain
+Forest
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 6
