@@ -1,0 +1,31 @@
+# Dusk Legion Zealot {1}{B} 1/1: "When this creature enters, you draw a card and you lose 1 life" (CR 603.6a, 121.1, 119.3). Bot1 pays
+# {1}{B} from Mox Jet and Mox Pearl, so Bot1 draws the next card of its library (a Swamp) and goes 20 -> 19; Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Dusk Legion Zealot
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Dusk Legion Zealot.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Hand.Count = 5
