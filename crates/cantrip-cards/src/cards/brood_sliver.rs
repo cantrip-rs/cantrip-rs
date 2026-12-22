@@ -4,10 +4,12 @@ use cantrip_oracle as oracle;
 
 const ASK: Question = Question::new("CreateToken", "create a 1/1 colorless Sliver creature token?", "", "Create", "Don't");
 
-/// "Its controller may create a 1/1 colorless Sliver creature token" (CR 111.2): the player who controlled the Sliver, the
-/// trigger's subject, is asked and gets the token.
+/// "Its controller may create a 1/1 colorless Sliver creature token" (CR 111.2): the Sliver's controller as the ability
+/// resolves, or as it last existed (CR 608.2h), is asked and gets the token; a player who has left the game is not (CR 800.4a).
 fn its_controller_may_create_a_sliver(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Player(player) = item.subject
+    let Some(sliver) = item.subject.object() else { return Ok(()) };
+    let player = g.controller(sliver);
+    if g.state().in_game(player)
         && effects::ask_may(g, player, item.object, Purpose::Ask(&ASK))?
     {
         tokens::create(g, player, &tokens::SLIVER, 1)?;

@@ -1,21 +1,23 @@
 use cantrip_api::*;
 use cantrip_oracle as oracle;
 
-/// "Whenever a Sliver deals damage" (CR 120.2, 603.2): each damage a Sliver deals, whoever controls it, combat or not, to a
-/// player or a permanent. The subject is the player who controlled the Sliver as it dealt the damage. Damage of 0 is not
+/// "Whenever a Sliver deals damage" (CR 120.2, 603.2c): all the damage a Sliver deals at one time, whoever controls it, combat or
+/// not, to players and permanents (`.sums_per_subject()`). The Sliver is the subject. Damage of 0 is not
 /// dealt (CR 120.8) and is no event. The type is read through the words of the source's text (CR 612.2).
 fn a_sliver_deals_damage(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match *event {
-        Event::Damage { source: from, controller, .. } if q.chars(from).has_subtype(q.words(source).subtype(Subtype::Sliver)) => {
-            Fired::about(Target::Player(controller))
+        Event::Damage { source: from, .. } if q.chars(from).has_subtype(q.words(source).subtype(Subtype::Sliver)) => {
+            Fired::about(Target::Object(from))
         }
         _ => None,
     }
 }
 
-/// "Its controller gains that much life" (CR 119.3): the Sliver's controller, the subject, not this ability's.
+/// "Its controller gains that much life" (CR 119.3): the Sliver's controller as the ability resolves, or as it
+/// last existed (CR 608.2h), not this ability's.
 fn its_controller_gains_that_much_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Target::Player(player) = item.subject {
+    if let Some(sliver) = item.subject.object() {
+        let player = g.controller(sliver);
         g.gain_life(player, item.matched_damage_amount() as i32);
     }
     Ok(())
@@ -27,6 +29,7 @@ pub static CARD: CardDef = CardDef {
         its_controller_gains_that_much_life,
         "Whenever a Sliver deals damage, its controller gains that much life.",
     )
-    .damage_amount()],
+    .damage_amount()
+    .sums_per_subject()],
     ..oracle::ESSENCE_SLIVER
 };
