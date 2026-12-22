@@ -1,0 +1,42 @@
+# Wave of Rats cast for {3}{B} has no haste. It deals combat damage to Bot2 on turn 3 and is killed on turn 4: it dealt none
+# this turn, so it stays in the graveyard (CR 603.4), and with no blitz cost paid Bot1 draws nothing.
+
+[Bot1 Deck]
+Wave of Rats
+Gleemox x4
+Island x2
+Island x12
+
+[Bot2 Deck]
+Shock
+Gleemox
+Forest x5
+Forest x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wave of Rats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wave of Rats.Keywords = Trample
+[T3 Bot1.Main1]
+Bot1.Attack(Wave of Rats > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 16
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Wave of Rats)
+[T4 Bot2.End]
+
+[Expect]
+Bot1.Graveyard = Wave of Rats
+Bot1.Hand.Count = 3
+Stack.Count = 0
