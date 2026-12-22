@@ -1,0 +1,53 @@
+# Battleflight Eagle {4}{W}: "Flying. When this creature enters, target creature gets +2/+2 and gains flying until end of turn." Black Lotus
+# (white) and two moxen pay five. Elvish Mystic becomes 3/3 with flying until end of turn (CR 611.2a, 702.9); a Mox is refused as a
+# non-creature (CR 115.1). The Mystic is 1/1 again on turn 4 (CR 514.2).
+
+[Bot1 Deck]
+Battleflight Eagle
+Mox Pearl
+Mox Jet
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Battleflight Eagle.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Target(Mox Jet)
+Bot1.Target(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 3
+? Bot2.Battlefield.Elvish Mystic.Toughness = 3
+? Bot2.Battlefield.Elvish Mystic.Keywords = Flying
+? Bot1.Battlefield.Battleflight Eagle.Keywords = Flying
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Power = 1
+? Bot2.Battlefield.Elvish Mystic.Toughness = 1
+
+[Expect]
+Bot2.Battlefield.Elvish Mystic.Power = 1
+Bot2.Battlefield.Elvish Mystic.Toughness = 1
