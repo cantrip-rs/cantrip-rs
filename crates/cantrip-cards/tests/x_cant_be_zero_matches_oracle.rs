@@ -7,10 +7,11 @@
 //!   the X of its mana cost, where the mana cost has an {X}: the card's own flag;
 //! - "Kicker {X}. X can't be 0." governs the kicker's X: the card's own flag, and its kicker has an {X};
 //! - an activated ability's line ("{X}{G}: ... X can't be 0.") governs that ability's X: the ability whose text says it
-//!   has the flag, and its activation cost has an {X} in mana;
+//!   has the flag, and its activation cost has an {X} in mana; a suspend cost's X ("Suspend X-{X}{W}{W}. X can't be 0.") is
+//!   read the same way, suspend being a special action the card lists among its abilities;
 //! - any other X the sentence governs has no flag yet, and a card that prints one fails here until one is built for it:
 //!   a mode's X ("• Put X +1/+1 counters ... X can't be 0.", Marath), the X of one way of casting it only ("If you cast
-//!   this spell this way, X can't be 0.", Light Up the Night), a suspend cost's X ("Suspend X-{X}{W}{W}. X can't be 0."),
+//!   this spell this way, X can't be 0.", Light Up the Night),
 //!   an activation cost's X that is not mana ("Sacrifice X artifacts: ... X can't be 0.", Ruthless Technomancer).
 //!
 //! The other way round, no card and no ability declares the flag without saying the words.
@@ -56,8 +57,12 @@ fn governs(line: &str, mana_x: bool) -> Governs {
     if line.starts_with("kicker {x}") {
         return Governs::Kicker;
     }
-    if line.starts_with('\u{2022}') || line.starts_with("suspend") || line.contains("if you cast this spell this way") {
+    if line.starts_with('\u{2022}') || line.contains("if you cast this spell this way") {
         return Governs::Uncovered;
+    }
+    // Suspend's line is the special action's (CR 702.62a, 116.2): its cost is after the dash.
+    if line.starts_with("suspend") {
+        return if line.starts_with("suspend x-{x}") { Governs::Ability } else { Governs::Uncovered };
     }
     // An activated ability's line: its cost before ": " (not a quoted ability another object gets).
     if let Some(colon) = line.find(": ").filter(|&colon| !line[..colon].contains('"')) {
@@ -125,7 +130,7 @@ fn each_x_cant_be_zero_line_is_read_as_the_x_it_governs() {
         ("{X}, {T}: Target opponent mills a card, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice this artifact and put one of them onto the battlefield under your control. X can't be 0.", false, Governs::Ability),
         ("Waterbend {X}: Creatures you control have base power and toughness X/X until end of turn. X can't be 0. Activate only during your turn.", false, Governs::Ability),
         ("\u{2022} Put X +1/+1 counters on target creature. X can't be 0.", false, Governs::Uncovered),
-        ("Suspend X\u{2014}{X}{W}{W}. X can't be 0.", false, Governs::Uncovered),
+        ("Suspend X\u{2014}{X}{W}{W}. X can't be 0.", false, Governs::Ability),
         ("Flashback\u{2014}{3}{R}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell this way, X can't be 0.", true, Governs::Uncovered),
         ("{2}{B}, Sacrifice X artifacts: Return target creature card with power X or less from your graveyard to the battlefield. X can't be 0.", false, Governs::Uncovered),
         ("Draw X cards. X can't be 0.", false, Governs::Uncovered),

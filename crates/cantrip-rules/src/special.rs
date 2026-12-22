@@ -8,7 +8,7 @@ use crate::actions::stack_item;
 use crate::activate::activated;
 use crate::advice::Advice;
 use crate::cast::announce::{
-    announce, announce_hybrids, announce_life, announce_reduction, announce_twobrids, most_x, untargeted_x,
+    announce, announce_hybrids, announce_life, announce_reduction, announce_twobrids, least_x, most_x, untargeted_x,
 };
 use crate::cast::cost::{at_least, change_parts_split, change_with, cost_change_sources, x_total};
 use crate::layers::live;
@@ -197,11 +197,12 @@ pub(crate) fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, in
     // activation's are (CR 601.2g-h by way of 602.2b); its mana is `printed`.
     let whole = Cost { mana: ManaCost::ZERO, ..special_action_whole_cost(&*cx, cx.cards(), source, ability, def) };
     // An X in a morph or disguise cost is chosen as the special action is taken (CR 702.37f, 702.168e, 107.3a): announced
-    // first, and kept on the permanent for its other abilities to read.
+    // first - from 1 where "X can't be 0", as a suspend cost's (CR 702.62a) - and kept on the object for its abilities to read,
+    // the action itself included.
     let mut x = None;
     if printed.x > 0 {
         let paid = untargeted_x(printed, XCosted::SpecialAction(ability));
-        let n = announce(cx, player, source, &paid, 0, most_x(paid.base, paid.per))?;
+        let n = announce(cx, player, source, &paid, least_x(def.x_cant_be_zero), most_x(paid.base, paid.per))?;
         printed = ManaCost { x: 0, ..x_total(&paid, n) };
         x = Some(n);
     }
