@@ -1,0 +1,45 @@
+# Goblin Psychopath with Fireshrieker's double strike: the first-strike damage is the next time it would deal combat damage, and is Bot1's; the regular damage is dealt to Bot2 (CR 702.4b).
+
+[Bot1 Deck]
+Goblin Psychopath
+Fireshrieker
+Black Lotus
+Mountain
+Mountain
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Psychopath.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireshrieker.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Fireshrieker.Activate(Goblin Psychopath)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Psychopath > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 15

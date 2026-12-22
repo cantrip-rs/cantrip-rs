@@ -1,0 +1,33 @@
+# Goblin Psychopath: the flip for its attack is lost, so the 5 it would deal Bot2 is dealt to Bot1 (CR 614.9). It is only for that turn: on turn 5 the flip is won and Bot2 takes the 5.
+
+[Bot1 Deck]
+Goblin Psychopath
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Dice]
+2; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Psychopath.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Psychopath > Bot2)
+? Stack.Count = 1
+[T3 Bot1.Main2]
+? Bot1.Life = 15
+? Bot2.Life = 20
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Psychopath > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 15

@@ -1,0 +1,32 @@
+# Goblin Psychopath: it blocks Phyrexian Walker (0/3), and the lost flip has all 5 dealt to Bot1, none to the Walker.
+
+[Bot1 Deck]
+Goblin Psychopath
+Black Lotus
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Psychopath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+[T4 Bot2.Blockers]
+Bot1.Block(Goblin Psychopath > Phyrexian Walker)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot2.Battlefield = Phyrexian Walker
